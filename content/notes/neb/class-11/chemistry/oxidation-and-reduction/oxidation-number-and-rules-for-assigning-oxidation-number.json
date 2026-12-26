@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "oxidation-and-reduction",
@@ -237,6 +237,339 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Oxidation and Reduction), \"Oxidation number and rules for assigning oxidation number\" is a law & principle topic. It builds on: General and electronic concept of oxidation and reduction. It prepares the learner for: Balancing redox reactions by oxidation number and ion-electron (half reaction) method; Electrolysis: qualitative aspect. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Oxidation number is the bridge topic: it detects redox (numbers move), measures extent (n-factor and equivalents), and powers the balancing methods of topic 40 — one bookkeeping system, three jobs.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall General and electronic concept of oxidation and reduction before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Oxidation number is the bridge topic: it detects redox (numbers move), measures extent (n-factor and equivalents), and powers the balancing methods of topic 40 — one bookkeeping system, three jobs."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Nine rules: free 0; ion = charge; F −1 always; O −2 (−1 peroxide, −½ superoxide, +2 in OF₂); H +1 (−1 in metal hydrides); sum = charge; max positive = group number; EN atom negative; fractional averages allowed. Values: Mn/KMnO₄ +7, Cr/K₂Cr₂O₇ +6, S/H₂SO₄ +6, N/HNO₃ +5, Cl/HClO₄ +7, C: CH₄ −4, CO₂ +4. Fractional: Fe₃O₄ +8/3, Na₂S₄O₆ +2.5. n-factor: KMnO₄ acid 5, K₂Cr₂O₇ 6, I₂ 2. · Oxidation number is the bridge topic: it detects redox (numbers move), measures extent (n-factor and equivalents), and powers the balancing methods of topic 40 — one bookkeeping system, three jobs."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- KMnO₄: +1 + Mn + 4(−2) = 0 → Mn = +7\n- K₂Cr₂O₇: 2(+1) + 2Cr + 7(−2) = 0 → Cr = +6\n- Fe₃O₄: 3Fe + 4(−2) = 0 → Fe = +8/3\n- Na₂S₄O₆: 2(+1) + 4S + 6(−2) = 0 → S = +2.5\n- Equivalent mass = formula mass / n-factor (KMnO₄ 158/5 = 31.6; K₂Cr₂O₇ 294/6 = 49)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Charge Ledger of Every Atom → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The +7 summit — Mn in KMnO₄ sits at the highest state a 3d element reaches; its fall to +2 in acid (5 electrons) is why permanganate titrations dominate quantitative analysis. · Assign oxidation numbers to every atom in K₂MnO₄, CrO₅, and Na₂S₂O₃. · Why does CrO₅ contain a peroxide pair, and what is chromium's oxidation number there?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote at least five rules explicitly before the calculation — the rules carry marks of their own. Show the sum equation with every term, then solve; a bare answer of +7 without the algebra earns half. · Sum-rule algebra: \"charge of other atoms, subtract from total\". Traps: peroxides −1, hydrides −1, OF₂ +2. Fractional = mixed sites. n-factor: count electrons per formula (Cr₂O₇²⁻ → 2Cr³⁺ = 6e)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: General and electronic concept of oxidation and reduction",
+      "Read the core definition: Oxidation number is the bridge topic: it detects redox (numbers move), measures extent (n-factor and equivalents), and powers the balancing…",
+      "Study 1. Topic Introduction — The Charge Ledger of Every Atom",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Charge Ledger of Every Atom",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Wh…",
+        "Ide…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Mas…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "The oxidation number is chemistry's universal charge ledger: a formal value assigned by nine rules — free elements 0, ions their charge, fluorine locked at −1, oxygen −2 (with the peroxide −1, superoxide −½ and OF₂ +2 exceptions), hydrogen +1 (−1 in metal hydrides), and the sum always equal to the species' charge. Applied, it produces the exam gallery: Mn at **+7** in KMnO₄, Cr at **+6** in K₂Cr₂O₇, S +6 in H₂SO₄, N +5 in HNO₃, C from −4 in methane to +4 in CO₂ — and tolerates honest fractions like Fe₃O₄'s +8/3 and tetrathionate's +2.5, which are averages over mixed sites. Its three jobs: **detect** redox (whichever number moves), **quantify** it (n-factor — 5 for acid permanganate, 6 for dichromate — feeding equivalent masses of 31.6 and 49), and **name** compounds (iron(II) versus iron(III)). Master the sum-rule algebra and the exception table, and every balancing question downstream becomes arithmetic."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Oxidation and Reduction",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 92,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "oxidation-and-reduction",
+    "syllabusIndex": 92,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "General and electronic concept of oxidation and reduction"
+    ],
+    "leadsTo": [
+      "Balancing redox reactions by oxidation number and ion-electron (half reaction) method",
+      "Electrolysis: qualitative aspect",
+      "Electrolysis: quantitative aspect (Faraday's laws of electrolysis)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): State the rules for assigning oxidation numbers. Find the oxidation number of Mn in KMnO₄ and Cr in K₂Cr₂O₇.** — **Rules:** (1) atoms in a free element have oxidation number 0 (O₂, H₂, Fe); (2) a monatomic ion's number equals its charge (Na⁺ +1, Cl⁻ −1); (3) fluorine is −1 in all its compounds; (4) oxygen is −2 except −1 in peroxides (H₂O₂) and +2 in OF₂; (5) hydrogen is +1 except −1 in binary metal hydrides (NaH); (6) the sum of all oxidation numbers equals the charge of the species (0 for molecules, the ionic charge for ions). **KMnO₄:** potassium is +1 and each oxygen −2, so +1 + Mn + 4(−2) = 0, giving **Mn = +7**. **K₂Cr₂O₇:** 2(+1) + 2Cr + 7(−2) = 0 → 2Cr = +12, giving **Cr = +6**. Both elements sit at the top of their oxidation-state ladders, which is why these compounds are strong oxidising agents in acid medium.",
+      "**NEB-style (2m): Calculate the oxidation numbers of sulphur in Na₂S₄O₆ and iron in Fe₃O₄, commenting on any fractional values.** — **Na₂S₄O₆ (tetrathionate):** 2(+1) + 4S + 6(−2) = 0 → 4S = +10 → **S = +2.5**. The fraction is an average: the two inner sulphur atoms (S–S linked) are at 0 while the two terminal ones bonded to oxygen are at +5. **Fe₃O₄ (magnetite):** 3Fe + 4(−2) = 0 → **Fe = +8/3 ≈ +2.67** — magnetite is a mixed oxide, FeO·Fe₂O₃, containing one Fe²⁺ and two Fe³⁺ per formula unit; the fractional number is the statistical average, not a real charge on any single ion.",
+      "**NEB-style (2m): Using oxidation numbers, identify what is oxidised and what is reduced in 2KI + Cl₂ → 2KCl + I₂.** — Iodine moves from **−1** (in KI) to **0** (in I₂): its oxidation number increases, so iodide is **oxidised** and acts as the reducing agent. Chlorine moves from **0** (Cl₂) to **−1** (in KCl): its number decreases, so chlorine is **reduced** and acts as the oxidising agent. Potassium stays at +1 throughout — a spectator. The reaction is a single-displacement redox driven by chlorine's position above iodine in the electrochemical series of halogens.",
+      "***The +7 summit*** — Mn in KMnO₄ sits at the highest state a 3d element reaches; its fall to +2 in acid (5 electrons) is why permanganate titrations dominate quantitative analysis.",
+      "Explain: Nine rules: free 0; ion = charge; F −1 always; O −2 (−1 peroxide, −½ superoxide, +2 in OF₂); H +1 (−1 in metal hydrides); sum = charge; max positive = group number; EN atom negative; fractional averages allowed. Values: Mn/KMnO₄ +7, Cr/K₂Cr₂O₇ +6, S/H₂SO₄ +6, N/HNO₃ +5, Cl/HClO₄ +7, C: CH₄ −4, CO₂ +4. Fractional: Fe₃O₄ +8/3, Na₂S₄O₆ +2.5. n-factor: KMnO₄ acid 5, K₂Cr₂O₇ 6, I₂ 2."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Oxidation number and rules for assigning oxidation number\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Oxidation number and rules for assigning oxidation number — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Nine rules: free 0; ion = charge; F −1 always; O −2 (−1 peroxide, −½ superoxide, +2 in OF₂); H +1 (−1 in metal hydrides); sum = charge; max positive = group number; EN atom negative; fractional averages allowed. Values:…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- KMnO₄: +1 + Mn + 4(−2) = 0 → Mn = +7\n- K₂Cr₂O₇: 2(+1) + 2Cr + 7(−2) = 0 → Cr = +6\n- Fe₃O₄: 3Fe + 4(−2) = 0 → Fe = +8/3\n- Na₂S₄O₆: 2(+1) + 4S + 6(−2) = 0 → S = +2.5\n- Equivalent mass = formula mass / n-factor (KMnO₄ 158…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Oxidation number is the bridge topic: it detects redox (numbers move), measures extent (n-factor and equivalents), and powers the balancing methods of topic 40 — one bookkeeping system, three jobs.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Check O for peroxides before anything else",
+          "the −1 default-breaker appears in H₂O₂, Na₂O₂, BaO₂ — and in every H₂O₂ redox question."
+        ],
+        [
+          "Group number caps",
+          "group 1 metals cannot show +2; the maximum positive oxidation number is the group number (Al stops at +3, Mn's ceiling is +7)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- KMnO₄: +1 + Mn + 4(−2) = 0 → Mn = +7\n- K₂Cr₂O₇: 2(+1) + 2Cr + 7(−2) = 0 → Cr = +6\n- Fe₃O₄: 3Fe + 4(−2) = 0 → Fe = +8/3\n- Na₂S₄O₆: 2(+1) + 4S + 6(−2) = 0 → S = +2.5\n- Equivalent mass = formula mass / n-factor (KMnO₄ 158…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Sum-rule algebra: \"charge of other atoms, subtract from total\". Traps: peroxides −1, hydrides −1, OF₂ +2. Fractional = mixed sites. n-factor: count electrons per formula (Cr₂O₇²⁻ → 2Cr³⁺ = 6e).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Oxidation involves:",
+          "B",
+          "OIL RIG."
+        ],
+        [
+          "Q2",
+          "In Zn + CuSO₄ → ZnSO₄ + Cu, the oxidising agent is:",
+          "B",
+          "Cu²⁺ reduced."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Oxidation number and rules for assigning oxidation number — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Oxidation number and rules for assigning oxidation number Oxidation and Reduction diagram",
+      "schematic": true,
+      "nodes": [
+        "General and electronic concept of oxidation and reduction",
+        "Oxidation number and rules for assigning oxidation number",
+        "1. Topic Introduction — The Charge Ledger of Every Atom",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Oxidation number and rules for assigning oxidation number — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Oxidation number and rules for assigning oxidation number labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Nine rules: free 0; ion = charge; F −1 always; O −2 (−1 peroxide, −½ superoxide, +2 in OF₂); H +1 (−1 in metal hydrides); sum = charge; max positive = group number; EN atom negative; fractional averages allowed. Values: Mn/KMnO₄ +7, Cr/K₂Cr₂O₇ +6, S/H₂SO₄ +6, N/HNO₃ +5, Cl/HClO₄ +7, C: CH₄ −4, CO₂ +4. Fractional: Fe₃O₄ +8/3, Na₂S₄O₆ +2.5. n-factor: KMnO₄ acid 5, K₂Cr₂O₇ 6, I₂ 2.",
+        "- KMnO₄: +1 + Mn + 4(−2) = 0 → Mn = +7\n- K₂Cr₂O₇: 2(+1) + 2Cr + 7(−2) = 0 → Cr = +6\n- Fe₃O₄: 3Fe + 4(−2) = 0 → Fe = +8/3\n- Na₂S₄O₆: 2(+1) + 4S + 6(−2) = 0 → S = +2.5\n- Equivalent mass = formula mass / n-factor (KMnO₄ 158/5 = 31.6; K₂Cr₂O₇ 294/6 = 49)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Oxidation number and rules for assigning oxidation number",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The oxidation number is chemistry's universal charge ledger: a formal value assigned by nine rules — free elements 0, ions their charge, fluorine locked at −1, oxygen −2 (with the peroxide −1, superoxide −½ and OF₂ +2 exceptions), hydrogen +1 (−1 in metal hydrides), and the sum always equal to the species' charge. Applied, it produces the exam gallery: Mn at **+7** in KMnO₄, Cr at **+6** in K₂Cr₂O₇, S +6 in H₂SO₄, N +5 in HNO₃, C from −4 in methane to +4 in CO₂ — and tolerates honest fractions like Fe₃O₄'s +8/3 and tetrathionate's +2.5, which are averages over mixed sites. Its three jobs: **detect** redox (whichever number moves), **quantify** it (n-factor — 5 for acid permanganate, 6 for dichromate — feeding equivalent masses of 31.6 and 49), and **name** compounds (iron(II) versus iron(III)). Master the sum-rule algebra and the exception table, and every balancing question downstream becomes arithmetic.",
+          "Oxidation number is the bridge topic: it detects redox (numbers move), measures extent (n-factor and equivalents), and powers the balancing methods of topic 40 — one bookkeeping system, three jobs.",
+          "Nine rules: free 0; ion = charge; F −1 always; O −2 (−1 peroxide, −½ superoxide, +2 in OF₂); H +1 (−1 in metal hydrides); sum = charge; max positive = group number; EN atom negative; fractional averages allowed. Values: Mn/KMnO₄ +7, Cr/K₂Cr₂O₇ +6, S/H₂SO₄ +6, N/HNO₃ +5, Cl/HClO₄ +7, C: CH₄ −4, CO₂ +4. Fractional: Fe₃O₄ +8/3, Na₂S₄O₆ +2.5. n-factor: KMnO₄ acid 5, K₂Cr₂O₇ 6, I₂ 2."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Charge Ledger of Every Atom",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The oxidation number of an atom is the formal charge it would carry if the bonds were entirely ionic — the sum of oxidation numbers equals the charge of the species.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- KMnO₄: +1 + Mn + 4(−2) = 0 → Mn = +7\n- K₂Cr₂O₇: 2(+1) + 2Cr + 7(−2) = 0 → Cr = +6\n- Fe₃O₄: 3Fe + 4(−2) = 0 → Fe = +8/3\n- Na₂S₄O₆: 2(+1) + 4S + 6(−2) = 0 → S = +2.5\n- Equivalent mass = formula mass / n-factor (KMnO₄ 158/5 = 31.6; K₂Cr₂O₇ 294/6 = 49)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The +7 summit*** — Mn in KMnO₄ sits at the highest state a 3d element reaches; its fall to +2 in acid (5 electrons) is why permanganate titrations dominate quantitative analysis."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Check O for peroxides before anything else:** the −1 default-breaker appears in H₂O₂, Na₂O₂, BaO₂ — and in every H₂O₂ redox question.",
+          "**Group number caps:** group 1 metals cannot show +2; the maximum positive oxidation number is the group number (Al stops at +3, Mn's ceiling is +7)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Sum-rule algebra: \"charge of other atoms, subtract from total\". Traps: peroxides −1, hydrides −1, OF₂ +2. Fractional = mixed sites. n-factor: count electrons per formula (Cr₂O₇²⁻ → 2Cr³⁺ = 6e).",
+          "Quote at least five rules explicitly before the calculation — the rules carry marks of their own. Show the sum equation with every term, then solve; a bare answer of +7 without the algebra earns half."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (3m): State the rules for assigning oxidation numbers. Find the oxidation number of Mn in KMnO₄ and Cr in K₂Cr₂O₇.** — **Rules:** (1) atoms in a free element have oxidation number 0 (O₂, H₂, Fe); (2) a monatomic ion's number equals its charge (Na⁺ +1, Cl⁻ −1); (3) fluorine is −1 in all its compounds; (4) oxygen is −2 except −1 in peroxides (H₂O₂) and +2 in OF₂; (5) hydrogen is +1 except −1 in binary metal hydrides (NaH); (6) the sum of all oxidation numbers equals the charge of the species (0 for molecules, the ionic charge for ions). **KMnO₄:** potassium is +1 and each oxygen −2, so +1 + Mn + 4(−2) = 0, giving **Mn = +7**. **K₂Cr₂O₇:** 2(+1) + 2Cr + 7(−2) = 0 → 2Cr = +12, giving **Cr = +6**. Both elements sit at the top of their oxidation-state ladders, which is why these compounds are strong oxidising agents in acid medium.",
+          "**NEB-style (2m): Calculate the oxidation numbers of sulphur in Na₂S₄O₆ and iron in Fe₃O₄, commenting on any fractional values.** — **Na₂S₄O₆ (tetrathionate):** 2(+1) + 4S + 6(−2) = 0 → 4S = +10 → **S = +2.5**. The fraction is an average: the two inner sulphur atoms (S–S linked) are at 0 while the two terminal ones bonded to oxygen are at +5. **Fe₃O₄ (magnetite):** 3Fe + 4(−2) = 0 → **Fe = +8/3 ≈ +2.67** — magnetite is a mixed oxide, FeO·Fe₂O₃, containing one Fe²⁺ and two Fe³⁺ per formula unit; the fractional number is the statistical average, not a real charge on any single ion."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Oxidation involves:",
     "saq": "5-mark SAQ: The oxidation number is chemistry's universal charge ledger: a formal value assigned by nine rules — free elements 0, ions their charge, fluorine locked at −1, oxygen −2 (with the peroxide −1, superoxide −½ and OF₂ +2 exceptions), hydrogen +1 (−1 in metal hydrides), and the sum always equal to the species' charge. Applied, it produces the exam gallery: Mn at **+7** in KMnO₄, Cr at **+6** in K₂Cr₂O₇, S +6 in H₂SO₄, N +5 in HNO₃, C from −4 in methane to +4 in CO₂ — and tolerates honest fractions like Fe₃O₄'s +8/3 and tetrathionate's +2.5, which are averages over mixed sites. Its three jobs: **detect** redox (whichever number moves), **quantify** it (n-factor — 5 for acid permanganate, 6 for dichromate — feeding equivalent masses of 31.6 and 49), and **name** compounds (iron(II) versus iron(III)). Master the sum-rule algebra and the exception table, and every balancing question downstream becomes arithmetic. Use - KMnO₄: +1 + Mn + 4(−2) = 0 → Mn = +7\n- K₂Cr₂O₇: 2(+1) + 2Cr + 7(−2) = 0 → Cr = +6\n- Fe₃O₄: 3Fe + 4(−2) = 0 → Fe = +8/3\n- Na₂S₄O₆: 2(+1) + 4S + 6(−2) = 0 → S = +2.5\n- Equivalent mass = formula mass / n-factor (KMnO₄ 158/5 = 31.6; K₂Cr₂O₇ 294/6 = 49). Write five distinct 1-mark elements.",
@@ -254,6 +587,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/oxidation-and-reduction/02-oxidation-number-and-rules-for-assigning-oxidation-number.json"
     ]

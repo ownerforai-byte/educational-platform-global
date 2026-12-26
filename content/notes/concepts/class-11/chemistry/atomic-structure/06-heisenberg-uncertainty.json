@@ -255,6 +255,440 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Heisenberg's Uncertainty Principle and concept of probability — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heisenberg's Uncertainty Principle and concept of probability  diagram",
+      "schematic": true,
+      "nodes": [
+        "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+        "Heisenberg's Uncertainty Principle and concept of probability",
+        "1. Meaning and statement",
+        "2. Why it happens",
+        "3. Consequence: the concept of probability",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heisenberg's Uncertainty Principle and concept of probability — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heisenberg's Uncertainty Principle and concept of probability labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Heisenberg's uncertainty principle: Δx·Δp ≥ h/4π — exact position and exact momentum cannot coexist, so Bohr's precisely defined orbits are impossible in principle.",
+        "Concept of probability: because position is uncertain, quantum mechanics gives |ψ|², the probability density of finding the electron — the orbital is a probability map, not a path.",
+        "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$",
+        "$$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Spectrum of hydrogen atom",
+      "Defects of Bohr's theory",
+      "Elementary idea of quantum mechanical model: de Broglie's wave equation"
+    ],
+    "leadsTo": [
+      "Quantum numbers",
+      "Orbitals and shape of s and p orbitals only",
+      "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Heisenberg's Uncertainty Principle and concept of probability\" is a law & principle topic. It builds on: Defects of Bohr's theory; Elementary idea of quantum mechanical model: de Broglie's wave equation. It prepares the learner for: Quantum numbers; Orbitals and shape of s and p orbitals only.",
+    "coreConcept": "Δx·Δp ≥ h/4π is nature's own rule: sharper position forces blurrier momentum — an electron confined to the nucleus-sized Δx ~ 10⁻¹⁵ m would need impossible relativistic energies.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Defects of Bohr's theory and Elementary idea of quantum mechanical model: de Broglie's wave equation before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Δx·Δp ≥ h/4π is nature's own rule: sharper position forces blurrier momentum — an electron confined to the nucleus-sized Δx ~ 10⁻¹⁵ m would need impossible relativistic energies."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Heisenberg's uncertainty principle: Δx·Δp ≥ h/4π — exact position and exact momentum cannot coexist, so Bohr's precisely defined orbits are impossible in principle. · Concept of probability: because position is uncertain, quantum mechanics gives |ψ|², the probability density of finding the electron — the orbital is a probability map, not a path. · Δx·Δp ≥ h/4π is nature's own rule: sharper position forces blurrier momentum — an electron confined to the nucleus-sized Δx ~ 10⁻¹⁵ m would need impossible relativistic energies. · Uncertainty kills the orbit: a definite Bohr path means exact position AND momentum, which the principle forbids — hence orbitals as probability clouds. Example: hydrogen's 1s cloud, densest at 0.529 Å."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$ · $$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$ · $$\\Delta p=m\\Delta v,\\qquad KE=\\frac{(\\Delta p)^{2}}{2m}$$ · Position–momentum uncertainty: Δx·Δp ≥ h/4π — confining an electron to a 0.1 nm atom forces Δp ≈ 10⁻²⁴ kg·m/s; the orbit picture dies and the probability picture begins."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning and statement → 2. Why it happens → 3. Consequence: the concept of probability → Deep dive — the three forms and the two standard numericals"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: heisenberg's uncertainty principle, concept of probability (within Atomic Structure). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Minimum velocity uncertainty for an electron localised within 10⁻¹⁰ m. Solution: Δv ≥ h/(4πmΔx) = 6.626×10⁻³⁴/(4π × 9.11×10⁻³¹ × 10⁻¹⁰) ≈ 5.8 × 10⁵ m s⁻¹ — comparable to the electron's own speed, so the orbit picture collapses. · Problem: Can an electron be confined in a nucleus of radius 10⁻¹⁵ m? Solution: Δp ≈ h/(4πΔx) ≈ 5.3 × 10⁻²⁰ kg m s⁻¹ → KE ≈ (Δp)²/2m ≈ 10¹⁰ eV, far beyond nuclear binding energies; β-particles are therefore created during decay, not stored in the nucleus. · Problem: Δx = 5 × 10⁻¹¹ m for an electron — find Δv. Solution: Δv = h/(4πmΔx) = 6.626×10⁻³⁴/(4π × 9.11×10⁻³¹ × 5×10⁻¹¹) ≈ 1.2 × 10⁶ m s⁻¹ — over half the orbital speed, confirming the orbit picture's collapse."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Formula + macro/micro contrast + orbital consequence — three answer parts. · Compute one example and quote the conclusion: electron confined to 10⁻¹⁰ m ⇒ Δp ≥ 1.05 × 10⁻²⁴ kg·m/s — momentum uncertainty comparable to its orbit momentum, so paths are meaningless. · Contrast macro and micro: the same Δx for a cricket ball gives Δp ~ 10⁻³⁴ — unobservable; uncertainty is quantum-only."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Elementary idea of quantum mechanical model: de Broglie's wave equation",
+      "Read the core definition: Δx·Δp ≥ h/4π is nature's own rule: sharper position forces blurrier momentum — an electron confined to the nucleus-sized Δx ~ 10⁻¹⁵ m would…",
+      "Study 1. Meaning and statement",
+      "Study 2. Why it happens",
+      "Study 3. Consequence: the concept of probability",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "Δ…",
+        "Un…"
+      ],
+      "mechanism": [
+        "1. Meaning and statement",
+        "2. Why it happens",
+        "3. Consequence: the concept of probability",
+        "Deep dive — the three forms and the two standard numericals"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…",
+        "Pos…",
+        "Ener…",
+        "Proba…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "Co…",
+        "App…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Co…"
+      ]
+    },
+    "summary": "Heisenberg's Uncertainty Principle and concept of probabi… (Atomic Structure, Chemistry, class-11-notes) covers Heisenberg's Uncertainty Principle, concept of probability. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Why can we never know both the exact position and velocity of an electron? Answer with the inequality and one sentence.",
+      "An electron is confined to 10⁻¹⁰ m. Estimate the minimum uncertainty in its momentum.",
+      "Contrast 'measurement error' with Heisenberg's uncertainty — why are they not the same thing?",
+      "**Problem:** Minimum velocity uncertainty for an electron localised within 10⁻¹⁰ m. **Solution:** Δv ≥ h/(4πmΔx) = 6.626×10⁻³⁴/(4π × 9.11×10⁻³¹ × 10⁻¹⁰) ≈ 5.8 × 10⁵ m s⁻¹ — comparable to the electron's own speed, so the orbit picture collapses.",
+      "**Problem:** Can an electron be confined in a nucleus of radius 10⁻¹⁵ m? **Solution:** Δp ≈ h/(4πΔx) ≈ 5.3 × 10⁻²⁰ kg m s⁻¹ → KE ≈ (Δp)²/2m ≈ 10¹⁰ eV, far beyond nuclear binding energies; β-particles are therefore created during decay, not stored in the nucleus."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Heisenberg's Uncertainty Principle and concept of probability\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Heisenberg's Uncertainty Principle and concept of probability — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Heisenberg's uncertainty principle: Δx·Δp ≥ h/4π — exact position and exact momentum cannot coexist, so Bohr's precisely defined orbits are impossible in principle.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Concept of probability: because position is uncertain, quantum mechanics gives |ψ|², the probability density of finding the electron — the orbital is a probability map, not a path.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\Delta p=m\\Delta v,\\qquad KE=\\frac{(\\Delta p)^{2}}{2m}$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Δx·Δp ≥ h/4π is nature's own rule: sharper position forces blurrier momentum — an electron confined to the nucleus-sized Δx ~ 10⁻¹⁵ m would need impossible relativistic energies.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The principle is due to clumsy instruments. ✅ It is fundamental; better instruments cannot beat h/4π."
+        ],
+        [
+          "Common error",
+          "❌ It says nothing about the electron can be known. ✅ Either quantity may be exact; only the product of uncertainties is bounded below."
+        ],
+        [
+          "Common error",
+          "❌ It applies equally to a moving cricket ball. ✅ For macroscopic bodies the uncertainty product is negligible, so classical physics applies."
+        ],
+        [
+          "Common error",
+          "❌ The principle proves electrons do not exist in atoms. ✅ It replaces fixed orbits by probability distributions (orbitals) described by |ψ|²."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\Delta p=m\\Delta v,\\qquad KE=\\frac{(\\Delta p)^{2}}{2m}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Compute one example and quote the conclusion: electron confined to 10⁻¹⁰ m ⇒ Δp ≥ 1.05 × 10⁻²⁴ kg·m/s — momentum uncertainty comparable to its orbit momentum, so paths are meaningless.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Contrast macro and micro: the same Δx for a cricket ball gives Δp ~ 10⁻³⁴ — unobservable; uncertainty is quantum-only.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The uncertainty principle relates:",
+          "B",
+          "Canonical pair."
+        ],
+        [
+          "Q2",
+          "Orbitals represent:",
+          "B",
+          "|ψ|² regions."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Heisenberg's Uncertainty Principle and concept of probability — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heisenberg's Uncertainty Principle and concept of probability  diagram",
+      "schematic": true,
+      "nodes": [
+        "Elementary idea of quantum mechanical model: de Broglie's wave equation",
+        "Heisenberg's Uncertainty Principle and concept of probability",
+        "1. Meaning and statement",
+        "2. Why it happens",
+        "3. Consequence: the concept of probability",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heisenberg's Uncertainty Principle and concept of probability — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heisenberg's Uncertainty Principle and concept of probability labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Heisenberg's uncertainty principle: Δx·Δp ≥ h/4π — exact position and exact momentum cannot coexist, so Bohr's precisely defined orbits are impossible in principle.",
+        "Concept of probability: because position is uncertain, quantum mechanics gives |ψ|², the probability density of finding the electron — the orbital is a probability map, not a path.",
+        "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$",
+        "$$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Heisenberg's Uncertainty Principle and concept of probability",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Heisenberg's Uncertainty Principle and concept of probabi… (Atomic Structure, Chemistry, class-11-notes) covers Heisenberg's Uncertainty Principle, concept of probability. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+          "Δx·Δp ≥ h/4π is nature's own rule: sharper position forces blurrier momentum — an electron confined to the nucleus-sized Δx ~ 10⁻¹⁵ m would need impossible relativistic energies.",
+          "Uncertainty kills the orbit: a definite Bohr path means exact position AND momentum, which the principle forbids — hence orbitals as probability clouds. Example: hydrogen's 1s cloud, densest at 0.529 Å.",
+          "Heisenberg's uncertainty principle: Δx·Δp ≥ h/4π — exact position and exact momentum cannot coexist, so Bohr's precisely defined orbits are impossible in principle.",
+          "Concept of probability: because position is uncertain, quantum mechanics gives |ψ|², the probability density of finding the electron — the orbital is a probability map, not a path."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning and statement",
+          "2. Why it happens",
+          "3. Consequence: the concept of probability",
+          "Deep dive — the three forms and the two standard numericals",
+          "It is impossible to determine simultaneously the exact position and exact momentum of a microscopic particle.",
+          "Uncertainty is intrinsic to quantum systems, not a defect of measurement technique."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\Delta x\\cdot\\Delta p\\ge\\frac{h}{4\\pi},\\qquad \\Delta x\\cdot\\Delta v\\ge\\frac{h}{4\\pi m}$$",
+          "$$\\Delta E\\cdot\\Delta t\\ge\\frac{h}{4\\pi},\\qquad \\Delta L\\cdot\\Delta\\theta\\ge\\frac{h}{4\\pi}$$",
+          "$$\\Delta p=m\\Delta v,\\qquad KE=\\frac{(\\Delta p)^{2}}{2m}$$",
+          "Position–momentum uncertainty: Δx·Δp ≥ h/4π — confining an electron to a 0.1 nm atom forces Δp ≈ 10⁻²⁴ kg·m/s; the orbit picture dies and the probability picture begins.",
+          "Energy–time uncertainty: ΔE·Δt ≥ h/4π — excited states lasting 10⁻⁸ s spread their energy by ~10⁻⁷ eV, which is why spectral lines have natural width."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Minimum velocity uncertainty for an electron localised within 10⁻¹⁰ m. **Solution:** Δv ≥ h/(4πmΔx) = 6.626×10⁻³⁴/(4π × 9.11×10⁻³¹ × 10⁻¹⁰) ≈ 5.8 × 10⁵ m s⁻¹ — comparable to the electron's own speed, so the orbit picture collapses.",
+          "**Problem:** Can an electron be confined in a nucleus of radius 10⁻¹⁵ m? **Solution:** Δp ≈ h/(4πΔx) ≈ 5.3 × 10⁻²⁰ kg m s⁻¹ → KE ≈ (Δp)²/2m ≈ 10¹⁰ eV, far beyond nuclear binding energies; β-particles are therefore created during decay, not stored in the nucleus.",
+          "**Problem:** Δx = 5 × 10⁻¹¹ m for an electron — find Δv. **Solution:** Δv = h/(4πmΔx) = 6.626×10⁻³⁴/(4π × 9.11×10⁻³¹ × 5×10⁻¹¹) ≈ 1.2 × 10⁶ m s⁻¹ — over half the orbital speed, confirming the orbit picture's collapse."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The principle is due to clumsy instruments. ✅ It is fundamental; better instruments cannot beat h/4π.",
+          "❌ It says nothing about the electron can be known. ✅ Either quantity may be exact; only the *product* of uncertainties is bounded below.",
+          "❌ It applies equally to a moving cricket ball. ✅ For macroscopic bodies the uncertainty product is negligible, so classical physics applies.",
+          "❌ The principle proves electrons do not exist in atoms. ✅ It replaces fixed orbits by probability distributions (orbitals) described by |ψ|²."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Compute one example and quote the conclusion: electron confined to 10⁻¹⁰ m ⇒ Δp ≥ 1.05 × 10⁻²⁴ kg·m/s — momentum uncertainty comparable to its orbit momentum, so paths are meaningless.",
+          "Contrast macro and micro: the same Δx for a cricket ball gives Δp ~ 10⁻³⁴ — unobservable; uncertainty is quantum-only.",
+          "Formula + macro/micro contrast + orbital consequence — three answer parts."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Why can we never know both the exact position and velocity of an electron? Answer with the inequality and one sentence.",
+          "An electron is confined to 10⁻¹⁰ m. Estimate the minimum uncertainty in its momentum."
+        ]
+      }
+    ]
+  }
 }

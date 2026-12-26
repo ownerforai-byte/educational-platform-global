@@ -149,5 +149,415 @@
   "importantStatements": [
     "The modern periodic table arranges elements by increasing atomic number, with properties recurring periodically because of repeating valence-shell configurations.",
     "Elements are classified into s, p, d and f blocks according to the orbital into which the distinguishing electron enters."
-  ]
+  ],
+  "summary": "IUPAC classification of elements\n\n## 1. Introduction\nChemical picture of IUPAC classification of elements — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth is written…",
+  "diagrams": [
+    {
+      "title": "IUPAC classification of elements — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of elements into different groups, periods and blocks",
+        "IUPAC classification of elements",
+        "IUPAC classification of elements",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "IUPAC classification of elements — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "IUPAC approves the long form with groups numbered 1 to 18.",
+        "Removes the A/B subgroup ambiguity of Mendeleev's table.",
+        "f-block elements are shown separately below the main table.",
+        "IUPAC period naming: periods 1–7 with elements 119 → 'Uue' (un-un-enium), 120 → 'Ubn' — the temporary-name rule: digit roots un(1), bi(2), tri(3), quad(4), pent(5), hex(6), sept(7), oct(8), enn(9) + '-ium'.",
+        "Block classification: s-block (groups 1–2), p-block (13–18), d-block (3–12), f-block (lanthanoids/actinoids) — read the block from the last-filled orbital's letter."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 89,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Modern periodic law and modern periodic table",
+      "Classification of elements into different groups, periods and blocks"
+    ],
+    "leadsTo": [
+      "Nuclear charge and effective nuclear charge",
+      "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Classification of Elements and Periodic Table",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 89,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Classification of Elements and Periodic Table), \"IUPAC classification of elements\" is a classification & comparison topic. It builds on: Modern periodic law and modern periodic table; Classification of elements into different groups, periods and blocks. It prepares the learner for: Nuclear charge and effective nuclear charge; Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The modern periodic law: properties are periodic functions of atomic number Z, not mass — Moseley's X-ray ordering resolved the mass-anomaly pairs. Example: Te (127.6) before I (126.9) sits correctly by Z.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Modern periodic law and modern periodic table and Classification of elements into different groups, periods and blocks before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The modern periodic law: properties are periodic functions of atomic number Z, not mass — Moseley's X-ray ordering resolved the mass-anomaly pairs. Example: Te (127.6) before I (126.9) sits correctly by Z."
+      },
+      {
+        "stage": "Key principles",
+        "content": "IUPAC approves the long form with groups numbered 1 to 18. · Removes the A/B subgroup ambiguity of Mendeleev's table. · f-block elements are shown separately below the main table. · The modern periodic law: properties are periodic functions of atomic number Z, not mass — Moseley's X-ray ordering resolved the mass-anomaly pairs. Example: Te (127.6) before I (126.9) sits correctly by Z."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "IUPAC period naming: periods 1–7 with elements 119 → 'Uue' (un-un-enium), 120 → 'Ubn' — the temporary-name rule: digit roots un(1), bi(2), tri(3), quad(4), pent(5), hex(6), sept(7), oct(8), enn(9) + '-ium'. · Block classification: s-block (groups 1–2), p-block (13–18), d-block (3–12), f-block (lanthanoids/actinoids) — read the block from the last-filled orbital's letter."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "IUPAC classification of elements → 3. Reaction and equation block → 4. Mechanism, IUPAC and structures → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: element 115 (Moscovium, Mc) sits in period 7, group 15, p-block — predicted properties from its position, confirmed after synthesis. · Example: hydrogen's lonely placement — one electron but nonmetal behaviour; its position atop group 1 is a convention, not a family resemblance. · State the IUPAC group/period numbering and list the collective names of Groups 1, 2, 15, 16, 17 and 18."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Modern periodic law (properties are periodic functions of atomic number) + group/period/block classification. · Trick 1: IUPAC groups 1–18 numbered left to right; the old A/B sub-group labels are dropped — quote '18-group long form' as the IUPAC answer. · Trick 2: For 'why 18 groups' — the long form splits the short-form subgroups A/B and accommodates d-block elements in proper sequence."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Classification of elements into different groups, periods and blocks",
+      "Read the core definition: The modern periodic law: properties are periodic functions of atomic number Z, not mass — Moseley's X-ray ordering resolved the mass-anomaly…",
+      "Study IUPAC classification of elements",
+      "Study 3. Reaction and equation block",
+      "Study 4. Mechanism, IUPAC and structures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "s,…"
+      ],
+      "mechanism": [
+        "IUPAC classification of elements",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "B…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "St…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "St…",
+        "Def…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "IUPAC classification of elements\n\n## 1. Introduction\nChemical picture of IUPAC classification of elements — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth is written…"
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "Q. How many groups and periods does the IUPAC periodic table have? (1 mark) — 18 groups, 7 periods.",
+      "Q. Where are lanthanides placed and why? (2 marks) — separately below the main table (period 6, group 3) to keep the table compact.",
+      "Example: element 115 (Moscovium, Mc) sits in period 7, group 15, p-block — predicted properties from its position, confirmed after synthesis.",
+      "Example: hydrogen's lonely placement — one electron but nonmetal behaviour; its position atop group 1 is a convention, not a family resemblance.",
+      "Explain: IUPAC approves the long form with groups numbered 1 to 18."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"IUPAC classification of elements\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "IUPAC classification of elements — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "IUPAC approves the long form with groups numbered 1 to 18.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Removes the A/B subgroup ambiguity of Mendeleev's table.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "f-block elements are shown separately below the main table.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "IUPAC period naming: periods 1–7 with elements 119 → 'Uue' (un-un-enium), 120 → 'Ubn' — the temporary-name rule: digit roots un(1), bi(2), tri(3), quad(4), pent(5), hex(6), sept(7), oct(8), enn(9) + '-ium'.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Block classification: s-block (groups 1–2), p-block (13–18), d-block (3–12), f-block (lanthanoids/actinoids) — read the block from the last-filled orbital's letter.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The modern periodic law: properties are periodic functions of atomic number Z, not mass — Moseley's X-ray ordering resolved the mass-anomaly pairs. Example: Te (127.6) before I (126.9) sits correctly by Z.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Periodic properties repeat with atomic mass. ✅ They repeat with atomic NUMBER",
+          "Moseley's correction."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "IUPAC period naming: periods 1–7 with elements 119 → 'Uue' (un-un-enium), 120 → 'Ubn' — the temporary-name rule: digit roots un(1), bi(2), tri(3), quad(4), pent(5), hex(6), sept(7), oct(8), enn(9) + '-ium'.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Block classification: s-block (groups 1–2), p-block (13–18), d-block (3–12), f-block (lanthanoids/actinoids) — read the block from the last-filled orbital's letter.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: IUPAC groups 1–18 numbered left to right; the old A/B sub-group labels are dropped — quote '18-group long form' as the IUPAC answer.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: For 'why 18 groups' — the long form splits the short-form subgroups A/B and accommodates d-block elements in proper sequence.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: f-block placement: lanthanides (Ce–Lu) and actinides (Th–Lr) are placed separately below to save width — they belong to group 3, periods 6 and 7.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The modern periodic table is based on:",
+          "B",
+          "Moseley's work."
+        ],
+        [
+          "Q2",
+          "Elements in a group have the same:",
+          "B",
+          "Similar configurations."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "IUPAC classification of elements — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of elements into different groups, periods and blocks",
+        "IUPAC classification of elements",
+        "IUPAC classification of elements",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "IUPAC classification of elements — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "IUPAC classification of elements labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "IUPAC approves the long form with groups numbered 1 to 18.",
+        "Removes the A/B subgroup ambiguity of Mendeleev's table.",
+        "f-block elements are shown separately below the main table.",
+        "IUPAC period naming: periods 1–7 with elements 119 → 'Uue' (un-un-enium), 120 → 'Ubn' — the temporary-name rule: digit roots un(1), bi(2), tri(3), quad(4), pent(5), hex(6), sept(7), oct(8), enn(9) + '-ium'.",
+        "Block classification: s-block (groups 1–2), p-block (13–18), d-block (3–12), f-block (lanthanoids/actinoids) — read the block from the last-filled orbital's letter."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "IUPAC classification of elements",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "IUPAC classification of elements\n\n## 1. Introduction\nChemical picture of IUPAC classification of elements — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth is written…",
+          "The modern periodic law: properties are periodic functions of atomic number Z, not mass — Moseley's X-ray ordering resolved the mass-anomaly pairs. Example: Te (127.6) before I (126.9) sits correctly by Z.",
+          "s, p, d, f blocks map to chemistry: s = reactive metals, p = metals + nonmetals + noble gases, d = transition metals, f = inner transition — the block predicts the character. Example: d-block's variable oxidation states come from d-electron availability.",
+          "Groups and periods as electron bookkeeping: group number ≈ valence electrons (s/p blocks); period number = highest principal shell. Example: chlorine (period 3, group 17) — 7 valence electrons in n = 3.",
+          "IUPAC approves the long form with groups numbered 1 to 18.",
+          "Removes the A/B subgroup ambiguity of Mendeleev's table."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "IUPAC classification of elements",
+          "3. Reaction and equation block",
+          "4. Mechanism, IUPAC and structures",
+          "5. Diagrams and figures",
+          "The modern periodic table arranges elements by increasing atomic number, with properties recurring periodically because of repeating valence-shell configurations.",
+          "Elements are classified into s, p, d and f blocks according to the orbital into which the distinguishing electron enters."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "IUPAC period naming: periods 1–7 with elements 119 → 'Uue' (un-un-enium), 120 → 'Ubn' — the temporary-name rule: digit roots un(1), bi(2), tri(3), quad(4), pent(5), hex(6), sept(7), oct(8), enn(9) + '-ium'.",
+          "Block classification: s-block (groups 1–2), p-block (13–18), d-block (3–12), f-block (lanthanoids/actinoids) — read the block from the last-filled orbital's letter."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: element 115 (Moscovium, Mc) sits in period 7, group 15, p-block — predicted properties from its position, confirmed after synthesis.",
+          "Example: hydrogen's lonely placement — one electron but nonmetal behaviour; its position atop group 1 is a convention, not a family resemblance."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Periodic properties repeat with atomic mass. ✅ They repeat with atomic NUMBER — Moseley's correction."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: IUPAC groups 1–18 numbered left to right; the old A/B sub-group labels are dropped — quote '18-group long form' as the IUPAC answer.",
+          "Trick 2: For 'why 18 groups' — the long form splits the short-form subgroups A/B and accommodates d-block elements in proper sequence.",
+          "Trick 3: f-block placement: lanthanides (Ce–Lu) and actinides (Th–Lr) are placed separately below to save width — they belong to group 3, periods 6 and 7.",
+          "Modern periodic law (properties are periodic functions of atomic number) + group/period/block classification."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q. How many groups and periods does the IUPAC periodic table have? (1 mark) — 18 groups, 7 periods.",
+          "Q. Where are lanthanides placed and why? (2 marks) — separately below the main table (period 6, group 3) to keep the table compact."
+        ]
+      }
+    ]
+  }
 }

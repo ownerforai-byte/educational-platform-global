@@ -225,5 +225,437 @@
     "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
     "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
     "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Deep dive: classification drives the arithmetic",
+        "Vectors",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+        "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+        "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N.",
+        "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+        "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Resolution of vectors; unit vectors\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences."
+      },
+      {
+        "stage": "Key principles",
+        "content": "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction. · Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m. · Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N. · Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction) · Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction · Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: classification drives the arithmetic → Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: a = 3i + 4j → |a| = 5, â = (3/5, 4/5) — components give the unit vector directly. · Example: displacement 5 m east then 5 m north → resultant 5√2 m at 45° — vector addition in action. · State which of the following pairs of vectors are like, unlike, coplanar, or equal: (a) $\\vec{A} = 3\\hat{i}$, $\\vec{B} = 7\\hat{i}$. (b) $\\vec{A} = 4\\hat{j}$, $\\vec{B} = -6\\hat{j}$. (c) $\\vec{A} = 2\\hat{i}+3\\hat{j}$, $\\vec{B} = 2\\hat{i}+3\\hat{j}$. [Solution: (a) like, coplanar, not equal (different magnitudes). (b) unlike, coplanar, not equal. (c) equal (and therefore like, coplanar, parallel).]"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors · Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors · Exam Tip 4: Learn the derivations for Resolution of vectors; unit vectors thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this dist…",
+      "Study Deep dive: classification drives the arithmetic",
+      "Study Vectors",
+      "Study Diagrams",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…",
+        "An…"
+      ],
+      "mechanism": [
+        "Deep dive: classification drives the arithmetic",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "Po…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "St…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Al…",
+        "Uni…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
+      "Q2. Solve problems related to Resolution of vectors; unit vectors.",
+      "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
+      "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
+      "Q5. What are the applications of Resolution of vectors; unit vectors?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resolution of vectors; unit vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resolution of vectors; unit vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Like vectors are equal",
+          "Like vectors are parallel (same direction), but their magnitudes can differ. Equal vectors require both same direction and same magnitude. $\\vec{A} = 2\\hat{i}$ and $\\vec{B} = 5\\hat{i}$ are like vectors but not equal."
+        ],
+        [
+          "The null vector has no direction at all",
+          "The null vector has indeterminate direction, meaning we cannot assign a unique direction to it. By convention, it is treated as parallel to every vector."
+        ],
+        [
+          "All vectors in 3D are coplanar",
+          "Any TWO vectors are coplanar, but three vectors can be non-coplanar (skew). Four or more vectors can always be reduced to a set in 3D, with at most 3 linearly independent members."
+        ],
+        [
+          "Unit vectors are unique for each direction",
+          "There are infinitely many unit vectors for the same direction (any vector of magnitude 1 in that direction). However, for a given direction, the unit vector is unique up to sign."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If |A + B| = |A − B|, then A and B are:",
+          "B",
+          "Cosθ = 0."
+        ],
+        [
+          "Q2",
+          "A unit vector has magnitude:",
+          "B",
+          "Pure direction."
+        ],
+        [
+          "Q3",
+          "Which statement about Resolution of vectors; unit vectors is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Deep dive: classification drives the arithmetic",
+        "Vectors",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+        "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+        "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N.",
+        "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+        "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resolution of vectors; unit vectors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+          "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers.",
+          "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+          "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: classification drives the arithmetic",
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "A zero vector has magnitude zero and no direction. It is the resultant of two equal and opposite vectors. Adding it to a vector leaves that vector unchanged.",
+          "A unit vector has magnitude 1 and points in a chosen direction. If A is a non-zero vector, the unit vector along it is Â = A / |A|. The symbols î, ĵ and k̂ are unit vectors along the coordinate axes."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+          "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+          "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: a = 3i + 4j → |a| = 5, â = (3/5, 4/5) — components give the unit vector directly.",
+          "Example: displacement 5 m east then 5 m north → resultant 5√2 m at 45° — vector addition in action."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Like vectors are equal — Like vectors are parallel (same direction), but their magnitudes can differ. Equal vectors require both same direction and same magnitude. $\\vec{A} = 2\\hat{i}$ and $\\vec{B} = 5\\hat{i}$ are like vectors but not equal.",
+          "The null vector has no direction at all — The null vector has indeterminate direction, meaning we cannot assign a unique direction to it. By convention, it is treated as parallel to every vector.",
+          "All vectors in 3D are coplanar — Any TWO vectors are coplanar, but three vectors can be non-coplanar (skew). Four or more vectors can always be reduced to a set in 3D, with at most 3 linearly independent members.",
+          "Unit vectors are unique for each direction — There are infinitely many unit vectors for the same direction (any vector of magnitude 1 in that direction). However, for a given direction, the unit vector is unique up to sign."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+          "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine.",
+          "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
+          "Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
+          "Q2. Solve problems related to Resolution of vectors; unit vectors."
+        ]
+      }
+    ]
+  }
 }

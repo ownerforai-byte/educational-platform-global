@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "dispersion",
@@ -224,6 +224,374 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dispersion), \"Pure spectrum and dispersive power\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Chromatic and spherical aberration; Achromatism and its applications. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Dispersive power is the spread per unit mean deviation — a material property, a pure number.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Dispersion."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Dispersive power is the spread per unit mean deviation — a material property, a pure number."
+      },
+      {
+        "stage": "Key principles",
+        "content": "ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1). · Cause: n varies with wavelength (violet largest, red smallest). · Dispersive power is the spread per unit mean deviation — a material property, a pure number."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1)\n- δ_v − δ_r = (n_v − n_r)A (thin prism)\n- Cauchy: n = a + b/λ² · Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger). · Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Unweaving the Rainbow → 2. Fundamental Concepts (NEB 2020, 2021, 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger). · Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — n_v = 1.53, n_r = 1.51, n_y = 1.52 → ω ≈ 0.0385. · Why is a pure spectrum preferred in spectroscopy?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The rainbow answer: refraction + one TIR + refraction in a raindrop, 42° cone, violet inner, red outer. · \"ω = 0.02/0.52 type arithmetic — keep three decimals.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dispersion",
+      "Read the core definition: Dispersive power is the spread per unit mean deviation — a material property, a pure number.",
+      "Study 1. Topic Introduction — Unweaving the Rainbow",
+      "Study 2. Fundamental Concepts (NEB 2020, 2021, 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Unweaving the Rainbow",
+        "2. Fundamental Concepts (NEB 2020, 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**P…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "C…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Dispersion** splits white light into VIBGYOR because a medium's refractive index depends on wavelength ($n = a + b/\\lambda^2$): violet (largest n) deviates most, red least (NEB 2022, 2024). Deviation — bending of one ray — happens even for monochromatic light; dispersion needs mixed wavelengths (NEB 2020). A **pure spectrum** (sharp, non-overlapping colours) comes from slit + collimator + prism + telescope. Quantitatively, **angular dispersion** is δ_v − δ_r and the **dispersive power** is $\\omega = \\frac{\\delta_v-\\delta_r}{\\delta_y} = \\frac{n_v-n_r}{n_y-1}$ (NEB 2021, 2024) — for n_v = 1.53, n_r = 1.51, n_y = 1.52, ω ≈ 0.0385 (NEB 2024, 3m). The primary rainbow is the same physics inside a raindrop: refraction, one TIR, refraction — a 42° cone with violet inside (NEB 2024, 3m)."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dispersion",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 83,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dispersion",
+    "syllabusIndex": 83,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Chromatic and spherical aberration",
+      "Achromatism and its applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Reasoning (3m): Explain the formation of the primary rainbow.** — Sunlight refracts into a raindrop, disperses (violet bends most), reflects once by TIR inside, and refracts out; each colour emerges at its own angle near 42°, violet innermost and red outermost — a circular spectrum centred on the antisolar point (NEB 2024).",
+      "***NEB 2024*** — n_v = 1.53, n_r = 1.51, n_y = 1.52 → ω ≈ 0.0385.",
+      "Explain: ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1).",
+      "Explain: Cause: n varies with wavelength (violet largest, red smallest)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Pure spectrum and dispersive power\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Pure spectrum and dispersive power — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Cause: n varies with wavelength (violet largest, red smallest).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1)\n- δ_v − δ_r = (n_v − n_r)A (thin prism)\n- Cauchy: n = a + b/λ²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Dispersive power is the spread per unit mean deviation — a material property, a pure number.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Deviation ≠ dispersion",
+          "a monochromatic ray deviates without dispersing; white light does both."
+        ],
+        [
+          "ω divides by (n_y − 1), not by n_y",
+          "the mean deviation needs the (−1)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1)\n- δ_v − δ_r = (n_v − n_r)A (thin prism)\n- Cauchy: n = a + b/λ²",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"ω = 0.02/0.52 type arithmetic — keep three decimals.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A pure spectrum has",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The collimator makes the light",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "ω equals",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "An impure spectrum is caused by",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Pure spectrum and dispersive power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Pure spectrum and dispersive power Dispersion diagram",
+      "schematic": true,
+      "nodes": [
+        "Dispersion",
+        "Pure spectrum and dispersive power",
+        "1. Topic Introduction — Unweaving the Rainbow",
+        "2. Fundamental Concepts (NEB 2020, 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Pure spectrum and dispersive power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Pure spectrum and dispersive power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1).",
+        "Cause: n varies with wavelength (violet largest, red smallest).",
+        "- ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1)\n- δ_v − δ_r = (n_v − n_r)A (thin prism)\n- Cauchy: n = a + b/λ²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Pure spectrum and dispersive power",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Dispersion** splits white light into VIBGYOR because a medium's refractive index depends on wavelength ($n = a + b/\\lambda^2$): violet (largest n) deviates most, red least (NEB 2022, 2024). Deviation — bending of one ray — happens even for monochromatic light; dispersion needs mixed wavelengths (NEB 2020). A **pure spectrum** (sharp, non-overlapping colours) comes from slit + collimator + prism + telescope. Quantitatively, **angular dispersion** is δ_v − δ_r and the **dispersive power** is $\\omega = \\frac{\\delta_v-\\delta_r}{\\delta_y} = \\frac{n_v-n_r}{n_y-1}$ (NEB 2021, 2024) — for n_v = 1.53, n_r = 1.51, n_y = 1.52, ω ≈ 0.0385 (NEB 2024, 3m). The primary rainbow is the same physics inside a raindrop: refraction, one TIR, refraction — a 42° cone with violet inside (NEB 2024, 3m).",
+          "**Dispersive power is the spread per unit mean deviation** — a material property, a pure number.",
+          "ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1).",
+          "Cause: n varies with wavelength (violet largest, red smallest)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Unweaving the Rainbow",
+          "2. Fundamental Concepts (NEB 2020, 2021, 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Dispersion is the splitting of white light into its constituent colours; its cause is the dependence of refractive index on wavelength.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1)\n- δ_v − δ_r = (n_v − n_r)A (thin prism)\n- Cauchy: n = a + b/λ²",
+          "**Dispersion Definition:** Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "**Cauchy's Equation:** For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger).",
+          "**Prism Validity:** The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — n_v = 1.53, n_r = 1.51, n_y = 1.52 → ω ≈ 0.0385."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Deviation ≠ dispersion:** a monochromatic ray deviates without dispersing; white light does both.",
+          "**ω divides by (n_y − 1)**, not by n_y — the mean deviation needs the (−1)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"ω = 0.02/0.52 type arithmetic — keep three decimals.\"",
+          "The rainbow answer: refraction + one TIR + refraction in a raindrop, 42° cone, violet inner, red outer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Reasoning (3m): Explain the formation of the primary rainbow.** — Sunlight refracts into a raindrop, disperses (violet bends most), reflects once by TIR inside, and refracts out; each colour emerges at its own angle near 42°, violet innermost and red outermost — a circular spectrum centred on the antisolar point (NEB 2024)."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: A pure spectrum has",
     "saq": "5-mark SAQ: **Dispersion** splits white light into VIBGYOR because a medium's refractive index depends on wavelength ($n = a + b/\\lambda^2$): violet (largest n) deviates most, red least (NEB 2022, 2024). Deviation — bending of one ray — happens even for monochromatic light; dispersion needs mixed wavelengths (NEB 2020). A **pure spectrum** (sharp, non-overlapping colours) comes from slit + collimator + prism + telescope. Quantitatively, **angular dispersion** is δ_v − δ_r and the **dispersive power** is $\\omega = \\frac{\\delta_v-\\delta_r}{\\delta_y} = \\frac{n_v-n_r}{n_y-1}$ (NEB 2021, 2024) — for n_v = 1.53, n_r = 1.51, n_y = 1.52, ω ≈ 0.0385 (NEB 2024, 3m). The primary rainbow is the same physics inside a raindrop: refraction, one TIR, refraction — a 42° cone with violet inside (NEB 2024, 3m). Use - ω = (δv − δr)/δ_y = (n_v − n_r)/(n_y − 1)\n- δ_v − δ_r = (n_v − n_r)A (thin prism)\n- Cauchy: n = a + b/λ². Write five distinct 1-mark elements.",
@@ -241,6 +609,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/dispersion/01-pure-spectrum-and-dispersive-power.json"
     ]

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "capacitor",
@@ -211,6 +211,337 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Capacitor), \"Effect of a dielectric: polarization and displacement\" is a application & impact topic. It builds on: Combination of capacitors; Energy of charged capacitor. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Polarisation is the mechanism; εᵣ is the measure — C = εᵣC₀.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Combination of capacitors and Energy of charged capacitor before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Polarisation is the mechanism; εᵣ is the measure — C = εᵣC₀."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dielectric polarises → internal field weakens → C rises εᵣ-fold. · Polarisation is the mechanism; εᵣ is the measure — C = εᵣC₀."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- E = E₀/εᵣ inside dielectric\n- C = εᵣC₀ = εᵣε₀A/d\n- V' = V/εᵣ (Q fixed)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Slipping an Insulator into the Field → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Mica-filled capacitor — εᵣ ≈ 6: six times the air capacitance. · Why do high-voltage capacitors use oil or mica filling?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name εᵣ values for air (≈1), mica (≈6) if asked for examples. · \"Chain: polarise → induced charges → E weakens → V falls (Q fixed) → C rises.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Energy of charged capacitor",
+      "Read the core definition: Polarisation is the mechanism; εᵣ is the measure — C = εᵣC₀.",
+      "Study 1. Topic Introduction — Slipping an Insulator into the Field",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Slipping an Insulator into the Field",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "An…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A **dielectric** is an insulator whose molecules **polarise** in a field — permanent dipoles align (polar) or induced dipoles stretch (non-polar). Between capacitor plates the polarised slab develops induced surface charges that oppose the plate field, weakening the net field to E₀/εᵣ; with charge fixed the voltage falls and $C = Q/V$ rises to $\\varepsilon_r C_0$ (NEB 2024, 3m) — giving the corrected parallel-plate formula C = εᵣε₀A/d. εᵣ spans ~1 for air to ~80 for water. Whether the energy rises (battery connected, V fixed) or falls (Q fixed) depends on which quantity the source holds fixed — the subtle half of the story."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Capacitor",
+    "nebPriorityScore": 44,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 105,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "capacitor",
+    "syllabusIndex": 105,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Parallel plate capacitor",
+      "Combination of capacitors",
+      "Energy of charged capacitor"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 200 pF air capacitor is filled with εᵣ = 5 material with the battery disconnected after charging to 100 V. Find new C and V.** — C' = 1000 pF; Q fixed ⇒ V' = 100/5 = 20 V.",
+      "***Mica-filled capacitor*** — εᵣ ≈ 6: six times the air capacitance.",
+      "Explain: Dielectric polarises → internal field weakens → C rises εᵣ-fold."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Effect of a dielectric: polarization and displacement\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Effect of a dielectric: polarization and displacement — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dielectric polarises → internal field weakens → C rises εᵣ-fold.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- E = E₀/εᵣ inside dielectric\n- C = εᵣC₀ = εᵣε₀A/d\n- V' = V/εᵣ (Q fixed)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Polarisation is the mechanism; εᵣ is the measure — C = εᵣC₀.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dielectric ≠ conductor",
+          "the insulator's bound charges only weaken the field (E₀/εᵣ), never cancel it."
+        ],
+        [
+          "Two scenarios",
+          "battery connected → V fixed, Q rises; battery disconnected → Q fixed, V falls."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- E = E₀/εᵣ inside dielectric\n- C = εᵣC₀ = εᵣε₀A/d\n- V' = V/εᵣ (Q fixed)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Chain: polarise → induced charges → E weakens → V falls (Q fixed) → C rises.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which of the following is an example of a polar dielectric?",
+          "B",
+          "Water (H₂O) possesses an asymmetric bent molecular geometry with a permanent electric dipole moment, making it a polar dielectric."
+        ],
+        [
+          "Q2",
+          "The relation between dielectric constant κ and electric susceptibility χ_e is:",
+          "B",
+          "From D = ε₀E + P and substituting D = κε₀E and P = χ_e ε₀E, dividing by ε₀E gives κ = 1 + χ_e."
+        ],
+        [
+          "Q3",
+          "The SI unit of the electric polarization vector P is:",
+          "B",
+          "Polarization P is dipole moment per volume: (C·m) / m³ = C/m², identical to surface charge density."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Effect of a dielectric: polarization and displacement — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Effect of a dielectric: polarization and displacement Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Energy of charged capacitor",
+        "Effect of a dielectric: polarization and displacement",
+        "1. Topic Introduction — Slipping an Insulator into the Field",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Effect of a dielectric: polarization and displacement — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Effect of a dielectric: polarization and displacement labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dielectric polarises → internal field weakens → C rises εᵣ-fold.",
+        "- E = E₀/εᵣ inside dielectric\n- C = εᵣC₀ = εᵣε₀A/d\n- V' = V/εᵣ (Q fixed)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Effect of a dielectric: polarization and displacement",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A **dielectric** is an insulator whose molecules **polarise** in a field — permanent dipoles align (polar) or induced dipoles stretch (non-polar). Between capacitor plates the polarised slab develops induced surface charges that oppose the plate field, weakening the net field to E₀/εᵣ; with charge fixed the voltage falls and $C = Q/V$ rises to $\\varepsilon_r C_0$ (NEB 2024, 3m) — giving the corrected parallel-plate formula C = εᵣε₀A/d. εᵣ spans ~1 for air to ~80 for water. Whether the energy rises (battery connected, V fixed) or falls (Q fixed) depends on which quantity the source holds fixed — the subtle half of the story.",
+          "**Polarisation is the mechanism; εᵣ is the measure** — C = εᵣC₀.",
+          "Dielectric polarises → internal field weakens → C rises εᵣ-fold."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Slipping an Insulator into the Field",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Inserting a dielectric between the plates of a capacitor increases its capacitance by the dielectric constant of the material.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- E = E₀/εᵣ inside dielectric\n- C = εᵣC₀ = εᵣε₀A/d\n- V' = V/εᵣ (Q fixed)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Mica-filled capacitor*** — εᵣ ≈ 6: six times the air capacitance."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Dielectric ≠ conductor:** the insulator's bound charges only *weaken* the field (E₀/εᵣ), never cancel it.",
+          "**Two scenarios:** battery connected → V fixed, Q rises; battery disconnected → Q fixed, V falls."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Chain: polarise → induced charges → E weakens → V falls (Q fixed) → C rises.\"",
+          "Name εᵣ values for air (≈1), mica (≈6) if asked for examples."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A 200 pF air capacitor is filled with εᵣ = 5 material with the battery disconnected after charging to 100 V. Find new C and V.** — C' = 1000 pF; Q fixed ⇒ V' = 100/5 = 20 V."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Which of the following is an example of a polar dielectric?",
     "saq": "5-mark SAQ: A **dielectric** is an insulator whose molecules **polarise** in a field — permanent dipoles align (polar) or induced dipoles stretch (non-polar). Between capacitor plates the polarised slab develops induced surface charges that oppose the plate field, weakening the net field to E₀/εᵣ; with charge fixed the voltage falls and $C = Q/V$ rises to $\\varepsilon_r C_0$ (NEB 2024, 3m) — giving the corrected parallel-plate formula C = εᵣε₀A/d. εᵣ spans ~1 for air to ~80 for water. Whether the energy rises (battery connected, V fixed) or falls (Q fixed) depends on which quantity the source holds fixed — the subtle half of the story. Use - E = E₀/εᵣ inside dielectric\n- C = εᵣC₀ = εᵣε₀A/d\n- V' = V/εᵣ (Q fixed). Write five distinct 1-mark elements.",
@@ -228,6 +559,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/capacitor/05-effect-of-a-dielectric-polarization-and-displacement.json"
     ]

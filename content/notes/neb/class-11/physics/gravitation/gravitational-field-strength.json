@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "gravitation",
@@ -246,6 +246,358 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Gravitational field strength\" is a quantitative concept topic. It builds on: Newton's law of gravitation. It prepares the learner for: Gravitational potential; gravitational potential energy; Variation in value of 'g' due to altitude and depth. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "g is force per unit mass — the field concept makes gravity local: evaluate GM/r² at the point.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Newton's law of gravitation before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "g is force per unit mass — the field concept makes gravity local: evaluate GM/r² at the point."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$\\vec g = \\vec F/m$ (N/kg); $g = GM/r^2$ toward M. · Fields superpose as vectors; shell theorem: zero field inside a uniform shell. · g is force per unit mass — the field concept makes gravity local: evaluate GM/r² at the point."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- g = F/m; g = GM/r²\n- g_surface = GM/R² ≈ 9.8 m/s²\n- g = −dV/dr (field as potential gradient)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Gravity as a Field → 2. Fundamental Concepts → Deep dive: gravity as a field, not a contact push → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Altitude numerical — h = 1600 km: r = 8×10⁶ m → g = 6.25 m/s². · Why is the field zero at the centre of a spherical shell?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Expect definition + formula questions; the altitude numerical mirrors Topic 31. · \"g = GM/(R+h)² — add the altitude before squaring.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Newton's law of gravitation",
+      "Read the core definition: g is force per unit mass — the field concept makes gravity local: evaluate GM/r² at the point.",
+      "Study 1. Topic Introduction — Gravity as a Field",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: gravity as a field, not a contact push",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Gravity as a Field",
+        "2. Fundamental Concepts",
+        "Deep dive: gravity as a field, not a contact push",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A **gravitational field** fills the space around a mass; its strength $\\vec g = \\vec F/m$ (N/kg ≡ m/s²) is the force on a unit test mass, directed toward the source. For a point (or spherical) mass $g = GM/r^2$ — at Earth's surface this evaluates to 9.8 m/s², so the familiar g is just Earth's field strength. Fields superpose vectorially, and by the shell theorem the field inside a uniform shell is zero while inside a solid sphere it grows linearly from the centre. At h = 1600 km, evaluating $GM/(R+h)^2$ gives 6.25 m/s². The concept mirrors the electric field $\\vec E = \\vec F/q$, with mass as the source property."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 16,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 16,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of gravitation"
+    ],
+    "leadsTo": [
+      "Gravitational potential; gravitational potential energy",
+      "Variation in value of 'g' due to altitude and depth",
+      "Centre of mass and centre of gravity"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find g at the surface of Mars (M = 6.4×10²³ kg, R = 3.4×10⁶ m).** — g = GM/R² = 6.67×10⁻¹¹ × 6.4×10²³ / (3.4×10⁶)² = 4.27×10¹³/1.156×10¹³ = 3.7 m/s².",
+      "***Altitude numerical*** — h = 1600 km: r = 8×10⁶ m → g = 6.25 m/s².",
+      "Explain: $\\vec g = \\vec F/m$ (N/kg); $g = GM/r^2$ toward M.",
+      "Explain: Fields superpose as vectors; shell theorem: zero field inside a uniform shell."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gravitational field strength\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gravitational field strength — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$\\vec g = \\vec F/m$ (N/kg); $g = GM/r^2$ toward M.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Fields superpose as vectors; shell theorem: zero field inside a uniform shell.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- g = F/m; g = GM/r²\n- g_surface = GM/R² ≈ 9.8 m/s²\n- g = −dV/dr (field as potential gradient)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "g is force per unit mass — the field concept makes gravity local: evaluate GM/r² at the point.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "N/kg = m/s²",
+          "field strength per unit mass and free-fall acceleration are numerically the same thing."
+        ],
+        [
+          "Field exists whether or not a test mass is present",
+          "it is a property of space around M."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- g = F/m; g = GM/r²\n- g_surface = GM/R² ≈ 9.8 m/s²\n- g = −dV/dr (field as potential gradient)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"g = GM/(R+h)² — add the altitude before squaring.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The gravitational potential at a point at distance r from mass M is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Gravitational potential energy of two masses m and M at distance r is:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "As a satellite moves from a higher orbit to a lower one, its potential energy:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The total energy of a satellite in a circular orbit is:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "U = mgh is valid when:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gravitational field strength — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gravitational field strength Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Newton's law of gravitation",
+        "Gravitational field strength",
+        "1. Topic Introduction — Gravity as a Field",
+        "2. Fundamental Concepts",
+        "Deep dive: gravity as a field, not a contact push",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gravitational field strength — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gravitational field strength labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$\\vec g = \\vec F/m$ (N/kg); $g = GM/r^2$ toward M.",
+        "Fields superpose as vectors; shell theorem: zero field inside a uniform shell.",
+        "- g = F/m; g = GM/r²\n- g_surface = GM/R² ≈ 9.8 m/s²\n- g = −dV/dr (field as potential gradient)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gravitational field strength",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A **gravitational field** fills the space around a mass; its strength $\\vec g = \\vec F/m$ (N/kg ≡ m/s²) is the force on a unit test mass, directed toward the source. For a point (or spherical) mass $g = GM/r^2$ — at Earth's surface this evaluates to 9.8 m/s², so the familiar g is just Earth's field strength. Fields superpose vectorially, and by the shell theorem the field inside a uniform shell is zero while inside a solid sphere it grows linearly from the centre. At h = 1600 km, evaluating $GM/(R+h)^2$ gives 6.25 m/s². The concept mirrors the electric field $\\vec E = \\vec F/q$, with mass as the source property.",
+          "**g is force per unit mass** — the field concept makes gravity local: evaluate GM/r² at the point.",
+          "$\\vec g = \\vec F/m$ (N/kg); $g = GM/r^2$ toward M.",
+          "Fields superpose as vectors; shell theorem: zero field inside a uniform shell."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Gravity as a Field",
+          "2. Fundamental Concepts",
+          "Deep dive: gravity as a field, not a contact push",
+          "3. Conceptual Relationships",
+          "\"Gravitational field strength is the force experienced by a unit mass placed at that point.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- g = F/m; g = GM/r²\n- g_surface = GM/R² ≈ 9.8 m/s²\n- g = −dV/dr (field as potential gradient)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Altitude numerical*** — h = 1600 km: r = 8×10⁶ m → g = 6.25 m/s²."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**N/kg = m/s²:** field strength per unit mass and free-fall acceleration are numerically the same thing.",
+          "**Field exists whether or not a test mass is present** — it is a property of space around M."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"g = GM/(R+h)² — add the altitude before squaring.\"",
+          "Expect definition + formula questions; the altitude numerical mirrors Topic 31."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): Find g at the surface of Mars (M = 6.4×10²³ kg, R = 3.4×10⁶ m).** — g = GM/R² = 6.67×10⁻¹¹ × 6.4×10²³ / (3.4×10⁶)² = 4.27×10¹³/1.156×10¹³ = 3.7 m/s²."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The gravitational potential at a point at distance r from mass M is:",
     "saq": "5-mark SAQ: A **gravitational field** fills the space around a mass; its strength $\\vec g = \\vec F/m$ (N/kg ≡ m/s²) is the force on a unit test mass, directed toward the source. For a point (or spherical) mass $g = GM/r^2$ — at Earth's surface this evaluates to 9.8 m/s², so the familiar g is just Earth's field strength. Fields superpose vectorially, and by the shell theorem the field inside a uniform shell is zero while inside a solid sphere it grows linearly from the centre. At h = 1600 km, evaluating $GM/(R+h)^2$ gives 6.25 m/s². The concept mirrors the electric field $\\vec E = \\vec F/q$, with mass as the source property. Use - g = F/m; g = GM/r²\n- g_surface = GM/R² ≈ 9.8 m/s²\n- g = −dV/dr (field as potential gradient). Write five distinct 1-mark elements.",
@@ -263,6 +615,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/gravitation/02-gravitational-field-strength.json"
     ]

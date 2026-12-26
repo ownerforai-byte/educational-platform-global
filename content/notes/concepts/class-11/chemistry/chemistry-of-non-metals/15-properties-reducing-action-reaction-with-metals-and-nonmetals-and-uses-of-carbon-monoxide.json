@@ -320,5 +320,402 @@
   ],
   "numericals": [
     "Problem: Why does CO form a stable complex with haemoglobin? Give the affinity comparison."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Carbon: allotropes of carbon (crystalline and amorphous) including fullerenes (structure, general properties and uses only)",
+        "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide",
+        "1. Topic Introduction — The Silent Killer With a Useful Streak",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "CO prep: HCOOH + conc H2SO4 (140 C, dehydration); 2C + O2(limited) -> 2CO; C + CO2 -> 2CO; water gas C + H2O -> CO + H2 (1000 C); producer gas CO + N2. Properties: colourless, odourless, water-insoluble, linear bond order 3, C end negative; burns blue flame 2CO + O2 -> 2CO2. Reducing: Fe2O3 + 3CO -> 2Fe + 3CO2 (blast furnace); CuO + CO -> Cu + CO2; I2O5 + 5CO -> I2 + 5CO2 (mine detection). CO + Cl2 -> COCl2 phosgene (light/charcoal). CO + NaOH -> HCOONa (formic anhydride). Mond: Ni + 4CO -> Ni(CO)4 (50 C, decomposes 230 C). Toxicity: carboxyhaemoglobin ~200-250x O2 affinity; 0.1% CO disables half the Hb; treatment pure O2. Uses: metallurgy reducer, fuel gas, Ni refining, methanol/phosgene synthesis.",
+        "- HCOOH —(conc. H₂SO₄, 140 °C)→ CO + H₂O\n- 2CO + O₂ → 2CO₂ (blue flame)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂\n- I₂O₅ + 5CO → I₂ + 5CO₂\n- CO + Cl₂ → COCl₂ (light/charcoal)\n- Ni + 4CO ⇌ Ni(CO)₄ (50 °C; decomposes 230 °C)\n- C + H₂O → CO + H₂ (water gas, 1000 °C)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-non-metals",
+    "syllabusIndex": 12,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Test for Cl2, Br2 and I2",
+      "Haloacids (HCl, HBr and HI): comparative study on preparation, properties (reducing strength, acidic nature and solubility) and uses",
+      "Carbon: allotropes of carbon (crystalline and amorphous) including fullerenes (structure, general properties and uses only)"
+    ],
+    "leadsTo": [
+      "Phosphorus: allotropes of phosphorus (name only)",
+      "Phosphine: preparation, properties (basic nature, reducing nature, action with halogens and oxygen) and uses",
+      "Sulphur: allotropes of sulphur (name only) and uses of sulphur"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemistry of Non-metals",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 12,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Non-metals), \"Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide\" is a process & mechanism topic. It builds on: Haloacids (HCl, HBr and HI): comparative study on preparation, properties (reducing strength, acidic nature and solubility) and uses; Carbon: allotropes of carbon (crystalline and amorphous) including fullerenes (structure, general properties and uses only). It prepares the learner for: Phosphorus: allotropes of phosphorus (name only); Phosphine: preparation, properties (basic nature, reducing nature, action with halogens and oxygen) and uses. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "CO's carbon lone pair makes it a powerful ligand: the same grip that locks haemoglobin's Fe2+ shut (poisoning) also refines nickel through Ni(CO)4 and drives organometallic catalysis — one electronic feature, two opposite stories.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Haloacids (HCl, HBr and HI): comparative study on preparation, properties (reducing strength, acidic nature and solubility) and uses and Carbon: allotropes of carbon (crystalline and amorphous) including fullerenes (structure, general properties and uses only) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "CO's carbon lone pair makes it a powerful ligand: the same grip that locks haemoglobin's Fe2+ shut (poisoning) also refines nickel through Ni(CO)4 and drives organometallic catalysis — one electronic feature, two opposite stories."
+      },
+      {
+        "stage": "Key principles",
+        "content": "CO prep: HCOOH + conc H2SO4 (140 C, dehydration); 2C + O2(limited) -> 2CO; C + CO2 -> 2CO; water gas C + H2O -> CO + H2 (1000 C); producer gas CO + N2. Properties: colourless, odourless, water-insoluble, linear bond order 3, C end negative; burns blue flame 2CO + O2 -> 2CO2. Reducing: Fe2O3 + 3CO -> 2Fe + 3CO2 (blast furnace); CuO + CO -> Cu + CO2; I2O5 + 5CO -> I2 + 5CO2 (mine detection). CO + Cl2 -> COCl2 phosgene (light/charcoal). CO + NaOH -> HCOONa (formic anhydride). Mond: Ni + 4CO -> Ni(CO)4 (50 C, decomposes 230 C). Toxicity: carboxyhaemoglobin ~200-250x O2 affinity; 0.1% CO disables half the Hb; treatment pure O2. Uses: metallurgy reducer, fuel gas, Ni refining, methanol/phosgene synthesis. · CO's carbon lone pair makes it a powerful ligand: the same grip that locks haemoglobin's Fe2+ shut (poisoning) also refines nickel through Ni(CO)4 and drives organometallic catalysis — one electronic feature, two opposite stories."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- HCOOH —(conc. H₂SO₄, 140 °C)→ CO + H₂O\n- 2CO + O₂ → 2CO₂ (blue flame)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂\n- I₂O₅ + 5CO → I₂ + 5CO₂\n- CO + Cl₂ → COCl₂ (light/charcoal)\n- Ni + 4CO ⇌ Ni(CO)₄ (50 °C; decomposes 230 °C)\n- C + H₂O → CO + H₂ (water gas, 1000 °C)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Silent Killer With a Useful Streak → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: properties, reducing action, reaction with metals, nonmetals (within Chemistry of Non-metals). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The garage warning sign — a car engine in a closed garage fills the air with CO, not CO2: incomplete combustion starves the flame of oxygen, and the victim never smells anything because CO has no odour. · Describe the laboratory preparation of CO from formic acid. · Explain the toxicity of CO with the haemoglobin mechanism."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For toxicity, the marker wants the mechanism (carboxyhaemoglobin, affinity number) plus the treatment (pure O2 displacement) — mechanism and remedy together. · Prep: HCOOH + conc H2SO4. Blue flame = CO burning. Blast furnace: Fe2O3 + 3CO. Mond: 50 C form / 230 C decompose. Phosgene COCl2 with Cl2. Hb affinity 200x. Water gas CO+H2; producer gas CO+N2."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Carbon: allotropes of carbon (crystalline and amorphous) including fullerenes (structure, general properties and uses only)",
+      "Read the core definition: CO's carbon lone pair makes it a powerful ligand: the same grip that locks haemoglobin's Fe2+ shut (poisoning) also refines nickel through N…",
+      "Study 1. Topic Introduction — The Silent Killer With a Useful Streak",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Silent Killer With a Useful Streak",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Ex…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "Carbon monoxide is chemistry's double agent. Prepared by dehydrating **formic acid with conc. H₂SO₄**, it is a colourless, odourless, water-insoluble gas with a linear triple-bonded structure and a lone pair on carbon — which makes it burn with a **blue flame** (2CO + O₂ → 2CO₂), reduce metal oxides (**Fe₂O₃ + 3CO → 2Fe + 3CO₂** in the blast furnace; I₂O₅ + 5CO → I₂ for mine-air detection), form **phosgene COCl₂** with chlorine, give **sodium formate** with NaOH (its formic-acid anhydride secret), and refine nickel through the **Mond process** (Ni + 4CO at 50 °C → Ni(CO)₄; decomposed at 230 °C). The same ligand power, aimed at haemoglobin's Fe²⁺, makes it a **silent killer**: carboxyhaemoglobin forms with ~200× oxygen's affinity, 0.1 % CO in air halves the blood's capacity, and only pure-O₂ therapy can win the site back. Water gas (CO + H₂) and producer gas (CO + N₂) turn this poison into fuel."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): How is carbon monoxide prepared in the laboratory? Give two of its reducing reactions.** — **Preparation:** formic acid is dehydrated by concentrated sulphuric acid at about 140 °C: **HCOOH —(conc. H₂SO₄)→ CO + H₂O**. The acid acts as a dehydrating agent, removing the elements of water from formic acid; the gas is collected over water (CO is practically insoluble). Alternatively, oxalic acid with conc. H₂SO₄ gives a CO + CO₂ mixture, the CO₂ being absorbed in NaOH. **Reducing reactions:** (1) **Fe₂O₃ + 3CO → 2Fe + 3CO₂** — the blast-furnace reduction of iron(III) oxide, where CO strips the oxide of its oxygen and is itself oxidised to CO₂; (2) **I₂O₅ + 5CO → I₂ + 5CO₂** — iodine pentoxide is reduced to iodine, the basis of detecting CO in mine air (the liberated I₂ is measured). CO also reduces CuO to copper at moderate heat.",
+      "**NEB-style (2m): Why is carbon monoxide poisonous? What is the treatment?** — CO binds to the **Fe²⁺ of haemoglobin** to form **carboxyhaemoglobin**, with an affinity **200–250 times greater than oxygen**. It therefore occupies the oxygen sites preferentially: air containing only **0.1 % CO** disables about half the blood's oxygen-carrying capacity, causing headache, unconsciousness and death by internal suffocation. The gas is odourless, so the victim gets no warning. **Treatment:** remove the victim to fresh air and administer **pure oxygen** (in severe cases hyperbaric O₂) — the high O₂ partial pressure displaces CO from haemoglobin and restores oxygen transport.",
+      "**NEB-style (2m): Describe the Mond process for refining nickel.** — Impure nickel is treated with **carbon monoxide at about 50 °C**: **Ni + 4CO → Ni(CO)₄** (nickel tetracarbonyl), a volatile liquid that distils away from the impurities (Fe, Co, etc. do not form volatile carbonyls under these conditions). The carbonyl is then heated to **about 230 °C**, where it decomposes: **Ni(CO)₄ → Ni + 4CO** — depositing pure nickel powder (on pellets for the Mond process) and regenerating the CO for recycle. The temperatures — 50 °C to form, 230 °C to decompose — are the marks of this answer.",
+      "***The garage warning sign*** — a car engine in a closed garage fills the air with CO, not CO2: incomplete combustion starves the flame of oxygen, and the victim never smells anything because CO has no odour.",
+      "Explain: CO prep: HCOOH + conc H2SO4 (140 C, dehydration); 2C + O2(limited) -> 2CO; C + CO2 -> 2CO; water gas C + H2O -> CO + H2 (1000 C); producer gas CO + N2. Properties: colourless, odourless, water-insoluble, linear bond order 3, C end negative; burns blue flame 2CO + O2 -> 2CO2. Reducing: Fe2O3 + 3CO -> 2Fe + 3CO2 (blast furnace); CuO + CO -> Cu + CO2; I2O5 + 5CO -> I2 + 5CO2 (mine detection). CO + Cl2 -> COCl2 phosgene (light/charcoal). CO + NaOH -> HCOONa (formic anhydride). Mond: Ni + 4CO -> Ni(CO)4 (50 C, decomposes 230 C). Toxicity: carboxyhaemoglobin ~200-250x O2 affinity; 0.1% CO disables half the Hb; treatment pure O2. Uses: metallurgy reducer, fuel gas, Ni refining, methanol/phosgene synthesis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "CO prep: HCOOH + conc H2SO4 (140 C, dehydration); 2C + O2(limited) -> 2CO; C + CO2 -> 2CO; water gas C + H2O -> CO + H2 (1000 C); producer gas CO + N2. Properties: colourless, odourless, water-insoluble, linear bond orde…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- HCOOH —(conc. H₂SO₄, 140 °C)→ CO + H₂O\n- 2CO + O₂ → 2CO₂ (blue flame)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂\n- I₂O₅ + 5CO → I₂ + 5CO₂\n- CO + Cl₂ → COCl₂ (light/charcoal)\n- Ni + 4CO ⇌ Ni(CO)₄ (50 °C; decomposes 230 °C)\n- C + H₂O →…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "CO's carbon lone pair makes it a powerful ligand: the same grip that locks haemoglobin's Fe2+ shut (poisoning) also refines nickel through Ni(CO)4 and drives organometallic catalysis — one electronic feature, two opposit…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ CO₂ and CO are equally toxic. ✅ CO₂ is a simple asphyxiant; CO is a chemical poison that locks O₂ off haemoglobin."
+        ],
+        [
+          "❌ CO is an acidic oxide like CO₂. ✅ CO is a neutral oxide",
+          "it does not react with water, acids or bases to form salts."
+        ],
+        [
+          "❌ CO cannot be a reducing agent because carbon is not in a high state. ✅ CO's reducing power comes from rising to the stable +4 state (CO₂)",
+          "the basis of blast-furnace chemistry."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- HCOOH —(conc. H₂SO₄, 140 °C)→ CO + H₂O\n- 2CO + O₂ → 2CO₂ (blue flame)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂\n- I₂O₅ + 5CO → I₂ + 5CO₂\n- CO + Cl₂ → COCl₂ (light/charcoal)\n- Ni + 4CO ⇌ Ni(CO)₄ (50 °C; decomposes 230 °C)\n- C + H₂O →…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Prep: HCOOH + conc H2SO4. Blue flame = CO burning. Blast furnace: Fe2O3 + 3CO. Mond: 50 C form / 230 C decompose. Phosgene COCl2 with Cl2. Hb affinity 200x. Water gas CO+H2; producer gas CO+N2.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO is prepared in the lab by dehydrating:",
+          "B",
+          "HCOOH - H2O = CO."
+        ],
+        [
+          "Q2",
+          "CO burns with a:",
+          "B",
+          "2CO + O2 -> 2CO2."
+        ],
+        [
+          "Q3",
+          "Carboxyhaemoglobin forms because CO binds haemoglobin:",
+          "B",
+          "Ligand affinity at the Fe2+ site."
+        ],
+        [
+          "Q4",
+          "In the Mond process, Ni(CO)4 decomposes at:",
+          "B",
+          "Formed at 50 C, decomposed at 230 C."
+        ],
+        [
+          "Q5",
+          "Water gas is a mixture of:",
+          "B",
+          "Steam on red-hot coke."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Carbon: allotropes of carbon (crystalline and amorphous) including fullerenes (structure, general properties and uses only)",
+        "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide",
+        "1. Topic Introduction — The Silent Killer With a Useful Streak",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "CO prep: HCOOH + conc H2SO4 (140 C, dehydration); 2C + O2(limited) -> 2CO; C + CO2 -> 2CO; water gas C + H2O -> CO + H2 (1000 C); producer gas CO + N2. Properties: colourless, odourless, water-insoluble, linear bond order 3, C end negative; burns blue flame 2CO + O2 -> 2CO2. Reducing: Fe2O3 + 3CO -> 2Fe + 3CO2 (blast furnace); CuO + CO -> Cu + CO2; I2O5 + 5CO -> I2 + 5CO2 (mine detection). CO + Cl2 -> COCl2 phosgene (light/charcoal). CO + NaOH -> HCOONa (formic anhydride). Mond: Ni + 4CO -> Ni(CO)4 (50 C, decomposes 230 C). Toxicity: carboxyhaemoglobin ~200-250x O2 affinity; 0.1% CO disables half the Hb; treatment pure O2. Uses: metallurgy reducer, fuel gas, Ni refining, methanol/phosgene synthesis.",
+        "- HCOOH —(conc. H₂SO₄, 140 °C)→ CO + H₂O\n- 2CO + O₂ → 2CO₂ (blue flame)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂\n- I₂O₅ + 5CO → I₂ + 5CO₂\n- CO + Cl₂ → COCl₂ (light/charcoal)\n- Ni + 4CO ⇌ Ni(CO)₄ (50 °C; decomposes 230 °C)\n- C + H₂O → CO + H₂ (water gas, 1000 °C)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Properties (reducing action, reaction with metals and nonmetals) and uses of carbon monoxide",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Carbon monoxide is chemistry's double agent. Prepared by dehydrating **formic acid with conc. H₂SO₄**, it is a colourless, odourless, water-insoluble gas with a linear triple-bonded structure and a lone pair on carbon — which makes it burn with a **blue flame** (2CO + O₂ → 2CO₂), reduce metal oxides (**Fe₂O₃ + 3CO → 2Fe + 3CO₂** in the blast furnace; I₂O₅ + 5CO → I₂ for mine-air detection), form **phosgene COCl₂** with chlorine, give **sodium formate** with NaOH (its formic-acid anhydride secret), and refine nickel through the **Mond process** (Ni + 4CO at 50 °C → Ni(CO)₄; decomposed at 230 °C). The same ligand power, aimed at haemoglobin's Fe²⁺, makes it a **silent killer**: carboxyhaemoglobin forms with ~200× oxygen's affinity, 0.1 % CO in air halves the blood's capacity, and only pure-O₂ therapy can win the site back. Water gas (CO + H₂) and producer gas (CO + N₂) turn this poison into fuel.",
+          "CO's carbon lone pair makes it a powerful ligand: the same grip that locks haemoglobin's Fe2+ shut (poisoning) also refines nickel through Ni(CO)4 and drives organometallic catalysis — one electronic feature, two opposite stories.",
+          "CO prep: HCOOH + conc H2SO4 (140 C, dehydration); 2C + O2(limited) -> 2CO; C + CO2 -> 2CO; water gas C + H2O -> CO + H2 (1000 C); producer gas CO + N2. Properties: colourless, odourless, water-insoluble, linear bond order 3, C end negative; burns blue flame 2CO + O2 -> 2CO2. Reducing: Fe2O3 + 3CO -> 2Fe + 3CO2 (blast furnace); CuO + CO -> Cu + CO2; I2O5 + 5CO -> I2 + 5CO2 (mine detection). CO + Cl2 -> COCl2 phosgene (light/charcoal). CO + NaOH -> HCOONa (formic anhydride). Mond: Ni + 4CO -> Ni(CO)4 (50 C, decomposes 230 C). Toxicity: carboxyhaemoglobin ~200-250x O2 affinity; 0.1% CO disables half the Hb; treatment pure O2. Uses: metallurgy reducer, fuel gas, Ni refining, methanol/phosgene synthesis."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Silent Killer With a Useful Streak",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Carbon monoxide is a neutral oxide, a strong reducing agent, and a dangerously effective ligand for haemoglobin iron.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- HCOOH —(conc. H₂SO₄, 140 °C)→ CO + H₂O\n- 2CO + O₂ → 2CO₂ (blue flame)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂\n- I₂O₅ + 5CO → I₂ + 5CO₂\n- CO + Cl₂ → COCl₂ (light/charcoal)\n- Ni + 4CO ⇌ Ni(CO)₄ (50 °C; decomposes 230 °C)\n- C + H₂O → CO + H₂ (water gas, 1000 °C)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The garage warning sign*** — a car engine in a closed garage fills the air with CO, not CO2: incomplete combustion starves the flame of oxygen, and the victim never smells anything because CO has no odour."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ CO₂ and CO are equally toxic. ✅ CO₂ is a simple asphyxiant; CO is a chemical poison that locks O₂ off haemoglobin.",
+          "❌ CO is an acidic oxide like CO₂. ✅ CO is a neutral oxide — it does not react with water, acids or bases to form salts.",
+          "❌ CO cannot be a reducing agent because carbon is not in a high state. ✅ CO's reducing power comes from rising to the stable +4 state (CO₂) — the basis of blast-furnace chemistry."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Prep: HCOOH + conc H2SO4. Blue flame = CO burning. Blast furnace: Fe2O3 + 3CO. Mond: 50 C form / 230 C decompose. Phosgene COCl2 with Cl2. Hb affinity 200x. Water gas CO+H2; producer gas CO+N2.",
+          "For toxicity, the marker wants the mechanism (carboxyhaemoglobin, affinity number) plus the treatment (pure O2 displacement) — mechanism and remedy together."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): How is carbon monoxide prepared in the laboratory? Give two of its reducing reactions.** — **Preparation:** formic acid is dehydrated by concentrated sulphuric acid at about 140 °C: **HCOOH —(conc. H₂SO₄)→ CO + H₂O**. The acid acts as a dehydrating agent, removing the elements of water from formic acid; the gas is collected over water (CO is practically insoluble). Alternatively, oxalic acid with conc. H₂SO₄ gives a CO + CO₂ mixture, the CO₂ being absorbed in NaOH. **Reducing reactions:** (1) **Fe₂O₃ + 3CO → 2Fe + 3CO₂** — the blast-furnace reduction of iron(III) oxide, where CO strips the oxide of its oxygen and is itself oxidised to CO₂; (2) **I₂O₅ + 5CO → I₂ + 5CO₂** — iodine pentoxide is reduced to iodine, the basis of detecting CO in mine air (the liberated I₂ is measured). CO also reduces CuO to copper at moderate heat.",
+          "**NEB-style (2m): Why is carbon monoxide poisonous? What is the treatment?** — CO binds to the **Fe²⁺ of haemoglobin** to form **carboxyhaemoglobin**, with an affinity **200–250 times greater than oxygen**. It therefore occupies the oxygen sites preferentially: air containing only **0.1 % CO** disables about half the blood's oxygen-carrying capacity, causing headache, unconsciousness and death by internal suffocation. The gas is odourless, so the victim gets no warning. **Treatment:** remove the victim to fresh air and administer **pure oxygen** (in severe cases hyperbaric O₂) — the high O₂ partial pressure displaces CO from haemoglobin and restores oxygen transport."
+        ]
+      }
+    ]
+  }
 }

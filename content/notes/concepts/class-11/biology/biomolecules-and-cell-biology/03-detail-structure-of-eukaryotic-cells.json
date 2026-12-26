@@ -602,85 +602,69 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Detailed organelle structure and function",
+    "centralConcept": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: membranes and walls",
-        "subtopics": [
-          {
-            "name": "Cell membrane detail",
-            "points": [
-              "Phospholipid bilayer ~7-8 nm thick; hydrophilic heads outward, hydrophobic tails inward",
-              "Integral proteins span the bilayer; peripheral proteins sit on one face",
-              "Glycoproteins and glycolipids on the outer surface form the glycocalyx used in recognition"
-            ]
-          },
-          {
-            "name": "Cell wall detail",
-            "points": [
-              "Cellulose microfibrils in a hemicellulose and pectin matrix",
-              "Primary wall is thin and extensible; secondary wall is thick and lignified",
-              "Plasmodesmata are channels through walls connecting adjacent plant cells"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "A detailed examination of the eukaryotic cell shows how each membrane-bound organelle specialises a metabolic function. The fluid-mosaic plasma membrane controls transport; mitochondria and chloroplasts convert energy (and carry their own DNA, evidence of endosymbiosis); RER makes protein while SER makes lipid; the Golgi modifies and packages; lysosomes digest; the nucleus and nucleolus control heredity; and the cytoskeleton (microfilaments, microtubules) maintains shape and drives division. The protein-secretion pathway (ribosome → RER → Golgi → vesicle → membrane) and the plant/animal cell contrast are core NEB written-answer topics.",
+          "Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and glycolipids drifting laterally like tiles in a mosaic; fluidity depends on temperature and unsaturated fatty acids. Example: cold-tolerant fish insert more unsaturated fatty acids into their membranes so the bilayer stays fluid in freezing lakes — diet as membrane engineering.",
+          "Rough vs smooth ER — rough ER is studded with ribosomes and synthesises/folds secretory and membrane proteins; smooth ER lacks ribosomes and makes lipids and steroids, detoxifies drugs (liver) and stores Ca²⁺ (muscle sarcoplasmic reticulum). Example: liver cells respond to phenobarbital by massively proliferating smooth ER — the detox machinery builds on demand.",
+          "Protein-secretion pathway — a secretory protein is made on bound ribosomes, threaded into the rough ER lumen, folded, packaged into vesicles that travel to the Golgi, modified (glycosylation), sorted, and released by exocytosis at the plasma membrane. Example: insulin travels this exact route from beta-cell ribosome to bloodstream — which is why diabetics can measure the pathway's output in blood glucose.",
+          "Each organelle has a distinct, examinable function (mitochondrion→ATP, chloroplast→photosynthesis, RER→protein, SER→lipid, Golgi→packaging, lysosome→digestion, nucleus→inheritance).",
+          "RER = rough = ribosomes = protein; SER = smooth = no ribosomes = lipid."
         ]
       },
       {
-        "topic": "Level 2 — Core: organelle by organelle",
-        "subtopics": [
-          {
-            "name": "Mitochondria and plastids",
-            "points": [
-              "Mitochondrion: outer membrane, inner membrane with cristae, intermembrane space, matrix",
-              "Chloroplast: outer and inner membrane, stroma, thylakoid membranes stacked into grana",
-              "Both contain circular DNA and 70S ribosomes — evidence of endosymbiotic origin"
-            ]
-          },
-          {
-            "name": "Endomembrane organelles",
-            "points": [
-              "Rough ER studded with ribosomes for protein synthesis; smooth ER for lipid synthesis and detoxification",
-              "Golgi: cis and trans faces, glycosylation and sorting",
-              "Lysosomes contain hydrolytic enzymes at acidic pH; peroxisomes handle hydrogen peroxide"
-            ]
-          },
-          {
-            "name": "Nucleus and chromosomes",
-            "points": [
-              "Nuclear envelope is double with pores; nucleolus makes rRNA",
-              "Chromatin is nucleosomes (DNA wound on histone octamers)",
-              "Chromosome number is species-specific and constant"
-            ]
-          },
-          {
-            "name": "Cilia and flagella",
-            "points": [
-              "9+2 microtubule arrangement: nine doublets around a central pair",
-              "Dynein motors generate sliding that produces bending",
-              "Cilia are short and numerous; flagella are long and few"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "The plasma membrane is the selectively permeable boundary of every cell.",
+          "Mitochondria are the site of aerobic respiration; chloroplasts of photosynthesis."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: functional integration",
-        "subtopics": [
-          {
-            "name": "Compartment logic",
-            "points": [
-              "Each organelle maintains a distinct internal pH and enzyme set",
-              "Lysosomal enzymes work at ~pH 5, protecting the cytosol at pH ~7.2",
-              "Membrane identity is set by lipid composition and surface protein markers"
-            ]
-          },
-          {
-            "name": "Cell inclusions",
-            "points": [
-              "Non-living accumulations: starch grains, oil droplets, pigment granules, crystals",
-              "Glycogen granules in liver and muscle",
-              "Inclusions are storage or waste, not organelles"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+          "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis",
+          "Mitochondrial respiration: glycolysis → Krebs → ETS → ~34 ATP",
+          "9+2 axoneme (cilia/flagella); 9+0 centriole"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Secretory protein pathway: ribosome (free) → RER → Golgi → transport vesicle → plasma membrane (exocytosis).",
+          "Mitochondrial respiration: glucose → pyruvate (cytoplasm) → Krebs (matrix) → ETS (cristae) → ATP.",
+          "Chloroplast photosynthesis: light reactions in grana → ATP + NADPH; Calvin cycle in stroma → glucose.",
+          "Lysosome autophagy: damaged mitochondrion → autophagosome → lysosomal digestion → recycled."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "RER makes PROTEIN; SER makes LIPID. A cell secreting lots of protein has abundant RER + Golgi (e.g., pancreatic acinar cell).",
+          "The Golgi does NOT synthesise proteins; it MODIFIES, SORTS, and PACKAGES what the RER made.",
+          "Mitochondria and chloroplasts have their OWN DNA + 70S ribosomes — the key endosymbiosis evidence.",
+          "Lysosomes are animal-cell organelles; plants use the large vacuole for hydrolytic digestion."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "RER = rough = protein; SER = smooth = lipid.",
+          "Mito + Chloro = own DNA + 70S ribosomes = endosymbiosis.",
+          "Golgi = G-O-L-G-I = packages + SECREtes.",
+          "Draw a fully labelled plant cell (all organelles + wall).",
+          "Differentiate RER and SER: RER carries ribosomes and synthesises/sequesters proteins (pancreatic enzyme cells are packed with RER); SER lacks ribosomes and makes lipids and steroids (Leydig cells rich in SER)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Why are mitochondria and chloroplasts called semi-autonomous organelles?",
+          "Differentiate RER and SER (4 points)."
         ]
       }
     ]
@@ -743,6 +727,367 @@
       "caption": "Endoplasmic reticulum structure",
       "imageUrl": null,
       "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions  diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+        "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Each organelle has a distinct, examinable function (mitochondrion→ATP, chloroplast→photosynthesis, RER→protein, SER→lipid, Golgi→packaging, lysosome→digestion, nucleus→inheritance).",
+        "RER = rough = ribosomes = protein; SER = smooth = no ribosomes = lipid.",
+        "Mitochondria + chloroplast: own DNA, 70S ribosomes, double membrane, binary fission (endosymbiosis).",
+        "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+        "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water",
+      "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells"
+    ],
+    "leadsTo": [
+      "Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (), \"Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions\" is a structure & morphology topic. It builds on: Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water; Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells. It prepares the learner for: Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances.",
+    "coreConcept": "Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and glycolipids drifting laterally like tiles in a mosaic; fluidity depends on temperature and unsaturated fatty acids. Example: cold-tolerant fish insert more unsaturated fatty acids into their membranes so the bilayer stays fluid in freezing lakes — diet as membrane engineering.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water and Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and glycolipids drifting laterally like tiles in a mosaic; fluidity depends on temperature and unsaturated fatty acids. Example: cold-tolerant fish insert more unsaturated fatty acids into their membranes so the bilayer stays fluid in freezing lakes — diet as membrane engineering."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Each organelle has a distinct, examinable function (mitochondrion→ATP, chloroplast→photosynthesis, RER→protein, SER→lipid, Golgi→packaging, lysosome→digestion, nucleus→inheritance). · RER = rough = ribosomes = protein; SER = smooth = no ribosomes = lipid. · Mitochondria + chloroplast: own DNA, 70S ribosomes, double membrane, binary fission (endosymbiosis). · Protein-secretion pathway: ribosome → RER → Golgi → vesicle → membrane."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx · Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis · Mitochondrial respiration: glycolysis → Krebs → ETS → ~34 ATP · 9+2 axoneme (cilia/flagella); 9+0 centriole"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "DETAILED ORGANELLE ANALYSIS (plant + animal cell)."
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Secretory protein pathway: ribosome (free) → RER → Golgi → transport vesicle → plasma membrane (exocytosis). · Mitochondrial respiration: glucose → pyruvate (cytoplasm) → Krebs (matrix) → ETS (cristae) → ATP. · Chloroplast photosynthesis: light reactions in grana → ATP + NADPH; Calvin cycle in stroma → glucose."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw a fully labelled plant cell (all organelles + wall). · Differentiate RER and SER: RER carries ribosomes and synthesises/sequesters proteins (pancreatic enzyme cells are packed with RER); SER lacks ribosomes and makes lipids and steroids (Leydig cells rich in SER). · Explain the endosymbiotic theory with 4 evidence lines."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+      "Read the core definition: Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and gl…",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…",
+        "Ro…"
+      ],
+      "mechanism": [],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "Mi…",
+        "9+2…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "M…",
+        "Ch…",
+        "Lys…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Mi…",
+        "Lys…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "De…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Ex…",
+        "Tra…"
+      ]
+    },
+    "summary": "A detailed examination of the eukaryotic cell shows how each membrane-bound organelle specialises a metabolic function. The fluid-mosaic plasma membrane controls transport; mitochondria and chloroplasts convert energy (and carry their own DNA, evidence of endosymbiosis); RER makes protein while SER makes lipid; the Golgi modifies and packages; lysosomes digest; the nucleus and nucleolus control heredity; and the cytoskeleton (microfilaments, microtubules) maintains shape and drives division. The protein-secretion pathway (ribosome → RER → Golgi → vesicle → membrane) and the plant/animal cell contrast are core NEB written-answer topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Why are mitochondria and chloroplasts called semi-autonomous organelles?",
+      "Differentiate RER and SER (4 points).",
+      "Describe the protein-secretion pathway in a cell.",
+      "Explain the endosymbiotic theory with evidence.",
+      "State the role of the nucleolus."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Each organelle has a distinct, examinable function (mitochondrion→ATP, chloroplast→photosynthesis, RER→protein, SER→lipid, Golgi→packaging, lysosome→digestion, nucleus→inheritance).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "RER = rough = ribosomes = protein; SER = smooth = no ribosomes = lipid.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Mitochondria + chloroplast: own DNA, 70S ribosomes, double membrane, binary fission (endosymbiosis).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Protein-secretion pathway: ribosome → RER → Golgi → vesicle → membrane.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "RER makes PROTEIN; SER makes LIPID. A cell secreting lots of protein has abundant RER + Golgi (e.g., pancreatic acinar cell)."
+        ],
+        [
+          "Common error",
+          "The Golgi does NOT synthesise proteins; it MODIFIES, SORTS, and PACKAGES what the RER made."
+        ],
+        [
+          "Mitochondria and chloroplasts have their OWN DNA + 70S ribosomes",
+          "the key endosymbiosis evidence."
+        ],
+        [
+          "Common error",
+          "Lysosomes are animal-cell organelles; plants use the large vacuole for hydrolytic digestion."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Mitochondrial respiration: glycolysis → Krebs → ETS → ~34 ATP",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "RER = rough = protein; SER = smooth = lipid.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Mito + Chloro = own DNA + 70S ribosomes = endosymbiosis.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Golgi = G-O-L-G-I = packages + SECREtes.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which organelle is the site of the Krebs cycle?",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The endosymbiotic theory is supported by the fact that mitochondria and chloroplasts have:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "A cell that secretes large amounts of protein will have abundant:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The 9+0 microtubule arrangement is found in:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions  diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+        "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Each organelle has a distinct, examinable function (mitochondrion→ATP, chloroplast→photosynthesis, RER→protein, SER→lipid, Golgi→packaging, lysosome→digestion, nucleus→inheritance).",
+        "RER = rough = ribosomes = protein; SER = smooth = no ribosomes = lipid.",
+        "Mitochondria + chloroplast: own DNA, 70S ribosomes, double membrane, binary fission (endosymbiosis).",
+        "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+        "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

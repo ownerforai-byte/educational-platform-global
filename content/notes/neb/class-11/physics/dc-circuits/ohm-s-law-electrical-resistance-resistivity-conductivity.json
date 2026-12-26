@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "dc-circuits",
@@ -289,6 +289,375 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Ohm's law; electrical resistance; resistivity; conductivity\" is a law & principle topic. It builds on: Electric currents; drift velocity and its relation with current. It prepares the learner for: Current-voltage relations; ohmic and non-ohmic resistance; Resistances in series and parallel. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Stretching a wire to n times its length multiplies R by n² — both l and A change.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Electric currents; drift velocity and its relation with current before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Stretching a wire to n times its length multiplies R by n² — both l and A change."
+      },
+      {
+        "stage": "Key principles",
+        "content": "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass. · Stretching a wire to n times its length multiplies R by n² — both l and A change."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R · Ohm's Law Validity: Ohm's law ($V = IR$) applies strictly to ohmic conductors at constant temperature. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal conditions). · Resistivity vs. Resistance: Resistivity ($\\rho$) is an intensive material property (independent of geometry), while resistance ($R = \\rho L/A$) is an extensive property depending on the conductor's length and cross-section. Temperature changes affect $\\rho$, which in turn changes $R$. · Conductivity Definition: Conductivity ($\\sigma = 1/\\rho$) is the proportionality constant in the microscopic Ohm's law $\\vec{J} = \\sigma \\vec{E}$, where $\\vec{J}$ is current density and $\\vec{E}$ is the electric field. This form is valid for homogeneous, isotropic materials."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Law of the Linear Circuit → 2. Fundamental Concepts → Deep dive: resistance is geometry plus material → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Ohm's Law Validity: Ohm's law ($V = IR$) applies strictly to ohmic conductors at constant temperature. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal conditions). · Resistivity vs. Resistance: Resistivity ($\\rho$) is an intensive material property (independent of geometry), while resistance ($R = \\rho L/A$) is an extensive property depending on the conductor's length and cross-section. Temperature changes affect $\\rho$, which in turn changes $R$. · Conductivity Definition: Conductivity ($\\sigma = 1/\\rho$) is the proportionality constant in the microscopic Ohm's law $\\vec{J} = \\sigma \\vec{E}$, where $\\vec{J}$ is current density and $\\vec{E}$ is the electric field. This form is valid for homogeneous, isotropic materials."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Copper wiring — ρ ≈ 1.7×10⁻⁸ Ω·m: low resistivity makes it the standard conductor. · Why are transmission cables thick?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the temperature condition — it carries a mark. · \"R' = R × (l'/l) × (A/A') — handle stretch problems factor by factor.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electric currents; drift velocity and its relation with current",
+      "Read the core definition: Stretching a wire to n times its length multiplies R by n² — both l and A change.",
+      "Study 1. Topic Introduction — The Law of the Linear Circuit",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: resistance is geometry plus material",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Law of the Linear Circuit",
+        "2. Fundamental Concepts",
+        "Deep dive: resistance is geometry plus material",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**C…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Ohm's law**: at constant temperature, V ∝ I in a metallic conductor, or V = IR with R the **resistance** (ohm). Resistance grows with length and shrinks with area: $R = \\rho l/A$, where **resistivity** ρ (Ω·m) is a material property (copper 1.7×10⁻⁸) and **conductivity** σ = 1/ρ its inverse. Temperature raises metals' resistance and lowers semiconductors'. Stretching a wire to double its length halves its area — resistance quadruples. The law's limits (non-ohmic devices, heating filaments) matter as much as its statement."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 20,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 20,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Electric currents; drift velocity and its relation with current"
+    ],
+    "leadsTo": [
+      "Current-voltage relations; ohmic and non-ohmic resistance",
+      "Resistances in series and parallel",
+      "Potential divider"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Numerical (2m): A wire of R = 4 Ω is stretched to twice its length. Find the new resistance.** — R' = 4 × 2² = 16 Ω.",
+      "***Copper wiring*** — ρ ≈ 1.7×10⁻⁸ Ω·m: low resistivity makes it the standard conductor.",
+      "Explain: V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Ohm's law; electrical resistance; resistivity; conductivity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Ohm's law; electrical resistance; resistivity; conductivity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Stretching a wire to n times its length multiplies R by n² — both l and A change.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Ohm's law is conditional",
+          "constant temperature — a glowing filament defies it."
+        ],
+        [
+          "Common error",
+          "Resistivity belongs to the material; resistance to the object."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ohm's Law Validity: Ohm's law ($V = IR$) applies strictly to ohmic conductors at constant temperature. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Resistivity vs. Resistance: Resistivity ($\\rho$) is an intensive material property (independent of geometry), while resistance ($R = \\rho L/A$) is an extensive property depending on the conductor's length and cross-secti…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Conductivity Definition: Conductivity ($\\sigma = 1/\\rho$) is the proportionality constant in the microscopic Ohm's law $\\vec{J} = \\sigma \\vec{E}$, where $\\vec{J}$ is current density and $\\vec{E}$ is the electric field. T…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"R' = R × (l'/l) × (A/A') — handle stretch problems factor by factor.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Ohm's law states:",
+          "A",
+          "Conditional proportionality."
+        ],
+        [
+          "Q2",
+          "The unit of resistance is:",
+          "B",
+          "V/A."
+        ],
+        [
+          "Q3",
+          "Resistivity depends on:",
+          "C",
+          "Material property."
+        ],
+        [
+          "Q4",
+          "R = ρl/A: doubling the area at fixed length gives:",
+          "B",
+          "Inverse area."
+        ],
+        [
+          "Q5",
+          "Conductivity σ equals:",
+          "A",
+          "Inverse resistivity."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Ohm's law; electrical resistance; resistivity; conductivity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Ohm's law; electrical resistance; resistivity; conductivity DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric currents; drift velocity and its relation with current",
+        "Ohm's law; electrical resistance; resistivity; conductivity",
+        "1. Topic Introduction — The Law of the Linear Circuit",
+        "2. Fundamental Concepts",
+        "Deep dive: resistance is geometry plus material",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Ohm's law; electrical resistance; resistivity; conductivity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Ohm's law; electrical resistance; resistivity; conductivity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass.",
+        "- V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Ohm's law; electrical resistance; resistivity; conductivity",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Ohm's law**: at constant temperature, V ∝ I in a metallic conductor, or V = IR with R the **resistance** (ohm). Resistance grows with length and shrinks with area: $R = \\rho l/A$, where **resistivity** ρ (Ω·m) is a material property (copper 1.7×10⁻⁸) and **conductivity** σ = 1/ρ its inverse. Temperature raises metals' resistance and lowers semiconductors'. Stretching a wire to double its length halves its area — resistance quadruples. The law's limits (non-ohmic devices, heating filaments) matter as much as its statement.",
+          "**Stretching a wire to n times its length multiplies R by n²** — both l and A change.",
+          "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Law of the Linear Circuit",
+          "2. Fundamental Concepts",
+          "Deep dive: resistance is geometry plus material",
+          "3. Conceptual Relationships",
+          "\"The current through a metallic conductor is proportional to the potential difference across it, provided physical conditions remain constant.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R",
+          "**Ohm's Law Validity:** Ohm's law ($V = IR$) applies strictly to ohmic conductors at *constant temperature*. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal conditions).",
+          "**Resistivity vs. Resistance:** Resistivity ($\\rho$) is an *intensive* material property (independent of geometry), while resistance ($R = \\rho L/A$) is an *extensive* property depending on the conductor's length and cross-section. Temperature changes affect $\\rho$, which in turn changes $R$.",
+          "**Conductivity Definition:** Conductivity ($\\sigma = 1/\\rho$) is the proportionality constant in the microscopic Ohm's law $\\vec{J} = \\sigma \\vec{E}$, where $\\vec{J}$ is current density and $\\vec{E}$ is the electric field. This form is valid for homogeneous, isotropic materials."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Copper wiring*** — ρ ≈ 1.7×10⁻⁸ Ω·m: low resistivity makes it the standard conductor."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Ohm's law is conditional:** constant temperature — a glowing filament defies it.",
+          "**Resistivity belongs to the material; resistance to the object.**"
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"R' = R × (l'/l) × (A/A') — handle stretch problems factor by factor.\"",
+          "State the temperature condition — it carries a mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (2m): A wire of R = 4 Ω is stretched to twice its length. Find the new resistance.** — R' = 4 × 2² = 16 Ω."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Ohm's law states:",
     "saq": "5-mark SAQ: **Ohm's law**: at constant temperature, V ∝ I in a metallic conductor, or V = IR with R the **resistance** (ohm). Resistance grows with length and shrinks with area: $R = \\rho l/A$, where **resistivity** ρ (Ω·m) is a material property (copper 1.7×10⁻⁸) and **conductivity** σ = 1/ρ its inverse. Temperature raises metals' resistance and lowers semiconductors'. Stretching a wire to double its length halves its area — resistance quadruples. The law's limits (non-ohmic devices, heating filaments) matter as much as its statement. Use - V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R. Write five distinct 1-mark elements.",
@@ -306,6 +675,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/dc-circuits/02-ohm-s-law-electrical-resistance-resistivity-conductivity.json"
     ]

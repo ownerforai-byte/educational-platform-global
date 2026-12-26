@@ -195,5 +195,385 @@
   ],
   "importantTasks": [
     "Write the two products for HBr + but-1-ene with and without peroxide."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne",
+        "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only",
+        "1. Topic Introduction — The π Bond Under Attack",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Alkene chemistry = electrophilic addition. HX: Markovnikov's rule — negative part (X-) goes to the carbon with FEWER H; via the more stable carbocation; CH3CH=CH2 + HBr -> CH3CHBrCH3 (2-bromopropane). Peroxide effect (Kharasch): with peroxides, HBr ONLY adds anti-Markovnikov by free-radical mechanism -> CH3CH2CH2Br (1-bromopropane); HF/HCl/HI do not show it. Hydration: CH2=CH2 + H2O (conc H2SO4) -> CH3CH2OH; H2SO4 addition -> CH3CH2OSO3H -> hydrolysis -> ethanol. Ozonolysis: O3 at ~195K -> ozonide; Zn/H2O cleavage -> carbonyls; CH2=CH2 -> 2HCHO; but-2-ene -> 2CH3CHO; locates the double bond.",
+        "- CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Markovnikov)\n- CH₃–CH=CH₂ + HBr (ROOR) → CH₃–CH₂–CH₂Br\n- CH₂=CH₂ + H₂O (H₂SO₄) → CH₃CH₂OH\n- CH₂=CH₂ + O₃ → ozonide → 2 HCHO (Zn/H₂O); CH₃CH=CHCH₃ → 2 CH₃CHO"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "hydrocarbons",
+    "syllabusIndex": 62,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Saturated hydrocarbons (Alkanes): preparation from haloalkanes (reduction and Wurtz reaction), decarboxylation, catalytic hydrogenation of alkene and alkyne",
+      "Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane",
+      "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne"
+    ],
+    "leadsTo": [
+      "Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only",
+      "Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2)",
+      "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Hydrocarbons",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 62,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Hydrocarbons), \"Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only\" is a process & mechanism topic. It builds on: Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane; Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne. It prepares the learner for: Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only; Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Whoever forms the stabler intermediate wins: Markovnikov is carbocation stability in disguise, and the peroxide effect is radical stability pulling the other way.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane and Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Whoever forms the stabler intermediate wins: Markovnikov is carbocation stability in disguise, and the peroxide effect is radical stability pulling the other way."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Alkene chemistry = electrophilic addition. HX: Markovnikov's rule — negative part (X-) goes to the carbon with FEWER H; via the more stable carbocation; CH3CH=CH2 + HBr -> CH3CHBrCH3 (2-bromopropane). Peroxide effect (Kharasch): with peroxides, HBr ONLY adds anti-Markovnikov by free-radical mechanism -> CH3CH2CH2Br (1-bromopropane); HF/HCl/HI do not show it. Hydration: CH2=CH2 + H2O (conc H2SO4) -> CH3CH2OH; H2SO4 addition -> CH3CH2OSO3H -> hydrolysis -> ethanol. Ozonolysis: O3 at ~195K -> ozonide; Zn/H2O cleavage -> carbonyls; CH2=CH2 -> 2HCHO; but-2-ene -> 2CH3CHO; locates the double bond. · Whoever forms the stabler intermediate wins: Markovnikov is carbocation stability in disguise, and the peroxide effect is radical stability pulling the other way."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Markovnikov)\n- CH₃–CH=CH₂ + HBr (ROOR) → CH₃–CH₂–CH₂Br\n- CH₂=CH₂ + H₂O (H₂SO₄) → CH₃CH₂OH\n- CH₂=CH₂ + O₃ → ozonide → 2 HCHO (Zn/H₂O); CH₃CH=CHCH₃ → 2 CH₃CHO"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The π Bond Under Attack → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: chemical properties of alkenes: addition reaction with hx, markovnikov's addition, peroxide effect, h2so4 only (within Hydrocarbons). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "HBr's private quirk — of the four hydrogen halides only HBr flips in peroxides: Cl· adds too fast to be selective, I· too weak to sustain the chain — bond energetics police the exception. · State Markovnikov's rule and apply it to HBr + propene. · Explain the peroxide effect and why it is limited to HBr."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For Markovnikov questions, state the rule in the \"negative part\" form AND justify via the 2° carbocation — both sentences carry marks. · Markovnikov: X to H-poor C (2-bromopropane). Peroxide + HBr: reverse (1-bromopropane). Ozonolysis: terminal C → HCHO; symmetrical internal → 2 same carbonyls. Hydration: H2SO4 then water → alcohol."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne",
+      "Read the core definition: Whoever forms the stabler intermediate wins: Markovnikov is carbocation stability in disguise, and the peroxide effect is radical stability…",
+      "Study 1. Topic Introduction — The π Bond Under Attack",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "W…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The π Bond Under Attack",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "S…",
+        "Ex…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "M…"
+      ]
+    },
+    "summary": "The alkene π bond invites electrophiles. **HX adds by Markovnikov's rule** — the negative part lands on the carbon with **fewer hydrogens**, because H⁺ first creates the **more stable carbocation** (propene + HBr → **2-bromopropane**). In **peroxides, HBr alone reverses** (Kharasch): a **free-radical** chain puts Br on the H-rich carbon → **1-bromopropane** — a quirk HCl, HBr's neighbours, cannot copy for bond-energetic reasons. **Hydration** with H₂SO₄/H₂O gives alcohols (ethene → ethanol, via ethyl hydrogen sulphate); direct H₂SO₄ addition forms the sulphate ester first. **Ozonolysis** — O₃ at ~195 K to the ozonide, then **Zn/H₂O** — cuts the C=C into carbonyls: ethene → **2 HCHO**, but-2-ene → **2 CH₃CHO**; read the fragments backwards and the double bond's position reappears."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): State Markovnikov's rule and apply it to the addition of HBr to propene. (3m)** — **Markovnikov's rule:** when an unsymmetrical reagent such as HX adds to an unsymmetrical alkene, the **negative part of the reagent attaches to the doubly-bonded carbon that carries fewer hydrogen atoms** (and H⁺ to the carbon with more hydrogens). The rule works because the first step is **electrophilic**: H⁺ adds to give a **carbocation**, and the pathway through the **more stable carbocation** (3° > 2° > 1°) dominates. **Application:** in **propene (CH₃–CH=CH₂)**, C1 carries two H and C2 one H. H⁺ therefore adds to **C1**, placing the positive charge on **C2 as a secondary carbocation** (a primary cation at C1 would be far less stable); Br⁻ then attacks C2: **CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃**, i.e. **2-bromopropane** is the major product — not 1-bromopropane.",
+      "**NEB 2024 (verified PYQ): What happens when ethene undergoes ozonolysis? Write the products. (3m)** — Ethene first adds **ozone** across the double bond at low temperature (**~195 K**) to form a cyclic **ozonide**. On **reductive work-up with zinc and water**, the ozonide cleaves at the C=C bond to give carbonyl compounds: **CH₂=CH₂ + O₃ → ozonide —(Zn/H₂O)→ 2 HCHO**. Since both alkene carbons in ethene bear two hydrogens, **both fragments are formaldehyde (methanal)** — two moles per mole of ethene. Ozonolysis always cuts the double bond entirely and delivers a carbonyl at each former alkene carbon; terminal =CH₂ groups always yield HCHO, which is how chemists locate an unknown double bond.",
+      "**NEB 2022 (verified PYQ): What happens when but-2-ene is treated with ozone followed by zinc and water? Give the equations involved and identify the products. (3m)** — **Step 1 — ozonide formation:** but-2-ene adds ozone at low temperature (~195 K) to give **but-2-ene ozonide**, a five-membered cyclic peroxide in which the two carbons of the old double bond are bridged by the three oxygens: **CH₃–CH=CH–CH₃ + O₃ → ozonide**. **Step 2 — reductive cleavage:** treatment with **zinc dust and water** decomposes the ozonide, each former alkene carbon becoming a carbonyl: **ozonide —(Zn/H₂O)→ 2 CH₃CHO**. The products are **two molecules of ethanal (acetaldehyde)** — but-2-ene is symmetrical, so both halves are identical. Had the alkene been unsymmetrical, the two different carbonyl fragments would have revealed exactly where the original double bond sat.",
+      "***HBr's private quirk*** — of the four hydrogen halides only HBr flips in peroxides: Cl· adds too fast to be selective, I· too weak to sustain the chain — bond energetics police the exception.",
+      "Explain: Alkene chemistry = electrophilic addition. HX: Markovnikov's rule — negative part (X-) goes to the carbon with FEWER H; via the more stable carbocation; CH3CH=CH2 + HBr -> CH3CHBrCH3 (2-bromopropane). Peroxide effect (Kharasch): with peroxides, HBr ONLY adds anti-Markovnikov by free-radical mechanism -> CH3CH2CH2Br (1-bromopropane); HF/HCl/HI do not show it. Hydration: CH2=CH2 + H2O (conc H2SO4) -> CH3CH2OH; H2SO4 addition -> CH3CH2OSO3H -> hydrolysis -> ethanol. Ozonolysis: O3 at ~195K -> ozonide; Zn/H2O cleavage -> carbonyls; CH2=CH2 -> 2HCHO; but-2-ene -> 2CH3CHO; locates the double bond."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Alkene chemistry = electrophilic addition. HX: Markovnikov's rule — negative part (X-) goes to the carbon with FEWER H; via the more stable carbocation; CH3CH=CH2 + HBr -> CH3CHBrCH3 (2-bromopropane). Peroxide effect (Kh…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Markovnikov)\n- CH₃–CH=CH₂ + HBr (ROOR) → CH₃–CH₂–CH₂Br\n- CH₂=CH₂ + H₂O (H₂SO₄) → CH₃CH₂OH\n- CH₂=CH₂ + O₃ → ozonide → 2 HCHO (Zn/H₂O); CH₃CH=CHCH₃ → 2 CH₃CHO",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Whoever forms the stabler intermediate wins: Markovnikov is carbocation stability in disguise, and the peroxide effect is radical stability pulling the other way.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Markovnikov's rule puts H on the carbon with fewer hydrogens. ✅ The negative part (Br⁻) goes to the H-poorer carbon; H⁺ goes to the H-richer one",
+          "backwards is the classic error."
+        ],
+        [
+          "❌ Peroxide effect changes the product by changing the rule. ✅ It changes the mechanism",
+          "radical chain instead of carbocation — so the anti-Markovnikov product forms."
+        ],
+        [
+          "❌ Markovnikov addition is irrelevant to water addition. ✅ It applies equally",
+          "propene + H₂O (H₂SO₄) gives propan-2-ol, not propan-1-ol."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Markovnikov)\n- CH₃–CH=CH₂ + HBr (ROOR) → CH₃–CH₂–CH₂Br\n- CH₂=CH₂ + H₂O (H₂SO₄) → CH₃CH₂OH\n- CH₂=CH₂ + O₃ → ozonide → 2 HCHO (Zn/H₂O); CH₃CH=CHCH₃ → 2 CH₃CHO",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Markovnikov: X to H-poor C (2-bromopropane). Peroxide + HBr: reverse (1-bromopropane). Ozonolysis: terminal C → HCHO; symmetrical internal → 2 same carbonyls. Hydration: H2SO4 then water → alcohol.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Propene + HBr (no peroxide) gives mainly:",
+          "B",
+          "Secondary carbocation."
+        ],
+        [
+          "Q2",
+          "The peroxide effect is called:",
+          "B",
+          "Named effect."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Unsaturated hydrocarbons (Alkenes): preparation by dehydration of alcohol, dehydrohalogenation, catalytic hydrogenation of alkyne",
+        "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only",
+        "1. Topic Introduction — The π Bond Under Attack",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Alkene chemistry = electrophilic addition. HX: Markovnikov's rule — negative part (X-) goes to the carbon with FEWER H; via the more stable carbocation; CH3CH=CH2 + HBr -> CH3CHBrCH3 (2-bromopropane). Peroxide effect (Kharasch): with peroxides, HBr ONLY adds anti-Markovnikov by free-radical mechanism -> CH3CH2CH2Br (1-bromopropane); HF/HCl/HI do not show it. Hydration: CH2=CH2 + H2O (conc H2SO4) -> CH3CH2OH; H2SO4 addition -> CH3CH2OSO3H -> hydrolysis -> ethanol. Ozonolysis: O3 at ~195K -> ozonide; Zn/H2O cleavage -> carbonyls; CH2=CH2 -> 2HCHO; but-2-ene -> 2CH3CHO; locates the double bond.",
+        "- CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Markovnikov)\n- CH₃–CH=CH₂ + HBr (ROOR) → CH₃–CH₂–CH₂Br\n- CH₂=CH₂ + H₂O (H₂SO₄) → CH₃CH₂OH\n- CH₂=CH₂ + O₃ → ozonide → 2 HCHO (Zn/H₂O); CH₃CH=CHCH₃ → 2 CH₃CHO"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Chemical properties of alkenes: addition reaction with HX (Markovnikov's addition and peroxide effect), H2O, O3, H2SO4 only",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The alkene π bond invites electrophiles. **HX adds by Markovnikov's rule** — the negative part lands on the carbon with **fewer hydrogens**, because H⁺ first creates the **more stable carbocation** (propene + HBr → **2-bromopropane**). In **peroxides, HBr alone reverses** (Kharasch): a **free-radical** chain puts Br on the H-rich carbon → **1-bromopropane** — a quirk HCl, HBr's neighbours, cannot copy for bond-energetic reasons. **Hydration** with H₂SO₄/H₂O gives alcohols (ethene → ethanol, via ethyl hydrogen sulphate); direct H₂SO₄ addition forms the sulphate ester first. **Ozonolysis** — O₃ at ~195 K to the ozonide, then **Zn/H₂O** — cuts the C=C into carbonyls: ethene → **2 HCHO**, but-2-ene → **2 CH₃CHO**; read the fragments backwards and the double bond's position reappears.",
+          "Whoever forms the stabler intermediate wins: Markovnikov is carbocation stability in disguise, and the peroxide effect is radical stability pulling the other way.",
+          "Alkene chemistry = electrophilic addition. HX: Markovnikov's rule — negative part (X-) goes to the carbon with FEWER H; via the more stable carbocation; CH3CH=CH2 + HBr -> CH3CHBrCH3 (2-bromopropane). Peroxide effect (Kharasch): with peroxides, HBr ONLY adds anti-Markovnikov by free-radical mechanism -> CH3CH2CH2Br (1-bromopropane); HF/HCl/HI do not show it. Hydration: CH2=CH2 + H2O (conc H2SO4) -> CH3CH2OH; H2SO4 addition -> CH3CH2OSO3H -> hydrolysis -> ethanol. Ozonolysis: O3 at ~195K -> ozonide; Zn/H2O cleavage -> carbonyls; CH2=CH2 -> 2HCHO; but-2-ene -> 2CH3CHO; locates the double bond."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The π Bond Under Attack",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Markovnikov's rule: the negative part of the addendum attaches to the alkene carbon bearing fewer hydrogens; peroxides reverse this for HBr via a radical mechanism.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃ (Markovnikov)\n- CH₃–CH=CH₂ + HBr (ROOR) → CH₃–CH₂–CH₂Br\n- CH₂=CH₂ + H₂O (H₂SO₄) → CH₃CH₂OH\n- CH₂=CH₂ + O₃ → ozonide → 2 HCHO (Zn/H₂O); CH₃CH=CHCH₃ → 2 CH₃CHO"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***HBr's private quirk*** — of the four hydrogen halides only HBr flips in peroxides: Cl· adds too fast to be selective, I· too weak to sustain the chain — bond energetics police the exception."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Markovnikov's rule puts H on the carbon with fewer hydrogens. ✅ The negative part (Br⁻) goes to the H-poorer carbon; H⁺ goes to the H-richer one — backwards is the classic error.",
+          "❌ Peroxide effect changes the product by changing the rule. ✅ It changes the mechanism — radical chain instead of carbocation — so the anti-Markovnikov product forms.",
+          "❌ Markovnikov addition is irrelevant to water addition. ✅ It applies equally: propene + H₂O (H₂SO₄) gives propan-2-ol, not propan-1-ol."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Markovnikov: X to H-poor C (2-bromopropane). Peroxide + HBr: reverse (1-bromopropane). Ozonolysis: terminal C → HCHO; symmetrical internal → 2 same carbonyls. Hydration: H2SO4 then water → alcohol.",
+          "For Markovnikov questions, state the rule in the \"negative part\" form AND justify via the 2° carbocation — both sentences carry marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): State Markovnikov's rule and apply it to the addition of HBr to propene. (3m)** — **Markovnikov's rule:** when an unsymmetrical reagent such as HX adds to an unsymmetrical alkene, the **negative part of the reagent attaches to the doubly-bonded carbon that carries fewer hydrogen atoms** (and H⁺ to the carbon with more hydrogens). The rule works because the first step is **electrophilic**: H⁺ adds to give a **carbocation**, and the pathway through the **more stable carbocation** (3° > 2° > 1°) dominates. **Application:** in **propene (CH₃–CH=CH₂)**, C1 carries two H and C2 one H. H⁺ therefore adds to **C1**, placing the positive charge on **C2 as a secondary carbocation** (a primary cation at C1 would be far less stable); Br⁻ then attacks C2: **CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃**, i.e. **2-bromopropane** is the major product — not 1-bromopropane.",
+          "**NEB 2024 (verified PYQ): What happens when ethene undergoes ozonolysis? Write the products. (3m)** — Ethene first adds **ozone** across the double bond at low temperature (**~195 K**) to form a cyclic **ozonide**. On **reductive work-up with zinc and water**, the ozonide cleaves at the C=C bond to give carbonyl compounds: **CH₂=CH₂ + O₃ → ozonide —(Zn/H₂O)→ 2 HCHO**. Since both alkene carbons in ethene bear two hydrogens, **both fragments are formaldehyde (methanal)** — two moles per mole of ethene. Ozonolysis always cuts the double bond entirely and delivers a carbonyl at each former alkene carbon; terminal =CH₂ groups always yield HCHO, which is how chemists locate an unknown double bond."
+        ]
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "mathematics",
   "unitId": "calculus",
@@ -479,6 +479,543 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"The definite integral as an area under a curve\" is a quantitative concept topic. It builds on: Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection; Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection and Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Definite integral: Riemann sum Sigma f(x_i) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral b a = - integral a b), zero width, domination, m(b-a) <= integral <= M(b-a). FTC Part 1: F(x) = integral a to x f(t) dt has F' = f. FTC Part 2 (evaluation): integral a to b f = F(b) - F(a), any anti-derivative, constant cancels. Workflow: anti-derivative, then upper minus lower. No +C in definite integrals. Sine over full period = 0 (signed cancellation). · The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ)Δxᵢ = F(b) − F(a) · additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ · ∫₀¹ x² dx = 1/3; ∫₀^π sin x dx = 2"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Area Becomes a Limit → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The cancelling lobes - sine over a full period integrates to 0: the hump above the axis and the trough below cancel - signed area in action. · Evaluate ∫₀¹ x² dx. · Compute ∫₀^π sin x dx and interpret as signed area."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write the bracket evaluation [F(x)] with limits shown - the substitution display is the expected working for FTC Part 2. · Anti-derivative, then F(b) - F(a). No +C. Watch limit order (reversal flips sign). Signed area: negative integrands subtract."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+      "Read the core definition: The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only o…",
+      "Study 1. Topic Introduction — Area Becomes a Limit",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Area Becomes a Limit",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "a…",
+        "∫₀…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Co…",
+        "Sho…"
+      ],
+      "commonErrors": [
+        "…",
+        "x…",
+        "x…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "The **definite integral** converts area into analysis: partition, erect rectangles, sum — and the **Riemann sum** Σf(xᵢ*)Δxᵢ, refined without end, *defines* ∫ₐᵇ f dx. The integral measures **signed** area (above +, below −): ∫₀^π sin x = 2 (the hump), while the full period gives 0 (cancelling lobes). Its **properties** — linearity, additivity, reversal (∫ᵇₐ = −∫ₐᵇ), domination, the m(b−a)–M(b−a) bounds — all flow from sum arithmetic. The **Fundamental Theorem of Calculus** is the bridge: Part 1 makes the accumulation function ∫ₐˣ f(t)dt an anti-derivative (F′ = f); **Part 2** evaluates — ∫ₐᵇ f dx = F(b) − F(a) for any anti-derivative, the constant cancelling by subtraction. Workflow: anti-derivative, bracket, upper minus lower (NEB 2022: ∫₀¹x²dx = 1/3 — Archimedes' one-third of the square). No +C, mind the limit order, read the sign: area made algebraic."
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 7,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 7,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+      "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2022 (verified PYQ): Evaluate ∫₀¹ x² dx. (2m)** — **Anti-derivative:** F(x) = x³/3 (power rule reversed). **FTC Part 2 (evaluation theorem):** ∫₀¹ x²dx = [x³/3]₀¹ = F(1) − F(0) = **1/3 − 0 = 1/3**. **No +C:** any constant in F cancels in the subtraction — definite integrals are numbers, not families. **Geometric reading:** the region under y = x² from 0 to 1 fills exactly one-third of the unit square — the fact Archimedes established by exhaustion two millennia before limits had a name.",
+      "**NEB-style (3m): Compute ∫₀^π sin x dx and interpret the result as signed area.** — **Anti-derivative:** ∫sin x dx = −cos x. **Evaluate:** ∫₀^π sin x dx = [−cos x]₀^π = (−cos π) − (−cos 0) = (−(−1)) − (−1) = 1 + 1 = **2**. **Interpretation:** the single sine hump between 0 and π lies entirely **above** the axis, so its signed area is positive — exactly 2 square units. **Contrast:** over a full period, ∫₀^{2π} sin x dx = [−cos x]₀^{2π} = (−1) − (−1) = **0** — the upper hump (+2) and the lower trough (−2) cancel: the definite integral measures **signed** area, and symmetric oscillation integrates to nothing.",
+      "**NEB-style (3m): Using the definition of the definite integral as a limit of Riemann sums, show that ∫ₐᵇ c dx = c(b − a) for any constant c.** — **Setup:** partition [a, b] into n subintervals with widths Δxᵢ and any sample points xᵢ*. **Riemann sum:** since f(x) = c for every x, every rectangle has height c: Σ f(xᵢ*)Δxᵢ = Σ c·Δxᵢ = **c·ΣΔxᵢ = c(b − a)** — the widths telescope to the full interval length. **Limit:** the sum equals c(b − a) for *every* partition and every n — the sequence is constant, so its limit is c(b − a) ∎. **Reading:** constant functions are the degenerate case where refinement changes nothing; the formula ∫ₐᵇ c dx = c(b − a) is also the m(b − a) ≤ ∫ ≤ M(b − a) estimate with m = M = c, binding tight.",
+      "**NEB-style (6m): Evaluate ∫₀² |x − 1| dx and explain why the absolute value demands a split.** — **The obstacle:** |x − 1| is not a single formula — it equals 1 − x for x < 1 and x − 1 for x ≥ 1; its anti-derivative changes formula at the zero crossing. **Split at the crossing:** ∫₀² |x−1|dx = ∫₀¹ (1 − x)dx + ∫₁² (x − 1)dx. **First piece:** [x − x²/2]₀¹ = (1 − 1/2) − 0 = **1/2**. **Second piece:** [x²/2 − x]₁² = (2 − 2) − (1/2 − 1) = **1/2**. **Total: 1.** **Geometric check:** the two triangles (base 1, height 1 each) have total area 2·(1/2) = 1 ✓. **Deep points:** (1) the definite integral of |f| is the **true geometric area** — without the absolute value, ∫₀² (x−1)dx = [x²/2 − x]₀² = 0, the signed cancellation of two equal lobes; the absolute value forbids the cancellation by flipping the lower lobe positive; (2) **split at every zero crossing** of the inside function — the split points are where the integrand's formula changes, exactly as piecewise continuity seams demanded in the limits unit.",
+      "**NEB-style (6m): Compute ∫₀³ x² dx (i) via a Riemann sum limit and (ii) via the FTC, and reconcile the two.** — **(i) Riemann sum (right endpoints):** partition [0, 3] into n equal parts: Δx = 3/n, xᵢ = 3i/n. Sum = Σᵢ f(xᵢ)Δx = Σ (3i/n)²·(3/n) = (27/n³)Σi². **The sum formula:** Σi² = n(n+1)(2n+1)/6, so the sum = 27·n(n+1)(2n+1)/(6n³) = (27/6)(1 + 1/n)(2 + 1/n) → (9/2)(1)(2) = **9** as n → ∞. **(ii) FTC:** anti-derivative x³/3 ⟹ ∫₀³ x²dx = [x³/3]₀³ = 27/3 − 0 = **9** ✓. **Reconciliation:** the two routes agree — and that agreement *is* the Fundamental Theorem of Calculus: the limit of sums (Part 2's left side) equals the anti-derivative difference (right side). The Riemann route needed Σi², a genuine number-theoretic formula; the FTC route needed only the power rule reversed. **Deep point:** the FTC is the theorem that makes this reconciliation universal — every integral with a table entry inherits the compression that x² just demonstrated."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"The definite integral as an area under a curve\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "The definite integral as an area under a curve — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Definite integral: Riemann sum Sigma f(x_i) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ)Δxᵢ = F(b) − F(a)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "∫₀¹ x² dx = 1/3; ∫₀^π sin x dx = 2",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "x Definite integral always positive. x Can be negative if curve is below x-axis."
+        ],
+        [
+          "Common error",
+          "x int f(x)dx = F(x) + C (definite). x C cancels in definite integrals."
+        ],
+        [
+          "Common error",
+          "x Area = int f(x)dx always. x Use |f(x)| for total geometric area."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ)Δxᵢ = F(b) − F(a)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "∫₀¹ x² dx = 1/3; ∫₀^π sin x dx = 2",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Anti-derivative, then F(b) - F(a). No +C. Watch limit order (reversal flips sign). Signed area: negative integrands subtract.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The value of the definite integral from 0 to pi of sin x dx is",
+          "A",
+          "An antiderivative of sin x is -cos x, so the value is -cos(pi) - (-cos 0) = 1 - (-1) = 2. The value 0 is the trap of writing the answer as cos(b) - cos(a)."
+        ],
+        [
+          "Q2",
+          "The value of the definite integral from 1 to e of (1/x) dx is",
+          "B",
+          "An antiderivative of 1/x is ln|x|, so the value is ln(e) - ln(1) = 1 - 0 = 1."
+        ],
+        [
+          "Q3",
+          "The area of the region bounded by the curves y = x and y = x^2 is",
+          "A",
+          "The curves meet where x = x^2, that is at x = 0 and x = 1, and x lies above x^2 in between, so the area is the integral of (x - x^2) from 0 to 1, which is 1/2 -…"
+        ],
+        [
+          "Q4",
+          "For every integrable function f, the definite integral from a to a of f(x) dx equals",
+          "C",
+          "An interval of zero length encloses no area, so the integral is 0. This also follows from F(a) - F(a) = 0 by the Fundamental Theorem of Calculus."
+        ],
+        [
+          "Q5",
+          "If f(x) is negative on part of the interval [a, b], the total geometric area between the curve and the x-axis is given by",
+          "B",
+          "The definite integral counts the region below the axis negatively, so it gives a net area. Taking the absolute value of the integrand turns every contribution p…"
+        ]
+      ]
+    },
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "• Definite integral",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "• The definite integral as an area under the given curve",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "• Area between two curves",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Standard result for \"The definite integral; the definite integral as an area u…\" — state it and verify by substituting a simple case.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Area between curves: integrate (upper − lower) between the intersection points — the vertical gap is the integrand. Example: between y² = x and x = 2 (as functions of y): ∫(2 − y²)dy from −√2 to √2 = 8√2/3.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Standard result for \"The definite integral; the definite integral as an area u…\" — state it and verify by substituting a simple case.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Intersections first: solve f = g before integrating — the crossing points are the limits, and integrating beyond them flips which curve is upper.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Symmetry halves the work: even functions double the [0, a] piece; odd functions over symmetric limits integrate to zero — check parity before any antiderivative.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The area under y = f(x) ≥ 0 from a to b is:",
+          "B",
+          "Definite integral of the height function."
+        ],
+        [
+          "Q2",
+          "Area between two curves uses:",
+          "B",
+          "Non-negative height difference."
+        ],
+        [
+          "Q3",
+          "∫ₐᵇ f(x) dx with f < 0 gives:",
+          "B",
+          "Signed area — take |f| for geometric area."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    },
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "The definite integral as an area under a curve — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "The definite integral as an area under a curve Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+        "The definite integral as an area under a curve",
+        "1. Topic Introduction — Area Becomes a Limit",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "The definite integral as an area under a curve — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "The definite integral as an area under a curve labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Definite integral: Riemann sum Sigma f(x_i) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral b a = - integral a b), zero width, domination, m(b-a) <= integral <= M(b-a). FTC Part 1: F(x) = integral a to x f(t) dt has F' = f. FTC Part 2 (evaluation): integral a to b f = F(b) - F(a), any anti-derivative, constant cancels. Workflow: anti-derivative, then upper minus lower. No +C in definite integrals. Sine over full period = 0 (signed cancellation).",
+        "∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ)Δxᵢ = F(b) − F(a)",
+        "additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "The definite integral; the definite integral as an area under the given curve; area between two curves Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+        "The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "3. Formula sheet",
+        "4. Methods and standard forms",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "The definite integral; the definite integral as an area under the given curve; area between two curves — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "The definite integral; the definite integral as an area under the given curve; area between two curves labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "• Definite integral",
+        "• The definite integral as an area under the given curve",
+        "• Area between two curves",
+        "Standard result for \"The definite integral; the definite integral as an area u…\" — state it and verify by substituting a simple case."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "The definite integral as an area under a curve",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **definite integral** converts area into analysis: partition, erect rectangles, sum — and the **Riemann sum** Σf(xᵢ*)Δxᵢ, refined without end, *defines* ∫ₐᵇ f dx. The integral measures **signed** area (above +, below −): ∫₀^π sin x = 2 (the hump), while the full period gives 0 (cancelling lobes). Its **properties** — linearity, additivity, reversal (∫ᵇₐ = −∫ₐᵇ), domination, the m(b−a)–M(b−a) bounds — all flow from sum arithmetic. The **Fundamental Theorem of Calculus** is the bridge: Part 1 makes the accumulation function ∫ₐˣ f(t)dt an anti-derivative (F′ = f); **Part 2** evaluates — ∫ₐᵇ f dx = F(b) − F(a) for any anti-derivative, the constant cancelling by subtraction. Workflow: anti-derivative, bracket, upper minus lower (NEB 2022: ∫₀¹x²dx = 1/3 — Archimedes' one-third of the square). No +C, mind the limit order, read the sign: area made algebraic.",
+          "The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2).",
+          "Definite integral: Riemann sum Sigma f(x_i*) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral b a = - integral a b), zero width, domination, m(b-a) <= integral <= M(b-a). FTC Part 1: F(x) = integral a to x f(t) dt has F' = f. FTC Part 2 (evaluation): integral a to b f = F(b) - F(a), any anti-derivative, constant cancels. Workflow: anti-derivative, then upper minus lower. No +C in definite integrals. Sine over full period = 0 (signed cancellation)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Area Becomes a Limit",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Integral a to b f dx = lim of Riemann sums = F(b) - F(a) for any anti-derivative F.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ*)Δxᵢ = F(b) − F(a)",
+          "additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ",
+          "∫₀¹ x² dx = 1/3; ∫₀^π sin x dx = 2"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The cancelling lobes*** - sine over a full period integrates to 0: the hump above the axis and the trough below cancel - signed area in action."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "x Definite integral always positive. x Can be negative if curve is below x-axis.",
+          "x int f(x)dx = F(x) + C (definite). x C cancels in definite integrals.",
+          "x Area = int f(x)dx always. x Use |f(x)| for total geometric area."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Anti-derivative, then F(b) - F(a). No +C. Watch limit order (reversal flips sign). Signed area: negative integrands subtract.",
+          "Write the bracket evaluation [F(x)] with limits shown - the substitution display is the expected working for FTC Part 2."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "**NEB 2022 (verified PYQ): Evaluate ∫₀¹ x² dx. (2m)** — **Anti-derivative:** F(x) = x³/3 (power rule reversed). **FTC Part 2 (evaluation theorem):** ∫₀¹ x²dx = [x³/3]₀¹ = F(1) − F(0) = **1/3 − 0 = 1/3**. **No +C:** any constant in F cancels in the subtraction — definite integrals are numbers, not families. **Geometric reading:** the region under y = x² from 0 to 1 fills exactly one-third of the unit square — the fact Archimedes established by exhaustion two millennia before limits had a name.",
+          "**NEB-style (3m): Compute ∫₀^π sin x dx and interpret the result as signed area.** — **Anti-derivative:** ∫sin x dx = −cos x. **Evaluate:** ∫₀^π sin x dx = [−cos x]₀^π = (−cos π) − (−cos 0) = (−(−1)) − (−1) = 1 + 1 = **2**. **Interpretation:** the single sine hump between 0 and π lies entirely **above** the axis, so its signed area is positive — exactly 2 square units. **Contrast:** over a full period, ∫₀^{2π} sin x dx = [−cos x]₀^{2π} = (−1) − (−1) = **0** — the upper hump (+2) and the lower trough (−2) cancel: the definite integral measures **signed** area, and symmetric oscillation integrates to nothing."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The value of the definite integral from 0 to pi of sin x dx is",
     "saq": "5-mark SAQ: The **definite integral** converts area into analysis: partition, erect rectangles, sum — and the **Riemann sum** Σf(xᵢ*)Δxᵢ, refined without end, *defines* ∫ₐᵇ f dx. The integral measures **signed** area (above +, below −): ∫₀^π sin x = 2 (the hump), while the full period gives 0 (cancelling lobes). Its **properties** — linearity, additivity, reversal (∫ᵇₐ = −∫ₐᵇ), domination, the m(b−a)–M(b−a) bounds — all flow from sum arithmetic. The **Fundamental Theorem of Calculus** is the bridge: Part 1 makes the accumulation function ∫ₐˣ f(t)dt an anti-derivative (F′ = f); **Part 2** evaluates — ∫ₐᵇ f dx = F(b) − F(a) for any anti-derivative, the constant cancelling by subtraction. Workflow: anti-derivative, bracket, upper minus lower (NEB 2022: ∫₀¹x²dx = 1/3 — Archimedes' one-third of the square). No +C, mind the limit order, read the sign: area made algebraic. Use ∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ*)Δxᵢ = F(b) − F(a). Write five distinct 1-mark elements.",
@@ -496,6 +1033,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/mathematics/calculus/05-the-definite-integral-as-an-area-under-a-curve.json",
       "content/notes/concepts/class-11/mathematics/calculus/07-the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu.json"

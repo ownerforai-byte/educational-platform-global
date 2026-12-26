@@ -203,5 +203,449 @@
   "numericals": [
     "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
     "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Chromatic and Spherical Aberration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Chromatic and Spherical Aberration Dispersion diagram",
+      "schematic": true,
+      "nodes": [
+        "Pure spectrum and dispersive power",
+        "Chromatic and Spherical Aberration",
+        "Dispersion",
+        "Diagram: Chromatic aberration - figure 2",
+        "Diagram: Chromatic aberration - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Chromatic and Spherical Aberration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Chromatic and Spherical Aberration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Chromatic aberration is dispersion wearing lenses: violet focuses nearest (highest n), red farthest — a spread of ~1.5 % in f across the visible for crown glass.",
+        "Longitudinal chromatic aberration: Δf=|fv−fr|.",
+        "For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dispersion",
+    "syllabusIndex": 112,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Pure spectrum and dispersive power"
+    ],
+    "leadsTo": [
+      "Achromatism and its applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dispersion",
+    "nebPriorityScore": 38,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 112,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dispersion), \"Chromatic and Spherical Aberration\" is a quantitative concept topic. It builds on: Pure spectrum and dispersive power. It prepares the learner for: Achromatism and its applications. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Chromatic aberration cause — n varies with wavelength (violet bends more than red), so a single lens focuses violet closer than red: the image fringes with colour. Example: a simple magnifier shows purple fringes at the edges of white print — each colour's focal length differs by ~1–2 %.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Pure spectrum and dispersive power before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Chromatic aberration cause — n varies with wavelength (violet bends more than red), so a single lens focuses violet closer than red: the image fringes with colour. Example: a simple magnifier shows purple fringes at the edges of white print — each colour's focal length differs by ~1–2 %."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Chromatic aberration is dispersion wearing lenses: violet focuses nearest (highest n), red farthest — a spread of ~1.5 % in f across the visible for crown glass. · Chromatic aberration cause — n varies with wavelength (violet bends more than red), so a single lens focuses violet closer than red: the image fringes with colour. Example: a simple magnifier shows purple fringes at the edges of white print — each colour's focal length differs by ~1–2 %. · Longitudinal and lateral chromatic aberration — focal length spread (violet focus nearest the lens) and off-axis colour fringing. Example: a camera shot against a bright edge shows purple-green borders on cheap lenses — the longitudinal spread plus the aperture's off-axis geometry. · Achromatic cure — a crown convex with a flint concave in contact cancels dispersion (ω₁A₁ + ω₂A₂ = 0) while retaining net power. Example: the achromatic doublet in every camera lens: +6° crown dispersion cancelled by −6° flint, leaving the 2° mean deviation intact and colours converged to one focus."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Longitudinal chromatic aberration: Δf=|fv−fr|. · For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength. · Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Dispersion → Diagram: Chromatic aberration - figure 2 → Diagram: Chromatic aberration - figure 3 → Diagram: Chromatic aberration - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger). · Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Red and blue foci at 20.4 cm and 20.0 cm have Δf=0.4 cm. · An achromatic doublet reduces colour separation; stopping down mainly reduces spherical aberration. · A single lens focuses violet closer to the lens than red, because violet has the higher index and a shorter focal length. The gap between those foci along the axis is the longitudinal chromatic aberration, about ω times the mean focal length."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Distinguish chromatic from spherical aberration by cause and remedy. · A lens has fv=14.8 cm and fr=15.2 cm. Find Δf. · Can a monochromatic image suffer spherical aberration?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Pure spectrum and dispersive power",
+      "Read the core definition: Chromatic aberration cause — n varies with wavelength (violet bends more than red), so a single lens focuses violet closer than red: the ima…",
+      "Study Dispersion",
+      "Study Diagram: Chromatic aberration - figure 2",
+      "Study Diagram: Chromatic aberration - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Lo…"
+      ],
+      "mechanism": [
+        "Dispersion",
+        "Diagram: Chromatic aberration - figure 2",
+        "Diagram: Chromatic aberration - figure 3",
+        "Diagram: Chromatic aberration - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "F…",
+        "**…",
+        "**C…",
+        "**Pr…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "A…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "P…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "Ca…",
+        "A l…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Ca…",
+        "Lon…"
+      ]
+    },
+    "summary": "Chromatic aberration comes from wavelength-dependent focal length; spherical aberration comes from paraxial–marginal focus separation. Their corrections differ."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Distinguish chromatic from spherical aberration by cause and remedy.",
+      "A lens has fv=14.8 cm and fr=15.2 cm. Find Δf.",
+      "Can a monochromatic image suffer spherical aberration?",
+      "Red and blue foci at 20.4 cm and 20.0 cm have Δf=0.4 cm.",
+      "An achromatic doublet reduces colour separation; stopping down mainly reduces spherical aberration."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Chromatic and Spherical Aberration\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Chromatic and Spherical Aberration — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Chromatic aberration is dispersion wearing lenses: violet focuses nearest (highest n), red farthest — a spread of ~1.5 % in f across the visible for crown glass.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Longitudinal chromatic aberration: Δf=|fv−fr|.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Chromatic aberration cause — n varies with wavelength (violet bends more than red), so a single lens focuses violet closer than red: the image fringes with colour. Example: a simple magnifier shows purple fringes at the…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Longitudinal and lateral chromatic aberration — focal length spread (violet focus nearest the lens) and off-axis colour fringing. Example: a camera shot against a bright edge shows purple-green borders on cheap lenses —…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Stopping down does not make glass non-dispersive."
+        ],
+        [
+          "Common error",
+          "Primary achromatism reduces selected colour separation but may leave secondary spectrum."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Longitudinal chromatic aberration: Δf=|fv−fr|.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Longitudinal chromatic aberration: Δf=|fv−fr|.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Violet focuses",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Longitudinal chromatic aberration is about",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "The cause is",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "A screen at the yellow focus is",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Chromatic and Spherical Aberration — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Chromatic and Spherical Aberration Dispersion diagram",
+      "schematic": true,
+      "nodes": [
+        "Pure spectrum and dispersive power",
+        "Chromatic and Spherical Aberration",
+        "Dispersion",
+        "Diagram: Chromatic aberration - figure 2",
+        "Diagram: Chromatic aberration - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Chromatic and Spherical Aberration — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Chromatic and Spherical Aberration labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Chromatic aberration is dispersion wearing lenses: violet focuses nearest (highest n), red farthest — a spread of ~1.5 % in f across the visible for crown glass.",
+        "Longitudinal chromatic aberration: Δf=|fv−fr|.",
+        "For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Chromatic and Spherical Aberration",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Chromatic aberration comes from wavelength-dependent focal length; spherical aberration comes from paraxial–marginal focus separation. Their corrections differ.",
+          "Chromatic aberration cause — n varies with wavelength (violet bends more than red), so a single lens focuses violet closer than red: the image fringes with colour. Example: a simple magnifier shows purple fringes at the edges of white print — each colour's focal length differs by ~1–2 %.",
+          "Longitudinal and lateral chromatic aberration — focal length spread (violet focus nearest the lens) and off-axis colour fringing. Example: a camera shot against a bright edge shows purple-green borders on cheap lenses — the longitudinal spread plus the aperture's off-axis geometry.",
+          "Achromatic cure — a crown convex with a flint concave in contact cancels dispersion (ω₁A₁ + ω₂A₂ = 0) while retaining net power. Example: the achromatic doublet in every camera lens: +6° crown dispersion cancelled by −6° flint, leaving the 2° mean deviation intact and colours converged to one focus.",
+          "Chromatic aberration is dispersion wearing lenses: violet focuses nearest (highest n), red farthest — a spread of ~1.5 % in f across the visible for crown glass."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Dispersion",
+          "Diagram: Chromatic aberration - figure 2",
+          "Diagram: Chromatic aberration - figure 3",
+          "Diagram: Chromatic aberration - figure 4",
+          "Chromatic error depends on wavelength; spherical error depends on ray height.",
+          "Achromats correct two selected colours; aperture stops reject marginal rays."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Longitudinal chromatic aberration: Δf=|fv−fr|.",
+          "For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength.",
+          "**Dispersion Definition:** Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "**Cauchy's Equation:** For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger).",
+          "**Prism Validity:** The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Red and blue foci at 20.4 cm and 20.0 cm have Δf=0.4 cm.",
+          "An achromatic doublet reduces colour separation; stopping down mainly reduces spherical aberration.",
+          "A single lens focuses violet closer to the lens than red, because violet has the higher index and a shorter focal length. The gap between those foci along the axis is the longitudinal chromatic aberration, about ω times the mean focal length.",
+          "The working relations are Longitudinal chromatic aberration ≈ ω f and Different colours have different focal lengths. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Stopping down does not make glass non-dispersive.",
+          "Primary achromatism reduces selected colour separation but may leave secondary spectrum.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Longitudinal chromatic aberration: Δf=|fv−fr|.",
+          "For a thin lens in air: 1/f=(n−1)(1/R1−1/R2); n depends on wavelength.",
+          "Distinguish chromatic from spherical aberration by cause and remedy.",
+          "A lens has fv=14.8 cm and fr=15.2 cm. Find Δf."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Distinguish chromatic from spherical aberration by cause and remedy.",
+          "A lens has fv=14.8 cm and fr=15.2 cm. Find Δf."
+        ]
+      }
+    ]
+  }
 }

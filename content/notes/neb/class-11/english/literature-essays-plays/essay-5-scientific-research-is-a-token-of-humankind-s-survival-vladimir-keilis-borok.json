@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "english",
   "unitId": "literature-essays-plays",
@@ -63,7 +63,9 @@
     "## ✍️ Writing workshop — models with diagrams\n\n**Model — Problem–solution essay (opening, 90 words).**\n\n> *Every generation inherits two bank accounts: one of money, one of knowledge. The first we spend and leave empty; the second we spend and leave larger — or we betray it. My generation's statement shows the first account overdrawn and the second under-invested: the climate is billing us, the pandemics are queuing, and the laboratories that could answer are begging for funds. This essay argues for one reversal — treat research not as a luxury bought in good years, but as the premium on a policy no other insurer will write: the survival of the species.*\n\n```svg From wave to warning — the research pipeline\n<svg viewBox=\"0 0 640 230\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"230\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"40\" y=\"80\" width=\"120\" height=\"50\" fill=\"#e5e7eb\" stroke=\"#374151\"/><text x=\"100\" y=\"102\" font-size=\"12\">earth trembles</text><text x=\"100\" y=\"118\" font-size=\"11\">(the signal)</text><rect x=\"190\" y=\"80\" width=\"120\" height=\"50\" fill=\"#fde68a\" stroke=\"#a16207\"/><text x=\"250\" y=\"102\" font-size=\"12\">instruments listen</text><text x=\"250\" y=\"118\" font-size=\"11\">(the data)</text><rect x=\"340\" y=\"80\" width=\"120\" height=\"50\" fill=\"#f6f3ea\" stroke=\"#a16207\"/><text x=\"400\" y=\"102\" font-size=\"12\">research explains</text><text x=\"400\" y=\"118\" font-size=\"11\">(the model)</text><rect x=\"490\" y=\"80\" width=\"110\" height=\"50\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"545\" y=\"102\" font-size=\"12\">society prepares</text><text x=\"545\" y=\"118\" font-size=\"11\">(the survival)</text><path d=\"M160 105 L 190 105 M310 105 L 340 105 M460 105 L 490 105\" stroke=\"#a41e2f\" stroke-width=\"2.5\"/><text x=\"320\" y=\"180\" font-size=\"12\">skip any stage and the tremble reaches the city before the warning does</text><text x=\"320\" y=\"210\" font-size=\"12\">research is the third box — the only one that gets better with time</text></g></svg>\n```\n\n**Model — Science news report (80 words).**\n\n> *SEISMOLOGISTS MAP HIMALAYAN STRESS ZONES. A research team this week published a new model of stress accumulation along the Himalayan plate boundary, identifying three districts where strain has built for over a century. The model does not predict dates — the authors are explicit — but it tells engineers where to strengthen schools first. \"We are not forecasting the earthquake,\" the lead researcher said. \"We are forecasting where our buildings should already be ready.\" Local authorities have requested the district-level data for retrofit planning.*\n",
     "## 📐 Grammar lab — the passive in scientific writing (and impersonal style)\n\nScience prefers the passive because the process matters more than the person:\n\n| Active | Scientific passive |\n|---|---|\n| Researchers measured the strain. | The strain **was measured**. |\n| The model predicts three zones. | Three zones **are predicted** by the model. |\n| They will publish the data. | The data **will be published**. |\n| Scientists have mapped the fault. | The fault **has been mapped**. |\n| We must fund the laboratories. | The laboratories **must be funded**. |\n\n**Impersonal openers:** *It is estimated that… / It has been shown that… / The data suggest that…*\n\n**Mini-exercise (answers below).** Make them scientific-passive:\n1. The team collected data for ten years.\n2. Engineers will strengthen the schools.\n3. The model identifies three districts.\n4. Governments should fund basic research.\n5. Someone recorded the tremor at 6 a.m.\n\n**Answers:** 1 Data were collected for ten years (by the team). 2 The schools will be strengthened. 3 Three districts are identified by the model. 4 Basic research should be funded by governments. 5 The tremor was recorded at 6 a.m.\n"
   ],
-  "summary": [],
+  "summary": [
+    "The essay at a glance\n\n\"Scientific Research Is a Token of Humankind's Survival\" by Vladimir Keilis-Borok is a scientist's public plea: research, it argues, is not a luxury for the rich or a hobby for the curious but the mechanism by which humanity predicts and survives its disasters. Keilis-Borok, a seismologist who sp…"
+  ],
   "specificConditions": [],
   "importantStatements": [
     "Scientific research is not a luxury of rich societies but a condition of their survival.",
@@ -286,9 +288,382 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 English (Section II — Literature · Essays & One-Act Plays), \"Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok)\" is a composition & writing topic. It builds on: Essay 3 — What I Require From Life (J.B.S. Haldane); Essay 4 — What is Poverty? (Jo Goodwin Parker). It prepares the learner for: One-Act Play 1 — Trifles (Susan Glaspell); One-Act Play 2 — A Sunny Morning (Serafín and Joaquín Álvarez Quintero). NEB asks it through Q1 / Q4 / Q5 / Q6.",
+    "coreConcept": "Research as species insurance: science pays for itself in disasters avoided, not only in gadgets — the essay's reframing of research budgets. Example: earthquake prediction research saves cities, an unglamorous but existential return.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Essay 3 — What I Require From Life (J.B.S. Haldane) and Essay 4 — What is Poverty? (Jo Goodwin Parker) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Research as species insurance: science pays for itself in disasters avoided, not only in gadgets — the essay's reframing of research budgets. Example: earthquake prediction research saves cities, an unglamorous but existential return."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Research is humankind's survival tool — curiosity now prevents catastrophe later. · Argument structure: small findings accumulate into civilisational protection. · Science offers discovery, freedom and cooperation as well as practical social value. · The Geneva case connects seismic theory with underground-test detection and a nuclear test ban."
+      },
+      {
+        "stage": "Structure & form",
+        "content": "Pattern — problem-solution structure: threat named → science deployed → survival secured — the essay's three-move argumentative rhythm. · Pattern — hypothetical reasoning: 'If we had not developed seismology, …' — counterfactual conditionals argue science's worth."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "The essay at a glance → The argument, step by step → The devices, with evidence → The themes worth an essay"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Textual / writing application",
+        "content": "Example: Keilis-Borok, a seismologist, grounds the essay in earthquake prediction — his own field's urgency is his evidence. · Example of application: arguing for Nepal's research funding after the 2015 Gorkha earthquake applies the essay directly. · Give one Nepali-relevant example where prediction science matters (floods, earthquakes)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "This essay pairs naturally with science-and-society debate topics — use it as evidence for research funding arguments. · Trick 1: Thesis: humanity survives because research keeps solving new threats — science as insurance; state the thesis in one line. · Trick 2: The seismologist's examples: earthquake prediction, medicine, energy — pick two of his examples to show 'research = survival'."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Essay 4 — What is Poverty? (Jo Goodwin Parker)",
+      "Read the core definition: Research as species insurance: science pays for itself in disasters avoided, not only in gadgets — the essay's reframing of research budgets…",
+      "Study The essay at a glance",
+      "Study The argument, step by step",
+      "Study The devices, with evidence",
+      "Master structure and usage",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Q1 / Q4 / Q5 / Q6 response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "Ba…"
+      ],
+      "mechanism": [
+        "The essay at a glance",
+        "The argument, step by step",
+        "The devices, with evidence",
+        "The themes worth an essay"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Gi…",
+        "Sum…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "Wha…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "The essay at a glance\n\n\"Scientific Research Is a Token of Humankind's Survival\" by Vladimir Keilis-Borok is a scientist's public plea: research, it argues, is not a luxury for the rich or a hobby for the curious but the mechanism by which humanity predicts and survives its disasters. Keilis-Borok, a seismologist who sp…"
+  },
+  "classification": {
+    "domain": "english",
+    "category": "Composition & writing",
+    "bloomLevel": "Create",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Section II — Literature · Essays & One-Act Plays",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 27,
+    "nebQuestionNumbers": "Q1 / Q4 / Q5 / Q6",
+    "askingPattern": "Reading / Guided / Functional / Free Writing (7–15 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "english",
+    "unitId": "literature-essays-plays",
+    "syllabusIndex": 27,
+    "conceptualStage": "term",
+    "prerequisites": [
+      "Essay 2 — How to Live Before You Die (Steve Jobs)",
+      "Essay 3 — What I Require From Life (J.B.S. Haldane)",
+      "Essay 4 — What is Poverty? (Jo Goodwin Parker)"
+    ],
+    "leadsTo": [
+      "One-Act Play 1 — Trifles (Susan Glaspell)",
+      "One-Act Play 2 — A Sunny Morning (Serafín and Joaquín Álvarez Quintero)",
+      "One-Act Play 3 — Refund (Fritz Karinthy)"
+    ],
+    "learningStages": [
+      "term",
+      "rule",
+      "examples",
+      "usage",
+      "exceptions",
+      "practice",
+      "exam-answer"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Create",
+    "conceptualQuestions": [
+      "Q. Why could scientists from opposing Cold War blocs cooperate? (3 marks)\nA. They shared a scientific method based on evidence, expertise and self-criticism. Their common professional language allowed them to solve a technical problem even though their governments stood on opposing sides of an ideological conflict.",
+      "Q. Why is the essay's final qualification about human qualities important? (3 marks)\nA. It prevents the essay from claiming that scientific knowledge is automatically beneficial. Research can create protection or destruction depending on how people use it, so moral purposes and human values must guide science.",
+      "Example: Keilis-Borok, a seismologist, grounds the essay in earthquake prediction — his own field's urgency is his evidence.",
+      "Example of application: arguing for Nepal's research funding after the 2015 Gorkha earthquake applies the essay directly.",
+      "Explain: Research is humankind's survival tool — curiosity now prevents catastrophe later."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok)\" without looking?",
+      "Can I state the structure and purpose?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Q1 / Q4 / Q5 / Q6 answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Research is humankind's survival tool — curiosity now prevents catastrophe later.",
+          "text/usage"
+        ],
+        [
+          "Key point 2",
+          "Argument structure: small findings accumulate into civilisational protection.",
+          "text/usage"
+        ],
+        [
+          "Key point 3",
+          "Science offers discovery, freedom and cooperation as well as practical social value.",
+          "text/usage"
+        ],
+        [
+          "Key point 4",
+          "The Geneva case connects seismic theory with underground-test detection and a nuclear test ban.",
+          "text/usage"
+        ],
+        [
+          "Core relation",
+          "Pattern — problem-solution structure: threat named → science deployed → survival secured — the essay's three-move argumentative rhythm.",
+          "form"
+        ],
+        [
+          "Core relation",
+          "Pattern — hypothetical reasoning: 'If we had not developed seismology, …' — counterfactual conditionals argue science's worth.",
+          "form"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Only applied research matters. ✅ Applications ride on decades of 'useless' basic research",
+          "the essay's core economics of science."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Pattern — problem-solution structure: threat named → science deployed → survival secured — the essay's three-move argumentative rhythm.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Pattern — hypothetical reasoning: 'If we had not developed seismology, …' — counterfactual conditionals argue science's worth.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Thesis: humanity survives because research keeps solving new threats — science as insurance; state the thesis in one line.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: The seismologist's examples: earthquake prediction, medicine, energy — pick two of his examples to show 'research = survival'.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Funding argument: basic research looks useless today but pays off tomorrow — the delayed-return logic is the essay's hardest point; explain it with one example.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Keilis-Borok specialised in predicting:",
+          "B",
+          "Seismology and geo-science prediction."
+        ],
+        [
+          "Q2",
+          "His essay's central claim:",
+          "B",
+          "Curiosity pays survival dividends."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual progression map",
+      "type": "schematic-map",
+      "xAxis": "Learning stage (context → form → analysis → answer)",
+      "yAxis": "Depth of comprehension",
+      "relation": "Each stage builds the answer expected in the NEB paper",
+      "shapeDescription": "Ascending stepped path from literal understanding to evaluation",
+      "examUse": "Plan a complete 5-mark or 10-mark written response",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → structure/usage → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok) Section II — Literature · Essays & One-Act Plays diagram",
+      "schematic": true,
+      "nodes": [
+        "Essay 4 — What is Poverty? (Jo Goodwin Parker)",
+        "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok)",
+        "The essay at a glance",
+        "The argument, step by step",
+        "The devices, with evidence",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Research is humankind's survival tool — curiosity now prevents catastrophe later.",
+        "Argument structure: small findings accumulate into civilisational protection.",
+        "Science offers discovery, freedom and cooperation as well as practical social value.",
+        "Pattern — problem-solution structure: threat named → science deployed → survival secured — the essay's three-move argumentative rhythm.",
+        "Pattern — hypothetical reasoning: 'If we had not developed seismology, …' — counterfactual conditionals argue science's worth."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The essay at a glance\n\n\"Scientific Research Is a Token of Humankind's Survival\" by Vladimir Keilis-Borok is a scientist's public plea: research, it argues, is not a luxury for the rich or a hobby for the curious but the mechanism by which humanity predicts and survives its disasters. Keilis-Borok, a seismologist who sp…",
+          "Research as species insurance: science pays for itself in disasters avoided, not only in gadgets — the essay's reframing of research budgets. Example: earthquake prediction research saves cities, an unglamorous but existential return.",
+          "Basic versus applied research: today's curiosity-driven work becomes tomorrow's life-saving tool in ways no planner can schedule. Example: studies of wave propagation, done for pure interest, became earthquake engineering's foundation.",
+          "Survival requires foresight: civilisations that stop investing in knowledge invite catastrophe — the essay's civic warning.",
+          "Research is humankind's survival tool — curiosity now prevents catastrophe later.",
+          "Argument structure: small findings accumulate into civilisational protection."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "The essay at a glance",
+          "The argument, step by step",
+          "The devices, with evidence",
+          "The themes worth an essay",
+          "Scientific research is not a luxury of rich societies but a condition of their survival.",
+          "The knowledge produced by seemingly abstract research becomes the tool by which humanity answers the next catastrophe."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Pattern — problem-solution structure: threat named → science deployed → survival secured — the essay's three-move argumentative rhythm.",
+          "Pattern — hypothetical reasoning: 'If we had not developed seismology, …' — counterfactual conditionals argue science's worth."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: Keilis-Borok, a seismologist, grounds the essay in earthquake prediction — his own field's urgency is his evidence.",
+          "Example of application: arguing for Nepal's research funding after the 2015 Gorkha earthquake applies the essay directly."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Only applied research matters. ✅ Applications ride on decades of 'useless' basic research — the essay's core economics of science."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Thesis: humanity survives because research keeps solving new threats — science as insurance; state the thesis in one line.",
+          "Trick 2: The seismologist's examples: earthquake prediction, medicine, energy — pick two of his examples to show 'research = survival'.",
+          "Trick 3: Funding argument: basic research looks useless today but pays off tomorrow — the delayed-return logic is the essay's hardest point; explain it with one example.",
+          "This essay pairs naturally with science-and-society debate topics — use it as evidence for research funding arguments."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Q1 / Q4 / Q5 / Q6",
+          "Q. Why could scientists from opposing Cold War blocs cooperate? (3 marks)\nA. They shared a scientific method based on evidence, expertise and self-criticism. Their common professional language allowed them to solve a technical problem even though their governments stood on opposing sides of an ideological conflict.",
+          "Q. Why is the essay's final qualification about human qualities important? (3 marks)\nA. It prevents the essay from claiming that scientific knowledge is automatically beneficial. Research can create protection or destruction depending on how people use it, so moral purposes and human values must guide science."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Keilis-Borok specialised in predicting:",
-    "saq": "5-mark SAQ: ## The essay at a glance\n\n\"Scientific Research Is a Token of Humankind's Survival\" by Vladimir Keilis-Borok is a scientist's public plea: research, it argues, is not a luxury for the rich or a hobby for the curious but the mechanism by which humanity predicts and survives its disasters. Keilis-Borok, a seismologist who spent his career on earthquake prediction, writes with the urgency of someone who knows what is coming and what knowing is worth. The essay's structure is advocacy: establish the threats, show that science answers them, defend the conditions science needs, and close with an invitation to the young. Use Pattern — problem-solution structure: threat named → science deployed → survival secured — the essay's three-move argumentative rhythm.. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: The essay at a glance\n\n\"Scientific Research Is a Token of Humankind's Survival\" by Vladimir Keilis-Borok is a scientist's public plea: research, it argues, is not a luxury for the rich or a hobby for the curious but the mechanism by which humanity predicts and survives its disasters. Keilis-Borok, a seismologist who sp… Use Pattern — problem-solution structure: threat named → science deployed → survival secured — the essay's three-move argumentative rhythm.. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -303,6 +678,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/english/literature-essays-plays/05-essay-5-scientific-research-is-a-token-of-humankind-s-survival-vladimir-keilis-borok.json"
     ]

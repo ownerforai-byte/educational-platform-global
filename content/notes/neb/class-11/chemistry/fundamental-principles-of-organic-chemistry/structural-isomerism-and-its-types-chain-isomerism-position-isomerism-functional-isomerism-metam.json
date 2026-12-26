@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "fundamental-principles-of-organic-chemistry",
@@ -245,6 +245,352 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism\" is a quantitative concept topic. It builds on: Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test); Isomerism in organic compounds: definition and classification of isomerism. It prepares the learner for: Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form); Preliminary idea of reaction mechanism: homolytic and heterolytic fission. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Five diagnostic questions sort any pair: different skeleton? moved group? different group? different alkyl flanks? dynamic H-shift? — structural isomerism is a decision tree, not a memory list.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) and Isomerism in organic compounds: definition and classification of isomerism before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Five diagnostic questions sort any pair: different skeleton? moved group? different group? different alkyl flanks? dynamic H-shift? — structural isomerism is a decision tree, not a memory list."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Structural isomerism five types: chain — different skeletons (butane/2-methylpropane; C5H12 has 3: n-pentane, isopentane, neopentane); position — same group different carbon (propan-1-ol/propan-2-ol; but-1-ene/but-2-ene; o-/m-/p-xylene); functional — different groups (C2H6O ethanol/dimethyl ether; C3H6O propanal/propanone); metamerism — different alkyl groups around polyvalent group (C2H5-O-C2H5 vs CH3-O-C3H7; also ketones, 2-amines); tautomerism — dynamic keto-enol equilibrium via H + pi shift, needs alpha-H, acid/base catalysed, keto dominates (CH3CHO <=> CH2=CH-OH). · Five diagnostic questions sort any pair: different skeleton? moved group? different group? different alkyl flanks? dynamic H-shift? — structural isomerism is a decision tree, not a memory list."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Chain: C₄H₁₀ → butane / 2-methylpropane; C₅H₁₂ → 3 isomers\n- Position: CH₃CH₂CH₂OH / CH₃CHOHCH₃\n- Functional: C₂H₆O → CH₃CH₂OH / CH₃OCH₃\n- Metamerism: C₂H₅–O–C₂H₅ / CH₃–O–C₃H₇\n- Tautomerism: CH₃CHO ⇌ CH₂=CH–OH"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Five Ways to Rewire the Same Atoms → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: structural isomerism, its types: chain isomerism, position isomerism, functional isomerism (within Fundamental Principles of Organic Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "C5H12's three skeletons — n-pentane, isopentane and neopentane share one formula but differ only in branching: chain isomerism at its cleanest, with boiling points falling 36 -> 28 -> 9.5 C as branching increases. · Explain chain, position and functional isomerism with one example each. · Define metamerism and distinguish it from position isomerism."
+      },
+      {
+        "stage": "Exam link",
+        "content": "When asked to \"explain with example\", write both structures of the pair and name the differing feature explicitly — the named feature is the mark. · Chain = skeleton; position = moved group; functional = new group; metamerism = changed alkyl flanks (O/N/C=O between them); tautomerism = keto <=> enol with alpha-H. Signature pairs: C4H10, propanols, C2H6O, C4H10O ethers, CH3CHO."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Isomerism in organic compounds: definition and classification of isomerism",
+      "Read the core definition: Five diagnostic questions sort any pair: different skeleton? moved group? different group? different alkyl flanks? dynamic H-shift? — struct…",
+      "Study 1. Topic Introduction — Five Ways to Rewire the Same Atoms",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Five Ways to Rewire the Same Atoms",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "De…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "**Structural isomerism** rewires the same atoms five ways. **Chain isomerism** changes the skeleton (butane/2-methylpropane; the three C₅H₁₂ isomers). **Position isomerism** slides one group along an unchanged skeleton (propan-1-ol/propan-2-ol). **Functional isomerism** swaps the group itself, jumping homologous series (ethanol/dimethyl ether; propanal/propanone). **Metamerism** keeps the group but redistributes the alkyl groups flanking a polyvalent atom (ethoxyethane/methoxypropane). **Tautomerism** is the odd one out — a **dynamic keto ⇌ enol equilibrium** (CH₃CHO ⇌ CH₂=CH–OH) driven by an α-hydrogen and acid/base catalysis, with the keto form dominant. Five diagnostic questions — skeleton? position? group? flanks? H-shift? — classify any pair on sight."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 70,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 70,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+      "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+      "Isomerism in organic compounds: definition and classification of isomerism"
+    ],
+    "leadsTo": [
+      "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+      "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+      "Electrophiles, nucleophiles and free-radicals"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): What is structural isomerism? Explain chain, position and functional isomerism with one example each.** — **Structural isomerism** is the phenomenon in which compounds have the **same molecular formula but different connectivity** — their atoms are joined in different arrangements. **Chain (skeletal) isomerism:** the **carbon skeletons differ** — butane (straight chain) and 2-methylpropane (branched chain), both C₄H₁₀; pentane, 2-methylbutane and 2,2-dimethylpropane give three chain isomers of C₅H₁₂. **Position isomerism:** the skeleton and functional group are identical but the group occupies **different positions on the chain** — **propan-1-ol** (OH on C-1) and **propan-2-ol** (OH on C-2), both C₃H₈O; likewise but-1-ene and but-2-ene. **Functional isomerism:** the same formula carries **different functional groups**, placing the compounds in different homologous series — **ethanol** (CH₃CH₂OH, an alcohol) and **dimethyl ether** (CH₃OCH₃, an ether), both C₂H₆O; also propanal (aldehyde) and propanone (ketone), both C₃H₆O.",
+      "**NEB-style (2m): What is metamerism? Give an example.** — **Metamerism** is a form of structural isomerism in which compounds share the **same functional group** but differ in the **alkyl groups attached on either side of the polyvalent atom or group** (oxygen in ethers, nitrogen in amines, the carbonyl carbon in ketones). Example: **ethoxyethane, C₂H₅–O–C₂H₅** (oxygen between two ethyl groups) and **methoxypropane, CH₃–O–C₃H₇** (oxygen between methyl and propyl) — both are ethers of formula C₄H₁₀O. The distribution of carbons around the hetero atom, not the skeleton or the group, is what differs.",
+      "**NEB-style (2m): What is tautomerism? Write the keto–enol equilibrium of acetaldehyde.** — **Tautomerism** is the existence of a compound as a **dynamic equilibrium** between two structural forms that interconvert by the **migration of a hydrogen atom together with a π bond** — the commonest being the **keto ⇌ enol** pair. It requires an **α-hydrogen** adjacent to the carbonyl group and is catalysed by acid or base; the keto form normally predominates. For **acetaldehyde**: **CH₃–CHO ⇌ CH₂=CH–OH** — the keto form (left) is in equilibrium with vinyl alcohol, the enol form (right).",
+      "***C5H12's three skeletons*** — n-pentane, isopentane and neopentane share one formula but differ only in branching: chain isomerism at its cleanest, with boiling points falling 36 -> 28 -> 9.5 C as branching increases.",
+      "Explain: Structural isomerism five types: chain — different skeletons (butane/2-methylpropane; C5H12 has 3: n-pentane, isopentane, neopentane); position — same group different carbon (propan-1-ol/propan-2-ol; but-1-ene/but-2-ene; o-/m-/p-xylene); functional — different groups (C2H6O ethanol/dimethyl ether; C3H6O propanal/propanone); metamerism — different alkyl groups around polyvalent group (C2H5-O-C2H5 vs CH3-O-C3H7; also ketones, 2-amines); tautomerism — dynamic keto-enol equilibrium via H + pi shift, needs alpha-H, acid/base catalysed, keto dominates (CH3CHO <=> CH2=CH-OH)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Structural isomerism five types: chain — different skeletons (butane/2-methylpropane; C5H12 has 3: n-pentane, isopentane, neopentane); position — same group different carbon (propan-1-ol/propan-2-ol; but-1-ene/but-2-ene;…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Chain: C₄H₁₀ → butane / 2-methylpropane; C₅H₁₂ → 3 isomers\n- Position: CH₃CH₂CH₂OH / CH₃CHOHCH₃\n- Functional: C₂H₆O → CH₃CH₂OH / CH₃OCH₃\n- Metamerism: C₂H₅–O–C₂H₅ / CH₃–O–C₃H₇\n- Tautomerism: CH₃CHO ⇌ CH₂=CH–OH",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Five diagnostic questions sort any pair: different skeleton? moved group? different group? different alkyl flanks? dynamic H-shift? — structural isomerism is a decision tree, not a memory list.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Chain isomerism changes the functional group. ✅ It changes only the carbon skeleton (n-butane vs isobutane)",
+          "the formula and family stay the same."
+        ],
+        [
+          "Common error",
+          "❌ Position isomerism requires different formulae. ✅ Isomers by definition share the molecular formula; only the group's position on the chain moves."
+        ],
+        [
+          "❌ Tautomerism is just another type of structural isomerism with static forms. ✅ Tautomers interconvert dynamically through a labile H",
+          "they coexist in equilibrium, unlike stable functional isomers."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Chain: C₄H₁₀ → butane / 2-methylpropane; C₅H₁₂ → 3 isomers\n- Position: CH₃CH₂CH₂OH / CH₃CHOHCH₃\n- Functional: C₂H₆O → CH₃CH₂OH / CH₃OCH₃\n- Metamerism: C₂H₅–O–C₂H₅ / CH₃–O–C₃H₇\n- Tautomerism: CH₃CHO ⇌ CH₂=CH–OH",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Chain = skeleton; position = moved group; functional = new group; metamerism = changed alkyl flanks (O/N/C=O between them); tautomerism = keto <=> enol with alpha-H. Signature pairs: C4H10, propanols, C2H6O, C4H10O ether…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Ethanol and dimethyl ether are:",
+          "B",
+          "Alcohol vs ether."
+        ],
+        [
+          "Q2",
+          "Butane and isobutane show:",
+          "B",
+          "Skeleton differs."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Isomerism in organic compounds: definition and classification of isomerism",
+        "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+        "1. Topic Introduction — Five Ways to Rewire the Same Atoms",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Structural isomerism five types: chain — different skeletons (butane/2-methylpropane; C5H12 has 3: n-pentane, isopentane, neopentane); position — same group different carbon (propan-1-ol/propan-2-ol; but-1-ene/but-2-ene; o-/m-/p-xylene); functional — different groups (C2H6O ethanol/dimethyl ether; C3H6O propanal/propanone); metamerism — different alkyl groups around polyvalent group (C2H5-O-C2H5 vs CH3-O-C3H7; also ketones, 2-amines); tautomerism — dynamic keto-enol equilibrium via H + pi shift, needs alpha-H, acid/base catalysed, keto dominates (CH3CHO <=> CH2=CH-OH).",
+        "- Chain: C₄H₁₀ → butane / 2-methylpropane; C₅H₁₂ → 3 isomers\n- Position: CH₃CH₂CH₂OH / CH₃CHOHCH₃\n- Functional: C₂H₆O → CH₃CH₂OH / CH₃OCH₃\n- Metamerism: C₂H₅–O–C₂H₅ / CH₃–O–C₃H₇\n- Tautomerism: CH₃CHO ⇌ CH₂=CH–OH"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Structural isomerism** rewires the same atoms five ways. **Chain isomerism** changes the skeleton (butane/2-methylpropane; the three C₅H₁₂ isomers). **Position isomerism** slides one group along an unchanged skeleton (propan-1-ol/propan-2-ol). **Functional isomerism** swaps the group itself, jumping homologous series (ethanol/dimethyl ether; propanal/propanone). **Metamerism** keeps the group but redistributes the alkyl groups flanking a polyvalent atom (ethoxyethane/methoxypropane). **Tautomerism** is the odd one out — a **dynamic keto ⇌ enol equilibrium** (CH₃CHO ⇌ CH₂=CH–OH) driven by an α-hydrogen and acid/base catalysis, with the keto form dominant. Five diagnostic questions — skeleton? position? group? flanks? H-shift? — classify any pair on sight.",
+          "Five diagnostic questions sort any pair: different skeleton? moved group? different group? different alkyl flanks? dynamic H-shift? — structural isomerism is a decision tree, not a memory list.",
+          "Structural isomerism five types: chain — different skeletons (butane/2-methylpropane; C5H12 has 3: n-pentane, isopentane, neopentane); position — same group different carbon (propan-1-ol/propan-2-ol; but-1-ene/but-2-ene; o-/m-/p-xylene); functional — different groups (C2H6O ethanol/dimethyl ether; C3H6O propanal/propanone); metamerism — different alkyl groups around polyvalent group (C2H5-O-C2H5 vs CH3-O-C3H7; also ketones, 2-amines); tautomerism — dynamic keto-enol equilibrium via H + pi shift, needs alpha-H, acid/base catalysed, keto dominates (CH3CHO <=> CH2=CH-OH)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Five Ways to Rewire the Same Atoms",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Structural isomerism is the existence of compounds with the same molecular formula but different connectivity, classified as chain, position, functional isomerism, metamerism and tautomerism.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Chain: C₄H₁₀ → butane / 2-methylpropane; C₅H₁₂ → 3 isomers\n- Position: CH₃CH₂CH₂OH / CH₃CHOHCH₃\n- Functional: C₂H₆O → CH₃CH₂OH / CH₃OCH₃\n- Metamerism: C₂H₅–O–C₂H₅ / CH₃–O–C₃H₇\n- Tautomerism: CH₃CHO ⇌ CH₂=CH–OH"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***C5H12's three skeletons*** — n-pentane, isopentane and neopentane share one formula but differ only in branching: chain isomerism at its cleanest, with boiling points falling 36 -> 28 -> 9.5 C as branching increases."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Chain isomerism changes the functional group. ✅ It changes only the carbon skeleton (n-butane vs isobutane) — the formula and family stay the same.",
+          "❌ Position isomerism requires different formulae. ✅ Isomers by definition share the molecular formula; only the group's position on the chain moves.",
+          "❌ Tautomerism is just another type of structural isomerism with static forms. ✅ Tautomers interconvert dynamically through a labile H — they coexist in equilibrium, unlike stable functional isomers."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Chain = skeleton; position = moved group; functional = new group; metamerism = changed alkyl flanks (O/N/C=O between them); tautomerism = keto <=> enol with alpha-H. Signature pairs: C4H10, propanols, C2H6O, C4H10O ethers, CH3CHO.",
+          "When asked to \"explain with example\", write both structures of the pair and name the differing feature explicitly — the named feature is the mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): What is structural isomerism? Explain chain, position and functional isomerism with one example each.** — **Structural isomerism** is the phenomenon in which compounds have the **same molecular formula but different connectivity** — their atoms are joined in different arrangements. **Chain (skeletal) isomerism:** the **carbon skeletons differ** — butane (straight chain) and 2-methylpropane (branched chain), both C₄H₁₀; pentane, 2-methylbutane and 2,2-dimethylpropane give three chain isomers of C₅H₁₂. **Position isomerism:** the skeleton and functional group are identical but the group occupies **different positions on the chain** — **propan-1-ol** (OH on C-1) and **propan-2-ol** (OH on C-2), both C₃H₈O; likewise but-1-ene and but-2-ene. **Functional isomerism:** the same formula carries **different functional groups**, placing the compounds in different homologous series — **ethanol** (CH₃CH₂OH, an alcohol) and **dimethyl ether** (CH₃OCH₃, an ether), both C₂H₆O; also propanal (aldehyde) and propanone (ketone), both C₃H₆O.",
+          "**NEB-style (2m): What is metamerism? Give an example.** — **Metamerism** is a form of structural isomerism in which compounds share the **same functional group** but differ in the **alkyl groups attached on either side of the polyvalent atom or group** (oxygen in ethers, nitrogen in amines, the carbonyl carbon in ketones). Example: **ethoxyethane, C₂H₅–O–C₂H₅** (oxygen between two ethyl groups) and **methoxypropane, CH₃–O–C₃H₇** (oxygen between methyl and propyl) — both are ethers of formula C₄H₁₀O. The distribution of carbons around the hetero atom, not the skeleton or the group, is what differs."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Ethanol and dimethyl ether are:",
     "saq": "5-mark SAQ: **Structural isomerism** rewires the same atoms five ways. **Chain isomerism** changes the skeleton (butane/2-methylpropane; the three C₅H₁₂ isomers). **Position isomerism** slides one group along an unchanged skeleton (propan-1-ol/propan-2-ol). **Functional isomerism** swaps the group itself, jumping homologous series (ethanol/dimethyl ether; propanal/propanone). **Metamerism** keeps the group but redistributes the alkyl groups flanking a polyvalent atom (ethoxyethane/methoxypropane). **Tautomerism** is the odd one out — a **dynamic keto ⇌ enol equilibrium** (CH₃CHO ⇌ CH₂=CH–OH) driven by an α-hydrogen and acid/base catalysis, with the keto form dominant. Five diagnostic questions — skeleton? position? group? flanks? H-shift? — classify any pair on sight. Use - Chain: C₄H₁₀ → butane / 2-methylpropane; C₅H₁₂ → 3 isomers\n- Position: CH₃CH₂CH₂OH / CH₃CHOHCH₃\n- Functional: C₂H₆O → CH₃CH₂OH / CH₃OCH₃\n- Metamerism: C₂H₅–O–C₂H₅ / CH₃–O–C₃H₇\n- Tautomerism: CH₃CHO ⇌ CH₂=CH–OH. Write five distinct 1-mark elements.",
@@ -262,6 +608,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/04-structural-isomerism-and-its-types-chain-isomerism-position-isomerism-functional-isomerism-metam.json"
     ]

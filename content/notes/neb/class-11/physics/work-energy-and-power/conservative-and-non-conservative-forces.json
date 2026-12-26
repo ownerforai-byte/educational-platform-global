@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "work-energy-and-power",
@@ -229,6 +229,351 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Work, Energy and Power), \"Conservative and non-conservative forces\" is a quantitative concept topic. It builds on: Work-energy theorem; kinetic and potential energy; Conservation of energy. It prepares the learner for: Elastic and inelastic collisions. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "PE exists only where work is path-independent: the very definability of mgh rests on gravity's conservativeness.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Work-energy theorem; kinetic and potential energy and Conservation of energy before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "PE exists only where work is path-independent: the very definability of mgh rests on gravity's conservativeness."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Work by a conservative force over a closed loop is zero: W = −ΔPE — gravity returns every joule it took on the way up; friction (non-conservative) never does, converting the loop's work to heat instead. · PE exists only where work is path-independent: the very definability of mgh rests on gravity's conservativeness."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- W_conservative (closed path) = 0\n- W_conservative = −(PE_f − PE_i)\n- With friction: KE₁ + PE₁ = KE₂ + PE₂ + E_heat"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Forces That Keep Receipts vs Forces That Burn Them → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Staircase vs lift — lifting a box by h costs mgh by either route; dragging it there on rough floor costs differently by each route. · Why does a zigzag staircase cost the same as a lift against gravity?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most likely items: distinguish with examples; why friction has no PE; link to mechanical energy conservation. · Closed loop zero → conservative: lift a mass up and back down — gravity's net work is 0 J; drag the same mass around a loop on a rough table and friction's net work is negative every time — the loop test separates the two classes in one line."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Conservation of energy",
+      "Read the core definition: PE exists only where work is path-independent: the very definability of mgh rests on gravity's conservativeness.",
+      "Study 1. Topic Introduction — Forces That Keep Receipts vs Forces That Burn Them",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Forces That Keep Receipts vs Forces That Burn Them",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Co…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "Forces split by their bookkeeping. **Conservative forces** — gravity, the spring, electrostatic — do work independent of path and zero work around any closed loop; their work can be stored as potential energy ($W = -\\Delta PE$), and mechanical energy is conserved. **Non-conservative forces** — friction, air resistance, viscosity — do path-dependent, dissipative work: dragging a box 13 m zigzag costs more than 5 m direct, the closed-loop work is negative, and no friction-PE can exist. If a force's work were path-dependent, an out-and-back loop would create energy from nothing — impossible. Hence mechanical energy conservation ($KE + PE = $ const) is exactly the statement that all acting forces are conservative; friction rewrites the ledger with a heat term."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Work, Energy and Power",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 65,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "work-energy-and-power",
+    "syllabusIndex": 65,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Power",
+      "Work-energy theorem; kinetic and potential energy",
+      "Conservation of energy"
+    ],
+    "leadsTo": [
+      "Elastic and inelastic collisions"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short answer (3m): Show that if a force's work depended on the path, energy could be created.** — Take two paths A and B between the same points with different works W_A > W_B. Go out by A and return by B: net work W_A − W_B > 0 on a closed loop, repeatable indefinitely — free energy from nowhere, violating conservation. Hence work must be path-independent for a conservative force.",
+      "***Staircase vs lift*** — lifting a box by h costs mgh by either route; dragging it there on rough floor costs differently by each route.",
+      "Explain: Work by a conservative force over a closed loop is zero: W = −ΔPE — gravity returns every joule it took on the way up; friction (non-conservative) never does, converting the loop's work to heat instead."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Conservative and non-conservative forces\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Conservative and non-conservative forces — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Work by a conservative force over a closed loop is zero: W = −ΔPE — gravity returns every joule it took on the way up; friction (non-conservative) never does, converting the loop's work to heat instead.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- W_conservative (closed path) = 0\n- W_conservative = −(PE_f − PE_i)\n- With friction: KE₁ + PE₁ = KE₂ + PE₂ + E_heat",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "PE exists only where work is path-independent: the very definability of mgh rests on gravity's conservativeness.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Gravity vs friction receipts",
+          "gravity returns exactly what it took (path-independent); friction keeps everything (path-dependent, dissipative)."
+        ],
+        [
+          "Conservative ≠ 'always helpful'",
+          "gravity can do negative work on the way up — conservativeness is about bookkeeping, not direction."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- W_conservative (closed path) = 0\n- W_conservative = −(PE_f − PE_i)\n- With friction: KE₁ + PE₁ = KE₂ + PE₂ + E_heat",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Closed loop zero → conservative: lift a mass up and back down — gravity's net work is 0 J; drag the same mass around a loop on a rough table and friction's net work is negative every time — the loop test separates the tw…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which of the following is a conservative force?",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "A block slides 5 m on a rough surface (μ_k = 0.3) and returns to its starting point. The net work done by friction is:",
+          "C",
+          ""
+        ],
+        [
+          "Q3",
+          "Which statement about conservative forces is correct?",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "A 2 kg mass falls 10 m. Air resistance does −20 J of work. The speed at the ground is: (g = 10 m/s²)",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "The work done by a conservative force around a closed loop is:",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Conservative and non-conservative forces — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Conservative and non-conservative forces Work, Energy and Power diagram",
+      "schematic": true,
+      "nodes": [
+        "Conservation of energy",
+        "Conservative and non-conservative forces",
+        "1. Topic Introduction — Forces That Keep Receipts vs Forces That Burn Them",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Conservative and non-conservative forces — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Conservative and non-conservative forces labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Work by a conservative force over a closed loop is zero: W = −ΔPE — gravity returns every joule it took on the way up; friction (non-conservative) never does, converting the loop's work to heat instead.",
+        "- W_conservative (closed path) = 0\n- W_conservative = −(PE_f − PE_i)\n- With friction: KE₁ + PE₁ = KE₂ + PE₂ + E_heat"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Conservative and non-conservative forces",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Forces split by their bookkeeping. **Conservative forces** — gravity, the spring, electrostatic — do work independent of path and zero work around any closed loop; their work can be stored as potential energy ($W = -\\Delta PE$), and mechanical energy is conserved. **Non-conservative forces** — friction, air resistance, viscosity — do path-dependent, dissipative work: dragging a box 13 m zigzag costs more than 5 m direct, the closed-loop work is negative, and no friction-PE can exist. If a force's work were path-dependent, an out-and-back loop would create energy from nothing — impossible. Hence mechanical energy conservation ($KE + PE = $ const) is exactly the statement that all acting forces are conservative; friction rewrites the ledger with a heat term.",
+          "**PE exists only where work is path-independent:** the very definability of mgh rests on gravity's conservativeness.",
+          "Work by a conservative force over a closed loop is zero: W = −ΔPE — gravity returns every joule it took on the way up; friction (non-conservative) never does, converting the loop's work to heat instead."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Forces That Keep Receipts vs Forces That Burn Them",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation",
+          "\"Conservative forces keep receipts; friction burns them.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- W_conservative (closed path) = 0\n- W_conservative = −(PE_f − PE_i)\n- With friction: KE₁ + PE₁ = KE₂ + PE₂ + E_heat"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Staircase vs lift*** — lifting a box by h costs mgh by either route; dragging it there on rough floor costs differently by each route."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Gravity vs friction receipts:** gravity returns exactly what it took (path-independent); friction keeps everything (path-dependent, dissipative).",
+          "**Conservative ≠ 'always helpful':** gravity can do negative work on the way up — conservativeness is about bookkeeping, not direction."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Closed loop zero → conservative: lift a mass up and back down — gravity's net work is 0 J; drag the same mass around a loop on a rough table and friction's net work is negative every time — the loop test separates the two classes in one line.",
+          "Most likely items: distinguish with examples; why friction has no PE; link to mechanical energy conservation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short answer (3m): Show that if a force's work depended on the path, energy could be created.** — Take two paths A and B between the same points with different works W_A > W_B. Go out by A and return by B: net work W_A − W_B > 0 on a closed loop, repeatable indefinitely — free energy from nowhere, violating conservation. Hence work must be path-independent for a conservative force."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Which of the following is a conservative force?",
     "saq": "5-mark SAQ: Forces split by their bookkeeping. **Conservative forces** — gravity, the spring, electrostatic — do work independent of path and zero work around any closed loop; their work can be stored as potential energy ($W = -\\Delta PE$), and mechanical energy is conserved. **Non-conservative forces** — friction, air resistance, viscosity — do path-dependent, dissipative work: dragging a box 13 m zigzag costs more than 5 m direct, the closed-loop work is negative, and no friction-PE can exist. If a force's work were path-dependent, an out-and-back loop would create energy from nothing — impossible. Hence mechanical energy conservation ($KE + PE = $ const) is exactly the statement that all acting forces are conservative; friction rewrites the ledger with a heat term. Use - W_conservative (closed path) = 0\n- W_conservative = −(PE_f − PE_i)\n- With friction: KE₁ + PE₁ = KE₂ + PE₂ + E_heat. Write five distinct 1-mark elements.",
@@ -246,6 +591,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/work-energy-and-power/05-conservative-and-non-conservative-forces.json"
     ]

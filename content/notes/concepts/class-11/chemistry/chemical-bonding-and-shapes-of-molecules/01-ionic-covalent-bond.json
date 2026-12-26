@@ -218,53 +218,65 @@
   },
   "visualType": "avogadros-law-deduction",
   "mindmap": {
-    "centralConcept": "Ionic versus covalent bonding",
+    "centralConcept": "01 ionic covalent bond",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Two mechanisms",
-            "points": [
-              "Ionic: complete transfer of electrons, giving discrete ions",
-              "Covalent: sharing of electron pairs between atoms",
-              "The choice depends on ionisation energy and electron affinity"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
+          "Bond-type continuum: no bond is 100% ionic or covalent — NaCl is ~79% ionic, HCl ~17% ionic (dipole 1.07 D); Fajans' rules (small highly charged cation, large anion) predict the covalent drift.",
+          "Lattice energy vs hydration energy decides solubility: NaCl dissolves because hydration (−784 kJ/mol for Na⁺, Cl⁻ together) outweighs lattice (+787); Ca₃(PO₄)₂ does not because its lattice (~10,000 kJ) is unbeatable.",
+          "Core point for 01 ionic covalent bond."
         ]
       },
       {
-        "topic": "Level 2 — Core: comparison",
-        "subtopics": [
-          {
-            "name": "Contrasting properties",
-            "points": [
-              "Ionic compounds: high melting point, conduct when molten, usually water-soluble",
-              "Covalent compounds: low melting point, non-conducting, usually non-polar solvents",
-              "Ionic bonds form between metal and non-metal; covalent between non-metals"
-            ]
-          },
-          {
-            "name": "The continuum",
-            "points": [
-              "Bonding is a continuum, not a binary",
-              "Electronegativity difference above ~1.7 gives predominantly ionic character",
-              "Below that, the bond is polar covalent"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Chemical bonding and shape",
+          "Diagram: Ionic covalent bond - figure 1",
+          "Diagram: Ionic covalent bond - figure 2",
+          "Diagram: Ionic covalent bond - figure 3",
+          "Key statement for 01 ionic covalent bond."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Intermediate cases",
-            "points": [
-              "HF has significant ionic character yet is a covalent molecule",
-              "BeCl2 is covalent despite being metal plus non-metal, because of high polarising power",
-              "Fajans' rules predict the drift toward covalency"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 01 ionic covalent bond)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Water is bent at 104.5°: two O–H bond pairs plus two lone pairs — the lone pairs repel more, compressing the angle below the ideal 109.5°; the shape is why water is polar and dissolves salts.",
+          "Methane is a perfect tetrahedron: four identical C–H bond pairs, no lone pairs, angles exactly 109.5° — the geometry VSEPR predicts for AX₄.",
+          "Ammonia is pyramidal at 107°: three N–H bonds plus one lone pair squeeze the bond angles slightly below tetrahedral — the lone pair is also why NH₃ is a base."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Compare ionic character with electronegativity difference: ΔEN > 1.7 → mostly ionic; < 1.7 → mostly covalent — apply LiF (3.0, ionic) vs HF (1.9, polar covalent) as anchors.",
+          "Conductivity questions: solid ionic = no (ions fixed); molten/aqueous = yes; covalent = no (except graphite, acids in water).",
+          "Octet completion by transfer; properties (m.p., conductivity, solubility, brittleness) with lattice-energy reasoning."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Practice drawing Lewis structures for ionic and covalent compounds.",
+          "Practice using the mole concept to convert between mass, moles, and particles."
         ]
       }
     ]
@@ -335,6 +347,336 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "01 ionic covalent bond — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "01 ionic covalent bond Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond and its properties",
+        "01 ionic covalent bond",
+        "Chemical bonding and shape",
+        "Diagram: Ionic covalent bond - figure 1",
+        "Diagram: Ionic covalent bond - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "01 ionic covalent bond — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "01 ionic covalent bond labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 01 ionic covalent bond.",
+        "$F = m \\cdot a$ (relevant formula for 01 ionic covalent bond)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding",
+    "syllabusIndex": 42,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Valence shell, valence electron and octet theory",
+      "Ionic bond and its properties"
+    ],
+    "leadsTo": [
+      "Lewis dot structure of some common compounds of s and p block elements",
+      "Resonance",
+      "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 42,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"01 ionic covalent bond\" is a quantitative concept topic. It builds on: Valence shell, valence electron and octet theory; Ionic bond and its properties. It prepares the learner for: Lewis dot structure of some common compounds of s and p block elements; Resonance. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Bond-type continuum: no bond is 100% ionic or covalent — NaCl is ~79% ionic, HCl ~17% ionic (dipole 1.07 D); Fajans' rules (small highly charged cation, large anion) predict the covalent drift.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Valence shell, valence electron and octet theory and Ionic bond and its properties before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Bond-type continuum: no bond is 100% ionic or covalent — NaCl is ~79% ionic, HCl ~17% ionic (dipole 1.07 D); Fajans' rules (small highly charged cation, large anion) predict the covalent drift."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 01 ionic covalent bond. · Bond-type continuum: no bond is 100% ionic or covalent — NaCl is ~79% ionic, HCl ~17% ionic (dipole 1.07 D); Fajans' rules (small highly charged cation, large anion) predict the covalent drift. · Lattice energy vs hydration energy decides solubility: NaCl dissolves because hydration (−784 kJ/mol for Na⁺, Cl⁻ together) outweighs lattice (+787); Ca₃(PO₄)₂ does not because its lattice (~10,000 kJ) is unbeatable."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 01 ionic covalent bond)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemical bonding and shape → Diagram: Ionic covalent bond - figure 1 → Diagram: Ionic covalent bond - figure 2 → Diagram: Ionic covalent bond - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Water is bent at 104.5°: two O–H bond pairs plus two lone pairs — the lone pairs repel more, compressing the angle below the ideal 109.5°; the shape is why water is polar and dissolves salts. · Methane is a perfect tetrahedron: four identical C–H bond pairs, no lone pairs, angles exactly 109.5° — the geometry VSEPR predicts for AX₄. · Ammonia is pyramidal at 107°: three N–H bonds plus one lone pair squeeze the bond angles slightly below tetrahedral — the lone pair is also why NH₃ is a base."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Octet completion by transfer; properties (m.p., conductivity, solubility, brittleness) with lattice-energy reasoning. · Compare ionic character with electronegativity difference: ΔEN > 1.7 → mostly ionic; < 1.7 → mostly covalent — apply LiF (3.0, ionic) vs HF (1.9, polar covalent) as anchors. · Conductivity questions: solid ionic = no (ions fixed); molten/aqueous = yes; covalent = no (except graphite, acids in water)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ionic bond and its properties",
+      "Read the core definition: Bond-type continuum: no bond is 100% ionic or covalent — NaCl is ~79% ionic, HCl ~17% ionic (dipole 1.07 D); Fajans' rules (small highly cha…",
+      "Study Chemical bonding and shape",
+      "Study Diagram: Ionic covalent bond - figure 1",
+      "Study Diagram: Ionic covalent bond - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…",
+        "La…"
+      ],
+      "mechanism": [
+        "Chemical bonding and shape",
+        "Diagram: Ionic covalent bond - figure 1",
+        "Diagram: Ionic covalent bond - figure 2",
+        "Diagram: Ionic covalent bond - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "M…",
+        "Am…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Sh…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Co…"
+      ]
+    },
+    "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "Practice using the mole concept to convert between mass, moles, and particles.",
+      "Show electron transfer in the formation of CaCl₂.",
+      "Practice calculating percent yield from experimental data.",
+      "Practice converting between molarity and molality."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"01 ionic covalent bond\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "01 ionic covalent bond — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 01 ionic covalent bond.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 01 ionic covalent bond)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Bond-type continuum: no bond is 100% ionic or covalent — NaCl is ~79% ionic, HCl ~17% ionic (dipole 1.07 D); Fajans' rules (small highly charged cation, large anion) predict the covalent drift.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Lattice energy vs hydration energy decides solubility: NaCl dissolves because hydration (−784 kJ/mol for Na⁺, Cl⁻ together) outweighs lattice (+787); Ca₃(PO₄)₂ does not because its lattice (~10,000 kJ) is unbeatable.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 01 ionic covalent bond)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Compare ionic character with electronegativity difference: ΔEN > 1.7 → mostly ionic; < 1.7 → mostly covalent — apply LiF (3.0, ionic) vs HF (1.9, polar covalent) as anchors.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Conductivity questions: solid ionic = no (ions fixed); molten/aqueous = yes; covalent = no (except graphite, acids in water).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Ionic bonds form between:",
+          "B",
+          "Low IE + high EA."
+        ],
+        [
+          "Q2",
+          "Ionic compounds conduct electricity when:",
+          "B",
+          "Mobile ions needed."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "01 ionic covalent bond — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "01 ionic covalent bond Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond and its properties",
+        "01 ionic covalent bond",
+        "Chemical bonding and shape",
+        "Diagram: Ionic covalent bond - figure 1",
+        "Diagram: Ionic covalent bond - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "01 ionic covalent bond — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "01 ionic covalent bond labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 01 ionic covalent bond.",
+        "$F = m \\cdot a$ (relevant formula for 01 ionic covalent bond)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

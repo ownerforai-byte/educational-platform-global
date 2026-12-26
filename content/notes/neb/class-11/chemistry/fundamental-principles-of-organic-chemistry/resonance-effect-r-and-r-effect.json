@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "fundamental-principles-of-organic-chemistry",
@@ -83,6 +83,8 @@
     "### Diagram: Resonance effect r and r effect - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect r and r effect - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect r and r effect - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "```svg +R donation vs −R withdrawal — where the ring gets rich or poor\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><circle cx=\"180\" cy=\"150\" r=\"55\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"38\" fill=\"non…",
+    "Inductive effect: electron withdrawal/donation through σ bonds.",
     "**Resonance** exists where one Lewis structure is not enough: the molecule is a **hybrid of canonical forms** that differ only in electron placement — **electrons move, atoms never do** — and the hybrid is stabilised by the **resonance energy** (benzene ≈150 kJ/mol). The NEB 2023 classics: **ozone**, ⁻O–O⁺=O ↔ O=O⁺–O⁻, whose two bonds are really identical; and **benzene**, whose two Kekulé structures average to six equal 1.39 Å C–C bonds with delocalised π electrons — hence substitution over addition. The **resonance (mesomeric) effect** extends the idea to substituents: **+R groups** (−OH, −OR, −NH₂, halogens) donate lone-pair electrons into the ring, enriching and activating the **ortho/para** positions; **−R groups** (−NO₂, −CN, −CHO, −COOH) withdraw π-electrons, deactivating the ring and directing **meta**. Resonance travels through π systems; the inductive effect through σ bonds — together they map the electron geography of every aromatic and conjugated molecule."
   ],
   "specificConditions": [],
@@ -529,9 +531,519 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Resonance effect: +R and -R effect\" is a application & impact topic. It builds on: Electrophiles, nucleophiles and free-radicals; Inductive effect: +I and -I effect. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "+R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Electrophiles, nucleophiles and free-radicals and Inductive effect: +I and -I effect before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "+R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 07 resonance effect plus r and minus r effect. · +R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para. · −R withdrawers (−NO₂, −CHO, −CN, −COOH) pull π density, depleting o/p and concentrating positive charge there — nitrobenzene nitrates ~10⁴ times SLOWER and gives the meta product. · Halobenzenes are the textbook conflict: −I deactivates (slower reactions) while +R from lone pairs directs ortho/para — both effects coexist and each is examined separately."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive — +R and −R through the π system → Principles of organic chemistry → Diagram: Resonance effect plus r and minus r - figure 2 → Diagram: Resonance effect plus r and minus r - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "CH₄ + Cl₂ → CH₃Cl (free radical substitution) · Practice distinguishing prokaryotic from eukaryotic cells. · Practice drawing and labeling the fluid mosaic model of the cell membrane."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Resonance vs inductive: resonance acts through π bonds at long range and can alternate (+/−); induction acts through σ, weakening with distance — write both halves. · Orientation table: o/p directors –CH₃, –OH, –NH₂, halogens; m directors –NO₂, –SO₃H, –CHO, –COOH — memorise both columns. · Recall the formula for Resonance Effect — +R and -R."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Inductive effect: +I and -I effect",
+      "Read the core definition: +R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrat…",
+      "Study Deep dive — +R and −R through the π system",
+      "Study Principles of organic chemistry",
+      "Study Diagram: Resonance effect plus r and minus r - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "+…",
+        "−R…"
+      ],
+      "mechanism": [
+        "Deep dive — +R and −R through the π system",
+        "Principles of organic chemistry",
+        "Diagram: Resonance effect plus r and minus r - figure 2",
+        "Diagram: Resonance effect plus r and minus r - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "O…",
+        "Re…"
+      ]
+    },
+    "summary": "```svg +R donation vs −R withdrawal — where the ring gets rich or poor\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><circle cx=\"180\" cy=\"150\" r=\"55\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"38\" fill=\"non…"
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 71,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 35,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 35,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+      "Electrophiles, nucleophiles and free-radicals",
+      "Inductive effect: +I and -I effect"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Draw +R delocalisation for anisole.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resonance effect: +R and -R effect\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resonance effect: +R and -R effect — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 07 resonance effect plus r and minus r effect.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "+R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "−R withdrawers (−NO₂, −CHO, −CN, −COOH) pull π density, depleting o/p and concentrating positive charge there — nitrobenzene nitrates ~10⁴ times SLOWER and gives the meta product.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Resonance Effect — +R and -R.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which group is +R?",
+          "B",
+          "Lone pair donation."
+        ],
+        [
+          "Q2",
+          "+R groups increase electron density at:",
+          "B",
+          "Conjugation pattern."
+        ]
+      ]
+    },
+    {
+      "title": "05 resonance effect — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 05 resonance effect.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 05 resonance effect)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Resonance delocalisation always stabilises: the benzyl cation C₆H₅–CH₂⁺ spreads the charge over four positions and is far more stable than propyl cation — this is why toluene chlorinates at the ring, not the side chain,…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Structure rules: resonance structures must have identical atom positions, identical σ skeleton, only π/lone-pair electrons move; the hybrid has fractional bond orders (benzene C–C = 1.5).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 05 resonance effect)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Rank carbocation stability: benzyl/allyl (resonance) > 3° > 2° > 1° > methyl — resonance trumps substitution, quote the full ladder.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Check resonance validity: atoms never move, only electrons — if a drawn structure shifts an atom, it is not a resonance structure and scores zero.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which group is +R?",
+          "B",
+          "Lone pair donation."
+        ],
+        [
+          "Q2",
+          "+R groups increase electron density at:",
+          "B",
+          "Conjugation pattern."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resonance effect: +R and -R effect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resonance effect: +R and -R effect Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Inductive effect: +I and -I effect",
+        "Resonance effect: +R and -R effect",
+        "Deep dive — +R and −R through the π system",
+        "Principles of organic chemistry",
+        "Diagram: Resonance effect plus r and minus r - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resonance effect: +R and -R effect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resonance effect: +R and -R effect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 07 resonance effect plus r and minus r effect.",
+        "$F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "05 resonance effect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "05 resonance effect Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Inductive effect: +I and -I effect",
+        "05 resonance effect",
+        "Principles of organic chemistry",
+        "Diagram: Resonance effect - figure 1",
+        "Diagram: Resonance effect - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "05 resonance effect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "05 resonance effect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 05 resonance effect.",
+        "$F = m \\cdot a$ (relevant formula for 05 resonance effect)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resonance effect: +R and -R effect",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "```svg +R donation vs −R withdrawal — where the ring gets rich or poor\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><circle cx=\"180\" cy=\"150\" r=\"55\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"38\" fill=\"non…",
+          "+R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para.",
+          "−R withdrawers (−NO₂, −CHO, −CN, −COOH) pull π density, depleting o/p and concentrating positive charge there — nitrobenzene nitrates ~10⁴ times SLOWER and gives the meta product.",
+          "Halobenzenes are the textbook conflict: −I deactivates (slower reactions) while +R from lone pairs directs ortho/para — both effects coexist and each is examined separately.",
+          "Core point for 07 resonance effect plus r and minus r effect."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive — +R and −R through the π system",
+          "Principles of organic chemistry",
+          "Diagram: Resonance effect plus r and minus r - figure 2",
+          "Diagram: Resonance effect plus r and minus r - figure 3",
+          "Key statement for 07 resonance effect plus r and minus r effect."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "CH₄ + Cl₂ → CH₃Cl (free radical substitution)"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Resonance Effect — +R and -R.",
+          "Resonance vs inductive: resonance acts through π bonds at long range and can alternate (+/−); induction acts through σ, weakening with distance — write both halves.",
+          "Orientation table: o/p directors –CH₃, –OH, –NH₂, halogens; m directors –NO₂, –SO₃H, –CHO, –COOH — memorise both columns."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Draw +R delocalisation for anisole.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Which group is +R?",
-    "saq": "5-mark SAQ: **Resonance** exists where one Lewis structure is not enough: the molecule is a **hybrid of canonical forms** that differ only in electron placement — **electrons move, atoms never do** — and the hybrid is stabilised by the **resonance energy** (benzene ≈150 kJ/mol). The NEB 2023 classics: **ozone**, ⁻O–O⁺=O ↔ O=O⁺–O⁻, whose two bonds are really identical; and **benzene**, whose two Kekulé structures average to six equal 1.39 Å C–C bonds with delocalised π electrons — hence substitution over addition. The **resonance (mesomeric) effect** extends the idea to substituents: **+R groups** (−OH, −OR, −NH₂, halogens) donate lone-pair electrons into the ring, enriching and activating the **ortho/para** positions; **−R groups** (−NO₂, −CN, −CHO, −COOH) withdraw π-electrons, deactivating the ring and directing **meta**. Resonance travels through π systems; the inductive effect through σ bonds — together they map the electron geography of every aromatic and conjugated molecule. Use $F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: ```svg +R donation vs −R withdrawal — where the ring gets rich or poor\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><circle cx=\"180\" cy=\"150\" r=\"55\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"38\" fill=\"non… Use $F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Resonance effect: +R and -R effect\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -546,6 +1058,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/07-resonance-effect-plus-r-and-minus-r-effect.json",
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/05-resonance-effect.json",

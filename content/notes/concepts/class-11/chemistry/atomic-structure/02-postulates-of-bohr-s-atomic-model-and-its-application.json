@@ -345,6 +345,456 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Postulates of Bohr's atomic model and its application — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Rutherford's atomic model and its limitations",
+        "Postulates of Bohr's atomic model and its application",
+        "Postulates of Bohr's atomic model and its application",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Postulates of Bohr's atomic model and its application — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "In a Bohr orbit the electron's kinetic energy is −E and potential energy is 2E (so PE = −2KE), and the ionisation energy from level n is 13.6·Z²/n² eV — for hydrogen's ground state, exactly 13.6 eV.",
+        "mvr = n·h/2π (quantized angular momentum)",
+        "rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 128,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Rutherford's atomic model and its limitations"
+    ],
+    "leadsTo": [
+      "Spectrum of hydrogen atom",
+      "Defects of Bohr's theory",
+      "Elementary idea of quantum mechanical model: de Broglie's wave equation"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Atomic Structure",
+    "nebPriorityScore": 47,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 128,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Atomic Structure), \"Postulates of Bohr's atomic model and its application\" is a application & impact topic. It builds on: Rutherford's atomic model and its limitations. It prepares the learner for: Spectrum of hydrogen atom; Defects of Bohr's theory. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Bohr's postulates in compact form: (1) electrons move in fixed circular orbits with quantised angular momentum mvr = nh/2π; (2) no radiation while in an orbit; (3) radiation occurs only on jumping between orbits, hν = E₂ − E₁.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Rutherford's atomic model and its limitations before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Bohr's postulates in compact form: (1) electrons move in fixed circular orbits with quantised angular momentum mvr = nh/2π; (2) no radiation while in an orbit; (3) radiation occurs only on jumping between orbits, hν = E₂ − E₁."
+      },
+      {
+        "stage": "Key principles",
+        "content": "In a Bohr orbit the electron's kinetic energy is −E and potential energy is 2E (so PE = −2KE), and the ionisation energy from level n is 13.6·Z²/n² eV — for hydrogen's ground state, exactly 13.6 eV. · Bohr's postulates in compact form: (1) electrons move in fixed circular orbits with quantised angular momentum mvr = nh/2π; (2) no radiation while in an orbit; (3) radiation occurs only on jumping between orbits, hν = E₂ − E₁. · The model's numerical victories: hydrogen's radius rₙ = 0.529n² Å and energy Eₙ = −13.6/n² eV fall straight out of the postulates. Example: r₂ = 2.12 Å, E₂ = −3.4 eV — the level diagram of every hydrogen question. · Bohr's model explains atomic spectra as level differences: the Balmer, Lyman and Paschen series are transitions to n = 2, 1, 3 respectively. Example: 3→2 gives 656 nm red, the first line an exam asks for."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "mvr = n·h/2π (quantized angular momentum) · rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å · vₙ = Z·e²/2ε₀nh = Z·v₁/n where v₁ = 2.18×10⁶ m/s · Bohr energy: Eₙ = −13.6·Z²/n² eV — negative because the electron is bound; e.g. H in n = 2 sits at −3.4 eV, so ionising it from there needs only 3.4 eV."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Postulates of Bohr's atomic model and its application → 2. Fundamental Conceptual Understanding → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: Bohr's postulates, derived formulas, hydrogen-like applications, spectral series (within Atomic Structure). · Out of scope: detailed quantum mechanical model, spin-orbit coupling, multi-electron atoms — later topics. · State the limit/condition where a rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Hydrogen n=2: r=2.116 Å, v=1.09×10⁶ m/s, E=-3.4 eV. · He⁺ n=1: r=0.265 Å, v=4.36×10⁶ m/s, E=-54.4 eV. · Balmer series (visible): 3→2 = 656.3 nm, 4→2 = 486.1 nm, 5→2 = 434.0 nm."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Link the third postulate to the Balmer series explicitly — that is the application mark. · Most passed → empty space. Few deflected → concentrated charge. Very few back → massive nucleus. · Stability problem: orbiting e⁻ should radiate → spiral in → atom collapses (doesn't happen)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Rutherford's atomic model and its limitations",
+      "Read the core definition: Bohr's postulates in compact form: (1) electrons move in fixed circular orbits with quantised angular momentum mvr = nh/2π; (2) no radiation…",
+      "Study Postulates of Bohr's atomic model and its application",
+      "Study 2. Fundamental Conceptual Understanding",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Postulates of Bohr's atomic model and its application",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "r…",
+        "vₙ…",
+        "Boh…",
+        "1/λ…",
+        "IE =…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "H…",
+        "Ba…",
+        "Ion…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ B…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "SH…",
+        "SHO…"
+      ],
+      "examFocus": [
+        "…",
+        "M…",
+        "St…",
+        "Spe…"
+      ]
+    },
+    "summary": "Bohr's model (1913) introduced quantized orbits (mvr = nħ) where electrons don't radiate. Derived formulas: rₙ = n²a₀/Z, vₙ = Zv₁/n, Eₙ = -13.6Z²/n² eV. Explains hydrogen spectrum via 1/λ = RZ²(1/n_f² - 1/nᵢ²). Works for H-like ions only; fails for multi-electron atoms, fine structure, Zeeman/Stark. Correspondence principle: n→∞ recovers classical physics. Figures: Bohr orbits, energy level diagram, spectral series regions."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "SHORT (2 marks): State the four postulates of Bohr's atomic model.",
+      "SHORT (3 marks): Derive the expression for radius of nth orbit in hydrogen-like ion.",
+      "SHORT (3 marks): Derive En = -13.6 Z²/n² eV and calculate ionisation energy of He⁺.",
+      "SHORT (2 marks): Show that KE = -E and PE = 2E for an electron in a Bohr orbit.",
+      "SHORT (3 marks): Calculate radius and velocity of electron in second orbit of hydrogen."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Postulates of Bohr's atomic model and its application\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Postulates of Bohr's atomic model and its application — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "In a Bohr orbit the electron's kinetic energy is −E and potential energy is 2E (so PE = −2KE), and the ionisation energy from level n is 13.6·Z²/n² eV — for hydrogen's ground state, exactly 13.6 eV.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "mvr = n·h/2π (quantized angular momentum)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "vₙ = Z·e²/2ε₀nh = Z·v₁/n where v₁ = 2.18×10⁶ m/s",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Bohr's postulates in compact form: (1) electrons move in fixed circular orbits with quantised angular momentum mvr = nh/2π; (2) no radiation while in an orbit; (3) radiation occurs only on jumping between orbits, hν = E₂…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The model's numerical victories: hydrogen's radius rₙ = 0.529n² Å and energy Eₙ = −13.6/n² eV fall straight out of the postulates. Example: r₂ = 2.12 Å, E₂ = −3.4 eV — the level diagram of every hydrogen question.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Bohr's model works for all atoms. ✅ Only for hydrogen-like (single electron) systems",
+          "H, He⁺, Li²⁺, Be³⁺..."
+        ],
+        [
+          "Common error",
+          "❌ Bohr's orbits are the same as orbitals. ✅ Orbits are definite paths; orbitals are probability clouds (ψ²)."
+        ],
+        [
+          "Common error",
+          "❌ Angular momentum is nħ for all quantum states. ✅ Quantum mechanics gives √[l(l+1)]ħ; only Bohr's circular orbits give nħ."
+        ],
+        [
+          "Common error",
+          "❌ Bohr's model explains fine structure and Zeeman splitting. ✅ It cannot; needs spin and magnetic quantum numbers from QM."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "mvr = n·h/2π (quantized angular momentum)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "vₙ = Z·e²/2ε₀nh = Z·v₁/n where v₁ = 2.18×10⁶ m/s",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Most passed → empty space. Few deflected → concentrated charge. Very few back → massive nucleus.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Stability problem: orbiting e⁻ should radiate → spiral in → atom collapses (doesn't happen).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Spectra problem: predicts continuous, observes discrete lines.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In Bohr's model, the angular momentum of the electron is:",
+          "A",
+          "mvr = nh/2π is the quantisation postulate."
+        ],
+        [
+          "Q2",
+          "The energy of an electron in the n-th orbit of hydrogen is:",
+          "B",
+          "Energy is negative (bound) and falls as 1/n²."
+        ],
+        [
+          "Q3",
+          "Bohr's model explains quantitatively:",
+          "B",
+          "It is exact only for one-electron systems."
+        ],
+        [
+          "Q4",
+          "When an electron jumps from n = 4 to n = 2, the line belongs to:",
+          "B",
+          "Series are named by the final level n = 2 → Balmer (visible)."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Postulates of Bohr's atomic model and its application — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application Atomic Structure diagram",
+      "schematic": true,
+      "nodes": [
+        "Rutherford's atomic model and its limitations",
+        "Postulates of Bohr's atomic model and its application",
+        "Postulates of Bohr's atomic model and its application",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Postulates of Bohr's atomic model and its application — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "In a Bohr orbit the electron's kinetic energy is −E and potential energy is 2E (so PE = −2KE), and the ionisation energy from level n is 13.6·Z²/n² eV — for hydrogen's ground state, exactly 13.6 eV.",
+        "mvr = n·h/2π (quantized angular momentum)",
+        "rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Postulates of Bohr's atomic model and its application",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Bohr's model (1913) introduced quantized orbits (mvr = nħ) where electrons don't radiate. Derived formulas: rₙ = n²a₀/Z, vₙ = Zv₁/n, Eₙ = -13.6Z²/n² eV. Explains hydrogen spectrum via 1/λ = RZ²(1/n_f² - 1/nᵢ²). Works for H-like ions only; fails for multi-electron atoms, fine structure, Zeeman/Stark. Correspondence principle: n→∞ recovers classical physics. Figures: Bohr orbits, energy level diagram, spectral series regions.",
+          "Bohr's postulates in compact form: (1) electrons move in fixed circular orbits with quantised angular momentum mvr = nh/2π; (2) no radiation while in an orbit; (3) radiation occurs only on jumping between orbits, hν = E₂ − E₁.",
+          "The model's numerical victories: hydrogen's radius rₙ = 0.529n² Å and energy Eₙ = −13.6/n² eV fall straight out of the postulates. Example: r₂ = 2.12 Å, E₂ = −3.4 eV — the level diagram of every hydrogen question.",
+          "Bohr's model explains atomic spectra as level differences: the Balmer, Lyman and Paschen series are transitions to n = 2, 1, 3 respectively. Example: 3→2 gives 656 nm red, the first line an exam asks for.",
+          "In a Bohr orbit the electron's kinetic energy is −E and potential energy is 2E (so PE = −2KE), and the ionisation energy from level n is 13.6·Z²/n² eV — for hydrogen's ground state, exactly 13.6 eV."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Postulates of Bohr's atomic model and its application",
+          "2. Fundamental Conceptual Understanding",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "Statement 1: Rutherford's alpha scattering experiment established the nuclear model of the atom with a dense central nucleus.",
+          "Statement 2: The atom is mostly empty space — evidenced by most alpha particles passing through undeflected."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "mvr = n·h/2π (quantized angular momentum)",
+          "rₙ = n²a₀/Z where a₀ = 4πε₀ħ²/me² = 0.529 Å",
+          "vₙ = Z·e²/2ε₀nh = Z·v₁/n where v₁ = 2.18×10⁶ m/s",
+          "Bohr energy: Eₙ = −13.6·Z²/n² eV — negative because the electron is bound; e.g. H in n = 2 sits at −3.4 eV, so ionising it from there needs only 3.4 eV.",
+          "1/λ = R·Z²(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Hydrogen n=2: r=2.116 Å, v=1.09×10⁶ m/s, E=-3.4 eV.",
+          "He⁺ n=1: r=0.265 Å, v=4.36×10⁶ m/s, E=-54.4 eV.",
+          "Balmer series (visible): 3→2 = 656.3 nm, 4→2 = 486.1 nm, 5→2 = 434.0 nm.",
+          "Ionization energies: H 13.6 eV, He⁺ 54.4 eV, Li²⁺ 122.4 eV."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Bohr's model works for all atoms. ✅ Only for hydrogen-like (single electron) systems: H, He⁺, Li²⁺, Be³⁺...",
+          "❌ Bohr's orbits are the same as orbitals. ✅ Orbits are definite paths; orbitals are probability clouds (ψ²).",
+          "❌ Angular momentum is nħ for all quantum states. ✅ Quantum mechanics gives √[l(l+1)]ħ; only Bohr's circular orbits give nħ.",
+          "❌ Bohr's model explains fine structure and Zeeman splitting. ✅ It cannot; needs spin and magnetic quantum numbers from QM."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Most passed → empty space. Few deflected → concentrated charge. Very few back → massive nucleus.",
+          "Stability problem: orbiting e⁻ should radiate → spiral in → atom collapses (doesn't happen).",
+          "Spectra problem: predicts continuous, observes discrete lines.",
+          "Link the third postulate to the Balmer series explicitly — that is the application mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "SHORT (2 marks): State the four postulates of Bohr's atomic model.",
+          "SHORT (3 marks): Derive the expression for radius of nth orbit in hydrogen-like ion."
+        ]
+      }
+    ]
+  }
 }

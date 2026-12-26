@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "fundamental-principles-of-organic-chemistry",
@@ -245,6 +245,350 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Electrophiles, nucleophiles and free-radicals\" is a quantitative concept topic. It builds on: Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form); Preliminary idea of reaction mechanism: homolytic and heterolytic fission. It prepares the learner for: Inductive effect: +I and -I effect; Resonance effect: +R and -R effect. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Match attacker to target: electrophiles find π bonds and lone pairs, nucleophiles find δ+ carbons, radicals strip hydrogens — identify the reagent class and the reaction predicts itself.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) and Preliminary idea of reaction mechanism: homolytic and heterolytic fission before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Match attacker to target: electrophiles find π bonds and lone pairs, nucleophiles find δ+ carbons, radicals strip hydrogens — identify the reagent class and the reaction predicts itself."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Electrophile: electron-deficient, accepts pair, attacks electron-rich sites; charged H+, NO2+, CH3+, Br+; neutral BF3, AlCl3, SO3 (incomplete octet). Nucleophile: electron-rich, donates pair, attacks electron-deficient centres; charged OH-, CN-, Cl-, CH3O-; neutral H2O, NH3, ROH (lone pairs). Electrophile = Lewis acid acting; nucleophile = Lewis base acting. Free radical: neutral, unpaired electron (X.), from homolysis (hV/heat), paramagnetic; chain reaction: initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination. · Match attacker to target: electrophiles find π bonds and lone pairs, nucleophiles find δ+ carbons, radicals strip hydrogens — identify the reagent class and the reaction predicts itself."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Electrophiles: H⁺, NO₂⁺, CH₃⁺, Br⁺, BF₃, AlCl₃, SO₃\n- Nucleophiles: OH⁻, CN⁻, Cl⁻, CH₃O⁻, H₂O, NH₃, ROH\n- Radical chain: Cl₂ → 2Cl·; Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·; Cl· + Cl· → Cl₂"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Three Attackers → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: electrophiles, nucleophiles, free-radicals (within Fundamental Principles of Organic Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The neutral electrophile — BF3 has no charge but an empty p orbital; it grabs electron pairs as eagerly as any cation — deficiency, not charge, defines the family. · Define electrophile and nucleophile with charged and neutral examples of each. · Define free radicals and write the three stages of methane chlorination."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Give one charged AND one neutral example per class — listing only ions loses the neutrality mark. · E+ attacks electron-rich (π, lone pairs); Nu− donates to δ+ C; radical = neutral 7e from homolysis. Charged + neutral examples for each: H+/BF3; OH−/NH3; Cl·. Chain steps: initiation, propagation, termination."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+      "Read the core definition: Match attacker to target: electrophiles find π bonds and lone pairs, nucleophiles find δ+ carbons, radicals strip hydrogens — identify the r…",
+      "Study 1. Topic Introduction — The Three Attackers",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "M…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Three Attackers",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "De…",
+        "Cla…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Def…"
+      ],
+      "examFocus": [
+        "…",
+        "E…"
+      ]
+    },
+    "summary": "Organic reagents come in three classes. **Electrophiles** are **electron-deficient** — charged (H⁺, NO₂⁺, CH₃⁺) or neutral (BF₃, AlCl₃, SO₃ with incomplete octets) — and attack **electron-rich** sites: π bonds and lone pairs. **Nucleophiles** are **electron-rich** — charged (OH⁻, CN⁻, Cl⁻) or neutral (H₂O, NH₃, ROH via lone pairs) — and donate a pair to **electron-poor** centres; electrophile and nucleophile are Lewis acid and Lewis base in action. **Free radicals** are **neutral species with an unpaired electron** from homolysis (Cl·, CH₃·), paramagnetic and chain-prone: initiation (**Cl₂ → 2Cl·**), propagation (**Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·**), termination (radical–radical combination). Charge is not the criterion — electron deficiency, richness or unpairedness is; match the attacker to the target and the reaction predicts itself."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 73,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 73,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+      "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+      "Preliminary idea of reaction mechanism: homolytic and heterolytic fission"
+    ],
+    "leadsTo": [
+      "Inductive effect: +I and -I effect",
+      "Resonance effect: +R and -R effect"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): Define electrophile with two examples.** — An **electrophile** (\"electron-loving\") is an **electron-deficient species that accepts a pair of electrons** and therefore attacks the **electron-rich** parts of molecules — π bonds and lone pairs. **Examples:** the **nitronium ion, NO₂⁺**, which attacks the benzene π system in nitration, and the **proton, H⁺**; neutral electrophiles include **BF₃ and AlCl₃**, whose central atoms have incomplete octets. An electrophile is a Lewis acid in action.",
+      "**NEB-style (2m): Define nucleophile with two examples.** — A **nucleophile** (\"nucleus-loving\") is an **electron-rich species that donates an electron pair** to an electron-deficient centre (a δ+ carbon or cation). **Examples:** the **hydroxide ion, OH⁻**, and the **cyanide ion, CN⁻** — both carry a lone pair and a negative charge; neutral nucleophiles include **ammonia, NH₃**, and **water, H₂O**, whose lone pairs make them donors. A nucleophile is a Lewis base in action.",
+      "**NEB-style (3m): What are free radicals? Describe the chain mechanism of chlorination of methane.** — **Free radicals** are **neutral species possessing an unpaired electron** (written X·), produced by **homolytic fission** of a covalent bond under **heat or ultraviolet light**; they are paramagnetic and extremely reactive. **Chlorination of methane proceeds by a radical chain:** **Initiation** — UV light splits chlorine homolytically: **Cl₂ → 2Cl·**. **Propagation** — the chlorine radical abstracts hydrogen: **Cl· + CH₄ → CH₃· + HCl**; the methyl radical then attacks another chlorine molecule: **CH₃· + Cl₂ → CH₃Cl + Cl·** — regenerating Cl·, so the chain sustains itself and one photon produces many product molecules. **Termination** — two radicals combine, consuming the chain carriers: **Cl· + Cl· → Cl₂**, **CH₃· + Cl· → CH₃Cl**, or **CH₃· + CH₃· → C₂H₆**.",
+      "***The neutral electrophile*** — BF3 has no charge but an empty p orbital; it grabs electron pairs as eagerly as any cation — deficiency, not charge, defines the family.",
+      "Explain: Electrophile: electron-deficient, accepts pair, attacks electron-rich sites; charged H+, NO2+, CH3+, Br+; neutral BF3, AlCl3, SO3 (incomplete octet). Nucleophile: electron-rich, donates pair, attacks electron-deficient centres; charged OH-, CN-, Cl-, CH3O-; neutral H2O, NH3, ROH (lone pairs). Electrophile = Lewis acid acting; nucleophile = Lewis base acting. Free radical: neutral, unpaired electron (X.), from homolysis (hV/heat), paramagnetic; chain reaction: initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electrophiles, nucleophiles and free-radicals\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electrophiles, nucleophiles and free-radicals — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electrophile: electron-deficient, accepts pair, attacks electron-rich sites; charged H+, NO2+, CH3+, Br+; neutral BF3, AlCl3, SO3 (incomplete octet). Nucleophile: electron-rich, donates pair, attacks electron-deficient c…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Electrophiles: H⁺, NO₂⁺, CH₃⁺, Br⁺, BF₃, AlCl₃, SO₃\n- Nucleophiles: OH⁻, CN⁻, Cl⁻, CH₃O⁻, H₂O, NH₃, ROH\n- Radical chain: Cl₂ → 2Cl·; Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·; Cl· + Cl· → Cl₂",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Match attacker to target: electrophiles find π bonds and lone pairs, nucleophiles find δ+ carbons, radicals strip hydrogens — identify the reagent class and the reaction predicts itself.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Electrophiles are always negatively charged. ✅ They are electron-poor and often positive (H⁺, NO₂⁺, CH₃⁺)",
+          "neutral BF₃/AlCl₃ are electrophiles too."
+        ],
+        [
+          "❌ Free radicals are ions. ✅ A radical is neutral with one unpaired electron (Cl•, CH₃•); ions carry charges",
+          "different species from heterolysis."
+        ],
+        [
+          "Common error",
+          "❌ Heterolytic fission gives radicals in polar solvents. ✅ Polar solvents stabilise ions, favouring heterolysis; radicals come from homolysis under UV/heat."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Electrophiles: H⁺, NO₂⁺, CH₃⁺, Br⁺, BF₃, AlCl₃, SO₃\n- Nucleophiles: OH⁻, CN⁻, Cl⁻, CH₃O⁻, H₂O, NH₃, ROH\n- Radical chain: Cl₂ → 2Cl·; Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·; Cl· + Cl· → Cl₂",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "E+ attacks electron-rich (π, lone pairs); Nu− donates to δ+ C; radical = neutral 7e from homolysis. Charged + neutral examples for each: H+/BF3; OH−/NH3; Cl·. Chain steps: initiation, propagation, termination.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "NO₂⁺ is an:",
+          "B",
+          "Electron-poor."
+        ],
+        [
+          "Q2",
+          "CH₃• is a:",
+          "C",
+          "Unpaired electron."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electrophiles, nucleophiles and free-radicals — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electrophiles, nucleophiles and free-radicals Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+        "Electrophiles, nucleophiles and free-radicals",
+        "1. Topic Introduction — The Three Attackers",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electrophiles, nucleophiles and free-radicals — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electrophiles, nucleophiles and free-radicals labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrophile: electron-deficient, accepts pair, attacks electron-rich sites; charged H+, NO2+, CH3+, Br+; neutral BF3, AlCl3, SO3 (incomplete octet). Nucleophile: electron-rich, donates pair, attacks electron-deficient centres; charged OH-, CN-, Cl-, CH3O-; neutral H2O, NH3, ROH (lone pairs). Electrophile = Lewis acid acting; nucleophile = Lewis base acting. Free radical: neutral, unpaired electron (X.), from homolysis (hV/heat), paramagnetic; chain reaction: initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination.",
+        "- Electrophiles: H⁺, NO₂⁺, CH₃⁺, Br⁺, BF₃, AlCl₃, SO₃\n- Nucleophiles: OH⁻, CN⁻, Cl⁻, CH₃O⁻, H₂O, NH₃, ROH\n- Radical chain: Cl₂ → 2Cl·; Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·; Cl· + Cl· → Cl₂"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Electrophiles, nucleophiles and free-radicals",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Organic reagents come in three classes. **Electrophiles** are **electron-deficient** — charged (H⁺, NO₂⁺, CH₃⁺) or neutral (BF₃, AlCl₃, SO₃ with incomplete octets) — and attack **electron-rich** sites: π bonds and lone pairs. **Nucleophiles** are **electron-rich** — charged (OH⁻, CN⁻, Cl⁻) or neutral (H₂O, NH₃, ROH via lone pairs) — and donate a pair to **electron-poor** centres; electrophile and nucleophile are Lewis acid and Lewis base in action. **Free radicals** are **neutral species with an unpaired electron** from homolysis (Cl·, CH₃·), paramagnetic and chain-prone: initiation (**Cl₂ → 2Cl·**), propagation (**Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·**), termination (radical–radical combination). Charge is not the criterion — electron deficiency, richness or unpairedness is; match the attacker to the target and the reaction predicts itself.",
+          "Match attacker to target: electrophiles find π bonds and lone pairs, nucleophiles find δ+ carbons, radicals strip hydrogens — identify the reagent class and the reaction predicts itself.",
+          "Electrophile: electron-deficient, accepts pair, attacks electron-rich sites; charged H+, NO2+, CH3+, Br+; neutral BF3, AlCl3, SO3 (incomplete octet). Nucleophile: electron-rich, donates pair, attacks electron-deficient centres; charged OH-, CN-, Cl-, CH3O-; neutral H2O, NH3, ROH (lone pairs). Electrophile = Lewis acid acting; nucleophile = Lewis base acting. Free radical: neutral, unpaired electron (X.), from homolysis (hV/heat), paramagnetic; chain reaction: initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Three Attackers",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Electrophiles are electron-deficient species attacking electron-rich centres; nucleophiles are electron-rich species donating a pair to electron-deficient centres; free radicals are neutral species with unpaired electrons.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Electrophiles: H⁺, NO₂⁺, CH₃⁺, Br⁺, BF₃, AlCl₃, SO₃\n- Nucleophiles: OH⁻, CN⁻, Cl⁻, CH₃O⁻, H₂O, NH₃, ROH\n- Radical chain: Cl₂ → 2Cl·; Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·; Cl· + Cl· → Cl₂"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The neutral electrophile*** — BF3 has no charge but an empty p orbital; it grabs electron pairs as eagerly as any cation — deficiency, not charge, defines the family."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Electrophiles are always negatively charged. ✅ They are electron-poor and often positive (H⁺, NO₂⁺, CH₃⁺) — neutral BF₃/AlCl₃ are electrophiles too.",
+          "❌ Free radicals are ions. ✅ A radical is neutral with one unpaired electron (Cl•, CH₃•); ions carry charges — different species from heterolysis.",
+          "❌ Heterolytic fission gives radicals in polar solvents. ✅ Polar solvents stabilise ions, favouring heterolysis; radicals come from homolysis under UV/heat."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "E+ attacks electron-rich (π, lone pairs); Nu− donates to δ+ C; radical = neutral 7e from homolysis. Charged + neutral examples for each: H+/BF3; OH−/NH3; Cl·. Chain steps: initiation, propagation, termination.",
+          "Give one charged AND one neutral example per class — listing only ions loses the neutrality mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (2m): Define electrophile with two examples.** — An **electrophile** (\"electron-loving\") is an **electron-deficient species that accepts a pair of electrons** and therefore attacks the **electron-rich** parts of molecules — π bonds and lone pairs. **Examples:** the **nitronium ion, NO₂⁺**, which attacks the benzene π system in nitration, and the **proton, H⁺**; neutral electrophiles include **BF₃ and AlCl₃**, whose central atoms have incomplete octets. An electrophile is a Lewis acid in action.",
+          "**NEB-style (2m): Define nucleophile with two examples.** — A **nucleophile** (\"nucleus-loving\") is an **electron-rich species that donates an electron pair** to an electron-deficient centre (a δ+ carbon or cation). **Examples:** the **hydroxide ion, OH⁻**, and the **cyanide ion, CN⁻** — both carry a lone pair and a negative charge; neutral nucleophiles include **ammonia, NH₃**, and **water, H₂O**, whose lone pairs make them donors. A nucleophile is a Lewis base in action."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: NO₂⁺ is an:",
     "saq": "5-mark SAQ: Organic reagents come in three classes. **Electrophiles** are **electron-deficient** — charged (H⁺, NO₂⁺, CH₃⁺) or neutral (BF₃, AlCl₃, SO₃ with incomplete octets) — and attack **electron-rich** sites: π bonds and lone pairs. **Nucleophiles** are **electron-rich** — charged (OH⁻, CN⁻, Cl⁻) or neutral (H₂O, NH₃, ROH via lone pairs) — and donate a pair to **electron-poor** centres; electrophile and nucleophile are Lewis acid and Lewis base in action. **Free radicals** are **neutral species with an unpaired electron** from homolysis (Cl·, CH₃·), paramagnetic and chain-prone: initiation (**Cl₂ → 2Cl·**), propagation (**Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·**), termination (radical–radical combination). Charge is not the criterion — electron deficiency, richness or unpairedness is; match the attacker to the target and the reaction predicts itself. Use - Electrophiles: H⁺, NO₂⁺, CH₃⁺, Br⁺, BF₃, AlCl₃, SO₃\n- Nucleophiles: OH⁻, CN⁻, Cl⁻, CH₃O⁻, H₂O, NH₃, ROH\n- Radical chain: Cl₂ → 2Cl·; Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·; Cl· + Cl· → Cl₂. Write five distinct 1-mark elements.",
@@ -262,6 +606,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/07-electrophiles-nucleophiles-and-free-radicals.json"
     ]

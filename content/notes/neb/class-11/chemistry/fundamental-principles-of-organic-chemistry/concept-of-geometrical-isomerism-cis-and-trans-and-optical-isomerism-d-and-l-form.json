@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "fundamental-principles-of-organic-chemistry",
@@ -19,9 +19,9 @@
     "contentAreaMarks": 18,
     "relevance": 100,
     "pyqEvidenceScore": 70,
-    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
-    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
-    "cognitiveLevels": "Remembering · Understanding",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
     "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
     "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
     "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
@@ -71,6 +71,7 @@
     "### Diagram: Concept of geometrical isomerism cis and trans - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Concept of geometrical isomerism cis and trans - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Concept of geometrical isomerism cis and trans - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "```svg cis/trans of 2-butene — rotation is the locked door\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\" font-size=\"14\"><circle cx=\"220\" cy=\"110\" r=\"12\" fill=\"#111827\"/><circle cx=\"300\" cy=\"110\" r=\"12\" fill=\"#111827\"/>…",
     "Space is chemistry's third dimension. **Geometrical isomerism** comes from the C=C double bond's **restricted rotation**: with **two different groups on each doubly-bonded carbon**, the substituents freeze on the same side (**cis**) or opposite sides (**trans**) — cis- and trans-but-2-ene differ in dipole moment and boiling point, and propene, with two identical H's on one carbon, shows no such pair. **Optical isomerism** comes from **handedness**: a carbon bearing **four different groups** (the chiral C-2 of lactic acid: –H, –CH₃, –OH, –COOH) generates two **non-superimposable mirror images** — enantiomers that rotate plane-polarised light equally in opposite directions (**d(+)** clockwise, **l(−)** anticlockwise), while a 1:1 **racemic** mixture cancels to zero. Two locks — the π bond and the asymmetric carbon — and every stereoisomer follows."
   ],
   "specificConditions": [],
@@ -284,77 +285,77 @@
     {
       "type": "short-answer",
       "content": "Draw the cis and trans forms of 2-pentene.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice distinguishing prokaryotic from eukaryotic cells.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice explaining the steps of mitosis with diagrams.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice explaining the stages of meiosis and comparing with mitosis.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice calculating chromosome numbers at different stages of cell division.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice explaining the central dogma: DNA → RNA → protein.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Define racemic mixture.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice explaining the steps of transcription and translation.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice drawing food chains and food webs for different ecosystems.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice constructing ecological pyramids (energy, biomass, numbers).",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice tracing carbon and nitrogen cycles with all major steps.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "short-answer",
       "content": "Draw the cis and trans forms of 2-pentene.",
-      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
     },
     {
       "type": "mcq",
@@ -455,9 +456,504 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)\" is a quantitative concept topic. It builds on: Isomerism in organic compounds: definition and classification of isomerism; Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism. It prepares the learner for: Preliminary idea of reaction mechanism: homolytic and heterolytic fission; Electrophiles, nucleophiles and free-radicals. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Geometrical isomerism needs a C=C where EACH carbon carries two different groups: but-2-ene gives cis (methyls same side, b.p. 3.7 °C) and trans (opposite, b.p. 0.9 °C); but-1-ene gives none because one carbon carries two H's.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Isomerism in organic compounds: definition and classification of isomerism and Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Geometrical isomerism needs a C=C where EACH carbon carries two different groups: but-2-ene gives cis (methyls same side, b.p. 3.7 °C) and trans (opposite, b.p. 0.9 °C); but-1-ene gives none because one carbon carries two H's."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 04 concept of geometrical isomerism and optical isomerism d and l form. · Geometrical isomerism needs a C=C where EACH carbon carries two different groups: but-2-ene gives cis (methyls same side, b.p. 3.7 °C) and trans (opposite, b.p. 0.9 °C); but-1-ene gives none because one carbon carries two H's. · Optical isomerism needs a chiral (asymmetric) carbon — four different groups: butan-2-ol has one (CH₃, C₂H₅, H, OH) and rotates plane-polarised light; butan-1-ol has none and is optically inactive. · d/l notation refers to rotation direction (+/−, dextrorotatory/laevorotatory), NOT to configuration (R/S) — the two labellings are determined independently."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 04 concept of geometrical isomerism and optical isomerism d and l form)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive — the two stereoisomerisms and their tests → Principles of organic chemistry → Diagram: Concept of geometrical isomerism and optical isomerism - figure 2 → Diagram: Concept of geometrical isomerism and optical isomerism - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "CH₄ + Cl₂ → CH₃Cl (free radical substitution) · Practice distinguishing prokaryotic from eukaryotic cells. · Practice drawing and labeling the fluid mosaic model of the cell membrane."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Define stereoisomerism; geometrical needs C=C with different substituents on each carbon; optical needs a chiral centre — give one example each. · Test for cis-trans possibility: draw the C=C, check each carbon for two DIFFERENT substituents — both must qualify or there is no geometrical isomerism. · Spot the chiral centre by hunting for the carbon with four different groups — start at branch points; a CH₂ or CH₃ can never be chiral."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+      "Read the core definition: Geometrical isomerism needs a C=C where EACH carbon carries two different groups: but-2-ene gives cis (methyls same side, b.p. 3.7 °C) and t…",
+      "Study Deep dive — the two stereoisomerisms and their tests",
+      "Study Principles of organic chemistry",
+      "Study Diagram: Concept of geometrical isomerism and optical isomerism - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "G…",
+        "Op…"
+      ],
+      "mechanism": [
+        "Deep dive — the two stereoisomerisms and their tests",
+        "Principles of organic chemistry",
+        "Diagram: Concept of geometrical isomerism and optical isomerism - figure 2",
+        "Diagram: Concept of geometrical isomerism and optical isomerism - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Sp…"
+      ]
+    },
+    "summary": "```svg cis/trans of 2-butene — rotation is the locked door\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\" font-size=\"14\"><circle cx=\"220\" cy=\"110\" r=\"12\" fill=\"#111827\"/><circle cx=\"300\" cy=\"110\" r=\"12\" fill=\"#111827\"/>…"
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 71,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 71,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+      "Isomerism in organic compounds: definition and classification of isomerism",
+      "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism"
+    ],
+    "leadsTo": [
+      "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+      "Electrophiles, nucleophiles and free-radicals",
+      "Inductive effect: +I and -I effect"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Draw the cis and trans forms of 2-pentene.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 04 concept of geometrical isomerism and optical isomerism d and l form.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 04 concept of geometrical isomerism and optical isomerism d and l form)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Geometrical isomerism needs a C=C where EACH carbon carries two different groups: but-2-ene gives cis (methyls same side, b.p. 3.7 °C) and trans (opposite, b.p. 0.9 °C); but-1-ene gives none because one carbon carries tw…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Optical isomerism needs a chiral (asymmetric) carbon — four different groups: butan-2-ol has one (CH₃, C₂H₅, H, OH) and rotates plane-polarised light; butan-1-ol has none and is optically inactive.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 04 concept of geometrical isomerism and optical isomerism d and l form)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Test for cis-trans possibility: draw the C=C, check each carbon for two DIFFERENT substituents — both must qualify or there is no geometrical isomerism.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Spot the chiral centre by hunting for the carbon with four different groups — start at branch points; a CH₂ or CH₃ can never be chiral.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "2-butene shows geometrical isomerism because:",
+          "B",
+          "Rigidity of π bond."
+        ],
+        [
+          "Q2",
+          "d- and l-forms of a compound differ in:",
+          "B",
+          "Optical rotation."
+        ]
+      ]
+    },
+    {
+      "title": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Geometrical (cis-trans) isomerism: restricted rotation about C=C (pi bond); requirement: each doubly-bonded carbon bears two DIFFERENT groups; cis = same side, trans = opposite; cis-but-2-ene polar (net dipole, higher bp…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- cis-CH₃CH=CHCH₃ / trans-CH₃CH=CHCH₃\n- Lactic acid: CH₃–CH(OH)–COOH (chiral C-2); d(+) / l(−)\n- Racemic: d + l (1:1) → rotation = 0\n- Dipole: cis-but-2-ene μ > 0; trans μ ≈ 0",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Two locks create stereochemistry: the pi bond freezes geometry into cis and trans; four different groups on one carbon freeze handedness into d and l — same formula, different space.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ cis and trans isomers have identical physical properties. ✅ They differ in b.p., dipole moment and stability",
+          "trans-2-butene boils 3 °C lower than cis."
+        ],
+        [
+          "Common error",
+          "❌ All compounds with formula C₄H₈ show geometrical isomerism. ✅ Only 2-butene does; 1-butene and 2-methylpropene have identical groups on one sp² carbon."
+        ],
+        [
+          "❌ A racemic mixture is optically active. ✅ Equal d + l amounts cancel rotations",
+          "the mixture is optically inactive (externally compensated)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- cis-CH₃CH=CHCH₃ / trans-CH₃CH=CHCH₃\n- Lactic acid: CH₃–CH(OH)–COOH (chiral C-2); d(+) / l(−)\n- Racemic: d + l (1:1) → rotation = 0\n- Dipole: cis-but-2-ene μ > 0; trans μ ≈ 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "cis = same side, trans = opposite; requirement = two different groups on each C of C=C. Chiral C = four different groups; d(+) clockwise, l(-) anticlockwise; racemate inactive. Lactic acid and but-2-ene are the standard…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "cis- and trans-but-2-ene are:",
+          "B",
+          "Restricted rotation."
+        ],
+        [
+          "Q2",
+          "A carbon showing optical activity bears:",
+          "B",
+          "Chiral centre."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+        "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+        "Deep dive — the two stereoisomerisms and their tests",
+        "Principles of organic chemistry",
+        "Diagram: Concept of geometrical isomerism and optical isomerism - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 04 concept of geometrical isomerism and optical isomerism d and l form.",
+        "$F = m \\cdot a$ (relevant formula for 04 concept of geometrical isomerism and optical isomerism d and l form)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+        "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+        "1. Topic Introduction — Chemistry in Three Dimensions",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometrical (cis-trans) isomerism: restricted rotation about C=C (pi bond); requirement: each doubly-bonded carbon bears two DIFFERENT groups; cis = same side, trans = opposite; cis-but-2-ene polar (net dipole, higher bp) vs trans nearly non-polar; propene has no cis/trans (two H on one carbon); maleic vs fumaric acid. Optical isomerism: chiral carbon with four different groups -> non-superimposable mirror images (enantiomers); lactic acid CH3CH(OH)COOH (H, CH3, OH, COOH); rotate plane-polarised light measured by polarimeter; d(+) clockwise, l(-) anticlockwise; racemic 1:1 mixture optically inactive; d/l = rotation direction, NOT absolute configuration.",
+        "- cis-CH₃CH=CHCH₃ / trans-CH₃CH=CHCH₃\n- Lactic acid: CH₃–CH(OH)–COOH (chiral C-2); d(+) / l(−)\n- Racemic: d + l (1:1) → rotation = 0\n- Dipole: cis-but-2-ene μ > 0; trans μ ≈ 0"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "```svg cis/trans of 2-butene — rotation is the locked door\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\" font-size=\"14\"><circle cx=\"220\" cy=\"110\" r=\"12\" fill=\"#111827\"/><circle cx=\"300\" cy=\"110\" r=\"12\" fill=\"#111827\"/>…",
+          "Geometrical isomerism needs a C=C where EACH carbon carries two different groups: but-2-ene gives cis (methyls same side, b.p. 3.7 °C) and trans (opposite, b.p. 0.9 °C); but-1-ene gives none because one carbon carries two H's.",
+          "Optical isomerism needs a chiral (asymmetric) carbon — four different groups: butan-2-ol has one (CH₃, C₂H₅, H, OH) and rotates plane-polarised light; butan-1-ol has none and is optically inactive.",
+          "d/l notation refers to rotation direction (+/−, dextrorotatory/laevorotatory), NOT to configuration (R/S) — the two labellings are determined independently.",
+          "Core point for 04 concept of geometrical isomerism and optical isomerism d and l form."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive — the two stereoisomerisms and their tests",
+          "Principles of organic chemistry",
+          "Diagram: Concept of geometrical isomerism and optical isomerism - figure 2",
+          "Diagram: Concept of geometrical isomerism and optical isomerism - figure 3",
+          "Key statement for 04 concept of geometrical isomerism and optical isomerism d and l form."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 04 concept of geometrical isomerism and optical isomerism d and l form)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "CH₄ + Cl₂ → CH₃Cl (free radical substitution)"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Test for cis-trans possibility: draw the C=C, check each carbon for two DIFFERENT substituents — both must qualify or there is no geometrical isomerism.",
+          "Spot the chiral centre by hunting for the carbon with four different groups — start at branch points; a CH₂ or CH₃ can never be chiral.",
+          "Define stereoisomerism; geometrical needs C=C with different substituents on each carbon; optical needs a chiral centre — give one example each."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Draw the cis and trans forms of 2-pentene.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: 2-butene shows geometrical isomerism because:",
-    "saq": "5-mark SAQ: Space is chemistry's third dimension. **Geometrical isomerism** comes from the C=C double bond's **restricted rotation**: with **two different groups on each doubly-bonded carbon**, the substituents freeze on the same side (**cis**) or opposite sides (**trans**) — cis- and trans-but-2-ene differ in dipole moment and boiling point, and propene, with two identical H's on one carbon, shows no such pair. **Optical isomerism** comes from **handedness**: a carbon bearing **four different groups** (the chiral C-2 of lactic acid: –H, –CH₃, –OH, –COOH) generates two **non-superimposable mirror images** — enantiomers that rotate plane-polarised light equally in opposite directions (**d(+)** clockwise, **l(−)** anticlockwise), while a 1:1 **racemic** mixture cancels to zero. Two locks — the π bond and the asymmetric carbon — and every stereoisomer follows. Use $F = m \\cdot a$ (relevant formula for 04 concept of geometrical isomerism and optical isomerism d and l form). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: ```svg cis/trans of 2-butene — rotation is the locked door\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\" font-size=\"14\"><circle cx=\"220\" cy=\"110\" r=\"12\" fill=\"#111827\"/><circle cx=\"300\" cy=\"110\" r=\"12\" fill=\"#111827\"/>… Use $F = m \\cdot a$ (relevant formula for 04 concept of geometrical isomerism and optical isomerism d and l form). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -472,6 +968,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/04-concept-of-geometrical-isomerism-and-optical-isomerism-d-and-l-form.json",
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/05-concept-of-geometrical-isomerism-cis-and-trans-and-optical-isomerism-d-and-l-form.json"

@@ -371,5 +371,375 @@
   "numericals": [
     "Problem: A wire stretches 2 mm under load; its diameter decreases by 0.4 mm. Find Poisson's ratio.",
     "Problem: Find the energy stored in a spring with k = 200 N/m stretched 5 cm."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Elastic potential energy — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Elastic potential energy Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Poisson's ratio",
+        "Elastic potential energy",
+        "1. Topic Introduction — Energy in a Stretched Wire",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Elastic potential energy — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Elastic potential energy labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$U = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$; energy density $u = \\sigma\\epsilon/2 = \\sigma^2/2Y$.",
+        "- U = ½kx² = ½Fx\n- u = U/(AL) = ½σε = σ²/2Y"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "elasticity",
+    "syllabusIndex": 50,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Stress; strain; elasticity and plasticity",
+      "Elastic modulus: Young modulus, bulk modulus, shear modulus",
+      "Poisson's ratio"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Elasticity",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 50,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Elasticity), \"Elastic potential energy\" is a quantitative concept topic. It builds on: Elastic modulus: Young modulus, bulk modulus, shear modulus; Poisson's ratio. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Area under the F–x graph is the stored energy — a triangle for Hooke's-law materials.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Elastic modulus: Young modulus, bulk modulus, shear modulus and Poisson's ratio before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Area under the F–x graph is the stored energy — a triangle for Hooke's-law materials."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$U = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$; energy density $u = \\sigma\\epsilon/2 = \\sigma^2/2Y$. · Area under the F–x graph is the stored energy — a triangle for Hooke's-law materials."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- U = ½kx² = ½Fx\n- u = U/(AL) = ½σε = σ²/2Y"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Energy in a Stretched Wire → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — 50 N over 2 mm: U = ½ × 50 × 0.002 = 0.05 J. · Where does the energy go when a stretched wire is released slowly?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 question chains from the k = 2.5×10⁴ N/m result — quote U = 0.05 J. · \"U = ½Fx — halve before multiplying.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Poisson's ratio",
+      "Read the core definition: Area under the F–x graph is the stored energy — a triangle for Hooke's-law materials.",
+      "Study 1. Topic Introduction — Energy in a Stretched Wire",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Energy in a Stretched Wire",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Stretching an elastic body stores **elastic potential energy** equal to the work done against the growing restoring force: $U = \\int_0^x kx'\\,dx' = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$ — the area under the F–x graph, a triangle because the force builds linearly from zero (NEB 2024: 50 N over 2 mm stores 0.05 J). Per unit volume the stored energy is $u = \\frac{1}{2}\\sigma\\epsilon = \\sigma^2/2Y$, connecting elasticity to energy density. On release the stored energy converts to kinetic energy — the physics of bows, springs, and the temporary elastic storage inside every collision."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A wire with Y = 2×10¹¹ Pa is stressed to 2×10⁸ Pa. Find the energy density.** — u = σ²/2Y = (2×10⁸)²/(4×10¹¹) = 4×10¹⁶/4×10¹¹ = 10⁵ J/m³.",
+      "***NEB 2024*** — 50 N over 2 mm: U = ½ × 50 × 0.002 = 0.05 J.",
+      "Explain: $U = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$; energy density $u = \\sigma\\epsilon/2 = \\sigma^2/2Y$."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Elastic potential energy\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Elastic potential energy — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$U = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$; energy density $u = \\sigma\\epsilon/2 = \\sigma^2/2Y$.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- U = ½kx² = ½Fx\n- u = U/(AL) = ½σε = σ²/2Y",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Area under the F–x graph is the stored energy — a triangle for Hooke's-law materials.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Why the ½",
+          "the force grows from 0 to F during stretching; only its average (F/2) acts over the extension."
+        ],
+        [
+          "U = ½kx² = ½Fx = σ²V/2Y",
+          "three equivalent forms for wire problems."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- U = ½kx² = ½Fx\n- u = U/(AL) = ½σε = σ²/2Y",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"U = ½Fx — halve before multiplying.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Elastic energy is",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The one half comes from",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "Per unit volume the energy is",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "Past the elastic limit",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Stress–strain curve",
+      "type": "curve-graph",
+      "xAxis": "Strain",
+      "yAxis": "Stress",
+      "relation": "Linear elastic region → yield point → plastic region → fracture",
+      "shapeDescription": "Initial straight line (Hooke's law), then yield plateau and necking",
+      "examUse": "Identify proportional limit, yield point and ultimate tensile strength",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Elastic potential energy — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Elastic potential energy Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Poisson's ratio",
+        "Elastic potential energy",
+        "1. Topic Introduction — Energy in a Stretched Wire",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Elastic potential energy — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Elastic potential energy labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$U = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$; energy density $u = \\sigma\\epsilon/2 = \\sigma^2/2Y$.",
+        "- U = ½kx² = ½Fx\n- u = U/(AL) = ½σε = σ²/2Y"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Elastic potential energy",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Stretching an elastic body stores **elastic potential energy** equal to the work done against the growing restoring force: $U = \\int_0^x kx'\\,dx' = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$ — the area under the F–x graph, a triangle because the force builds linearly from zero (NEB 2024: 50 N over 2 mm stores 0.05 J). Per unit volume the stored energy is $u = \\frac{1}{2}\\sigma\\epsilon = \\sigma^2/2Y$, connecting elasticity to energy density. On release the stored energy converts to kinetic energy — the physics of bows, springs, and the temporary elastic storage inside every collision.",
+          "**Area under the F–x graph** is the stored energy — a triangle for Hooke's-law materials.",
+          "$U = \\frac{1}{2}kx^2 = \\frac{1}{2}Fx$; energy density $u = \\sigma\\epsilon/2 = \\sigma^2/2Y$."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Energy in a Stretched Wire",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The work done in stretching a wire is stored as elastic potential energy.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- U = ½kx² = ½Fx\n- u = U/(AL) = ½σε = σ²/2Y"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — 50 N over 2 mm: U = ½ × 50 × 0.002 = 0.05 J."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Why the ½:** the force grows from 0 to F during stretching; only its average (F/2) acts over the extension.",
+          "**U = ½kx² = ½Fx = σ²V/2Y** — three equivalent forms for wire problems."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"U = ½Fx — halve before multiplying.\"",
+          "The 2024 question chains from the k = 2.5×10⁴ N/m result — quote U = 0.05 J."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): A wire with Y = 2×10¹¹ Pa is stressed to 2×10⁸ Pa. Find the energy density.** — u = σ²/2Y = (2×10⁸)²/(4×10¹¹) = 4×10¹⁶/4×10¹¹ = 10⁵ J/m³."
+        ]
+      }
+    ]
+  }
 }

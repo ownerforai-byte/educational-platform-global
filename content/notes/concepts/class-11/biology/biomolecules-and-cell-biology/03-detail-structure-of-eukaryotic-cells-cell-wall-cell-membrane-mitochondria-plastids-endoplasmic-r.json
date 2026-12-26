@@ -868,61 +868,74 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Eukaryotic organelles — structure and function in detail",
+    "centralConcept": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Boundary and framework",
-            "points": [
-              "Cell wall gives shape and osmotic protection; membrane controls exchange",
-              "Cytoskeleton provides internal architecture and movement",
-              "Compartmentalisation is the organising principle of the eukaryotic cell"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The eukaryotic cell is a city of membrane-bounded departments. The cellulose cell wall (with middle lamella, primary and secondary layers) gives shape but is fully permeable; the fluid-mosaic plasma membrane (Singer & Nicolson, 1972) is the selective gatekeeper. Mitochondria (cristae, matrix, own DNA, 70S ribosomes) run aerobic respiration and supply ATP; plastids — chloroplasts with grana-bearing thylakoids in stroma, chromoplasts and leucoplasts — are the plant's photosynthetic and storage organs. The endoplasmic reticulum (rough = protein synthesis, smooth = lipid/detox), the Golgi apparatus (cis receives, trans dispatches) and lysosomes (acid hydrolases, autolysis) form the endomembrane production line, while non-membranous ribosomes (80S) build proteins. The nucleus — envelope with pores, nucleolus, chromatin condensing into centromere-joined chromosomes — stores and expresses heredity. Cilia and flagella share the 9+2 axoneme for movement, and non-living inclusions (starch, glycogen, fat, crystals, vacuolar sap) fill the cytoplasm's storage needs.",
+          "**Endomembrane system flow:** nucleus → RER → Golgi (cis→trans) → vesicles → membrane/lysosome/secretion — the cell's production line.",
+          "**Compartmentalisation again:** lysosome pH ~5 vs cytosol pH ~7.2 is why suicide bags stay harmless until they rupture.",
+          "**Semi-autonomous organelles:** mitochondria and chloroplasts carry circular DNA + 70S ribosomes and divide by fission — the endosymbiotic signature.",
+          "Cell wall: cellulose (plants), chitin (fungi), peptidoglycan (bacteria); middle lamella → primary → secondary; fully permeable.",
+          "Membrane: fluid-mosaic model (Singer & Nicolson 1972) — phospholipid bilayer + integral/peripheral proteins + cholesterol + glycocalyx; selective permeability, transport, signalling."
         ]
       },
       {
-        "topic": "Level 2 — Core: organelle functions",
-        "subtopics": [
-          {
-            "name": "Energy transduction",
-            "points": [
-              "Mitochondria convert chemical energy of glucose into ATP via Krebs cycle and oxidative phosphorylation",
-              "Chloroplasts convert light energy into chemical energy in photosynthesis",
-              "Both use chemiosmosis across a membrane to make ATP"
-            ]
-          },
-          {
-            "name": "Synthesis and secretion",
-            "points": [
-              "Ribosomes translate mRNA into polypeptide",
-              "ER folds and modifies; Golgi sorts and packages",
-              "Secretory vesicles fuse with the plasma membrane in exocytosis"
-            ]
-          },
-          {
-            "name": "Digestion and recycling",
-            "points": [
-              "Lysosomes digest worn organelles (autophagy) and ingested material (heterophagy)",
-              "Peroxisomes neutralise hydrogen peroxide and oxidise fatty acids",
-              "Autophagy recycles components under starvation"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Inside the Eukaryotic Cell",
+          "2. Cell Wall — The Outer Armor of Plant Cells",
+          "3. Cell Membrane (Plasma Membrane) — The Selective Barrier",
+          "4. Mitochondria — The Powerhouse",
+          "\"The membrane decides what enters; the wall only holds the shape.\"",
+          "\"Every double-membraned organelle is a fossil of endosymbiosis.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Disease links",
-            "points": [
-              "Mitochondrial DNA mutations cause maternally inherited disorders (e.g. MELAS)",
-              "Lysosomal storage diseases follow from a single defective hydrolytic enzyme",
-              "Defects in cilia (ciliopathies) impair mucus clearance and development"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+          "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis",
+          "Mitochondrial respiration: glycolysis → Krebs → ETS → ~34 ATP",
+          "9+2 axoneme (cilia/flagella); 9+0 centriole"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Pancreatic acinar cell** — RER-rich; exports digestive enzymes.",
+          "**Liver cell (hepatocyte)** — SER-rich; detoxifies drugs and alcohol.",
+          "**Muscle cell** — sarcoplasmic reticulum stores Ca²⁺ for contraction; mitochondria dense between myofibrils.",
+          "**Potato tuber amyloplast** — leucoplast storing starch."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Cell wall vs cell membrane:** the wall is outside, rigid, fully permeable, non-living; the membrane is living, selective, and the true gatekeeper of the cell.",
+          "**Cristae vs thylakoids:** cristae are folds of the mitochondrial *inner membrane*; thylakoids are separate flattened discs *inside* the chloroplast stroma, stacked into grana.",
+          "**Lysosome vs vacuole:** lysosomes are single-membraned enzyme sacs for digestion; the plant central vacuole is mainly storage/turgor, though it also contains hydrolases.",
+          "**RER vs SER:** ribosomes on the surface define RER and protein synthesis; smooth tubules without ribosomes make lipids and detoxify."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Double-DNA, Single-vesicle, None-ribosome\" — membrane count classes.",
+          "\"Cis = in (receives), Trans = out (ships)\" for Golgi polarity.",
+          "\"Chloro-chloro, Chromo-colour, Leuco-luggage\" — plastid functions (photosynthesis / pigment / storage).",
+          "Most-tested: mitochondria (powerhouse), chloroplast structure, lysosome suicide-bag logic, fluid-mosaic model, RER vs SER, nucleus/chromosome terms.",
+          "Diagram-worthy: mitochondrion (cristae + oxysomes), chloroplast (grana + stroma), fluid-mosaic membrane, 9+2 cilium cross-section, nucleus with pores and nucleolus."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short answer (2m):** Why is the mitochondrion called the powerhouse of the cell?\n\n**Answer.** Because it runs **aerobic respiration**: the **Krebs cycle** in the matrix oxidises food derivatives, and the **electron transport chain + ATP synthase on the cristae** convert that energy into most of the cell's **ATP** — the universal energy currency. Muscle, liver and nerve cells, the biggest energy spenders, are packed with mitochondria.",
+          "**Short answer (2m):** Distinguish RER and SER (two points).\n\n**Answer.** 1. **Ribosomes:** RER bears **ribosomes** on flattened **cisternae**; SER **lacks ribosomes** and forms **tubules**.\n2. **Function:** RER synthesises **proteins for secretion and membranes**; SER synthesises **lipids and steroids, detoxifies drugs and stores Ca²⁺** (sarcoplasmic reticulum in muscle)."
         ]
       }
     ]
@@ -985,6 +998,391 @@
       "caption": "Endoplasmic reticulum structure",
       "imageUrl": null,
       "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions Biomolecules and Cell Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+        "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+        "1. Topic Introduction — Inside the Eukaryotic Cell",
+        "2. Cell Wall — The Outer Armor of Plant Cells",
+        "3. Cell Membrane (Plasma Membrane) — The Selective Barrier",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell wall: cellulose (plants), chitin (fungi), peptidoglycan (bacteria); middle lamella → primary → secondary; fully permeable.",
+        "Membrane: fluid-mosaic model (Singer & Nicolson 1972) — phospholipid bilayer + integral/peripheral proteins + cholesterol + glycocalyx; selective permeability, transport, signalling.",
+        "Mitochondria: double membrane, cristae with oxysomes, matrix with Krebs enzymes + circular DNA + 70S ribosomes; aerobic respiration → ATP (\"powerhouse\").",
+        "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+        "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 39,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water",
+      "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells"
+    ],
+    "leadsTo": [
+      "Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Biomolecules and Cell Biology",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 39,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Biomolecules and Cell Biology), \"Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions\" is a structure & morphology topic. It builds on: Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water; Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells. It prepares the learner for: Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Endomembrane system flow: nucleus → RER → Golgi (cis→trans) → vesicles → membrane/lysosome/secretion — the cell's production line.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water and Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Endomembrane system flow: nucleus → RER → Golgi (cis→trans) → vesicles → membrane/lysosome/secretion — the cell's production line."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Cell wall: cellulose (plants), chitin (fungi), peptidoglycan (bacteria); middle lamella → primary → secondary; fully permeable. · Membrane: fluid-mosaic model (Singer & Nicolson 1972) — phospholipid bilayer + integral/peripheral proteins + cholesterol + glycocalyx; selective permeability, transport, signalling. · Mitochondria: double membrane, cristae with oxysomes, matrix with Krebs enzymes + circular DNA + 70S ribosomes; aerobic respiration → ATP (\"powerhouse\"). · Plastids: chloroplast (photosynthesis), chromoplast (colour), leucoplast (storage: amylo/elai/aleuroplast); grana = thylakoid stacks in stroma."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx · Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis · Mitochondrial respiration: glycolysis → Krebs → ETS → ~34 ATP · 9+2 axoneme (cilia/flagella); 9+0 centriole"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Inside the Eukaryotic Cell → 2. Cell Wall — The Outer Armor of Plant Cells → 3. Cell Membrane (Plasma Membrane) — The Selective Barrier → 4. Mitochondria — The Powerhouse"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids (within Biomolecules and Cell Biology). · Out of scope here: topics of neighbouring units in Biology — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Pancreatic acinar cell — RER-rich; exports digestive enzymes. · Liver cell (hepatocyte) — SER-rich; detoxifies drugs and alcohol. · Muscle cell — sarcoplasmic reticulum stores Ca²⁺ for contraction; mitochondria dense between myofibrils."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: mitochondria (powerhouse), chloroplast structure, lysosome suicide-bag logic, fluid-mosaic model, RER vs SER, nucleus/chromosome terms. · Diagram-worthy: mitochondrion (cristae + oxysomes), chloroplast (grana + stroma), fluid-mosaic membrane, 9+2 cilium cross-section, nucleus with pores and nucleolus. · \"Double-DNA, Single-vesicle, None-ribosome\" — membrane count classes."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+      "Read the core definition: Endomembrane system flow: nucleus → RER → Golgi (cis→trans) → vesicles → membrane/lysosome/secretion — the cell's production line.",
+      "Study 1. Topic Introduction — Inside the Eukaryotic Cell",
+      "Study 2. Cell Wall — The Outer Armor of Plant Cells",
+      "Study 3. Cell Membrane (Plasma Membrane) — The Selective Barrier",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Inside the Eukaryotic Cell",
+        "2. Cell Wall — The Outer Armor of Plant Cells",
+        "3. Cell Membrane (Plasma Membrane) — The Selective Barrier",
+        "4. Mitochondria — The Powerhouse"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "Mi…",
+        "9+2…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "**P…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…",
+        "**…",
+        "**R…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**S…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "\"D…",
+        "\"Ci…"
+      ]
+    },
+    "summary": "The eukaryotic cell is a city of membrane-bounded departments. The cellulose cell wall (with middle lamella, primary and secondary layers) gives shape but is fully permeable; the fluid-mosaic plasma membrane (Singer & Nicolson, 1972) is the selective gatekeeper. Mitochondria (cristae, matrix, own DNA, 70S ribosomes) run aerobic respiration and supply ATP; plastids — chloroplasts with grana-bearing thylakoids in stroma, chromoplasts and leucoplasts — are the plant's photosynthetic and storage organs. The endoplasmic reticulum (rough = protein synthesis, smooth = lipid/detox), the Golgi apparatus (cis receives, trans dispatches) and lysosomes (acid hydrolases, autolysis) form the endomembrane production line, while non-membranous ribosomes (80S) build proteins. The nucleus — envelope with pores, nucleolus, chromatin condensing into centromere-joined chromosomes — stores and expresses heredity. Cilia and flagella share the 9+2 axoneme for movement, and non-living inclusions (starch, glycogen, fat, crystals, vacuolar sap) fill the cytoplasm's storage needs."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Short answer (2m):** Why is the mitochondrion called the powerhouse of the cell?\n\n**Answer.** Because it runs **aerobic respiration**: the **Krebs cycle** in the matrix oxidises food derivatives, and the **electron transport chain + ATP synthase on the cristae** convert that energy into most of the cell's **ATP** — the universal energy currency. Muscle, liver and nerve cells, the biggest energy spenders, are packed with mitochondria.",
+      "**Short answer (2m):** Distinguish RER and SER (two points).\n\n**Answer.** 1. **Ribosomes:** RER bears **ribosomes** on flattened **cisternae**; SER **lacks ribosomes** and forms **tubules**.\n2. **Function:** RER synthesises **proteins for secretion and membranes**; SER synthesises **lipids and steroids, detoxifies drugs and stores Ca²⁺** (sarcoplasmic reticulum in muscle).",
+      "**Short answer (2m):** What are cell inclusions? Give two examples.\n\n**Answer.** **Non-living, non-membrane-bound cytoplasmic deposits** of stored food or waste material — not organelles, just stored material.\n\n**Examples:** **starch grains** (potato tuber), **fat droplets** (adipose tissue); also glycogen granules, protein crystals and pigment granules.",
+      "**Short answer (2m):** State the fluid-mosaic model in one sentence and name its proposer.\n\n**Answer.** The membrane is a **fluid phospholipid bilayer** carrying a **mosaic of embedded integral and peripheral proteins** (plus cholesterol and surface glycocalyx) that can move laterally — proposed by **Singer and Nicolson (1972)**.",
+      "**Long answer (5m):** Describe the structure of a chloroplast with a labelled diagram.\n\n**Answer.** **Structure:**\n\n1. **Double envelope** — outer permeable membrane + inner selective membrane, with a narrow intermembrane space.\n2. **Stroma** — the protein-rich fluid matrix holding **Calvin-cycle (CO₂-fixation) enzymes**, plus **circular DNA, 70S ribosomes and starch grains** (semi-autonomous).\n3. **Grana** — stacks of disc-shaped **thylakoids**; the thylakoid membranes carry **chlorophyll a, b and accessory pigments** with the light-reaction complexes (photosystems, ETC, ATP synthase).\n4. **Stroma lamellae** — flattened membranes connecting the grana.\n\n**Functions:**\n- **Light reaction** on the thylakoid membranes: light energy → ATP + NADPH, O₂ released from water splitting.\n- **Dark reaction (Calvin cycle)** in the stroma: CO₂ fixed into sugar using that ATP and NADPH.\n- **Temporary starch storage** as grains in the stroma.\n\n*Labelled diagram:* envelope (double), stroma, one granum of stacked thylakoids, stroma lamella, starch grain, DNA region."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Cell wall: cellulose (plants), chitin (fungi), peptidoglycan (bacteria); middle lamella → primary → secondary; fully permeable.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Membrane: fluid-mosaic model (Singer & Nicolson 1972) — phospholipid bilayer + integral/peripheral proteins + cholesterol + glycocalyx; selective permeability, transport, signalling.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Mitochondria: double membrane, cristae with oxysomes, matrix with Krebs enzymes + circular DNA + 70S ribosomes; aerobic respiration → ATP (\"powerhouse\").",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Plastids: chloroplast (photosynthesis), chromoplast (colour), leucoplast (storage: amylo/elai/aleuroplast); grana = thylakoid stacks in stroma.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Cell wall vs cell membrane",
+          "the wall is outside, rigid, fully permeable, non-living; the membrane is living, selective, and the true gatekeeper of the cell."
+        ],
+        [
+          "Cristae vs thylakoids",
+          "cristae are folds of the mitochondrial inner membrane; thylakoids are separate flattened discs inside the chloroplast stroma, stacked into grana."
+        ],
+        [
+          "Lysosome vs vacuole",
+          "lysosomes are single-membraned enzyme sacs for digestion; the plant central vacuole is mainly storage/turgor, though it also contains hydrolases."
+        ],
+        [
+          "RER vs SER",
+          "ribosomes on the surface define RER and protein synthesis; smooth tubules without ribosomes make lipids and detoxify."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Mitochondrial respiration: glycolysis → Krebs → ETS → ~34 ATP",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Double-DNA, Single-vesicle, None-ribosome\" — membrane count classes.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "\"Cis = in (receives), Trans = out (ships)\" for Golgi polarity.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "\"Chloro-chloro, Chromo-colour, Leuco-luggage\" — plastid functions (photosynthesis / pigment / storage).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which organelle is bounded by a double membrane and contains cristae?",
+          "B",
+          "Mitochondrial inner membrane folds into cristae carrying the electron-transport chain; chloroplasts are double-membraned but their internal folds are thylakoids…"
+        ],
+        [
+          "Q2",
+          "The fluid-mosaic model was proposed by:",
+          "B",
+          "Singer and Nicolson (1972) described the membrane as a fluid lipid bilayer with a mosaic of proteins; Robertson proposed the earlier rigid unit-membrane."
+        ],
+        [
+          "Q3",
+          "Which organelle is called the 'suicide bag' of the cell?",
+          "B",
+          "Lysosomes pack acid hydrolases; on rupture (autolysis) they digest the cell itself — hence de Duve's 'suicide bags'."
+        ],
+        [
+          "Q4",
+          "Ribosomes are produced in the:",
+          "A",
+          "The nucleolus transcribes rRNA and assembles ribosomal subunits; they then exit through nuclear pores to the cytoplasm."
+        ],
+        [
+          "Q5",
+          "Which combination is correct for an 80S ribosome?",
+          "B",
+          "Eukaryotic cytoplasmic ribosomes are 80S = 60S + 40S; 70S = 50S + 30S belongs to prokaryotes and organelles."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions Biomolecules and Cell Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+        "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+        "1. Topic Introduction — Inside the Eukaryotic Cell",
+        "2. Cell Wall — The Outer Armor of Plant Cells",
+        "3. Cell Membrane (Plasma Membrane) — The Selective Barrier",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell wall: cellulose (plants), chitin (fungi), peptidoglycan (bacteria); middle lamella → primary → secondary; fully permeable.",
+        "Membrane: fluid-mosaic model (Singer & Nicolson 1972) — phospholipid bilayer + integral/peripheral proteins + cholesterol + glycocalyx; selective permeability, transport, signalling.",
+        "Mitochondria: double membrane, cristae with oxysomes, matrix with Krebs enzymes + circular DNA + 70S ribosomes; aerobic respiration → ATP (\"powerhouse\").",
+        "Fluid-mosaic: phospholipid bilayer + integral/peripheral protein + cholesterol + glycocalyx",
+        "Protein secretion: ribosome → RER → Golgi → vesicle → exocytosis"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

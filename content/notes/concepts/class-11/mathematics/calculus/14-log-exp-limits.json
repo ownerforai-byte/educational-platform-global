@@ -299,6 +299,398 @@
       "caption": "L'Hôpital's rule application",
       "imageUrl": null,
       "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Limits of Logarithmic and Exponential Functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits of Logarithmic and Exponential Functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Limits of Logarithmic and Exponential Functions",
+        "1. Topic Introduction — e, ln and the Exponential Star",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits of Logarithmic and Exponential Functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits of Logarithmic and Exponential Functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "e-limits: (1 + x)^(1/x) -> e (x -> 0); (1 + 1/x)^x -> e (x -> inf); (1 + kx)^(1/x) -> e^k; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1. 1^infinity is indeterminate; bridge theorem: lim f^g = e^(lim g ln f) since f^g = e^(g ln f); for (1 + u)^v with u -> 0, v -> inf: limit = e^(lim uv). Growth ladder: ln x << x^a << a^x << x! << x^x; consequences ln x/x -> 0, x^k/e^x -> 0, x^(1/x) -> 1. Reduction: convert to natural exp/log, steer into the three stars.",
+        "lim_{x→0} (1+x)^{1/x} = e; (1+kx)^{1/x} = eᵏ; (1+1/x)^x = e (x→∞)",
+        "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Limits of Logarithmic and Exponential Functions\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The bridge f^g = e^(g ln f) is the identity that makes every 1^infinity question bookkeeping: the battle moves to the exponent uv.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The bridge f^g = e^(g ln f) is the identity that makes every 1^infinity question bookkeeping: the battle moves to the exponent uv."
+      },
+      {
+        "stage": "Key principles",
+        "content": "e-limits: (1 + x)^(1/x) -> e (x -> 0); (1 + 1/x)^x -> e (x -> inf); (1 + kx)^(1/x) -> e^k; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1. 1^infinity is indeterminate; bridge theorem: lim f^g = e^(lim g ln f) since f^g = e^(g ln f); for (1 + u)^v with u -> 0, v -> inf: limit = e^(lim uv). Growth ladder: ln x << x^a << a^x << x! << x^x; consequences ln x/x -> 0, x^k/e^x -> 0, x^(1/x) -> 1. Reduction: convert to natural exp/log, steer into the three stars. · The bridge f^g = e^(g ln f) is the identity that makes every 1^infinity question bookkeeping: the battle moves to the exponent uv."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "lim_{x→0} (1+x)^{1/x} = e; (1+kx)^{1/x} = eᵏ; (1+1/x)^x = e (x→∞) · lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1 · bridge: lim f^g = e^{lim g·ln f}; (1+u)^v → e^{lim uv} · growth: ln x/x → 0; xᵏ/eˣ → 0; x^{1/x} → 1"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — e, ln and the Exponential Star → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The compound-interest constant - (1 + 1/n)^n climbing to e is continuous compounding: e is not invented, it is discovered by bankers. · Evaluate lim_{x→0} (1 + 3x)^{1/x}. · Evaluate lim_{x→∞} ((x+1)/(x−1))^x."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the form (1^infinity) before applying the bridge - the recognition plus the bridge statement are the method marks. · 1^inf: write base as 1 + u, answer e^(lim uv). (1 + kx)^(1/x) -> e^k. (a^x - 1)/x -> ln a. Growth ladder settles infinity contests instantly."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: The bridge f^g = e^(g ln f) is the identity that makes every 1^infinity question bookkeeping: the battle moves to the exponent uv.",
+      "Study 1. Topic Introduction — e, ln and the Exponential Star",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — e, ln and the Exponential Star",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "l…",
+        "br…",
+        "gro…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "1…"
+      ]
+    },
+    "summary": "**Exponential and logarithmic limits** orbit e. The **e-limits**: (1+x)^{1/x} → e (x → 0), its twin (1 + 1/x)^x → e (x → ∞), the rescaled (1 + kx)^{1/x} → **eᵏ** (NEB-style: k = 3 gives e³), (eˣ − 1)/x → 1, (aˣ − 1)/x → **ln a**, ln(1+x)/x → 1. The **1^∞ form** is indeterminate — and the **bridge theorem** f^g = e^{g ln f} resolves it: for (1+u)^v with u → 0, v → ∞ the limit is **e^{lim uv}** (((x+1)/(x−1))^x → e² since 2x/(x−1) → 2). The **growth ladder** ln x ≪ xᵃ ≪ aˣ ≪ x! ≪ xˣ reads off every dominance contest: ln x/x → 0, xᵏ/eˣ → 0, and **x^{1/x} → 1** (the log loses even at fractional power). Convert to natural exp and log, steer into the stars, bridge the powers: the whole topic is e's biography."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Evaluate lim_{x→0} (1 + 3x)^{1/x}.** — **Form recognition:** the base → 1 and the exponent 1/x → ∞ — the **1^∞ indeterminate form** (not 1!). **Bridge route:** (1 + 3x)^{1/x} = e^{(1/x)·ln(1+3x)} identically, so the limit is **e^L** with L = lim_{x→0} ln(1+3x)/x. **Compute L:** ln(1 + u) ~ u with u = 3x gives ln(1+3x) ~ 3x, so L = lim 3x/x = **3** (equivalently by the standard limit ln(1+u)/u → 1 with the kx/kx insertion). **Answer: e³.** **Shortcut confirmed:** the general theorem (1 + kx)^{1/x} → eᵏ with k = 3 — the bridge and the shortcut agree.",
+      "**NEB-style (3m): Evaluate lim_{x→∞} ((x + 1)/(x − 1))^x.** — **Form:** base (x+1)/(x−1) = 1 + 2/(x−1) → 1 and exponent x → ∞ ⟹ **1^∞**. **Bridge:** with u = 2/(x−1) → 0, the expression is (1 + u)^x, and the theorem (1+u)^v → e^{lim uv} applies with v = x: compute **lim x·u = lim 2x/(x−1) = 2**. **Answer: e².** **Cross-check by the full bridge:** x·ln((x+1)/(x−1)) = x·ln(1 + 2/(x−1)) ~ x·2/(x−1) → 2, so e² ✓. The entire 1^∞ technology reduces to exponent bookkeeping: find lim uv.",
+      "**NEB-style (2m): Evaluate lim_{x→∞} x^{1/x}.** — **Bridge:** x^{1/x} = **e^{(ln x)/x}** identically — the exponent is the contest between log and power. **Growth ladder:** ln x ≪ xᵃ for any a > 0; in particular ln x/x → 0 as x → ∞ (logs lose to powers). **Conclusion:** the exponent → 0, so the limit is **e⁰ = 1**. **Reading:** even the tiniest positive power of x outgrows the logarithm, so taking the 1/x-th power of x flattens it to 1 — the growth ladder settles infinity contests without any ε-work.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (e^{5x} − 1)/(ln(1 + 3x)), annotating the stars.** — **Form check:** substitute x = 0: (1 − 1)/ln 1 = **0/0** ✓. **Numerator (star (eᵘ−1)/u → 1, u = 5x → 0):** e^{5x} − 1 ~ 5x ⟹ (e^{5x} − 1)/(5x) → 1. **Denominator (star ln(1+u)/u → 1, u = 3x → 0):** ln(1 + 3x) ~ 3x ⟹ ln(1+3x)/(3x) → 1. **Assemble:** the expression = [(e^{5x}−1)/(5x)]·[(3x)/ln(1+3x)]·(5/3) → 1·1·(5/3) = **5/3**. **Order reading:** both contestants vanish at order 1 with coefficients 5 and 3 ⟹ the ratio of coefficients 5/3 was predictable before the stars. **Deep point:** the exponential and logarithmic stars are inverse-pair twins — each converts its function to its linear approximation at the anchor point, and same-order ratios reduce to coefficient arithmetic.",
+      "**NEB-style (6m): Evaluate lim_{x→∞} (eˣ + 3x²)/(2eˣ − x).** — **Identify the race:** exponential (top rung) vs polynomial — the ladder says eˣ dominates any fixed power ⟹ the eˣ terms decide. **Divide by eˣ (the dominant term):** (eˣ + 3x²)/(2eˣ − x) = (1 + 3x²/eˣ)/(2 − x/eˣ). **Apply the ladder:** x²/eˣ → **0** (exponential beats any power) and x/eˣ → **0**. **Limit: (1 + 0)/(2 − 0) = 1/2.** **Cross-check by ladder logic alone:** numerator ~ eˣ (leading term), denominator ~ 2eˣ ⟹ ratio ~ 1/2 ✓. **Deep point:** dividing by the dominant term is the standard move when rungs differ — it converts the race into (tiny)/(constant) bookkeeping; the coefficients 1 and 2 on the eˣ terms are the only survivors, exactly as the ladder predicts."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Limits of Logarithmic and Exponential Functions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Limits of Logarithmic and Exponential Functions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "e-limits: (1 + x)^(1/x) -> e (x -> 0); (1 + 1/x)^x -> e (x -> inf); (1 + kx)^(1/x) -> e^k; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1. 1^infinity is indeterminate; bridge theorem: lim f^g = e^(lim g ln f) sinc…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "lim_{x→0} (1+x)^{1/x} = e; (1+kx)^{1/x} = eᵏ; (1+1/x)^x = e (x→∞)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "bridge: lim f^g = e^{lim g·ln f}; (1+u)^v → e^{lim uv}",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The bridge f^g = e^(g ln f) is the identity that makes every 1^infinity question bookkeeping: the battle moves to the exponent uv.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ lim (1 + 1/n)ⁿ = 1 because the base → 1. ✅ The exponent grows",
+          "the product tends to e ≈ 2.718; base-and-exponent tug-of-war."
+        ],
+        [
+          "❌ ln appears only with base e. ✅ (aˣ − 1)/x → ln a for ANY a > 0",
+          "the limit defines the natural log of the base."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "lim_{x→0} (1+x)^{1/x} = e; (1+kx)^{1/x} = eᵏ; (1+1/x)^x = e (x→∞)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "bridge: lim f^g = e^{lim g·ln f}; (1+u)^v → e^{lim uv}",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "1^inf: write base as 1 + u, answer e^(lim uv). (1 + kx)^(1/x) -> e^k. (a^x - 1)/x -> ln a. Growth ladder settles infinity contests instantly.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "lim(x→0) (aˣ − 1)/x equals:",
+          "B",
+          "The natural-log definitional limit."
+        ],
+        [
+          "Q2",
+          "lim(n→∞) (1 + k/n)ⁿ =",
+          "C",
+          "Compound-growth limit."
+        ],
+        [
+          "Q3",
+          "lim(x→0) ln(1 + 5x)/x =",
+          "B",
+          "ln(1+u) ≈ u for small u."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Limits of Logarithmic and Exponential Functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits of Logarithmic and Exponential Functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Limits of Logarithmic and Exponential Functions",
+        "1. Topic Introduction — e, ln and the Exponential Star",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits of Logarithmic and Exponential Functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits of Logarithmic and Exponential Functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "e-limits: (1 + x)^(1/x) -> e (x -> 0); (1 + 1/x)^x -> e (x -> inf); (1 + kx)^(1/x) -> e^k; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1. 1^infinity is indeterminate; bridge theorem: lim f^g = e^(lim g ln f) since f^g = e^(g ln f); for (1 + u)^v with u -> 0, v -> inf: limit = e^(lim uv). Growth ladder: ln x << x^a << a^x << x! << x^x; consequences ln x/x -> 0, x^k/e^x -> 0, x^(1/x) -> 1. Reduction: convert to natural exp/log, steer into the three stars.",
+        "lim_{x→0} (1+x)^{1/x} = e; (1+kx)^{1/x} = eᵏ; (1+1/x)^x = e (x→∞)",
+        "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Limits of Logarithmic and Exponential Functions",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Exponential and logarithmic limits** orbit e. The **e-limits**: (1+x)^{1/x} → e (x → 0), its twin (1 + 1/x)^x → e (x → ∞), the rescaled (1 + kx)^{1/x} → **eᵏ** (NEB-style: k = 3 gives e³), (eˣ − 1)/x → 1, (aˣ − 1)/x → **ln a**, ln(1+x)/x → 1. The **1^∞ form** is indeterminate — and the **bridge theorem** f^g = e^{g ln f} resolves it: for (1+u)^v with u → 0, v → ∞ the limit is **e^{lim uv}** (((x+1)/(x−1))^x → e² since 2x/(x−1) → 2). The **growth ladder** ln x ≪ xᵃ ≪ aˣ ≪ x! ≪ xˣ reads off every dominance contest: ln x/x → 0, xᵏ/eˣ → 0, and **x^{1/x} → 1** (the log loses even at fractional power). Convert to natural exp and log, steer into the stars, bridge the powers: the whole topic is e's biography.",
+          "The bridge f^g = e^(g ln f) is the identity that makes every 1^infinity question bookkeeping: the battle moves to the exponent uv.",
+          "e-limits: (1 + x)^(1/x) -> e (x -> 0); (1 + 1/x)^x -> e (x -> inf); (1 + kx)^(1/x) -> e^k; (e^x - 1)/x -> 1; (a^x - 1)/x -> ln a; ln(1+x)/x -> 1. 1^infinity is indeterminate; bridge theorem: lim f^g = e^(lim g ln f) since f^g = e^(g ln f); for (1 + u)^v with u -> 0, v -> inf: limit = e^(lim uv). Growth ladder: ln x << x^a << a^x << x! << x^x; consequences ln x/x -> 0, x^k/e^x -> 0, x^(1/x) -> 1. Reduction: convert to natural exp/log, steer into the three stars."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — e, ln and the Exponential Star",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"(1 + x)^(1/x) -> e; (a^x - 1)/x -> ln a; lim f^g = e^(lim g ln f); ln x << x^a << a^x.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "lim_{x→0} (1+x)^{1/x} = e; (1+kx)^{1/x} = eᵏ; (1+1/x)^x = e (x→∞)",
+          "lim_{x→0} (eˣ−1)/x = 1; (aˣ−1)/x = ln a; ln(1+x)/x = 1",
+          "bridge: lim f^g = e^{lim g·ln f}; (1+u)^v → e^{lim uv}",
+          "growth: ln x/x → 0; xᵏ/eˣ → 0; x^{1/x} → 1"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The compound-interest constant*** - (1 + 1/n)^n climbing to e is continuous compounding: e is not invented, it is discovered by bankers."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ lim (1 + 1/n)ⁿ = 1 because the base → 1. ✅ The exponent grows — the product tends to e ≈ 2.718; base-and-exponent tug-of-war.",
+          "❌ ln appears only with base e. ✅ (aˣ − 1)/x → ln a for ANY a > 0 — the limit defines the natural log of the base."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "1^inf: write base as 1 + u, answer e^(lim uv). (1 + kx)^(1/x) -> e^k. (a^x - 1)/x -> ln a. Growth ladder settles infinity contests instantly.",
+          "Name the form (1^infinity) before applying the bridge - the recognition plus the bridge statement are the method marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): Evaluate lim_{x→0} (1 + 3x)^{1/x}.** — **Form recognition:** the base → 1 and the exponent 1/x → ∞ — the **1^∞ indeterminate form** (not 1!). **Bridge route:** (1 + 3x)^{1/x} = e^{(1/x)·ln(1+3x)} identically, so the limit is **e^L** with L = lim_{x→0} ln(1+3x)/x. **Compute L:** ln(1 + u) ~ u with u = 3x gives ln(1+3x) ~ 3x, so L = lim 3x/x = **3** (equivalently by the standard limit ln(1+u)/u → 1 with the kx/kx insertion). **Answer: e³.** **Shortcut confirmed:** the general theorem (1 + kx)^{1/x} → eᵏ with k = 3 — the bridge and the shortcut agree.",
+          "**NEB-style (3m): Evaluate lim_{x→∞} ((x + 1)/(x − 1))^x.** — **Form:** base (x+1)/(x−1) = 1 + 2/(x−1) → 1 and exponent x → ∞ ⟹ **1^∞**. **Bridge:** with u = 2/(x−1) → 0, the expression is (1 + u)^x, and the theorem (1+u)^v → e^{lim uv} applies with v = x: compute **lim x·u = lim 2x/(x−1) = 2**. **Answer: e².** **Cross-check by the full bridge:** x·ln((x+1)/(x−1)) = x·ln(1 + 2/(x−1)) ~ x·2/(x−1) → 2, so e² ✓. The entire 1^∞ technology reduces to exponent bookkeeping: find lim uv."
+        ]
+      }
+    ]
+  }
 }

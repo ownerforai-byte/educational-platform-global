@@ -227,5 +227,421 @@
   "importantConcepts": [
     "Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / [A]^a[B]^b.",
     "Pure solids and liquids are excluded from K (their activity is 1): CaCO₃(s) ⇌ CaO(s) + CO₂(g) gives Kp = P(CO₂) alone — so the equilibrium pressure of CO₂ is fixed by temperature only."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Law of Mass Action — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Law of Mass Action Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+        "Law of Mass Action",
+        "Chemical equilibrium",
+        "Diagram: Law mass action - figure 1",
+        "Diagram: Law mass action - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Law of Mass Action — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Law of Mass Action labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The law of mass action (Guldberg–Waage): at equilibrium the rate of the forward reaction equals the rate of the reverse, so the ratio [C]^c[D]^d/[A]^a[B]^b is a constant (Kc) fixed by temperature alone.",
+        "Kc expression: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂] only — the solids drop out, which is why heating limestone in a closed vessel reaches equilibrium at one fixed CO₂ pressure.",
+        "Kp = Kc(RT)^Δn: for H₂ + I₂ ⇌ 2HI, Δn = 0, so Kp = Kc numerically — a quick exam check that costs one line."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-equilibrium",
+    "syllabusIndex": 110,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Physical and chemical equilibrium; dynamic nature of chemical equilibrium"
+    ],
+    "leadsTo": [
+      "Expression for equilibrium constant and its importance",
+      "Relationship between Kp and Kc",
+      "Le Chatelier's Principle (numericals not required)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Equilibrium",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 110,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Equilibrium), \"Law of Mass Action\" is a law & principle topic. It builds on: Physical and chemical equilibrium; dynamic nature of chemical equilibrium. It prepares the learner for: Expression for equilibrium constant and its importance; Relationship between Kp and Kc. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / [A]^a[B]^b.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Physical and chemical equilibrium; dynamic nature of chemical equilibrium before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / [A]^a[B]^b."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The law of mass action (Guldberg–Waage): at equilibrium the rate of the forward reaction equals the rate of the reverse, so the ratio [C]^c[D]^d/[A]^a[B]^b is a constant (Kc) fixed by temperature alone. · Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / [A]^a[B]^b. · Pure solids and liquids are excluded from K (their activity is 1): CaCO₃(s) ⇌ CaO(s) + CO₂(g) gives Kp = P(CO₂) alone — so the equilibrium pressure of CO₂ is fixed by temperature only."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Kc expression: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂] only — the solids drop out, which is why heating limestone in a closed vessel reaches equilibrium at one fixed CO₂ pressure. · Kp = Kc(RT)^Δn: for H₂ + I₂ ⇌ 2HI, Δn = 0, so Kp = Kc numerically — a quick exam check that costs one line. · pH = −log[H⁺]: 0.01 M HCl gives [H⁺] = 10⁻², pH = 2 — the log scale turns a 10⁻² concentration into a readable 2. · Ka × Kb = Kw: for acetic acid (Ka = 1.8 × 10⁻⁵) the acetate ion has Kb = Kw/Ka = 5.6 × 10⁻¹⁰ — a weak base, exactly as the weak-acid parent demands."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemical equilibrium → Diagram: Law mass action - figure 1 → Diagram: Law mass action - figure 2 → Diagram: Law mass action - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Haber process: N₂+3H₂⇌2NH₃ (exothermic, high P favors NH₃) · Practice distinguishing prokaryotic from eukaryotic cells. · Practice drawing and labeling the fluid mosaic model of the cell membrane."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write the Kc expression with products over reactants, each concentration to its stoichiometric power — misplaced powers are the commonest lost mark. · State that K depends only on temperature; concentration, pressure and catalyst changes shift position but never change K. · Recall the formula for Law of Mass Action."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+      "Read the core definition: Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C…",
+      "Study Chemical equilibrium",
+      "Study Diagram: Law mass action - figure 1",
+      "Study Diagram: Law mass action - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "L…",
+        "Pu…"
+      ],
+      "mechanism": [
+        "Chemical equilibrium",
+        "Diagram: Law mass action - figure 1",
+        "Diagram: Law mass action - figure 2",
+        "Diagram: Law mass action - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "K…",
+        "pH…",
+        "Ka…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Re…"
+      ]
+    },
+    "summary": "Chemical equilibrium describes the state where opposing reactions occur at equal rates, maintaining constant concentrations."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "State the law of mass action with its mathematical form.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Law of Mass Action\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Law of Mass Action — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The law of mass action (Guldberg–Waage): at equilibrium the rate of the forward reaction equals the rate of the reverse, so the ratio [C]^c[D]^d/[A]^a[B]^b is a constant (Kc) fixed by temperature alone.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Kc expression: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂] only — the solids drop out, which is why heating limestone in a closed vessel reaches equilibrium at one fixed CO₂ pressure.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Kp = Kc(RT)^Δn: for H₂ + I₂ ⇌ 2HI, Δn = 0, so Kp = Kc numerically — a quick exam check that costs one line.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "pH = −log[H⁺]: 0.01 M HCl gives [H⁺] = 10⁻², pH = 2 — the log scale turns a 10⁻² concentration into a readable 2.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / [A]^a[B]^b.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Pure solids and liquids are excluded from K (their activity is 1): CaCO₃(s) ⇌ CaO(s) + CO₂(g) gives Kp = P(CO₂) alone — so the equilibrium pressure of CO₂ is fixed by temperature only.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Kc expression: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂] only — the solids drop out, which is why heating limestone in a closed vessel reaches equilibrium at one fixed CO₂ pressure.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Kp = Kc(RT)^Δn: for H₂ + I₂ ⇌ 2HI, Δn = 0, so Kp = Kc numerically — a quick exam check that costs one line.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "pH = −log[H⁺]: 0.01 M HCl gives [H⁺] = 10⁻², pH = 2 — the log scale turns a 10⁻² concentration into a readable 2.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Law of Mass Action.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The law of mass action relates rate to:",
+          "B",
+          "Rate ∝ product of concentrations."
+        ],
+        [
+          "Q2",
+          "Kc is independent of:",
+          "B",
+          "Depends only on T."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Law of Mass Action — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Law of Mass Action Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+        "Law of Mass Action",
+        "Chemical equilibrium",
+        "Diagram: Law mass action - figure 1",
+        "Diagram: Law mass action - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Law of Mass Action — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Law of Mass Action labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The law of mass action (Guldberg–Waage): at equilibrium the rate of the forward reaction equals the rate of the reverse, so the ratio [C]^c[D]^d/[A]^a[B]^b is a constant (Kc) fixed by temperature alone.",
+        "Kc expression: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂] only — the solids drop out, which is why heating limestone in a closed vessel reaches equilibrium at one fixed CO₂ pressure.",
+        "Kp = Kc(RT)^Δn: for H₂ + I₂ ⇌ 2HI, Δn = 0, so Kp = Kc numerically — a quick exam check that costs one line."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Law of Mass Action",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Chemical equilibrium describes the state where opposing reactions occur at equal rates, maintaining constant concentrations.",
+          "Law of mass action (Guldberg & Waage, 1864): rate ∝ product of active masses raised to stoichiometric powers; for aA + bB ⇌ cC + dD, Kc = [C]^c[D]^d / [A]^a[B]^b.",
+          "Pure solids and liquids are excluded from K (their activity is 1): CaCO₃(s) ⇌ CaO(s) + CO₂(g) gives Kp = P(CO₂) alone — so the equilibrium pressure of CO₂ is fixed by temperature only.",
+          "The law of mass action (Guldberg–Waage): at equilibrium the rate of the forward reaction equals the rate of the reverse, so the ratio [C]^c[D]^d/[A]^a[B]^b is a constant (Kc) fixed by temperature alone."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Chemical equilibrium",
+          "Diagram: Law mass action - figure 1",
+          "Diagram: Law mass action - figure 2",
+          "Diagram: Law mass action - figure 3",
+          "Key statement for 02 law mass action."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Kc expression: for CaCO₃(s) ⇌ CaO(s) + CO₂(g), Kc = [CO₂] only — the solids drop out, which is why heating limestone in a closed vessel reaches equilibrium at one fixed CO₂ pressure.",
+          "Kp = Kc(RT)^Δn: for H₂ + I₂ ⇌ 2HI, Δn = 0, so Kp = Kc numerically — a quick exam check that costs one line.",
+          "pH = −log[H⁺]: 0.01 M HCl gives [H⁺] = 10⁻², pH = 2 — the log scale turns a 10⁻² concentration into a readable 2.",
+          "Ka × Kb = Kw: for acetic acid (Ka = 1.8 × 10⁻⁵) the acetate ion has Kb = Kw/Ka = 5.6 × 10⁻¹⁰ — a weak base, exactly as the weak-acid parent demands."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Haber process: N₂+3H₂⇌2NH₃ (exothermic, high P favors NH₃)"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Law of Mass Action.",
+          "Write the Kc expression with products over reactants, each concentration to its stoichiometric power — misplaced powers are the commonest lost mark.",
+          "State that K depends only on temperature; concentration, pressure and catalyst changes shift position but never change K."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "State the law of mass action with its mathematical form.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
 }

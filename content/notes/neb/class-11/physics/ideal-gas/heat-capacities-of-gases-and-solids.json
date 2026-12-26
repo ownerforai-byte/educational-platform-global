@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "ideal-gas",
@@ -456,6 +456,565 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Heat Capacities of Gases\" is a quantitative concept topic. It builds on: Average translational kinetic energy of gas molecule; Boltzmann constant, root mean square speed. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Average translational kinetic energy of gas molecule and Boltzmann constant, root mean square speed before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine."
+      },
+      {
+        "stage": "Key principles",
+        "content": "C_p > C_v because constant-pressure heating includes expansion work. · Mayer's relation: C_p − C_v = R for ideal gases. · γ = C_p/C_v determines adiabatic behavior and sound speed. · Degrees of freedom dictate heat capacity values via equipartition."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R. · Adiabatic index: $\\gamma = \\frac{C_p}{C_v}$ · Monatomic: $C_v = \\frac{3}{2}R$, $C_p = \\frac{5}{2}R$, $\\gamma = \\frac{5}{3}$ · Diatomic (room T): $C_v = \\frac{5}{2}R$, $C_p = \\frac{7}{2}R$, $\\gamma = \\frac{7}{5}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Ideal gas → Diagram: Heat capacities gases - figure 1 → Diagram: Heat capacities gases - figure 2 → Diagram: Heat capacities gases - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Ideal Gas Assumption: Mayer's relation C_p − C_v = R holds exactly only for ideal gases. Real gases show deviations at high P or low T. · Temperature Range Matters: Degrees of freedom activated depend on T. Room-temperature diatomic values assume rotation active but vibration frozen. · Per Mole vs Per Mass: Molar heat capacities use R; specific (mass-based) use R/M. Always check units in problems."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Argon (monatomic): C_v = 12.47 J/(mol·K), C_p = 20.79 J/(mol·K), γ = 1.67. Difference = 8.32 ≈ R. · Nitrogen at 300 K: C_v = 20.8 J/(mol·K) ≈ 5R/2, C_p = 29.1 J/(mol·K) ≈ 7R/2, γ = 1.40. · Speed of sound in air at 20°C: v = √(1.4 × 8.314 × 293 / 0.029) ≈ 343 m/s."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Derive Mayer's relation starting from first law and ideal gas equation. · Calculate γ from experimental C_p and C_v data. · Explain why C_p > C_v physically using work argument."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Boltzmann constant, root mean square speed",
+      "Read the core definition: Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+      "Study Ideal gas",
+      "Study Diagram: Heat capacities gases - figure 1",
+      "Study Diagram: Heat capacities gases - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Ideal gas",
+        "Diagram: Heat capacities gases - figure 1",
+        "Diagram: Heat capacities gases - figure 2",
+        "Diagram: Heat capacities gases - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "Mo…",
+        "Dia…",
+        "Gene…",
+        "Speed…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "T…",
+        "Pe…",
+        "Qua…"
+      ],
+      "applications": [
+        "…",
+        "N…",
+        "Sp…",
+        "Adi…"
+      ],
+      "commonErrors": [
+        "…",
+        "U…",
+        "As…",
+        "Bel…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Ex…",
+        "Rel…"
+      ]
+    },
+    "summary": "Gases have two principal specific heats: C_v at constant volume and C_p at constant pressure. For ideal gases, C_p − C_v = R (Mayer's relation). The ratio γ = C_p/C_v depends on molecular degrees of freedom: monatomic γ = 5/3, diatomic γ = 7/5. These values govern adiabatic processes, sound speed, and thermodynamic cycles."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 87,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 15,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 15,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Derivation of pressure exerted by gas",
+      "Average translational kinetic energy of gas molecule",
+      "Boltzmann constant, root mean square speed"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Derive Mayer's relation C_p − C_v = R for an ideal gas.",
+      "Q2. Why is C_p always greater than C_v? Explain physically.",
+      "Q3. Calculate γ for a triatomic gas with all vibrational modes active.",
+      "Q4. How does heat capacity of hydrogen change from 50 K to 3000 K?",
+      "Q5. Given C_v = 20.8 J/(mol·K) for a gas, find C_p and γ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Heat Capacities of Gases\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Heat Capacities of Gases — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "C_p > C_v because constant-pressure heating includes expansion work.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Mayer's relation: C_p − C_v = R for ideal gases.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "γ = C_p/C_v determines adiabatic behavior and sound speed.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Degrees of freedom dictate heat capacity values via equipartition.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Adiabatic index: $\\gamma = \\frac{C_p}{C_v}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking C_p and C_v are material constants independent of process",
+          "They are defined FOR specific processes (constant P or V)."
+        ],
+        [
+          "Using R without checking molar vs mass basis",
+          "Molar uses R = 8.314; specific uses R/M."
+        ],
+        [
+          "Assuming γ is always 1.4",
+          "Only true for diatomic gases near room temperature. Monatomic and polyatomic differ."
+        ],
+        [
+          "Believing vibrational modes always contribute",
+          "They activate only above characteristic temperatures (e.g., ~2000 K for N₂)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Adiabatic index: $\\gamma = \\frac{C_p}{C_v}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Monatomic: $C_v = \\frac{3}{2}R$, $C_p = \\frac{5}{2}R$, $\\gamma = \\frac{5}{3}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ideal Gas Assumption: Mayer's relation C_p − C_v = R holds exactly only for ideal gases. Real gases show deviations at high P or low T.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Temperature Range Matters: Degrees of freedom activated depend on T. Room-temperature diatomic values assume rotation active but vibration frozen.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Per Mole vs Per Mass: Molar heat capacities use R; specific (mass-based) use R/M. Always check units in problems.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For an ideal gas, C_p − C_v equals:",
+          "C",
+          "Mayer's relation: C_p − C_v = R for one mole of ideal gas."
+        ],
+        [
+          "Q2",
+          "The adiabatic index γ for a monatomic gas is:",
+          "C",
+          "Monatomic: C_v = 3R/2, C_p = 5R/2 → γ = 5/3 ≈ 1.67."
+        ],
+        [
+          "Q3",
+          "C_p is greater than C_v because:",
+          "B",
+          "At constant P, part of supplied heat performs expansion work PdV."
+        ],
+        [
+          "Q4",
+          "For a diatomic gas at room temperature, C_v equals:",
+          "B",
+          "Diatomic at room T: 3 translational + 2 rotational DOF → C_v = 5R/2."
+        ],
+        [
+          "Q5",
+          "Speed of sound in a gas depends on:",
+          "C",
+          "v = √(γRT/M); speed of sound depends on adiabatic index γ."
+        ]
+      ]
+    },
+    {
+      "title": "Heat capacities of gases and solids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Count degrees of freedom → read off Cv, Cp, γ — the equipartition machine.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Diatomic at room temperature",
+          "5 DOF (vibration frozen) — γ = 1.4, not 1.3."
+        ],
+        [
+          "Two capacities for gases, one for solids",
+          "expansion work is the difference."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For a monatomic ideal gas, γ =",
+          "B",
+          "Cp/Cv = 5/3."
+        ],
+        [
+          "Q2",
+          "Cp > Cv because at constant pressure the gas:",
+          "B",
+          "Extra energy for work."
+        ],
+        [
+          "Q3",
+          "Which statement about Heat capacities of gases and solids is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    },
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Heat Capacities of Gases — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat Capacities of Gases Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann constant, root mean square speed",
+        "Heat Capacities of Gases",
+        "Ideal gas",
+        "Diagram: Heat capacities gases - figure 1",
+        "Diagram: Heat capacities gases - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat Capacities of Gases — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat Capacities of Gases labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "C_p > C_v because constant-pressure heating includes expansion work.",
+        "Mayer's relation: C_p − C_v = R for ideal gases.",
+        "γ = C_p/C_v determines adiabatic behavior and sound speed.",
+        "Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R.",
+        "Adiabatic index: $\\gamma = \\frac{C_p}{C_v}$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacities of gases and solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann constant, root mean square speed",
+        "Heat capacities of gases and solids",
+        "1. Topic Introduction — Why Gases Have Two Heat Capacities",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacities of gases and solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacities of gases and solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+        "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Heat Capacities of Gases",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Gases have two principal specific heats: C_v at constant volume and C_p at constant pressure. For ideal gases, C_p − C_v = R (Mayer's relation). The ratio γ = C_p/C_v depends on molecular degrees of freedom: monatomic γ = 5/3, diatomic γ = 7/5. These values govern adiabatic processes, sound speed, and thermodynamic cycles.",
+          "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine.",
+          "C_p > C_v because constant-pressure heating includes expansion work.",
+          "Mayer's relation: C_p − C_v = R for ideal gases."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Ideal gas",
+          "Diagram: Heat capacities gases - figure 1",
+          "Diagram: Heat capacities gases - figure 2",
+          "Diagram: Heat capacities gases - figure 3",
+          "Statement 1: Molar heat capacity at constant pressure exceeds that at constant volume by the gas constant R.",
+          "Statement 2: The ratio γ = C_p/C_v is always greater than unity for any gas."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R.",
+          "Adiabatic index: $\\gamma = \\frac{C_p}{C_v}$",
+          "Monatomic: $C_v = \\frac{3}{2}R$, $C_p = \\frac{5}{2}R$, $\\gamma = \\frac{5}{3}$",
+          "Diatomic (room T): $C_v = \\frac{5}{2}R$, $C_p = \\frac{7}{2}R$, $\\gamma = \\frac{7}{5}$",
+          "General: $C_v = \\frac{f}{2}R$, $C_p = \\left(\\frac{f}{2}+1\\right)R$",
+          "Ideal Gas Assumption: Mayer's relation C_p − C_v = R holds exactly only for ideal gases. Real gases show deviations at high P or low T."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Argon (monatomic): C_v = 12.47 J/(mol·K), C_p = 20.79 J/(mol·K), γ = 1.67. Difference = 8.32 ≈ R.",
+          "Nitrogen at 300 K: C_v = 20.8 J/(mol·K) ≈ 5R/2, C_p = 29.1 J/(mol·K) ≈ 7R/2, γ = 1.40.",
+          "Speed of sound in air at 20°C: v = √(1.4 × 8.314 × 293 / 0.029) ≈ 343 m/s.",
+          "Adiabatic compression: Air compressed from 1 atm to 8 atm. T₂/T₁ = (P₂/P₁)^((γ−1)/γ) = 8^(0.286) ≈ 1.81. If T₁ = 300 K, T₂ ≈ 543 K."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking C_p and C_v are material constants independent of process: They are defined FOR specific processes (constant P or V).",
+          "Using R without checking molar vs mass basis: Molar uses R = 8.314; specific uses R/M.",
+          "Assuming γ is always 1.4: Only true for diatomic gases near room temperature. Monatomic and polyatomic differ.",
+          "Believing vibrational modes always contribute: They activate only above characteristic temperatures (e.g., ~2000 K for N₂)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "C_p − C_v = R: memorize as 'difference equals gas constant'.",
+          "γ = 1 + 2/f: quick formula from DOF count.",
+          "Monatomic: f=3 → γ=5/3; Diatomic: f=5 → γ=7/5.",
+          "Derive Mayer's relation starting from first law and ideal gas equation.",
+          "Calculate γ from experimental C_p and C_v data."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Derive Mayer's relation C_p − C_v = R for an ideal gas.",
+          "Q2. Why is C_p always greater than C_v? Explain physically."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: For an ideal gas, C_p − C_v equals:",
     "saq": "5-mark SAQ: Gases have two principal specific heats: C_v at constant volume and C_p at constant pressure. For ideal gases, C_p − C_v = R (Mayer's relation). The ratio γ = C_p/C_v depends on molecular degrees of freedom: monatomic γ = 5/3, diatomic γ = 7/5. These values govern adiabatic processes, sound speed, and thermodynamic cycles. Use Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R.. Write five distinct 1-mark elements.",
@@ -473,6 +1032,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/ideal-gas/04-heat-capacities-gases.json",
       "content/notes/concepts/class-11/physics/ideal-gas/07-heat-capacities-of-gases-and-solids.json"

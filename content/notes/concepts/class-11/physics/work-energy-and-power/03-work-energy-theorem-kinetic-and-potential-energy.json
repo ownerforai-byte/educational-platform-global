@@ -319,6 +319,389 @@
       "caption": "Collisions in 2D (conservation)",
       "imageUrl": null,
       "searchQuery": "2D collision conservation momentum vector diagram"
+    },
+    {
+      "title": "Work-energy theorem; kinetic and potential energy — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Work-energy theorem; kinetic and potential energy Work, Energy and Power diagram",
+      "schematic": true,
+      "nodes": [
+        "Power",
+        "Work-energy theorem; kinetic and potential energy",
+        "1. Topic Introduction — Work Becomes Motion, Position Becomes Stored Work",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Work-energy theorem; kinetic and potential energy — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Work-energy theorem; kinetic and potential energy labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "WET: W_net = ΔKE = ½mv² − ½mu² (constant force proof via v² = u² + 2as).",
+        "KE = ½mv²; PE = mgh; elastic PE = ½kx².",
+        "Falling body: v = √(2gh), KE = mgh — energy cross-check.",
+        "- W_net = ΔKE = ½mv² − ½mu²\n- KE = ½mv²; PE = mgh; PE_spring = ½kx²\n- v = √(2gh)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "work-energy-and-power",
+    "syllabusIndex": 29,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Work done by a constant force and a variable force",
+      "Power"
+    ],
+    "leadsTo": [
+      "Conservation of energy",
+      "Conservative and non-conservative forces",
+      "Elastic and inelastic collisions"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Work, Energy and Power",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 29,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Work, Energy and Power), \"Work-energy theorem; kinetic and potential energy\" is a derivation & proof topic. It builds on: Work done by a constant force and a variable force; Power. It prepares the learner for: Conservation of energy; Conservative and non-conservative forces. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Work is the currency, KE is the balance: net work deposits or withdraws kinetic energy exactly.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Work done by a constant force and a variable force and Power before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Work is the currency, KE is the balance: net work deposits or withdraws kinetic energy exactly."
+      },
+      {
+        "stage": "Key principles",
+        "content": "WET: W_net = ΔKE = ½mv² − ½mu² (constant force proof via v² = u² + 2as). · KE = ½mv²; PE = mgh; elastic PE = ½kx². · Falling body: v = √(2gh), KE = mgh — energy cross-check. · Work is the currency, KE is the balance: net work deposits or withdraws kinetic energy exactly."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- W_net = ΔKE = ½mv² − ½mu²\n- KE = ½mv²; PE = mgh; PE_spring = ½kx²\n- v = √(2gh)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Work Becomes Motion, Position Becomes Stored Work → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "4 kg dropped 10 m — v = 14 m/s, KE = 392 J (NEB 2023). · Why does the theorem use kinetic energy rather than momentum?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: the 5m WET proof (asked twice). Memorise the four-step derivation. · \"v² = u² + 2as times ½m gives the theorem in one line.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Power",
+      "Read the core definition: Work is the currency, KE is the balance: net work deposits or withdraws kinetic energy exactly.",
+      "Study 1. Topic Introduction — Work Becomes Motion, Position Becomes Stored Work",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Work Becomes Motion, Position Becomes Stored Work",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Co…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **work–energy theorem** states that the net work done on a body equals its change in kinetic energy: $W_{net} = \\frac{1}{2}mv^2 - \\frac{1}{2}mu^2$. The constant-force proof is four lines: $F = ma$; the kinematic relation $v^2 = u^2 + 2as$; substitute to get $F = m(v^2-u^2)/2s$; multiply by s (NEB 2023, 2024 — 5m). Kinetic energy $\\frac{1}{2}mv^2$ prices motion — doubling speed quadruples it; gravitational potential energy $mgh$ and elastic $\\frac{1}{2}kx^2$ store work reversibly. A 4 kg body falling 10 m lands at 14 m/s carrying 392 J — exactly the mgh it started with (NEB 2023). Braking a 1000 kg car from 20 m/s extracts 2 × 10⁵ J of negative work."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (4m): A 2 kg ball at 10 m/s is stopped by a net force over 5 m. Find the work done and the average force.** — ΔKE = 0 − ½(2)(100) = −100 J (the force does −100 J); F = W/s = −100/5 = −20 N (opposing motion).",
+      "***4 kg dropped 10 m*** — v = 14 m/s, KE = 392 J (NEB 2023).",
+      "Explain: WET: W_net = ΔKE = ½mv² − ½mu² (constant force proof via v² = u² + 2as).",
+      "Explain: KE = ½mv²; PE = mgh; elastic PE = ½kx².",
+      "Explain: Falling body: v = √(2gh), KE = mgh — energy cross-check."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Work-energy theorem; kinetic and potential energy\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Work-energy theorem; kinetic and potential energy — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "WET: W_net = ΔKE = ½mv² − ½mu² (constant force proof via v² = u² + 2as).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "KE = ½mv²; PE = mgh; elastic PE = ½kx².",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Falling body: v = √(2gh), KE = mgh — energy cross-check.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- W_net = ΔKE = ½mv² − ½mu²\n- KE = ½mv²; PE = mgh; PE_spring = ½kx²\n- v = √(2gh)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Work is the currency, KE is the balance: net work deposits or withdraws kinetic energy exactly.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "KE vs momentum",
+          "KE = p²/2m — doubling v quadruples KE but only doubles p; the theorem uses KE because work is a scalar."
+        ],
+        [
+          "PE reference level",
+          "mgh depends on the chosen zero of height — only changes in PE are physical."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- W_net = ΔKE = ½mv² − ½mu²\n- KE = ½mv²; PE = mgh; PE_spring = ½kx²\n- v = √(2gh)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"v² = u² + 2as times ½m gives the theorem in one line.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Work done by centripetal force in circular motion is:",
+          "B",
+          "Force ⊥ displacement."
+        ],
+        [
+          "Q2",
+          "1 horsepower ≈:",
+          "A",
+          "Standard conversion."
+        ],
+        [
+          "Q3",
+          "Which statement about Work-energy theorem; kinetic and potential energy is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Work-energy theorem; kinetic and potential energy — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Work-energy theorem; kinetic and potential energy Work, Energy and Power diagram",
+      "schematic": true,
+      "nodes": [
+        "Power",
+        "Work-energy theorem; kinetic and potential energy",
+        "1. Topic Introduction — Work Becomes Motion, Position Becomes Stored Work",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Work-energy theorem; kinetic and potential energy — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Work-energy theorem; kinetic and potential energy labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "WET: W_net = ΔKE = ½mv² − ½mu² (constant force proof via v² = u² + 2as).",
+        "KE = ½mv²; PE = mgh; elastic PE = ½kx².",
+        "Falling body: v = √(2gh), KE = mgh — energy cross-check.",
+        "- W_net = ΔKE = ½mv² − ½mu²\n- KE = ½mv²; PE = mgh; PE_spring = ½kx²\n- v = √(2gh)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Work-energy theorem; kinetic and potential energy",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **work–energy theorem** states that the net work done on a body equals its change in kinetic energy: $W_{net} = \\frac{1}{2}mv^2 - \\frac{1}{2}mu^2$. The constant-force proof is four lines: $F = ma$; the kinematic relation $v^2 = u^2 + 2as$; substitute to get $F = m(v^2-u^2)/2s$; multiply by s (NEB 2023, 2024 — 5m). Kinetic energy $\\frac{1}{2}mv^2$ prices motion — doubling speed quadruples it; gravitational potential energy $mgh$ and elastic $\\frac{1}{2}kx^2$ store work reversibly. A 4 kg body falling 10 m lands at 14 m/s carrying 392 J — exactly the mgh it started with (NEB 2023). Braking a 1000 kg car from 20 m/s extracts 2 × 10⁵ J of negative work.",
+          "**Work is the currency, KE is the balance:** net work deposits or withdraws kinetic energy exactly.",
+          "WET: W_net = ΔKE = ½mv² − ½mu² (constant force proof via v² = u² + 2as).",
+          "KE = ½mv²; PE = mgh; elastic PE = ½kx²."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Work Becomes Motion, Position Becomes Stored Work",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Net work is the change in motion's energy — no exceptions.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- W_net = ΔKE = ½mv² − ½mu²\n- KE = ½mv²; PE = mgh; PE_spring = ½kx²\n- v = √(2gh)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***4 kg dropped 10 m*** — v = 14 m/s, KE = 392 J (NEB 2023)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**KE vs momentum:** KE = p²/2m — doubling v quadruples KE but only doubles p; the theorem uses KE because work is a scalar.",
+          "**PE reference level:** mgh depends on the chosen zero of height — only *changes* in PE are physical."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"v² = u² + 2as times ½m gives the theorem in one line.\"",
+          "Most-tested: the 5m WET proof (asked twice). Memorise the four-step derivation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (4m): A 2 kg ball at 10 m/s is stopped by a net force over 5 m. Find the work done and the average force.** — ΔKE = 0 − ½(2)(100) = −100 J (the force does −100 J); F = W/s = −100/5 = −20 N (opposing motion)."
+        ]
+      }
+    ]
+  }
 }

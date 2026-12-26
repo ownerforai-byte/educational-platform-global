@@ -403,6 +403,405 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids  diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid crystals and their applications",
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "1. Topic Introduction — Order You Can Hold",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Solids: fixed positions, vibrational motion only; definite shape/volume. Crystalline: long-range order, sharp mp, anisotropic, cleaves (NaCl, quartz, diamond). Amorphous: short-range order, softening range, isotropic, supercooled liquid (glass, plastic, rubber). Four bonding types: ionic (NaCl — hard, brittle, conducts molten), molecular (ice, I₂ — soft, low mp), covalent network (diamond ~3550 °C, SiO₂ — hardest; graphite conducts), metallic (Cu — malleable, conducting). Diamond vs graphite: sp³ 3-D vs sp² layered with delocalised electrons.",
+        "- NaCl mp 801 °C; MgO 2852 °C; Cu 1083 °C; diamond ~3550 °C; I₂ 114 °C\n- Diamond: sp³, 3-D network, insulator\n- Graphite: sp², layered, conductor + lubricant"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Liquid crystals and their applications"
+    ],
+    "leadsTo": [
+      "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+      "Introduction to unit crystal lattice and unit cell"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Solid state: types of solids, amorphous and crystalline solids\" is a classification & comparison topic. It builds on: Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only); Liquid crystals and their applications. It prepares the learner for: Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization; Introduction to unit crystal lattice and unit cell.",
+    "coreConcept": "The bonding-type table is predictive: read the bonding, predict hardness, melting point, conduction and brittleness — four properties from one classification.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) and Liquid crystals and their applications before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The bonding-type table is predictive: read the bonding, predict hardness, melting point, conduction and brittleness — four properties from one classification."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Solids: fixed positions, vibrational motion only; definite shape/volume. Crystalline: long-range order, sharp mp, anisotropic, cleaves (NaCl, quartz, diamond). Amorphous: short-range order, softening range, isotropic, supercooled liquid (glass, plastic, rubber). Four bonding types: ionic (NaCl — hard, brittle, conducts molten), molecular (ice, I₂ — soft, low mp), covalent network (diamond ~3550 °C, SiO₂ — hardest; graphite conducts), metallic (Cu — malleable, conducting). Diamond vs graphite: sp³ 3-D vs sp² layered with delocalised electrons. · The bonding-type table is predictive: read the bonding, predict hardness, melting point, conduction and brittleness — four properties from one classification."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- NaCl mp 801 °C; MgO 2852 °C; Cu 1083 °C; diamond ~3550 °C; I₂ 114 °C\n- Diamond: sp³, 3-D network, insulator\n- Graphite: sp², layered, conductor + lubricant"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Order You Can Hold → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: solid state, types of solids, amorphous, crystalline solids (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Quartz vs glass — identical SiO₂ chemistry; one is a crystalline solid with a sharp 1610 °C melt, the other a supercooled liquid that softens gradually — architecture is destiny. · Why is glass considered a supercooled liquid rather than a true solid? · Predict the solid type and two properties of CaF₂, SiC, and solid CO₂."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For the four-type classification, give units + bonding + one property + one example in a table — one missing column is one lost mark. · Crystal checklist: \"order, sharp melt, anisotropy, cleavage\". Amorphous = \"supercooled liquid\". mp ladder: diamond > MgO > Cu > I₂. Graphite = the conducting exception."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Liquid crystals and their applications",
+      "Read the core definition: The bonding-type table is predictive: read the bonding, predict hardness, melting point, conduction and brittleness — four properties from o…",
+      "Study 1. Topic Introduction — Order You Can Hold",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Order You Can Hold",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Pr…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ G…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Cla…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "A solid is a society of fixed addresses. **Crystalline** solids repeat their addresses across the whole crystal — long-range order, sharp melting points, anisotropic properties, flat cleavage; **amorphous** solids know only their street — short-range order, a softening range instead of a melt, isotropy, irregular fracture, and the nickname \"supercooled liquid\" (glass, plastic, rubber). Four bonding families explain every solid's temper: **ionic** lattices (NaCl, MgO) are hard, brittle and conduct only when molten; **molecular** solids (ice, iodine) are soft and low-melting under weak intermolecular glue; **covalent networks** (diamond ~3550 °C, SiO₂) are the hardest, with graphite the conducting, sliding exception; **metallic** solids (Cu, Al) bend and conduct because the electron sea forgives. Diamond versus graphite — same carbon, sp³ network versus sp² sheets — is the topic's thesis in one pair: bonding architecture, not composition, writes the properties."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Distinguish between crystalline and amorphous solids with reference to molecular order, melting behaviour and isotropy, giving two examples of each.** — **Crystalline solids** are characterised by **long-range repeating order**: the constituent particles occupy fixed positions in a regular three-dimensional lattice. They melt **sharply** at a definite temperature (e.g. NaCl at 801 °C), because the ordered structure breaks down all at once. They are **anisotropic** — physical properties such as refractive index and electrical conductivity differ along different directions of the crystal — and they cleave along flat, regular faces. Examples: **NaCl, quartz, diamond, sucrose**. **Amorphous solids** possess only **short-range order**; the arrangement is regular over a few molecular distances but random overall. They do not melt sharply but **soften over a range of temperature**, like extremely viscous liquids — hence they are called supercooled liquids. They are **isotropic** (identical properties in all directions) and fracture irregularly. Examples: **glass, plastic, rubber, amorphous silica**.",
+      "**NEB-style (3m): Classify crystalline solids into four types on the basis of bonding, giving one example and one characteristic property of each.** — **(1) Ionic solids:** units are cations and anions held by strong electrostatic attraction; hard, brittle, high melting points, conduct electricity when molten or in aqueous solution but not as solids — e.g. **NaCl, MgO**. **(2) Molecular solids:** units are molecules held by van der Waals forces, dipole forces or hydrogen bonds; soft, low melting points, non-conducting — e.g. **ice, solid iodine, naphthalene, dry ice**. **(3) Covalent network (giant covalent) solids:** atoms joined throughout by strong directional covalent bonds; extremely hard, very high melting points, non-conducting (graphite is the exception, conducting via delocalised electrons) — e.g. **diamond, quartz (SiO₂), silicon carbide**. **(4) Metallic solids:** metal cations immersed in a sea of delocalised electrons; malleable, ductile, excellent conductors, lustrous — e.g. **copper, aluminium, iron**.",
+      "**NEB-style (2m): Diamond and graphite are both allotropes of carbon, yet diamond is an insulator and graphite conducts. Explain.** — In **diamond**, every carbon is sp³-hybridised and bonded covalently to four neighbours in a rigid three-dimensional network; all electrons are locked in σ bonds, so no charge carriers are free — an electrical **insulator** and the hardest natural solid. In **graphite**, each carbon is sp²-hybridised, bonded to three neighbours in planar sheets; the fourth electron occupies a delocalised π system spread over the whole sheet, providing mobile charge carriers — graphite **conducts** along the sheets. The weak van der Waals forces between sheets also let them slide, making graphite a lubricant. Same element, different hybridisation and architecture: completely opposite properties.",
+      "***Quartz vs glass*** — identical SiO₂ chemistry; one is a crystalline solid with a sharp 1610 °C melt, the other a supercooled liquid that softens gradually — architecture is destiny.",
+      "Explain: Solids: fixed positions, vibrational motion only; definite shape/volume. Crystalline: long-range order, sharp mp, anisotropic, cleaves (NaCl, quartz, diamond). Amorphous: short-range order, softening range, isotropic, supercooled liquid (glass, plastic, rubber). Four bonding types: ionic (NaCl — hard, brittle, conducts molten), molecular (ice, I₂ — soft, low mp), covalent network (diamond ~3550 °C, SiO₂ — hardest; graphite conducts), metallic (Cu — malleable, conducting). Diamond vs graphite: sp³ 3-D vs sp² layered with delocalised electrons."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Solid state: types of solids, amorphous and crystalline solids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Solids: fixed positions, vibrational motion only; definite shape/volume. Crystalline: long-range order, sharp mp, anisotropic, cleaves (NaCl, quartz, diamond). Amorphous: short-range order, softening range, isotropic, su…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- NaCl mp 801 °C; MgO 2852 °C; Cu 1083 °C; diamond ~3550 °C; I₂ 114 °C\n- Diamond: sp³, 3-D network, insulator\n- Graphite: sp², layered, conductor + lubricant",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The bonding-type table is predictive: read the bonding, predict hardness, melting point, conduction and brittleness — four properties from one classification.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Amorphous solids are true solids with a very high viscosity. ✅ They are regarded as pseudo-solids or supercooled liquids because they lack long-range order and flow over long times."
+        ],
+        [
+          "Common error",
+          "❌ All solids have sharp melting points. ✅ Amorphous solids soften over a range (glass-transition temperature); only crystalline solids melt sharply."
+        ],
+        [
+          "Common error",
+          "❌ Isotropy means the same as anisotropy. ✅ Isotropic = same property in all directions (amorphous); anisotropic = direction-dependent (single crystals)."
+        ],
+        [
+          "❌ Graphite is a molecular solid. ✅ Graphite is a covalent network with strong covalent layers held by weak van der Waals forces",
+          "which explains its lubricity and conductivity."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- NaCl mp 801 °C; MgO 2852 °C; Cu 1083 °C; diamond ~3550 °C; I₂ 114 °C\n- Diamond: sp³, 3-D network, insulator\n- Graphite: sp², layered, conductor + lubricant",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Crystal checklist: \"order, sharp melt, anisotropy, cleavage\". Amorphous = \"supercooled liquid\". mp ladder: diamond > MgO > Cu > I₂. Graphite = the conducting exception.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A solid with long-range order and a sharp melting point is:",
+          "B",
+          "The lattice melts all at once."
+        ],
+        [
+          "Q2",
+          "Glass is regarded as:",
+          "B",
+          "Short-range order, softening range."
+        ],
+        [
+          "Q3",
+          "Amorphous solids are isotropic, meaning:",
+          "B",
+          "Random arrangement averages properties."
+        ],
+        [
+          "Q4",
+          "Which solid type has the highest melting point?",
+          "C",
+          "Diamond near 3550 C."
+        ],
+        [
+          "Q5",
+          "Solid NaCl conducts electricity:",
+          "B",
+          "Ions must be mobile."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids  diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid crystals and their applications",
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "1. Topic Introduction — Order You Can Hold",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid state: types of solids, amorphous and crystalline solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid state: types of solids, amorphous and crystalline solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Solids: fixed positions, vibrational motion only; definite shape/volume. Crystalline: long-range order, sharp mp, anisotropic, cleaves (NaCl, quartz, diamond). Amorphous: short-range order, softening range, isotropic, supercooled liquid (glass, plastic, rubber). Four bonding types: ionic (NaCl — hard, brittle, conducts molten), molecular (ice, I₂ — soft, low mp), covalent network (diamond ~3550 °C, SiO₂ — hardest; graphite conducts), metallic (Cu — malleable, conducting). Diamond vs graphite: sp³ 3-D vs sp² layered with delocalised electrons.",
+        "- NaCl mp 801 °C; MgO 2852 °C; Cu 1083 °C; diamond ~3550 °C; I₂ 114 °C\n- Diamond: sp³, 3-D network, insulator\n- Graphite: sp², layered, conductor + lubricant"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Solid state: types of solids, amorphous and crystalline solids",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A solid is a society of fixed addresses. **Crystalline** solids repeat their addresses across the whole crystal — long-range order, sharp melting points, anisotropic properties, flat cleavage; **amorphous** solids know only their street — short-range order, a softening range instead of a melt, isotropy, irregular fracture, and the nickname \"supercooled liquid\" (glass, plastic, rubber). Four bonding families explain every solid's temper: **ionic** lattices (NaCl, MgO) are hard, brittle and conduct only when molten; **molecular** solids (ice, iodine) are soft and low-melting under weak intermolecular glue; **covalent networks** (diamond ~3550 °C, SiO₂) are the hardest, with graphite the conducting, sliding exception; **metallic** solids (Cu, Al) bend and conduct because the electron sea forgives. Diamond versus graphite — same carbon, sp³ network versus sp² sheets — is the topic's thesis in one pair: bonding architecture, not composition, writes the properties.",
+          "The bonding-type table is predictive: read the bonding, predict hardness, melting point, conduction and brittleness — four properties from one classification.",
+          "Solids: fixed positions, vibrational motion only; definite shape/volume. Crystalline: long-range order, sharp mp, anisotropic, cleaves (NaCl, quartz, diamond). Amorphous: short-range order, softening range, isotropic, supercooled liquid (glass, plastic, rubber). Four bonding types: ionic (NaCl — hard, brittle, conducts molten), molecular (ice, I₂ — soft, low mp), covalent network (diamond ~3550 °C, SiO₂ — hardest; graphite conducts), metallic (Cu — malleable, conducting). Diamond vs graphite: sp³ 3-D vs sp² layered with delocalised electrons."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Order You Can Hold",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Crystalline solids have a sharp melting point and anisotropic character, while amorphous solids soften over a range of temperature and are isotropic.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- NaCl mp 801 °C; MgO 2852 °C; Cu 1083 °C; diamond ~3550 °C; I₂ 114 °C\n- Diamond: sp³, 3-D network, insulator\n- Graphite: sp², layered, conductor + lubricant"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Quartz vs glass*** — identical SiO₂ chemistry; one is a crystalline solid with a sharp 1610 °C melt, the other a supercooled liquid that softens gradually — architecture is destiny."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Amorphous solids are true solids with a very high viscosity. ✅ They are regarded as pseudo-solids or supercooled liquids because they lack long-range order and flow over long times.",
+          "❌ All solids have sharp melting points. ✅ Amorphous solids soften over a range (glass-transition temperature); only crystalline solids melt sharply.",
+          "❌ Isotropy means the same as anisotropy. ✅ Isotropic = same property in all directions (amorphous); anisotropic = direction-dependent (single crystals).",
+          "❌ Graphite is a molecular solid. ✅ Graphite is a covalent network with strong covalent layers held by weak van der Waals forces — which explains its lubricity and conductivity."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Crystal checklist: \"order, sharp melt, anisotropy, cleavage\". Amorphous = \"supercooled liquid\". mp ladder: diamond > MgO > Cu > I₂. Graphite = the conducting exception.",
+          "For the four-type classification, give units + bonding + one property + one example in a table — one missing column is one lost mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): Distinguish between crystalline and amorphous solids with reference to molecular order, melting behaviour and isotropy, giving two examples of each.** — **Crystalline solids** are characterised by **long-range repeating order**: the constituent particles occupy fixed positions in a regular three-dimensional lattice. They melt **sharply** at a definite temperature (e.g. NaCl at 801 °C), because the ordered structure breaks down all at once. They are **anisotropic** — physical properties such as refractive index and electrical conductivity differ along different directions of the crystal — and they cleave along flat, regular faces. Examples: **NaCl, quartz, diamond, sucrose**. **Amorphous solids** possess only **short-range order**; the arrangement is regular over a few molecular distances but random overall. They do not melt sharply but **soften over a range of temperature**, like extremely viscous liquids — hence they are called supercooled liquids. They are **isotropic** (identical properties in all directions) and fracture irregularly. Examples: **glass, plastic, rubber, amorphous silica**.",
+          "**NEB-style (3m): Classify crystalline solids into four types on the basis of bonding, giving one example and one characteristic property of each.** — **(1) Ionic solids:** units are cations and anions held by strong electrostatic attraction; hard, brittle, high melting points, conduct electricity when molten or in aqueous solution but not as solids — e.g. **NaCl, MgO**. **(2) Molecular solids:** units are molecules held by van der Waals forces, dipole forces or hydrogen bonds; soft, low melting points, non-conducting — e.g. **ice, solid iodine, naphthalene, dry ice**. **(3) Covalent network (giant covalent) solids:** atoms joined throughout by strong directional covalent bonds; extremely hard, very high melting points, non-conducting (graphite is the exception, conducting via delocalised electrons) — e.g. **diamond, quartz (SiO₂), silicon carbide**. **(4) Metallic solids:** metal cations immersed in a sea of delocalised electrons; malleable, ductile, excellent conductors, lustrous — e.g. **copper, aluminium, iron**."
+        ]
+      }
+    ]
+  }
 }

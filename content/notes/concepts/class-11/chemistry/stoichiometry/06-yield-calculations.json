@@ -319,5 +319,388 @@
   ],
   "importantTasks": [
     "Compute theoretical, actual and percentage yield for two reactions."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Theoretical yield, experimental yield and % yield — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Limiting reactant and excess reactant",
+        "Theoretical yield, experimental yield and % yield",
+        "1. Topic Introduction — Theory vs Reality",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Theoretical yield, experimental yield and % yield — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "% yield = (actual ÷ theoretical) × 100. NEB 2024: 40/50 × 100 = 80%. Reasons for loss: side reactions, incomplete reaction, mechanical losses, impurities.",
+        "- % yield = (actual ÷ theoretical) × 100\n- actual = (% ÷ 100) × theoretical\n- atom economy = (mass of desired product ÷ total mass of products) × 100"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 53,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept",
+      "Limiting reactant and excess reactant"
+    ],
+    "leadsTo": [
+      "Calculation of empirical and molecular formula from % composition (solving related numerical problems)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 53,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Theoretical yield, experimental yield and % yield\" is a quantitative concept topic. It builds on: Calculations based on mole concept; Limiting reactant and excess reactant. It prepares the learner for: Calculation of empirical and molecular formula from % composition (solving related numerical problems). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Theoretical yield comes from the limiting reactant — never from the excess.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Calculations based on mole concept and Limiting reactant and excess reactant before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Theoretical yield comes from the limiting reactant — never from the excess."
+      },
+      {
+        "stage": "Key principles",
+        "content": "% yield = (actual ÷ theoretical) × 100. NEB 2024: 40/50 × 100 = 80%. Reasons for loss: side reactions, incomplete reaction, mechanical losses, impurities. · Theoretical yield comes from the limiting reactant — never from the excess."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- % yield = (actual ÷ theoretical) × 100\n- actual = (% ÷ 100) × theoretical\n- atom economy = (mass of desired product ÷ total mass of products) × 100"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Theory vs Reality → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: theoretical yield, experimental yield, % yield (within Stoichiometry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "50 g theoretical, 40 g actual — 80% yield (NEB 2024): the standard two-mark numerical. · A synthesis gives 6.4 g of product; the theoretical yield is 8 g. What is the percentage yield?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "If asked \"why is the actual yield lower?\", list side reactions + incomplete conversion + handling losses — three reasons, three marks. · \"Actual on top, theoretical below, ×100 — and the answer can never exceed 100%.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Limiting reactant and excess reactant",
+      "Read the core definition: Theoretical yield comes from the limiting reactant — never from the excess.",
+      "Study 1. Topic Introduction — Theory vs Reality",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Theory vs Reality",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "A…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "C…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **theoretical yield** (maximum from the limiting reactant), **actual yield** (mass really isolated) and **percentage yield** (actual ÷ theoretical × 100) form chemistry's efficiency triangle: 40 g from a 50 g theoretical yield is 80% (NEB 2024). Actual yield falls short through side reactions, incomplete (equilibrium-limited) conversion, mechanical losses and impure reactants. **Atom economy** — desired product mass over total product mass — is a different, design-level efficiency fixed by the equation, not the experiment."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (2m): In an experiment, the theoretical yield is 50 g but only 40 g of product is obtained. Calculate the percentage yield.** — % yield = (actual/theoretical) × 100 = (40/50) × 100 = **80%**.",
+      "***50 g theoretical, 40 g actual*** — 80% yield (NEB 2024): the standard two-mark numerical.",
+      "Explain: % yield = (actual ÷ theoretical) × 100. NEB 2024: 40/50 × 100 = 80%. Reasons for loss: side reactions, incomplete reaction, mechanical losses, impurities."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Theoretical yield, experimental yield and % yield\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Theoretical yield, experimental yield and % yield — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "% yield = (actual ÷ theoretical) × 100. NEB 2024: 40/50 × 100 = 80%. Reasons for loss: side reactions, incomplete reaction, mechanical losses, impurities.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- % yield = (actual ÷ theoretical) × 100\n- actual = (% ÷ 100) × theoretical\n- atom economy = (mass of desired product ÷ total mass of products) × 100",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Theoretical yield comes from the limiting reactant — never from the excess.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Yield vs atom economy",
+          "yield = actual/theoretical (experiment); atom economy = desired/total product mass (equation design)."
+        ],
+        [
+          "Theoretical vs actual",
+          "theoretical is calculated (paper maximum); actual is weighed (laboratory reality) — always actual ≤ theoretical."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- % yield = (actual ÷ theoretical) × 100\n- actual = (% ÷ 100) × theoretical\n- atom economy = (mass of desired product ÷ total mass of products) × 100",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Actual on top, theoretical below, ×100 — and the answer can never exceed 100%.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Percentage yield = :",
+          "B",
+          "Actual on top."
+        ],
+        [
+          "Q2",
+          "40 g actual from 50 g theoretical gives:",
+          "C",
+          "40/50 × 100."
+        ],
+        [
+          "Q3",
+          "Theoretical yield is computed from the:",
+          "B",
+          "The ceiling setter."
+        ],
+        [
+          "Q4",
+          "Which lowers actual yield?",
+          "B",
+          "By-products consume reactant."
+        ],
+        [
+          "Q5",
+          "The percentage yield can exceed 100% only if:",
+          "B",
+          "Impure or damp product adds mass."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Theoretical yield, experimental yield and % yield — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Limiting reactant and excess reactant",
+        "Theoretical yield, experimental yield and % yield",
+        "1. Topic Introduction — Theory vs Reality",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Theoretical yield, experimental yield and % yield — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "% yield = (actual ÷ theoretical) × 100. NEB 2024: 40/50 × 100 = 80%. Reasons for loss: side reactions, incomplete reaction, mechanical losses, impurities.",
+        "- % yield = (actual ÷ theoretical) × 100\n- actual = (% ÷ 100) × theoretical\n- atom economy = (mass of desired product ÷ total mass of products) × 100"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Theoretical yield, experimental yield and % yield",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **theoretical yield** (maximum from the limiting reactant), **actual yield** (mass really isolated) and **percentage yield** (actual ÷ theoretical × 100) form chemistry's efficiency triangle: 40 g from a 50 g theoretical yield is 80% (NEB 2024). Actual yield falls short through side reactions, incomplete (equilibrium-limited) conversion, mechanical losses and impure reactants. **Atom economy** — desired product mass over total product mass — is a different, design-level efficiency fixed by the equation, not the experiment.",
+          "**Theoretical yield comes from the limiting reactant** — never from the excess.",
+          "% yield = (actual ÷ theoretical) × 100. NEB 2024: 40/50 × 100 = 80%. Reasons for loss: side reactions, incomplete reaction, mechanical losses, impurities."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Theory vs Reality",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Percentage yield = (actual yield / theoretical yield) × 100.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- % yield = (actual ÷ theoretical) × 100\n- actual = (% ÷ 100) × theoretical\n- atom economy = (mass of desired product ÷ total mass of products) × 100"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***50 g theoretical, 40 g actual*** — 80% yield (NEB 2024): the standard two-mark numerical."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Yield vs atom economy:** yield = actual/theoretical (experiment); atom economy = desired/total product mass (equation design).",
+          "**Theoretical vs actual:** theoretical is calculated (paper maximum); actual is weighed (laboratory reality) — always actual ≤ theoretical."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Actual on top, theoretical below, ×100 — and the answer can never exceed 100%.\"",
+          "If asked \"why is the actual yield lower?\", list side reactions + incomplete conversion + handling losses — three reasons, three marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (2m): In an experiment, the theoretical yield is 50 g but only 40 g of product is obtained. Calculate the percentage yield.** — % yield = (actual/theoretical) × 100 = (40/50) × 100 = **80%**."
+        ]
+      }
+    ]
+  }
 }

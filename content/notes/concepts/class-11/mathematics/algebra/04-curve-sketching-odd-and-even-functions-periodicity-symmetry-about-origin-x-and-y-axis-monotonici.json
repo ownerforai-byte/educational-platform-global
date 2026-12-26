@@ -239,5 +239,410 @@
   "importantTasks": [
     "Compute domain and range for one rational and one radical function.",
     "Verify one inverse function by composing both ways."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+        "1. Topic Introduction — Reading Graphs Like a Pro",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape.",
+        "even: f(−x) = f(x); odd: f(−x) = −f(x)",
+        "period of f(ax + b) = T/|a| where T = period of f"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 13,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+      "Real numbers: geometric representation of real numbers, interval, absolute value",
+      "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions"
+    ],
+    "leadsTo": [
+      "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+      "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+      "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 85,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 13,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)\" is a quantitative concept topic. It builds on: Real numbers: geometric representation of real numbers, interval, absolute value; Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions. It prepares the learner for: Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series; Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Real numbers: geometric representation of real numbers, interval, absolute value and Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape. · Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "even: f(−x) = f(x); odd: f(−x) = −f(x) · period of f(ax + b) = T/|a| where T = period of f · b³ − a³ = (b − a)(b² + ab + a²)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Reading Graphs Like a Pro → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: curve sketching, even functions, periodicity, symmetry (within Algebra). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The compressed wave - sin 3x has period 2pi/3: frequency and period are reciprocals, so tripling the frequency thirds the period. · Classify f(x) = x³ + x as even, odd or neither. · Find the periods of sin 3x and |sin x|."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For odd/even questions, write the comparison chain f(-x) -> simplify -> equals f(x) or -f(x) or neither - the verdict needs the simplified middle step. · Parity: substitute -x and compare. Period of f(ax): T/|a|. Invertibility: prove strict monotonicity via f(b) - f(a). Intercepts: f(0) and f(x) = 0."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+      "Read the core definition: Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs.",
+      "Study 1. Topic Introduction — Reading Graphs Like a Pro",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Reading Graphs Like a Pro",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "p…",
+        "b³…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Fi…",
+        "Sho…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "Curve sketching is classification before plotting. **Symmetry theorems:** f(−x) = f(x) ⟹ even, mirror in the y-axis (x², cos x); f(−x) = −f(x) ⟹ odd, half-turn about the origin (x³ + x is odd; f(0) = 0 when defined there); parity multiplies like signs, and odd+odd = odd. **Periodicity:** f(x + T) = f(x) with least T — 2π for sin/cos, π for tan — and the shift theorem f(ax + b) has period **T/|a|** (sin 3x: 2π/3; |sin x|: π by folding). **Monotonicity** tested through the sign of f(b) − f(a): x³'s difference factors as (b−a)(b²+ab+a²) with both factors positive ⟹ strictly increasing ⟹ **one-to-one ⟹ invertible** (cube root on all of ℝ, no restriction needed). The sketching protocol — domain, symmetry, periodicity, intercepts, asymptotes, shape — turns a formula into a faithful graph with no plotting table at all."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): Determine whether f(x) = x³ + x is even, odd, or neither, and state the geometric meaning.** — **Test:** replace x by −x: f(−x) = (−x)³ + (−x) = −x³ − x = **−(x³ + x) = −f(x)**. The odd-function identity holds ⟹ **f is odd**. **Geometry:** the graph is symmetric about the **origin** — rotating the plane by 180° maps the curve onto itself. **Visible consequences:** f(0) = 0 (the graph passes through the origin) and each point (a, b) on the curve forces (−a, −b) onto it as well. (Both terms x³ and x are odd, and odd + odd = odd — parity addition follows the sign rule.)",
+      "**NEB-style (2m): Find the period of (i) f(x) = sin 3x and (ii) g(x) = |sin x|.** — **(i)** sin x has period 2π. By the **period-shift theorem**, f(ax + b) has period T/|a|: sin 3x has period 2π/|3| = **2π/3** — tripling the frequency thirds the period. **(ii)** Check T = π: |sin(x + π)| = |−sin x| = |sin x| ✓, so π is a period. No smaller positive T works (on (0, π/2) the folded sine is strictly monotone), so the **period of |sin x| is π** — taking absolute values folds the negative humps upward, making the wave repeat twice as often as the unfolded sine.",
+      "**NEB-style (3m): Show that f(x) = x³ is strictly increasing on ℝ, and deduce that it possesses an inverse function.** — **Monotonicity:** take any a < b and form b³ − a³ = (b − a)(b² + ab + a²). The first factor b − a > 0. The second: b² + ab + a² = ½[(a + b)² + a² + b²] ≥ 0, with equality only when a = b = 0 — impossible since a < b. Hence b² + ab + a² > 0, so **b³ − a³ > 0**, i.e. a < b ⟹ f(a) < f(b): f is **strictly increasing on all of ℝ**. **Deduction:** strictly monotone functions are **one-to-one** (unequal inputs give unequal outputs in the same order), and one-to-one functions are exactly those that possess inverses. Hence x³ is invertible on ℝ with inverse **x^{1/3}** — no domain restriction needed, because the cube preserves sign (contrast x², which folds ±a together and must be restricted to [0, ∞) before inversion).",
+      "***The compressed wave*** - sin 3x has period 2pi/3: frequency and period are reciprocals, so tripling the frequency thirds the period.",
+      "Explain: Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "even: f(−x) = f(x); odd: f(−x) = −f(x)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "period of f(ax + b) = T/|a| where T = period of f",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "b³ − a³ = (b − a)(b² + ab + a²)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "even: f(−x) = f(x); odd: f(−x) = −f(x)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "period of f(ax + b) = T/|a| where T = period of f",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "b³ − a³ = (b − a)(b² + ab + a²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Parity: substitute -x and compare. Period of f(ax): T/|a|. Invertibility: prove strict monotonicity via f(b) - f(a). Intercepts: f(0) and f(x) = 0.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The domain of √(x − 3) is:",
+          "B",
+          "Radical needs x − 3 ≥ 0; the endpoint is allowed."
+        ],
+        [
+          "Q2",
+          "f is one-one if:",
+          "A",
+          "Distinct inputs give distinct outputs."
+        ],
+        [
+          "Q3",
+          "(f∘g)(x) means:",
+          "B",
+          "Composition applies g first, then f."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+        "1. Topic Introduction — Reading Graphs Like a Pro",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape.",
+        "even: f(−x) = f(x); odd: f(−x) = −f(x)",
+        "period of f(ax + b) = T/|a| where T = period of f"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Curve sketching is classification before plotting. **Symmetry theorems:** f(−x) = f(x) ⟹ even, mirror in the y-axis (x², cos x); f(−x) = −f(x) ⟹ odd, half-turn about the origin (x³ + x is odd; f(0) = 0 when defined there); parity multiplies like signs, and odd+odd = odd. **Periodicity:** f(x + T) = f(x) with least T — 2π for sin/cos, π for tan — and the shift theorem f(ax + b) has period **T/|a|** (sin 3x: 2π/3; |sin x|: π by folding). **Monotonicity** tested through the sign of f(b) − f(a): x³'s difference factors as (b−a)(b²+ab+a²) with both factors positive ⟹ strictly increasing ⟹ **one-to-one ⟹ invertible** (cube root on all of ℝ, no restriction needed). The sketching protocol — domain, symmetry, periodicity, intercepts, asymptotes, shape — turns a formula into a faithful graph with no plotting table at all.",
+          "Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs.",
+          "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Reading Graphs Like a Pro",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"f(-x) = f(x) (even, y-axis); f(-x) = -f(x) (odd, origin); f(ax + b) has period T/|a|; strictly monotone functions are invertible.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "even: f(−x) = f(x); odd: f(−x) = −f(x)",
+          "period of f(ax + b) = T/|a| where T = period of f",
+          "b³ − a³ = (b − a)(b² + ab + a²)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The compressed wave*** - sin 3x has period 2pi/3: frequency and period are reciprocals, so tripling the frequency thirds the period."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Parity: substitute -x and compare. Period of f(ax): T/|a|. Invertibility: prove strict monotonicity via f(b) - f(a). Intercepts: f(0) and f(x) = 0.",
+          "For odd/even questions, write the comparison chain f(-x) -> simplify -> equals f(x) or -f(x) or neither - the verdict needs the simplified middle step."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (2m): Determine whether f(x) = x³ + x is even, odd, or neither, and state the geometric meaning.** — **Test:** replace x by −x: f(−x) = (−x)³ + (−x) = −x³ − x = **−(x³ + x) = −f(x)**. The odd-function identity holds ⟹ **f is odd**. **Geometry:** the graph is symmetric about the **origin** — rotating the plane by 180° maps the curve onto itself. **Visible consequences:** f(0) = 0 (the graph passes through the origin) and each point (a, b) on the curve forces (−a, −b) onto it as well. (Both terms x³ and x are odd, and odd + odd = odd — parity addition follows the sign rule.)",
+          "**NEB-style (2m): Find the period of (i) f(x) = sin 3x and (ii) g(x) = |sin x|.** — **(i)** sin x has period 2π. By the **period-shift theorem**, f(ax + b) has period T/|a|: sin 3x has period 2π/|3| = **2π/3** — tripling the frequency thirds the period. **(ii)** Check T = π: |sin(x + π)| = |−sin x| = |sin x| ✓, so π is a period. No smaller positive T works (on (0, π/2) the folded sine is strictly monotone), so the **period of |sin x| is π** — taking absolute values folds the negative humps upward, making the wave repeat twice as often as the unfolded sine."
+        ]
+      }
+    ]
+  }
 }

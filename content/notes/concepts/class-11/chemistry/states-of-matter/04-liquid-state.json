@@ -391,6 +391,388 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "1. Topic Introduction — The In-Between State",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Evaporation: surface escape at all T; cools the liquid (high-energy molecules leave). Vapour pressure: dynamic equilibrium in closed vessel; depends only on liquid + T. Boiling: VP = external pressure; 100 °C at 1 atm, ~70 °C on Everest, ~120 °C at 2 atm. Surface tension γ: N/m; water 0.072 N/m; inward pull on surface molecules; spherical drops, capillary rise; falls with T and with detergents. Viscosity η: internal friction; water ~1 cP; glycerine ~1000×; falls with T (gases opposite).",
+        "- Boiling condition: vapour pressure = external pressure\n- Water VP: 23.8 mmHg at 25 °C\n- Surface tension of water: 0.072 N/m (25 °C)\n- Viscosity of water: ≈ 1 cP (20 °C)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)"
+    ],
+    "leadsTo": [
+      "Liquid crystals and their applications",
+      "Solid state: types of solids, amorphous and crystalline solids",
+      "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\" is a quantitative concept topic. It builds on: Ideal gas and ideal gas equation; universal gas constant and its significance; Deviation of real gas from ideality (solving related numerical problems based on gas laws). It prepares the learner for: Liquid crystals and their applications; Solid state: types of solids, amorphous and crystalline solids.",
+    "coreConcept": "All four properties are read-outs of the same molecular tug-of-war: intermolecular attraction (holding molecules together) versus thermal energy (pulling them apart). Heat shifts every property in the same direction — VP up, BP up, γ down, η down.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ideal gas and ideal gas equation; universal gas constant and its significance and Deviation of real gas from ideality (solving related numerical problems based on gas laws) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "All four properties are read-outs of the same molecular tug-of-war: intermolecular attraction (holding molecules together) versus thermal energy (pulling them apart). Heat shifts every property in the same direction — VP up, BP up, γ down, η down."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Evaporation: surface escape at all T; cools the liquid (high-energy molecules leave). Vapour pressure: dynamic equilibrium in closed vessel; depends only on liquid + T. Boiling: VP = external pressure; 100 °C at 1 atm, ~70 °C on Everest, ~120 °C at 2 atm. Surface tension γ: N/m; water 0.072 N/m; inward pull on surface molecules; spherical drops, capillary rise; falls with T and with detergents. Viscosity η: internal friction; water ~1 cP; glycerine ~1000×; falls with T (gases opposite). · All four properties are read-outs of the same molecular tug-of-war: intermolecular attraction (holding molecules together) versus thermal energy (pulling them apart). Heat shifts every property in the same direction — VP up, BP up, γ down, η down."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Boiling condition: vapour pressure = external pressure\n- Water VP: 23.8 mmHg at 25 °C\n- Surface tension of water: 0.072 N/m (25 °C)\n- Viscosity of water: ≈ 1 cP (20 °C)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The In-Between State → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: liquid state, physical properties of liquids — evaporation, condensation, vapour pressure (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The sweating athlete — evaporation of sweat removes the fastest water molecules, carrying away ~2.4 kJ per gram — the body's radiator. · Explain why a closed flask of ether at 25 °C shows a constant manometer reading. · Why does adding soap help water spread on a greasy plate?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "For boiling-point-at-altitude answers, write the defining equality (VP = external P) first, then apply it to the two pressures — the definition earns the mark, the application earns the rest. · BP rule: \"external P up → BP up\". γ and η both fall with T; VP rises. Viscosity champions: glycerine, honey, H₂SO₄. Surface tension champion: Hg > H₂O."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Read the core definition: All four properties are read-outs of the same molecular tug-of-war: intermolecular attraction (holding molecules together) versus thermal en…",
+      "Study 1. Topic Introduction — The In-Between State",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The In-Between State",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "Wh…",
+        "Ran…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "B…"
+      ]
+    },
+    "summary": "A liquid is a tug-of-war frozen mid-pull: molecules touch but keep trading partners. **Evaporation** lets the fastest surface molecules escape at any temperature — and their departure is why sweat cools. In a closed flask, escape and return balance into **dynamic equilibrium**, and the vapour's steady pressure is a property of liquid-plus-temperature alone. **Boiling** is that pressure catching up with the atmosphere: equal pressures at 100 °C in Kathmandu's kitchens, ~70 °C on Everest, ~120 °C in a pressure cooker — the boiling point is an appointment with the external pressure, not a fixed date. **Surface tension** is the unbalanced inward pull on surface molecules contracting the surface to a sphere (water 0.072 N/m, mercury nearly seven times more), powering capillary rise and defeated by detergents. **Viscosity** is the friction of sliding layers — glycerine's thousand-fold drag over water, loosened by heat in liquids (though gases stiffen). Heat shifts the whole family in one direction: vapour pressure up, boiling point up (with external P), surface tension and viscosity down."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): Define vapour pressure of a liquid. Why is it independent of the amount of liquid taken?** — The **vapour pressure** of a liquid is the pressure exerted by its vapour when in dynamic equilibrium with the liquid in a closed container: molecules evaporate from the surface at the same rate as vapour molecules condense back. Because the equilibrium is dynamic, the pressure depends only on the **nature of the liquid** (its intermolecular attraction) and the **temperature** — not on the quantity of liquid. More liquid only increases the evaporation rate temporarily, reaching the same equilibrium pressure sooner; as long as any liquid remains, the final vapour pressure is identical.",
+      "**NEB-style (2m): Water boils at about 70 °C on Mount Everest but at about 120 °C inside a pressure cooker. Explain.** — A liquid **boils when its vapour pressure equals the external pressure**. On Mount Everest the atmospheric pressure is only about half an atmosphere, so water's vapour pressure reaches the external value at roughly 70 °C — boiling starts early but the water is too cool to cook food quickly. Inside a pressure cooker the escaping steam raises the pressure to about 2 atm, so vapour pressure cannot match it until about 120 °C — the water boils later but hotter, cooking faster. The same liquid, the same property, two external pressures: boiling point is a pressure-dependent temperature, not a fixed property of water.",
+      "**NEB-style (2m): Why does evaporation cause cooling of the remaining liquid?** — Molecules in a liquid share a distribution of kinetic energies. **Evaporation is selective:** only the fastest, highest-energy molecules at the surface escape. Removing them lowers the average kinetic energy of the molecules that remain, and since temperature measures that average, the liquid cools. The energy carried away is the **latent heat of vaporisation**, drawn from the liquid itself — which is why sweating cools the body, water evaporating from an earthen pot cools its contents, and ether dropped on skin feels freezing.",
+      "***The sweating athlete*** — evaporation of sweat removes the fastest water molecules, carrying away ~2.4 kJ per gram — the body's radiator.",
+      "Explain: Evaporation: surface escape at all T; cools the liquid (high-energy molecules leave). Vapour pressure: dynamic equilibrium in closed vessel; depends only on liquid + T. Boiling: VP = external pressure; 100 °C at 1 atm, ~70 °C on Everest, ~120 °C at 2 atm. Surface tension γ: N/m; water 0.072 N/m; inward pull on surface molecules; spherical drops, capillary rise; falls with T and with detergents. Viscosity η: internal friction; water ~1 cP; glycerine ~1000×; falls with T (gases opposite)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Evaporation: surface escape at all T; cools the liquid (high-energy molecules leave). Vapour pressure: dynamic equilibrium in closed vessel; depends only on liquid + T. Boiling: VP = external pressure; 100 °C at 1 atm, ~…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Boiling condition: vapour pressure = external pressure\n- Water VP: 23.8 mmHg at 25 °C\n- Surface tension of water: 0.072 N/m (25 °C)\n- Viscosity of water: ≈ 1 cP (20 °C)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "All four properties are read-outs of the same molecular tug-of-war: intermolecular attraction (holding molecules together) versus thermal energy (pulling them apart). Heat shifts every property in the same direction — VP…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Boiling vs evaporation",
+          "boiling is bulk-wide, at a fixed T set by external pressure; evaporation is surface-only, at any T — the comparison table is the answer frame."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Boiling condition: vapour pressure = external pressure\n- Water VP: 23.8 mmHg at 25 °C\n- Surface tension of water: 0.072 N/m (25 °C)\n- Viscosity of water: ≈ 1 cP (20 °C)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "BP rule: \"external P up → BP up\". γ and η both fall with T; VP rises. Viscosity champions: glycerine, honey, H₂SO₄. Surface tension champion: Hg > H₂O.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Vapour pressure of a liquid depends on:",
+          "C",
+          "Dynamic equilibrium is a property of liquid + T."
+        ],
+        [
+          "Q2",
+          "A liquid boils when its vapour pressure equals:",
+          "B",
+          "The defining condition - hence altitude effects."
+        ],
+        [
+          "Q3",
+          "On a mountain top water boils at:",
+          "C",
+          "Lower external pressure - lower boiling point."
+        ],
+        [
+          "Q4",
+          "Evaporation cools a liquid because escaping molecules are:",
+          "B",
+          "Removing the fast tail lowers the average KE."
+        ],
+        [
+          "Q5",
+          "Surface tension of water with rising temperature:",
+          "B",
+          "Thermal motion overcomes the inward pull."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "1. Topic Introduction — The In-Between State",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Evaporation: surface escape at all T; cools the liquid (high-energy molecules leave). Vapour pressure: dynamic equilibrium in closed vessel; depends only on liquid + T. Boiling: VP = external pressure; 100 °C at 1 atm, ~70 °C on Everest, ~120 °C at 2 atm. Surface tension γ: N/m; water 0.072 N/m; inward pull on surface molecules; spherical drops, capillary rise; falls with T and with detergents. Viscosity η: internal friction; water ~1 cP; glycerine ~1000×; falls with T (gases opposite).",
+        "- Boiling condition: vapour pressure = external pressure\n- Water VP: 23.8 mmHg at 25 °C\n- Surface tension of water: 0.072 N/m (25 °C)\n- Viscosity of water: ≈ 1 cP (20 °C)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A liquid is a tug-of-war frozen mid-pull: molecules touch but keep trading partners. **Evaporation** lets the fastest surface molecules escape at any temperature — and their departure is why sweat cools. In a closed flask, escape and return balance into **dynamic equilibrium**, and the vapour's steady pressure is a property of liquid-plus-temperature alone. **Boiling** is that pressure catching up with the atmosphere: equal pressures at 100 °C in Kathmandu's kitchens, ~70 °C on Everest, ~120 °C in a pressure cooker — the boiling point is an appointment with the external pressure, not a fixed date. **Surface tension** is the unbalanced inward pull on surface molecules contracting the surface to a sphere (water 0.072 N/m, mercury nearly seven times more), powering capillary rise and defeated by detergents. **Viscosity** is the friction of sliding layers — glycerine's thousand-fold drag over water, loosened by heat in liquids (though gases stiffen). Heat shifts the whole family in one direction: vapour pressure up, boiling point up (with external P), surface tension and viscosity down.",
+          "All four properties are read-outs of the same molecular tug-of-war: intermolecular attraction (holding molecules together) versus thermal energy (pulling them apart). Heat shifts every property in the same direction — VP up, BP up, γ down, η down.",
+          "Evaporation: surface escape at all T; cools the liquid (high-energy molecules leave). Vapour pressure: dynamic equilibrium in closed vessel; depends only on liquid + T. Boiling: VP = external pressure; 100 °C at 1 atm, ~70 °C on Everest, ~120 °C at 2 atm. Surface tension γ: N/m; water 0.072 N/m; inward pull on surface molecules; spherical drops, capillary rise; falls with T and with detergents. Viscosity η: internal friction; water ~1 cP; glycerine ~1000×; falls with T (gases opposite)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The In-Between State",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"A liquid boils when its vapour pressure becomes equal to the external pressure.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Boiling condition: vapour pressure = external pressure\n- Water VP: 23.8 mmHg at 25 °C\n- Surface tension of water: 0.072 N/m (25 °C)\n- Viscosity of water: ≈ 1 cP (20 °C)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The sweating athlete*** — evaporation of sweat removes the fastest water molecules, carrying away ~2.4 kJ per gram — the body's radiator."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Boiling vs evaporation:** boiling is bulk-wide, at a fixed T set by external pressure; evaporation is surface-only, at any T — the comparison table is the answer frame."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "BP rule: \"external P up → BP up\". γ and η both fall with T; VP rises. Viscosity champions: glycerine, honey, H₂SO₄. Surface tension champion: Hg > H₂O.",
+          "For boiling-point-at-altitude answers, write the defining equality (VP = external P) first, then apply it to the two pressures — the definition earns the mark, the application earns the rest."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (2m): Define vapour pressure of a liquid. Why is it independent of the amount of liquid taken?** — The **vapour pressure** of a liquid is the pressure exerted by its vapour when in dynamic equilibrium with the liquid in a closed container: molecules evaporate from the surface at the same rate as vapour molecules condense back. Because the equilibrium is dynamic, the pressure depends only on the **nature of the liquid** (its intermolecular attraction) and the **temperature** — not on the quantity of liquid. More liquid only increases the evaporation rate temporarily, reaching the same equilibrium pressure sooner; as long as any liquid remains, the final vapour pressure is identical.",
+          "**NEB-style (2m): Water boils at about 70 °C on Mount Everest but at about 120 °C inside a pressure cooker. Explain.** — A liquid **boils when its vapour pressure equals the external pressure**. On Mount Everest the atmospheric pressure is only about half an atmosphere, so water's vapour pressure reaches the external value at roughly 70 °C — boiling starts early but the water is too cool to cook food quickly. Inside a pressure cooker the escaping steam raises the pressure to about 2 atm, so vapour pressure cannot match it until about 120 °C — the water boils later but hotter, cooking faster. The same liquid, the same property, two external pressures: boiling point is a pressure-dependent temperature, not a fixed property of water."
+        ]
+      }
+    ]
+  }
 }

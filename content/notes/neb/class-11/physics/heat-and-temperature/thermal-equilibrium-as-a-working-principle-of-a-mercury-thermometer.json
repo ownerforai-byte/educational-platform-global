@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "heat-and-temperature",
@@ -243,6 +243,383 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Heat and Temperature), \"Thermal Equilibrium as a Working Principle of a Mercury Thermometer\" is a law & principle topic. It builds on: Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow; Meaning of thermal equilibrium and Zeroth law of thermodynamics. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Linear interpolation between fixed points rescues any faulty thermometer — the 2023 numerical pattern.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow and Meaning of thermal equilibrium and Zeroth law of thermodynamics before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Linear interpolation between fixed points rescues any faulty thermometer — the 2023 numerical pattern."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Principle: thermal contact → equilibrium → mercury length = thermometric property. · Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C. · Linear interpolation between fixed points rescues any faulty thermometer — the 2023 numerical pattern."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁) · Thermal Equilibrium Condition: The thermometer must be in good thermal contact with the body and left undisturbed until the mercury column becomes steady (no further change in level). · Uniform Bore Assumption: The capillary tube must have uniform cross-section so that equal temperature changes produce equal changes in mercury column length. · No Heat Loss: The thermometer should not exchange significant heat with the surroundings during measurement — ideally it measures only the body's temperature."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Reading Temperature by Equilibrium → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Thermal Equilibrium Condition: The thermometer must be in good thermal contact with the body and left undisturbed until the mercury column becomes steady (no further change in level). · Uniform Bore Assumption: The capillary tube must have uniform cross-section so that equal temperature changes produce equal changes in mercury column length. · No Heat Loss: The thermometer should not exchange significant heat with the surroundings during measurement — ideally it measures only the body's temperature."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2023 — reads −5 at 0 °C and 105 at 100 °C → 39 °C reading at true 40 °C. · Why must a clinical thermometer be shaken down before use?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2023 numerical is the pattern: two fixed points, linear map, one substitution. · \"Scale factor = (R₂−R₁)/100; then R = R₁ + factor × T.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+      "Read the core definition: Linear interpolation between fixed points rescues any faulty thermometer — the 2023 numerical pattern.",
+      "Study 1. Topic Introduction — Reading Temperature by Equilibrium",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Reading Temperature by Equilibrium",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "T…",
+        "Un…",
+        "No…",
+        "Rang…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "U…",
+        "No…",
+        "Ran…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A mercury thermometer works by **thermal equilibrium**: bulb in contact with the body, heat flows until temperatures match, and the zeroth law guarantees the thermometer's temperature then equals the body's. Mercury's **uniform expansion** in a capillary is the thermometric property, calibrated at the ice and steam points (0 °C, 100 °C). Mercury is chosen for its wide liquid range (−39 to 357 °C), opacity, non-wetting and low specific heat. A faulty thermometer is rescued by linear interpolation: reading $R = R_1 + \\frac{(R_2-R_1)T}{100}$ — for one reading −5 °C at ice and 105 °C at steam, true 40 °C shows as 39 °C (NEB 2023)."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Heat and Temperature",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 100,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "heat-and-temperature",
+    "syllabusIndex": 100,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+      "Meaning of thermal equilibrium and Zeroth law of thermodynamics"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Numerical (3m): A faulty thermometer reads 4 °C in melting ice and 98 °C in steam. What is the true temperature when it reads 60 °C?** — T = 100(60−4)/(98−4) = 5600/94 = 59.6 °C.",
+      "***NEB 2023*** — reads −5 at 0 °C and 105 at 100 °C → 39 °C reading at true 40 °C.",
+      "Explain: Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+      "Explain: Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Thermal Equilibrium as a Working Principle of a Mercury Thermometer\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Thermal Equilibrium as a Working Principle of a Mercury Thermometer — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Linear interpolation between fixed points rescues any faulty thermometer — the 2023 numerical pattern.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The thermometer reads its own temperature",
+          "trusted only because equilibrium makes it equal to the body's."
+        ],
+        [
+          "Common error",
+          "True range is 100 °C even when the faulty scale spans 110 reading-degrees."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Thermal Equilibrium Condition: The thermometer must be in good thermal contact with the body and left undisturbed until the mercury column becomes steady (no further change in level).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Uniform Bore Assumption: The capillary tube must have uniform cross-section so that equal temperature changes produce equal changes in mercury column length.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "No Heat Loss: The thermometer should not exchange significant heat with the surroundings during measurement — ideally it measures only the body's temperature.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Scale factor = (R₂−R₁)/100; then R = R₁ + factor × T.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A mercury thermometer works on the principle of:",
+          "B",
+          "Mercury reaches thermal equilibrium with the body and expands, moving the column."
+        ],
+        [
+          "Q2",
+          "The zeroth law of thermodynamics establishes:",
+          "B",
+          "Zeroth law establishes that temperature is a valid, transitive measurable property."
+        ],
+        [
+          "Q3",
+          "Mercury is preferred in thermometers because:",
+          "B",
+          "Mercury has uniform thermal expansion, doesn't wet glass, and has a wide liquid range."
+        ],
+        [
+          "Q4",
+          "Two fixed points for calibrating a Celsius thermometer:",
+          "B",
+          "Ice point (0°C) and steam point (100°C) are the two fixed points."
+        ],
+        [
+          "Q5",
+          "Parallax error in thermometer reading:",
+          "A",
+          "Parallax error occurs when the scale is viewed from an angle instead of at eye level."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Equilibrium / rate progression",
+      "type": "curve-graph",
+      "xAxis": "Time or concentration",
+      "yAxis": "Rate or concentration of product",
+      "relation": "Forward and reverse rates become equal at dynamic equilibrium",
+      "shapeDescription": "Rising product curve meeting falling reactant curve at a plateau",
+      "examUse": "Explain effect of pressure, temperature and catalyst",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Thermal Equilibrium as a Working Principle of a Mercury Thermometer — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Thermal Equilibrium as a Working Principle of a Mercury Thermometer Heat and Temperature diagram",
+      "schematic": true,
+      "nodes": [
+        "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+        "Thermal Equilibrium as a Working Principle of a Mercury Thermometer",
+        "1. Topic Introduction — Reading Temperature by Equilibrium",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Thermal Equilibrium as a Working Principle of a Mercury Thermometer — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Thermal Equilibrium as a Working Principle of a Mercury Thermometer labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+        "Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C.",
+        "- R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Thermal Equilibrium as a Working Principle of a Mercury Thermometer",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A mercury thermometer works by **thermal equilibrium**: bulb in contact with the body, heat flows until temperatures match, and the zeroth law guarantees the thermometer's temperature then equals the body's. Mercury's **uniform expansion** in a capillary is the thermometric property, calibrated at the ice and steam points (0 °C, 100 °C). Mercury is chosen for its wide liquid range (−39 to 357 °C), opacity, non-wetting and low specific heat. A faulty thermometer is rescued by linear interpolation: reading $R = R_1 + \\frac{(R_2-R_1)T}{100}$ — for one reading −5 °C at ice and 105 °C at steam, true 40 °C shows as 39 °C (NEB 2023).",
+          "**Linear interpolation between fixed points** rescues any faulty thermometer — the 2023 numerical pattern.",
+          "Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+          "Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Reading Temperature by Equilibrium",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"A thermometer measures its own temperature at equilibrium, which the zeroth law equates with the body's.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)",
+          "Thermal Equilibrium Condition: The thermometer must be in good thermal contact with the body and left undisturbed until the mercury column becomes steady (no further change in level).",
+          "Uniform Bore Assumption: The capillary tube must have uniform cross-section so that equal temperature changes produce equal changes in mercury column length.",
+          "No Heat Loss: The thermometer should not exchange significant heat with the surroundings during measurement — ideally it measures only the body's temperature."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2023*** — reads −5 at 0 °C and 105 at 100 °C → 39 °C reading at true 40 °C."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**The thermometer reads its own temperature** — trusted only because equilibrium makes it equal to the body's.",
+          "**True range is 100 °C** even when the faulty scale spans 110 reading-degrees."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Scale factor = (R₂−R₁)/100; then R = R₁ + factor × T.\"",
+          "The 2023 numerical is the pattern: two fixed points, linear map, one substitution."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "**Numerical (3m): A faulty thermometer reads 4 °C in melting ice and 98 °C in steam. What is the true temperature when it reads 60 °C?** — T = 100(60−4)/(98−4) = 5600/94 = 59.6 °C."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: A mercury thermometer works on the principle of:",
     "saq": "5-mark SAQ: A mercury thermometer works by **thermal equilibrium**: bulb in contact with the body, heat flows until temperatures match, and the zeroth law guarantees the thermometer's temperature then equals the body's. Mercury's **uniform expansion** in a capillary is the thermometric property, calibrated at the ice and steam points (0 °C, 100 °C). Mercury is chosen for its wide liquid range (−39 to 357 °C), opacity, non-wetting and low specific heat. A faulty thermometer is rescued by linear interpolation: reading $R = R_1 + \\frac{(R_2-R_1)T}{100}$ — for one reading −5 °C at ice and 105 °C at steam, true 40 °C shows as 39 °C (NEB 2023). Use - R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁). Write five distinct 1-mark elements.",
@@ -260,6 +637,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/heat-and-temperature/03-thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer.json"
     ]

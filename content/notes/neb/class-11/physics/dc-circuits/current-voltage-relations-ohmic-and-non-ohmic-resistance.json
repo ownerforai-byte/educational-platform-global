@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "dc-circuits",
@@ -75,6 +75,7 @@
     "### Diagram: Current voltage relations ohmic and non ohmic - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Current voltage relations ohmic and non ohmic - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Current voltage relations ohmic and non ohmic - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant.",
     "**Ohmic conductors** — metals at steady temperature, manganin, constantan — give a straight I–V line through the origin: R = V/I constant. **Non-ohmic** conductors bend the graph: a filament lamp's resistance rises as current heats it; a diode conducts only in forward bias beyond a knee; thermistors' resistance falls with temperature. The graph is the test, and self-heating is the usual cause of curvature. Dynamic resistance dV/dI replaces the simple ratio on curved characteristics. Recognising where Ohm's law applies — and where it silently fails — is the point of this topic."
   ],
   "specificConditions": [
@@ -404,9 +405,537 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Current-voltage relations; ohmic and non-ohmic resistance\" is a quantitative concept topic. It builds on: Electric currents; drift velocity and its relation with current; Ohm's law; electrical resistance; resistivity; conductivity. It prepares the learner for: Resistances in series and parallel; Potential divider. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Self-heating is the usual culprit — current changes temperature changes resistance.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Electric currents; drift velocity and its relation with current and Ohm's law; electrical resistance; resistivity; conductivity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Self-heating is the usual culprit — current changes temperature changes resistance."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor. · Self-heating is the usual culprit — current changes temperature changes resistance."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly) · Ohmic Behavior Constraint: A device is ohmic only if $I \\propto V$ and the temperature is constant. Metals at constant temperature are ohmic; semiconductors, electrolytes, and gas discharges are inherently non-ohmic. · Dynamic vs. Static Resistance: For non-ohmic devices, the static resistance $R_s = V/I$ depends on the operating point, while the dynamic (small-signal) resistance $r_d = dV/dI$ describes the response to small AC signals superimposed on the DC bias. · Temperature as Hidden Variable: In filament lamps and thermistors, the non-ohmic behavior arises because the current heats the device, changing its resistivity. The $I$-$V$ curve actually represents a parametric plot where temperature varies with current."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: the I–V curve is the fingerprint → DC circuits → Diagram: Current voltage relations and ohmic and non - figure 3 → Diagram: Current voltage relations and ohmic and non - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Ohmic Behavior Constraint: A device is ohmic only if $I \\propto V$ and the temperature is constant. Metals at constant temperature are ohmic; semiconductors, electrolytes, and gas discharges are inherently non-ohmic. · Dynamic vs. Static Resistance: For non-ohmic devices, the static resistance $R_s = V/I$ depends on the operating point, while the dynamic (small-signal) resistance $r_d = dV/dI$ describes the response to small AC signals superimposed on the DC bias. · Temperature as Hidden Variable: In filament lamps and thermistors, the non-ohmic behavior arises because the current heats the device, changing its resistivity. The $I$-$V$ curve actually represents a parametric plot where temperature varies with current."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Diode — forward knee ~0.7 V; reverse blocking: the extreme non-ohmic device. · A filament lamp has a resistance of $20\\\\\\\\,\\\\\\\\Omega$ when cold and $240\\\\\\\\,\\\\\\\\Omega$ when glowing at full brightness. If connected to a 12 V supply, find the current when cold and when glowing. Solution: Cold: $I = V/R = 12/20 = 0.6$ A. Glowing: $I = V/R = 12/240 = 0.05$ A. The inrush current is 12 times the steady-state current. · A silicon diode has a forward voltage drop of 0.7 V at a current of 10 mA. It is connected in series with a 500 $\\\\\\Omega$ resistor and a 5 V battery. Find the current. Solution: The diode drops 0.7 V, so the resistor sees $5 - 0.7 = 4.3$ V. $I = 4.3/500 = 8.6$ mA."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction. · \"Draw both graphs side by side; label the diode knee.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ohm's law; electrical resistance; resistivity; conductivity",
+      "Read the core definition: Self-heating is the usual culprit — current changes temperature changes resistance.",
+      "Study Deep dive: the I–V curve is the fingerprint",
+      "Study DC circuits",
+      "Study Diagram: Current voltage relations and ohmic and non - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Deep dive: the I–V curve is the fingerprint",
+        "DC circuits",
+        "Diagram: Current voltage relations and ohmic and non - figure 3",
+        "Diagram: Current voltage relations and ohmic and non - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**T…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "A…",
+        "A t…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "Th…",
+        "A d…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 21,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 21,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Electric currents; drift velocity and its relation with current",
+      "Ohm's law; electrical resistance; resistivity; conductivity"
+    ],
+    "leadsTo": [
+      "Resistances in series and parallel",
+      "Potential divider",
+      "Electromotive force of a source, internal resistance"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: drift + Ohm + resistivity.",
+      "***Diode*** — forward knee ~0.7 V; reverse blocking: the extreme non-ohmic device.",
+      "Explain: Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Current-voltage relations; ohmic and non-ohmic resistance\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Current-voltage relations; ohmic and non-ohmic resistance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Self-heating is the usual culprit — current changes temperature changes resistance.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Ohm's law $V = IR$ is a definition of resistance, not a law that all materials obey. Only ohmic conductors have a linear $I$-$V$ relationship. For non-ohmic devices, $R = V/I$ is still defined but varies."
+        ],
+        [
+          "Common error",
+          "A filament lamp becomes a better conductor (lower resistance) when cold. This is why bulbs often burn out at the moment they are switched on - the initial current surge is 10 times the steady-state current."
+        ],
+        [
+          "Common error",
+          "The dynamic resistance $dV/dI$ is different from the static resistance $V/I$. For a non-ohmic device, the static resistance is $V/I$ while the dynamic resistance is the slope of the $I$-$V$ curve at that point."
+        ],
+        [
+          "Common error",
+          "A diode is not simply a 'one-way valve' for current. In reverse bias, a tiny leakage current (nA to $\\\\\\mu$A range) still flows. In forward bias, the current is exponentially related to voltage, not linearly."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ohmic Behavior Constraint: A device is ohmic only if $I \\propto V$ and the temperature is constant. Metals at constant temperature are ohmic; semiconductors, electrolytes, and gas discharges are inherently non-ohmic.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Dynamic vs. Static Resistance: For non-ohmic devices, the static resistance $R_s = V/I$ depends on the operating point, while the dynamic (small-signal) resistance $r_d = dV/dI$ describes the response to small AC signals…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Temperature as Hidden Variable: In filament lamps and thermistors, the non-ohmic behavior arises because the current heats the device, changing its resistivity. The $I$-$V$ curve actually represents a parametric plot whe…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Draw both graphs side by side; label the diode knee.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Drift velocity is proportional to:",
+          "B",
+          "v_d = eEτ/m."
+        ],
+        [
+          "Q2",
+          "Stretching a wire to double length makes its resistance:",
+          "C",
+          "R ∝ l² (volume fixed)."
+        ]
+      ]
+    },
+    {
+      "title": "Current-voltage relations; ohmic and non-ohmic resistance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Self-heating is the usual culprit — current changes temperature changes resistance.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The I–V graph is the test",
+          "straight through the origin = ohmic; any bend = non-ohmic."
+        ],
+        [
+          "A glowing filament is non-ohmic",
+          "self-heating changes R."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Ohm's Law Validity: Ohm's law $V = IR$ holds only for ohmic materials at constant temperature and other physical conditions. It is NOT a fundamental law of nature but an empirical observation valid for many conductors.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Dynamic vs Static Resistance: For non-ohmic devices, static resistance $R = V/I$ (at a point) differs from dynamic resistance $r_d = dV/dI$ (slope of V-I curve). The dynamic resistance is what matters for small-signal AC…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Temperature Must Be Constant: Ohm's law assumes temperature stays constant. As current flows, Joule heating ($I^2R$) raises temperature, changing resistance — this is why filament lamps are non-ohmic.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Draw both graphs side by side; label the diode knee.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Ohm's law is valid for:",
+          "B",
+          "Ohm's law is an empirical law valid only for ohmic conductors at constant temperature."
+        ],
+        [
+          "Q2",
+          "The V-I graph of a non-ohmic conductor is:",
+          "B",
+          "Non-ohmic conductors have non-linear V-I characteristics."
+        ],
+        [
+          "Q3",
+          "Resistivity $\\rho$ depends on:",
+          "C",
+          "Resistivity is an intrinsic property of the material and varies with temperature, not dimensions."
+        ],
+        [
+          "Q4",
+          "A filament lamp is non-ohmic because:",
+          "A",
+          "As current increases, the filament heats up, changing its resistance — so V/I is not constant."
+        ],
+        [
+          "Q5",
+          "Dynamic resistance $r_d$ is defined as:",
+          "B",
+          "Dynamic resistance is the slope of the V-I curve at a point: $r_d = dV/dI$."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Current-voltage relations; ohmic and non-ohmic resistance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Current-voltage relations; ohmic and non-ohmic resistance DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Ohm's law; electrical resistance; resistivity; conductivity",
+        "Current-voltage relations; ohmic and non-ohmic resistance",
+        "Deep dive: the I–V curve is the fingerprint",
+        "DC circuits",
+        "Diagram: Current voltage relations and ohmic and non - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Current-voltage relations; ohmic and non-ohmic resistance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Current-voltage relations; ohmic and non-ohmic resistance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor.",
+        "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Current-voltage relations; ohmic and non-ohmic resistance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Current-voltage relations; ohmic and non-ohmic resistance DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Ohm's law; electrical resistance; resistivity; conductivity",
+        "Current-voltage relations; ohmic and non-ohmic resistance",
+        "1. Topic Introduction — Straight Lines and Curves",
+        "2. Fundamental Concepts",
+        "Deep dive: why the origin matters",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Current-voltage relations; ohmic and non-ohmic resistance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Current-voltage relations; ohmic and non-ohmic resistance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor.",
+        "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Current-voltage relations; ohmic and non-ohmic resistance",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant.",
+          "**Self-heating is the usual culprit** — current changes temperature changes resistance.",
+          "Ohmic: I–V straight line, R constant. Non-ohmic: lamp, diode, thermistor."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: the I–V curve is the fingerprint",
+          "DC circuits",
+          "Diagram: Current voltage relations and ohmic and non - figure 3",
+          "Diagram: Current voltage relations and ohmic and non - figure 4",
+          "\"Conductors whose I–V graph is a straight line through the origin obey Ohm's law; others are non-ohmic.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly)",
+          "**Ohmic Behavior Constraint:** A device is ohmic only if $I \\propto V$ *and* the temperature is constant. Metals at constant temperature are ohmic; semiconductors, electrolytes, and gas discharges are inherently non-ohmic.",
+          "**Dynamic vs. Static Resistance:** For non-ohmic devices, the static resistance $R_s = V/I$ depends on the operating point, while the dynamic (small-signal) resistance $r_d = dV/dI$ describes the response to small AC signals superimposed on the DC bias.",
+          "**Temperature as Hidden Variable:** In filament lamps and thermistors, the non-ohmic behavior arises because the current heats the device, changing its resistivity. The $I$-$V$ curve actually represents a parametric plot where temperature varies with current."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Diode*** — forward knee ~0.7 V; reverse blocking: the extreme non-ohmic device."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Ohm's law $V = IR$ is a definition of resistance, not a law that all materials obey. Only ohmic conductors have a linear $I$-$V$ relationship. For non-ohmic devices, $R = V/I$ is still defined but varies.",
+          "A filament lamp becomes a better conductor (lower resistance) when cold. This is why bulbs often burn out at the moment they are switched on - the initial current surge is 10 times the steady-state current.",
+          "The dynamic resistance $dV/dI$ is different from the static resistance $V/I$. For a non-ohmic device, the static resistance is $V/I$ while the dynamic resistance is the slope of the $I$-$V$ curve at that point.",
+          "A diode is not simply a 'one-way valve' for current. In reverse bias, a tiny leakage current (nA to $\\\\\\mu$A range) still flows. In forward bias, the current is exponentially related to voltage, not linearly."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Draw both graphs side by side; label the diode knee.\"",
+          "Drift speed is surprisingly small (~mm/s) though lights turn on instantly — explain the field-propagation distinction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Question bank: drift + Ohm + resistivity."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Drift velocity is proportional to:",
-    "saq": "5-mark SAQ: **Ohmic conductors** — metals at steady temperature, manganin, constantan — give a straight I–V line through the origin: R = V/I constant. **Non-ohmic** conductors bend the graph: a filament lamp's resistance rises as current heats it; a diode conducts only in forward bias beyond a knee; thermistors' resistance falls with temperature. The graph is the test, and self-heating is the usual cause of curvature. Dynamic resistance dV/dI replaces the simple ratio on curved characteristics. Recognising where Ohm's law applies — and where it silently fails — is the point of this topic. Use - Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant. Use - Ohmic: I = V/R (R constant)\n- Dynamic resistance: r = dV/dI\n- Filament: R ∝ T (roughly). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Current-voltage relations; ohmic and non-ohmic resistance\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -421,6 +950,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/dc-circuits/03-current-voltage-relations-and-ohmic-and-non-ohmic-resistance.json",
       "content/notes/concepts/class-11/physics/dc-circuits/03-current-voltage-relations-ohmic-and-non-ohmic-resistance.json"

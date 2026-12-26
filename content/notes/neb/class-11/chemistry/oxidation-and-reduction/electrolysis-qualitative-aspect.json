@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "oxidation-and-reduction",
@@ -529,6 +529,534 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Oxidation and Reduction), \"Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis)\" is a law & principle topic. It builds on: Oxidation number and rules for assigning oxidation number; Balancing redox reactions by oxidation number and ion-electron (half reaction) method. It prepares the learner for: Electrolysis: quantitative aspect (Faraday's laws of electrolysis). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Electrode polarity rule: in electrolysis the cathode is NEGATIVE (cations attracted, reduction) and the anode POSITIVE (anions, oxidation) — exactly opposite to a galvanic cell.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Oxidation number and rules for assigning oxidation number and Balancing redox reactions by oxidation number and ion-electron (half reaction) method before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Electrode polarity rule: in electrolysis the cathode is NEGATIVE (cations attracted, reduction) and the anode POSITIVE (anions, oxidation) — exactly opposite to a galvanic cell."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 04 electrolysis qualitative and quantitative aspect. · Electrode polarity rule: in electrolysis the cathode is NEGATIVE (cations attracted, reduction) and the anode POSITIVE (anions, oxidation) — exactly opposite to a galvanic cell. · Faraday's first law m = ZIt (Z = E/96500): 2 A for 30 min through CuSO₄ deposits m = (31.75/96500) × 2 × 1800 ≈ 1.19 g of copper — one worked number beats a page of theory. · Product prediction order: molten salts give the parent elements; aqueous salts compete with water — cations below H (Cu²⁺, Ag⁺) deposit, above H (Na⁺, K⁺) give H₂ instead."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Cell potential: E°cell = E°cathode − E°anode — for Daniell, 0.34 − (−0.76) = +1.10 V; positive means the cell pushes electrons spontaneously. · Charge from current: Q = I·t — 0.5 A for 2 hours is 3,600 C, or 3,600/96,500 ≈ 0.037 F of electrons. · Faraday's first law: m = ZIt, where Z = M/nF — for copper (M = 63.5, n = 2), 1 F deposits 31.75 g; electroplating thickness is this equation with a stopwatch."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Oxidation and reduction → Diagram: Electrolysis qualitative and quantitative aspect - figure 1 → Diagram: Electrolysis qualitative and quantitative aspect - figure 2 → Diagram: Electrolysis qualitative and quantitative aspect - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Daniell cell quantified: Zn|Zn²⁺||Cu²⁺|Cu gives E°cell = 0.34 − (−0.76) = +1.10 V, and two electrons per zinc atom means 65.4 g of zinc dissolving delivers 2 F of charge — stoichiometry and voltage in one cell. · Cu deposited by 2A for 30min: m≈1.19g · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Qualitative electrolysis: name the products at each electrode for brine (H₂ at cathode, Cl₂ at anode, NaOH in solution) and for fused NaCl (Na, Cl₂) — the contrast is the favourite question. · Quantitative: always compute Q = It first, convert to faradays (Q/96500), then use the electrode reaction's mole ratio — skipping the faraday step loses the method mark. · Recall the formula for Electrolysis — Qualitative and Quantitative Aspects."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Balancing redox reactions by oxidation number and ion-electron (half reaction) method",
+      "Read the core definition: Electrode polarity rule: in electrolysis the cathode is NEGATIVE (cations attracted, reduction) and the anode POSITIVE (anions, oxidation) —…",
+      "Study Oxidation and reduction",
+      "Study Diagram: Electrolysis qualitative and quantitative aspect - figure 1",
+      "Study Diagram: Electrolysis qualitative and quantitative aspect - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Fa…"
+      ],
+      "mechanism": [
+        "Oxidation and reduction",
+        "Diagram: Electrolysis qualitative and quantitative aspect - figure 1",
+        "Diagram: Electrolysis qualitative and quantitative aspect - figure 2",
+        "Diagram: Electrolysis qualitative and quantitative aspect - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Fa…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "Q…",
+        "Re…"
+      ]
+    },
+    "summary": "Redox reactions involve electron transfer and are fundamental to electrochemistry and energy production."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Oxidation and Reduction",
+    "nebPriorityScore": 55,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 101,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "oxidation-and-reduction",
+    "syllabusIndex": 101,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "General and electronic concept of oxidation and reduction",
+      "Oxidation number and rules for assigning oxidation number",
+      "Balancing redox reactions by oxidation number and ion-electron (half reaction) method"
+    ],
+    "leadsTo": [
+      "Electrolysis: quantitative aspect (Faraday's laws of electrolysis)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Compare molten vs aqueous NaCl electrolysis products.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 04 electrolysis qualitative and quantitative aspect.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Cell potential: E°cell = E°cathode − E°anode — for Daniell, 0.34 − (−0.76) = +1.10 V; positive means the cell pushes electrons spontaneously.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Charge from current: Q = I·t — 0.5 A for 2 hours is 3,600 C, or 3,600/96,500 ≈ 0.037 F of electrons.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Faraday's first law: m = ZIt, where Z = M/nF — for copper (M = 63.5, n = 2), 1 F deposits 31.75 g; electroplating thickness is this equation with a stopwatch.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Electrode polarity rule: in electrolysis the cathode is NEGATIVE (cations attracted, reduction) and the anode POSITIVE (anions, oxidation) — exactly opposite to a galvanic cell.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Faraday's first law m = ZIt (Z = E/96500): 2 A for 30 min through CuSO₄ deposits m = (31.75/96500) × 2 × 1800 ≈ 1.19 g of copper — one worked number beats a page of theory.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Cell potential: E°cell = E°cathode − E°anode — for Daniell, 0.34 − (−0.76) = +1.10 V; positive means the cell pushes electrons spontaneously.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Charge from current: Q = I·t — 0.5 A for 2 hours is 3,600 C, or 3,600/96,500 ≈ 0.037 F of electrons.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Faraday's first law: m = ZIt, where Z = M/nF — for copper (M = 63.5, n = 2), 1 F deposits 31.75 g; electroplating thickness is this equation with a stopwatch.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Electrolysis — Qualitative and Quantitative Aspects.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Electrolysis of molten NaCl gives ___ at the cathode.",
+          "B",
+          "Na⁺ reduced."
+        ],
+        [
+          "Q2",
+          "Aqueous NaCl electrolysis at cathode gives:",
+          "B",
+          "Water is reduced."
+        ]
+      ]
+    },
+    {
+      "title": "Electrolysis: qualitative aspect — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: c…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volu…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Same half-reaction vocabulary as topic 40 — MnO₄⁻ reduction then, Cu²⁺ reduction now. The electrochemical series (topic 38) reappears as the discharge-order table: one ranking, three applications (displacement, EMF, elec…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Anions do not always reach the anode's oxidation",
+          "SO₄²⁻, NO₃⁻ and F⁻ resist discharge — water's OH⁻ is oxidised instead, so oxygen, not the anion's element, appears."
+        ],
+        [
+          "Concentration bends the rules",
+          "in concentrated brine Cl⁻ out-competes OH⁻ at the anode even though OH⁻ is nominally easier to discharge — the textbook order assumes comparable concentrations."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volu…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Polarity: \"electrolysis cathode = minus\". Discharge ladder: \"Cu H Pb Fe Zn Na K\" at the cathode; \"OH I Br Cl SO4 F\" at the anode. Classic products table: molten NaCl → Na/Cl₂; CuSO₄/Pt → Cu/O₂; CuSO₄/Cu → Cu/Cu²⁺; H₂SO₄…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In electrolysis, reduction occurs at the:",
+          "B",
+          "Cathode negative in electrolysis; reduction always at cathode."
+        ],
+        [
+          "Q2",
+          "Electrolysis converts:",
+          "B",
+          "The battery drives a non-spontaneous reaction."
+        ],
+        [
+          "Q3",
+          "Electrolysing molten NaCl gives at the cathode:",
+          "B",
+          "No water to compete - Na+ is reduced to Na."
+        ],
+        [
+          "Q4",
+          "Electrolysing aqueous CuSO4 with Pt electrodes gives at the anode:",
+          "C",
+          "OH- discharges before SO4(2-) - oxygen evolves."
+        ],
+        [
+          "Q5",
+          "With a copper anode in CuSO4 electrolysis, the anode:",
+          "B",
+          "Cu - Cu2+ + 2e: the anode feeds the cathode."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    },
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis) Oxidation and Reduction diagram",
+      "schematic": true,
+      "nodes": [
+        "Balancing redox reactions by oxidation number and ion-electron (half reaction) method",
+        "Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis)",
+        "Oxidation and reduction",
+        "Diagram: Electrolysis qualitative and quantitative aspect - figure 1",
+        "Diagram: Electrolysis qualitative and quantitative aspect - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 04 electrolysis qualitative and quantitative aspect.",
+        "Cell potential: E°cell = E°cathode − E°anode — for Daniell, 0.34 − (−0.76) = +1.10 V; positive means the cell pushes electrons spontaneously.",
+        "Charge from current: Q = I·t — 0.5 A for 2 hours is 3,600 C, or 3,600/96,500 ≈ 0.037 F of electrons."
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electrolysis: qualitative aspect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect Oxidation and Reduction diagram",
+      "schematic": true,
+      "nodes": [
+        "Balancing redox reactions by oxidation number and ion-electron (half reaction) method",
+        "Electrolysis: qualitative aspect",
+        "1. Topic Introduction — Forcing Reactions Backwards with Electricity",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electrolysis: qualitative aspect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electrolysis: qualitative aspect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrolysis: current decomposes molten/aqueous electrolyte; electrical → chemical. Cathode − (reduction, cations); anode + (oxidation, anions); AN OX/RED CAT with polarity opposite to galvanic. Preferential discharge: cathode order Cu²⁺ > H⁺ > Pb²⁺ > Fe²⁺ > Zn²⁺ > Na⁺ > K⁺; anode OH⁻ > I⁻ > Br⁻ > Cl⁻ > SO₄²⁻/F⁻. Classic cells: molten NaCl → Na + Cl₂; CuSO₄/Pt → Cu + O₂ (blue fades); CuSO₄/Cu → Cu plates, anode dissolves (refining/plating); dilute H₂SO₄ → H₂ : O₂ = 2 : 1.",
+        "- Cathode: Na⁺ + e⁻ → Na; Cu²⁺ + 2e⁻ → Cu; 2H⁺ + 2e⁻ → H₂\n- Anode: 2Cl⁻ → Cl₂ + 2e⁻; 4OH⁻ → O₂ + 2H₂O + 4e⁻; Cu → Cu²⁺ + 2e⁻\n- Overall (molten NaCl): 2NaCl → 2Na + Cl₂\n- Water electrolysis: 2H₂O → 2H₂ + O₂ (2 : 1 by volume)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Electrolysis: qualitative aspect; quantitative aspect (Faraday's laws of electrolysis)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Redox reactions involve electron transfer and are fundamental to electrochemistry and energy production.",
+          "Electrode polarity rule: in electrolysis the cathode is NEGATIVE (cations attracted, reduction) and the anode POSITIVE (anions, oxidation) — exactly opposite to a galvanic cell.",
+          "Faraday's first law m = ZIt (Z = E/96500): 2 A for 30 min through CuSO₄ deposits m = (31.75/96500) × 2 × 1800 ≈ 1.19 g of copper — one worked number beats a page of theory.",
+          "Product prediction order: molten salts give the parent elements; aqueous salts compete with water — cations below H (Cu²⁺, Ag⁺) deposit, above H (Na⁺, K⁺) give H₂ instead.",
+          "Core point for 04 electrolysis qualitative and quantitative aspect."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Oxidation and reduction",
+          "Diagram: Electrolysis qualitative and quantitative aspect - figure 1",
+          "Diagram: Electrolysis qualitative and quantitative aspect - figure 2",
+          "Diagram: Electrolysis qualitative and quantitative aspect - figure 3",
+          "Key statement for 04 electrolysis qualitative and quantitative aspect."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Cell potential: E°cell = E°cathode − E°anode — for Daniell, 0.34 − (−0.76) = +1.10 V; positive means the cell pushes electrons spontaneously.",
+          "Charge from current: Q = I·t — 0.5 A for 2 hours is 3,600 C, or 3,600/96,500 ≈ 0.037 F of electrons.",
+          "Faraday's first law: m = ZIt, where Z = M/nF — for copper (M = 63.5, n = 2), 1 F deposits 31.75 g; electroplating thickness is this equation with a stopwatch."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Daniell cell quantified: Zn|Zn²⁺||Cu²⁺|Cu gives E°cell = 0.34 − (−0.76) = +1.10 V, and two electrons per zinc atom means 65.4 g of zinc dissolving delivers 2 F of charge — stoichiometry and voltage in one cell.",
+          "Cu deposited by 2A for 30min: m≈1.19g"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Electrolysis — Qualitative and Quantitative Aspects.",
+          "Qualitative electrolysis: name the products at each electrode for brine (H₂ at cathode, Cl₂ at anode, NaOH in solution) and for fused NaCl (Na, Cl₂) — the contrast is the favourite question.",
+          "Quantitative: always compute Q = It first, convert to faradays (Q/96500), then use the electrode reaction's mole ratio — skipping the faraday step loses the method mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Compare molten vs aqueous NaCl electrolysis products.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Electrolysis of molten NaCl gives ___ at the cathode.",
     "saq": "5-mark SAQ: Redox reactions involve electron transfer and are fundamental to electrochemistry and energy production. Use Cell potential: E°cell = E°cathode − E°anode — for Daniell, 0.34 − (−0.76) = +1.10 V; positive means the cell pushes electrons spontaneously.. Write five distinct 1-mark elements.",
@@ -546,6 +1074,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/oxidation-and-reduction/04-electrolysis-qualitative-and-quantitative-aspect.json",
       "content/notes/concepts/class-11/chemistry/oxidation-and-reduction/04-electrolysis-qualitative-aspect.json"

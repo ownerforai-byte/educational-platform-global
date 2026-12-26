@@ -341,6 +341,392 @@
       "caption": "Range and maximum height of projectile",
       "imageUrl": null,
       "searchQuery": "projectile range maximum height angle 45 diagram"
+    },
+    {
+      "title": "Equation of Motion (Graphical) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equation of Motion (Graphical) Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Relative velocity",
+        "Equation of Motion (Graphical)",
+        "1. Topic Introduction — Three Equations from Two Graphs",
+        "2. The Three Equations of Motion",
+        "4. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equation of Motion (Graphical) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equation of Motion (Graphical) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v = u + at (slope of v–t line); s = ut + ½at² (rectangle + triangle area); v² = u² + 2as (average-velocity area).",
+        "Choose the equation by which quantity is absent: no t → v² = u² + 2as; no s → v = u + at; no v → s = ut + ½at².",
+        "- v = u + at\n- s = ut + ½at²\n- v² = u² + 2as\n- s = (u + v)t/2"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 46,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Instantaneous velocity and acceleration",
+      "Relative velocity"
+    ],
+    "leadsTo": [
+      "Motion of a freely falling body",
+      "Projectile motion and its applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Kinematics",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 46,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Kinematics), \"Equation of Motion (Graphical)\" is a quantitative concept topic. It builds on: Instantaneous velocity and acceleration; Relative velocity. It prepares the learner for: Motion of a freely falling body; Projectile motion and its applications. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Graphs are derivations: slope gives a, area gives s — the three equations are geometry on the v–t plane.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Instantaneous velocity and acceleration and Relative velocity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Graphs are derivations: slope gives a, area gives s — the three equations are geometry on the v–t plane."
+      },
+      {
+        "stage": "Key principles",
+        "content": "v = u + at (slope of v–t line); s = ut + ½at² (rectangle + triangle area); v² = u² + 2as (average-velocity area). · Choose the equation by which quantity is absent: no t → v² = u² + 2as; no s → v = u + at; no v → s = ut + ½at². · Graphs are derivations: slope gives a, area gives s — the three equations are geometry on the v–t plane."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- v = u + at\n- s = ut + ½at²\n- v² = u² + 2as\n- s = (u + v)t/2"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Three Equations from Two Graphs → 2. The Three Equations of Motion → 4. Conceptual Relationships → 5. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "10 m/s, 2 m/s², 4 s — v = 18 m/s, s = 56 m (NEB 2023). · Why does the third equation have no time term?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: two-equation numericals (2014, 2023). Be ready to draw and label the v–t graph for the derivation. · Missing t? Use v² = u² + 2as — the t-free equation; a car braking from 20 m/s to rest over 25 m gives a = −(20²)/(2×25) = −8 m/s² without ever asking how long it took."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relative velocity",
+      "Read the core definition: Graphs are derivations: slope gives a, area gives s — the three equations are geometry on the v–t plane.",
+      "Study 1. Topic Introduction — Three Equations from Two Graphs",
+      "Study 2. The Three Equations of Motion",
+      "Study 4. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Three Equations from Two Graphs",
+        "2. The Three Equations of Motion",
+        "4. Conceptual Relationships",
+        "5. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "So…"
+      ],
+      "examFocus": [
+        "…",
+        "M…"
+      ]
+    },
+    "summary": "For constant acceleration, three equations connect u, v, a, t and s — and the velocity–time graph derives all of them. The **slope** of the v–t line gives $a = (v-u)/t$, i.e. $v = u + at$; the **area** splits into a rectangle $ut$ and a triangle $\\frac{1}{2}at^2$, giving $s = ut + \\frac{1}{2}at^2$; the total area $\\frac{u+v}{2}t$ rearranges to $v^2 = u^2 + 2as$. Choosing the right equation means picking the one that omits the quantity you neither have nor need. NEB numericals: 10 m/s with 2 m/s² for 4 s gives v = 18 m/s and s = 56 m (2023); from rest to 20 m/s in 10 s gives a = 2 m/s² and s = 100 m (2014)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A train decelerates uniformly from 30 m/s to rest in 150 m. Find the deceleration and the time taken.** — v² = u² + 2as → 0 = 900 − 2a(150) → a = 3 m/s² (deceleration); t = (v−u)/a = 30/3 = 10 s.",
+      "***10 m/s, 2 m/s², 4 s*** — v = 18 m/s, s = 56 m (NEB 2023).",
+      "Explain: v = u + at (slope of v–t line); s = ut + ½at² (rectangle + triangle area); v² = u² + 2as (average-velocity area).",
+      "Explain: Choose the equation by which quantity is absent: no t → v² = u² + 2as; no s → v = u + at; no v → s = ut + ½at²."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Equation of Motion (Graphical)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Equation of Motion (Graphical) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "v = u + at (slope of v–t line); s = ut + ½at² (rectangle + triangle area); v² = u² + 2as (average-velocity area).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Choose the equation by which quantity is absent: no t → v² = u² + 2as; no s → v = u + at; no v → s = ut + ½at².",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- v = u + at\n- s = ut + ½at²\n- v² = u² + 2as\n- s = (u + v)t/2",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Graphs are derivations: slope gives a, area gives s — the three equations are geometry on the v–t plane.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Uniform velocity vs uniform acceleration",
+          "uniform velocity means a = 0 (v–t graph horizontal); uniform acceleration means the v–t graph is a straight sloped line."
+        ],
+        [
+          "Distance vs displacement in these equations",
+          "the equations give displacement; total path length needs separate handling when direction reverses."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- v = u + at\n- s = ut + ½at²\n- v² = u² + 2as\n- s = (u + v)t/2",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Missing t? Use v² = u² + 2as — the t-free equation; a car braking from 20 m/s to rest over 25 m gives a = −(20²)/(2×25) = −8 m/s² without ever asking how long it took.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The slope of a velocity–time graph gives:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The area under a velocity–time graph gives:",
+          "C",
+          ""
+        ],
+        [
+          "Q3",
+          "A body starts from rest with a = 4 m/s². Its displacement in the 3rd second is:",
+          "A",
+          "s₃ = 0 + 2(5) = 10 m"
+        ],
+        [
+          "Q4",
+          "Which equation is most direct for finding stopping distance when brakes give constant deceleration?",
+          "C",
+          ""
+        ],
+        [
+          "Q5",
+          "The equations of motion are NOT valid for:",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Equation of Motion (Graphical) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equation of Motion (Graphical) Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Relative velocity",
+        "Equation of Motion (Graphical)",
+        "1. Topic Introduction — Three Equations from Two Graphs",
+        "2. The Three Equations of Motion",
+        "4. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equation of Motion (Graphical) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equation of Motion (Graphical) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "v = u + at (slope of v–t line); s = ut + ½at² (rectangle + triangle area); v² = u² + 2as (average-velocity area).",
+        "Choose the equation by which quantity is absent: no t → v² = u² + 2as; no s → v = u + at; no v → s = ut + ½at².",
+        "- v = u + at\n- s = ut + ½at²\n- v² = u² + 2as\n- s = (u + v)t/2"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Equation of Motion (Graphical)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "For constant acceleration, three equations connect u, v, a, t and s — and the velocity–time graph derives all of them. The **slope** of the v–t line gives $a = (v-u)/t$, i.e. $v = u + at$; the **area** splits into a rectangle $ut$ and a triangle $\\frac{1}{2}at^2$, giving $s = ut + \\frac{1}{2}at^2$; the total area $\\frac{u+v}{2}t$ rearranges to $v^2 = u^2 + 2as$. Choosing the right equation means picking the one that omits the quantity you neither have nor need. NEB numericals: 10 m/s with 2 m/s² for 4 s gives v = 18 m/s and s = 56 m (2023); from rest to 20 m/s in 10 s gives a = 2 m/s² and s = 100 m (2014).",
+          "**Graphs are derivations:** slope gives a, area gives s — the three equations are geometry on the v–t plane.",
+          "v = u + at (slope of v–t line); s = ut + ½at² (rectangle + triangle area); v² = u² + 2as (average-velocity area).",
+          "Choose the equation by which quantity is absent: no t → v² = u² + 2as; no s → v = u + at; no v → s = ut + ½at²."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Three Equations from Two Graphs",
+          "2. The Three Equations of Motion",
+          "4. Conceptual Relationships",
+          "5. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Slope and area: the v–t graph holds all three equations.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- v = u + at\n- s = ut + ½at²\n- v² = u² + 2as\n- s = (u + v)t/2"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***10 m/s, 2 m/s², 4 s*** — v = 18 m/s, s = 56 m (NEB 2023)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Uniform velocity vs uniform acceleration:** uniform velocity means a = 0 (v–t graph horizontal); uniform acceleration means the v–t graph is a straight sloped line.",
+          "**Distance vs displacement in these equations:** the equations give displacement; total path length needs separate handling when direction reverses."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Missing t? Use v² = u² + 2as — the t-free equation; a car braking from 20 m/s to rest over 25 m gives a = −(20²)/(2×25) = −8 m/s² without ever asking how long it took.",
+          "Most-tested: two-equation numericals (2014, 2023). Be ready to draw and label the v–t graph for the derivation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A train decelerates uniformly from 30 m/s to rest in 150 m. Find the deceleration and the time taken.** — v² = u² + 2as → 0 = 900 − 2a(150) → a = 3 m/s² (deceleration); t = (v−u)/a = 30/3 = 10 s."
+        ]
+      }
+    ]
+  }
 }

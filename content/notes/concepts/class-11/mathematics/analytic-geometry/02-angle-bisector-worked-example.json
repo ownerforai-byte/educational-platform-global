@@ -232,5 +232,388 @@
       "answer": "A",
       "explanation": "Defining property of angle bisectors."
     }
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "1. Topic Introduction — Angle Bisector Worked Example (the a₁a₂ + b₁b₂ Method at Full Speed)",
+        "2. Theorem Mirror (as used in the example)",
+        "3. Deep Conceptual — Reading the Example as a Chain of Licences",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Pipeline: standardise (c > 0), normalise (divide by sqrt(a^2+b^2)), rule (a1a2 + b1b2), both bisectors, perpendicularity check. Unequal normalisers: multiply through by the lcm before expanding - the factor 2 from sqrt20 = 2sqrt5 is the classic drop. Verify twice: slopes product -1, and equidistance at a bisector point. Negative dot product under the convention means the same-side (+) wedge is the acute one.",
+        "2(−x − 2y + 5) = ±(4x + 2y + 9)",
+        "(+): 6x + 6y − 1 = 0 (acute); (−): 2x − 2y + 19 = 0 (obtuse)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "analytic-geometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+      "Coordinates in space: points in space, distance between two points, direction cosines and ratios of a line"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines; Coordinates in space: points in space, distance between two points, direction cosines and ratios of a line.",
+    "coreConcept": "The worked example is four named theorems in sequence - each step consumes a licence, none is mere arithmetic.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The worked example is four named theorems in sequence - each step consumes a licence, none is mere arithmetic."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Pipeline: standardise (c > 0), normalise (divide by sqrt(a^2+b^2)), rule (a1a2 + b1b2), both bisectors, perpendicularity check. Unequal normalisers: multiply through by the lcm before expanding - the factor 2 from sqrt20 = 2sqrt5 is the classic drop. Verify twice: slopes product -1, and equidistance at a bisector point. Negative dot product under the convention means the same-side (+) wedge is the acute one. · The worked example is four named theorems in sequence - each step consumes a licence, none is mere arithmetic."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "2(−x − 2y + 5) = ±(4x + 2y + 9) · (+): 6x + 6y − 1 = 0 (acute); (−): 2x − 2y + 19 = 0 (obtuse)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Angle Bisector Worked Example (the a₁a₂ + b₁b₂ Method at Full Speed) → 2. Theorem Mirror (as used in the example) → 3. Deep Conceptual — Reading the Example as a Chain of Licences → 4. Deep Conceptual — Why the Verdict (−8 < 0) Was Predictable"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The factor 2 - sqrt20 = 2sqrt5: the unequal normalisers put a 2 into the bisector equation; dropping it produces lines that are not bisectors at all. · Re-derive both bisectors of x + 2y − 5 = 0 and 4x + 2y + 9 = 0. · Verify that the point (1/6, 0) lies on 6x + 6y − 1 = 0 and is equidistant from both lines."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Narrate the rule's verdict in a sentence - the classification mark lives in the reasoning, not the sign. · Clear the normalisers' lcm first; then the ± expansion is plain integer algebra."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: The worked example is four named theorems in sequence - each step consumes a licence, none is mere arithmetic.",
+      "Study 1. Topic Introduction — Angle Bisector Worked Example (the a₁a₂ + b₁b₂ Method at Full Speed)",
+      "Study 2. Theorem Mirror (as used in the example)",
+      "Study 3. Deep Conceptual — Reading the Example as a Chain of Licences",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Angle Bisector Worked Example (the a₁a₂ + b₁b₂ Method at Full Speed)",
+        "2. Theorem Mirror (as used in the example)",
+        "3. Deep Conceptual — Reading the Example as a Chain of Licences",
+        "4. Deep Conceptual — Why the Verdict (−8 < 0) Was Predictable"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "(…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "R…",
+        "Ve…",
+        "Cla…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "The worked example is the rule canonical made concrete: standardise the constants, clear the normalisers' lcm (√5 versus 2√5 puts the factor 2 in), expand the ± pair into 6x + 6y − 1 = 0 and 2x − 2y + 19 = 0, label them by the −8 dot-product verdict, and close with two independent checks — perpendicular slopes and equidistance at a bisector point. Every step consumes a named theorem; the example is the licence chain, not the arithmetic."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Find the equations of the bisectors of the angles between x + 2y − 5 = 0 and 4x + 2y + 9 = 0, and label the acute one.** — **Standardise:** L₁ ⟹ −x − 2y + 5 = 0 (c = 5 > 0); L₂ already has c = 9 > 0. **Normalisers:** √5 and √(16+4) = √20 = 2√5. **Bisector skeleton:** (−x−2y+5)/√5 = ±(4x+2y+9)/(2√5) ⟹ multiply by 2√5: **2(−x−2y+5) = ±(4x+2y+9)**. **(+):** −2x−4y+10 = 4x+2y+9 ⟹ 6x+6y−1 = 0. **(−):** −2x−4y+10 = −4x−2y−9 ⟹ 2x−2y+19 = 0. **Rule:** a₁a₂+b₁b₂ = −8 < 0 ⟹ (+) = 6x+6y−1 = 0 is **acute**. **Check:** slopes −1 and +1 ⟹ perpendicular ✓. **Deep point:** the lcm multiplication (by 2√5) is where the example's difficulty lives — every coefficient in the final answers is integer precisely because it was done; expanding with the raw fractions invites both arithmetic errors and dropped factors.",
+      "**NEB-style (5m): Verify that the point (1/6, 0) lies on the acute bisector 6x + 6y − 1 = 0 and is equidistant from the two lines.** — **On the bisector:** 6(1/6) + 0 − 1 = 0 ✓. **Distance to L₁ (x+2y−5=0):** |1/6 + 0 − 5|/√5 = |−29/6|/√5 = 29/(6√5). **Distance to L₂ (4x+2y+9=0):** |4/6 + 0 + 9|/√20 = |29/3 + 9|... compute: 4(1/6) = 2/3; 2/3 + 9 = 29/3 ⟹ (29/3)/(2√5) = 29/(6√5) ✓ — **equal distances**, as the bisector definition demands. **Deep point:** the definition check is the strongest verification — perpendicularity could hold for other perpendicular pairs, but equidistance is the *defining* property; a point on the line with equal distances certifies the bisector from first principles.",
+      "**NEB-style (5m): Without computing the bisectors, determine which of the (+)/(−) bisectors of x + 2y − 5 = 0 and 4x + 2y + 9 = 0 is acute, and justify.** — **Standardise:** L₁ ⟹ −x−2y+5 = 0 (a₁ = −1, b₁ = −2); L₂: a₂ = 4, b₂ = 2. **Dot product:** a₁a₂ + b₁b₂ = −4 − 4 = **−8 < 0**. **Verdict:** under the constants-positive convention, the (+) bisector — the same-signed-distance equation — is the **acute** one. **Geometric reading:** the normals (−1, −2) and (4, 2) have opposing senses (negative dot product), so the wedge where a point lies on the same side of both lines is the narrow one. **Deep point:** the classification is one multiplication and one comparison — the full bisector equations are not needed for the verdict; the rule exists precisely to make this label cheap.",
+      "**NEB-style (6m): The bisectors of two lines are 6x + 6y − 1 = 0 and 2x − 2y + 19 = 0. Find the angle between the bisectors and comment on what it verifies.** — **Slopes:** m₁ = −1, m₂ = 1. **Angle:** tan θ = |(m₂ − m₁)/(1 + m₁m₂)| = |2/(1 − 1)| = 2/0 ⟹ θ = **90°**. **Comment:** the bisectors of any pair of intersecting lines are perpendicular — this is not a special property of these lines but an identity (the normalised coefficients' cross terms cancel in the dot product). **Consistency:** the original lines' angle is bisected into two equal halves by each bisector, and the bisectors' own right angle is the envelope of that bisection. **Deep point:** when a problem *gives* you the bisectors, the perpendicularity check is the fastest sanity test — a non-right-angle pair cannot be the bisectors of any two lines, so the check can falsify an answer in one line of arithmetic.",
+      "***The factor 2*** - sqrt20 = 2sqrt5: the unequal normalisers put a 2 into the bisector equation; dropping it produces lines that are not bisectors at all."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Pipeline: standardise (c > 0), normalise (divide by sqrt(a^2+b^2)), rule (a1a2 + b1b2), both bisectors, perpendicularity check. Unequal normalisers: multiply through by the lcm before expanding - the factor 2 from sqrt20…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "2(−x − 2y + 5) = ±(4x + 2y + 9)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(+): 6x + 6y − 1 = 0 (acute); (−): 2x − 2y + 19 = 0 (obtuse)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The worked example is four named theorems in sequence - each step consumes a licence, none is mere arithmetic.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Both bisector equations come from taking the + sign. ✅ The two bisectors come from the ± pair; the origin-side one is selected by making c₁, c₂ the same sign first."
+        ],
+        [
+          "❌ Angle bisectors bisect the 180° angle between the lines. ✅ They bisect the two angles formed",
+          "internal and external — which are supplementary."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "2(−x − 2y + 5) = ±(4x + 2y + 9)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(+): 6x + 6y − 1 = 0 (acute); (−): 2x − 2y + 19 = 0 (obtuse)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Clear the normalisers' lcm first; then the ± expansion is plain integer algebra.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The bisectors of angles between two lines pass through:",
+          "B",
+          "Angle bisectors meet where the lines meet."
+        ],
+        [
+          "Q2",
+          "Bisector selection rule (same-sign method) uses:",
+          "B",
+          "Align constants' signs, then the + branch bisects the angle containing the origin."
+        ],
+        [
+          "Q3",
+          "A point on an angle bisector is:",
+          "A",
+          "Defining property of angle bisectors."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "1. Topic Introduction — Angle Bisector Worked Example (the a₁a₂ + b₁b₂ Method at Full Speed)",
+        "2. Theorem Mirror (as used in the example)",
+        "3. Deep Conceptual — Reading the Example as a Chain of Licences",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Pipeline: standardise (c > 0), normalise (divide by sqrt(a^2+b^2)), rule (a1a2 + b1b2), both bisectors, perpendicularity check. Unequal normalisers: multiply through by the lcm before expanding - the factor 2 from sqrt20 = 2sqrt5 is the classic drop. Verify twice: slopes product -1, and equidistance at a bisector point. Negative dot product under the convention means the same-side (+) wedge is the acute one.",
+        "2(−x − 2y + 5) = ±(4x + 2y + 9)",
+        "(+): 6x + 6y − 1 = 0 (acute); (−): 2x − 2y + 19 = 0 (obtuse)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The worked example is the rule canonical made concrete: standardise the constants, clear the normalisers' lcm (√5 versus 2√5 puts the factor 2 in), expand the ± pair into 6x + 6y − 1 = 0 and 2x − 2y + 19 = 0, label them by the −8 dot-product verdict, and close with two independent checks — perpendicular slopes and equidistance at a bisector point. Every step consumes a named theorem; the example is the licence chain, not the arithmetic.",
+          "The worked example is four named theorems in sequence - each step consumes a licence, none is mere arithmetic.",
+          "Pipeline: standardise (c > 0), normalise (divide by sqrt(a^2+b^2)), rule (a1a2 + b1b2), both bisectors, perpendicularity check. Unequal normalisers: multiply through by the lcm before expanding - the factor 2 from sqrt20 = 2sqrt5 is the classic drop. Verify twice: slopes product -1, and equidistance at a bisector point. Negative dot product under the convention means the same-side (+) wedge is the acute one."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Angle Bisector Worked Example (the a₁a₂ + b₁b₂ Method at Full Speed)",
+          "2. Theorem Mirror (as used in the example)",
+          "3. Deep Conceptual — Reading the Example as a Chain of Licences",
+          "4. Deep Conceptual — Why the Verdict (−8 < 0) Was Predictable",
+          "Two independent checks - perpendicularity and equidistance - close every bisector computation."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "2(−x − 2y + 5) = ±(4x + 2y + 9)",
+          "(+): 6x + 6y − 1 = 0 (acute); (−): 2x − 2y + 19 = 0 (obtuse)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The factor 2*** - sqrt20 = 2sqrt5: the unequal normalisers put a 2 into the bisector equation; dropping it produces lines that are not bisectors at all."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Both bisector equations come from taking the + sign. ✅ The two bisectors come from the ± pair; the origin-side one is selected by making c₁, c₂ the same sign first.",
+          "❌ Angle bisectors bisect the 180° angle between the lines. ✅ They bisect the two angles formed — internal and external — which are supplementary."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Clear the normalisers' lcm first; then the ± expansion is plain integer algebra.",
+          "Narrate the rule's verdict in a sentence - the classification mark lives in the reasoning, not the sign."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): Find the equations of the bisectors of the angles between x + 2y − 5 = 0 and 4x + 2y + 9 = 0, and label the acute one.** — **Standardise:** L₁ ⟹ −x − 2y + 5 = 0 (c = 5 > 0); L₂ already has c = 9 > 0. **Normalisers:** √5 and √(16+4) = √20 = 2√5. **Bisector skeleton:** (−x−2y+5)/√5 = ±(4x+2y+9)/(2√5) ⟹ multiply by 2√5: **2(−x−2y+5) = ±(4x+2y+9)**. **(+):** −2x−4y+10 = 4x+2y+9 ⟹ 6x+6y−1 = 0. **(−):** −2x−4y+10 = −4x−2y−9 ⟹ 2x−2y+19 = 0. **Rule:** a₁a₂+b₁b₂ = −8 < 0 ⟹ (+) = 6x+6y−1 = 0 is **acute**. **Check:** slopes −1 and +1 ⟹ perpendicular ✓. **Deep point:** the lcm multiplication (by 2√5) is where the example's difficulty lives — every coefficient in the final answers is integer precisely because it was done; expanding with the raw fractions invites both arithmetic errors and dropped factors.",
+          "**NEB-style (5m): Verify that the point (1/6, 0) lies on the acute bisector 6x + 6y − 1 = 0 and is equidistant from the two lines.** — **On the bisector:** 6(1/6) + 0 − 1 = 0 ✓. **Distance to L₁ (x+2y−5=0):** |1/6 + 0 − 5|/√5 = |−29/6|/√5 = 29/(6√5). **Distance to L₂ (4x+2y+9=0):** |4/6 + 0 + 9|/√20 = |29/3 + 9|... compute: 4(1/6) = 2/3; 2/3 + 9 = 29/3 ⟹ (29/3)/(2√5) = 29/(6√5) ✓ — **equal distances**, as the bisector definition demands. **Deep point:** the definition check is the strongest verification — perpendicularity could hold for other perpendicular pairs, but equidistance is the *defining* property; a point on the line with equal distances certifies the bisector from first principles."
+        ]
+      }
+    ]
+  }
 }

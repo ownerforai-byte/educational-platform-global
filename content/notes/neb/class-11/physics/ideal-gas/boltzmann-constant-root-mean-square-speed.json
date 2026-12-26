@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "ideal-gas",
@@ -274,6 +274,376 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Boltzmann constant, root mean square speed\" is a quantitative concept topic. It builds on: Derivation of pressure exerted by gas; Average translational kinetic energy of gas molecule. It prepares the learner for: Heat capacities of gases and solids. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The rms speed is the speed of a molecule carrying the average kinetic energy.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Derivation of pressure exerted by gas and Average translational kinetic energy of gas molecule before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The rms speed is the speed of a molecule carrying the average kinetic energy."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Boltzmann constant k_B = R/N_A = 1.38 × 10⁻²³ J/K — the gas constant per MOLECULE; it converts kelvin into joules of molecular energy via ⟨KE⟩ = (3/2)k_BT. · The rms speed is the speed of a molecule carrying the average kinetic energy."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- k_B = R/N_A = 1.38×10⁻²³ J/K\n- v_rms = √(3k_BT/m) = √(3RT/M) = √(3P/ρ)\n- v_p : v̄ : v_rms = √2 : √(8/π) : √3 · Boltzmann Constant as Bridge: $k_B = R/N_A = 1.38 \\times 10^{-23}$ J/K connects microscopic ($k_B$) and macroscopic ($R$) thermodynamics. It relates energy per degree of freedom ($\\frac{1}{2}k_B T$) to temperature. · Speed Hierarchy: For the Maxwell-Boltzmann distribution: $v_p = \\sqrt{2RT/M}$, $\\bar{v} = \\sqrt{8RT/\\pi M}$, $v_{rms} = \\sqrt{3RT/M}$. The order is always $v_p < \\bar{v} < v_{rms}$ with ratios $\\sqrt{2} : \\sqrt{8/\\pi} : \\sqrt{3} \\approx 1.414 : 1.596 : 1.732$. · Heat Capacity and DOF: $C_V = \\frac{f}{2}R$, $C_P = C_V + R = \\frac{f+2}{2}R$, where $f$ is active degrees of freedom. Monatomic: $f=3$ (translational only). Diatomic: $f=5$ (3 trans + 2 rot) at room temp. Vibrational modes activate at high temperatures."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Speed of a Molecule → 2. Fundamental Concepts (NEB 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Boltzmann Constant as Bridge: $k_B = R/N_A = 1.38 \\times 10^{-23}$ J/K connects microscopic ($k_B$) and macroscopic ($R$) thermodynamics. It relates energy per degree of freedom ($\\frac{1}{2}k_B T$) to temperature. · Speed Hierarchy: For the Maxwell-Boltzmann distribution: $v_p = \\sqrt{2RT/M}$, $\\bar{v} = \\sqrt{8RT/\\pi M}$, $v_{rms} = \\sqrt{3RT/M}$. The order is always $v_p < \\bar{v} < v_{rms}$ with ratios $\\sqrt{2} : \\sqrt{8/\\pi} : \\sqrt{3} \\approx 1.414 : 1.596 : 1.732$. · Heat Capacity and DOF: $C_V = \\frac{f}{2}R$, $C_P = C_V + R = \\frac{f+2}{2}R$, where $f$ is active degrees of freedom. Monatomic: $f=3$ (translational only). Diatomic: $f=5$ (3 trans + 2 rot) at room temp. Vibrational modes activate at high temperatures."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2022 & 2024 — O₂ at 27 °C: √(3×8.31×300/0.032) = 483.5 m/s. · Why do light gases escape planets but heavy ones do not?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The identical 3m numerical appeared in 2022 and 2024 — a near-certain repeat. · \"√(3RT/M) with M in kg/mol; T in kelvin.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Average translational kinetic energy of gas molecule",
+      "Read the core definition: The rms speed is the speed of a molecule carrying the average kinetic energy.",
+      "Study 1. Topic Introduction — The Speed of a Molecule",
+      "Study 2. Fundamental Concepts (NEB 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Speed of a Molecule",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**H…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **Boltzmann constant** $k_B = R/N_A = 1.38\\times10^{-23}$ J/K is the gas constant per molecule — the exchange rate between temperature and molecular energy. Molecular speeds come in three averages from the Maxwell–Boltzmann distribution: **most probable** $\\sqrt{2k_BT/m}$, **average** $\\sqrt{8k_BT/\\pi m}$, and **rms** $\\sqrt{3k_BT/m} = \\sqrt{3RT/M}$ — in ratio 1.414 : 1.596 : 1.732. The rms speed of oxygen at 27 °C is $\\sqrt{3 \\times 8.31 \\times 300/0.032} = 483.5$ m/s (NEB 2022 and 2024, 3m each). Since $v_{rms} \\propto \\sqrt{T/M}$, doubling the speed needs four times the temperature, and light gases like hydrogen (1.9 km/s) flirt with planetary escape."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 87,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 14,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 14,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Kinetic-molecular model of an ideal gas",
+      "Derivation of pressure exerted by gas",
+      "Average translational kinetic energy of gas molecule"
+    ],
+    "leadsTo": [
+      "Heat capacities of gases and solids"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the rms speed of nitrogen (M = 28 g/mol) at 27 °C.** — √(3×8.31×300/0.028) = 517 m/s.",
+      "***NEB 2022 & 2024*** — O₂ at 27 °C: √(3×8.31×300/0.032) = 483.5 m/s.",
+      "Explain: Boltzmann constant k_B = R/N_A = 1.38 × 10⁻²³ J/K — the gas constant per MOLECULE; it converts kelvin into joules of molecular energy via ⟨KE⟩ = (3/2)k_BT."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Boltzmann constant, root mean square speed\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Boltzmann constant, root mean square speed — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Boltzmann constant k_B = R/N_A = 1.38 × 10⁻²³ J/K — the gas constant per MOLECULE; it converts kelvin into joules of molecular energy via ⟨KE⟩ = (3/2)k_BT.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- k_B = R/N_A = 1.38×10⁻²³ J/K\n- v_rms = √(3k_BT/m) = √(3RT/M) = √(3P/ρ)\n- v_p : v̄ : v_rms = √2 : √(8/π) : √3",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The rms speed is the speed of a molecule carrying the average kinetic energy.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "M in kg/mol",
+          "32 g/mol must enter as 0.032 — the classic unit slip."
+        ],
+        [
+          "Three speeds, one order",
+          "v_p < v̄ < v_rms (√2 — √8/π — √3)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- k_B = R/N_A = 1.38×10⁻²³ J/K\n- v_rms = √(3k_BT/m) = √(3RT/M) = √(3P/ρ)\n- v_p : v̄ : v_rms = √2 : √(8/π) : √3",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Boltzmann Constant as Bridge: $k_B = R/N_A = 1.38 \\times 10^{-23}$ J/K connects microscopic ($k_B$) and macroscopic ($R$) thermodynamics. It relates energy per degree of freedom ($\\frac{1}{2}k_B T$) to temperature.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Speed Hierarchy: For the Maxwell-Boltzmann distribution: $v_p = \\sqrt{2RT/M}$, $\\bar{v} = \\sqrt{8RT/\\pi M}$, $v_{rms} = \\sqrt{3RT/M}$. The order is always $v_p < \\bar{v} < v_{rms}$ with ratios $\\sqrt{2} : \\sqrt{8/\\pi} :…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Heat Capacity and DOF: $C_V = \\frac{f}{2}R$, $C_P = C_V + R = \\frac{f+2}{2}R$, where $f$ is active degrees of freedom. Monatomic: $f=3$ (translational only). Diatomic: $f=5$ (3 trans + 2 rot) at room temp. Vibrational mo…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"√(3RT/M) with M in kg/mol; T in kelvin.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The Boltzmann constant equals:",
+          "B",
+          "R per molecule."
+        ],
+        [
+          "Q2",
+          "NEB 2024: v_rms of O₂ at 27 °C ≈",
+          "B",
+          "√(3×8.31×300/0.032)."
+        ],
+        [
+          "Q3",
+          "Which speed is largest?",
+          "C",
+          "√3 > √(8/π) > √2."
+        ],
+        [
+          "Q4",
+          "v_rms ∝",
+          "B",
+          "Square-root dependence."
+        ],
+        [
+          "Q5",
+          "To double v_rms, temperature must:",
+          "B",
+          "v ∝ √T."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Boltzmann constant, root mean square speed — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Boltzmann constant, root mean square speed Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Average translational kinetic energy of gas molecule",
+        "Boltzmann constant, root mean square speed",
+        "1. Topic Introduction — The Speed of a Molecule",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Boltzmann constant, root mean square speed — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Boltzmann constant, root mean square speed labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Boltzmann constant k_B = R/N_A = 1.38 × 10⁻²³ J/K — the gas constant per MOLECULE; it converts kelvin into joules of molecular energy via ⟨KE⟩ = (3/2)k_BT.",
+        "- k_B = R/N_A = 1.38×10⁻²³ J/K\n- v_rms = √(3k_BT/m) = √(3RT/M) = √(3P/ρ)\n- v_p : v̄ : v_rms = √2 : √(8/π) : √3"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Boltzmann constant, root mean square speed",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **Boltzmann constant** $k_B = R/N_A = 1.38\\times10^{-23}$ J/K is the gas constant per molecule — the exchange rate between temperature and molecular energy. Molecular speeds come in three averages from the Maxwell–Boltzmann distribution: **most probable** $\\sqrt{2k_BT/m}$, **average** $\\sqrt{8k_BT/\\pi m}$, and **rms** $\\sqrt{3k_BT/m} = \\sqrt{3RT/M}$ — in ratio 1.414 : 1.596 : 1.732. The rms speed of oxygen at 27 °C is $\\sqrt{3 \\times 8.31 \\times 300/0.032} = 483.5$ m/s (NEB 2022 and 2024, 3m each). Since $v_{rms} \\propto \\sqrt{T/M}$, doubling the speed needs four times the temperature, and light gases like hydrogen (1.9 km/s) flirt with planetary escape.",
+          "**The rms speed is the speed of a molecule carrying the average kinetic energy.**",
+          "Boltzmann constant k_B = R/N_A = 1.38 × 10⁻²³ J/K — the gas constant per MOLECULE; it converts kelvin into joules of molecular energy via ⟨KE⟩ = (3/2)k_BT."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Speed of a Molecule",
+          "2. Fundamental Concepts (NEB 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The rms speed of gas molecules is proportional to the square root of the absolute temperature.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- k_B = R/N_A = 1.38×10⁻²³ J/K\n- v_rms = √(3k_BT/m) = √(3RT/M) = √(3P/ρ)\n- v_p : v̄ : v_rms = √2 : √(8/π) : √3",
+          "**Boltzmann Constant as Bridge:** $k_B = R/N_A = 1.38 \\times 10^{-23}$ J/K connects microscopic ($k_B$) and macroscopic ($R$) thermodynamics. It relates energy per degree of freedom ($\\frac{1}{2}k_B T$) to temperature.",
+          "**Speed Hierarchy:** For the Maxwell-Boltzmann distribution: $v_p = \\sqrt{2RT/M}$, $\\bar{v} = \\sqrt{8RT/\\pi M}$, $v_{rms} = \\sqrt{3RT/M}$. The order is always $v_p < \\bar{v} < v_{rms}$ with ratios $\\sqrt{2} : \\sqrt{8/\\pi} : \\sqrt{3} \\approx 1.414 : 1.596 : 1.732$.",
+          "**Heat Capacity and DOF:** $C_V = \\frac{f}{2}R$, $C_P = C_V + R = \\frac{f+2}{2}R$, where $f$ is active degrees of freedom. Monatomic: $f=3$ (translational only). Diatomic: $f=5$ (3 trans + 2 rot) at room temp. Vibrational modes activate at high temperatures."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2022 & 2024*** — O₂ at 27 °C: √(3×8.31×300/0.032) = 483.5 m/s."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**M in kg/mol:** 32 g/mol must enter as 0.032 — the classic unit slip.",
+          "**Three speeds, one order:** v_p < v̄ < v_rms (√2 : √8/π : √3)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"√(3RT/M) with M in kg/mol; T in kelvin.\"",
+          "The identical 3m numerical appeared in 2022 and 2024 — a near-certain repeat."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): Find the rms speed of nitrogen (M = 28 g/mol) at 27 °C.** — √(3×8.31×300/0.028) = 517 m/s."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The Boltzmann constant equals:",
     "saq": "5-mark SAQ: The **Boltzmann constant** $k_B = R/N_A = 1.38\\times10^{-23}$ J/K is the gas constant per molecule — the exchange rate between temperature and molecular energy. Molecular speeds come in three averages from the Maxwell–Boltzmann distribution: **most probable** $\\sqrt{2k_BT/m}$, **average** $\\sqrt{8k_BT/\\pi m}$, and **rms** $\\sqrt{3k_BT/m} = \\sqrt{3RT/M}$ — in ratio 1.414 : 1.596 : 1.732. The rms speed of oxygen at 27 °C is $\\sqrt{3 \\times 8.31 \\times 300/0.032} = 483.5$ m/s (NEB 2022 and 2024, 3m each). Since $v_{rms} \\propto \\sqrt{T/M}$, doubling the speed needs four times the temperature, and light gases like hydrogen (1.9 km/s) flirt with planetary escape. Use - k_B = R/N_A = 1.38×10⁻²³ J/K\n- v_rms = √(3k_BT/m) = √(3RT/M) = √(3P/ρ)\n- v_p : v̄ : v_rms = √2 : √(8/π) : √3. Write five distinct 1-mark elements.",
@@ -291,6 +661,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/ideal-gas/06-boltzmann-constant-root-mean-square-speed.json"
     ]

@@ -556,74 +556,442 @@
     "Do not add an unsupported count."
   ],
   "mindmap": {
-    "centralConcept": "Scope of biology — breadth of scale and depth of specialisation",
+    "centralConcept": "Scope and Fields of Biology",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: the scale ladder",
-        "subtopics": [
-          {
-            "name": "Sub-cellular to organism",
-            "points": [
-              "Molecular biology and biochemistry sit at the smallest scale",
-              "Cell biology, histology and anatomy build upward in organisation",
-              "Physiology and developmental biology explain function and formation of the whole organism"
-            ]
-          },
-          {
-            "name": "Population to biosphere",
-            "points": [
-              "Genetics and evolution explain variation and change across generations",
-              "Ecology spans organism, population, community, ecosystem and biosphere",
-              "Conservation biology applies ecological theory to preventing loss"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Biology is the scientific study of living organisms, from molecules (DNA, proteins) to the entire biosphere. It encompasses branches such as Botany, Zoology, Microbiology, Genetics, Ecology, Physiology, Anatomy, Taxonomy, and Biotechnology. Living things share seven characteristics: cellular organisation, metabolism, homeostasis, growth, reproduction, response to stimuli, and evolution. Biology uses the scientific method (observation, hypothesis, experiment, conclusion) to build testable knowledge about life.",
+          "Definition of biology — the science of life: study of living organisms' structure, function, origin, evolution and interactions; biology's scope runs from molecules (biochemistry) to biosphere (ecology) — nine levels of organisation. Example: the same question — 'how does this organism get energy?' — can be answered at the molecular level (ATP synthase) or the ecosystem level (food web).",
+          "9-level scope — molecules → organelles → cells → tissues → organs → organ systems → organisms → populations → communities → ecosystems/biosphere; each level has its own emergent properties. Example: a heart (organ) pumps blood; no single cardiomyocyte (cell) can — organisation creates function that parts lack.",
+          "7 characteristics of life — organisation, metabolism (energy use), growth, reproduction, response to stimuli, homeostasis and adaptation/evolution; all seven together define life. Example: viruses fail reproduction-without-host and metabolism entirely, which is why they sit outside the definition — the boundary case that proves the rule.",
+          "Characteristics of life: cellular organisation, metabolism, homeostasis, growth, reproduction, response to stimuli and evolution — the virus fails most of these, which is why it sits at life's boundary."
         ]
       },
       {
-        "topic": "Level 2 — Core: classical vs modern scope",
-        "subtopics": [
-          {
-            "name": "Classical fields",
-            "points": [
-              "Taxonomy, morphology, anatomy, embryology, palaeontology — largely descriptive origins",
-              "Systematics organises diversity into a predictive phylogenetic framework",
-              "Economic botany and zoology catalogued useful species"
-            ]
-          },
-          {
-            "name": "Modern fields",
-            "points": [
-              "Molecular biology, genomics, proteomics, metabolomics",
-              "Immunology, neurobiology, stem cell biology, synthetic biology",
-              "Bioinformatics and computational biology as the analysis layer over all of the above"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "What biology studies",
+          "Why it matters",
+          "Biology is the scientific study of living organisms.",
+          "Life spans from molecules to the biosphere (9 organisational levels)."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: where the frontier is",
-        "subtopics": [
-          {
-            "name": "Engineering life",
-            "points": [
-              "CRISPR-Cas9 made targeted genome editing routine and cheap",
-              "Synthetic biology designs circuits and organisms rather than only studying them",
-              "mRNA platform technology compressed vaccine development from years to months"
-            ]
-          },
-          {
-            "name": "Scope limits",
-            "points": [
-              "Biology cannot yet predict phenotype from genotype in most complex traits",
-              "Ecosystem-level prediction remains weak because interactions are nonlinear",
-              "Ethical and regulatory scope always trails technical scope"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Biology = Bios (life) + Logos (study) = the study of living organisms",
+          "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere",
+          "Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Botany: Oryza sativa (rice) — a monocot, angiosperm, Poaceae.",
+          "Zoology: Rana tigrina (tiger frog) — an amphibian, Chordata, Anura.",
+          "Microbiology: Escherichia coli — a Gram-negative, prokaryotic bacterium.",
+          "Genetics: Mendel's pea experiments — the foundation of modern genetics."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Biology is NOT the same as medicine or agriculture; it is the foundational science, and medicine/agriculture are applied fields.",
+          "Botany studies plants (including algae and fungi in some systems); Zoology studies animals.",
+          "Microbiology includes bacteria, viruses, fungi, protists; it overlaps with botany and zoology.",
+          "Physiology = function; Anatomy = structure; they are complementary, not the same."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Biology = B-I-O (Basic, Investigative, Organic) = life study.",
+          "Scope: Molecule → Cell → Tissue → Organ → Organism → Population → Community → Ecosystem → Biosphere.",
+          "Characteristics: C-M-H-G-R-R-E (Cellular, Metabolism, Homeostasis, Growth, Reproduction, Response, Evolution).",
+          "Define biology and state its scope (9 levels).",
+          "List 8 branches of biology with one focus each."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Define biology and state its scope.",
+          "List 8 branches of biology with one focus each."
         ]
       }
     ]
   },
   "numericals": [
     "Classification drill: place ten organisms into their biological fields of study."
+  ],
+  "diagrams": [
+    {
+      "title": "Scope and Fields of Biology — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scope and Fields of Biology Introduction to Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Introduction to Biology",
+        "Scope and Fields of Biology",
+        "What biology studies",
+        "Why it matters",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scope and Fields of Biology — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scope and Fields of Biology labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Characteristics of life: cellular organisation, metabolism, homeostasis, growth, reproduction, response to stimuli and evolution — the virus fails most of these, which is why it sits at life's boundary.",
+        "Biology = Bios (life) + Logos (study) = the study of living organisms",
+        "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "introduction-to-biology",
+    "syllabusIndex": 46,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Relation of biology with other sciences"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Introduction to Biology",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 46,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Introduction to Biology), \"Scope and Fields of Biology\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Relation of biology with other sciences. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Definition of biology — the science of life: study of living organisms' structure, function, origin, evolution and interactions; biology's scope runs from molecules (biochemistry) to biosphere (ecology) — nine levels of organisation. Example: the same question — 'how does this organism get energy?' — can be answered at the molecular level (ATP synthase) or the ecosystem level (food web).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Introduction to Biology."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition of biology — the science of life: study of living organisms' structure, function, origin, evolution and interactions; biology's scope runs from molecules (biochemistry) to biosphere (ecology) — nine levels of organisation. Example: the same question — 'how does this organism get energy?' — can be answered at the molecular level (ATP synthase) or the ecosystem level (food web)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Characteristics of life: cellular organisation, metabolism, homeostasis, growth, reproduction, response to stimuli and evolution — the virus fails most of these, which is why it sits at life's boundary. · Definition of biology — the science of life: study of living organisms' structure, function, origin, evolution and interactions; biology's scope runs from molecules (biochemistry) to biosphere (ecology) — nine levels of organisation. Example: the same question — 'how does this organism get energy?' — can be answered at the molecular level (ATP synthase) or the ecosystem level (food web). · 9-level scope — molecules → organelles → cells → tissues → organs → organ systems → organisms → populations → communities → ecosystems/biosphere; each level has its own emergent properties. Example: a heart (organ) pumps blood; no single cardiomyocyte (cell) can — organisation creates function that parts lack. · 7 characteristics of life — organisation, metabolism (energy use), growth, reproduction, response to stimuli, homeostasis and adaptation/evolution; all seven together define life. Example: viruses fail reproduction-without-host and metabolism entirely, which is why they sit outside the definition — the boundary case that proves the rule."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Biology = Bios (life) + Logos (study) = the study of living organisms · Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere · Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "What biology studies → Why it matters"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Stay inside this class 11 topic. · Do not add an unsupported count."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Botany: Oryza sativa (rice) — a monocot, angiosperm, Poaceae. · Zoology: Rana tigrina (tiger frog) — an amphibian, Chordata, Anura. · Microbiology: Escherichia coli — a Gram-negative, prokaryotic bacterium."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Define biology and state its scope (9 levels). · List 8 branches of biology with one focus each. · State the 7 characteristics of life."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Introduction to Biology",
+      "Read the core definition: Definition of biology — the science of life: study of living organisms' structure, function, origin, evolution and interactions; biology's s…",
+      "Study What biology studies",
+      "Study Why it matters",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "9-…"
+      ],
+      "mechanism": [
+        "What biology studies",
+        "Why it matters"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "Sc…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "D…"
+      ],
+      "applications": [
+        "…",
+        "Z…",
+        "Mi…",
+        "Gen…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "Mi…",
+        "Phy…"
+      ],
+      "workedPractice": [
+        "…",
+        "L…",
+        "St…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "L…",
+        "St…",
+        "Exp…"
+      ]
+    },
+    "summary": "Biology is the scientific study of living organisms, from molecules (DNA, proteins) to the entire biosphere. It encompasses branches such as Botany, Zoology, Microbiology, Genetics, Ecology, Physiology, Anatomy, Taxonomy, and Biotechnology. Living things share seven characteristics: cellular organisation, metabolism, homeostasis, growth, reproduction, response to stimuli, and evolution. Biology uses the scientific method (observation, hypothesis, experiment, conclusion) to build testable knowledge about life."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Define biology and state its scope.",
+      "List 8 branches of biology with one focus each.",
+      "State the characteristics of life (7).",
+      "Explain the scientific method (steps).",
+      "Differentiate botany from zoology (4 points)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Scope and Fields of Biology\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Scope and Fields of Biology — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Characteristics of life: cellular organisation, metabolism, homeostasis, growth, reproduction, response to stimuli and evolution — the virus fails most of these, which is why it sits at life's boundary.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Biology = Bios (life) + Logos (study) = the study of living organisms",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Definition of biology — the science of life: study of living organisms' structure, function, origin, evolution and interactions; biology's scope runs from molecules (biochemistry) to biosphere (ecology) — nine levels of…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "9-level scope — molecules → organelles → cells → tissues → organs → organ systems → organisms → populations → communities → ecosystems/biosphere; each level has its own emergent properties. Example: a heart (organ) pumps…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Biology is NOT the same as medicine or agriculture; it is the foundational science, and medicine/agriculture are applied fields."
+        ],
+        [
+          "Common error",
+          "Botany studies plants (including algae and fungi in some systems); Zoology studies animals."
+        ],
+        [
+          "Common error",
+          "Microbiology includes bacteria, viruses, fungi, protists; it overlaps with botany and zoology."
+        ],
+        [
+          "Common error",
+          "Physiology = function; Anatomy = structure; they are complementary, not the same."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Biology = Bios (life) + Logos (study) = the study of living organisms",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Scientific method: Observation → Question → Hypothesis → Experiment → Data → Conclusion",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Biology = B-I-O (Basic, Investigative, Organic) = life study.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Scope: Molecule → Cell → Tissue → Organ → Organism → Population → Community → Ecosystem → Biosphere.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Characteristics: C-M-H-G-R-R-E (Cellular, Metabolism, Homeostasis, Growth, Reproduction, Response, Evolution).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Biology is the study of:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The branch of biology that studies plants is:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Which of the following is NOT a characteristic of life?",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "The scientific method begins with:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Scope and Fields of Biology — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scope and Fields of Biology Introduction to Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Introduction to Biology",
+        "Scope and Fields of Biology",
+        "What biology studies",
+        "Why it matters",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scope and Fields of Biology — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scope and Fields of Biology labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Characteristics of life: cellular organisation, metabolism, homeostasis, growth, reproduction, response to stimuli and evolution — the virus fails most of these, which is why it sits at life's boundary.",
+        "Biology = Bios (life) + Logos (study) = the study of living organisms",
+        "Scope: molecule → cell → tissue → organ → organism → population → community → ecosystem → biosphere"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "solids",
@@ -209,6 +209,337 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Solids), \"Difference between metals, insulators and semiconductors using band theory\" is a classification & comparison topic. It builds on: Energy bands in solids (qualitative ideas). It prepares the learner for: Intrinsic and extrinsic semiconductors. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Opposite temperature signatures — semiconductor conductivity rises with T, metal's falls.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Energy bands in solids (qualitative ideas) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Opposite temperature signatures — semiconductor conductivity rises with T, metal's falls."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T. · Opposite temperature signatures — semiconductor conductivity rises with T, metal's falls."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Three Classes, One Diagram → 2. Fundamental Concepts (NEB 2023, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Cu, Ag metals; diamond insulator; Si, Ge semiconductors. · Why are semiconductors the materials of electronics rather than metals?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Mention the 0 K case — it shows conceptual depth. · \"Table: class | band picture | E_g | example | ρ.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Energy bands in solids (qualitative ideas)",
+      "Read the core definition: Opposite temperature signatures — semiconductor conductivity rises with T, metal's falls.",
+      "Study 1. Topic Introduction — Three Classes, One Diagram",
+      "Study 2. Fundamental Concepts (NEB 2023, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Three Classes, One Diagram",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Di…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Band theory sorts solids into three classes. **Metals** (Cu, Ag): overlapping or partly-filled bands — abundant free electrons, ρ ~ 10⁻⁸ Ω·m. **Insulators** (diamond, E_g ≈ 6 eV): full valence band, empty conduction band, gap > 3 eV — no carriers, ρ up to 10²⁰ Ω·m. **Semiconductors** (Si 1.1 eV, Ge 0.7 eV): narrow gap — thermal energy creates electron–hole pairs, giving moderate conductivity that *rises* with temperature, while a metal's *falls* (NEB 2024, 2m). A full band carries no current (no empty states), which is why insulators block and semiconductors need excitation — NEB 2023 and 2024 both asked the full 5m differentiation."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Solids",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 89,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "solids",
+    "syllabusIndex": 89,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Energy bands in solids (qualitative ideas)"
+    ],
+    "leadsTo": [
+      "Intrinsic and extrinsic semiconductors"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**Reasoning (2m): Why does a pure semiconductor conduct better at 50 °C than at 0 °C?** — Higher temperature breaks more covalent bonds, creating more electron–hole pairs; carrier density rises, so conductivity rises (opposite to metals).",
+      "***Cu, Ag*** metals; ***diamond*** insulator; ***Si, Ge*** semiconductors.",
+      "Explain: Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Difference between metals, insulators and semiconductors using band theory\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Difference between metals, insulators and semiconductors using band theory — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Opposite temperature signatures — semiconductor conductivity rises with T, metal's falls.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Semiconductors are insulators at 0 K",
+          "all their carriers come from thermal excitation or doping."
+        ],
+        [
+          "A full band cannot conduct",
+          "no empty states to move into."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Table: class | band picture | E_g | example | ρ.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Silicon's band gap is about:",
+          "B",
+          "Small-gap semiconductor."
+        ],
+        [
+          "Q2",
+          "Phosphorus doping in silicon gives:",
+          "B",
+          "Pentavalent donor."
+        ],
+        [
+          "Q3",
+          "Which statement about Difference between metals, insulators and semiconductors using band theory is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Difference between metals, insulators and semiconductors using band theory — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Difference between metals, insulators and semiconductors using band theory Solids diagram",
+      "schematic": true,
+      "nodes": [
+        "Energy bands in solids (qualitative ideas)",
+        "Difference between metals, insulators and semiconductors using band theory",
+        "1. Topic Introduction — Three Classes, One Diagram",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Difference between metals, insulators and semiconductors using band theory — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Difference between metals, insulators and semiconductors using band theory labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T.",
+        "- ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Difference between metals, insulators and semiconductors using band theory",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Band theory sorts solids into three classes. **Metals** (Cu, Ag): overlapping or partly-filled bands — abundant free electrons, ρ ~ 10⁻⁸ Ω·m. **Insulators** (diamond, E_g ≈ 6 eV): full valence band, empty conduction band, gap > 3 eV — no carriers, ρ up to 10²⁰ Ω·m. **Semiconductors** (Si 1.1 eV, Ge 0.7 eV): narrow gap — thermal energy creates electron–hole pairs, giving moderate conductivity that *rises* with temperature, while a metal's *falls* (NEB 2024, 2m). A full band carries no current (no empty states), which is why insulators block and semiconductors need excitation — NEB 2023 and 2024 both asked the full 5m differentiation.",
+          "**Opposite temperature signatures** — semiconductor conductivity rises with T, metal's falls.",
+          "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Three Classes, One Diagram",
+          "2. Fundamental Concepts (NEB 2023, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Band structure — overlap, wide gap or narrow gap — decides whether a solid conducts.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Cu, Ag*** metals; ***diamond*** insulator; ***Si, Ge*** semiconductors."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Semiconductors are insulators at 0 K** — all their carriers come from thermal excitation or doping.",
+          "**A full band cannot conduct** — no empty states to move into."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Table: class | band picture | E_g | example | ρ.\"",
+          "Mention the 0 K case — it shows conceptual depth."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Reasoning (2m): Why does a pure semiconductor conduct better at 50 °C than at 0 °C?** — Higher temperature breaks more covalent bonds, creating more electron–hole pairs; carrier density rises, so conductivity rises (opposite to metals)."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Silicon's band gap is about:",
     "saq": "5-mark SAQ: Band theory sorts solids into three classes. **Metals** (Cu, Ag): overlapping or partly-filled bands — abundant free electrons, ρ ~ 10⁻⁸ Ω·m. **Insulators** (diamond, E_g ≈ 6 eV): full valence band, empty conduction band, gap > 3 eV — no carriers, ρ up to 10²⁰ Ω·m. **Semiconductors** (Si 1.1 eV, Ge 0.7 eV): narrow gap — thermal energy creates electron–hole pairs, giving moderate conductivity that *rises* with temperature, while a metal's *falls* (NEB 2024, 2m). A full band carries no current (no empty states), which is why insulators block and semiconductors need excitation — NEB 2023 and 2024 both asked the full 5m differentiation. Use - ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV. Write five distinct 1-mark elements.",
@@ -226,6 +557,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/solids/02-difference-between-metals-insulators-and-semiconductors-using-band-theory.json"
     ]

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "states-of-matter",
@@ -326,6 +326,355 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Gaseous state: Kinetic theory of gas and its postulates\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion; Ideal gas and ideal gas equation; universal gas constant and its significance. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: States of Matter."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Five postulates: negligible molecular volume; random straight-line motion with collisions; negligible intermolecular forces; perfectly elastic collisions; average KE ∝ absolute T (same for all gases at a T). Pressure = wall-collision momentum transfer; PV = ⅓nMu²(rms). Speeds: u(mp) √(2RT/M) < u(av) √(8RT/πM) < u(rms) √(3RT/M), ratio 1 : 1.128 : 1.225. O₂ at 25 °C ≈ 480 m/s; u(rms) H₂ : O₂ = 4 : 1. · The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- PV = ⅓ nMu²(rms)\n- u(rms) = √(3RT/M); u(av) = √(8RT/πM); u(mp) = √(2RT/M)\n- KE per molecule = 3/2 kT; per mole = 3/2 RT\n- u(rms) ratio for two gases = √(M₂/M₁)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Why Gases Are the Simplest State → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Perfume across a room — no fan, yet the scent arrives: random molecular flight at hundreds of m/s plus countless collisions spreads it — diffusion as postulate 2 in action. · List the postulates of the kinetic molecular theory and explain how any two of them produce Boyle's law. · Compute u(rms) for N₂ at 300 K (R = 8.314, M = 0.028 kg/mol)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Number the postulates 1–5 and keep each to one sentence — examiners tick them individually. Adding the consequence line (explains gas laws; defines ideal gas) earns the synthesis mark. · Postulate mnemonic: \"Tiny, Random, Free, Elastic, KE–T\". Speed ladder: \"most probable < average < RMS\". Ratio u(rms) gases = √(M₂/M₁)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: States of Matter",
+      "Read the core definition: The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five id…",
+      "Study 1. Topic Introduction — Why Gases Are the Simplest State",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Why Gases Are the Simplest State",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "L…",
+        "Co…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "The kinetic molecular theory rebuilds a whole gas from five sentences: molecules are **tiny points** in vast empty space, flying **randomly** in straight lines, feeling **no forces** between collisions, bouncing **perfectly elastically**, and carrying **average kinetic energy proportional to absolute temperature** — the same for every gas. From these, pressure emerges as the drumbeat of wall collisions (PV = ⅓nMu²(rms)), temperature becomes a molecular speed dial, and Boyle's, Charles's and Dalton's laws stop being empirical rules and become theorems. The three speeds of the Maxwell distribution — most probable √(2RT/M), average √(8RT/πM), root-mean-square √(3RT/M) in the ratio 1 : 1.128 : 1.225 — set up Graham's law and every speed comparison: hydrogen's √(32/2) = 4× speed advantage over oxygen at the same temperature. The model's two idealisations (negligible volume, negligible forces) are precisely the assumptions real gases will break at high pressure and low temperature — the story of topic 46."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 107,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 107,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (4m): Write the postulates of the kinetic molecular theory of gases.** — The kinetic molecular theory describes a gas by five postulates: **(1)** A gas consists of a very large number of tiny particles (molecules) whose actual volume is negligible compared with the volume of the container — most of a gas is empty space. **(2)** The molecules are in continuous random motion, travelling in straight lines with high speeds and changing direction at every collision with one another or with the walls. **(3)** The forces of intermolecular attraction and repulsion are negligible — molecules move independently except at the instant of collision. **(4)** All collisions — molecule–molecule and molecule–wall — are perfectly elastic, so the total kinetic energy of the gas remains constant at a fixed temperature. **(5)** The average kinetic energy of the molecules is directly proportional to the absolute temperature (KE = 3/2 kT) and is the same for all gases at the same temperature, regardless of molar mass. **Consequence:** pressure is the cumulative momentum transfer of wall collisions, and from these assumptions Boyle's law, Charles's law and Dalton's law of partial pressures all follow; a gas obeying them exactly is an ideal gas.",
+      "**NEB-style (2m): Calculate the ratio of the root mean square speeds of hydrogen and oxygen molecules at the same temperature.** — From the kinetic gas equation, u(rms) = √(3RT/M), so at the same temperature u(rms) ∝ 1/√M. For H₂ (M = 2) and O₂ (M = 32): ratio = √(32/2) = √16 = **4 : 1**. Hydrogen molecules move four times faster than oxygen molecules at the same temperature — which is also why hydrogen effuses four times faster (Graham's law).",
+      "**NEB-style (2m): Explain why a gas exerts pressure on the walls of its container according to the kinetic theory.** — Gas molecules move randomly at high speeds and collide with the walls (postulate 2). Each collision transfers momentum 2mv to the wall (the molecule reverses its momentum component). Billions of such collisions per second per square centimetre produce a steady average force per unit area — the **pressure**. At constant temperature the molecular speeds are constant, so pressure rises only when collisions become more frequent (smaller volume) or harder (higher temperature) — the microscopic origin of Boyle's and Charles's laws.",
+      "***Perfume across a room*** — no fan, yet the scent arrives: random molecular flight at hundreds of m/s plus countless collisions spreads it — diffusion as postulate 2 in action.",
+      "Explain: Five postulates: negligible molecular volume; random straight-line motion with collisions; negligible intermolecular forces; perfectly elastic collisions; average KE ∝ absolute T (same for all gases at a T). Pressure = wall-collision momentum transfer; PV = ⅓nMu²(rms). Speeds: u(mp) √(2RT/M) < u(av) √(8RT/πM) < u(rms) √(3RT/M), ratio 1 : 1.128 : 1.225. O₂ at 25 °C ≈ 480 m/s; u(rms) H₂ : O₂ = 4 : 1."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gaseous state: Kinetic theory of gas and its postulates\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Five postulates: negligible molecular volume; random straight-line motion with collisions; negligible intermolecular forces; perfectly elastic collisions; average KE ∝ absolute T (same for all gases at a T). Pressure = w…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- PV = ⅓ nMu²(rms)\n- u(rms) = √(3RT/M); u(av) = √(8RT/πM); u(mp) = √(2RT/M)\n- KE per molecule = 3/2 kT; per mole = 3/2 RT\n- u(rms) ratio for two gases = √(M₂/M₁)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "\"Elastic\" collisions conserve energy",
+          "they do not stop motion —  a common answer loses marks by saying molecules \"come to rest\" after collisions."
+        ],
+        [
+          "Speeds are a distribution, not a single value",
+          "u(mp), u(av), u(rms) describe one Maxwell–Boltzmann population; quoting one formula for \"the speed\" is imprecise."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- PV = ⅓ nMu²(rms)\n- u(rms) = √(3RT/M); u(av) = √(8RT/πM); u(mp) = √(2RT/M)\n- KE per molecule = 3/2 kT; per mole = 3/2 RT\n- u(rms) ratio for two gases = √(M₂/M₁)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Postulate mnemonic: \"Tiny, Random, Free, Elastic, KE–T\". Speed ladder: \"most probable < average < RMS\". Ratio u(rms) gases = √(M₂/M₁).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "According to kinetic theory, the average kinetic energy of gas molecules is proportional to:",
+          "C",
+          "KE = 3/2 kT - same for all gases at a given T."
+        ],
+        [
+          "Q2",
+          "Collisions between gas molecules are assumed to be:",
+          "B",
+          "Kinetic energy is conserved - the gas does not self-heat."
+        ],
+        [
+          "Q3",
+          "Which speed is largest for a given gas at fixed T?",
+          "C",
+          "Ratio 1 : 1.128 : 1.225 - RMS wins."
+        ],
+        [
+          "Q4",
+          "u(rms) of a gas at constant T is proportional to:",
+          "C",
+          "u = sqrt(3RT/M)."
+        ],
+        [
+          "Q5",
+          "The kinetic gas equation is:",
+          "B",
+          "Links macroscopic PV with molecular speeds."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gaseous state: Kinetic theory of gas and its postulates States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "States of Matter",
+        "Gaseous state: Kinetic theory of gas and its postulates",
+        "1. Topic Introduction — Why Gases Are the Simplest State",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gaseous state: Kinetic theory of gas and its postulates — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gaseous state: Kinetic theory of gas and its postulates labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Five postulates: negligible molecular volume; random straight-line motion with collisions; negligible intermolecular forces; perfectly elastic collisions; average KE ∝ absolute T (same for all gases at a T). Pressure = wall-collision momentum transfer; PV = ⅓nMu²(rms). Speeds: u(mp) √(2RT/M) < u(av) √(8RT/πM) < u(rms) √(3RT/M), ratio 1 : 1.128 : 1.225. O₂ at 25 °C ≈ 480 m/s; u(rms) H₂ : O₂ = 4 : 1.",
+        "- PV = ⅓ nMu²(rms)\n- u(rms) = √(3RT/M); u(av) = √(8RT/πM); u(mp) = √(2RT/M)\n- KE per molecule = 3/2 kT; per mole = 3/2 RT\n- u(rms) ratio for two gases = √(M₂/M₁)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gaseous state: Kinetic theory of gas and its postulates",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The kinetic molecular theory rebuilds a whole gas from five sentences: molecules are **tiny points** in vast empty space, flying **randomly** in straight lines, feeling **no forces** between collisions, bouncing **perfectly elastically**, and carrying **average kinetic energy proportional to absolute temperature** — the same for every gas. From these, pressure emerges as the drumbeat of wall collisions (PV = ⅓nMu²(rms)), temperature becomes a molecular speed dial, and Boyle's, Charles's and Dalton's laws stop being empirical rules and become theorems. The three speeds of the Maxwell distribution — most probable √(2RT/M), average √(8RT/πM), root-mean-square √(3RT/M) in the ratio 1 : 1.128 : 1.225 — set up Graham's law and every speed comparison: hydrogen's √(32/2) = 4× speed advantage over oxygen at the same temperature. The model's two idealisations (negligible volume, negligible forces) are precisely the assumptions real gases will break at high pressure and low temperature — the story of topic 46.",
+          "The kinetic model is the bridge between the gas laws (topics 44–45) and real-gas deviation (topic 46): every deviation is one of the five idealisations failing.",
+          "Five postulates: negligible molecular volume; random straight-line motion with collisions; negligible intermolecular forces; perfectly elastic collisions; average KE ∝ absolute T (same for all gases at a T). Pressure = wall-collision momentum transfer; PV = ⅓nMu²(rms). Speeds: u(mp) √(2RT/M) < u(av) √(8RT/πM) < u(rms) √(3RT/M), ratio 1 : 1.128 : 1.225. O₂ at 25 °C ≈ 480 m/s; u(rms) H₂ : O₂ = 4 : 1."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Why Gases Are the Simplest State",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The average kinetic energy of gas molecules is directly proportional to the absolute temperature and is independent of the nature of the gas.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- PV = ⅓ nMu²(rms)\n- u(rms) = √(3RT/M); u(av) = √(8RT/πM); u(mp) = √(2RT/M)\n- KE per molecule = 3/2 kT; per mole = 3/2 RT\n- u(rms) ratio for two gases = √(M₂/M₁)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Perfume across a room*** — no fan, yet the scent arrives: random molecular flight at hundreds of m/s plus countless collisions spreads it — diffusion as postulate 2 in action."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**\"Elastic\" collisions conserve energy — they do not stop motion:** a common answer loses marks by saying molecules \"come to rest\" after collisions.",
+          "**Speeds are a distribution, not a single value:** u(mp), u(av), u(rms) describe one Maxwell–Boltzmann population; quoting one formula for \"the speed\" is imprecise."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Postulate mnemonic: \"Tiny, Random, Free, Elastic, KE–T\". Speed ladder: \"most probable < average < RMS\". Ratio u(rms) gases = √(M₂/M₁).",
+          "Number the postulates 1–5 and keep each to one sentence — examiners tick them individually. Adding the consequence line (explains gas laws; defines ideal gas) earns the synthesis mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (4m): Write the postulates of the kinetic molecular theory of gases.** — The kinetic molecular theory describes a gas by five postulates: **(1)** A gas consists of a very large number of tiny particles (molecules) whose actual volume is negligible compared with the volume of the container — most of a gas is empty space. **(2)** The molecules are in continuous random motion, travelling in straight lines with high speeds and changing direction at every collision with one another or with the walls. **(3)** The forces of intermolecular attraction and repulsion are negligible — molecules move independently except at the instant of collision. **(4)** All collisions — molecule–molecule and molecule–wall — are perfectly elastic, so the total kinetic energy of the gas remains constant at a fixed temperature. **(5)** The average kinetic energy of the molecules is directly proportional to the absolute temperature (KE = 3/2 kT) and is the same for all gases at the same temperature, regardless of molar mass. **Consequence:** pressure is the cumulative momentum transfer of wall collisions, and from these assumptions Boyle's law, Charles's law and Dalton's law of partial pressures all follow; a gas obeying them exactly is an ideal gas.",
+          "**NEB-style (2m): Calculate the ratio of the root mean square speeds of hydrogen and oxygen molecules at the same temperature.** — From the kinetic gas equation, u(rms) = √(3RT/M), so at the same temperature u(rms) ∝ 1/√M. For H₂ (M = 2) and O₂ (M = 32): ratio = √(32/2) = √16 = **4 : 1**. Hydrogen molecules move four times faster than oxygen molecules at the same temperature — which is also why hydrogen effuses four times faster (Graham's law)."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: According to kinetic theory, the average kinetic energy of gas molecules is proportional to:",
     "saq": "5-mark SAQ: The kinetic molecular theory rebuilds a whole gas from five sentences: molecules are **tiny points** in vast empty space, flying **randomly** in straight lines, feeling **no forces** between collisions, bouncing **perfectly elastically**, and carrying **average kinetic energy proportional to absolute temperature** — the same for every gas. From these, pressure emerges as the drumbeat of wall collisions (PV = ⅓nMu²(rms)), temperature becomes a molecular speed dial, and Boyle's, Charles's and Dalton's laws stop being empirical rules and become theorems. The three speeds of the Maxwell distribution — most probable √(2RT/M), average √(8RT/πM), root-mean-square √(3RT/M) in the ratio 1 : 1.128 : 1.225 — set up Graham's law and every speed comparison: hydrogen's √(32/2) = 4× speed advantage over oxygen at the same temperature. The model's two idealisations (negligible volume, negligible forces) are precisely the assumptions real gases will break at high pressure and low temperature — the story of topic 46. Use - PV = ⅓ nMu²(rms)\n- u(rms) = √(3RT/M); u(av) = √(8RT/πM); u(mp) = √(2RT/M)\n- KE per molecule = 3/2 kT; per mole = 3/2 RT\n- u(rms) ratio for two gases = √(M₂/M₁). Write five distinct 1-mark elements.",
@@ -343,6 +692,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/states-of-matter/01-gaseous-state-kinetic-theory-of-gas-and-its-postulates.json"
     ]

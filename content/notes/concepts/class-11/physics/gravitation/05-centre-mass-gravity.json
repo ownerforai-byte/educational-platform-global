@@ -625,6 +625,466 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Centre of Mass and Centre of Gravity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centre of Mass and Centre of Gravity Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Variation in value of 'g' due to altitude and depth",
+        "Centre of Mass and Centre of Gravity",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Centre mass gravity - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centre of Mass and Centre of Gravity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centre of Mass and Centre of Gravity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "COM is a mass-weighted average position; CG is where the total weight acts.",
+        "In a uniform g, COM and CG coincide.",
+        "For uniform symmetric bodies, COM is at the geometric centre.",
+        "Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$",
+        "Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 17,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gravitational field strength",
+      "Gravitational potential; gravitational potential energy",
+      "Variation in value of 'g' due to altitude and depth"
+    ],
+    "leadsTo": [
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 17,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Centre of Mass and Centre of Gravity\" is a quantitative concept topic. It builds on: Gravitational potential; gravitational potential energy; Variation in value of 'g' due to altitude and depth. It prepares the learner for: Motion of a satellite: orbital velocity and time period of the satellite; Escape velocity. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 and 6 kg at 3 m balance at X_cm = (0×2 + 3×6)/8 = 2.25 m — two-thirds of the way to the heavy end.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gravitational potential; gravitational potential energy and Variation in value of 'g' due to altitude and depth before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 and 6 kg at 3 m balance at X_cm = (0×2 + 3×6)/8 = 2.25 m — two-thirds of the way to the heavy end."
+      },
+      {
+        "stage": "Key principles",
+        "content": "COM is a mass-weighted average position; CG is where the total weight acts. · In a uniform g, COM and CG coincide. · For uniform symmetric bodies, COM is at the geometric centre. · COM can lie outside the material (ring, L-shape, boomerang)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$ · Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$ · Two masses: $x_{cm} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$ · Velocity of COM: $V_{cm} = \\frac{\\Sigma m_i v_i}{M}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Gravitation → Diagrams → Diagram: Centre mass gravity - figure 2 → Diagram: Centre mass gravity - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Two masses: 2 kg at 0 and 8 kg at 3 → COM at 2.4 m (closer to the 8 kg). · Three masses: 1@(0,0), 2@(2,0), 3@(0,4) → COM at (0.67, 2). · Uniform rod: COM at length/2 — a 2 m rod's balance point is exactly 1 m from either end; adding a 1 kg blob to one end shifts the COM toward that end in proportion to the added mass fraction."
+      },
+      {
+        "stage": "Exam link",
+        "content": "COM calculation for two/three point masses is a standard numerical. · Comparing COM and CG is a frequent short-answer question. · Locating CG by suspending a lamina is a common practical question."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Variation in value of 'g' due to altitude and depth",
+      "Read the core definition: Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 an…",
+      "Study Gravitation",
+      "Study Diagrams",
+      "Study Diagram: Centre mass gravity - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Ce…"
+      ],
+      "mechanism": [
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Centre mass gravity - figure 2",
+        "Diagram: Centre mass gravity - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Tw…",
+        "Vel…",
+        "Acce…",
+        "Centr…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "T…",
+        "Un…",
+        "Uni…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "T…",
+        "Tw…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Lo…",
+        "Kno…"
+      ]
+    },
+    "summary": "The centre of mass is the mass-weighted average position of a body or system: $R_{cm} = \\frac{\\Sigma m_i r_i}{M}$; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis. The centre of mass is the mass-weighted average position of a body or system: R_cm = Σmᵢrᵢ/M; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Masses of 2 kg and 6 kg are placed at x = 0 and x = 4 m. Find their centre of mass.",
+      "Three point masses 1 kg, 2 kg, 3 kg lie at (0,0), (3,0), (0,4) m. Find the COM.",
+      "Two uniform rods, each 1 m long and 1 kg, are joined at right angles forming an L. Find the COM of the L.",
+      "Explain when the centre of gravity differs from the centre of mass.",
+      "A 50 cm ruler is pivoted 10 cm from its edge; where is its centre of gravity?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Centre of Mass and Centre of Gravity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Centre of Mass and Centre of Gravity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "COM is a mass-weighted average position; CG is where the total weight acts.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "In a uniform g, COM and CG coincide.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "For uniform symmetric bodies, COM is at the geometric centre.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "COM can lie outside the material (ring, L-shape, boomerang).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'COM and CG are always at the material centre.' ✅ Only for uniform, symmetric bodies. A ring's COM is at its empty centre; an L-shaped body has its COM outside its material."
+        ],
+        [
+          "Common error",
+          "❌ 'COM and CG are always the same point.' ✅ They coincide in a UNIFORM gravitational field. For very large objects in a non-uniform field, they differ slightly."
+        ],
+        [
+          "❌ 'COM is a force point.' ✅ COM is a mass-weighted average position",
+          "a geometric point for translational dynamics, not a force."
+        ],
+        [
+          "❌ 'To find the COM, only the largest mass matters.' ✅ All masses contribute proportionally",
+          "$R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Two masses: $x_{cm} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "For two masses: COM divides the join inversely to the masses (closer to the heavier).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Uniform rod → COM at L/2; uniform square → centre; ring → centre (empty).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Velocity of COM: $V_{cm} = \\frac{P_{total}}{M}$ — total momentum divided by total mass.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The centre of mass of a uniform rod lies at its:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "In a uniform gravitational field, the centre of gravity:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "The centre of mass of a uniform ring lies:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "Masses 2 kg at x = 0 and 4 kg at x = 6 m have their COM at:",
+          "C",
+          ""
+        ],
+        [
+          "Q5",
+          "Which quantity governs the motion of the centre of mass?",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Centre of Mass and Centre of Gravity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centre of Mass and Centre of Gravity Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Variation in value of 'g' due to altitude and depth",
+        "Centre of Mass and Centre of Gravity",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Centre mass gravity - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centre of Mass and Centre of Gravity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centre of Mass and Centre of Gravity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "COM is a mass-weighted average position; CG is where the total weight acts.",
+        "In a uniform g, COM and CG coincide.",
+        "For uniform symmetric bodies, COM is at the geometric centre.",
+        "Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$",
+        "Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Centre of Mass and Centre of Gravity",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The centre of mass is the mass-weighted average position of a body or system: $R_{cm} = \\frac{\\Sigma m_i r_i}{M}$; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis. The centre of mass is the mass-weighted average position of a body or system: R_cm = Σmᵢrᵢ/M; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis.",
+          "Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 and 6 kg at 3 m balance at X_cm = (0×2 + 3×6)/8 = 2.25 m — two-thirds of the way to the heavy end.",
+          "Centre of gravity — the point where the net gravitational torque vanishes; in a UNIFORM field it coincides with the centre of mass. Example: a tall building's CG and CM coincide for building-scale heights; for a satellite kilometres long, the two separate because g varies along it.",
+          "Velocity of centre of mass — V_cm = Σmᵢvᵢ/M, which conservation of momentum keeps constant for isolated systems. Example: an exploding shell's fragments fly every which way, but their mass-weighted average velocity stays exactly the shell's pre-explosion velocity — the COM continues on the original trajectory.",
+          "COM is a mass-weighted average position; CG is where the total weight acts.",
+          "In a uniform g, COM and CG coincide."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Gravitation",
+          "Diagrams",
+          "Diagram: Centre mass gravity - figure 2",
+          "Diagram: Centre mass gravity - figure 3",
+          "The centre of mass of a system is the mass-weighted average position: $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$.",
+          "The centre of gravity is the point where the entire weight may be considered to act."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$",
+          "Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$",
+          "Two masses: $x_{cm} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$",
+          "Velocity of COM: $V_{cm} = \\frac{\\Sigma m_i v_i}{M}$",
+          "Acceleration of COM: $a_{cm} = \\frac{\\Sigma m_i a_i}{M} = \\frac{F_{ext}}{M}$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Two masses: 2 kg at 0 and 8 kg at 3 → COM at 2.4 m (closer to the 8 kg).",
+          "Three masses: 1@(0,0), 2@(2,0), 3@(0,4) → COM at (0.67, 2).",
+          "Uniform rod: COM at length/2 — a 2 m rod's balance point is exactly 1 m from either end; adding a 1 kg blob to one end shifts the COM toward that end in proportion to the added mass fraction.",
+          "Uniform ring: COM at its centre (empty space)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'COM and CG are always at the material centre.' ✅ Only for uniform, symmetric bodies. A ring's COM is at its empty centre; an L-shaped body has its COM outside its material.",
+          "❌ 'COM and CG are always the same point.' ✅ They coincide in a UNIFORM gravitational field. For very large objects in a non-uniform field, they differ slightly.",
+          "❌ 'COM is a force point.' ✅ COM is a mass-weighted average position — a geometric point for translational dynamics, not a force.",
+          "❌ 'To find the COM, only the largest mass matters.' ✅ All masses contribute proportionally: $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "For two masses: COM divides the join inversely to the masses (closer to the heavier).",
+          "Uniform rod → COM at L/2; uniform square → centre; ring → centre (empty).",
+          "Velocity of COM: $V_{cm} = \\frac{P_{total}}{M}$ — total momentum divided by total mass.",
+          "COM calculation for two/three point masses is a standard numerical.",
+          "Comparing COM and CG is a frequent short-answer question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Masses of 2 kg and 6 kg are placed at x = 0 and x = 4 m. Find their centre of mass.",
+          "Three point masses 1 kg, 2 kg, 3 kg lie at (0,0), (3,0), (0,4) m. Find the COM."
+        ]
+      }
+    ]
+  }
 }

@@ -1,302 +1,714 @@
 {
-    "title":  "Rules of differentiation; derivatives of parametric and i…",
-    "unitSlug":  "calculus",
-    "topicSlug":  "rules-of-differentiation-derivatives-of-parametric-and-implicit-functions-higher-order-derivativ",
-    "topicTitle":  "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
-    "relevance":  100,
-    "source":  "generated",
-    "generatedAt":  "2026-09-10T13:48:26.104Z",
-    "notes":  [
-                  "## 1. Topic Introduction — The Differentiation Toolkit\n\n**Rules of differentiation** — product, quotient, chain — plus **parametric, implicit and higher-order derivatives**: the machinery that makes every function differentiable in practice.",
-                  "## 2. Fundamental Concepts\n\n### 2.1 Product and quotient rules\n\n- **Product:** (fg)′ = f′g + fg′ (proved by adding and subtracting f(x+h)g(x)). **Quotient:** (f/g)′ = (f′g − fg′)/g² (g ≠ 0).\n- **Memory:** product keeps order symmetry; quotient is \"low d-high minus high d-low over low squared\".\n\n### 2.2 The chain rule\n\n- **Theorem:** if g is differentiable at x and f differentiable at g(x), then (f∘g)′(x) = f′(g(x))·g′(x) — dy/dx = dy/du · du/dx.\n- The engine of composite differentiation: outer table, inner derivative, multiply.\n\n### 2.3 Parametric differentiation\n\n- **x = x(t), y = y(t):** dy/dx = (dy/dt)/(dx/dt) (dx/dt ≠ 0); **second derivative:** d²y/dx² = d/dx(dy/dx) = [d/dt(dy/dx)]/(dx/dt) — divide by dx/dt again, not by itself.\n\n### 2.4 Implicit differentiation\n\n- For F(x, y) = 0 defining y(x): differentiate both sides in x, treating y as y(x) (chain rule inserts dy/dx), then solve for dy/dx.\n- **Logarithmic differentiation** (the power-tool): y = u^v ⟹ ln y = v ln u ⟹ y′/y = v′ ln u + v·u′/u ⟹ y′ = y(v′ ln u + vu′/u) — handles x^x and (sin x)^{cos x}.\n\n### 2.5 Higher-order derivatives\n\n- **f′′, f′′′, …, f⁽ⁿ⁾:** differentiate repeatedly. **Notation:** d²y/dx², Dⁿy. **Leibniz (statement):** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ — the product rule\u0027s binomial generalisation.",
-                  "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Product rule** | (fg)′ = f′g + fg′ | sin x·cos x |\n| **Chain rule** | (f∘g)′ = f′(g)·g′ | ln(sin x) |\n| **Parametric dy/dx** | (dy/dt)/(dx/dt) | ellipse tangents |\n| **Logarithmic diff** | ln y first, then solve | xˣ |",
-                  "## 4. Detailed Explanation\n\n### 4.1 Why the chain rule is the master rule\n\n- Product and quotient rules are special cases of treating expressions as composites; every \"hard\" derivative is a chain rule in disguise. Master dy/du · du/dx and the table becomes universal.\n\n### 4.2 Logarithmic differentiation\u0027s domain\n\n- Use when y = u(x)^{v(x)} with **both base and exponent variable** (xˣ, (sin x)^{cos x}, x^{1/x}) — neither the power rule (variable base) nor the exponential rule (variable exponent) applies alone.\n\n### 4.3 The parametric second-derivative trap\n\n- d²y/dx² ≠ (d²y/dt²)/(d²x/dt²). The correct route: differentiate dy/dx *with respect to t*, then divide by dx/dt — the operator d/dx = (1/(dx/dt))·d/dt applied twice.",
-                  "## 5. Comparison Tables\n\n**Rule selector**\n\n| Situation | Rule |\n|---|---|\n| product of functions | (fg)′ = f′g + fg′ |\n| quotient | (f′g − fg′)/g² |\n| composite | f′(g)·g′ |\n| x = x(t), y = y(t) | (dy/dt)/(dx/dt) |\n| equation in x, y | implicit + solve |\n| u^v both variable | logarithmic diff |",
-                  "## 6. Common Confusions\n\n**Chain rule amnesia:** ln(sin x) is cot x only because the inner derivative cos x survives — dropping u′ is the classic error.",
-                  "**Parametric second derivative:** divide by dx/dt again after differentiating dy/dx in t — not the ratio of second t-derivatives.",
-                  "**x^x is not x·x^{x−1}:** the power rule needs constant exponent; xˣ demands logarithmic differentiation.",
-                  "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = cos x·cos x + sin x·(−sin x) = cos²x − sin²x = **cos 2x**. (Cross-check: y = ½ sin 2x ⟹ y′ = ½·2cos 2x = cos 2x ✓.)",
-                  "**NEB 2022 (verified PYQ): Differentiate (i) y = xˣ, (ii) y = sin²x·eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic:** ln y = x ln x ⟹ y′/y = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)**. **(iii) Logarithmic:** ln y = (1/x)ln(1+x) ⟹ y′/y = [x/(1+x) − ln(1+x)]/x² ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**.",
-                  "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)). (3m)** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate:** y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — exactly the claimed form.",
-                  "## 8. Deep Conceptual — The Parametric Second-Derivative Trap, Resolved\n\n- **Wrong:** d²y/dx² = (d²y/dt²)/(d²x/dt²). **Right:** d²y/dx² = [d/dt(dy/dx)]/(dx/dt) — because d/dx is the *operator* (1/(dx/dt))·d/dt, so differentiating dy/dx with respect to x means differentiating it with respect to t and dividing by dx/dt **again**.\n- **Why the trap exists:** the first derivative genuinely is a ratio of first derivatives — the pattern seduces you into extending it. But d²y/dx² is d(dy/dx)/dx, and dy/dx is itself a function of t: the chain rule demands one more division by dx/dt.\n- **Cycloid check:** x = a(θ − sin θ), y = a(1 − cos θ) gives dy/dx = cot(θ/2) and d²y/dx² = −1/(4a sin⁴(θ/2)) — the wrong formula would give (−a cos θ)/(a sin θ) = −cot θ, a completely different (and wrong) curve.",
-                  "## 9. Deep Conceptual — Logarithmic Differentiation as Linearisation\n\n- **ln converts powers to products:** ln(u^v) = v ln u — the log is an isomorphism from multiplication to addition, and it *linearises* the hardest differentiation problems. After one ln, every u^v question is a product rule question plus one multiplication by y.\n- **The universal shape:** y′ = y·(d/dx ln y) — differentiate the log, multiply by the original. The answer\u0027s architecture is fixed before any computation; only the bracket varies.\n- **Bonus uses:** differentiating long products f₁f₂⋯fₙ (ln splits it into a sum of logs — each term\u0027s derivative is simple); checking answers numerically (log-differentiate both sides of a candidate identity).",
-                  "## 10. Deep Conceptual — Higher-Order Derivatives as Differential Equations\n\n- **Second derivatives measure acceleration** (position → velocity → acceleration), curvature, and concavity — each application extracts one more layer of the function\u0027s structure.\n- **The pattern behind y₂ + m²y = 0:** y = A cos mx + B sin mx satisfies y′′ = −m²y — sinusoids are the *eigenfunctions* of d²/dx². Every \"show that y satisfies …\" question is verifying that a function solves a differential equation: the derivative table\u0027s deepest application.\n- **Leibniz\u0027s rule** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ is the product rule with binomial coefficients — differentiation of products obeys the same algebra as powers of sums, which is why (D) behaves like a number in operator algebra.",
-                  "```svg Parametric: dy/dx = (dy/dt)/(dx/dt)\n\u003csvg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"\u003e\u003crect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/\u003e\u003cg text-anchor=\"middle\"\u003e\u003ccircle cx=\"200\" cy=\"100\" r=\"8\" fill=\"#111827\"/\u003e\u003cpath d=\"M200 100 C 280 40, 380 40, 460 100 C 500 140, 540 140, 570 120\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/\u003e\u003ccircle cx=\"460\" cy=\"100\" r=\"6\" fill=\"#991b1b\"/\u003e\u003ctext x=\"200\" y=\"140\" fill=\"#6b7280\"\u003et = 0\u003c/text\u003e\u003ctext x=\"480\" y=\"80\" fill=\"#991b1b\"\u003et = t\u0026#8321;\u003c/text\u003e\u003ctext x=\"320\" y=\"185\" fill=\"#374151\"\u003eboth x and y driven by the parameter t\u003c/text\u003e\u003c/g\u003e\u003c/svg\u003e\n```",
-                  "## Calculus",
-                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
-                  "### Diagram: Rules of differentiation derivatives of parametric and - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 2 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation derivatives of parametric and - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Rules of differentiation derivatives of parametric and - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 3 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation derivatives of parametric and - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Rules of differentiation derivatives of parametric and - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 4 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ea² − b²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a − b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation derivatives of parametric and - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Rules of differentiation derivatives of parametric and - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 5 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eRules of differentiation derivatives of parametric and - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
-              ],
-    "confusion":  [
-                      "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-                      "❌ answer with no steps → ✅ show each step and box the result.",
-                      "❌ skip the key fact → ✅ derivative f\u0027(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
-                  ],
-    "bounds":  [
-                   "Covers only: rules of differentiation, derivatives of parametric, implicit functions, higher order derivatives (within Calculus).",
-                   "Out of scope here: topics of neighbouring units in Mathematics — don\u0027t mix them.",
-                   "State the limit / condition where a formula or rule stops being valid before applying it.",
-                   "Limit to remember: derivative f\u0027(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain."
-               ],
-    "practice":  [
-                     "Differentiate sin x·cos x by the product rule.",
-                     "Differentiate xˣ, sin²x·eˣ, (1+x)^{1/x}.",
-                     "Show dy/dx for y = (sin x)^{cos x}."
-                 ],
-    "universalFacts":  [
-                           "Gear trains multiply rates like the chain rule: output speed = gear ratio (outer) times input speed (inner) - differentiation\u0027s mechanics is mechanics."
-                       ],
-    "examples":  [
-                     "***The x^x litmus test*** - neither power nor exponential rule applies when both base and exponent vary: ln y = x ln x is the universal escape hatch."
-                 ],
-    "practiceQuestions":  [
-                              "**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = **cos x·cos x + sin x·(−sin x)** = cos²x − sin²x. **Simplify:** by the double-angle identity, cos²x − sin²x = **cos 2x**. **Cross-check:** sin x·cos x = ½·sin 2x, so differentiating directly gives ½·2cos 2x = cos 2x ✓ — the two routes agree, and the product rule has delivered a double angle.",
-                              "**NEB 2022 (verified PYQ): Differentiate with respect to x: (i) y = xˣ, (ii) y = sin²x · eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic differentiation** (both base and exponent variable — neither single rule applies): ln y = x ln x ⟹ y′/y = 1·ln x + x·(1/x) = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = [d/dx(sin²x)]·eˣ + sin²x·(eˣ)′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)** (using 2 sin x cos x = sin 2x). **(iii) Logarithmic:** ln y = (1/x)·ln(1+x); differentiate the product: y′/y = (−1/x²)·ln(1+x) + (1/x)·(1/(1+x)) ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**. Three different rule-combinations, one page — the toolkit triage in a single question.",
-                              "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x · cot x − sin x · log_e(sin x)). (3m)** — **Step 1 — take logs** (u^v with both parts variable): ln y = cos x · ln(sin x). **Step 2 — differentiate both sides in x** (product rule on the right; chain rule inserts y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·[cos x/sin x] = **−sin x·ln(sin x) + cos x·cot x**. **Step 3 — solve for y′:** multiply by y: dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — matching the required form exactly, with y retained (the target keeps y unexpanded; substituting (sin x)^{cos x} back is optional but the shown form is the mark).",
-                              "**NEB-style (6m): For the cycloid x = a(θ − sin θ), y = a(1 − cos θ), find dy/dx and d²y/dx².** — **First derivative (parametric rule):** dx/dθ = a(1 − cos θ); dy/dθ = a sin θ ⟹ dy/dx = a sin θ/[a(1 − cos θ)] = sin θ/(1 − cos θ). **Simplify with half-angles:** sin θ = 2 sin(θ/2)cos(θ/2) and 1 − cos θ = 2sin²(θ/2) ⟹ dy/dx = **cot(θ/2)**. **Second derivative (the correct route):** d²y/dx² = [d/dθ(dy/dx)]/(dx/dθ). Differentiate cot(θ/2) in θ: d/dθ[cot(θ/2)] = −cosec²(θ/2)·(1/2). Divide by dx/dθ = a(1 − cos θ) = 2a sin²(θ/2): d²y/dx² = [−½cosec²(θ/2)]/[2a sin²(θ/2)] = **−1/(4a sin⁴(θ/2))**. **Deep points:** (1) the trap avoided — (d²y/dθ²)/(d²x/dθ²) = (−a cos θ)/(a sin θ) = −cot θ is *wrong*; the correct answer divides by dx/dθ twice via the operator route; (2) the second derivative is negative for 0 \u003c θ \u003c 2π ⟹ the cycloid\u0027s arch is concave down throughout — the brachistochrone curve\u0027s descent is always flattening.",
-                              "**NEB-style (5m): If x² + xy + y² = 7, find dy/dx by implicit differentiation and the equation of the tangent at (1, 2).** — **Differentiate through in x** (y is y(x); the product term needs the product rule): 2x + [y + x·y′] + 2y·y′ = 0. **Collect y′ terms:** (x + 2y)y′ = −(2x + y) ⟹ **dy/dx = −(2x + y)/(x + 2y)**. **At (1, 2):** dy/dx = −(2 + 2)/(1 + 4) = **−4/5**. **Tangent line:** y − 2 = (−4/5)(x − 1) ⟹ **4x + 5y = 14**. **Check the point lies on the curve:** 1 + 2 + 4 = 7 ✓. **Deep points:** (1) implicit differentiation is the chain rule applied to every y — each y-term contributes a y′ factor, turning the equation into a *linear* equation in y′ that is solved algebraically; (2) the derivative formula −(2x+y)/(x+2y) works at *every* curve point at once — one differentiation prices the whole family of tangents, which is why implicit methods beat solving for y explicitly.",
-                              "**NEB-style (5m): If y = A cos(mx) + B sin(mx), show that d²y/dx² + m²y = 0.** — **First derivative (linearity + chain):** y′ = A(−m sin mx) + B(m cos mx) = **−Am sin mx + Bm cos mx**. **Second derivative:** y′′ = −Am(m cos mx) + Bm(−m sin mx) = **−m²(A cos mx + B sin mx) = −m²y**. **Rearrange: y′′ + m²y = 0** ∎. **Deep conceptual reading:** sinusoidal functions are the natural *eigenfunctions* of the operator d²/dx² — differentiating twice returns the function multiplied by −m². This is the differential equation of simple harmonic motion (spring–mass, pendulum small-angle): position y, acceleration y′′, and the equation says acceleration is proportional to displacement with a restoring sign. Every \"show that y satisfies y′′ + m²y = 0\" question is a two-line verification, but its physics is the entire theory of oscillation — the derivative table\u0027s most consequential corollary.",
-                              "**NEB-style (6m): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)), and find dy/dx at x = π/4.** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate** (product rule on the right; y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — the required form. **At x = π/4:** sin x = cos x = 1/√2; cot x = 1; y = (1/√2)^{1/√2}. Compute the bracket: cos x·cot x = (1/√2)(1) = 1/√2; sin x·ln(sin x) = (1/√2)·ln(1/√2) = (1/√2)(−½ ln 2) = −(ln 2)/(2√2). Bracket = 1/√2 + (ln 2)/(2√2) = (2 + ln 2)/(2√2). **Answer:** dy/dx = (1/√2)^{1/√2}·(2 + ln 2)/(2√2). **Deep points:** (1) keeping y unexpanded matches the target form — substituting (sin x)^{cos x} back is optional; (2) evaluating at a point tests whether the symbolic answer is computable — the bracket is a clean closed form, confirming the differentiation."
-                          ],
-    "formulas":  [
-                     "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
-                     "chain: dy/dx = (dy/du)(du/dx)",
-                     "parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt)",
-                     "log-diff: y = u^v ⟹ y′ = y(v′ ln u + vu′/u)"
-                 ],
-    "numericals":  [
-                       "Implicit: x² + y² = 25 → 2x + 2y·y′ = 0 → y′ = −x/y (slope of the circle at a point).",
-                       "Second derivative of x³ − 3x²: 6x − 6; use for concavity at x = 1 (−ve → concave)."
-                   ],
-    "keyPoints":  [
-                      "Product rule: (fg)\u0027 = f\u0027g + fg\u0027. Quotient rule: (f/g)\u0027 = (f\u0027g - fg\u0027)/g^2. Chain rule: (f o g)\u0027 = f\u0027(g(x)) g\u0027(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) =\u003e dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u =\u003e y\u0027 = y(v\u0027 ln u + vu\u0027/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f\u0027\u0027, f\u0027\u0027\u0027...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k)."
-                  ],
-    "summary":  "The **differentiation toolkit** turns the table into universal machinery. **Product rule** (fg)′ = f′g + fg′ (sin x·cos x → cos²x − sin²x = cos 2x, NEB 2023) and **quotient rule** (f′g − fg′)/g² are the workhorses; the **chain rule** dy/dx = dy/du·du/dx is the master — outer table, inner derivative, multiply. **Parametric curves** differentiate as (dy/dt)/(dx/dt), with the second derivative requiring a *second* division by dx/dt (the classic trap). **Implicit equations** differentiate through with y = y(x), then solve linearly for y′. And **logarithmic differentiation** is the power-tool for u(x)^{v(x)} — ln y = v ln u, then y′ = y(v′ ln u + vu′/u): xˣ → xˣ(ln x + 1), (1+x)^{1/x}, and NEB 2023\u0027s show-that (sin x)^{cos x} → y(cos x·cot x − sin x·ln(sin x)). **Higher orders** repeat the operation, with **Leibniz** generalising the product rule binomially. Triage the situation, pick the rule, execute.",
-    "mcqs":  [
-                 {
-                     "question":  "Which of the following is a distinct sub-topic under \"Rules of differentiation; derivatives of parametric and i…\"?",
-                     "options":  [
-                                     "Rules of differentiation",
-                                     "Derivatives of parametric",
-                                     "Unrelated topic",
-                                     "None of the above"
-                                 ],
-                     "answer":  "A",
-                     "explanation":  "Rules of differentiation is listed among the official sub-ideas of Rules of differentiation; derivatives of parametric and i…; the others are not part of this topic."
-                 },
-                 {
-                     "question":  "A common examiner point on \"Rules of differentiation; derivatives of parametric and i…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
-                     "options":  [
-                                     "True",
-                                     "False"
-                                 ],
-                     "answer":  "True",
-                     "explanation":  "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
-                 }
-             ],
-    "examShortTricks":  [
-                            "u^v both variable: ln y first. Parametric: dy/dt over dx/dt; second derivative divides by dx/dt again. Implicit: differentiate through, solve linearly for y\u0027."
-                        ],
-    "enrichedContent":  {
-                            "notes":  [
-                                          "## 1. Topic Introduction — The Differentiation Toolkit\n\n**Rules of differentiation** — product, quotient, chain — plus **parametric, implicit and higher-order derivatives**: the machinery that makes every function differentiable in practice.",
-                                          "## 2. Fundamental Concepts\n\n### 2.1 Product and quotient rules\n\n- **Product:** (fg)′ = f′g + fg′ (proved by adding and subtracting f(x+h)g(x)). **Quotient:** (f/g)′ = (f′g − fg′)/g² (g ≠ 0).\n- **Memory:** product keeps order symmetry; quotient is \"low d-high minus high d-low over low squared\".\n\n### 2.2 The chain rule\n\n- **Theorem:** if g is differentiable at x and f differentiable at g(x), then (f∘g)′(x) = f′(g(x))·g′(x) — dy/dx = dy/du · du/dx.\n- The engine of composite differentiation: outer table, inner derivative, multiply.\n\n### 2.3 Parametric differentiation\n\n- **x = x(t), y = y(t):** dy/dx = (dy/dt)/(dx/dt) (dx/dt ≠ 0); **second derivative:** d²y/dx² = d/dx(dy/dx) = [d/dt(dy/dx)]/(dx/dt) — divide by dx/dt again, not by itself.\n\n### 2.4 Implicit differentiation\n\n- For F(x, y) = 0 defining y(x): differentiate both sides in x, treating y as y(x) (chain rule inserts dy/dx), then solve for dy/dx.\n- **Logarithmic differentiation** (the power-tool): y = u^v ⟹ ln y = v ln u ⟹ y′/y = v′ ln u + v·u′/u ⟹ y′ = y(v′ ln u + vu′/u) — handles x^x and (sin x)^{cos x}.\n\n### 2.5 Higher-order derivatives\n\n- **f′′, f′′′, …, f⁽ⁿ⁾:** differentiate repeatedly. **Notation:** d²y/dx², Dⁿy. **Leibniz (statement):** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ — the product rule\u0027s binomial generalisation.",
-                                          "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Product rule** | (fg)′ = f′g + fg′ | sin x·cos x |\n| **Chain rule** | (f∘g)′ = f′(g)·g′ | ln(sin x) |\n| **Parametric dy/dx** | (dy/dt)/(dx/dt) | ellipse tangents |\n| **Logarithmic diff** | ln y first, then solve | xˣ |",
-                                          "## 4. Detailed Explanation\n\n### 4.1 Why the chain rule is the master rule\n\n- Product and quotient rules are special cases of treating expressions as composites; every \"hard\" derivative is a chain rule in disguise. Master dy/du · du/dx and the table becomes universal.\n\n### 4.2 Logarithmic differentiation\u0027s domain\n\n- Use when y = u(x)^{v(x)} with **both base and exponent variable** (xˣ, (sin x)^{cos x}, x^{1/x}) — neither the power rule (variable base) nor the exponential rule (variable exponent) applies alone.\n\n### 4.3 The parametric second-derivative trap\n\n- d²y/dx² ≠ (d²y/dt²)/(d²x/dt²). The correct route: differentiate dy/dx *with respect to t*, then divide by dx/dt — the operator d/dx = (1/(dx/dt))·d/dt applied twice.",
-                                          "## 5. Comparison Tables\n\n**Rule selector**\n\n| Situation | Rule |\n|---|---|\n| product of functions | (fg)′ = f′g + fg′ |\n| quotient | (f′g − fg′)/g² |\n| composite | f′(g)·g′ |\n| x = x(t), y = y(t) | (dy/dt)/(dx/dt) |\n| equation in x, y | implicit + solve |\n| u^v both variable | logarithmic diff |",
-                                          "## 6. Common Confusions\n\n**Chain rule amnesia:** ln(sin x) is cot x only because the inner derivative cos x survives — dropping u′ is the classic error.",
-                                          "**Parametric second derivative:** divide by dx/dt again after differentiating dy/dx in t — not the ratio of second t-derivatives.",
-                                          "**x^x is not x·x^{x−1}:** the power rule needs constant exponent; xˣ demands logarithmic differentiation.",
-                                          "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = cos x·cos x + sin x·(−sin x) = cos²x − sin²x = **cos 2x**. (Cross-check: y = ½ sin 2x ⟹ y′ = ½·2cos 2x = cos 2x ✓.)",
-                                          "**NEB 2022 (verified PYQ): Differentiate (i) y = xˣ, (ii) y = sin²x·eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic:** ln y = x ln x ⟹ y′/y = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)**. **(iii) Logarithmic:** ln y = (1/x)ln(1+x) ⟹ y′/y = [x/(1+x) − ln(1+x)]/x² ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**.",
-                                          "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)). (3m)** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate:** y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — exactly the claimed form.",
-                                          "## 8. Deep Conceptual — The Parametric Second-Derivative Trap, Resolved\n\n- **Wrong:** d²y/dx² = (d²y/dt²)/(d²x/dt²). **Right:** d²y/dx² = [d/dt(dy/dx)]/(dx/dt) — because d/dx is the *operator* (1/(dx/dt))·d/dt, so differentiating dy/dx with respect to x means differentiating it with respect to t and dividing by dx/dt **again**.\n- **Why the trap exists:** the first derivative genuinely is a ratio of first derivatives — the pattern seduces you into extending it. But d²y/dx² is d(dy/dx)/dx, and dy/dx is itself a function of t: the chain rule demands one more division by dx/dt.\n- **Cycloid check:** x = a(θ − sin θ), y = a(1 − cos θ) gives dy/dx = cot(θ/2) and d²y/dx² = −1/(4a sin⁴(θ/2)) — the wrong formula would give (−a cos θ)/(a sin θ) = −cot θ, a completely different (and wrong) curve.",
-                                          "## 9. Deep Conceptual — Logarithmic Differentiation as Linearisation\n\n- **ln converts powers to products:** ln(u^v) = v ln u — the log is an isomorphism from multiplication to addition, and it *linearises* the hardest differentiation problems. After one ln, every u^v question is a product rule question plus one multiplication by y.\n- **The universal shape:** y′ = y·(d/dx ln y) — differentiate the log, multiply by the original. The answer\u0027s architecture is fixed before any computation; only the bracket varies.\n- **Bonus uses:** differentiating long products f₁f₂⋯fₙ (ln splits it into a sum of logs — each term\u0027s derivative is simple); checking answers numerically (log-differentiate both sides of a candidate identity).",
-                                          "## 10. Deep Conceptual — Higher-Order Derivatives as Differential Equations\n\n- **Second derivatives measure acceleration** (position → velocity → acceleration), curvature, and concavity — each application extracts one more layer of the function\u0027s structure.\n- **The pattern behind y₂ + m²y = 0:** y = A cos mx + B sin mx satisfies y′′ = −m²y — sinusoids are the *eigenfunctions* of d²/dx². Every \"show that y satisfies …\" question is verifying that a function solves a differential equation: the derivative table\u0027s deepest application.\n- **Leibniz\u0027s rule** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ is the product rule with binomial coefficients — differentiation of products obeys the same algebra as powers of sums, which is why (D) behaves like a number in operator algebra.",
-                                          "```svg Parametric: dy/dx = (dy/dt)/(dx/dt)\n\u003csvg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"\u003e\u003crect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/\u003e\u003cg text-anchor=\"middle\"\u003e\u003ccircle cx=\"200\" cy=\"100\" r=\"8\" fill=\"#111827\"/\u003e\u003cpath d=\"M200 100 C 280 40, 380 40, 460 100 C 500 140, 540 140, 570 120\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/\u003e\u003ccircle cx=\"460\" cy=\"100\" r=\"6\" fill=\"#991b1b\"/\u003e\u003ctext x=\"200\" y=\"140\" fill=\"#6b7280\"\u003et = 0\u003c/text\u003e\u003ctext x=\"480\" y=\"80\" fill=\"#991b1b\"\u003et = t\u0026#8321;\u003c/text\u003e\u003ctext x=\"320\" y=\"185\" fill=\"#374151\"\u003eboth x and y driven by the parameter t\u003c/text\u003e\u003c/g\u003e\u003c/svg\u003e\n```"
-                                      ],
-                            "keyPoints":  [
-                                              "Product rule: (fg)\u0027 = f\u0027g + fg\u0027. Quotient rule: (f/g)\u0027 = (f\u0027g - fg\u0027)/g^2. Chain rule: (f o g)\u0027 = f\u0027(g(x)) g\u0027(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) =\u003e dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u =\u003e y\u0027 = y(v\u0027 ln u + vu\u0027/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f\u0027\u0027, f\u0027\u0027\u0027...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k)."
-                                          ],
-                            "importantConcepts":  [
-                                                      "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it."
-                                                  ],
-                            "examples":  [
-                                             "***The x^x litmus test*** - neither power nor exponential rule applies when both base and exponent vary: ln y = x ln x is the universal escape hatch."
-                                         ],
-                            "universalFacts":  [
-                                                   "Gear trains multiply rates like the chain rule: output speed = gear ratio (outer) times input speed (inner) - differentiation\u0027s mechanics is mechanics."
-                                               ],
-                            "importantStatements":  [
-                                                        "\"(fg)\u0027 = f\u0027g + fg\u0027; (f/g)\u0027 = (f\u0027g - fg\u0027)/g^2; dy/dx = dy/du du/dx; y = u^v =\u003e y\u0027 = y(v\u0027 ln u + vu\u0027/u).\""
-                                                    ],
-                            "importantNotes":  [
-                                                   "Verified PYQs: NEB 2023 product rule sin x cos x; NEB 2022 x^x, sin^2 x e^x, (1+x)^(1/x); NEB 2023 (sin x)^cos x - assigned to this row. Other items NEB-style practice."
-                                               ],
-                            "examShortTricks":  [
-                                                    "u^v both variable: ln y first. Parametric: dy/dt over dx/dt; second derivative divides by dx/dt again. Implicit: differentiate through, solve linearly for y\u0027."
-                                                ],
-                            "examNotes":  [
-                                              "For \"show that\" derivative questions, keep y in the final answer when the target form does - substituting it out loses the match."
-                                          ],
-                            "formulas":  [
-                                             "- (fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²\n- chain: dy/dx = (dy/du)(du/dx)\n- parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt)\n- log-diff: y = u^v ⟹ y′ = y(v′ ln u + vu′/u)"
-                                         ],
-                            "practice":  [
-                                             "Differentiate sin x·cos x by the product rule.",
-                                             "Differentiate xˣ, sin²x·eˣ, (1+x)^{1/x}.",
-                                             "Show dy/dx for y = (sin x)^{cos x}."
-                                         ],
-                            "practiceQuestions":  [
-                                                      "**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = **cos x·cos x + sin x·(−sin x)** = cos²x − sin²x. **Simplify:** by the double-angle identity, cos²x − sin²x = **cos 2x**. **Cross-check:** sin x·cos x = ½·sin 2x, so differentiating directly gives ½·2cos 2x = cos 2x ✓ — the two routes agree, and the product rule has delivered a double angle.",
-                                                      "**NEB 2022 (verified PYQ): Differentiate with respect to x: (i) y = xˣ, (ii) y = sin²x · eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic differentiation** (both base and exponent variable — neither single rule applies): ln y = x ln x ⟹ y′/y = 1·ln x + x·(1/x) = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = [d/dx(sin²x)]·eˣ + sin²x·(eˣ)′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)** (using 2 sin x cos x = sin 2x). **(iii) Logarithmic:** ln y = (1/x)·ln(1+x); differentiate the product: y′/y = (−1/x²)·ln(1+x) + (1/x)·(1/(1+x)) ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**. Three different rule-combinations, one page — the toolkit triage in a single question.",
-                                                      "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x · cot x − sin x · log_e(sin x)). (3m)** — **Step 1 — take logs** (u^v with both parts variable): ln y = cos x · ln(sin x). **Step 2 — differentiate both sides in x** (product rule on the right; chain rule inserts y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·[cos x/sin x] = **−sin x·ln(sin x) + cos x·cot x**. **Step 3 — solve for y′:** multiply by y: dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — matching the required form exactly, with y retained (the target keeps y unexpanded; substituting (sin x)^{cos x} back is optional but the shown form is the mark).",
-                                                      "**NEB-style (6m): For the cycloid x = a(θ − sin θ), y = a(1 − cos θ), find dy/dx and d²y/dx².** — **First derivative (parametric rule):** dx/dθ = a(1 − cos θ); dy/dθ = a sin θ ⟹ dy/dx = a sin θ/[a(1 − cos θ)] = sin θ/(1 − cos θ). **Simplify with half-angles:** sin θ = 2 sin(θ/2)cos(θ/2) and 1 − cos θ = 2sin²(θ/2) ⟹ dy/dx = **cot(θ/2)**. **Second derivative (the correct route):** d²y/dx² = [d/dθ(dy/dx)]/(dx/dθ). Differentiate cot(θ/2) in θ: d/dθ[cot(θ/2)] = −cosec²(θ/2)·(1/2). Divide by dx/dθ = a(1 − cos θ) = 2a sin²(θ/2): d²y/dx² = [−½cosec²(θ/2)]/[2a sin²(θ/2)] = **−1/(4a sin⁴(θ/2))**. **Deep points:** (1) the trap avoided — (d²y/dθ²)/(d²x/dθ²) = (−a cos θ)/(a sin θ) = −cot θ is *wrong*; the correct answer divides by dx/dθ twice via the operator route; (2) the second derivative is negative for 0 \u003c θ \u003c 2π ⟹ the cycloid\u0027s arch is concave down throughout — the brachistochrone curve\u0027s descent is always flattening.",
-                                                      "**NEB-style (5m): If x² + xy + y² = 7, find dy/dx by implicit differentiation and the equation of the tangent at (1, 2).** — **Differentiate through in x** (y is y(x); the product term needs the product rule): 2x + [y + x·y′] + 2y·y′ = 0. **Collect y′ terms:** (x + 2y)y′ = −(2x + y) ⟹ **dy/dx = −(2x + y)/(x + 2y)**. **At (1, 2):** dy/dx = −(2 + 2)/(1 + 4) = **−4/5**. **Tangent line:** y − 2 = (−4/5)(x − 1) ⟹ **4x + 5y = 14**. **Check the point lies on the curve:** 1 + 2 + 4 = 7 ✓. **Deep points:** (1) implicit differentiation is the chain rule applied to every y — each y-term contributes a y′ factor, turning the equation into a *linear* equation in y′ that is solved algebraically; (2) the derivative formula −(2x+y)/(x+2y) works at *every* curve point at once — one differentiation prices the whole family of tangents, which is why implicit methods beat solving for y explicitly.",
-                                                      "**NEB-style (5m): If y = A cos(mx) + B sin(mx), show that d²y/dx² + m²y = 0.** — **First derivative (linearity + chain):** y′ = A(−m sin mx) + B(m cos mx) = **−Am sin mx + Bm cos mx**. **Second derivative:** y′′ = −Am(m cos mx) + Bm(−m sin mx) = **−m²(A cos mx + B sin mx) = −m²y**. **Rearrange: y′′ + m²y = 0** ∎. **Deep conceptual reading:** sinusoidal functions are the natural *eigenfunctions* of the operator d²/dx² — differentiating twice returns the function multiplied by −m². This is the differential equation of simple harmonic motion (spring–mass, pendulum small-angle): position y, acceleration y′′, and the equation says acceleration is proportional to displacement with a restoring sign. Every \"show that y satisfies y′′ + m²y = 0\" question is a two-line verification, but its physics is the entire theory of oscillation — the derivative table\u0027s most consequential corollary.",
-                                                      "**NEB-style (6m): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)), and find dy/dx at x = π/4.** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate** (product rule on the right; y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — the required form. **At x = π/4:** sin x = cos x = 1/√2; cot x = 1; y = (1/√2)^{1/√2}. Compute the bracket: cos x·cot x = (1/√2)(1) = 1/√2; sin x·ln(sin x) = (1/√2)·ln(1/√2) = (1/√2)(−½ ln 2) = −(ln 2)/(2√2). Bracket = 1/√2 + (ln 2)/(2√2) = (2 + ln 2)/(2√2). **Answer:** dy/dx = (1/√2)^{1/√2}·(2 + ln 2)/(2√2). **Deep points:** (1) keeping y unexpanded matches the target form — substituting (sin x)^{cos x} back is optional; (2) evaluating at a point tests whether the symbolic answer is computable — the bracket is a clean closed form, confirming the differentiation."
-                                                  ]
-                        },
-    "importantConcepts":  [
-                              "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it."
-                          ],
-    "importantStatements":  [
-                                "\"(fg)\u0027 = f\u0027g + fg\u0027; (f/g)\u0027 = (f\u0027g - fg\u0027)/g^2; dy/dx = dy/du du/dx; y = u^v =\u003e y\u0027 = y(v\u0027 ln u + vu\u0027/u).\""
-                            ],
-    "importantNotes":  [
-                           "Verified PYQs: NEB 2023 product rule sin x cos x; NEB 2022 x^x, sin^2 x e^x, (1+x)^(1/x); NEB 2023 (sin x)^cos x - assigned to this row. Other items NEB-style practice."
-                       ],
-    "examNotes":  [
-                      "For \"show that\" derivative questions, keep y in the final answer when the target form does - substituting it out loses the match."
-                  ],
-    "exercises":  [
-                      {
-                          "id":  "1",
-                          "question":  "Differentiate y = x²·sin x.",
-                          "steps":  [
-                                        "Product rule: (uv)′ = u′v + uv′",
-                                        "u = x², v = sin x",
-                                        "2x·sin x + x²·cos x"
-                                    ],
-                          "answer":  "2x sin x + x² cos x."
-                      },
-                      {
-                          "id":  "2",
-                          "question":  "Differentiate y = sin(x²) — state the rule used.",
-                          "steps":  [
-                                        "Chain rule: outer′ × inner′",
-                                        "cos(x²) · 2x"
-                                    ],
-                          "answer":  "2x cos(x²)."
-                      },
-                      {
-                          "id":  "3",
-                          "question":  "Differentiate y = x/(x+1).",
-                          "steps":  [
-                                        "Quotient rule: (u′v − uv′)/v²",
-                                        "[1·(x+1) − x·1]/(x+1)²"
-                                    ],
-                          "answer":  "1/(x+1)²."
-                      },
-                      {
-                          "id":  "4",
-                          "question":  "If x = t², y = 2t, find dy/dx.",
-                          "steps":  [
-                                        "dy/dt = 2, dx/dt = 2t",
-                                        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
-                                    ],
-                          "answer":  "1/t (parametric rule)."
-                      }
-                  ],
-    "mcs":  [
-                {
-                    "question":  "The chain rule gives d/dx f(g(x)) =",
-                    "options":  [
-                                    "f′(x)g′(x)",
-                                    "f′(g(x))·g′(x)",
-                                    "f(g′(x))",
-                                    "g′(f(x))"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "Differentiate the outer at the inner value, times the inner derivative."
-                },
-                {
-                    "question":  "d/dx (u/v) is:",
-                    "options":  [
-                                    "u′/v",
-                                    "(u′v − uv′)/v²",
-                                    "(uv′ − u′v)/v²",
-                                    "u′v′"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "Quotient rule — order matters in the numerator."
-                },
-                {
-                    "question":  "For parametric curves, dy/dx =",
-                    "options":  [
-                                    "dy/dt × dx/dt",
-                                    "(dy/dt)/(dx/dt)",
-                                    "dx/dy",
-                                    "dt/dx"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "Chain through the parameter."
-                }
-            ],
-    "specialNotes":  [
-                         "Product/quotient/chain order of application: simplify first — rewriting x/(x+1) as 1 − 1/(x+1) makes differentiation trivial.",
-                         "Implicit differentiation: differentiate every term, attaching y′ to y-terms, then solve for y′."
-                     ],
-    "importantTasks":  [
-                           "Differentiate five functions covering product, quotient, chain, parametric and implicit cases.",
-                           "Find the second derivative of one function and interpret its sign (concavity)."
-                       ],
-    "diagrams":  [
-                     {
-                         "caption":  "Derivative as tangent slope",
-                         "searchQuery":  "derivative tangent slope secant line graph"
-                     },
-                     {
-                         "caption":  "Chain rule composite function",
-                         "searchQuery":  "chain rule composite function differentiation diagram"
-                     },
-                     {
-                         "caption":  "Increasing decreasing function",
-                         "searchQuery":  "increasing decreasing function f prime positive negative"
-                     },
-                     {
-                         "caption":  "Local maxima and minima",
-                         "searchQuery":  "local maxima minima critical points derivative zero graph"
-                     },
-                     {
-                         "caption":  "Concavity and inflection point",
-                         "searchQuery":  "concavity inflection point second derivative graph"
-                     },
-                     {
-                         "caption":  "Limit approaching from left and right",
-                         "searchQuery":  "limit left right approach graph function"
-                     },
-                     {
-                         "caption":  "Discontinuity types",
-                         "searchQuery":  "types discontinuity removable jump infinite graph"
-                     },
-                     {
-                         "caption":  "Rolle\u0027s theorem and MVT",
-                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
-                     },
-                     {
-                         "caption":  "L Hopital rule form",
-                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
-                     },
-                     {
-                         "caption":  "Tangent and normal to a curve",
-                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
-                     },
-                     {
-                         "caption":  "Fundamental theorem of calculus area",
-                         "searchQuery":  "fundamental theorem calculus area under curve integral"
-                     }
-                 ]
+  "title": "Rules of differentiation; derivatives of parametric and i…",
+  "unitSlug": "calculus",
+  "topicSlug": "rules-of-differentiation-derivatives-of-parametric-and-implicit-functions-higher-order-derivativ",
+  "topicTitle": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — The Differentiation Toolkit\n\n**Rules of differentiation** — product, quotient, chain — plus **parametric, implicit and higher-order derivatives**: the machinery that makes every function differentiable in practice.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Product and quotient rules\n\n- **Product:** (fg)′ = f′g + fg′ (proved by adding and subtracting f(x+h)g(x)). **Quotient:** (f/g)′ = (f′g − fg′)/g² (g ≠ 0).\n- **Memory:** product keeps order symmetry; quotient is \"low d-high minus high d-low over low squared\".\n\n### 2.2 The chain rule\n\n- **Theorem:** if g is differentiable at x and f differentiable at g(x), then (f∘g)′(x) = f′(g(x))·g′(x) — dy/dx = dy/du · du/dx.\n- The engine of composite differentiation: outer table, inner derivative, multiply.\n\n### 2.3 Parametric differentiation\n\n- **x = x(t), y = y(t):** dy/dx = (dy/dt)/(dx/dt) (dx/dt ≠ 0); **second derivative:** d²y/dx² = d/dx(dy/dx) = [d/dt(dy/dx)]/(dx/dt) — divide by dx/dt again, not by itself.\n\n### 2.4 Implicit differentiation\n\n- For F(x, y) = 0 defining y(x): differentiate both sides in x, treating y as y(x) (chain rule inserts dy/dx), then solve for dy/dx.\n- **Logarithmic differentiation** (the power-tool): y = u^v ⟹ ln y = v ln u ⟹ y′/y = v′ ln u + v·u′/u ⟹ y′ = y(v′ ln u + vu′/u) — handles x^x and (sin x)^{cos x}.\n\n### 2.5 Higher-order derivatives\n\n- **f′′, f′′′, …, f⁽ⁿ⁾:** differentiate repeatedly. **Notation:** d²y/dx², Dⁿy. **Leibniz (statement):** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ — the product rule's binomial generalisation.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Product rule** | (fg)′ = f′g + fg′ | sin x·cos x |\n| **Chain rule** | (f∘g)′ = f′(g)·g′ | ln(sin x) |\n| **Parametric dy/dx** | (dy/dt)/(dx/dt) | ellipse tangents |\n| **Logarithmic diff** | ln y first, then solve | xˣ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the chain rule is the master rule\n\n- Product and quotient rules are special cases of treating expressions as composites; every \"hard\" derivative is a chain rule in disguise. Master dy/du · du/dx and the table becomes universal.\n\n### 4.2 Logarithmic differentiation's domain\n\n- Use when y = u(x)^{v(x)} with **both base and exponent variable** (xˣ, (sin x)^{cos x}, x^{1/x}) — neither the power rule (variable base) nor the exponential rule (variable exponent) applies alone.\n\n### 4.3 The parametric second-derivative trap\n\n- d²y/dx² ≠ (d²y/dt²)/(d²x/dt²). The correct route: differentiate dy/dx *with respect to t*, then divide by dx/dt — the operator d/dx = (1/(dx/dt))·d/dt applied twice.",
+    "## 5. Comparison Tables\n\n**Rule selector**\n\n| Situation | Rule |\n|---|---|\n| product of functions | (fg)′ = f′g + fg′ |\n| quotient | (f′g − fg′)/g² |\n| composite | f′(g)·g′ |\n| x = x(t), y = y(t) | (dy/dt)/(dx/dt) |\n| equation in x, y | implicit + solve |\n| u^v both variable | logarithmic diff |",
+    "## 6. Common Confusions\n\n**Chain rule amnesia:** ln(sin x) is cot x only because the inner derivative cos x survives — dropping u′ is the classic error.",
+    "**Parametric second derivative:** divide by dx/dt again after differentiating dy/dx in t — not the ratio of second t-derivatives.",
+    "**x^x is not x·x^{x−1}:** the power rule needs constant exponent; xˣ demands logarithmic differentiation.",
+    "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = cos x·cos x + sin x·(−sin x) = cos²x − sin²x = **cos 2x**. (Cross-check: y = ½ sin 2x ⟹ y′ = ½·2cos 2x = cos 2x ✓.)",
+    "**NEB 2022 (verified PYQ): Differentiate (i) y = xˣ, (ii) y = sin²x·eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic:** ln y = x ln x ⟹ y′/y = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)**. **(iii) Logarithmic:** ln y = (1/x)ln(1+x) ⟹ y′/y = [x/(1+x) − ln(1+x)]/x² ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**.",
+    "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)). (3m)** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate:** y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — exactly the claimed form.",
+    "## 8. Deep Conceptual — The Parametric Second-Derivative Trap, Resolved\n\n- **Wrong:** d²y/dx² = (d²y/dt²)/(d²x/dt²). **Right:** d²y/dx² = [d/dt(dy/dx)]/(dx/dt) — because d/dx is the *operator* (1/(dx/dt))·d/dt, so differentiating dy/dx with respect to x means differentiating it with respect to t and dividing by dx/dt **again**.\n- **Why the trap exists:** the first derivative genuinely is a ratio of first derivatives — the pattern seduces you into extending it. But d²y/dx² is d(dy/dx)/dx, and dy/dx is itself a function of t: the chain rule demands one more division by dx/dt.\n- **Cycloid check:** x = a(θ − sin θ), y = a(1 − cos θ) gives dy/dx = cot(θ/2) and d²y/dx² = −1/(4a sin⁴(θ/2)) — the wrong formula would give (−a cos θ)/(a sin θ) = −cot θ, a completely different (and wrong) curve.",
+    "## 9. Deep Conceptual — Logarithmic Differentiation as Linearisation\n\n- **ln converts powers to products:** ln(u^v) = v ln u — the log is an isomorphism from multiplication to addition, and it *linearises* the hardest differentiation problems. After one ln, every u^v question is a product rule question plus one multiplication by y.\n- **The universal shape:** y′ = y·(d/dx ln y) — differentiate the log, multiply by the original. The answer's architecture is fixed before any computation; only the bracket varies.\n- **Bonus uses:** differentiating long products f₁f₂⋯fₙ (ln splits it into a sum of logs — each term's derivative is simple); checking answers numerically (log-differentiate both sides of a candidate identity).",
+    "## 10. Deep Conceptual — Higher-Order Derivatives as Differential Equations\n\n- **Second derivatives measure acceleration** (position → velocity → acceleration), curvature, and concavity — each application extracts one more layer of the function's structure.\n- **The pattern behind y₂ + m²y = 0:** y = A cos mx + B sin mx satisfies y′′ = −m²y — sinusoids are the *eigenfunctions* of d²/dx². Every \"show that y satisfies …\" question is verifying that a function solves a differential equation: the derivative table's deepest application.\n- **Leibniz's rule** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ is the product rule with binomial coefficients — differentiation of products obeys the same algebra as powers of sums, which is why (D) behaves like a number in operator algebra.",
+    "```svg Parametric: dy/dx = (dy/dt)/(dx/dt)\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"200\" cy=\"100\" r=\"8\" fill=\"#111827\"/><path d=\"M200 100 C 280 40, 380 40, 460 100 C 500 140, 540 140, 570 120\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"460\" cy=\"100\" r=\"6\" fill=\"#991b1b\"/><text x=\"200\" y=\"140\" fill=\"#6b7280\">t = 0</text><text x=\"480\" y=\"80\" fill=\"#991b1b\">t = t&#8321;</text><text x=\"320\" y=\"185\" fill=\"#374151\">both x and y driven by the parameter t</text></g></svg>\n```",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Rules of differentiation derivatives of parametric and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation derivatives of parametric and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Rules of differentiation derivatives of parametric and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation derivatives of parametric and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Rules of differentiation derivatives of parametric and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation derivatives of parametric and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Rules of differentiation derivatives of parametric and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Rules of differentiation derivatives of parametric and - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Rules of differentiation derivatives of parametric and - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+    "❌ answer with no steps → ✅ show each step and box the result.",
+    "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
+  ],
+  "bounds": [
+    "Covers only: rules of differentiation, derivatives of parametric, implicit functions, higher order derivatives (within Calculus).",
+    "Out of scope here: topics of neighbouring units in Mathematics — don't mix them.",
+    "State the limit / condition where a formula or rule stops being valid before applying it.",
+    "Limit to remember: derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain."
+  ],
+  "practice": [
+    "Differentiate sin x·cos x by the product rule.",
+    "Differentiate xˣ, sin²x·eˣ, (1+x)^{1/x}.",
+    "Show dy/dx for y = (sin x)^{cos x}."
+  ],
+  "universalFacts": [
+    "Gear trains multiply rates like the chain rule: output speed = gear ratio (outer) times input speed (inner) - differentiation's mechanics is mechanics."
+  ],
+  "examples": [
+    "***The x^x litmus test*** - neither power nor exponential rule applies when both base and exponent vary: ln y = x ln x is the universal escape hatch."
+  ],
+  "practiceQuestions": [
+    "**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = **cos x·cos x + sin x·(−sin x)** = cos²x − sin²x. **Simplify:** by the double-angle identity, cos²x − sin²x = **cos 2x**. **Cross-check:** sin x·cos x = ½·sin 2x, so differentiating directly gives ½·2cos 2x = cos 2x ✓ — the two routes agree, and the product rule has delivered a double angle.",
+    "**NEB 2022 (verified PYQ): Differentiate with respect to x: (i) y = xˣ, (ii) y = sin²x · eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic differentiation** (both base and exponent variable — neither single rule applies): ln y = x ln x ⟹ y′/y = 1·ln x + x·(1/x) = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = [d/dx(sin²x)]·eˣ + sin²x·(eˣ)′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)** (using 2 sin x cos x = sin 2x). **(iii) Logarithmic:** ln y = (1/x)·ln(1+x); differentiate the product: y′/y = (−1/x²)·ln(1+x) + (1/x)·(1/(1+x)) ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**. Three different rule-combinations, one page — the toolkit triage in a single question.",
+    "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x · cot x − sin x · log_e(sin x)). (3m)** — **Step 1 — take logs** (u^v with both parts variable): ln y = cos x · ln(sin x). **Step 2 — differentiate both sides in x** (product rule on the right; chain rule inserts y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·[cos x/sin x] = **−sin x·ln(sin x) + cos x·cot x**. **Step 3 — solve for y′:** multiply by y: dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — matching the required form exactly, with y retained (the target keeps y unexpanded; substituting (sin x)^{cos x} back is optional but the shown form is the mark).",
+    "**NEB-style (6m): For the cycloid x = a(θ − sin θ), y = a(1 − cos θ), find dy/dx and d²y/dx².** — **First derivative (parametric rule):** dx/dθ = a(1 − cos θ); dy/dθ = a sin θ ⟹ dy/dx = a sin θ/[a(1 − cos θ)] = sin θ/(1 − cos θ). **Simplify with half-angles:** sin θ = 2 sin(θ/2)cos(θ/2) and 1 − cos θ = 2sin²(θ/2) ⟹ dy/dx = **cot(θ/2)**. **Second derivative (the correct route):** d²y/dx² = [d/dθ(dy/dx)]/(dx/dθ). Differentiate cot(θ/2) in θ: d/dθ[cot(θ/2)] = −cosec²(θ/2)·(1/2). Divide by dx/dθ = a(1 − cos θ) = 2a sin²(θ/2): d²y/dx² = [−½cosec²(θ/2)]/[2a sin²(θ/2)] = **−1/(4a sin⁴(θ/2))**. **Deep points:** (1) the trap avoided — (d²y/dθ²)/(d²x/dθ²) = (−a cos θ)/(a sin θ) = −cot θ is *wrong*; the correct answer divides by dx/dθ twice via the operator route; (2) the second derivative is negative for 0 < θ < 2π ⟹ the cycloid's arch is concave down throughout — the brachistochrone curve's descent is always flattening.",
+    "**NEB-style (5m): If x² + xy + y² = 7, find dy/dx by implicit differentiation and the equation of the tangent at (1, 2).** — **Differentiate through in x** (y is y(x); the product term needs the product rule): 2x + [y + x·y′] + 2y·y′ = 0. **Collect y′ terms:** (x + 2y)y′ = −(2x + y) ⟹ **dy/dx = −(2x + y)/(x + 2y)**. **At (1, 2):** dy/dx = −(2 + 2)/(1 + 4) = **−4/5**. **Tangent line:** y − 2 = (−4/5)(x − 1) ⟹ **4x + 5y = 14**. **Check the point lies on the curve:** 1 + 2 + 4 = 7 ✓. **Deep points:** (1) implicit differentiation is the chain rule applied to every y — each y-term contributes a y′ factor, turning the equation into a *linear* equation in y′ that is solved algebraically; (2) the derivative formula −(2x+y)/(x+2y) works at *every* curve point at once — one differentiation prices the whole family of tangents, which is why implicit methods beat solving for y explicitly.",
+    "**NEB-style (5m): If y = A cos(mx) + B sin(mx), show that d²y/dx² + m²y = 0.** — **First derivative (linearity + chain):** y′ = A(−m sin mx) + B(m cos mx) = **−Am sin mx + Bm cos mx**. **Second derivative:** y′′ = −Am(m cos mx) + Bm(−m sin mx) = **−m²(A cos mx + B sin mx) = −m²y**. **Rearrange: y′′ + m²y = 0** ∎. **Deep conceptual reading:** sinusoidal functions are the natural *eigenfunctions* of the operator d²/dx² — differentiating twice returns the function multiplied by −m². This is the differential equation of simple harmonic motion (spring–mass, pendulum small-angle): position y, acceleration y′′, and the equation says acceleration is proportional to displacement with a restoring sign. Every \"show that y satisfies y′′ + m²y = 0\" question is a two-line verification, but its physics is the entire theory of oscillation — the derivative table's most consequential corollary.",
+    "**NEB-style (6m): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)), and find dy/dx at x = π/4.** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate** (product rule on the right; y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — the required form. **At x = π/4:** sin x = cos x = 1/√2; cot x = 1; y = (1/√2)^{1/√2}. Compute the bracket: cos x·cot x = (1/√2)(1) = 1/√2; sin x·ln(sin x) = (1/√2)·ln(1/√2) = (1/√2)(−½ ln 2) = −(ln 2)/(2√2). Bracket = 1/√2 + (ln 2)/(2√2) = (2 + ln 2)/(2√2). **Answer:** dy/dx = (1/√2)^{1/√2}·(2 + ln 2)/(2√2). **Deep points:** (1) keeping y unexpanded matches the target form — substituting (sin x)^{cos x} back is optional; (2) evaluating at a point tests whether the symbolic answer is computable — the bracket is a clean closed form, confirming the differentiation."
+  ],
+  "formulas": [
+    "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+    "chain: dy/dx = (dy/du)(du/dx)",
+    "parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt)",
+    "log-diff: y = u^v ⟹ y′ = y(v′ ln u + vu′/u)"
+  ],
+  "numericals": [
+    "Implicit: x² + y² = 25 → 2x + 2y·y′ = 0 → y′ = −x/y (slope of the circle at a point).",
+    "Second derivative of x³ − 3x²: 6x − 6; use for concavity at x = 1 (−ve → concave)."
+  ],
+  "keyPoints": [
+    "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u => y' = y(v' ln u + vu'/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f'', f'''...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k)."
+  ],
+  "summary": "The **differentiation toolkit** turns the table into universal machinery. **Product rule** (fg)′ = f′g + fg′ (sin x·cos x → cos²x − sin²x = cos 2x, NEB 2023) and **quotient rule** (f′g − fg′)/g² are the workhorses; the **chain rule** dy/dx = dy/du·du/dx is the master — outer table, inner derivative, multiply. **Parametric curves** differentiate as (dy/dt)/(dx/dt), with the second derivative requiring a *second* division by dx/dt (the classic trap). **Implicit equations** differentiate through with y = y(x), then solve linearly for y′. And **logarithmic differentiation** is the power-tool for u(x)^{v(x)} — ln y = v ln u, then y′ = y(v′ ln u + vu′/u): xˣ → xˣ(ln x + 1), (1+x)^{1/x}, and NEB 2023's show-that (sin x)^{cos x} → y(cos x·cot x − sin x·ln(sin x)). **Higher orders** repeat the operation, with **Leibniz** generalising the product rule binomially. Triage the situation, pick the rule, execute.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Rules of differentiation; derivatives of parametric and i…\"?",
+      "options": [
+        "Rules of differentiation",
+        "Derivatives of parametric",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "Rules of differentiation is listed among the official sub-ideas of Rules of differentiation; derivatives of parametric and i…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Rules of differentiation; derivatives of parametric and i…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "u^v both variable: ln y first. Parametric: dy/dt over dx/dt; second derivative divides by dx/dt again. Implicit: differentiate through, solve linearly for y'."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — The Differentiation Toolkit\n\n**Rules of differentiation** — product, quotient, chain — plus **parametric, implicit and higher-order derivatives**: the machinery that makes every function differentiable in practice.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Product and quotient rules\n\n- **Product:** (fg)′ = f′g + fg′ (proved by adding and subtracting f(x+h)g(x)). **Quotient:** (f/g)′ = (f′g − fg′)/g² (g ≠ 0).\n- **Memory:** product keeps order symmetry; quotient is \"low d-high minus high d-low over low squared\".\n\n### 2.2 The chain rule\n\n- **Theorem:** if g is differentiable at x and f differentiable at g(x), then (f∘g)′(x) = f′(g(x))·g′(x) — dy/dx = dy/du · du/dx.\n- The engine of composite differentiation: outer table, inner derivative, multiply.\n\n### 2.3 Parametric differentiation\n\n- **x = x(t), y = y(t):** dy/dx = (dy/dt)/(dx/dt) (dx/dt ≠ 0); **second derivative:** d²y/dx² = d/dx(dy/dx) = [d/dt(dy/dx)]/(dx/dt) — divide by dx/dt again, not by itself.\n\n### 2.4 Implicit differentiation\n\n- For F(x, y) = 0 defining y(x): differentiate both sides in x, treating y as y(x) (chain rule inserts dy/dx), then solve for dy/dx.\n- **Logarithmic differentiation** (the power-tool): y = u^v ⟹ ln y = v ln u ⟹ y′/y = v′ ln u + v·u′/u ⟹ y′ = y(v′ ln u + vu′/u) — handles x^x and (sin x)^{cos x}.\n\n### 2.5 Higher-order derivatives\n\n- **f′′, f′′′, …, f⁽ⁿ⁾:** differentiate repeatedly. **Notation:** d²y/dx², Dⁿy. **Leibniz (statement):** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ — the product rule's binomial generalisation.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Product rule** | (fg)′ = f′g + fg′ | sin x·cos x |\n| **Chain rule** | (f∘g)′ = f′(g)·g′ | ln(sin x) |\n| **Parametric dy/dx** | (dy/dt)/(dx/dt) | ellipse tangents |\n| **Logarithmic diff** | ln y first, then solve | xˣ |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why the chain rule is the master rule\n\n- Product and quotient rules are special cases of treating expressions as composites; every \"hard\" derivative is a chain rule in disguise. Master dy/du · du/dx and the table becomes universal.\n\n### 4.2 Logarithmic differentiation's domain\n\n- Use when y = u(x)^{v(x)} with **both base and exponent variable** (xˣ, (sin x)^{cos x}, x^{1/x}) — neither the power rule (variable base) nor the exponential rule (variable exponent) applies alone.\n\n### 4.3 The parametric second-derivative trap\n\n- d²y/dx² ≠ (d²y/dt²)/(d²x/dt²). The correct route: differentiate dy/dx *with respect to t*, then divide by dx/dt — the operator d/dx = (1/(dx/dt))·d/dt applied twice.",
+      "## 5. Comparison Tables\n\n**Rule selector**\n\n| Situation | Rule |\n|---|---|\n| product of functions | (fg)′ = f′g + fg′ |\n| quotient | (f′g − fg′)/g² |\n| composite | f′(g)·g′ |\n| x = x(t), y = y(t) | (dy/dt)/(dx/dt) |\n| equation in x, y | implicit + solve |\n| u^v both variable | logarithmic diff |",
+      "## 6. Common Confusions\n\n**Chain rule amnesia:** ln(sin x) is cot x only because the inner derivative cos x survives — dropping u′ is the classic error.",
+      "**Parametric second derivative:** divide by dx/dt again after differentiating dy/dx in t — not the ratio of second t-derivatives.",
+      "**x^x is not x·x^{x−1}:** the power rule needs constant exponent; xˣ demands logarithmic differentiation.",
+      "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = cos x·cos x + sin x·(−sin x) = cos²x − sin²x = **cos 2x**. (Cross-check: y = ½ sin 2x ⟹ y′ = ½·2cos 2x = cos 2x ✓.)",
+      "**NEB 2022 (verified PYQ): Differentiate (i) y = xˣ, (ii) y = sin²x·eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic:** ln y = x ln x ⟹ y′/y = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)**. **(iii) Logarithmic:** ln y = (1/x)ln(1+x) ⟹ y′/y = [x/(1+x) − ln(1+x)]/x² ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**.",
+      "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)). (3m)** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate:** y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — exactly the claimed form.",
+      "## 8. Deep Conceptual — The Parametric Second-Derivative Trap, Resolved\n\n- **Wrong:** d²y/dx² = (d²y/dt²)/(d²x/dt²). **Right:** d²y/dx² = [d/dt(dy/dx)]/(dx/dt) — because d/dx is the *operator* (1/(dx/dt))·d/dt, so differentiating dy/dx with respect to x means differentiating it with respect to t and dividing by dx/dt **again**.\n- **Why the trap exists:** the first derivative genuinely is a ratio of first derivatives — the pattern seduces you into extending it. But d²y/dx² is d(dy/dx)/dx, and dy/dx is itself a function of t: the chain rule demands one more division by dx/dt.\n- **Cycloid check:** x = a(θ − sin θ), y = a(1 − cos θ) gives dy/dx = cot(θ/2) and d²y/dx² = −1/(4a sin⁴(θ/2)) — the wrong formula would give (−a cos θ)/(a sin θ) = −cot θ, a completely different (and wrong) curve.",
+      "## 9. Deep Conceptual — Logarithmic Differentiation as Linearisation\n\n- **ln converts powers to products:** ln(u^v) = v ln u — the log is an isomorphism from multiplication to addition, and it *linearises* the hardest differentiation problems. After one ln, every u^v question is a product rule question plus one multiplication by y.\n- **The universal shape:** y′ = y·(d/dx ln y) — differentiate the log, multiply by the original. The answer's architecture is fixed before any computation; only the bracket varies.\n- **Bonus uses:** differentiating long products f₁f₂⋯fₙ (ln splits it into a sum of logs — each term's derivative is simple); checking answers numerically (log-differentiate both sides of a candidate identity).",
+      "## 10. Deep Conceptual — Higher-Order Derivatives as Differential Equations\n\n- **Second derivatives measure acceleration** (position → velocity → acceleration), curvature, and concavity — each application extracts one more layer of the function's structure.\n- **The pattern behind y₂ + m²y = 0:** y = A cos mx + B sin mx satisfies y′′ = −m²y — sinusoids are the *eigenfunctions* of d²/dx². Every \"show that y satisfies …\" question is verifying that a function solves a differential equation: the derivative table's deepest application.\n- **Leibniz's rule** (fg)⁽ⁿ⁾ = Σ C(n,k) f⁽ⁿ⁻ᵏ⁾g⁽ᵏ⁾ is the product rule with binomial coefficients — differentiation of products obeys the same algebra as powers of sums, which is why (D) behaves like a number in operator algebra.",
+      "```svg Parametric: dy/dx = (dy/dt)/(dx/dt)\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"200\" cy=\"100\" r=\"8\" fill=\"#111827\"/><path d=\"M200 100 C 280 40, 380 40, 460 100 C 500 140, 540 140, 570 120\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"460\" cy=\"100\" r=\"6\" fill=\"#991b1b\"/><text x=\"200\" y=\"140\" fill=\"#6b7280\">t = 0</text><text x=\"480\" y=\"80\" fill=\"#991b1b\">t = t&#8321;</text><text x=\"320\" y=\"185\" fill=\"#374151\">both x and y driven by the parameter t</text></g></svg>\n```"
+    ],
+    "keyPoints": [
+      "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u => y' = y(v' ln u + vu'/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f'', f'''...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k)."
+    ],
+    "importantConcepts": [
+      "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it."
+    ],
+    "examples": [
+      "***The x^x litmus test*** - neither power nor exponential rule applies when both base and exponent vary: ln y = x ln x is the universal escape hatch."
+    ],
+    "universalFacts": [
+      "Gear trains multiply rates like the chain rule: output speed = gear ratio (outer) times input speed (inner) - differentiation's mechanics is mechanics."
+    ],
+    "importantStatements": [
+      "\"(fg)' = f'g + fg'; (f/g)' = (f'g - fg')/g^2; dy/dx = dy/du du/dx; y = u^v => y' = y(v' ln u + vu'/u).\""
+    ],
+    "importantNotes": [
+      "Verified PYQs: NEB 2023 product rule sin x cos x; NEB 2022 x^x, sin^2 x e^x, (1+x)^(1/x); NEB 2023 (sin x)^cos x - assigned to this row. Other items NEB-style practice."
+    ],
+    "examShortTricks": [
+      "u^v both variable: ln y first. Parametric: dy/dt over dx/dt; second derivative divides by dx/dt again. Implicit: differentiate through, solve linearly for y'."
+    ],
+    "examNotes": [
+      "For \"show that\" derivative questions, keep y in the final answer when the target form does - substituting it out loses the match."
+    ],
+    "formulas": [
+      "- (fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²\n- chain: dy/dx = (dy/du)(du/dx)\n- parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt)\n- log-diff: y = u^v ⟹ y′ = y(v′ ln u + vu′/u)"
+    ],
+    "practice": [
+      "Differentiate sin x·cos x by the product rule.",
+      "Differentiate xˣ, sin²x·eˣ, (1+x)^{1/x}.",
+      "Show dy/dx for y = (sin x)^{cos x}."
+    ],
+    "practiceQuestions": [
+      "**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = **cos x·cos x + sin x·(−sin x)** = cos²x − sin²x. **Simplify:** by the double-angle identity, cos²x − sin²x = **cos 2x**. **Cross-check:** sin x·cos x = ½·sin 2x, so differentiating directly gives ½·2cos 2x = cos 2x ✓ — the two routes agree, and the product rule has delivered a double angle.",
+      "**NEB 2022 (verified PYQ): Differentiate with respect to x: (i) y = xˣ, (ii) y = sin²x · eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic differentiation** (both base and exponent variable — neither single rule applies): ln y = x ln x ⟹ y′/y = 1·ln x + x·(1/x) = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = [d/dx(sin²x)]·eˣ + sin²x·(eˣ)′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)** (using 2 sin x cos x = sin 2x). **(iii) Logarithmic:** ln y = (1/x)·ln(1+x); differentiate the product: y′/y = (−1/x²)·ln(1+x) + (1/x)·(1/(1+x)) ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**. Three different rule-combinations, one page — the toolkit triage in a single question.",
+      "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x · cot x − sin x · log_e(sin x)). (3m)** — **Step 1 — take logs** (u^v with both parts variable): ln y = cos x · ln(sin x). **Step 2 — differentiate both sides in x** (product rule on the right; chain rule inserts y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·[cos x/sin x] = **−sin x·ln(sin x) + cos x·cot x**. **Step 3 — solve for y′:** multiply by y: dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — matching the required form exactly, with y retained (the target keeps y unexpanded; substituting (sin x)^{cos x} back is optional but the shown form is the mark).",
+      "**NEB-style (6m): For the cycloid x = a(θ − sin θ), y = a(1 − cos θ), find dy/dx and d²y/dx².** — **First derivative (parametric rule):** dx/dθ = a(1 − cos θ); dy/dθ = a sin θ ⟹ dy/dx = a sin θ/[a(1 − cos θ)] = sin θ/(1 − cos θ). **Simplify with half-angles:** sin θ = 2 sin(θ/2)cos(θ/2) and 1 − cos θ = 2sin²(θ/2) ⟹ dy/dx = **cot(θ/2)**. **Second derivative (the correct route):** d²y/dx² = [d/dθ(dy/dx)]/(dx/dθ). Differentiate cot(θ/2) in θ: d/dθ[cot(θ/2)] = −cosec²(θ/2)·(1/2). Divide by dx/dθ = a(1 − cos θ) = 2a sin²(θ/2): d²y/dx² = [−½cosec²(θ/2)]/[2a sin²(θ/2)] = **−1/(4a sin⁴(θ/2))**. **Deep points:** (1) the trap avoided — (d²y/dθ²)/(d²x/dθ²) = (−a cos θ)/(a sin θ) = −cot θ is *wrong*; the correct answer divides by dx/dθ twice via the operator route; (2) the second derivative is negative for 0 < θ < 2π ⟹ the cycloid's arch is concave down throughout — the brachistochrone curve's descent is always flattening.",
+      "**NEB-style (5m): If x² + xy + y² = 7, find dy/dx by implicit differentiation and the equation of the tangent at (1, 2).** — **Differentiate through in x** (y is y(x); the product term needs the product rule): 2x + [y + x·y′] + 2y·y′ = 0. **Collect y′ terms:** (x + 2y)y′ = −(2x + y) ⟹ **dy/dx = −(2x + y)/(x + 2y)**. **At (1, 2):** dy/dx = −(2 + 2)/(1 + 4) = **−4/5**. **Tangent line:** y − 2 = (−4/5)(x − 1) ⟹ **4x + 5y = 14**. **Check the point lies on the curve:** 1 + 2 + 4 = 7 ✓. **Deep points:** (1) implicit differentiation is the chain rule applied to every y — each y-term contributes a y′ factor, turning the equation into a *linear* equation in y′ that is solved algebraically; (2) the derivative formula −(2x+y)/(x+2y) works at *every* curve point at once — one differentiation prices the whole family of tangents, which is why implicit methods beat solving for y explicitly.",
+      "**NEB-style (5m): If y = A cos(mx) + B sin(mx), show that d²y/dx² + m²y = 0.** — **First derivative (linearity + chain):** y′ = A(−m sin mx) + B(m cos mx) = **−Am sin mx + Bm cos mx**. **Second derivative:** y′′ = −Am(m cos mx) + Bm(−m sin mx) = **−m²(A cos mx + B sin mx) = −m²y**. **Rearrange: y′′ + m²y = 0** ∎. **Deep conceptual reading:** sinusoidal functions are the natural *eigenfunctions* of the operator d²/dx² — differentiating twice returns the function multiplied by −m². This is the differential equation of simple harmonic motion (spring–mass, pendulum small-angle): position y, acceleration y′′, and the equation says acceleration is proportional to displacement with a restoring sign. Every \"show that y satisfies y′′ + m²y = 0\" question is a two-line verification, but its physics is the entire theory of oscillation — the derivative table's most consequential corollary.",
+      "**NEB-style (6m): If y = (sin x)^{cos x}, show that dy/dx = y(cos x·cot x − sin x·log_e(sin x)), and find dy/dx at x = π/4.** — **Logarithmic differentiation:** ln y = cos x·ln(sin x). **Differentiate** (product rule on the right; y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x) = −sin x·ln(sin x) + cos x·cot x. **Multiply by y:** dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — the required form. **At x = π/4:** sin x = cos x = 1/√2; cot x = 1; y = (1/√2)^{1/√2}. Compute the bracket: cos x·cot x = (1/√2)(1) = 1/√2; sin x·ln(sin x) = (1/√2)·ln(1/√2) = (1/√2)(−½ ln 2) = −(ln 2)/(2√2). Bracket = 1/√2 + (ln 2)/(2√2) = (2 + ln 2)/(2√2). **Answer:** dy/dx = (1/√2)^{1/√2}·(2 + ln 2)/(2√2). **Deep points:** (1) keeping y unexpanded matches the target form — substituting (sin x)^{cos x} back is optional; (2) evaluating at a point tests whether the symbolic answer is computable — the bracket is a clean closed form, confirming the differentiation."
+    ]
+  },
+  "importantConcepts": [
+    "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it."
+  ],
+  "importantStatements": [
+    "\"(fg)' = f'g + fg'; (f/g)' = (f'g - fg')/g^2; dy/dx = dy/du du/dx; y = u^v => y' = y(v' ln u + vu'/u).\""
+  ],
+  "importantNotes": [
+    "Verified PYQs: NEB 2023 product rule sin x cos x; NEB 2022 x^x, sin^2 x e^x, (1+x)^(1/x); NEB 2023 (sin x)^cos x - assigned to this row. Other items NEB-style practice."
+  ],
+  "examNotes": [
+    "For \"show that\" derivative questions, keep y in the final answer when the target form does - substituting it out loses the match."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Differentiate y = x²·sin x.",
+      "steps": [
+        "Product rule: (uv)′ = u′v + uv′",
+        "u = x², v = sin x",
+        "2x·sin x + x²·cos x"
+      ],
+      "answer": "2x sin x + x² cos x."
+    },
+    {
+      "id": "2",
+      "question": "Differentiate y = sin(x²) — state the rule used.",
+      "steps": [
+        "Chain rule: outer′ × inner′",
+        "cos(x²) · 2x"
+      ],
+      "answer": "2x cos(x²)."
+    },
+    {
+      "id": "3",
+      "question": "Differentiate y = x/(x+1).",
+      "steps": [
+        "Quotient rule: (u′v − uv′)/v²",
+        "[1·(x+1) − x·1]/(x+1)²"
+      ],
+      "answer": "1/(x+1)²."
+    },
+    {
+      "id": "4",
+      "question": "If x = t², y = 2t, find dy/dx.",
+      "steps": [
+        "dy/dt = 2, dx/dt = 2t",
+        "dy/dx = (dy/dt)/(dx/dt) = 2/(2t) = 1/t"
+      ],
+      "answer": "1/t (parametric rule)."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "The chain rule gives d/dx f(g(x)) =",
+      "options": [
+        "f′(x)g′(x)",
+        "f′(g(x))·g′(x)",
+        "f(g′(x))",
+        "g′(f(x))"
+      ],
+      "answer": "B",
+      "explanation": "Differentiate the outer at the inner value, times the inner derivative."
+    },
+    {
+      "question": "d/dx (u/v) is:",
+      "options": [
+        "u′/v",
+        "(u′v − uv′)/v²",
+        "(uv′ − u′v)/v²",
+        "u′v′"
+      ],
+      "answer": "B",
+      "explanation": "Quotient rule — order matters in the numerator."
+    },
+    {
+      "question": "For parametric curves, dy/dx =",
+      "options": [
+        "dy/dt × dx/dt",
+        "(dy/dt)/(dx/dt)",
+        "dx/dy",
+        "dt/dx"
+      ],
+      "answer": "B",
+      "explanation": "Chain through the parameter."
+    }
+  ],
+  "specialNotes": [
+    "Product/quotient/chain order of application: simplify first — rewriting x/(x+1) as 1 − 1/(x+1) makes differentiation trivial.",
+    "Implicit differentiation: differentiate every term, attaching y′ to y-terms, then solve for y′."
+  ],
+  "importantTasks": [
+    "Differentiate five functions covering product, quotient, chain, parametric and implicit cases.",
+    "Find the second derivative of one function and interpret its sign (concavity)."
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+        "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+        "1. Topic Introduction — The Differentiation Toolkit",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u => y' = y(v' ln u + vu'/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f'', f'''...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k).",
+        "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+        "chain: dy/dx = (dy/du)(du/dx)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 4,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+      "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)"
+    ],
+    "leadsTo": [
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+      "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+      "The definite integral; the definite integral as an area under the given curve; area between two curves"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 4,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives\" is a derivation & proof topic. It builds on: Continuity of a function, types of discontinuity, graphs of discontinuous function; Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms). It prepares the learner for: Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection; Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Continuity of a function, types of discontinuity, graphs of discontinuous function and Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u => y' = y(v' ln u + vu'/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f'', f'''...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). · The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g² · chain: dy/dx = (dy/du)(du/dx) · parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt) · log-diff: y = u^v ⟹ y′ = y(v′ ln u + vu′/u)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Differentiation Toolkit → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: rules of differentiation, derivatives of parametric, implicit functions, higher order derivatives (within Calculus). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The x^x litmus test - neither power nor exponential rule applies when both base and exponent vary: ln y = x ln x is the universal escape hatch. · Differentiate sin x·cos x by the product rule. · Differentiate xˣ, sin²x·eˣ, (1+x)^{1/x}."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For \"show that\" derivative questions, keep y in the final answer when the target form does - substituting it out loses the match. · u^v both variable: ln y first. Parametric: dy/dt over dx/dt; second derivative divides by dx/dt again. Implicit: differentiate through, solve linearly for y'."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "Read the core definition: The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it.",
+      "Study 1. Topic Introduction — The Differentiation Toolkit",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Differentiation Toolkit",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "c…",
+        "pa…",
+        "log…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Di…",
+        "Sho…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "u…"
+      ]
+    },
+    "summary": "The **differentiation toolkit** turns the table into universal machinery. **Product rule** (fg)′ = f′g + fg′ (sin x·cos x → cos²x − sin²x = cos 2x, NEB 2023) and **quotient rule** (f′g − fg′)/g² are the workhorses; the **chain rule** dy/dx = dy/du·du/dx is the master — outer table, inner derivative, multiply. **Parametric curves** differentiate as (dy/dt)/(dx/dt), with the second derivative requiring a *second* division by dx/dt (the classic trap). **Implicit equations** differentiate through with y = y(x), then solve linearly for y′. And **logarithmic differentiation** is the power-tool for u(x)^{v(x)} — ln y = v ln u, then y′ = y(v′ ln u + vu′/u): xˣ → xˣ(ln x + 1), (1+x)^{1/x}, and NEB 2023's show-that (sin x)^{cos x} → y(cos x·cot x − sin x·ln(sin x)). **Higher orders** repeat the operation, with **Leibniz** generalising the product rule binomially. Triage the situation, pick the rule, execute."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = **cos x·cos x + sin x·(−sin x)** = cos²x − sin²x. **Simplify:** by the double-angle identity, cos²x − sin²x = **cos 2x**. **Cross-check:** sin x·cos x = ½·sin 2x, so differentiating directly gives ½·2cos 2x = cos 2x ✓ — the two routes agree, and the product rule has delivered a double angle.",
+      "**NEB 2022 (verified PYQ): Differentiate with respect to x: (i) y = xˣ, (ii) y = sin²x · eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic differentiation** (both base and exponent variable — neither single rule applies): ln y = x ln x ⟹ y′/y = 1·ln x + x·(1/x) = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = [d/dx(sin²x)]·eˣ + sin²x·(eˣ)′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)** (using 2 sin x cos x = sin 2x). **(iii) Logarithmic:** ln y = (1/x)·ln(1+x); differentiate the product: y′/y = (−1/x²)·ln(1+x) + (1/x)·(1/(1+x)) ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**. Three different rule-combinations, one page — the toolkit triage in a single question.",
+      "**NEB 2023 (verified PYQ): If y = (sin x)^{cos x}, show that dy/dx = y(cos x · cot x − sin x · log_e(sin x)). (3m)** — **Step 1 — take logs** (u^v with both parts variable): ln y = cos x · ln(sin x). **Step 2 — differentiate both sides in x** (product rule on the right; chain rule inserts y′/y on the left): y′/y = (−sin x)·ln(sin x) + cos x·[cos x/sin x] = **−sin x·ln(sin x) + cos x·cot x**. **Step 3 — solve for y′:** multiply by y: dy/dx = **y(cos x·cot x − sin x·log_e(sin x))** ∎ — matching the required form exactly, with y retained (the target keeps y unexpanded; substituting (sin x)^{cos x} back is optional but the shown form is the mark).",
+      "**NEB-style (6m): For the cycloid x = a(θ − sin θ), y = a(1 − cos θ), find dy/dx and d²y/dx².** — **First derivative (parametric rule):** dx/dθ = a(1 − cos θ); dy/dθ = a sin θ ⟹ dy/dx = a sin θ/[a(1 − cos θ)] = sin θ/(1 − cos θ). **Simplify with half-angles:** sin θ = 2 sin(θ/2)cos(θ/2) and 1 − cos θ = 2sin²(θ/2) ⟹ dy/dx = **cot(θ/2)**. **Second derivative (the correct route):** d²y/dx² = [d/dθ(dy/dx)]/(dx/dθ). Differentiate cot(θ/2) in θ: d/dθ[cot(θ/2)] = −cosec²(θ/2)·(1/2). Divide by dx/dθ = a(1 − cos θ) = 2a sin²(θ/2): d²y/dx² = [−½cosec²(θ/2)]/[2a sin²(θ/2)] = **−1/(4a sin⁴(θ/2))**. **Deep points:** (1) the trap avoided — (d²y/dθ²)/(d²x/dθ²) = (−a cos θ)/(a sin θ) = −cot θ is *wrong*; the correct answer divides by dx/dθ twice via the operator route; (2) the second derivative is negative for 0 < θ < 2π ⟹ the cycloid's arch is concave down throughout — the brachistochrone curve's descent is always flattening.",
+      "**NEB-style (5m): If x² + xy + y² = 7, find dy/dx by implicit differentiation and the equation of the tangent at (1, 2).** — **Differentiate through in x** (y is y(x); the product term needs the product rule): 2x + [y + x·y′] + 2y·y′ = 0. **Collect y′ terms:** (x + 2y)y′ = −(2x + y) ⟹ **dy/dx = −(2x + y)/(x + 2y)**. **At (1, 2):** dy/dx = −(2 + 2)/(1 + 4) = **−4/5**. **Tangent line:** y − 2 = (−4/5)(x − 1) ⟹ **4x + 5y = 14**. **Check the point lies on the curve:** 1 + 2 + 4 = 7 ✓. **Deep points:** (1) implicit differentiation is the chain rule applied to every y — each y-term contributes a y′ factor, turning the equation into a *linear* equation in y′ that is solved algebraically; (2) the derivative formula −(2x+y)/(x+2y) works at *every* curve point at once — one differentiation prices the whole family of tangents, which is why implicit methods beat solving for y explicitly."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "chain: dy/dx = (dy/du)(du/dx)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules",
+          "sum, product, quotient, chain.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "chain: dy/dx = (dy/du)(du/dx)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "u^v both variable: ln y first. Parametric: dy/dt over dx/dt; second derivative divides by dx/dt again. Implicit: differentiate through, solve linearly for y'.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The chain rule gives d/dx f(g(x)) =",
+          "B",
+          "Differentiate the outer at the inner value, times the inner derivative."
+        ],
+        [
+          "Q2",
+          "d/dx (u/v) is:",
+          "B",
+          "Quotient rule — order matters in the numerator."
+        ],
+        [
+          "Q3",
+          "For parametric curves, dy/dx =",
+          "B",
+          "Chain through the parameter."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+        "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+        "1. Topic Introduction — The Differentiation Toolkit",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u => y' = y(v' ln u + vu'/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f'', f'''...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k).",
+        "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+        "chain: dy/dx = (dy/du)(du/dx)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **differentiation toolkit** turns the table into universal machinery. **Product rule** (fg)′ = f′g + fg′ (sin x·cos x → cos²x − sin²x = cos 2x, NEB 2023) and **quotient rule** (f′g − fg′)/g² are the workhorses; the **chain rule** dy/dx = dy/du·du/dx is the master — outer table, inner derivative, multiply. **Parametric curves** differentiate as (dy/dt)/(dx/dt), with the second derivative requiring a *second* division by dx/dt (the classic trap). **Implicit equations** differentiate through with y = y(x), then solve linearly for y′. And **logarithmic differentiation** is the power-tool for u(x)^{v(x)} — ln y = v ln u, then y′ = y(v′ ln u + vu′/u): xˣ → xˣ(ln x + 1), (1+x)^{1/x}, and NEB 2023's show-that (sin x)^{cos x} → y(cos x·cot x − sin x·ln(sin x)). **Higher orders** repeat the operation, with **Leibniz** generalising the product rule binomially. Triage the situation, pick the rule, execute.",
+          "The chain rule is the master rule: outer table derivative times inner derivative - product, quotient and every composite reduce to it.",
+          "Product rule: (fg)' = f'g + fg'. Quotient rule: (f/g)' = (f'g - fg')/g^2. Chain rule: (f o g)' = f'(g(x)) g'(x), i.e. dy/dx = dy/du du/dx - the master rule. Parametric: x = x(t), y = y(t) => dy/dx = (dy/dt)/(dx/dt); d^2y/dx^2 = [d/dt(dy/dx)]/(dx/dt) - divide by dx/dt again. Implicit: differentiate F(x, y) = 0 in x with y = y(x), solve for dy/dx. Logarithmic differentiation for u(x)^v(x): ln y = v ln u => y' = y(v' ln u + vu'/u) - handles x^x, (sin x)^cos x, (1+x)^(1/x). Higher orders: f'', f'''...; Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Differentiation Toolkit",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"(fg)' = f'g + fg'; (f/g)' = (f'g - fg')/g^2; dy/dx = dy/du du/dx; y = u^v => y' = y(v' ln u + vu'/u).\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+          "chain: dy/dx = (dy/du)(du/dx)",
+          "parametric: dy/dx = (dy/dt)/(dx/dt); d²y/dx² = (d/dt(dy/dx))/(dx/dt)",
+          "log-diff: y = u^v ⟹ y′ = y(v′ ln u + vu′/u)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The x^x litmus test*** - neither power nor exponential rule applies when both base and exponent vary: ln y = x ln x is the universal escape hatch."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "u^v both variable: ln y first. Parametric: dy/dt over dx/dt; second derivative divides by dx/dt again. Implicit: differentiate through, solve linearly for y'.",
+          "For \"show that\" derivative questions, keep y in the final answer when the target form does - substituting it out loses the match."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2023 (verified PYQ): Find the derivative of y = sin x · cos x using the product rule. (3m)** — **Product rule:** y′ = (sin x)′·cos x + sin x·(cos x)′ = **cos x·cos x + sin x·(−sin x)** = cos²x − sin²x. **Simplify:** by the double-angle identity, cos²x − sin²x = **cos 2x**. **Cross-check:** sin x·cos x = ½·sin 2x, so differentiating directly gives ½·2cos 2x = cos 2x ✓ — the two routes agree, and the product rule has delivered a double angle.",
+          "**NEB 2022 (verified PYQ): Differentiate with respect to x: (i) y = xˣ, (ii) y = sin²x · eˣ, (iii) y = (1+x)^{1/x}. (3m)** — **(i) Logarithmic differentiation** (both base and exponent variable — neither single rule applies): ln y = x ln x ⟹ y′/y = 1·ln x + x·(1/x) = ln x + 1 ⟹ **y′ = xˣ(ln x + 1)**. **(ii) Product + chain:** y′ = [d/dx(sin²x)]·eˣ + sin²x·(eˣ)′ = (2 sin x cos x)·eˣ + sin²x·eˣ = **eˣ(sin 2x + sin²x)** (using 2 sin x cos x = sin 2x). **(iii) Logarithmic:** ln y = (1/x)·ln(1+x); differentiate the product: y′/y = (−1/x²)·ln(1+x) + (1/x)·(1/(1+x)) ⟹ **y′ = (1+x)^{1/x}·[x/(1+x) − ln(1+x)]/x²**. Three different rule-combinations, one page — the toolkit triage in a single question."
+        ]
+      }
+    ]
+  }
 }

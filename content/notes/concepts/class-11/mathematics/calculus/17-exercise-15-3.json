@@ -300,6 +300,390 @@
       "caption": "L'Hôpital's rule application",
       "imageUrl": null,
       "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Continuity of Functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of Functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Continuity of Functions",
+        "1. Topic Introduction — Continuity From Limits",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of Functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of Functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Exercise 15.3 workflow: (1) domain - undefined points are suspects; (2) closure continuity - polynomials, rationals off zeros, roots, trig, exp, log, compositions certify whole intervals; (3) triage suspects: compute limit(s) and f(a), classify continuous / removable / jump / infinite, state the repair. Piecewise seam: LHL from left branch, RHL from right branch, compare with f(a) - unanimous agreement = continuous; sides differ = jump; sides equal but value differs = removable mismatch. Rational triage: cancel shared zeros (holes), survivors are walls. Full report: continuity set + each break's type + repair verdict.",
+        "seam test: LHL = RHL = f(a) ⟺ continuous at the junction",
+        "removable repair: f(a) := lim_{x→a} f(x)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Continuity of Functions\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Closure theorems make continuity cheap: certify intervals by family membership, spend testing effort only on the finite suspect list.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Closure theorems make continuity cheap: certify intervals by family membership, spend testing effort only on the finite suspect list."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Exercise 15.3 workflow: (1) domain - undefined points are suspects; (2) closure continuity - polynomials, rationals off zeros, roots, trig, exp, log, compositions certify whole intervals; (3) triage suspects: compute limit(s) and f(a), classify continuous / removable / jump / infinite, state the repair. Piecewise seam: LHL from left branch, RHL from right branch, compare with f(a) - unanimous agreement = continuous; sides differ = jump; sides equal but value differs = removable mismatch. Rational triage: cancel shared zeros (holes), survivors are walls. Full report: continuity set + each break's type + repair verdict. · Closure theorems make continuity cheap: certify intervals by family membership, spend testing effort only on the finite suspect list."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "seam test: LHL = RHL = f(a) ⟺ continuous at the junction · removable repair: f(a) := lim_{x→a} f(x) · rational: shared zeros → holes; surviving zeros → walls"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Continuity From Limits → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The closed seam - x^2 below 1 and 2x - 1 above meet at height 1 with f(1) = 1: three claims, unanimous - the seam is invisible. · Classify the breaks of (x² − 4x + 3)/(x² − 9). · Check continuity of {x², x ≤ 1; 2x − 1, x > 1} at the seam."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Give the continuity set explicitly (R minus the breaks) - the set statement is the answer's frame, not a footnote. · Domain, closure, triage. Piecewise: both branches, both sides, the value. Cancel-then-triage rationals. Report set + types + repairs."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Closure theorems make continuity cheap: certify intervals by family membership, spend testing effort only on the finite suspect list.",
+      "Study 1. Topic Introduction — Continuity From Limits",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Continuity From Limits",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "r…",
+        "ra…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Ch…",
+        "Cla…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Exercise 15.3 is the **integration drill**: run the full continuity workflow. **Step 1**, the domain — undefined points head the suspect list. **Step 2**, **closure continuity**: polynomials, rationals off their zeros, roots, trig, exponentials, logs and compositions certify whole intervals without testing. **Step 3**, **triage the suspects**: compute the limit(s) and f(a), classify (continuous / removable / jump / infinite), and state the repair. **Piecewise seams** are three-way meetings — LHL from the left branch, RHL from the right, the assigned value as third party: unanimous (x² and 2x−1 meeting at height 1) is continuous; side-disagreement is a jump; value-disagreement is a removable mismatch (f(2) = 8 vs limit 5 — one redefinition repairs it). **Rationals**: cancel shared zeros into holes ((x²−4x+3)/(x²−9): hole at (3, 1/3)), triage survivors into walls (x = −3, infinite). Report the **continuity set**, every break's type, and every repair — the complete answer, every time."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Find the points of discontinuity of f(x) = (x² − 4x + 3)/(x² − 9), classify each, and state the continuity set.** — **Factor:** numerator (x − 1)(x − 3); denominator (x − 3)(x + 3). **Triage the suspects** (denominator zeros 3 and −3): **At x = 3** — a *shared* zero: cancel to get (x − 1)/(x + 3) for x ≠ 3; the limit is (3−1)/(3+3) = 2/6 = **1/3**, while f(3) is undefined ⟹ **removable discontinuity, hole at (3, 1/3)**; repair f(3) = 1/3. **At x = −3** — a *surviving* zero: numerator (−3)² − 4(−3) + 3 = 9 + 12 + 3 = 24 ≠ 0 with denominator → 0 ⟹ blow-up ⟹ **infinite discontinuity** (wall at x = −3; odd multiplicity ⟹ split sides); non-removable. **Elsewhere:** closure (rational off zeros) certifies continuity. **Continuity set: ℝ \\ {−3, 3}.**",
+      "**NEB-style (3m): Discuss the continuity of f(x) = x² for x ≤ 1 and f(x) = 2x − 1 for x > 1 at the junction x = 1.** — **Left-hand limit** (left branch): lim_{x→1⁻} x² = **1**. **Right-hand limit** (right branch): lim_{x→1⁺} (2x − 1) = **1**. **Assigned value:** f(1) = 1² = **1** (the point belongs to the left branch). **Verdict:** LHL = RHL = f(1) = 1 — the three-way agreement holds ⟹ **f is continuous at x = 1**. **Elsewhere:** both branches are polynomials, continuous on their open pieces by closure ⟹ f is continuous on **all of ℝ**. The seam closes perfectly: the parabola hands over to the line at exactly the same height — the designed-to-continuous piecewise function.",
+      "**NEB-style (3m): For f(x) = x + 3 (x ≠ 2) and f(2) = 8, classify the discontinuity and state the repair.** — **Limit:** the branch x + 3 is continuous, so lim_{x→2} f(x) = 2 + 3 = **5**. **Value:** f(2) = **8**. **Comparison:** the limit exists but f(2) = 8 ≠ 5 ⟹ condition 3 of the three-part test fails ⟹ **removable discontinuity (mismatch type)**. **Graph:** the line y = x + 3 with a **detached closed dot** at (2, 8) floating above the missing point of the line. **Repair:** redefine f(2) = 5; the repaired function is the line itself, continuous on all of ℝ. One value, one line of repair — the mismatch is the taxonomy's mildest break.",
+      "**NEB-style (6m): Fully analyse the continuity of f(x) = (x² − 9)/(x² − 2x − 3) on ℝ, classifying every discontinuity and stating repairs.** — **Step 1 — domain:** denominator (x − 1)(x + 3) = 0 at x = 1, −3 ⟹ suspects: {1, −3}. **Step 2 — closure:** elsewhere f is rational with nonzero denominator ⟹ continuous on ℝ \\ {−3, 1}. **Step 3 — triage. Factor the numerator:** x² − 9 = (x − 3)(x + 3) ⟹ f(x) = (x − 3)/(x − 1) after cancelling (x + 3) (licensed off x = −3). **At x = −3:** cancelled root ⟹ limit exists: (−6)/(−4) = **3/2** ⟹ **removable** (hole); repair f(−3) = 3/2. **At x = 1:** surviving denominator root; numerator → −2 ≠ 0 ⟹ blow-up: as x → 1⁺, (x−1) > 0 small, (x−3) < 0 ⟹ → **−∞**; as x → 1⁻ ⟹ → **+∞** ⟹ **infinite** (splitting wall), non-removable. **Full report:** continuous on ℝ \\ {−3, 1}; removable at −3 (repair value 3/2); infinite at 1 (no repair). **Deep point:** one factorisation powered the entire audit — cancelled root ⟹ hole, surviving root ⟹ wall; the classification and the limits were the same computation read twice.",
+      "**NEB-style (6m): For f(x) = x + 2 for x < 1, f(x) = ax² + b for x ≥ 1, find a and b making f continuous at 1, and verify with the three-part test.** — **LHL (x → 1⁻):** lim (x + 2) = **3**. **RHL (x → 1⁺):** lim (ax² + b) = **a + b**. **Value:** f(1) = a + b (≥ owns the point). **Continuity demands:** RHL = LHL = f(1) ⟹ **a + b = 3**. **One-parameter family:** e.g. a = 1, b = 2; or a = 3, b = 0; or a = 0, b = 3. **Verify (a = 1, b = 2):** Part 1 — f(1) = 3 exists ✓; Part 2 — LHL = RHL = 3 ⟹ limit 3 exists ✓; Part 3 — 3 = 3 ✓ ⟹ continuous at 1. **Deep point:** one seam imposes one linear equation; the solution family is a line in (a, b)-space, and any member passes the three-part test identically — continuity constraints are linear, which is why \"find the constants\" questions reduce to algebra systems once the one-sided limits are computed."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Continuity of Functions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Continuity of Functions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Exercise 15.3 workflow: (1) domain - undefined points are suspects; (2) closure continuity - polynomials, rationals off zeros, roots, trig, exp, log, compositions certify whole intervals; (3) triage suspects: compute lim…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "seam test: LHL = RHL = f(a) ⟺ continuous at the junction",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "removable repair: f(a) := lim_{x→a} f(x)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "rational: shared zeros → holes; surviving zeros → walls",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Closure theorems make continuity cheap: certify intervals by family membership, spend testing effort only on the finite suspect list.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Sandwich/Squeeze is a last resort. ✅ For sin x/x and oscillation-bounded functions it is the primary (and honest) tool."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "seam test: LHL = RHL = f(a) ⟺ continuous at the junction",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "removable repair: f(a) := lim_{x→a} f(x)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "rational: shared zeros → holes; surviving zeros → walls",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Domain, closure, triage. Piecewise: both branches, both sides, the value. Cancel-then-triage rationals. Report set + types + repairs.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Bounded function × function tending to 0 gives:",
+          "B",
+          "Squeeze argument."
+        ],
+        [
+          "Q2",
+          "The squeeze theorem needs:",
+          "B",
+          "Same-limit sandwich."
+        ],
+        [
+          "Q3",
+          "lim(x→∞) (cos x)/x =",
+          "B",
+          "Bounded numerator, growing denominator."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Continuity of Functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of Functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Continuity of Functions",
+        "1. Topic Introduction — Continuity From Limits",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of Functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of Functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Exercise 15.3 workflow: (1) domain - undefined points are suspects; (2) closure continuity - polynomials, rationals off zeros, roots, trig, exp, log, compositions certify whole intervals; (3) triage suspects: compute limit(s) and f(a), classify continuous / removable / jump / infinite, state the repair. Piecewise seam: LHL from left branch, RHL from right branch, compare with f(a) - unanimous agreement = continuous; sides differ = jump; sides equal but value differs = removable mismatch. Rational triage: cancel shared zeros (holes), survivors are walls. Full report: continuity set + each break's type + repair verdict.",
+        "seam test: LHL = RHL = f(a) ⟺ continuous at the junction",
+        "removable repair: f(a) := lim_{x→a} f(x)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Continuity of Functions",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Exercise 15.3 is the **integration drill**: run the full continuity workflow. **Step 1**, the domain — undefined points head the suspect list. **Step 2**, **closure continuity**: polynomials, rationals off their zeros, roots, trig, exponentials, logs and compositions certify whole intervals without testing. **Step 3**, **triage the suspects**: compute the limit(s) and f(a), classify (continuous / removable / jump / infinite), and state the repair. **Piecewise seams** are three-way meetings — LHL from the left branch, RHL from the right, the assigned value as third party: unanimous (x² and 2x−1 meeting at height 1) is continuous; side-disagreement is a jump; value-disagreement is a removable mismatch (f(2) = 8 vs limit 5 — one redefinition repairs it). **Rationals**: cancel shared zeros into holes ((x²−4x+3)/(x²−9): hole at (3, 1/3)), triage survivors into walls (x = −3, infinite). Report the **continuity set**, every break's type, and every repair — the complete answer, every time.",
+          "Closure theorems make continuity cheap: certify intervals by family membership, spend testing effort only on the finite suspect list.",
+          "Exercise 15.3 workflow: (1) domain - undefined points are suspects; (2) closure continuity - polynomials, rationals off zeros, roots, trig, exp, log, compositions certify whole intervals; (3) triage suspects: compute limit(s) and f(a), classify continuous / removable / jump / infinite, state the repair. Piecewise seam: LHL from left branch, RHL from right branch, compare with f(a) - unanimous agreement = continuous; sides differ = jump; sides equal but value differs = removable mismatch. Rational triage: cancel shared zeros (holes), survivors are walls. Full report: continuity set + each break's type + repair verdict."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Continuity From Limits",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"f is continuous at a iff f(a), the limit, and their equality all hold; classify every break and state its repair.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "seam test: LHL = RHL = f(a) ⟺ continuous at the junction",
+          "removable repair: f(a) := lim_{x→a} f(x)",
+          "rational: shared zeros → holes; surviving zeros → walls"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The closed seam*** - x^2 below 1 and 2x - 1 above meet at height 1 with f(1) = 1: three claims, unanimous - the seam is invisible."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Sandwich/Squeeze is a last resort. ✅ For sin x/x and oscillation-bounded functions it is the primary (and honest) tool."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Domain, closure, triage. Piecewise: both branches, both sides, the value. Cancel-then-triage rationals. Report set + types + repairs.",
+          "Give the continuity set explicitly (R minus the breaks) - the set statement is the answer's frame, not a footnote."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): Find the points of discontinuity of f(x) = (x² − 4x + 3)/(x² − 9), classify each, and state the continuity set.** — **Factor:** numerator (x − 1)(x − 3); denominator (x − 3)(x + 3). **Triage the suspects** (denominator zeros 3 and −3): **At x = 3** — a *shared* zero: cancel to get (x − 1)/(x + 3) for x ≠ 3; the limit is (3−1)/(3+3) = 2/6 = **1/3**, while f(3) is undefined ⟹ **removable discontinuity, hole at (3, 1/3)**; repair f(3) = 1/3. **At x = −3** — a *surviving* zero: numerator (−3)² − 4(−3) + 3 = 9 + 12 + 3 = 24 ≠ 0 with denominator → 0 ⟹ blow-up ⟹ **infinite discontinuity** (wall at x = −3; odd multiplicity ⟹ split sides); non-removable. **Elsewhere:** closure (rational off zeros) certifies continuity. **Continuity set: ℝ \\ {−3, 3}.**",
+          "**NEB-style (3m): Discuss the continuity of f(x) = x² for x ≤ 1 and f(x) = 2x − 1 for x > 1 at the junction x = 1.** — **Left-hand limit** (left branch): lim_{x→1⁻} x² = **1**. **Right-hand limit** (right branch): lim_{x→1⁺} (2x − 1) = **1**. **Assigned value:** f(1) = 1² = **1** (the point belongs to the left branch). **Verdict:** LHL = RHL = f(1) = 1 — the three-way agreement holds ⟹ **f is continuous at x = 1**. **Elsewhere:** both branches are polynomials, continuous on their open pieces by closure ⟹ f is continuous on **all of ℝ**. The seam closes perfectly: the parabola hands over to the line at exactly the same height — the designed-to-continuous piecewise function."
+        ]
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "modern-chemical-manufactures",
@@ -231,6 +231,349 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Modern Chemical Manufactures), \"Manufacture of sodium carbonate by ammonia soda or Solvay process\" is a process & mechanism topic. It builds on: Manufacture of sulphuric acid by contact process; Manufacture of sodium hydroxide by Diaphragm Cell. It prepares the learner for: Fertilizers: chemical fertilizers, types of chemical fertilizers, production of urea with flow-sheet diagram. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Solubility, not reactivity, does the selecting - the process only makes the wanted salt the least soluble thing present.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Manufacture of sulphuric acid by contact process and Manufacture of sodium hydroxide by Diaphragm Cell before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Solubility, not reactivity, does the selecting - the process only makes the wanted salt the least soluble thing present."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Inputs: brine, limestone, recycled ammonia. Steps: (1) NH3 + CO2 + H2O -> NH4HCO3 in ammoniated brine; (2) NH4HCO3 + NaCl -> NaHCO3(s) + NH4Cl - selective by low solubility; (3) 2NaHCO3 -> Na2CO3 + H2O + CO2 (CO2 recycled); (4) 2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O (ammonia recovered; lime from CaCO3 -> CaO + CO2). Net: 2NaCl + CaCO3 -> Na2CO3 + CaCl2. Ammonia = stoichiometric en route, catalytic overall. CaCl2 by-product's weak market is the process's long-term vulnerability. · Solubility, not reactivity, does the selecting - the process only makes the wanted salt the least soluble thing present."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Sodium Carbonate by the Ammonia–Soda (Solvay) Process → 2. Theorem Mirror → 3. Deep Conceptual — Ammonia as a Carrier: The Process's Masterstroke → 4. Deep Conceptual — Why NaHCO3 Precipitates: Solubility as Selectivity"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: manufacture of sodium carbonate by ammonia soda or solvay… (within Modern Chemical Manufactures). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Stoichiometric en route, catalytic overall - ammonia enters every step's equation yet vanishes from the net reaction - a reagent with a catalyst's economics. · Write the four Solvay steps and derive the net reaction. · Explain ammonia's role as a recycled carrier."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the solubility reason for NaHCO3 precipitation - \"sparingly soluble in cold ammoniated brine\" is the mark. · Four equations + the net reaction with ammonia cancelled - the net equation proves the carrier claim."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Manufacture of sodium hydroxide by Diaphragm Cell",
+      "Read the core definition: Solubility, not reactivity, does the selecting - the process only makes the wanted salt the least soluble thing present.",
+      "Study 1. Topic Introduction — Sodium Carbonate by the Ammonia–Soda (Solvay) Process",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Ammonia as a Carrier: The Process's Masterstroke",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Sodium Carbonate by the Ammonia–Soda (Solvay) Process",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Ammonia as a Carrier: The Process's Masterstroke",
+        "4. Deep Conceptual — Why NaHCO3 Precipitates: Solubility as Selectivity"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Arg…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "The Solvay process turns brine and limestone into sodium carbonate with ammonia as the reusable scaffold: carbonation gives NH₄HCO₃, solubility selects NaHCO₃ alone to precipitate, calcination yields the soda and returns the CO₂, and lime closes the ammonia loop — leaving the net equation 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂ with ammonia absent. Stoichiometric en route and catalytic overall, the carrier's recovery efficiency is the plant's pulse; and the calcium chloride mountain, like the Leblanc process's poisoned air before it, teaches that a process survives on its product but is judged by its by-products."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Modern Chemical Manufactures",
+    "nebPriorityScore": 72,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 26,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "modern-chemical-manufactures",
+    "syllabusIndex": 26,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Manufacture of nitric acid by Ostwald's process",
+      "Manufacture of sulphuric acid by contact process",
+      "Manufacture of sodium hydroxide by Diaphragm Cell"
+    ],
+    "leadsTo": [
+      "Fertilizers: chemical fertilizers, types of chemical fertilizers, production of urea with flow-sheet diagram"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): Describe the manufacture of sodium carbonate by the ammonia-soda (Solvay) process.** — **Inputs:** brine (NaCl), limestone (CaCO₃), and ammonia (recycled). **Step 1:** brine is saturated with ammonia and then carbonated with CO₂ (from the lime kiln): NH₃ + CO₂ + H₂O → NH₄HCO₃. **Step 2:** the ammoniated brine meets NaCl and the **sparingly soluble sodium bicarbonate precipitates**: NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (filtered off). **Step 3:** the bicarbonate is **calcined**: 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ — the CO₂ returns to step 1. **Step 4:** the mother liquor's ammonium chloride is treated with lime (from CaCO₃ → CaO + CO₂ in the kiln): 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃↑ + 2H₂O — **ammonia is recovered and recycled**. **Net:** 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂. **Deep point:** the process's signature is the ammonia loop — consumed in no net amount, it is a carrier whose recovery efficiency decides the plant's economy, and writing the net equation with NH₃ absent is the proof that the loop closes.",
+      "**NEB-style (5m): Ammonia is used in large quantities in the Solvay process yet appears in no net equation. Explain this apparent paradox, distinguishing ammonia's role from that of a true catalyst.** — **The paradox resolved:** ammonia *does* participate stoichiometrically in steps 1, 2 and 4 — it is absorbed as NH₄HCO₃, exchanged for Na⁺, and liberated again by lime — but the recovery step returns every mole, so the **net reaction (2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂) contains no ammonia**. **Carrier vs catalyst:** a true catalyst (like V₂O₅ in the Contact process) provides an *alternative pathway* by surface action and is never part of the product's stoichiometry; ammonia is a **reagent en route with a catalyst's overall economics** — it forms actual compounds (NH₄HCO₃, NH₄Cl) and must be chemically regenerated, not merely recovered unchanged. **Why the distinction matters operationally:** a catalyst's losses are trace-metal losses; ammonia's losses are *inventory* losses — every escaping mole is a purchase order, so the recovery tower's efficiency is a watched operating variable. **Deep point:** \"stoichiometric en route, catalytic overall\" is the precise phrase — the Solvay ammonia is neither a reagent (it is not consumed) nor a catalyst (it is not unchanged), but a third category the process invented: the recycled carrier.",
+      "**NEB-style (5m): In the carbonating tower, four salts are possible from the ions Na+, NH4+, Cl- and HCO3-. Explain why only sodium bicarbonate precipitates, and why the tower runs cold.** — **The four candidates:** NaCl, NH₄Cl, NH₄HCO₃, NaHCO₃. The first three are all **readily soluble** in the concentrated ammoniated brine and remain dissolved; **NaHCO₃ alone is sparingly soluble** in the cold, concentrated solution — it is the only salt whose solubility product is exceeded, so it alone crystallises. **The design logic:** the process never removes unwanted ions; it arranges conditions so the *wanted* ion pair is the least soluble combination present — selectivity by solubility, not by reaction. **Why cold:** bicarbonate salts of ammonium and sodium are *more* soluble at higher temperature (and NH₄HCO₃ decomposes) — cooling the tower (counter-current brine at ~30–35 °C) keeps NaHCO₃'s solubility at its minimum and maximises the yield per pass. **Deep point:** the carbonating tower is a crystalliser pretending to be a reactor — the chemistry merely delivers the four ions to the same solution; the thermodynamics of solubility does the actual selection, which is why temperature control of the tower is a yield control.",
+      "**NEB-style (6m): The Solvay process's net reaction produces calcium chloride as its co-product. Explain why this by-product is a strategic weakness, and what the historical comparison with the Leblanc process teaches about by-products generally.** — **The weakness:** the net reaction is 2NaCl + CaCO₃ → Na₂CO₃ + **CaCl₂** — for every tonne of soda, roughly a tonne of calcium chloride is formed. Its markets (de-icing, dust suppression, desiccation, concrete set-acceleration) are small relative to the tonnage generated, so plants either sell it at low margin or bear **disposal costs** — a permanent tax on every tonne of product, and the reason new Solvay capacity is hard to justify where disposal is regulated. **The Leblanc lesson:** the older Leblanc process made soda via Na₂SO₄ + coal + CaCO₃, emitting **HCl gas and calcium sulphide waste** that poisoned the neighbourhoods around its plants — it was killed as much by its *waste* (legislation and nuisance) as by Solvay's economics. **The general law:** a process's viability is set by its **worst output**, not its best — product pays the bills, but the by-product decides whether the plant may keep operating. **Deep point:** modern process design internalises this lesson — the first question asked of a new route is no longer \"what does it make?\" but \"what does everything else become?\", which is the Solvay–Leblanc history rewritten as a design principle.",
+      "***Stoichiometric en route, catalytic overall*** - ammonia enters every step's equation yet vanishes from the net reaction - a reagent with a catalyst's economics."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Manufacture of sodium carbonate by ammonia soda or Solvay process\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Manufacture of sodium carbonate by ammonia soda or Solvay process — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Inputs: brine, limestone, recycled ammonia. Steps: (1) NH3 + CO2 + H2O -> NH4HCO3 in ammoniated brine; (2) NH4HCO3 + NaCl -> NaHCO3(s) + NH4Cl - selective by low solubility; (3) 2NaHCO3 -> Na2CO3 + H2O + CO2 (CO2 recycle…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Solubility, not reactivity, does the selecting - the process only makes the wanted salt the least soluble thing present.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The Solvay process produces NaOH. ✅ It produces sodium carbonate (Na₂CO₃); NaOH comes from the diaphragm cell or lime-soda process."
+        ],
+        [
+          "❌ Ammonia is a raw material consumed in the process. ✅ NH₃ is recycled",
+          "CO₂ + NH₃ + H₂O make the bicarbonate, and NH₃ is recovered from the mother liquor with lime."
+        ],
+        [
+          "Common error",
+          "❌ NaHCO₃ is the final commercial product. ✅ NaHCO₃ is the intermediate; heating (calcination) gives light soda ash Na₂CO₃."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Four equations + the net reaction with ammonia cancelled - the net equation proves the carrier claim.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The precipitate formed in the Solvay process is:",
+          "B",
+          "Low solubility."
+        ],
+        [
+          "Q2",
+          "Ammonia in the Solvay process acts as:",
+          "B",
+          "Recovered and reused."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Manufacture of sodium carbonate by ammonia soda or Solvay process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of sodium carbonate by ammonia soda or Solvay process Modern Chemical Manufactures diagram",
+      "schematic": true,
+      "nodes": [
+        "Manufacture of sodium hydroxide by Diaphragm Cell",
+        "Manufacture of sodium carbonate by ammonia soda or Solvay process",
+        "1. Topic Introduction — Sodium Carbonate by the Ammonia–Soda (Solvay) Process",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Ammonia as a Carrier: The Process's Masterstroke",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Manufacture of sodium carbonate by ammonia soda or Solvay process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of sodium carbonate by ammonia soda or Solvay process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Inputs: brine, limestone, recycled ammonia. Steps: (1) NH3 + CO2 + H2O -> NH4HCO3 in ammoniated brine; (2) NH4HCO3 + NaCl -> NaHCO3(s) + NH4Cl - selective by low solubility; (3) 2NaHCO3 -> Na2CO3 + H2O + CO2 (CO2 recycled); (4) 2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O (ammonia recovered; lime from CaCO3 -> CaO + CO2). Net: 2NaCl + CaCO3 -> Na2CO3 + CaCl2. Ammonia = stoichiometric en route, catalytic overall. CaCl2 by-product's weak market is the process's long-term vulnerability.",
+        "- NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Manufacture of sodium carbonate by ammonia soda or Solvay process",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The Solvay process turns brine and limestone into sodium carbonate with ammonia as the reusable scaffold: carbonation gives NH₄HCO₃, solubility selects NaHCO₃ alone to precipitate, calcination yields the soda and returns the CO₂, and lime closes the ammonia loop — leaving the net equation 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂ with ammonia absent. Stoichiometric en route and catalytic overall, the carrier's recovery efficiency is the plant's pulse; and the calcium chloride mountain, like the Leblanc process's poisoned air before it, teaches that a process survives on its product but is judged by its by-products.",
+          "Solubility, not reactivity, does the selecting - the process only makes the wanted salt the least soluble thing present.",
+          "Inputs: brine, limestone, recycled ammonia. Steps: (1) NH3 + CO2 + H2O -> NH4HCO3 in ammoniated brine; (2) NH4HCO3 + NaCl -> NaHCO3(s) + NH4Cl - selective by low solubility; (3) 2NaHCO3 -> Na2CO3 + H2O + CO2 (CO2 recycled); (4) 2NH4Cl + Ca(OH)2 -> CaCl2 + 2NH3 + 2H2O (ammonia recovered; lime from CaCO3 -> CaO + CO2). Net: 2NaCl + CaCO3 -> Na2CO3 + CaCl2. Ammonia = stoichiometric en route, catalytic overall. CaCl2 by-product's weak market is the process's long-term vulnerability."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Sodium Carbonate by the Ammonia–Soda (Solvay) Process",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Ammonia as a Carrier: The Process's Masterstroke",
+          "4. Deep Conceptual — Why NaHCO3 Precipitates: Solubility as Selectivity",
+          "Ammonia is the process's reusable scaffold, not its fuel."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Stoichiometric en route, catalytic overall*** - ammonia enters every step's equation yet vanishes from the net reaction - a reagent with a catalyst's economics."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The Solvay process produces NaOH. ✅ It produces sodium carbonate (Na₂CO₃); NaOH comes from the diaphragm cell or lime-soda process.",
+          "❌ Ammonia is a raw material consumed in the process. ✅ NH₃ is recycled — CO₂ + NH₃ + H₂O make the bicarbonate, and NH₃ is recovered from the mother liquor with lime.",
+          "❌ NaHCO₃ is the final commercial product. ✅ NaHCO₃ is the intermediate; heating (calcination) gives light soda ash Na₂CO₃."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Four equations + the net reaction with ammonia cancelled - the net equation proves the carrier claim.",
+          "Name the solubility reason for NaHCO3 precipitation - \"sparingly soluble in cold ammoniated brine\" is the mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2024 (3m): Describe the manufacture of sodium carbonate by the ammonia-soda (Solvay) process.** — **Inputs:** brine (NaCl), limestone (CaCO₃), and ammonia (recycled). **Step 1:** brine is saturated with ammonia and then carbonated with CO₂ (from the lime kiln): NH₃ + CO₂ + H₂O → NH₄HCO₃. **Step 2:** the ammoniated brine meets NaCl and the **sparingly soluble sodium bicarbonate precipitates**: NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl (filtered off). **Step 3:** the bicarbonate is **calcined**: 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂ — the CO₂ returns to step 1. **Step 4:** the mother liquor's ammonium chloride is treated with lime (from CaCO₃ → CaO + CO₂ in the kiln): 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃↑ + 2H₂O — **ammonia is recovered and recycled**. **Net:** 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂. **Deep point:** the process's signature is the ammonia loop — consumed in no net amount, it is a carrier whose recovery efficiency decides the plant's economy, and writing the net equation with NH₃ absent is the proof that the loop closes.",
+          "**NEB-style (5m): Ammonia is used in large quantities in the Solvay process yet appears in no net equation. Explain this apparent paradox, distinguishing ammonia's role from that of a true catalyst.** — **The paradox resolved:** ammonia *does* participate stoichiometrically in steps 1, 2 and 4 — it is absorbed as NH₄HCO₃, exchanged for Na⁺, and liberated again by lime — but the recovery step returns every mole, so the **net reaction (2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂) contains no ammonia**. **Carrier vs catalyst:** a true catalyst (like V₂O₅ in the Contact process) provides an *alternative pathway* by surface action and is never part of the product's stoichiometry; ammonia is a **reagent en route with a catalyst's overall economics** — it forms actual compounds (NH₄HCO₃, NH₄Cl) and must be chemically regenerated, not merely recovered unchanged. **Why the distinction matters operationally:** a catalyst's losses are trace-metal losses; ammonia's losses are *inventory* losses — every escaping mole is a purchase order, so the recovery tower's efficiency is a watched operating variable. **Deep point:** \"stoichiometric en route, catalytic overall\" is the precise phrase — the Solvay ammonia is neither a reagent (it is not consumed) nor a catalyst (it is not unchanged), but a third category the process invented: the recycled carrier."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The precipitate formed in the Solvay process is:",
     "saq": "5-mark SAQ: The Solvay process turns brine and limestone into sodium carbonate with ammonia as the reusable scaffold: carbonation gives NH₄HCO₃, solubility selects NaHCO₃ alone to precipitate, calcination yields the soda and returns the CO₂, and lime closes the ammonia loop — leaving the net equation 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂ with ammonia absent. Stoichiometric en route and catalytic overall, the carrier's recovery efficiency is the plant's pulse; and the calcium chloride mountain, like the Leblanc process's poisoned air before it, teaches that a process survives on its product but is judged by its by-products. Use - NH₃ + CO₂ + H₂O → NH₄HCO₃; NH₄HCO₃ + NaCl → NaHCO₃↓ + NH₄Cl\n- 2NaHCO₃ → Na₂CO₃ + H₂O + CO₂; 2NH₄Cl + Ca(OH)₂ → CaCl₂ + 2NH₃ + 2H₂O\n- Net: 2NaCl + CaCO₃ → Na₂CO₃ + CaCl₂. Write five distinct 1-mark elements.",
@@ -248,6 +591,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/modern-chemical-manufactures/05-manufacture-of-sodium-carbonate-by-ammonia-soda-or-solvay-process.json"
     ]

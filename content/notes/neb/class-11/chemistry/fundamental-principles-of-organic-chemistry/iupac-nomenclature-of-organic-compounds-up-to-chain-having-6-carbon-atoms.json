@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "fundamental-principles-of-organic-chemistry",
@@ -323,6 +323,349 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)\" is a structure & morphology topic. It is an entry concept of this unit. It prepares the learner for: Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test); Isomerism in organic compounds: definition and classification of isomerism. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Fundamental Principles of Organic Chemistry."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name."
+      },
+      {
+        "stage": "Key principles",
+        "content": "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -amine for groups. Rules: (1) longest chain including functional group/multiple bond; (2) lowest locants, functional group first; (3) substituents alphabetical with di/tri (di/tri ignored in alphabetising). Examples: butane; 2-methylbutane; butan-2-ol (NEB 2024); butanoic acid; ethanal; ethane-1,2-diol; 2-methylpropanoic acid; 2-ethyl-5-methylhexan-1-ol (NEB 2023). Common names: acetone=propanone, acetic acid=ethanoic acid. · One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — A Name That Encodes the Structure → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The NEB 2023 name decoded — CH3CH(CH3)CH2CH2CH(CH2CH3)CH2OH looks fearsome until the rules run: longest chain holding the OH carbon = 6 (hexan-1-ol), ethyl at C-2, methyl at C-5, alphabetical order — 2-ethyl-5-methylhexan-1-ol. · Name by IUPAC: CH3CH2CH2CH3, CH3CH(CH3)CH2CH3, CH3CH(OH)CH2CH3, CH3CH2CH2COOH, CH3CHO, HOCH2CH2OH, CH3CH(CH3)COOH. · State the three core rules of IUPAC nomenclature and apply them to CH3CH(CH3)CH2CH2CH(CH2CH3)CH2OH."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show the numbered chain in the margin: examiners award method marks for correct longest-chain choice and correct numbering even if the final word slips. · Chain length -> root; saturation -> ane/ene/yne; group position -> locant. Number from the functional-group end. Alphabetise prefixes ignoring di/tri. Practice set: butan-2-ol, butanoic acid, ethanal, ethane-1,2-diol, 2-methylpropanoic acid, 2-ethyl-5-methylhexan-1-ol."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Fundamental Principles of Organic Chemistry",
+      "Read the core definition: One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the…",
+      "Study 1. Topic Introduction — A Name That Encodes the Structure",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — A Name That Encodes the Structure",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "N…",
+        "St…",
+        "Mat…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "The IUPAC system is a **reversible code** between structure and name. A name is assembled from a **word root** (meth → hex for C1 → C6), a **primary suffix** (-ane/-ene/-yne for single/double/triple bonds), **functional suffixes with locants** (-ol, -al, -one, -oic acid), and **alphabetical prefixes with locants** for substituents (di-/tri- ignored in alphabetising). Three rules make it unambiguous: the **longest chain** (including the functional group) is the parent; numbering gives the **lowest locants** with the functional group served first; prefixes are listed alphabetically. Worked through: CH₃CH(OH)CH₂CH₃ = **butan-2-ol** (NEB 2024); CH₃CH₂CH₂COOH = **butanoic acid**; CH₃CHO = **ethanal**; HOCH₂CH₂OH = **ethane-1,2-diol**; CH₃CH(CH₃)COOH = **2-methylpropanoic acid**; and the six-carbon alcohol CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = **2-ethyl-5-methylhexan-1-ol** (NEB 2023)."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 71,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 34,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 34,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+      "Isomerism in organic compounds: definition and classification of isomerism",
+      "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): Write the IUPAC name of CH₃CH(OH)CH₂CH₃.** — The **longest continuous chain** contains **four carbon atoms** → word root **but-**. All bonds are single → infix **-an-**. Numbering from the end nearer the **–OH** group places the hydroxyl on **C-2** → suffix **-2-ol**. **IUPAC name: butan-2-ol.** (Numbering from the other end would wrongly put OH at C-3, violating the lowest-locant rule.)",
+      "**NEB 2024 (verified PYQ): Give the IUPAC names of (a) CH₃CH₂CH₂COOH (b) CH₃CHO (c) HOCH₂CH₂OH (d) CH₃CH(CH₃)COOH.** — (a) The carboxyl carbon is C-1 of a four-carbon chain → **butanoic acid**. (b) Two carbons ending in **–CHO** → **ethanal**. (c) Two carbons, each carrying an **–OH** → **ethane-1,2-diol**. (d) The longest chain containing the carboxyl carbon has **three carbons** (the methyl is a branch, not part of the parent) with the branch on C-2 → **2-methylpropanoic acid**.",
+      "**NEB 2023 (verified PYQ): Give the IUPAC name of the compound CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH.** — Step 1 — parent chain: the longest chain **containing the –CH₂OH carbon** runs through six carbons → root **hex-**. Step 2 — numbering: from the **OH end** so the hydroxyl gets the lowest locant → **hexan-1-ol**. Step 3 — substituents: an **ethyl group on C-2** (the –CH₂CH₃ branch) and a **methyl group on C-5**. Step 4 — assembly: prefixes in alphabetical order (ethyl before methyl) → **2-ethyl-5-methylhexan-1-ol**.",
+      "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) Select the **longest continuous carbon chain** as the parent — it must include the principal functional group or multiple bond if present. (ii) **Number the chain from the end giving the lowest locants**, with the functional group taking priority, then multiple bonds, then substituents. (iii) Name substituents as **prefixes with their locants**, writing repeated groups as di-/tri- (ignored when alphabetising) and listing different prefixes in **alphabetical order** before the root and suffix.",
+      "***The NEB 2023 name decoded*** — CH3CH(CH3)CH2CH2CH(CH2CH3)CH2OH looks fearsome until the rules run: longest chain holding the OH carbon = 6 (hexan-1-ol), ethyl at C-2, methyl at C-5, alphabetical order — 2-ethyl-5-methylhexan-1-ol."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhe…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhe…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Chain length -> root; saturation -> ane/ene/yne; group position -> locant. Number from the functional-group end. Alphabetise prefixes ignoring di/tri. Practice set: butan-2-ol, butanoic acid, ethanal, ethane-1,2-diol, 2-…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CH₃CH₂CH₂CH₃ is named:",
+          "B",
+          "Four carbons."
+        ],
+        [
+          "Q2",
+          "The locant in 2-methylpropane identifies:",
+          "B",
+          "Numbering."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms) Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Fundamental Principles of Organic Chemistry",
+        "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "1. Topic Introduction — A Name That Encodes the Structure",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -amine for groups. Rules: (1) longest chain including functional group/multiple bond; (2) lowest locants, functional group first; (3) substituents alphabetical with di/tri (di/tri ignored in alphabetising). Examples: butane; 2-methylbutane; butan-2-ol (NEB 2024); butanoic acid; ethanal; ethane-1,2-diol; 2-methylpropanoic acid; 2-ethyl-5-methylhexan-1-ol (NEB 2023). Common names: acetone=propanone, acetic acid=ethanoic acid.",
+        "- Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The IUPAC system is a **reversible code** between structure and name. A name is assembled from a **word root** (meth → hex for C1 → C6), a **primary suffix** (-ane/-ene/-yne for single/double/triple bonds), **functional suffixes with locants** (-ol, -al, -one, -oic acid), and **alphabetical prefixes with locants** for substituents (di-/tri- ignored in alphabetising). Three rules make it unambiguous: the **longest chain** (including the functional group) is the parent; numbering gives the **lowest locants** with the functional group served first; prefixes are listed alphabetically. Worked through: CH₃CH(OH)CH₂CH₃ = **butan-2-ol** (NEB 2024); CH₃CH₂CH₂COOH = **butanoic acid**; CH₃CHO = **ethanal**; HOCH₂CH₂OH = **ethane-1,2-diol**; CH₃CH(CH₃)COOH = **2-methylpropanoic acid**; and the six-carbon alcohol CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = **2-ethyl-5-methylhexan-1-ol** (NEB 2023).",
+          "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name.",
+          "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -amine for groups. Rules: (1) longest chain including functional group/multiple bond; (2) lowest locants, functional group first; (3) substituents alphabetical with di/tri (di/tri ignored in alphabetising). Examples: butane; 2-methylbutane; butan-2-ol (NEB 2024); butanoic acid; ethanal; ethane-1,2-diol; 2-methylpropanoic acid; 2-ethyl-5-methylhexan-1-ol (NEB 2023). Common names: acetone=propanone, acetic acid=ethanoic acid."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — A Name That Encodes the Structure",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"In the IUPAC system the name is built from the word root for chain length, a suffix for saturation and functional group, and prefixes for substituents with locants.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The NEB 2023 name decoded*** — CH3CH(CH3)CH2CH2CH(CH2CH3)CH2OH looks fearsome until the rules run: longest chain holding the OH carbon = 6 (hexan-1-ol), ethyl at C-2, methyl at C-5, alphabetical order — 2-ethyl-5-methylhexan-1-ol."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Chain length -> root; saturation -> ane/ene/yne; group position -> locant. Number from the functional-group end. Alphabetise prefixes ignoring di/tri. Practice set: butan-2-ol, butanoic acid, ethanal, ethane-1,2-diol, 2-methylpropanoic acid, 2-ethyl-5-methylhexan-1-ol.",
+          "Show the numbered chain in the margin: examiners award method marks for correct longest-chain choice and correct numbering even if the final word slips."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2024 (verified PYQ): Write the IUPAC name of CH₃CH(OH)CH₂CH₃.** — The **longest continuous chain** contains **four carbon atoms** → word root **but-**. All bonds are single → infix **-an-**. Numbering from the end nearer the **–OH** group places the hydroxyl on **C-2** → suffix **-2-ol**. **IUPAC name: butan-2-ol.** (Numbering from the other end would wrongly put OH at C-3, violating the lowest-locant rule.)",
+          "**NEB 2024 (verified PYQ): Give the IUPAC names of (a) CH₃CH₂CH₂COOH (b) CH₃CHO (c) HOCH₂CH₂OH (d) CH₃CH(CH₃)COOH.** — (a) The carboxyl carbon is C-1 of a four-carbon chain → **butanoic acid**. (b) Two carbons ending in **–CHO** → **ethanal**. (c) Two carbons, each carrying an **–OH** → **ethane-1,2-diol**. (d) The longest chain containing the carboxyl carbon has **three carbons** (the methyl is a branch, not part of the parent) with the branch on C-2 → **2-methylpropanoic acid**."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: CH₃CH₂CH₂CH₃ is named:",
     "saq": "5-mark SAQ: The IUPAC system is a **reversible code** between structure and name. A name is assembled from a **word root** (meth → hex for C1 → C6), a **primary suffix** (-ane/-ene/-yne for single/double/triple bonds), **functional suffixes with locants** (-ol, -al, -one, -oic acid), and **alphabetical prefixes with locants** for substituents (di-/tri- ignored in alphabetising). Three rules make it unambiguous: the **longest chain** (including the functional group) is the parent; numbering gives the **lowest locants** with the functional group served first; prefixes are listed alphabetically. Worked through: CH₃CH(OH)CH₂CH₃ = **butan-2-ol** (NEB 2024); CH₃CH₂CH₂COOH = **butanoic acid**; CH₃CHO = **ethanal**; HOCH₂CH₂OH = **ethane-1,2-diol**; CH₃CH(CH₃)COOH = **2-methylpropanoic acid**; and the six-carbon alcohol CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = **2-ethyl-5-methylhexan-1-ol** (NEB 2023). Use - Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol. Write five distinct 1-mark elements.",
@@ -340,6 +683,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/01-iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms.json"
     ]

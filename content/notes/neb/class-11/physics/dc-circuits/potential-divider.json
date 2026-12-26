@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "dc-circuits",
@@ -63,6 +63,7 @@
     "```svg Divider chain: V shared in ratio of R\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 60 L 120 150 M120 60 L 520 60 M120 150 L 520 150\" stroke=\"#374151\" stroke-width=\"2\"/><rect x=\"250\" y=\"45\" width=\"90\" height=\"30\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"295\" y=\"38\" fill=\"#1d4ed8\" font-size=\"12\">R₁ takes V·R₁/(R₁+R₂)</text><rect x=\"250\" y=\"135\" width=\"90\" height=\"30\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"295\" y=\"185\" fill=\"#166534\" font-size=\"12\">R₂ takes V·R₂/(R₁+R₂)</text><text x=\"480\" y=\"110\" fill=\"#a16207\" font-size=\"12\">V_out at the join</text></g></svg>\n```"
   ],
   "summary": [
+    "Potential divider\n\n## 1. Introduction\nPhysical picture of Potential divider — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the DC Circuits fill pass.\n\n## 2. Concepts and laws\n### Potential di…",
     "A **potential divider** — two series resistors across a source — delivers an output fraction of the input: $V_{out} = V\\frac{R_2}{R_1+R_2}$; a potentiometer makes the fraction continuously adjustable (volume controls, dimmers). As an instrument, the **potentiometer** exploits a uniform wire's constant drop per unit length: balancing each cell against the wire at null deflection compares emfs by lengths, $E_1/E_2 = l_1/l_2$ (NEB 2024, 3m) — accurate because at null the cell supplies no current, so no internal-resistance drop corrupts the reading. Dividers also translate sensor resistance into voltage, the front door of every measurement chain."
   ],
   "specificConditions": [
@@ -326,9 +327,502 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Potential divider\" is a quantitative concept topic. It builds on: Current-voltage relations; ohmic and non-ohmic resistance; Resistances in series and parallel. It prepares the learner for: Electromotive force of a source, internal resistance; Work and power in electrical circuits. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "A divider taps a fraction; a potentiometer taps any fraction continuously.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Current-voltage relations; ohmic and non-ohmic resistance and Resistances in series and parallel before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "A divider taps a fraction; a potentiometer taps any fraction continuously."
+      },
+      {
+        "stage": "Key principles",
+        "content": "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length. · A divider taps a fraction; a potentiometer taps any fraction continuously."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Potential divider → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Volume knob — a slider sweeping the divider fraction 0→1. · Solve at least 5 problems on potential divider from your textbook. · Try to derive the key formulas from first principles."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Mark current directions on the circuit diagram before writing loop equations — wrong assumed directions only flip signs, not results. · Practice previous year questions on Potential Divider · Learn the derivations for Potential Divider thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Resistances in series and parallel",
+      "Read the core definition: A divider taps a fraction; a potentiometer taps any fraction continuously.",
+      "Study Potential divider",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Potential divider",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Tr…",
+        "Cre…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Potential divider\n\n## 1. Introduction\nPhysical picture of Potential divider — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the DC Circuits fill pass.\n\n## 2. Concepts and laws\n### Potential di…"
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 90,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 10,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 10,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ohm's law; electrical resistance; resistivity; conductivity",
+      "Current-voltage relations; ohmic and non-ohmic resistance",
+      "Resistances in series and parallel"
+    ],
+    "leadsTo": [
+      "Electromotive force of a source, internal resistance",
+      "Work and power in electrical circuits"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Potential Divider.",
+      "Q3. Differentiate between various aspects of Potential Divider.",
+      "Q4. Derive the key formula related to Potential Divider.",
+      "Q5. What are the applications of Potential Divider?",
+      "***Volume knob*** — a slider sweeping the divider fraction 0→1."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Potential divider\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Potential divider — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A divider taps a fraction; a potentiometer taps any fraction continuously.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Adding a resistor always increases resistance. ✅ In parallel, total resistance DROPS below the smallest branch."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Divider output: V_out = V·R₂/(R₁+R₂) across the lower resistor — loaded dividers need the load in parallel with R₂ (compute the combination first).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Rheostat vs potentiometer wording: a potential divider TAPS a fraction of the voltage; a rheostat varies series resistance — name the distinction for terminology marks.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In a series circuit, the quantity that stays the same is:",
+          "B",
+          "Single path."
+        ],
+        [
+          "Q2",
+          "Kirchhoff's junction rule expresses conservation of:",
+          "B",
+          "No charge accumulation."
+        ],
+        [
+          "Q3",
+          "Which statement about Potential Divider is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Potential Divider — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A divider taps a fraction; a potentiometer taps any fraction continuously.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "V_out sits across R₂",
+          "the fraction uses the output resistor in the numerator."
+        ],
+        [
+          "The potentiometer's null method reads the true emf",
+          "no current, no internal drop."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "No-Load Assumption: The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Loading Effect Formalism: When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Design Trade-off: To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance vol…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"E₁/E₂ = l₁/l₂ — lengths replace emfs.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In a series circuit, the quantity that stays the same is:",
+          "B",
+          "Single path."
+        ],
+        [
+          "Q2",
+          "Kirchhoff's junction rule expresses conservation of:",
+          "B",
+          "No charge accumulation."
+        ],
+        [
+          "Q3",
+          "Which statement about Potential Divider is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Potential divider — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential divider DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Resistances in series and parallel",
+        "Potential divider",
+        "Potential divider",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential divider — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential divider labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+        "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential Divider — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential Divider DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Resistances in series and parallel",
+        "Potential Divider",
+        "1. Topic Introduction — Tapping a Fraction of a Voltage",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential Divider — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential Divider labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+        "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Potential divider",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Potential divider\n\n## 1. Introduction\nPhysical picture of Potential divider — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the DC Circuits fill pass.\n\n## 2. Concepts and laws\n### Potential di…",
+          "**A divider taps a fraction; a potentiometer taps any fraction continuously.**",
+          "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Potential divider",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "\"For a uniform potentiometer wire carrying steady current, the potential drop per unit length is constant.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Volume knob*** — a slider sweeping the divider fraction 0→1."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Adding a resistor always increases resistance. ✅ In parallel, total resistance DROPS below the smallest branch."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Divider output: V_out = V·R₂/(R₁+R₂) across the lower resistor — loaded dividers need the load in parallel with R₂ (compute the combination first).",
+          "Rheostat vs potentiometer wording: a potential divider TAPS a fraction of the voltage; a rheostat varies series resistance — name the distinction for terminology marks.",
+          "Mark current directions on the circuit diagram before writing loop equations — wrong assumed directions only flip signs, not results.",
+          "Practice previous year questions on Potential Divider"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q2. Solve problems related to Potential Divider.",
+          "Q3. Differentiate between various aspects of Potential Divider."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: In a series circuit, the quantity that stays the same is:",
-    "saq": "5-mark SAQ: A **potential divider** — two series resistors across a source — delivers an output fraction of the input: $V_{out} = V\\frac{R_2}{R_1+R_2}$; a potentiometer makes the fraction continuously adjustable (volume controls, dimmers). As an instrument, the **potentiometer** exploits a uniform wire's constant drop per unit length: balancing each cell against the wire at null deflection compares emfs by lengths, $E_1/E_2 = l_1/l_2$ (NEB 2024, 3m) — accurate because at null the cell supplies no current, so no internal-resistance drop corrupts the reading. Dividers also translate sensor resistance into voltage, the front door of every measurement chain. Use - V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Potential divider\n\n## 1. Introduction\nPhysical picture of Potential divider — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the DC Circuits fill pass.\n\n## 2. Concepts and laws\n### Potential di… Use - V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Potential divider\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -343,6 +837,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/dc-circuits/05-potential-divider.json",
       "content/notes/concepts/class-11/physics/dc-circuits/04-potential-divider.json"

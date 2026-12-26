@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "bio-inorganic-chemistry",
@@ -241,6 +241,349 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Bio-inorganic Chemistry), \"Micro and macro nutrients\" is a quantitative concept topic. It builds on: Introduction to Bio-inorganic Chemistry. It prepares the learner for: Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr); Ion pumps (sodium-potassium and sodium-glucose pump). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The macro/trace divide is a divide of quantity, not importance: iron runs the entire oxygen economy on a few grams, iodine sets the metabolic rate on ~150 micrograms — and each missing microgram has a named disease.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Introduction to Bio-inorganic Chemistry before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The macro/trace divide is a divide of quantity, not importance: iron runs the entire oxygen economy on a few grams, iodine sets the metabolic rate on ~150 micrograms — and each missing microgram has a named disease."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Macro-nutrients: needed >100 mg/day — Ca, P, K, S, Na, Cl, Mg (Ca bones/clotting, P ATP/DNA, K-Na nerve impulses, Cl HCl, Mg chlorophyll, S proteins). Micro-nutrients: <100 mg/day — Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F. Deficiency diseases: Fe->anaemia, I->goitre (thyroxine, ~150 ug/day, iodised salt), Co (B12 cyanocobalamin)->pernicious anaemia, Mg in soil->chlorosis, F->dental caries, Cr->glucose tolerance factor. Zn: carbonic anhydrase, insulin storage. Cu: haemocyanin, cytochrome oxidase. Mo: nitrogenase. · The macro/trace divide is a divide of quantity, not importance: iron runs the entire oxygen economy on a few grams, iodine sets the metabolic rate on ~150 micrograms — and each missing microgram has a named disease."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Macro-minerals: Ca, P, K, S, Na, Cl, Mg (> 100 mg/day)\n- Trace elements: Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F (< 100 mg/day)\n- Iodine need: ~150 µg/day → thyroxine (T₄); deficiency → goitre\n- Vitamin B₁₂ = cyanocobalamin (Co centre) → RBC formation"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Grams versus Micrograms → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: micro, macro nutrients (within Bio-inorganic Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Iodised salt, chemistry's cheapest public-health win — adding a pinch of KIO3/KI to NaCl supplies the ~150 ug of iodine the thyroid needs and removes goitre from whole countries. · Classify the essential mineral elements into macro and micro nutrients and give the deficiency disease of each named trace element. · Explain the role of iodine in the body and how goitre is prevented."
+      },
+      {
+        "stage": "Exam link",
+        "content": "The iodine answer needs three parts — hormone (thyroxine), disorder (goitre) and preventive measure (iodised salt); omitting the preventive measure loses the last mark. · Macro 7: Ca-P-K-S-Na-Cl-Mg. Trace: Fe-Zn-Cu-I-Co-Mn-Mo-Cr-Se-F. Disease pairs: Fe-anaemia, I-goitre, Co-B12-pernicious anaemia, Mg-chlorosis. Iodine dose ~150 ug/day; fix = iodised salt."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Introduction to Bio-inorganic Chemistry",
+      "Read the core definition: The macro/trace divide is a divide of quantity, not importance: iron runs the entire oxygen economy on a few grams, iodine sets the metaboli…",
+      "Study 1. Topic Introduction — Grams versus Micrograms",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Grams versus Micrograms",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Ex…",
+        "Dis…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Dis…"
+      ],
+      "examFocus": [
+        "…",
+        "M…"
+      ]
+    },
+    "summary": "The mineral diet splits by **daily requirement**. **Macro-nutrients (>100 mg/day):** Ca, P, K, S, Na, Cl, Mg — structure (Ca/P bones), electrolytes (Na/K/Cl nerves and fluids), chlorophyll (Mg) and proteins (S). **Micro-nutrients (<100 mg/day):** Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F — the catalytic and hormonal tier. The deficiency diseases are the exam's favourite table: **iron → anaemia**, **iodine → goitre** (thyroxine needs ~150 µg/day; iodised salt prevents it), **cobalt → pernicious anaemia** (vitamin B₁₂, cyanocobalamin), **magnesium in soil → chlorosis**, **fluorine → dental caries**, **chromium → impaired glucose tolerance**. Quantity differs a million-fold between the tiers; importance does not."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Bio-inorganic Chemistry",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 114,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "bio-inorganic-chemistry",
+    "syllabusIndex": 114,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Introduction to Bio-inorganic Chemistry"
+    ],
+    "leadsTo": [
+      "Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+      "Ion pumps (sodium-potassium and sodium-glucose pump)",
+      "Metal toxicity (toxicity due to iron, arsenic, mercury, lead and cadmium)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): What is the role of iodine in the human body? What disorder does its deficiency cause?** — Iodine is a **trace element** required for the synthesis of the thyroid hormones **thyroxine (T₄)** and tri-iodothyronine (T₃), which control the metabolic rate, growth and nervous development. The thyroid concentrates dietary iodine and builds it into these hormones. **Deficiency:** without iodine the thyroid cannot synthesise enough thyroxine and enlarges in compensation, giving **goitre** — a swelling at the base of the neck; long-term deficiency also causes hypothyroidism and, in children, cretinism. **Prevention:** iodised common salt (KI/KIO₃ mixed with NaCl) supplies the ~150 µg/day the body needs.",
+      "**NEB 2022 (verified PYQ, MCQ): Which of the following trace elements is essential for the formation of haemoglobin in the human body? (a) zinc (b) copper (c) iron (d) iodine** — **(c) iron.** Each of the four haem groups of haemoglobin carries an Fe²⁺ ion that reversibly binds one O₂ molecule; iron deficiency therefore lowers haemoglobin production and causes **iron-deficiency anaemia** (pallor, fatigue, breathlessness). Zinc (metalloenzymes), copper (haemocyanin, cytochrome oxidase) and iodine (thyroxine) are essential for other jobs and do not sit in the haem group.",
+      "**NEB-style (3m): List the seven macro-minerals and state one biological function of each.** — **Calcium** — bones and teeth (hydroxyapatite), muscle contraction, blood clotting. **Phosphorus** — bones (with Ca), ATP and nucleic acids. **Potassium** — principal intracellular cation, nerve impulses, enzyme activation. **Sodium** — principal extracellular cation, fluid balance, nerve impulses. **Chlorine** — gastric HCl, electrolyte balance. **Magnesium** — chlorophyll in plants; enzyme activator in animals. **Sulphur** — sulphur amino acids (cysteine, methionine) in proteins.",
+      "***Iodised salt, chemistry's cheapest public-health win*** — adding a pinch of KIO3/KI to NaCl supplies the ~150 ug of iodine the thyroid needs and removes goitre from whole countries.",
+      "Explain: Macro-nutrients: needed >100 mg/day — Ca, P, K, S, Na, Cl, Mg (Ca bones/clotting, P ATP/DNA, K-Na nerve impulses, Cl HCl, Mg chlorophyll, S proteins). Micro-nutrients: <100 mg/day — Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F. Deficiency diseases: Fe->anaemia, I->goitre (thyroxine, ~150 ug/day, iodised salt), Co (B12 cyanocobalamin)->pernicious anaemia, Mg in soil->chlorosis, F->dental caries, Cr->glucose tolerance factor. Zn: carbonic anhydrase, insulin storage. Cu: haemocyanin, cytochrome oxidase. Mo: nitrogenase."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Micro and macro nutrients\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Micro and macro nutrients — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Macro-nutrients: needed >100 mg/day — Ca, P, K, S, Na, Cl, Mg (Ca bones/clotting, P ATP/DNA, K-Na nerve impulses, Cl HCl, Mg chlorophyll, S proteins). Micro-nutrients: <100 mg/day — Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F.…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Macro-minerals: Ca, P, K, S, Na, Cl, Mg (> 100 mg/day)\n- Trace elements: Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F (< 100 mg/day)\n- Iodine need: ~150 µg/day → thyroxine (T₄); deficiency → goitre\n- Vitamin B₁₂ = cyanocobalam…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The macro/trace divide is a divide of quantity, not importance: iron runs the entire oxygen economy on a few grams, iodine sets the metabolic rate on ~150 micrograms — and each missing microgram has a named disease.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Micro nutrients are less important than macro nutrients. ✅ 'Micro' refers to amount, not importance",
+          "Co (micro) is as fatal to miss as Ca (macro), just in µg doses."
+        ],
+        [
+          "❌ All trace metals are safe because they are essential. ✅ Every essential metal becomes toxic above its window",
+          "Fe, Cu, Zn included."
+        ],
+        [
+          "❌ Vitamins and minerals are the same class. ✅ Vitamins are organic molecules; minerals are inorganic elements (ions)",
+          "bio-inorganic chemistry is the mineral side."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Macro-minerals: Ca, P, K, S, Na, Cl, Mg (> 100 mg/day)\n- Trace elements: Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F (< 100 mg/day)\n- Iodine need: ~150 µg/day → thyroxine (T₄); deficiency → goitre\n- Vitamin B₁₂ = cyanocobalam…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Macro 7: Ca-P-K-S-Na-Cl-Mg. Trace: Fe-Zn-Cu-I-Co-Mn-Mo-Cr-Se-F. Disease pairs: Fe-anaemia, I-goitre, Co-B12-pernicious anaemia, Mg-chlorosis. Iodine dose ~150 ug/day; fix = iodised salt.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Goitre results from deficiency of:",
+          "B",
+          "Thyroid hormone."
+        ],
+        [
+          "Q2",
+          "Which is a macro nutrient?",
+          "B",
+          "Gram quantities."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Micro and macro nutrients — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Micro and macro nutrients Bio-inorganic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Introduction to Bio-inorganic Chemistry",
+        "Micro and macro nutrients",
+        "1. Topic Introduction — Grams versus Micrograms",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Micro and macro nutrients — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Micro and macro nutrients labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Macro-nutrients: needed >100 mg/day — Ca, P, K, S, Na, Cl, Mg (Ca bones/clotting, P ATP/DNA, K-Na nerve impulses, Cl HCl, Mg chlorophyll, S proteins). Micro-nutrients: <100 mg/day — Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F. Deficiency diseases: Fe->anaemia, I->goitre (thyroxine, ~150 ug/day, iodised salt), Co (B12 cyanocobalamin)->pernicious anaemia, Mg in soil->chlorosis, F->dental caries, Cr->glucose tolerance factor. Zn: carbonic anhydrase, insulin storage. Cu: haemocyanin, cytochrome oxidase. Mo: nitrogenase.",
+        "- Macro-minerals: Ca, P, K, S, Na, Cl, Mg (> 100 mg/day)\n- Trace elements: Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F (< 100 mg/day)\n- Iodine need: ~150 µg/day → thyroxine (T₄); deficiency → goitre\n- Vitamin B₁₂ = cyanocobalamin (Co centre) → RBC formation"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Micro and macro nutrients",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The mineral diet splits by **daily requirement**. **Macro-nutrients (>100 mg/day):** Ca, P, K, S, Na, Cl, Mg — structure (Ca/P bones), electrolytes (Na/K/Cl nerves and fluids), chlorophyll (Mg) and proteins (S). **Micro-nutrients (<100 mg/day):** Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F — the catalytic and hormonal tier. The deficiency diseases are the exam's favourite table: **iron → anaemia**, **iodine → goitre** (thyroxine needs ~150 µg/day; iodised salt prevents it), **cobalt → pernicious anaemia** (vitamin B₁₂, cyanocobalamin), **magnesium in soil → chlorosis**, **fluorine → dental caries**, **chromium → impaired glucose tolerance**. Quantity differs a million-fold between the tiers; importance does not.",
+          "The macro/trace divide is a divide of quantity, not importance: iron runs the entire oxygen economy on a few grams, iodine sets the metabolic rate on ~150 micrograms — and each missing microgram has a named disease.",
+          "Macro-nutrients: needed >100 mg/day — Ca, P, K, S, Na, Cl, Mg (Ca bones/clotting, P ATP/DNA, K-Na nerve impulses, Cl HCl, Mg chlorophyll, S proteins). Micro-nutrients: <100 mg/day — Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F. Deficiency diseases: Fe->anaemia, I->goitre (thyroxine, ~150 ug/day, iodised salt), Co (B12 cyanocobalamin)->pernicious anaemia, Mg in soil->chlorosis, F->dental caries, Cr->glucose tolerance factor. Zn: carbonic anhydrase, insulin storage. Cu: haemocyanin, cytochrome oxidase. Mo: nitrogenase."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Grams versus Micrograms",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Iodine is essential for the formation of thyroxine; its deficiency causes goitre, which can be prevented by using iodised salt.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Macro-minerals: Ca, P, K, S, Na, Cl, Mg (> 100 mg/day)\n- Trace elements: Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F (< 100 mg/day)\n- Iodine need: ~150 µg/day → thyroxine (T₄); deficiency → goitre\n- Vitamin B₁₂ = cyanocobalamin (Co centre) → RBC formation"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Iodised salt, chemistry's cheapest public-health win*** — adding a pinch of KIO3/KI to NaCl supplies the ~150 ug of iodine the thyroid needs and removes goitre from whole countries."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Micro nutrients are less important than macro nutrients. ✅ 'Micro' refers to amount, not importance — Co (micro) is as fatal to miss as Ca (macro), just in µg doses.",
+          "❌ All trace metals are safe because they are essential. ✅ Every essential metal becomes toxic above its window — Fe, Cu, Zn included.",
+          "❌ Vitamins and minerals are the same class. ✅ Vitamins are organic molecules; minerals are inorganic elements (ions) — bio-inorganic chemistry is the mineral side."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Macro 7: Ca-P-K-S-Na-Cl-Mg. Trace: Fe-Zn-Cu-I-Co-Mn-Mo-Cr-Se-F. Disease pairs: Fe-anaemia, I-goitre, Co-B12-pernicious anaemia, Mg-chlorosis. Iodine dose ~150 ug/day; fix = iodised salt.",
+          "The iodine answer needs three parts — hormone (thyroxine), disorder (goitre) and preventive measure (iodised salt); omitting the preventive measure loses the last mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): What is the role of iodine in the human body? What disorder does its deficiency cause?** — Iodine is a **trace element** required for the synthesis of the thyroid hormones **thyroxine (T₄)** and tri-iodothyronine (T₃), which control the metabolic rate, growth and nervous development. The thyroid concentrates dietary iodine and builds it into these hormones. **Deficiency:** without iodine the thyroid cannot synthesise enough thyroxine and enlarges in compensation, giving **goitre** — a swelling at the base of the neck; long-term deficiency also causes hypothyroidism and, in children, cretinism. **Prevention:** iodised common salt (KI/KIO₃ mixed with NaCl) supplies the ~150 µg/day the body needs.",
+          "**NEB 2022 (verified PYQ, MCQ): Which of the following trace elements is essential for the formation of haemoglobin in the human body? (a) zinc (b) copper (c) iron (d) iodine** — **(c) iron.** Each of the four haem groups of haemoglobin carries an Fe²⁺ ion that reversibly binds one O₂ molecule; iron deficiency therefore lowers haemoglobin production and causes **iron-deficiency anaemia** (pallor, fatigue, breathlessness). Zinc (metalloenzymes), copper (haemocyanin, cytochrome oxidase) and iodine (thyroxine) are essential for other jobs and do not sit in the haem group."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Goitre results from deficiency of:",
     "saq": "5-mark SAQ: The mineral diet splits by **daily requirement**. **Macro-nutrients (>100 mg/day):** Ca, P, K, S, Na, Cl, Mg — structure (Ca/P bones), electrolytes (Na/K/Cl nerves and fluids), chlorophyll (Mg) and proteins (S). **Micro-nutrients (<100 mg/day):** Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F — the catalytic and hormonal tier. The deficiency diseases are the exam's favourite table: **iron → anaemia**, **iodine → goitre** (thyroxine needs ~150 µg/day; iodised salt prevents it), **cobalt → pernicious anaemia** (vitamin B₁₂, cyanocobalamin), **magnesium in soil → chlorosis**, **fluorine → dental caries**, **chromium → impaired glucose tolerance**. Quantity differs a million-fold between the tiers; importance does not. Use - Macro-minerals: Ca, P, K, S, Na, Cl, Mg (> 100 mg/day)\n- Trace elements: Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F (< 100 mg/day)\n- Iodine need: ~150 µg/day → thyroxine (T₄); deficiency → goitre\n- Vitamin B₁₂ = cyanocobalamin (Co centre) → RBC formation. Write five distinct 1-mark elements.",
@@ -258,6 +601,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/02-micro-and-macro-nutrients.json"
     ]

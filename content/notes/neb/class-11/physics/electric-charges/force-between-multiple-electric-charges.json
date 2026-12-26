@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "electric-charges",
@@ -408,6 +408,547 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Electric Charges), \"Coulomb's law; force between multiple charges\" is a law & principle topic. It builds on: Charging by induction; Coulomb's law: force between two point charges. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Inverse-square law and electrostatic proportionality constant k = 1/(4πε₀).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Charging by induction and Coulomb's law: force between two point charges before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Inverse-square law and electrostatic proportionality constant k = 1/(4πε₀)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Coulomb's law is an inverse-square central force acting along the line connecting two stationary point charges. · Vector formulation demonstrates mutual symmetry: $\\vec{F}_{12} = -\\vec{F}_{21}$, fulfilling Newton's third law. · Presence of a dielectric medium with relative permittivity $\\kappa > 1$ reduces electrostatic force by a factor of $\\kappa$. · The principle of superposition allows independent pairwise summation of forces in multi-charge configurations."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$ · Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} = -\\vec{F}_{21}$ · Force in dielectric medium: $F_m = \\frac{F_0}{\\varepsilon_r} = \\frac{F_0}{\\kappa} = \\frac{1}{4\\pi\\kappa\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$ · Principle of Superposition: $\\vec{F}_{net} = \\sum_{i=1}^N \\vec{F}_i$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Electric charges → Diagram: Coulomb s law and force between multiple - figure 2 → Diagram: Coulomb s law and force between multiple - figure 3 → Diagram: Coulomb s law and force between multiple - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Ionic lattice cohesion in minerals: Table salt crystals ($NaCl$) are held together by Coulomb attraction between alternating $Na^+$ cations and $Cl^-$ anions, providing a high melting point of 801 °C. · Atomic electron orbitals: In Bohr's model of the hydrogen atom, the electrostatic Coulomb attraction between the single proton nucleus and orbiting electron ($F = \\frac{e^2}{4\\pi\\varepsilon_0 r^2}$) provides the required centripetal acceleration ($m v^2 / r$). · Dissolution in polar solvents: The high dielectric constant of liquid water ($\\kappa \\approx 80$) reduces ionic attraction by a factor of 80, permitting thermal agitation to break ionic bonds and dissolve salts."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State Coulomb's law in vector form and derive the condition for third charge equilibrium along a line joining two point charges (frequent 3-4 mark NEB question). · Equilibrium between like charges q₁ and q₂ at distance L: Third charge of opposite sign placed at x = L / (√(q₂/q₁) + 1) from q₁ achieves equilibrium. · Ratio of forces in dielectric medium: F_air / F_medium = κ."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Coulomb's law: force between two point charges",
+      "Read the core definition: Inverse-square law and electrostatic proportionality constant k = 1/(4πε₀).",
+      "Study Electric charges",
+      "Study Diagram: Coulomb s law and force between multiple - figure 2",
+      "Study Diagram: Coulomb s law and force between multiple - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "I…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Electric charges",
+        "Diagram: Coulomb s law and force between multiple - figure 2",
+        "Diagram: Coulomb s law and force between multiple - figure 3",
+        "Diagram: Coulomb s law and force between multiple - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Fo…",
+        "Pri…",
+        "Prop…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Di…",
+        "Two…"
+      ],
+      "commonErrors": [
+        "…",
+        "I…",
+        "Ap…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ra…",
+        "Two…"
+      ]
+    },
+    "summary": "Coulomb's Law quantifies the electrostatic force between two stationary point charges as directly proportional to the product of charges and inversely proportional to the square of their separation: F = k|q₁q₂|/r². In vector form, forces obey Newton's third law (F₁₂ = -F₂₁). When immersed in a dielectric medium of relative permittivity κ, the force reduces to F₀/κ. For multiple charges, the net force is determined via the principle of linear superposition by vector addition of all individual pairwise interactions."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Electric Charges",
+    "nebPriorityScore": 38,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 114,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "electric-charges",
+    "syllabusIndex": 114,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Electric charges",
+      "Charging by induction",
+      "Coulomb's law: force between two point charges"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q1. State Coulomb's law in electrostatics. Express it in vector form and show that it satisfies Newton's third law of motion.",
+      "Q2. Define the SI unit of electric charge (1 Coulomb) in terms of Coulomb's law.",
+      "Q3. Two point charges $+4q$ and $+q$ are fixed at a distance $L$ apart. Where should a third charge $Q$ be placed on the line joining them so that the entire system remains in electrostatic equilibrium?",
+      "Q4. Explain the principle of linear superposition of electrostatic forces and describe how to calculate the net force on a charge located at the vertex of an equilateral triangle with charges at the other two vertices.",
+      "Ionic lattice cohesion in minerals: Table salt crystals ($NaCl$) are held together by Coulomb attraction between alternating $Na^+$ cations and $Cl^-$ anions, providing a high melting point of 801 °C."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Coulomb's law; force between multiple charges\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Coulomb's law; force between multiple charges — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Coulomb's law is an inverse-square central force acting along the line connecting two stationary point charges.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Vector formulation demonstrates mutual symmetry: $\\vec{F}_{12} = -\\vec{F}_{21}$, fulfilling Newton's third law.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Presence of a dielectric medium with relative permittivity $\\kappa > 1$ reduces electrostatic force by a factor of $\\kappa$.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "The principle of superposition allows independent pairwise summation of forces in multi-charge configurations.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} = -\\vec{F}_{21}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Adding electrostatic forces as scalar algebraic quantities",
+          "Electric forces are vectors! When calculating the net force exerted by multiple charges, one must resolve each pairwise force into Cartesian orthogonal components ($F_x, F_y$) before summing — $F_{net} = \\sqrt{(\\sum F_x)^2 + (\\sum F_y)^2}$."
+        ],
+        [
+          "Ignoring the medium's dielectric screening",
+          "In water ($\\kappa \\approx 80$), the electrostatic force between ions drops to $\\frac{1}{80}$ of its vacuum value, explaining why table salt ($NaCl$) spontaneously dissociates into hydrated $Na^+$ and $Cl^-$ ions in water."
+        ],
+        [
+          "Applying Coulomb's law to extended charge distributions at close range",
+          "Coulomb's inverse-square formula applies strictly to point charges or non-overlapping spherical charge distributions (via Shell Theorem). At close range, induction distorts charge distribution on real conductors."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} = -\\vec{F}_{21}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Force in dielectric medium: $F_m = \\frac{F_0}{\\varepsilon_r} = \\frac{F_0}{\\kappa} = \\frac{1}{4\\pi\\kappa\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Equilibrium between like charges q₁ and q₂ at distance L: Third charge of opposite sign placed at x = L / (√(q₂/q₁) + 1) from q₁ achieves equilibrium.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Ratio of forces in dielectric medium: F_air / F_medium = κ.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Two identical charges in symmetrical polygons: Net electrostatic force at the geometric center of any regular polygon with equal vertices charges is identically ZERO.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Two point charges placed at a distance r in air experience a force F. If they are immersed in a medium of dielectric constant κ = 4 at the same distance, the new force is:",
+          "C",
+          "In a dielectric medium, the force is reduced by the relative permittivity: F_medium = F_air / κ = F / 4."
+        ],
+        [
+          "Q2",
+          "Which of the following represents the correct vector form of Coulomb's law for force on q₁ due to q₂?",
+          "C",
+          "The force on charge 1 due to charge 2 acts along the unit vector from charge 2 to charge 1 (r̂₂₁): F⃗₁₂ = (1/4πε₀) · (q₁q₂/r²) r̂₂₁."
+        ],
+        [
+          "Q3",
+          "Four equal positive charges +q are fixed at the four corners of a square of side a. The net force on a test charge placed at the center of the square is:",
+          "C",
+          "By diagonal symmetry, forces exerted by pairs of charges located at opposite corners are equal in magnitude and oppositely directed, canceling to exactly zero."
+        ]
+      ]
+    },
+    {
+      "title": "Force between multiple electric charges — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "F_net = vector sum of pairwise Coulomb forces.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- F₁ = Σ F₁ᵢ (vector sum)\n- F = kq₁q₂/r² per pair\n- Equilateral triangle (like q): F_each = √3 kq²/a²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Superposition is electrostatics' algebra — every multi-charge problem reduces to two-charge laws plus vector addition.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Forces are vectors",
+          "equal and opposite pairwise forces cancel even though each is large."
+        ],
+        [
+          "Independence of pairs",
+          "other charges never \"screen\" a pairwise Coulomb force."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- F₁ = Σ F₁ᵢ (vector sum)\n- F = kq₁q₂/r² per pair\n- Equilateral triangle (like q): F_each = √3 kq²/a²",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Resolve into x and y components; check symmetry for cancellations first.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Forces in different directions are",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Two equal perpendicular forces F give",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "A charge does not exert",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "A negative component means",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    },
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Coulomb's law; force between multiple charges — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Coulomb's law; force between multiple charges Electric Charges diagram",
+      "schematic": true,
+      "nodes": [
+        "Coulomb's law: force between two point charges",
+        "Coulomb's law; force between multiple charges",
+        "Electric charges",
+        "Diagram: Coulomb s law and force between multiple - figure 2",
+        "Diagram: Coulomb s law and force between multiple - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Coulomb's law; force between multiple charges — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Coulomb's law; force between multiple charges labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Coulomb's law is an inverse-square central force acting along the line connecting two stationary point charges.",
+        "Vector formulation demonstrates mutual symmetry: $\\vec{F}_{12} = -\\vec{F}_{21}$, fulfilling Newton's third law.",
+        "Presence of a dielectric medium with relative permittivity $\\kappa > 1$ reduces electrostatic force by a factor of $\\kappa$.",
+        "Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$",
+        "Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} = -\\vec{F}_{21}$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Force between multiple electric charges — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Force between multiple electric charges Electric Charges diagram",
+      "schematic": true,
+      "nodes": [
+        "Coulomb's law: force between two point charges",
+        "Force between multiple electric charges",
+        "1. Topic Introduction — Superposition: Adding Forces Vectorially",
+        "2. Fundamental Concepts",
+        "Deep dive: superposition is vector addition of Coulomb forces",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Force between multiple electric charges — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Force between multiple electric charges labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "F_net = vector sum of pairwise Coulomb forces.",
+        "- F₁ = Σ F₁ᵢ (vector sum)\n- F = kq₁q₂/r² per pair\n- Equilateral triangle (like q): F_each = √3 kq²/a²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Coulomb's law; force between multiple charges",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Coulomb's Law quantifies the electrostatic force between two stationary point charges as directly proportional to the product of charges and inversely proportional to the square of their separation: F = k|q₁q₂|/r². In vector form, forces obey Newton's third law (F₁₂ = -F₂₁). When immersed in a dielectric medium of relative permittivity κ, the force reduces to F₀/κ. For multiple charges, the net force is determined via the principle of linear superposition by vector addition of all individual pairwise interactions.",
+          "Inverse-square law and electrostatic proportionality constant k = 1/(4πε₀).",
+          "Coulomb's law in vector form satisfying Newton's third law (central force).",
+          "Dielectric screening effect and definition of relative permittivity κ = ε/ε₀.",
+          "Coulomb's law is an inverse-square central force acting along the line connecting two stationary point charges.",
+          "Vector formulation demonstrates mutual symmetry: $\\vec{F}_{12} = -\\vec{F}_{21}$, fulfilling Newton's third law."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Electric charges",
+          "Diagram: Coulomb s law and force between multiple - figure 2",
+          "Diagram: Coulomb s law and force between multiple - figure 3",
+          "Diagram: Coulomb s law and force between multiple - figure 4",
+          "Statement 1: The electrostatic force between two stationary point charges varies inversely with the square of the distance between them.",
+          "Statement 2: Electrostatic forces are central forces acting strictly along the straight line joining the centers of two interacting charges."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$",
+          "Coulomb's Law (vector form): $\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q_1 q_2}{r^2}\\hat{r}_{21} = -\\vec{F}_{21}$",
+          "Force in dielectric medium: $F_m = \\frac{F_0}{\\varepsilon_r} = \\frac{F_0}{\\kappa} = \\frac{1}{4\\pi\\kappa\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$",
+          "Principle of Superposition: $\\vec{F}_{net} = \\sum_{i=1}^N \\vec{F}_i$",
+          "Proportionality constant in vacuum: $k = \\frac{1}{4\\pi\\varepsilon_0} \\approx 8.99 \\times 10^9\\,\\text{N}\\cdot\\text{m}^2/\\text{C}^2$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Ionic lattice cohesion in minerals: Table salt crystals ($NaCl$) are held together by Coulomb attraction between alternating $Na^+$ cations and $Cl^-$ anions, providing a high melting point of 801 °C.",
+          "Atomic electron orbitals: In Bohr's model of the hydrogen atom, the electrostatic Coulomb attraction between the single proton nucleus and orbiting electron ($F = \\frac{e^2}{4\\pi\\varepsilon_0 r^2}$) provides the required centripetal acceleration ($m v^2 / r$).",
+          "Dissolution in polar solvents: The high dielectric constant of liquid water ($\\kappa \\approx 80$) reduces ionic attraction by a factor of 80, permitting thermal agitation to break ionic bonds and dissolve salts."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Adding electrostatic forces as scalar algebraic quantities: Electric forces are vectors! When calculating the net force exerted by multiple charges, one must resolve each pairwise force into Cartesian orthogonal components ($F_x, F_y$) before summing: $F_{net} = \\sqrt{(\\sum F_x)^2 + (\\sum F_y)^2}$.",
+          "Ignoring the medium's dielectric screening: In water ($\\kappa \\approx 80$), the electrostatic force between ions drops to $\\frac{1}{80}$ of its vacuum value, explaining why table salt ($NaCl$) spontaneously dissociates into hydrated $Na^+$ and $Cl^-$ ions in water.",
+          "Applying Coulomb's law to extended charge distributions at close range: Coulomb's inverse-square formula applies strictly to point charges or non-overlapping spherical charge distributions (via Shell Theorem). At close range, induction distorts charge distribution on real conductors."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Equilibrium between like charges q₁ and q₂ at distance L: Third charge of opposite sign placed at x = L / (√(q₂/q₁) + 1) from q₁ achieves equilibrium.",
+          "Ratio of forces in dielectric medium: F_air / F_medium = κ.",
+          "Two identical charges in symmetrical polygons: Net electrostatic force at the geometric center of any regular polygon with equal vertices charges is identically ZERO.",
+          "State Coulomb's law in vector form and derive the condition for third charge equilibrium along a line joining two point charges (frequent 3-4 mark NEB question)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. State Coulomb's law in electrostatics. Express it in vector form and show that it satisfies Newton's third law of motion.",
+          "Q2. Define the SI unit of electric charge (1 Coulomb) in terms of Coulomb's law."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Two point charges placed at a distance r in air experience a force F. If they are immersed in a medium of dielectric constant κ = 4 at the same distance, the new force is:",
     "saq": "5-mark SAQ: Coulomb's Law quantifies the electrostatic force between two stationary point charges as directly proportional to the product of charges and inversely proportional to the square of their separation: F = k|q₁q₂|/r². In vector form, forces obey Newton's third law (F₁₂ = -F₂₁). When immersed in a dielectric medium of relative permittivity κ, the force reduces to F₀/κ. For multiple charges, the net force is determined via the principle of linear superposition by vector addition of all individual pairwise interactions. Use Coulomb's Law (magnitude): $F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}$. Write five distinct 1-mark elements.",
@@ -425,6 +966,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/electric-charges/02-coulomb-s-law-and-force-between-multiple-charges.json",
       "content/notes/concepts/class-11/physics/electric-charges/04-force-between-multiple-electric-charges.json"

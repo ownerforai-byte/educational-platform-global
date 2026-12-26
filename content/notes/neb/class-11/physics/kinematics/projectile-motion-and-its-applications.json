@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "kinematics",
@@ -387,6 +387,432 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Kinematics), \"Projectile motion and its applications\" is a application & impact topic. It builds on: Equation of motion (graphical treatment); Motion of a freely falling body. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Concept 1: Independence of horizontal (uniform) and vertical (accelerated) motions.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Equation of motion (graphical treatment) and Motion of a freely falling body before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Concept 1: Independence of horizontal (uniform) and vertical (accelerated) motions."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Horizontal and vertical motions are independent; they share only TIME. · $v_x$ is constant; $v_y$ changes by $g$ every second; the path is a parabola. · At the top: $v_y = 0$, speed $= u\\cos\\theta$ (minimum), $a = g$ downward. · Landing speed equals launch speed; landing angle equals −launch angle (symmetry)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Components: $v_x = u\\cos\\theta$ (constant); $v_y = u\\sin\\theta - gt$ · Time of flight: $T = \\dfrac{2u\\sin\\theta}{g}$ · Maximum height: $H = \\dfrac{u^2\\sin^2\\theta}{2g}$ · Range: $R = \\dfrac{u^2\\sin 2\\theta}{g}$; $R_{max} = \\dfrac{u^2}{g}$ at $\\theta = 45°$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Projectile motion and its applications → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Independence of Components: Horizontal motion (constant $v_x = u\\cos\\theta$) and vertical motion (free fall $v_y = u\\sin\\theta - gt$) are completely independent. They share only the time variable $t$. This is the foundational principle — no horizontal force means $v_x$ is constant. · Trajectory is a Parabola: Eliminating $t$ gives $y = x\\tan\\theta - \\frac{g x^2}{2u^2\\cos^2\\theta}$, a downward-opening parabola. This assumes no air resistance, constant $g$, and flat ground. With drag, the trajectory is not a parabola and range decreases. · Symmetry and Range Maxima: Time of flight $T = \\frac{2u\\sin\\theta}{g}$, max height $H = \\frac{u^2\\sin^2\\theta}{2g}$, range $R = \\frac{u^2\\sin 2\\theta}{g}$. Maximum range at $\\theta = 45^\\circ$. Complementary angles ($\\theta$ and $90^\\circ-\\theta$) give identical ranges because $\\sin 2\\theta = \\sin(180^\\circ-2\\theta)$. Speed at launch = speed at landing (symmetry)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example 1 (horizontal launch): a stone thrown horizontally at 15 m/s from a 20 m tower: $t = \\sqrt{2 \\times 20/10} = 2$ s; lands 30 m out — vertical fall sets the TIME, horizontal speed sets the DISTANCE. · Example 2 (full trajectory): $u = 25$ m/s at $\\theta = 37°$ ($\\sin 37° = 0.6$, $\\cos 37° = 0.8$): $T = 3$ s, $H = 11.25$ m, $R = 60$ m — the classic 3-4-5 projectile. · Example 3 (velocity at top): speed at the top $= u\\cos\\theta = 20$ m/s for the previous shot — the projectile is never at rest."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Derivations of $T$, $H$ and $R$ from components are standard 4-mark questions — write the two component tables first. · Exam Tip 2: Draw the trajectory with $v_x$ arrows equal everywhere and $v_y$ arrows shrinking/rising — examiners look for the independence idea. · Exam Tip 3: For 'velocity at height h' questions use $v_y^2 = (u\\sin\\theta)^2 - 2gh$ — avoids solving a quadratic in $t$."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Motion of a freely falling body",
+      "Read the core definition: Concept 1: Independence of horizontal (uniform) and vertical (accelerated) motions.",
+      "Study Projectile motion and its applications",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Projectile motion and its applications",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "T…",
+        "Ma…",
+        "Ran…",
+        "Traj…",
+        "**Ind…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ U…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Projectile motion is the superposition of constant horizontal velocity and vertical free fall, giving a parabolic path. The three headline results — $T = 2u\\sin\\theta/g$, $H = u^2\\sin^2\\theta/2g$, $R = u^2\\sin2\\theta/g$ — all follow from the component equations, with maximum range at 45° and equal ranges at complementary angles. Speed at the top is $u\\cos\\theta$ (never zero), landing speed equals launch speed, and horizontal-launch problems are handled by letting the vertical fall set the time. These results assume no air resistance and constant $g$."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Kinematics",
+    "nebPriorityScore": 44,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 104,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 104,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Relative velocity",
+      "Equation of motion (graphical treatment)",
+      "Motion of a freely falling body"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Q1. Show that the path of a projectile is a parabola by eliminating $t$ from the equations of motion.",
+      "Q2. Derive $R = \\dfrac{u^2 \\sin 2\\theta}{g}$ and hence prove that the range is maximum for $\\theta = 45°$.",
+      "Q3. Show that two angles of projection differing by 90° give the same horizontal range.",
+      "Q4. A projectile is fired at 50 m/s at 60°. Find (a) time of flight, (b) maximum height, (c) velocity after 2 s.",
+      "Q5. Show that the relation between range and maximum height is $R = 4H\\cot\\theta$, and verify it for $\\theta = 45°$ where $R = 4H$."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Projectile motion and its applications\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Projectile motion and its applications — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Horizontal and vertical motions are independent; they share only TIME.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "$v_x$ is constant; $v_y$ changes by $g$ every second; the path is a parabola.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "At the top: $v_y = 0$, speed $= u\\cos\\theta$ (minimum), $a = g$ downward.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Landing speed equals launch speed; landing angle equals −launch angle (symmetry).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Components: $v_x = u\\cos\\theta$ (constant); $v_y = u\\sin\\theta - gt$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Time of flight: $T = \\dfrac{2u\\sin\\theta}{g}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'A projectile's horizontal velocity decreases during flight.' ✅ $v_x = u\\cos\\theta$ is CONSTANT (no horizontal force in the ideal model); only $v_y$ changes."
+        ],
+        [
+          "❌ 'At the top of the trajectory the velocity is zero.' ✅ Only $v_y = 0$; the horizontal component $u\\cos\\theta$ persists",
+          "speed at the top is $u\\cos\\theta$, the MINIMUM of the flight."
+        ],
+        [
+          "❌ 'The path is part of a circle / straight line decaying.' ✅ The trajectory is a PARABOLA",
+          "the graph of $y = x\\tan\\theta - gx^2/(2u^2\\cos^2\\theta)$."
+        ],
+        [
+          "Common error",
+          "❌ Using $\\sin\\theta$ instead of $\\sin 2\\theta$ in the range. ✅ $R = u^2\\sin 2\\theta/g$; and $\\sin 2\\theta$ is maximal at $\\theta = 45°$, not $90°$."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Components: $v_x = u\\cos\\theta$ (constant); $v_y = u\\sin\\theta - gt$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Time of flight: $T = \\dfrac{2u\\sin\\theta}{g}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Maximum height: $H = \\dfrac{u^2\\sin^2\\theta}{2g}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Independence of Components: Horizontal motion (constant $v_x = u\\cos\\theta$) and vertical motion (free fall $v_y = u\\sin\\theta - gt$) are completely independent. They share only the time variable $t$. This is the foundat…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Trajectory is a Parabola: Eliminating $t$ gives $y = x\\tan\\theta - \\frac{g x^2}{2u^2\\cos^2\\theta}$, a downward-opening parabola. This assumes no air resistance, constant $g$, and flat ground. With drag, the trajectory is…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Symmetry and Range Maxima: Time of flight $T = \\frac{2u\\sin\\theta}{g}$, max height $H = \\frac{u^2\\sin^2\\theta}{2g}$, range $R = \\frac{u^2\\sin 2\\theta}{g}$. Maximum range at $\\theta = 45^\\circ$. Complementary angles ($\\th…",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The horizontal component of a projectile's velocity during ideal flight is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Maximum range for a given launch speed occurs at:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Two projectiles launched at 20° and 70° with the same speed have:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "At the highest point of the trajectory, the speed equals:",
+          "C",
+          ""
+        ],
+        [
+          "Q5",
+          "A stone thrown horizontally from a cliff lands after 3 s. From twice the height it would land after:",
+          "B",
+          "t ∝ √h"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Projectile motion and its applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Projectile motion and its applications Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion of a freely falling body",
+        "Projectile motion and its applications",
+        "Projectile motion and its applications",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Projectile motion and its applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Projectile motion and its applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Horizontal and vertical motions are independent; they share only TIME.",
+        "$v_x$ is constant; $v_y$ changes by $g$ every second; the path is a parabola.",
+        "At the top: $v_y = 0$, speed $= u\\cos\\theta$ (minimum), $a = g$ downward.",
+        "Components: $v_x = u\\cos\\theta$ (constant); $v_y = u\\sin\\theta - gt$",
+        "Time of flight: $T = \\dfrac{2u\\sin\\theta}{g}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Projectile motion and its applications",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Projectile motion is the superposition of constant horizontal velocity and vertical free fall, giving a parabolic path. The three headline results — $T = 2u\\sin\\theta/g$, $H = u^2\\sin^2\\theta/2g$, $R = u^2\\sin2\\theta/g$ — all follow from the component equations, with maximum range at 45° and equal ranges at complementary angles. Speed at the top is $u\\cos\\theta$ (never zero), landing speed equals launch speed, and horizontal-launch problems are handled by letting the vertical fall set the time. These results assume no air resistance and constant $g$.",
+          "Concept 1: Independence of horizontal (uniform) and vertical (accelerated) motions.",
+          "Concept 2: Component kinematics — $v_x$ constant, $v_y$ with $-gt$; time is the shared variable.",
+          "Concept 3: Standard results: $T = 2u\\sin\\theta/g$, $H = u^2\\sin^2\\theta/2g$, $R = u^2\\sin2\\theta/g$.",
+          "Horizontal and vertical motions are independent; they share only TIME.",
+          "$v_x$ is constant; $v_y$ changes by $g$ every second; the path is a parabola."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Projectile motion and its applications",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Statement 1: A projectile's horizontal and vertical motions are completely independent; gravity acts only on the vertical component.",
+          "Statement 2: The horizontal velocity of a projectile remains constant throughout the flight (no air resistance)."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Components: $v_x = u\\cos\\theta$ (constant); $v_y = u\\sin\\theta - gt$",
+          "Time of flight: $T = \\dfrac{2u\\sin\\theta}{g}$",
+          "Maximum height: $H = \\dfrac{u^2\\sin^2\\theta}{2g}$",
+          "Range: $R = \\dfrac{u^2\\sin 2\\theta}{g}$; $R_{max} = \\dfrac{u^2}{g}$ at $\\theta = 45°$",
+          "Trajectory: $y = x\\tan\\theta - \\dfrac{gx^2}{2u^2\\cos^2\\theta}$ (parabola); $R = 4H\\cot\\theta$",
+          "**Independence of Components:** Horizontal motion (constant $v_x = u\\cos\\theta$) and vertical motion (free fall $v_y = u\\sin\\theta - gt$) are completely independent. They share only the time variable $t$. This is the foundational principle — no horizontal force means $v_x$ is constant."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example 1 (horizontal launch): a stone thrown horizontally at 15 m/s from a 20 m tower: $t = \\sqrt{2 \\times 20/10} = 2$ s; lands 30 m out — vertical fall sets the TIME, horizontal speed sets the DISTANCE.",
+          "Example 2 (full trajectory): $u = 25$ m/s at $\\theta = 37°$ ($\\sin 37° = 0.6$, $\\cos 37° = 0.8$): $T = 3$ s, $H = 11.25$ m, $R = 60$ m — the classic 3-4-5 projectile.",
+          "Example 3 (velocity at top): speed at the top $= u\\cos\\theta = 20$ m/s for the previous shot — the projectile is never at rest.",
+          "Example 4 (45° range): maximum range with $u = 30$ m/s is $R_{max} = u^2/g = 90$ m at 45°, with $H = R/4 = 22.5$ m — note $R_{max} = 4H$."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'A projectile's horizontal velocity decreases during flight.' ✅ $v_x = u\\cos\\theta$ is CONSTANT (no horizontal force in the ideal model); only $v_y$ changes.",
+          "❌ 'At the top of the trajectory the velocity is zero.' ✅ Only $v_y = 0$; the horizontal component $u\\cos\\theta$ persists — speed at the top is $u\\cos\\theta$, the MINIMUM of the flight.",
+          "❌ 'The path is part of a circle / straight line decaying.' ✅ The trajectory is a PARABOLA — the graph of $y = x\\tan\\theta - gx^2/(2u^2\\cos^2\\theta)$.",
+          "❌ Using $\\sin\\theta$ instead of $\\sin 2\\theta$ in the range. ✅ $R = u^2\\sin 2\\theta/g$; and $\\sin 2\\theta$ is maximal at $\\theta = 45°$, not $90°$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: $R = u^2\\sin2\\theta/g$ — for 30° and 60°, $\\sin 2\\theta = \\sin 60° = 0.866$; write the common range instantly.",
+          "Trick 2: At 45°, $R = 4H$ — if a question gives one, the other is a division away.",
+          "Trick 3: Horizontal launch from height $h$: time $= \\sqrt{2h/g}$, landing speed $= \\sqrt{v_x^2 + 2gh}$.",
+          "Exam Tip 1: Derivations of $T$, $H$ and $R$ from components are standard 4-mark questions — write the two component tables first.",
+          "Exam Tip 2: Draw the trajectory with $v_x$ arrows equal everywhere and $v_y$ arrows shrinking/rising — examiners look for the independence idea."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Show that the path of a projectile is a parabola by eliminating $t$ from the equations of motion.",
+          "Q2. Derive $R = \\dfrac{u^2 \\sin 2\\theta}{g}$ and hence prove that the range is maximum for $\\theta = 45°$."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The horizontal component of a projectile's velocity during ideal flight is:",
     "saq": "5-mark SAQ: Projectile motion is the superposition of constant horizontal velocity and vertical free fall, giving a parabolic path. The three headline results — $T = 2u\\sin\\theta/g$, $H = u^2\\sin^2\\theta/2g$, $R = u^2\\sin2\\theta/g$ — all follow from the component equations, with maximum range at 45° and equal ranges at complementary angles. Speed at the top is $u\\cos\\theta$ (never zero), landing speed equals launch speed, and horizontal-launch problems are handled by letting the vertical fall set the time. These results assume no air resistance and constant $g$. Use Components: $v_x = u\\cos\\theta$ (constant); $v_y = u\\sin\\theta - gt$. Write five distinct 1-mark elements.",
@@ -404,6 +830,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/kinematics/05-projectile-motion-and-its-applications.json"
     ]

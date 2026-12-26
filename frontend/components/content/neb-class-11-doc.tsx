@@ -193,6 +193,131 @@ export function NebClass11Doc({
             </DocHighlightCard>
           </section>
 
+          {/* High-definition conceptual structure */}
+          {data.highDefinition && (
+            <section className="space-y-4">
+              <DocSectionHeading id="neb-hd" icon={<BookOpen className="h-5 w-5 text-primary" />}>
+                High-Definition Concept &amp; Context
+              </DocSectionHeading>
+              <DocHighlightCard type="summary" title="Context within the syllabus">
+                <MathMarkdown content={data.highDefinition.context} />
+              </DocHighlightCard>
+              <DocHighlightCard type="definition" title="Core concept">
+                <MathMarkdown content={data.highDefinition.coreConcept} />
+              </DocHighlightCard>
+              <div className="space-y-2">
+                <h4 className="text-sm font-semibold">Conceptual explanation chain</h4>
+                <OrderedMarkdownList
+                  items={data.highDefinition.conceptualExplanation.map((s) => `**${s.stage}:** ${s.content}`)}
+                  fontClass={fontClass}
+                />
+              </div>
+              <div className="space-y-2">
+                <h4 className="text-sm font-semibold">Learning sequence</h4>
+                <OrderedMarkdownList items={data.highDefinition.learningSequence} fontClass={fontClass} />
+              </div>
+            </section>
+          )}
+
+          {/* Structured tables */}
+          {data.tables && data.tables.length > 0 && (
+            <section className="space-y-4">
+              <DocSectionHeading id="neb-tables" icon={<ListChecks className="h-5 w-5 text-sky-600" />}>
+                Study Tables ({data.tables.length})
+              </DocSectionHeading>
+              {data.tables.map((table, ti) => (
+                <div key={ti} className="space-y-2">
+                  <h4 className="text-sm font-semibold">{table.title}</h4>
+                  <div className="overflow-x-auto rounded-xl border border-border/60">
+                    <table className="w-full border-collapse text-sm">
+                      <thead>
+                        <tr className="bg-muted/50">
+                          {table.headers.map((h, hi) => (
+                            <th key={hi} className="border-b border-border/60 px-3 py-2 text-left font-semibold">{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {table.rows.map((row, ri) => (
+                          <tr key={ri} className="border-b border-border/40 last:border-b-0">
+                            {row.map((cell, ci) => (
+                              <td key={ci} className="px-3 py-2 align-top leading-relaxed">
+                                <MathMarkdown content={cell} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* Schematic graphs & diagrams */}
+          {((data.graphs && data.graphs.length > 0) || (data.hdDiagrams && data.hdDiagrams.length > 0)) && (
+            <section className="space-y-4">
+              <DocSectionHeading id="neb-graphs" icon={<Lightbulb className="h-5 w-5 text-amber-500" />}>
+                Graphs &amp; Diagrams (schematic study aids)
+              </DocSectionHeading>
+              {data.graphs?.map((g, gi) => (
+                <DocHighlightCard key={`g-${gi}`} type="formula" title={`Graph: ${g.title}`}>
+                  <p className="text-sm"><strong>Axes:</strong> {g.xAxis} (x) · {g.yAxis} (y)</p>
+                  <p className="text-sm"><strong>Relation:</strong> <MathMarkdown content={g.relation} /></p>
+                  <p className="text-sm"><strong>Shape:</strong> {g.shapeDescription}</p>
+                  <p className="text-sm text-muted-foreground"><strong>Exam use:</strong> {g.examUse}</p>
+                </DocHighlightCard>
+              ))}
+              {data.hdDiagrams?.map((d, di) => (
+                <DocHighlightCard key={`d-${di}`} type="example" title={`Diagram: ${d.title}`}>
+                  <p className="text-sm">{d.caption}</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+                    {d.nodes.map((node, ni) => (
+                      <span key={ni} className="inline-flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-2.5 py-1">
+                        <MathMarkdown content={node} />
+                        {ni < d.nodes.length - 1 && <span aria-hidden="true">→</span>}
+                      </span>
+                    ))}
+                  </div>
+                </DocHighlightCard>
+              ))}
+            </section>
+          )}
+
+          {/* Mindmap */}
+          {data.mindmap && data.mindmap.branches.length > 0 && (
+            <section className="space-y-3">
+              <DocSectionHeading id="neb-mindmap" icon={<Lightbulb className="h-5 w-5 text-violet-500" />}>
+                Mindmap — {data.mindmap.centralConcept}
+              </DocSectionHeading>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {data.mindmap.branches.map((b, bi) => (
+                  <div key={bi} className="rounded-xl border border-border/50 bg-muted/20 p-3">
+                    <h4 className="text-sm font-semibold">{b.topic}</h4>
+                    <BulletMarkdownList items={b.details} fontClass={fontClass} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Comprehension & mastery */}
+          {data.comprehension && (
+            <section className="space-y-3">
+              <DocSectionHeading id="neb-comprehension" icon={<Target className="h-5 w-5 text-emerald-600" />}>
+                Comprehension &amp; Mastery ({data.comprehension.bloomLevel})
+              </DocSectionHeading>
+              <BulletMarkdownList items={data.comprehension.conceptualQuestions} fontClass={fontClass} />
+              <DocHighlightCard type="practice" title="Self-check checklist">
+                <ul className="list-disc space-y-1 pl-5 text-sm">
+                  {data.comprehension.selfCheckChecklist.map((item, i) => <li key={i}>{item}</li>)}
+                </ul>
+                <p className="mt-2 text-sm text-muted-foreground">{data.comprehension.masteryCriteria}</p>
+              </DocHighlightCard>
+            </section>
+          )}
+
           {/* Concept notes */}
           <section className="space-y-4">
             <DocSectionHeading id="neb-notes" icon={<BookOpen className="h-5 w-5 text-primary" />}>

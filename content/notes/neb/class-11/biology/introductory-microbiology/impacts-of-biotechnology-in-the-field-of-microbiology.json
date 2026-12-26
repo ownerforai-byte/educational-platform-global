@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "biology",
   "unitId": "introductory-microbiology",
@@ -60,6 +60,7 @@
     "## 6. Exam Orientation\n\n### 6.1 Previous year questions\n\nNo biotechnology question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 6.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — What is recombinant DNA technology? List its steps.**\nAnswer: Recombinant DNA technology joins DNA from two different sources (typically a human gene and a bacterial plasmid) to create a construct expressed in a host. Steps: (1) isolate the target gene; (2) cut gene and vector with the **same restriction enzyme**; (3) join with **DNA ligase** to form recombinant DNA; (4) transform the host (*E. coli*); (5) select clones and express/harvest the product (e.g. human insulin).\n\n**Q2 (2m) — Name two medically important products of biotechnology.**\nAnswer: (1) **Human insulin (Humulin)** — produced by engineered *E. coli* for diabetes; (2) **Hepatitis B vaccine** — produced by engineered yeast. (Also acceptable: growth hormone, interferon.)\n\n**Q3 (3m) — Explain the impacts of biotechnology in agriculture.**\nAnswer: (1) **Bt crops** — the *Bacillus thuringiensis* toxin gene confers insect resistance in cotton and maize, cutting pesticide use; (2) **Golden rice** — β-carotene-engineered rice fights vitamin-A deficiency; (3) **biofertilisers and biopesticides** — *Rhizobium* cultures and Bt sprays replace chemicals; (4) herbicide-tolerant and longer-shelf-life transgenic crops raise yields.\n\n**Q4 (2m) — What is bioremediation? Give an example.**\nAnswer: The use of microorganisms to degrade pollutants. Example: *Pseudomonas putida* (\"superbug\") cleans up oil spills; microbial sewage treatment and methanogen biogas digesters are related applications.\n\n### 6.3 Common examination mistakes\n\n1. Writing restriction enzymes \"join DNA\" — they **cut**; **ligase** joins.\n2. Confusing PCR (amplification) with cloning (multiplication in hosts).\n3. Saying insulin is extracted from pancreases in modern industry — it is **rDNA-produced** since 1982.\n4. Omitting both benefits and concerns when asked for \"impacts\" — the word includes risks."
   ],
   "summary": [
+    "Impacts of biotechnology in the field of microbiology\n\n## 1. Introduction\nOpening frame for Impacts of biotechnology in the field of microbiology — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth…",
     "Biotechnology reshaped microbiology by turning bacteria into factories. Restriction enzymes cut, DNA ligase glues, plasmids and phages ship, and E. coli grows — recombinant DNA in five steps. The impacts: medicine gains human insulin, hepatitis B vaccine, interferons and antibiotics; agriculture gains Bt cotton, golden rice and Rhizobium biofertilisers; industry gains fermentation products, enzymes and single-cell protein; the environment gains sewage treatment, biogas and oil-eating Pseudomonas. The same power raises concerns — allergens, superweeds, bioterrorism and the ethics of patenting life. Biotechnology's promise and peril are the same thing: life, deliberately rewritten."
   ],
   "specificConditions": [],
@@ -418,9 +419,570 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Introductory Microbiology), \"Impacts of biotechnology in the field of microbiology\" is a application & impact topic. It builds on: Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae); Virus: General introduction, structure and importance of virus, bacteriophage. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "One enzyme, one cut: the same restriction enzyme cutting both gene and vector creates matching sticky ends — the molecular hinge of all genetic engineering.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) and Virus: General introduction, structure and importance of virus, bacteriophage before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One enzyme, one cut: the same restriction enzyme cutting both gene and vector creates matching sticky ends — the molecular hinge of all genetic engineering."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Tools: restriction enzymes (EcoRI), DNA ligase, plasmid/phage vectors, E. coli host, PCR (Taq polymerase), gel electrophoresis. · rDNA steps: isolate gene → cut with same enzyme → ligate → transform host → select and express. · Medicine: Humulin insulin (E. coli, 1982), hepatitis B vaccine (yeast), antibiotics (Streptomyces), interferons. · Agriculture: Bt cotton/maize, golden rice, Rhizobium biofertiliser, biopesticides."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest · Plasmid: ori + selectable marker + MCS + high copy number · Insulin: human gene → E. coli → fermentation → purification → insulin · CRISPR: guide RNA + Cas9 → cut DNA → repair → desired change"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Impacts of biotechnology in the field of microbiology → 3. Classified tables → 4. Diagrams and figures → 5. Worked examples and applications"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Humulin — first rDNA drug (1982); human insulin from E. coli. · Bt cotton — insect-resistant transgenic cotton. · Pseudomonas putida — oil-eating \"superbug\" of bioremediation."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Describe the 7 steps of rDNA technology in detail. · Explain the structure of a plasmid vector. · Explain the production of human insulin using rDNA."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Virus: General introduction, structure and importance of virus, bacteriophage",
+      "Read the core definition: One enzyme, one cut: the same restriction enzyme cutting both gene and vector creates matching sticky ends — the molecular hinge of all gene…",
+      "Study Impacts of biotechnology in the field of microbiology",
+      "Study 3. Classified tables",
+      "Study 4. Diagrams and figures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Impacts of biotechnology in the field of microbiology",
+        "3. Classified tables",
+        "4. Diagrams and figures",
+        "5. Worked examples and applications"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "In…",
+        "CRI…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Ho…",
+        "Dif…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Dif…"
+      ]
+    },
+    "summary": "Impacts of biotechnology in the field of microbiology\n\n## 1. Introduction\nOpening frame for Impacts of biotechnology in the field of microbiology — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth…"
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Introductory Microbiology",
+    "nebPriorityScore": 38,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 57,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "introductory-microbiology",
+    "syllabusIndex": 57,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+      "Virus: General introduction, structure and importance of virus, bacteriophage"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Describe the 7 steps of rDNA technology in detail.",
+      "Explain the structure of a plasmid vector.",
+      "How is human insulin produced using rDNA?",
+      "Differentiate gene therapy from gene editing (CRISPR).",
+      "What is the use of Bt crops in pest management?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Impacts of biotechnology in the field of microbiology\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Impacts of biotechnology in the field of microbiology — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Tools: restriction enzymes (EcoRI), DNA ligase, plasmid/phage vectors, E. coli host, PCR (Taq polymerase), gel electrophoresis.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "rDNA steps: isolate gene → cut with same enzyme → ligate → transform host → select and express.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Medicine: Humulin insulin (E. coli, 1982), hepatitis B vaccine (yeast), antibiotics (Streptomyces), interferons.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Agriculture: Bt cotton/maize, golden rice, Rhizobium biofertiliser, biopesticides.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Plasmid: ori + selectable marker + MCS + high copy number",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ All microbes are harmful. ✅ The majority are harmless or essential",
+          "industry, gut and soil depend on them."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Plasmid: ori + selectable marker + MCS + high copy number",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Insulin: human gene → E. coli → fermentation → purification → insulin",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "rDNA = 7 steps: Isolate, Cut, Ligate, Transform, Select, Express, Harvest.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Plasmid = ori + marker + MCS + copy number.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Insulin = E. coli = bacteria make human protein.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The enzyme used to join DNA fragments in rDNA is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "A plasmid vector must contain:",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "Human insulin is produced using which host organism?",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "CRISPR-Cas9 is:",
+          "B",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Impacts of biotechnology in the field of microbiology — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Tools: restriction enzymes (EcoRI), DNA ligase, plasmid/phage vectors, E. coli host, PCR (Taq polymerase), gel electrophoresis.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "rDNA steps: isolate gene → cut with same enzyme → ligate → transform host → select and express.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Medicine: Humulin insulin (E. coli, 1982), hepatitis B vaccine (yeast), antibiotics (Streptomyces), interferons.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Agriculture: Bt cotton/maize, golden rice, Rhizobium biofertiliser, biopesticides.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Plasmid: ori + selectable marker + MCS + high copy number",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Restriction enzyme vs ligase",
+          "restriction endonuclease cuts DNA at specific sites; DNA ligase seals fragments together."
+        ],
+        [
+          "Vector vs host",
+          "vector = the DNA carrier (plasmid/phage); host = the organism multiplied (E. coli)."
+        ],
+        [
+          "Bt gene vs Bt spray",
+          "same Bacillus thuringiensis toxin — engineered into crops (Bt cotton) or sprayed as biopesticide."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Plasmid: ori + selectable marker + MCS + high copy number",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Insulin: human gene → E. coli → fermentation → purification → insulin",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Cut–Glue–Ship–Grow\": cut (restriction), glue (ligase), ship (vector), grow (host).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The enzyme used to join DNA fragments in rDNA is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "A plasmid vector must contain:",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "Human insulin is produced using which host organism?",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "CRISPR-Cas9 is:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Impacts of biotechnology in the field of microbiology — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Impacts of biotechnology in the field of microbiology Introductory Microbiology diagram",
+      "schematic": true,
+      "nodes": [
+        "Virus: General introduction, structure and importance of virus, bacteriophage",
+        "Impacts of biotechnology in the field of microbiology",
+        "Impacts of biotechnology in the field of microbiology",
+        "3. Classified tables",
+        "4. Diagrams and figures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Impacts of biotechnology in the field of microbiology — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Impacts of biotechnology in the field of microbiology labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Tools: restriction enzymes (EcoRI), DNA ligase, plasmid/phage vectors, E. coli host, PCR (Taq polymerase), gel electrophoresis.",
+        "rDNA steps: isolate gene → cut with same enzyme → ligate → transform host → select and express.",
+        "Medicine: Humulin insulin (E. coli, 1982), hepatitis B vaccine (yeast), antibiotics (Streptomyces), interferons.",
+        "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest",
+        "Plasmid: ori + selectable marker + MCS + high copy number"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Impacts of biotechnology in the field of microbiology — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Impacts of biotechnology in the field of microbiology Introductory Microbiology diagram",
+      "schematic": true,
+      "nodes": [
+        "Virus: General introduction, structure and importance of virus, bacteriophage",
+        "Impacts of biotechnology in the field of microbiology",
+        "1. Topic Introduction — Engineering Life",
+        "2. Fundamental Concepts — Tools of Genetic Engineering",
+        "3. Impacts of Biotechnology in Microbiology (field by field)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Impacts of biotechnology in the field of microbiology — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Impacts of biotechnology in the field of microbiology labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Tools: restriction enzymes (EcoRI), DNA ligase, plasmid/phage vectors, E. coli host, PCR (Taq polymerase), gel electrophoresis.",
+        "rDNA steps: isolate gene → cut with same enzyme → ligate → transform host → select and express.",
+        "Medicine: Humulin insulin (E. coli, 1982), hepatitis B vaccine (yeast), antibiotics (Streptomyces), interferons.",
+        "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest",
+        "Plasmid: ori + selectable marker + MCS + high copy number"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Impacts of biotechnology in the field of microbiology",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Impacts of biotechnology in the field of microbiology\n\n## 1. Introduction\nOpening frame for Impacts of biotechnology in the field of microbiology — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth…",
+          "**One enzyme, one cut:** the same restriction enzyme cutting both gene and vector creates matching sticky ends — the molecular hinge of all genetic engineering.",
+          "Tools: restriction enzymes (EcoRI), DNA ligase, plasmid/phage vectors, E. coli host, PCR (Taq polymerase), gel electrophoresis.",
+          "rDNA steps: isolate gene → cut with same enzyme → ligate → transform host → select and express."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Impacts of biotechnology in the field of microbiology",
+          "3. Classified tables",
+          "4. Diagrams and figures",
+          "5. Worked examples and applications",
+          "\"Biotechnology is microbiology with a purpose — and a patent.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest",
+          "Plasmid: ori + selectable marker + MCS + high copy number",
+          "Insulin: human gene → E. coli → fermentation → purification → insulin",
+          "CRISPR: guide RNA + Cas9 → cut DNA → repair → desired change"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Humulin*** — first rDNA drug (1982); human insulin from E. coli.",
+          "***Bt cotton*** — insect-resistant transgenic cotton.",
+          "***Pseudomonas putida*** — oil-eating \"superbug\" of bioremediation."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All microbes are harmful. ✅ The majority are harmless or essential — industry, gut and soil depend on them."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "rDNA = 7 steps: Isolate, Cut, Ligate, Transform, Select, Express, Harvest.",
+          "Plasmid = ori + marker + MCS + copy number.",
+          "Insulin = E. coli = bacteria make human protein.",
+          "Describe the 7 steps of rDNA technology in detail.",
+          "Explain the structure of a plasmid vector."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Describe the 7 steps of rDNA technology in detail.",
+          "Explain the structure of a plasmid vector."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The enzyme used to join DNA fragments in rDNA is:",
-    "saq": "5-mark SAQ: Biotechnology reshaped microbiology by turning bacteria into factories. Restriction enzymes cut, DNA ligase glues, plasmids and phages ship, and E. coli grows — recombinant DNA in five steps. The impacts: medicine gains human insulin, hepatitis B vaccine, interferons and antibiotics; agriculture gains Bt cotton, golden rice and Rhizobium biofertilisers; industry gains fermentation products, enzymes and single-cell protein; the environment gains sewage treatment, biogas and oil-eating Pseudomonas. The same power raises concerns — allergens, superweeds, bioterrorism and the ethics of patenting life. Biotechnology's promise and peril are the same thing: life, deliberately rewritten. Use rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Impacts of biotechnology in the field of microbiology\n\n## 1. Introduction\nOpening frame for Impacts of biotechnology in the field of microbiology — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth… Use rDNA: isolate → cut (restriction enzyme) → ligate (DNA ligase) → transform → select → express → harvest. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Impacts of biotechnology in the field of microbiology\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -435,6 +997,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/biology/introductory-microbiology/03-impacts-of-biotechnology-in-the-field-of-microbiology.json",
       "content/notes/concepts/class-11/biology/introductory-microbiology/02-impacts-of-biotechnology-in-the-field-of-microbiology.json"

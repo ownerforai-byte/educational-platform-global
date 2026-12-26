@@ -88,6 +88,12 @@ data class NebClass11Topic(
     val timeSavers: List<String> = emptyList(),
     val pyqPractice: List<NebPracticeItem> = emptyList(),
     val nebAnswerBlueprint: NebAnswerBlueprint = NebAnswerBlueprint(),
+    val highDefinition: NebHighDefinition? = null,
+    val comprehension: NebComprehension? = null,
+    val tables: List<NebTable> = emptyList(),
+    val graphs: List<NebGraph> = emptyList(),
+    val hdDiagrams: List<NebHdDiagram> = emptyList(),
+    val mindmap: NebMindmap? = null,
     val nebStudyPrompt: NebStudyPrompt = NebStudyPrompt(),
     val improvements: NebImprovements = NebImprovements(),
 )
@@ -172,6 +178,72 @@ data class NebStudyPrompt(
     val mcq: String = "",
     val saq: String = "",
     val laq: String = "",
+)
+
+@Serializable
+data class NebHighDefinition(
+    val context: String = "",
+    val coreConcept: String = "",
+    val conceptualExplanation: List<NebConceptStage> = emptyList(),
+    val learningSequence: List<String> = emptyList(),
+    val coverageAreas: Map<String, List<String>> = emptyMap(),
+    val summary: String = "",
+)
+
+@Serializable
+data class NebConceptStage(
+    val stage: String = "",
+    val content: String = "",
+)
+
+@Serializable
+data class NebComprehension(
+    val bloomLevel: String = "",
+    val conceptualQuestions: List<String> = emptyList(),
+    val selfCheckChecklist: List<String> = emptyList(),
+    val masteryCriteria: String = "",
+)
+
+@Serializable
+data class NebTable(
+    val title: String = "",
+    val kind: String = "",
+    val headers: List<String> = emptyList(),
+    val rows: List<List<String>> = emptyList(),
+)
+
+@Serializable
+data class NebGraph(
+    val title: String = "",
+    val type: String = "",
+    val xAxis: String = "",
+    val yAxis: String = "",
+    val relation: String = "",
+    val shapeDescription: String = "",
+    val examUse: String = "",
+    val schematic: Boolean = true,
+)
+
+@Serializable
+data class NebHdDiagram(
+    val title: String = "",
+    val type: String = "",
+    val caption: String = "",
+    val nodes: List<String> = emptyList(),
+    val schematic: Boolean = true,
+)
+
+@Serializable
+data class NebMindmap(
+    val centralConcept: String = "",
+    val classification: String = "",
+    val branches: List<NebMindmapBranch> = emptyList(),
+)
+
+@Serializable
+data class NebMindmapBranch(
+    val topic: String = "",
+    val details: List<String> = emptyList(),
 )
 
 @Serializable

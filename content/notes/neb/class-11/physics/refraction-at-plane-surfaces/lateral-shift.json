@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "refraction-at-plane-surfaces",
@@ -66,6 +66,7 @@
     "### Diagram: Lateral shift - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Lateral shift\n\n## 1. Introduction\nPhysical picture of Lateral shift — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. Concepts and laws\n### Lat…",
     "A ray passing through a **parallel-sided slab** refracts towards the normal at the first face and away at the second; because the faces are parallel the internal angles match, so the emergent angle equals the incident angle (i = e) and the emergent ray is **parallel** to the incident one. The path is, however, displaced sideways by the **lateral shift** $x = \\dfrac{t\\sin(i-r)}{\\cos r}$, which grows with the **thickness** of the slab, the **angle of incidence** and the **refractive index** of the glass (NEB 2024, 2m), and vanishes at normal incidence. Prisms break this cancellation by using non-parallel faces — the seed of dispersion."
   ],
   "specificConditions": [],
@@ -325,9 +326,485 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction at Plane Surfaces), \"Lateral shift\" is a quantitative concept topic. It builds on: Laws of refraction: refractive index; Relation between refractive indices. It prepares the learner for: Total internal reflection. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Parallel faces cancel the bending but not the displacement — the essence of slab refraction.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Laws of refraction: refractive index and Relation between refractive indices before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Parallel faces cancel the bending but not the displacement — the essence of slab refraction."
+      },
+      {
+        "stage": "Key principles",
+        "content": "x = t sin(i − r)/cos r; emergent ray ∥ incident ray. · Parallel faces cancel the bending but not the displacement — the essence of slab refraction."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Lateral shift → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Thick window pane — objects seen through it sit slightly off-line. · Solve at least 5 problems on lateral shift from your textbook. · Try to derive the key formulas from first principles."
+      },
+      {
+        "stage": "Exam link",
+        "content": "TIR needs BOTH conditions stated — angle and direction of density change. · Practice previous year questions on Lateral Shift · Learn the derivations for Lateral Shift thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relation between refractive indices",
+      "Read the core definition: Parallel faces cancel the bending but not the displacement — the essence of slab refraction.",
+      "Study Lateral shift",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Lateral shift",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Tr…",
+        "Cre…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Lateral shift\n\n## 1. Introduction\nPhysical picture of Lateral shift — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. Concepts and laws\n### Lat…"
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Refraction at Plane Surfaces",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 79,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-at-plane-surfaces",
+    "syllabusIndex": 79,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Laws of refraction: refractive index",
+      "Relation between refractive indices"
+    ],
+    "leadsTo": [
+      "Total internal reflection"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Lateral Shift.",
+      "Q3. Differentiate between various aspects of Lateral Shift.",
+      "Q4. Derive the key formula related to Lateral Shift.",
+      "Q5. What are the applications of Lateral Shift?",
+      "***Thick window pane*** — objects seen through it sit slightly off-line."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Lateral shift\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Lateral shift — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Parallel faces cancel the bending but not the displacement — the essence of slab refraction.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Refraction occurs entering any medium. ✅ At normal incidence light slows but does NOT bend",
+          "angle change needs oblique incidence."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "d = t sin(i − r)/cos r — identify t (slab thickness), then the two angles; the formula is the whole answer.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Maximum shift approaches t as i → 90° (grazing) — the limiting behaviour question.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The critical angle for a medium of n = 2 is:",
+          "A",
+          "sin C = 1/2."
+        ],
+        [
+          "Q2",
+          "Light travelling from glass to air above C undergoes:",
+          "C",
+          "No refracted ray."
+        ],
+        [
+          "Q3",
+          "Which statement about Lateral Shift is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Lateral Shift — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Parallel faces cancel the bending but not the displacement — the essence of slab refraction.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Parallel, not coincident",
+          "the emergent ray keeps the incident direction but sits displaced sideways by x."
+        ],
+        [
+          "i = e for a slab",
+          "the two refractions cancel in angle, not in position."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Name the three factors: thickness, angle of incidence, refractive index.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The critical angle for a medium of n = 2 is:",
+          "A",
+          "sin C = 1/2."
+        ],
+        [
+          "Q2",
+          "Light travelling from glass to air above C undergoes:",
+          "C",
+          "No refracted ray."
+        ],
+        [
+          "Q3",
+          "Which statement about Lateral Shift is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Lateral shift — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lateral shift Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between refractive indices",
+        "Lateral shift",
+        "Lateral shift",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lateral shift — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lateral shift labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+        "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lateral Shift — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lateral Shift Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between refractive indices",
+        "Lateral Shift",
+        "1. Topic Introduction — The Slab That Shifts but Doesn't Bend",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lateral Shift — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lateral Shift labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+        "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Lateral shift",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Lateral shift\n\n## 1. Introduction\nPhysical picture of Lateral shift — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. Concepts and laws\n### Lat…",
+          "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction.",
+          "x = t sin(i − r)/cos r; emergent ray ∥ incident ray."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Lateral shift",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "\"The lateral shift produced by a parallel-sided slab increases with thickness, angle of incidence and refractive index.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Thick window pane*** — objects seen through it sit slightly off-line."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Refraction occurs entering any medium. ✅ At normal incidence light slows but does NOT bend — angle change needs oblique incidence."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "d = t sin(i − r)/cos r — identify t (slab thickness), then the two angles; the formula is the whole answer.",
+          "Maximum shift approaches t as i → 90° (grazing) — the limiting behaviour question.",
+          "TIR needs BOTH conditions stated — angle and direction of density change.",
+          "Practice previous year questions on Lateral Shift"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q2. Solve problems related to Lateral Shift.",
+          "Q3. Differentiate between various aspects of Lateral Shift."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The critical angle for a medium of n = 2 is:",
-    "saq": "5-mark SAQ: A ray passing through a **parallel-sided slab** refracts towards the normal at the first face and away at the second; because the faces are parallel the internal angles match, so the emergent angle equals the incident angle (i = e) and the emergent ray is **parallel** to the incident one. The path is, however, displaced sideways by the **lateral shift** $x = \\dfrac{t\\sin(i-r)}{\\cos r}$, which grows with the **thickness** of the slab, the **angle of incidence** and the **refractive index** of the glass (NEB 2024, 2m), and vanishes at normal incidence. Prisms break this cancellation by using non-parallel faces — the seed of dispersion. Use - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Lateral shift\n\n## 1. Introduction\nPhysical picture of Lateral shift — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. Concepts and laws\n### Lat… Use - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Lateral shift\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -342,6 +819,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/03-lateral-shift.json",
       "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/02-lateral-shift.json"

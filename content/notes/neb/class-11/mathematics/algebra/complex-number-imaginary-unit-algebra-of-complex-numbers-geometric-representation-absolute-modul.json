@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "mathematics",
   "unitId": "algebra",
@@ -273,6 +273,379 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number\" is a quantitative concept topic. It builds on: Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof); Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The conjugate is complex arithmetic's workhorse: it realises denominators, detects reality (z = z-bar), and reflects the Argand plane.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof) and Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The conjugate is complex arithmetic's workhorse: it realises denominators, detects reality (z = z-bar), and reflects the Argand plane."
+      },
+      {
+        "stage": "Key principles",
+        "content": "i^2 = -1; z = x + iy with Re z = x, Im z = y; equality is componentwise. Multiplication: (x + iy)(u + iv) = (xu - yv) + i(xv + yu). Division: multiply by the conjugate over |z2|^2. Powers of i cycle mod 4: i, -1, -i, 1. Conjugate theorems: z + z-bar = 2x; z - z-bar = 2iy; z z-bar = |z|^2; conjugation distributes over +, x, /; z real iff z = z-bar. Modulus |z| = sqrt(x^2 + y^2) = sqrt(z z-bar); |z1 z2| = |z1||z2|; triangle inequality |z1 + z2| <= |z1| + |z2|. Argand: z is the point (x, y); |z - z0| = r is a circle; conjugation reflects in the real axis; multiplication multiplies moduli and adds angles. Quadratic with D < 0: roots (-b +- i sqrt|D|)/2a. · The conjugate is complex arithmetic's workhorse: it realises denominators, detects reality (z = z-bar), and reflects the Argand plane."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(x + iy)(u + iv) = (xu − yv) + i(xv + yu); z₁/z₂ = z₁z̄₂/|z₂|² · z·z̄ = |z|² = x² + y²; |z| = √(x² + y²); iⁿ = i^(n mod 4) · |z₁z₂| = |z₁||z₂|; |z₁+z₂| ≤ |z₁|+|z₂|; D < 0 ⟹ x = (−b ± i√|D|)/2a"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — √(−1) Becomes Legitimate → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: complex number, imaginary unit, algebra of complex numbers, geometric representation (within Algebra). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Ninety degrees on command - multiplying by i rotates any point a quarter turn: 1 -> i -> -1 -> -i -> 1, the cycle that defines i geometrically. · Express (2 + 3i)(1 − 2i) + (3 − i)/(1 + i) in the form x + iy. · Find the modulus and conjugate of (1 + 2i)/(3 − 4i)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State answers strictly in x + iy form; a half-simplified quotient loses the final mark even when the algebra is right. · i^n: reduce exponent mod 4. Divide: conjugate of the denominator. |z| via sqrt(z z-bar). z^2 + z-bar^2 = 2 Re(z^2) is always real."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common",
+      "Read the core definition: The conjugate is complex arithmetic's workhorse: it realises denominators, detects reality (z = z-bar), and reflects the Argand plane.",
+      "Study 1. Topic Introduction — √(−1) Becomes Legitimate",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — √(−1) Becomes Legitimate",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "z…",
+        "|z…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "Fi…",
+        "Sol…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "i…"
+      ]
+    },
+    "summary": "The **imaginary unit** i² = −1 extends ℝ to ℂ = {x + iy}, making every quadratic solvable (D < 0 ⟹ roots (−b ± i√|D|)/2a — x² + x + 1 = 0 yields the cube roots of unity). **Algebra:** multiplication expands with i² → −1, division multiplies by the conjugate over |z₂|², and powers of i cycle mod 4. The **conjugate theorems** do the heavy lifting: z·z̄ = |z|², conjugation distributes over +, ×, ÷, z real ⟺ z = z̄, and z² + z̄² = 2Re(z²) is always real. The **modulus** |z| = √(x² + y²) = √(z·z̄) is distance from the origin, obeying |z₁z₂| = |z₁||z₂| and the triangle inequality — for (1+2i)/(3−4i) = (−1+2i)/5, |z| = 1/√5 by either route. In the **Argand plane**, z is a point, |z − z₀| = r a circle, conjugation a reflection, and multiplication a rotation-plus-scaling — complex numbers are geometry wearing algebra."
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 85,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 15,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 15,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+      "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+      "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Express (2 + 3i)(1 − 2i) + (3 − i)/(1 + i) in the form x + iy.** — **Product:** (2 + 3i)(1 − 2i) = 2·1 + 2·(−2i) + 3i·1 + 3i·(−2i) = 2 − 4i + 3i − 6i² = 2 − i + 6 = **8 − i** (i² = −1 flips the sign of the last term). **Quotient:** multiply numerator and denominator by the conjugate (1 − i): (3 − i)(1 − i)/[(1 + i)(1 − i)] = (3 − 3i − i + i²)/(1 − i²) = (3 − 4i − 1)/2 = (2 − 4i)/2 = **1 − 2i**. **Sum:** (8 − i) + (1 − 2i) = **9 − 3i** — real part 9, imaginary part −3. Every complex computation reduces to: expand with i² = −1, and divide via the conjugate.",
+      "**NEB-style (2m): Find the modulus and the conjugate of z = (1 + 2i)/(3 − 4i).** — **Rationalise:** z = (1 + 2i)(3 + 4i)/[(3 − 4i)(3 + 4i)] = (3 + 4i + 6i + 8i²)/(9 + 16) = (3 − 8 + 10i)/25 = (−5 + 10i)/25 = **(−1 + 2i)/5**. **Modulus:** |z| = √((−1/5)² + (2/5)²) = √5/5 = **1/√5**. **Cross-check by the modulus theorem:** |z| = |1 + 2i|/|3 − 4i| = √5/√25 = √5/5 ✓ — moduli of quotients divide, exactly as |z₁/z₂| = |z₁|/|z₂| demands. **Conjugate:** conjugating termwise, **z̄ = (−1 − 2i)/5** — equivalently conjugate before rationalising; both routes agree since conjugation respects division.",
+      "**NEB-style (2m): Solve the equation x² + x + 1 = 0 over the complex numbers.** — **Discriminant:** D = b² − 4ac = 1 − 4 = **−3 < 0** — no real roots, but ℂ supplies them. **Quadratic formula with i:** x = (−1 ± √(−3))/2 = (−1 ± i√3)/2. **Roots: x = (−1 + i√3)/2 and x = (−1 − i√3)/2** — a conjugate pair (real quadratics always have conjugate-pair roots). **Identification:** these are the primitive **cube roots of unity** ω and ω², satisfying 1 + ω + ω² = 0 and ω³ = 1 — the same pair that powers the factorisation x³ − 1 = (x − 1)(x² + x + 1).",
+      "***Ninety degrees on command*** - multiplying by i rotates any point a quarter turn: 1 -> i -> -1 -> -i -> 1, the cycle that defines i geometrically.",
+      "Explain: i^2 = -1; z = x + iy with Re z = x, Im z = y; equality is componentwise. Multiplication: (x + iy)(u + iv) = (xu - yv) + i(xv + yu). Division: multiply by the conjugate over |z2|^2. Powers of i cycle mod 4: i, -1, -i, 1. Conjugate theorems: z + z-bar = 2x; z - z-bar = 2iy; z z-bar = |z|^2; conjugation distributes over +, x, /; z real iff z = z-bar. Modulus |z| = sqrt(x^2 + y^2) = sqrt(z z-bar); |z1 z2| = |z1||z2|; triangle inequality |z1 + z2| <= |z1| + |z2|. Argand: z is the point (x, y); |z - z0| = r is a circle; conjugation reflects in the real axis; multiplication multiplies moduli and adds angles. Quadratic with D < 0: roots (-b +- i sqrt|D|)/2a."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "i^2 = -1; z = x + iy with Re z = x, Im z = y; equality is componentwise. Multiplication: (x + iy)(u + iv) = (xu - yv) + i(xv + yu). Division: multiply by the conjugate over |z2|^2. Powers of i cycle mod 4: i, -1, -i, 1.…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(x + iy)(u + iv) = (xu − yv) + i(xv + yu); z₁/z₂ = z₁z̄₂/|z₂|²",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "z·z̄ = |z|² = x² + y²; |z| = √(x² + y²); iⁿ = i^(n mod 4)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "|z₁z₂| = |z₁||z₂|; |z₁+z₂| ≤ |z₁|+|z₂|; D < 0 ⟹ x = (−b ± i√|D|)/2a",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The conjugate is complex arithmetic's workhorse: it realises denominators, detects reality (z = z-bar), and reflects the Argand plane.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ stress = f/a, strain = δl/l (dimensionless). hooke's law (elastic limit)",
+          "stress ∝ strain.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(x + iy)(u + iv) = (xu − yv) + i(xv + yu); z₁/z₂ = z₁z̄₂/|z₂|²",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "z·z̄ = |z|² = x² + y²; |z| = √(x² + y²); iⁿ = i^(n mod 4)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "|z₁z₂| = |z₁||z₂|; |z₁+z₂| ≤ |z₁|+|z₂|; D < 0 ⟹ x = (−b ± i√|D|)/2a",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "i^n: reduce exponent mod 4. Divide: conjugate of the denominator. |z| via sqrt(z z-bar). z^2 + z-bar^2 = 2 Re(z^2) is always real.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "i⁴ⁿ equals:",
+          "C",
+          "i⁴ = 1; powers cycle in fours."
+        ],
+        [
+          "Q2",
+          "|z|² equals:",
+          "B",
+          "Modulus squared = z times its conjugate."
+        ],
+        [
+          "Q3",
+          "The conjugate of 3 − 4i is:",
+          "A",
+          "Flip the sign of the imaginary part only."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common",
+        "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number",
+        "1. Topic Introduction — √(−1) Becomes Legitimate",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "i^2 = -1; z = x + iy with Re z = x, Im z = y; equality is componentwise. Multiplication: (x + iy)(u + iv) = (xu - yv) + i(xv + yu). Division: multiply by the conjugate over |z2|^2. Powers of i cycle mod 4: i, -1, -i, 1. Conjugate theorems: z + z-bar = 2x; z - z-bar = 2iy; z z-bar = |z|^2; conjugation distributes over +, x, /; z real iff z = z-bar. Modulus |z| = sqrt(x^2 + y^2) = sqrt(z z-bar); |z1 z2| = |z1||z2|; triangle inequality |z1 + z2| <= |z1| + |z2|. Argand: z is the point (x, y); |z - z0| = r is a circle; conjugation reflects in the real axis; multiplication multiplies moduli and adds angles. Quadratic with D < 0: roots (-b +- i sqrt|D|)/2a.",
+        "(x + iy)(u + iv) = (xu − yv) + i(xv + yu); z₁/z₂ = z₁z̄₂/|z₂|²",
+        "z·z̄ = |z|² = x² + y²; |z| = √(x² + y²); iⁿ = i^(n mod 4)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **imaginary unit** i² = −1 extends ℝ to ℂ = {x + iy}, making every quadratic solvable (D < 0 ⟹ roots (−b ± i√|D|)/2a — x² + x + 1 = 0 yields the cube roots of unity). **Algebra:** multiplication expands with i² → −1, division multiplies by the conjugate over |z₂|², and powers of i cycle mod 4. The **conjugate theorems** do the heavy lifting: z·z̄ = |z|², conjugation distributes over +, ×, ÷, z real ⟺ z = z̄, and z² + z̄² = 2Re(z²) is always real. The **modulus** |z| = √(x² + y²) = √(z·z̄) is distance from the origin, obeying |z₁z₂| = |z₁||z₂| and the triangle inequality — for (1+2i)/(3−4i) = (−1+2i)/5, |z| = 1/√5 by either route. In the **Argand plane**, z is a point, |z − z₀| = r a circle, conjugation a reflection, and multiplication a rotation-plus-scaling — complex numbers are geometry wearing algebra.",
+          "The conjugate is complex arithmetic's workhorse: it realises denominators, detects reality (z = z-bar), and reflects the Argand plane.",
+          "i^2 = -1; z = x + iy with Re z = x, Im z = y; equality is componentwise. Multiplication: (x + iy)(u + iv) = (xu - yv) + i(xv + yu). Division: multiply by the conjugate over |z2|^2. Powers of i cycle mod 4: i, -1, -i, 1. Conjugate theorems: z + z-bar = 2x; z - z-bar = 2iy; z z-bar = |z|^2; conjugation distributes over +, x, /; z real iff z = z-bar. Modulus |z| = sqrt(x^2 + y^2) = sqrt(z z-bar); |z1 z2| = |z1||z2|; triangle inequality |z1 + z2| <= |z1| + |z2|. Argand: z is the point (x, y); |z - z0| = r is a circle; conjugation reflects in the real axis; multiplication multiplies moduli and adds angles. Quadratic with D < 0: roots (-b +- i sqrt|D|)/2a."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — √(−1) Becomes Legitimate",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"i^2 = -1; z z-bar = |z|^2; |z| = sqrt(x^2 + y^2); division by z uses the conjugate z-bar/|z|^2.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "(x + iy)(u + iv) = (xu − yv) + i(xv + yu); z₁/z₂ = z₁z̄₂/|z₂|²",
+          "z·z̄ = |z|² = x² + y²; |z| = √(x² + y²); iⁿ = i^(n mod 4)",
+          "|z₁z₂| = |z₁||z₂|; |z₁+z₂| ≤ |z₁|+|z₂|; D < 0 ⟹ x = (−b ± i√|D|)/2a"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Ninety degrees on command*** - multiplying by i rotates any point a quarter turn: 1 -> i -> -1 -> -i -> 1, the cycle that defines i geometrically."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ stress = f/a, strain = δl/l (dimensionless). hooke's law (elastic limit): stress ∝ strain.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "i^n: reduce exponent mod 4. Divide: conjugate of the denominator. |z| via sqrt(z z-bar). z^2 + z-bar^2 = 2 Re(z^2) is always real.",
+          "State answers strictly in x + iy form; a half-simplified quotient loses the final mark even when the algebra is right."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Express (2 + 3i)(1 − 2i) + (3 − i)/(1 + i) in the form x + iy.** — **Product:** (2 + 3i)(1 − 2i) = 2·1 + 2·(−2i) + 3i·1 + 3i·(−2i) = 2 − 4i + 3i − 6i² = 2 − i + 6 = **8 − i** (i² = −1 flips the sign of the last term). **Quotient:** multiply numerator and denominator by the conjugate (1 − i): (3 − i)(1 − i)/[(1 + i)(1 − i)] = (3 − 3i − i + i²)/(1 − i²) = (3 − 4i − 1)/2 = (2 − 4i)/2 = **1 − 2i**. **Sum:** (8 − i) + (1 − 2i) = **9 − 3i** — real part 9, imaginary part −3. Every complex computation reduces to: expand with i² = −1, and divide via the conjugate.",
+          "**NEB-style (2m): Find the modulus and the conjugate of z = (1 + 2i)/(3 − 4i).** — **Rationalise:** z = (1 + 2i)(3 + 4i)/[(3 − 4i)(3 + 4i)] = (3 + 4i + 6i + 8i²)/(9 + 16) = (3 − 8 + 10i)/25 = (−5 + 10i)/25 = **(−1 + 2i)/5**. **Modulus:** |z| = √((−1/5)² + (2/5)²) = √5/5 = **1/√5**. **Cross-check by the modulus theorem:** |z| = |1 + 2i|/|3 − 4i| = √5/√25 = √5/5 ✓ — moduli of quotients divide, exactly as |z₁/z₂| = |z₁|/|z₂| demands. **Conjugate:** conjugating termwise, **z̄ = (−1 − 2i)/5** — equivalently conjugate before rationalising; both routes agree since conjugation respects division."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: i⁴ⁿ equals:",
     "saq": "5-mark SAQ: The **imaginary unit** i² = −1 extends ℝ to ℂ = {x + iy}, making every quadratic solvable (D < 0 ⟹ roots (−b ± i√|D|)/2a — x² + x + 1 = 0 yields the cube roots of unity). **Algebra:** multiplication expands with i² → −1, division multiplies by the conjugate over |z₂|², and powers of i cycle mod 4. The **conjugate theorems** do the heavy lifting: z·z̄ = |z|², conjugation distributes over +, ×, ÷, z real ⟺ z = z̄, and z² + z̄² = 2Re(z²) is always real. The **modulus** |z| = √(x² + y²) = √(z·z̄) is distance from the origin, obeying |z₁z₂| = |z₁||z₂| and the triangle inequality — for (1+2i)/(3−4i) = (−1+2i)/5, |z| = 1/√5 by either route. In the **Argand plane**, z is a point, |z − z₀| = r a circle, conjugation a reflection, and multiplication a rotation-plus-scaling — complex numbers are geometry wearing algebra. Use (x + iy)(u + iv) = (xu − yv) + i(xv + yu); z₁/z₂ = z₁z̄₂/|z₂|². Write five distinct 1-mark elements.",
@@ -290,6 +663,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/mathematics/algebra/08-complex-number-imaginary-unit-algebra-of-complex-numbers-geometric-representation-absolute-modul.json"
     ]

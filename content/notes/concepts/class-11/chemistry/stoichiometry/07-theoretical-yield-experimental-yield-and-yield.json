@@ -285,5 +285,449 @@
   "importantStatements": [
     "The theoretical yield is the maximum amount of product calculated from the limiting reactant.",
     "Percentage yield compares the actual yield with the theoretical yield."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Theoretical yield, experimental yield and % yield — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Limiting reactant and excess reactant",
+        "Theoretical yield, experimental yield and % yield",
+        "Theoretical yield, experimental yield and % yield",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Theoretical yield, experimental yield and % yield — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Theoretical yield from limiting reactant: n_lim × ratio × M_P.",
+        "% yield = (actual / theoretical) × 100; ≤ 100% for pure dry product.",
+        "Six reasons actual < theoretical: side reactions, equilibrium, mechanical, purification, incomplete, volatilisation.",
+        "Theoretical yield = n_limiting × (coeff_P / coeff_L) × M_P",
+        "% yield = (actual yield / theoretical yield) × 100"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 53,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept",
+      "Limiting reactant and excess reactant"
+    ],
+    "leadsTo": [
+      "Calculation of empirical and molecular formula from % composition (solving related numerical problems)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 53,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Theoretical yield, experimental yield and % yield\" is a quantitative concept topic. It builds on: Calculations based on mole concept; Limiting reactant and excess reactant. It prepares the learner for: Calculation of empirical and molecular formula from % composition (solving related numerical problems). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Theoretical yield: from the limiting reactant through the balanced equation — the ledger's maximum. Example: 8 g H₂ + 32 g O₂ → theoretical 36 g H₂O (H₂ excess; O₂ limits at 1 mol → 2 mol H₂O).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Calculations based on mole concept and Limiting reactant and excess reactant before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Theoretical yield: from the limiting reactant through the balanced equation — the ledger's maximum. Example: 8 g H₂ + 32 g O₂ → theoretical 36 g H₂O (H₂ excess; O₂ limits at 1 mol → 2 mol H₂O)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Theoretical yield from limiting reactant: n_lim × ratio × M_P. · % yield = (actual / theoretical) × 100; ≤ 100% for pure dry product. · Six reasons actual < theoretical: side reactions, equilibrium, mechanical, purification, incomplete, volatilisation. · >100% yield = impure/wet product; true yield ≤ 100%."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Theoretical yield = n_limiting × (coeff_P / coeff_L) × M_P · % yield = (actual yield / theoretical yield) × 100 · n_limiting = pure mass / M_limiting · pure mass = impure mass × (%purity / 100)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Theoretical yield, experimental yield and % yield → 2. Fundamental Conceptual Understanding → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: theoretical yield, experimental yield, % yield (within Stoichiometry). · Out of scope: detailed equilibrium calculations, kinetics — later units. · State the limit/condition where a rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "CaCO₃ → CaO + CO₂: 100 g → 56 g theoretical; 47.6 g actual → 85% yield. · C₂H₄ + H₂O → C₂H₅OH: 0.25 mol → 11.5 g theoretical; 9.2 g actual → 80% yield. · Haber process: per-pass 15% → recycle → overall 98%."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Show theoretical yield computation before the percentage — the method mark. · Three-step yield answer: (1) identify limiting reactant, (2) theoretical mass from it, (3) percentage — label each step; structure carries marks. · Watch purity and excess: '95 % pure Zn' means 0.95 × mass enters the ledger — the purity discount is the most-missed adjustment."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Limiting reactant and excess reactant",
+      "Read the core definition: Theoretical yield: from the limiting reactant through the balanced equation — the ledger's maximum. Example: 8 g H₂ + 32 g O₂ → theoretical…",
+      "Study Theoretical yield, experimental yield and % yield",
+      "Study 2. Fundamental Conceptual Understanding",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Pe…"
+      ],
+      "mechanism": [
+        "Theoretical yield, experimental yield and % yield",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "%…",
+        "n_…",
+        "pur…",
+        "Atom…",
+        "Overa…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Ha…",
+        "Pha…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ 1…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "SH…",
+        "SHO…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Wa…"
+      ]
+    },
+    "summary": "Theoretical yield = n_limiting × mole ratio × M_product; % yield = (actual/theoretical)×100. Actual < theoretical due to: side reactions, equilibrium, mechanical losses, purification losses, incomplete reaction, volatilisation. % yield > 100% = impure/wet product. Purity correction (impure mass × %/100) before mole calc. Atom economy ≠ % yield — economy theoretical (stoichiometry), yield experimental (practice). Multi-step overall yield = product of step yields. Figures: yield flow, yield gap, Haber recycle, pharma cascade."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "SHORT (2 marks): Define theoretical yield, experimental yield, and % yield.",
+      "SHORT (2 marks): Give the formula for % yield.",
+      "SHORT (2 marks): 100 g CaCO₃ heated gives 47.6 g CaO. Calculate % yield.",
+      "SHORT (3 marks): 0.25 mol ethene hydrated, 9.2 g ethanol obtained. Calculate % yield.",
+      "SHORT (3 marks): List six reasons why actual yield < theoretical yield."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Theoretical yield, experimental yield and % yield\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Theoretical yield, experimental yield and % yield — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Theoretical yield from limiting reactant: n_lim × ratio × M_P.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "% yield = (actual / theoretical) × 100; ≤ 100% for pure dry product.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Six reasons actual < theoretical: side reactions, equilibrium, mechanical, purification, incomplete, volatilisation.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          ">100% yield = impure/wet product; true yield ≤ 100%.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Theoretical yield = n_limiting × (coeff_P / coeff_L) × M_P",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "% yield = (actual yield / theoretical yield) × 100",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ % yield > 100% is valid for efficient reactions. ✅ Means product impure (solvent/by-product) or wet (not fully dried)."
+        ],
+        [
+          "Common error",
+          "❌ Atom economy = % yield. ✅ Economy = theoretical (stoichiometry); Yield = experimental (practice)."
+        ],
+        [
+          "❌ Purity correction is optional. ✅ Mandatory before mole calculation",
+          "impurities don't react."
+        ],
+        [
+          "Common error",
+          "❌ 100% yield is achievable in practice. ✅ Equilibrium, side reactions, losses prevent it."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Theoretical yield = n_limiting × (coeff_P / coeff_L) × M_P",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "% yield = (actual yield / theoretical yield) × 100",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "n_limiting = pure mass / M_limiting",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Three-step yield answer: (1) identify limiting reactant, (2) theoretical mass from it, (3) percentage — label each step; structure carries marks.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Watch purity and excess: '95 % pure Zn' means 0.95 × mass enters the ledger — the purity discount is the most-missed adjustment.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Actual yield is 12 g, theoretical yield 15 g. The percentage yield is:",
+          "B",
+          "12/15 × 100 = 80%."
+        ],
+        [
+          "Q2",
+          "Percentage purity measures:",
+          "B",
+          "Purity describes the reactant side of the calculation."
+        ],
+        [
+          "Q3",
+          "A yield above 100% suggests:",
+          "B",
+          "Extra mass usually means solvent/impurity retained in the product."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Theoretical yield, experimental yield and % yield — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Limiting reactant and excess reactant",
+        "Theoretical yield, experimental yield and % yield",
+        "Theoretical yield, experimental yield and % yield",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Theoretical yield, experimental yield and % yield — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Theoretical yield, experimental yield and % yield labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Theoretical yield from limiting reactant: n_lim × ratio × M_P.",
+        "% yield = (actual / theoretical) × 100; ≤ 100% for pure dry product.",
+        "Six reasons actual < theoretical: side reactions, equilibrium, mechanical, purification, incomplete, volatilisation.",
+        "Theoretical yield = n_limiting × (coeff_P / coeff_L) × M_P",
+        "% yield = (actual yield / theoretical yield) × 100"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Theoretical yield, experimental yield and % yield",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Theoretical yield = n_limiting × mole ratio × M_product; % yield = (actual/theoretical)×100. Actual < theoretical due to: side reactions, equilibrium, mechanical losses, purification losses, incomplete reaction, volatilisation. % yield > 100% = impure/wet product. Purity correction (impure mass × %/100) before mole calc. Atom economy ≠ % yield — economy theoretical (stoichiometry), yield experimental (practice). Multi-step overall yield = product of step yields. Figures: yield flow, yield gap, Haber recycle, pharma cascade.",
+          "Theoretical yield: from the limiting reactant through the balanced equation — the ledger's maximum. Example: 8 g H₂ + 32 g O₂ → theoretical 36 g H₂O (H₂ excess; O₂ limits at 1 mol → 2 mol H₂O).",
+          "Percentage yield = (actual/theoretical) × 100: real reactions lose to side reactions, transfers and equilibria. Example: 30 g actual from 36 g theoretical = 83.3 % — a realistic industrial number, not a book one.",
+          "Limiting reactant logic: divide each reactant's moles by its coefficient; the smallest quotient limits. Example: 2 mol H₂ vs 1 mol O₂ for 2H₂ + O₂ → quotients 1 and 1 — exactly stoichiometric; any imbalance picks the limiter.",
+          "Theoretical yield from limiting reactant: n_lim × ratio × M_P.",
+          "% yield = (actual / theoretical) × 100; ≤ 100% for pure dry product."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Theoretical yield, experimental yield and % yield",
+          "2. Fundamental Conceptual Understanding",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "The theoretical yield is the maximum amount of product calculated from the limiting reactant.",
+          "Percentage yield compares the actual yield with the theoretical yield."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Theoretical yield = n_limiting × (coeff_P / coeff_L) × M_P",
+          "% yield = (actual yield / theoretical yield) × 100",
+          "n_limiting = pure mass / M_limiting",
+          "pure mass = impure mass × (%purity / 100)",
+          "Atom economy = MW(product) / Σ MW(reactants) × 100"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "CaCO₃ → CaO + CO₂: 100 g → 56 g theoretical; 47.6 g actual → 85% yield.",
+          "C₂H₄ + H₂O → C₂H₅OH: 0.25 mol → 11.5 g theoretical; 9.2 g actual → 80% yield.",
+          "Haber process: per-pass 15% → recycle → overall 98%.",
+          "Pharma 5-step: 0.9^5 = 59% overall yield."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ % yield > 100% is valid for efficient reactions. ✅ Means product impure (solvent/by-product) or wet (not fully dried).",
+          "❌ Atom economy = % yield. ✅ Economy = theoretical (stoichiometry); Yield = experimental (practice).",
+          "❌ Purity correction is optional. ✅ Mandatory before mole calculation — impurities don't react.",
+          "❌ 100% yield is achievable in practice. ✅ Equilibrium, side reactions, losses prevent it."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Three-step yield answer: (1) identify limiting reactant, (2) theoretical mass from it, (3) percentage — label each step; structure carries marks.",
+          "Watch purity and excess: '95 % pure Zn' means 0.95 × mass enters the ledger — the purity discount is the most-missed adjustment.",
+          "Show theoretical yield computation before the percentage — the method mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "SHORT (2 marks): Define theoretical yield, experimental yield, and % yield.",
+          "SHORT (2 marks): Give the formula for % yield."
+        ]
+      }
+    ]
+  }
 }

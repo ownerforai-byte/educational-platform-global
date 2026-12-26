@@ -178,5 +178,384 @@
   ],
   "importantTasks": [
     "Draw a simple plant layout with five labelled units."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Running a chemical plant; designing a chemical plant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Running a chemical plant; designing a chemical plant Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Economics of production; cash flow in the production cycle",
+        "Running a chemical plant; designing a chemical plant",
+        "1. Topic Introduction — Designing and Running a Chemical Plant",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Plant as a Balanced Network, Not a Machine",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Running a chemical plant; designing a chemical plant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Running a chemical plant; designing a chemical plant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Design sequence: flowsheet -> mass balance -> energy balance -> equipment sizing -> materials -> safety -> layout/siting. Unit operations (physical: distillation, filtration, absorption, drying) vs unit processes (chemical: nitration, hydrogenation). Most plant volume and cost is separations, not reaction. Safety hierarchy: inherent safety (less inventory, substitution, milder conditions) before engineered protections before alarms. Running = keeping the balance at steady state; the log-book is the plant's memory. Siting: materials, energy, water, transport, labour, waste, population distance.",
+        "- Mass balance: Σ inputs = Σ outputs + accumulation (= 0 at steady state)\n- Energy balance: Σ heat in = Σ heat out + duty removed/added"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamentals-of-applied-chemistry",
+    "syllabusIndex": 120,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Fundamentals of Applied Chemistry: chemical industry and its importance",
+      "Stages in producing a new product",
+      "Economics of production; cash flow in the production cycle"
+    ],
+    "leadsTo": [
+      "Continuous and batch processing",
+      "Environmental impact of the chemical industry"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamentals of Applied Chemistry",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 120,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamentals of Applied Chemistry), \"Running a chemical plant; designing a chemical plant\" is a quantitative concept topic. It builds on: Stages in producing a new product; Economics of production; cash flow in the production cycle. It prepares the learner for: Continuous and batch processing; Environmental impact of the chemical industry. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The mass balance makes the plant verifiable on paper - and makes operational losses diagnosable in operation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Stages in producing a new product and Economics of production; cash flow in the production cycle before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The mass balance makes the plant verifiable on paper - and makes operational losses diagnosable in operation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Design sequence: flowsheet -> mass balance -> energy balance -> equipment sizing -> materials -> safety -> layout/siting. Unit operations (physical: distillation, filtration, absorption, drying) vs unit processes (chemical: nitration, hydrogenation). Most plant volume and cost is separations, not reaction. Safety hierarchy: inherent safety (less inventory, substitution, milder conditions) before engineered protections before alarms. Running = keeping the balance at steady state; the log-book is the plant's memory. Siting: materials, energy, water, transport, labour, waste, population distance. · The mass balance makes the plant verifiable on paper - and makes operational losses diagnosable in operation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Mass balance: Σ inputs = Σ outputs + accumulation (= 0 at steady state)\n- Energy balance: Σ heat in = Σ heat out + duty removed/added"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Designing and Running a Chemical Plant → 2. Theorem Mirror → 3. Deep Conceptual — The Plant as a Balanced Network, Not a Machine → 4. Deep Conceptual — Safety Is Designed In, Not Bolted On"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: running a chemical plant, designing a chemical plant (within Fundamentals of Applied Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The separations share - the reactor is a few cubic metres; the distillation train, exchangers and filters occupy the rest - most of the plant is physical, not chemical. · Draw a simple flowsheet for ammonia synthesis and label the unit operations. · Classify a list of plant steps into unit operations and unit processes."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote the safety hierarchy in order (inherent -> engineered -> procedural -> alarms) - the order is the mark. · Sort every step into unit operation or unit process first - the classification organises the whole answer."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Economics of production; cash flow in the production cycle",
+      "Read the core definition: The mass balance makes the plant verifiable on paper - and makes operational losses diagnosable in operation.",
+      "Study 1. Topic Introduction — Designing and Running a Chemical Plant",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Plant as a Balanced Network, Not a Machine",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Designing and Running a Chemical Plant",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Plant as a Balanced Network, Not a Machine",
+        "4. Deep Conceptual — Safety Is Designed In, Not Bolted On"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Cl…",
+        "Lis…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "A chemical plant is a network of unit operations arranged around a few unit processes, sized by mass and energy balances that make it verifiable on paper and diagnosable in operation. Design runs flowsheet → balances → equipment → materials → safety → siting, with inherent safety placed before engineered protection and alarms — ordered by reliability, not gadgetry. Running the plant is keeping the balance at steady state; most of its volume is separations, not reaction, and every siting decision negotiates the transport-versus-population compromise."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Distinguish unit operations from unit processes, giving three examples of each, and state which occupies most of a plant's volume.** — **Unit operations (physical):** steps that change physical state or separation without chemical change — **distillation** (separation by volatility), **filtration** (solid–liquid separation), **absorption** (gas into liquid, e.g. SO₂ scrubbing); also drying, crystallisation, heat exchange. **Unit processes (chemical):** steps that transform substances by reaction — **nitration** (HNO₃/H₂SO₄ onto the ring), **hydrogenation** (H₂/Ni addition), **sulphonation** (SO₃ onto the ring); also oxidation, halogenation. **Volume:** unit operations dominate — a reactor may occupy a few cubic metres while the distillation columns, heat exchangers, absorbers, filters, pumps and tanks that feed, separate and recycle around it occupy the great majority of the plant's volume, cost and control loops. **Deep point:** the distinction is the design's grammar — the route's chemistry (unit processes) fixes *what* equipment is needed; the operations fix *how it is arranged*, and since separations usually outnumber reactions, the plant engineer's work is mostly physical, not chemical.",
+      "**NEB-style (6m): A mixer receives 100 kg/h of solution containing 20% salt and evaporates water to produce a 50% salt solution. Find the product rate and the water evaporated per hour.** — **Salt balance (salt is conserved):** in: 100 × 0.20 = 20 kg/h salt. Product P at 50% salt: 0.50 P = 20 ⟹ **P = 40 kg/h**. **Water evaporated:** total mass balance: 100 = P + W ⟹ W = 100 − 40 = **60 kg/h**. **Check by water:** in: 80 kg; out in product: 40 × 0.50 = 20 kg; evaporated 80 − 20 = 60 ✓. **Deep point:** the two-balances method (conserved component + total) solves every simple evaporation/mixing problem — pick the component that passes through unchanged, fix its flow, and the total balance hands over the removed stream; the check is free and confirms both numbers.",
+      "**NEB-style (5m): List the factors governing the siting of a chemical plant and explain why \"distance from population\" conflicts with \"transport links\".** — **Factors:** (1) raw material and energy supply; (2) water availability (cooling and process); (3) transport links — road, rail, port for feed-in and product-out; (4) labour availability; (5) waste-disposal capacity (effluent, emissions); (6) distance from dense population (safety buffer); (7) climate and natural-hazard exposure; (8) land cost and regulations. **The conflict:** transport links and labour concentrate *near* cities, while safety and environmental buffers demand *distance* from them — every siting decision is a compromise along this axis, typically resolved by industrial zones: close enough for logistics, far enough for the hazard footprint, with the buffer zoned for non-residential use. **Deep point:** siting is the design stage where economics and safety meet in one map — ranking the factors honestly (raw materials and water usually first for a chemical plant) matters more than listing them all.",
+      "**NEB-style (6m): State the hierarchy of safety measures for a plant handling a toxic gas, from most to least preferred, and justify the ordering.** — **1. Inherent safety (most preferred):** eliminate or minimise the hazard itself — use a less toxic solvent, reduce the inventory of gas held on site, moderate the temperature/pressure so less energy is available for release. **2. Engineered (passive/active) protection:** contain what cannot be eliminated — sealed systems, relief valves to scrubbers, double-walled tanks, automatic interlocks that shut down on drift. **3. Procedural controls:** operating procedures, permits to work, training, maintenance schedules. **4. Alarms and emergency response (least preferred):** gas detectors, alarms, evacuation plans — they act *after* the release has begun. **Justification:** the hierarchy is ordered by *reliability* — inherent safety cannot fail (the hazard is absent), engineered barriers fail rarely and passively, procedures depend on human compliance, alarms depend on detection plus human response under stress. **Deep point:** each layer is cheaper to install and more certain to work than the next; the exam question \"why is inherent safety first?\" is answered by that single sentence — you cannot have a release of what you never stored.",
+      "***The separations share*** - the reactor is a few cubic metres; the distillation train, exchangers and filters occupy the rest - most of the plant is physical, not chemical."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Running a chemical plant; designing a chemical plant\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Running a chemical plant; designing a chemical plant — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Design sequence: flowsheet -> mass balance -> energy balance -> equipment sizing -> materials -> safety -> layout/siting. Unit operations (physical: distillation, filtration, absorption, drying) vs unit processes (chemic…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Mass balance: Σ inputs = Σ outputs + accumulation (= 0 at steady state)\n- Energy balance: Σ heat in = Σ heat out + duty removed/added",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The mass balance makes the plant verifiable on paper - and makes operational losses diagnosable in operation.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Plant design is only about the reaction vessel. ✅ Heat exchangers, separators, pumps, controls and waste treatment decide whether the reactor's chemistry can run continuously and safely."
+        ],
+        [
+          "❌ Corrosion is an afterthought in plant design. ✅ Material choice (stainless, glass-lined, titanium) is set at design stage",
+          "corrosion chooses the plant's life and safety."
+        ],
+        [
+          "Common error",
+          "❌ Safety is added after commissioning. ✅ Inherently safer design (less hazardous inventory, milder conditions) is applied from the first flow sheet."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Mass balance: Σ inputs = Σ outputs + accumulation (= 0 at steady state)\n- Energy balance: Σ heat in = Σ heat out + duty removed/added",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Sort every step into unit operation or unit process first - the classification organises the whole answer.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A pilot plant is used to:",
+          "B",
+          "Scale-up validation."
+        ],
+        [
+          "Q2",
+          "Utilities in a plant include:",
+          "A",
+          "Support services."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Running a chemical plant; designing a chemical plant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Running a chemical plant; designing a chemical plant Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Economics of production; cash flow in the production cycle",
+        "Running a chemical plant; designing a chemical plant",
+        "1. Topic Introduction — Designing and Running a Chemical Plant",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Plant as a Balanced Network, Not a Machine",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Running a chemical plant; designing a chemical plant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Running a chemical plant; designing a chemical plant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Design sequence: flowsheet -> mass balance -> energy balance -> equipment sizing -> materials -> safety -> layout/siting. Unit operations (physical: distillation, filtration, absorption, drying) vs unit processes (chemical: nitration, hydrogenation). Most plant volume and cost is separations, not reaction. Safety hierarchy: inherent safety (less inventory, substitution, milder conditions) before engineered protections before alarms. Running = keeping the balance at steady state; the log-book is the plant's memory. Siting: materials, energy, water, transport, labour, waste, population distance.",
+        "- Mass balance: Σ inputs = Σ outputs + accumulation (= 0 at steady state)\n- Energy balance: Σ heat in = Σ heat out + duty removed/added"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Running a chemical plant; designing a chemical plant",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A chemical plant is a network of unit operations arranged around a few unit processes, sized by mass and energy balances that make it verifiable on paper and diagnosable in operation. Design runs flowsheet → balances → equipment → materials → safety → siting, with inherent safety placed before engineered protection and alarms — ordered by reliability, not gadgetry. Running the plant is keeping the balance at steady state; most of its volume is separations, not reaction, and every siting decision negotiates the transport-versus-population compromise.",
+          "The mass balance makes the plant verifiable on paper - and makes operational losses diagnosable in operation.",
+          "Design sequence: flowsheet -> mass balance -> energy balance -> equipment sizing -> materials -> safety -> layout/siting. Unit operations (physical: distillation, filtration, absorption, drying) vs unit processes (chemical: nitration, hydrogenation). Most plant volume and cost is separations, not reaction. Safety hierarchy: inherent safety (less inventory, substitution, milder conditions) before engineered protections before alarms. Running = keeping the balance at steady state; the log-book is the plant's memory. Siting: materials, energy, water, transport, labour, waste, population distance."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Designing and Running a Chemical Plant",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Plant as a Balanced Network, Not a Machine",
+          "4. Deep Conceptual — Safety Is Designed In, Not Bolted On",
+          "A plant at steady state is a mass and energy balance being satisfied every second."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Mass balance: Σ inputs = Σ outputs + accumulation (= 0 at steady state)\n- Energy balance: Σ heat in = Σ heat out + duty removed/added"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The separations share*** - the reactor is a few cubic metres; the distillation train, exchangers and filters occupy the rest - most of the plant is physical, not chemical."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Plant design is only about the reaction vessel. ✅ Heat exchangers, separators, pumps, controls and waste treatment decide whether the reactor's chemistry can run continuously and safely.",
+          "❌ Corrosion is an afterthought in plant design. ✅ Material choice (stainless, glass-lined, titanium) is set at design stage — corrosion chooses the plant's life and safety.",
+          "❌ Safety is added after commissioning. ✅ Inherently safer design (less hazardous inventory, milder conditions) is applied from the first flow sheet."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Sort every step into unit operation or unit process first - the classification organises the whole answer.",
+          "Quote the safety hierarchy in order (inherent -> engineered -> procedural -> alarms) - the order is the mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (6m): Distinguish unit operations from unit processes, giving three examples of each, and state which occupies most of a plant's volume.** — **Unit operations (physical):** steps that change physical state or separation without chemical change — **distillation** (separation by volatility), **filtration** (solid–liquid separation), **absorption** (gas into liquid, e.g. SO₂ scrubbing); also drying, crystallisation, heat exchange. **Unit processes (chemical):** steps that transform substances by reaction — **nitration** (HNO₃/H₂SO₄ onto the ring), **hydrogenation** (H₂/Ni addition), **sulphonation** (SO₃ onto the ring); also oxidation, halogenation. **Volume:** unit operations dominate — a reactor may occupy a few cubic metres while the distillation columns, heat exchangers, absorbers, filters, pumps and tanks that feed, separate and recycle around it occupy the great majority of the plant's volume, cost and control loops. **Deep point:** the distinction is the design's grammar — the route's chemistry (unit processes) fixes *what* equipment is needed; the operations fix *how it is arranged*, and since separations usually outnumber reactions, the plant engineer's work is mostly physical, not chemical.",
+          "**NEB-style (6m): A mixer receives 100 kg/h of solution containing 20% salt and evaporates water to produce a 50% salt solution. Find the product rate and the water evaporated per hour.** — **Salt balance (salt is conserved):** in: 100 × 0.20 = 20 kg/h salt. Product P at 50% salt: 0.50 P = 20 ⟹ **P = 40 kg/h**. **Water evaporated:** total mass balance: 100 = P + W ⟹ W = 100 − 40 = **60 kg/h**. **Check by water:** in: 80 kg; out in product: 40 × 0.50 = 20 kg; evaporated 80 − 20 = 60 ✓. **Deep point:** the two-balances method (conserved component + total) solves every simple evaporation/mixing problem — pick the component that passes through unchanged, fix its flow, and the total balance hands over the removed stream; the check is free and confirms both numbers."
+        ]
+      }
+    ]
+  }
 }

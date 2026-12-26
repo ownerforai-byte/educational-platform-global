@@ -300,6 +300,390 @@
       "caption": "L'Hôpital's rule application",
       "imageUrl": null,
       "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Jump Discontinuity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Jump Discontinuity  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Jump Discontinuity",
+        "1. Topic Introduction — The Step in the Graph",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Jump Discontinuity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Jump Discontinuity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Jump discontinuity: LHL = L and RHL = M both finite with L != M; two-sided limit DNE; non-removable - no single f(a) repairs it. Jump size = M - L. Detection: compute both one-sided limits (branch selection) and compare. Homes: piecewise functions, floor/ceiling at integers, quantised signals, Heaviside step (0 below, 1 at/above 0, jump 1, right-continuous). One-sided continuity: f(a) = RHL => right-continuous; f(a) = LHL => left-continuous. Graph: vertical gap, closed dot on the owning side.",
+        "jump at a ⟺ LHL = L, RHL = M ∈ ℝ, L ≠ M",
+        "jump size = M − L; Heaviside: jump 1 at 0, right-continuous"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Jump Discontinuity\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "A jump is structural: the neighbourhoods themselves disagree, so no point-value can reconcile them - removability requires an existing limit to copy.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "A jump is structural: the neighbourhoods themselves disagree, so no point-value can reconcile them - removability requires an existing limit to copy."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Jump discontinuity: LHL = L and RHL = M both finite with L != M; two-sided limit DNE; non-removable - no single f(a) repairs it. Jump size = M - L. Detection: compute both one-sided limits (branch selection) and compare. Homes: piecewise functions, floor/ceiling at integers, quantised signals, Heaviside step (0 below, 1 at/above 0, jump 1, right-continuous). One-sided continuity: f(a) = RHL => right-continuous; f(a) = LHL => left-continuous. Graph: vertical gap, closed dot on the owning side. · A jump is structural: the neighbourhoods themselves disagree, so no point-value can reconcile them - removability requires an existing limit to copy."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "jump at a ⟺ LHL = L, RHL = M ∈ ℝ, L ≠ M · jump size = M − L; Heaviside: jump 1 at 0, right-continuous · ⌊x⌋: LHL = n − 1, RHL = n at each integer n"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Step in the Graph → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The staircase - floor(x) steps up by exactly 1 at every integer: LHL n - 1, RHL n, an infinite family of unit jumps along one graph. · Analyse f(x) = {x+2, x<1; 5−x, x>1; 3, x=1} at x = 1. · Show ⌊x⌋ jumps at every integer."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State \"both one-sided limits exist but differ\" explicitly - the full sentence, not just DNE, is the classification mark. · Both branches, both sides, compare. Jump size = RHL - LHL. Check one-sided continuity against f(a). Floor/ceiling: unit jumps at integers."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: A jump is structural: the neighbourhoods themselves disagree, so no point-value can reconcile them - removability requires an existing limit…",
+      "Study 1. Topic Introduction — The Step in the Graph",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Step in the Graph",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "j…",
+        "⌊x…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Sh…",
+        "Con…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "B…"
+      ]
+    },
+    "summary": "A **jump discontinuity** is the finite disagreement: LHL = L and RHL = M both exist with **L ≠ M**, so the two-sided limit does not exist and — unlike the removable case — **no redefinition can help**: there is no single limit value to copy. The **jump size** M − L measures the step (x+2 vs 5−x step by 1 at x = 1, with f(1) = 3 giving left-continuity only). Jumps live where thresholds live: **piecewise rules**, the **floor/ceiling staircases** (unit jumps at every integer, right-continuous with closed dots on the right), the **Heaviside step** (prototype switch, jump 1), and quantised signals. One-sided continuity survives jumps: f(a) = RHL makes f right-continuous even mid-step. Finite sides, unequal, unrepairable — the jump is the honest discontinuity of every threshold in mathematics and policy."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): For f(x) = x + 2 (x < 1), f(x) = 5 − x (x > 1), f(1) = 3: find the one-sided limits at 1, the jump size, and discuss continuity.** — **Left-hand limit:** the left branch is continuous: lim_{x→1⁻} (x + 2) = **3**. **Right-hand limit:** lim_{x→1⁺} (5 − x) = **4**. **Existence:** both one-sided limits exist finitely but **3 ≠ 4** ⟹ the two-sided limit does not exist and f has a **jump discontinuity** at x = 1, with **jump size = RHL − LHL = 1**. **Value analysis:** f(1) = 3 = LHL ⟹ f is **left-continuous** at 1 (the closed dot sits on the left branch) but not right-continuous. **Repair verdict:** none — redefining f(1) can equal at most one of {3, 4}, never both, so the jump is **non-removable**: the disagreement lives in the neighbourhoods, not the point.",
+      "**NEB-style (2m): Show that the floor function f(x) = ⌊x⌋ has a jump discontinuity at every integer and is continuous elsewhere.** — **At an integer n:** approaching from the left, x ∈ [n−1, n) gives ⌊x⌋ = n − 1 constantly ⟹ **LHL = n − 1**; approaching from the right, x ∈ [n, n+1) gives ⌊x⌋ = n ⟹ **RHL = n**. Both finite, **n − 1 ≠ n** ⟹ **jump discontinuity of size 1 at every integer**. **Between integers:** on any open interval (n, n+1), ⌊x⌋ is constant = n, and constants are continuous ⟹ continuous there. **Graph reading:** the staircase — at each integer the graph steps up one unit, with the **closed dot on the right** (⌊n⌋ = n, so f is right-continuous at integers) and the open dot on the left. An infinite family of unit jumps on one curve.",
+      "**NEB-style (2m): Construct a function with a jump discontinuity of size 2 at x = 0 that is right-continuous at 0.** — **Construction:** f(x) = 0 for x < 0 and f(x) = 2 for x ≥ 0. **Verification of the jump:** lim_{x→0⁻} f(x) = 0 (constant branch) and lim_{x→0⁺} f(x) = 2 — both finite and unequal ⟹ jump discontinuity with **jump size = 2 − 0 = 2** ✓. **Right-continuity:** f(0) = 2 = RHL ✓ — the boundary value is claimed by the upper branch, placing the **closed dot on the right** and the open dot at height 0 on the left. (General template: constants c below and c + 2 from 0 onward, with the boundary owned by the upper branch, always works; assigning the boundary to the lower branch instead would make it left-continuous with the same jump.)",
+      "**NEB-style (6m): A parking fee is modelled as F(t) = 5 for 0 < t ≤ 2 and F(t) = 8 for 2 < t ≤ 4 (in hours). Evaluate LHL and RHL at t = 2, the jump size, and F(2).** — **LHL (t → 2⁻):** the first piece governs ⟹ **5**. **RHL (t → 2⁺):** the second piece governs ⟹ **8**. **Jump size:** J = RHL − LHL = 8 − 5 = **3** — the fee leaps by 3 the moment the second hour begins. **Value:** F(2) = **5** (the ≤ condition assigns 2 to the first piece — you pay the base rate through the end of the second hour). **One-sided continuity:** F(2) = 5 = LHL ⟹ F is **left-continuous** at 2 (the filled dot sits at the left segment's right end); not right-continuous (5 ≠ 8). **Deep point:** the ≤ in the condition is the *business rule* \"the second hour is charged after it starts,\" encoded mathematically; the jump size 3 is the surcharge, and one-sided continuity records which side the dot lives on — all three readings come from the same piecewise table.",
+      "**NEB-style (5m): For f(x) = x + 3 for x < 1, f(x) = 2x for x ≥ 1: show f has a jump discontinuity at 1, give the jump size, and determine whether any redefinition of f(1) can make f continuous.** — **LHL:** lim_{x→1⁻} (x + 3) = **4**. **RHL:** lim_{x→1⁺} 2x = **2**. **Verdict:** both one-sided limits exist but 4 ≠ 2 ⟹ **jump discontinuity** at 1, jump size |4 − 2| = **2**. **Value:** f(1) = 2 (≥ puts 1 in the second piece) — matching the RHL, so f is right-continuous at 1. **Repair question:** no redefinition of f(1) can help — the sickness is in the *neighbourhood* (the sides disagree), not at the point; any value assigned at 1 leaves LHL = 4 ≠ RHL = 2, so the two-sided limit never exists ⟹ **non-removable**. **Deep point:** the repair test (\"can point-values fix it?\") is what separates removable from jump: a jump needs the *sides* changed, which is a different function, not a different dot."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Jump Discontinuity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Jump Discontinuity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Jump discontinuity: LHL = L and RHL = M both finite with L != M; two-sided limit DNE; non-removable - no single f(a) repairs it. Jump size = M - L. Detection: compute both one-sided limits (branch selection) and compare.…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "jump at a ⟺ LHL = L, RHL = M ∈ ℝ, L ≠ M",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "jump size = M − L; Heaviside: jump 1 at 0, right-continuous",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "⌊x⌋: LHL = n − 1, RHL = n at each integer n",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A jump is structural: the neighbourhoods themselves disagree, so no point-value can reconcile them - removability requires an existing limit to copy.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ A jump discontinuity can be fixed by redefining the point. ✅ No",
+          "the one-sided limits differ; no single value can bridge the gap."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "jump at a ⟺ LHL = L, RHL = M ∈ ℝ, L ≠ M",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "jump size = M − L; Heaviside: jump 1 at 0, right-continuous",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "⌊x⌋: LHL = n − 1, RHL = n at each integer n",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Both branches, both sides, compare. Jump size = RHL - LHL. Check one-sided continuity against f(a). Floor/ceiling: unit jumps at integers.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At a jump discontinuity:",
+          "B",
+          "Finite but unequal one-sided limits."
+        ],
+        [
+          "Q2",
+          "The greatest integer function is:",
+          "B",
+          "Steps of size 1."
+        ],
+        [
+          "Q3",
+          "A jump can be removed by:",
+          "B",
+          "No single value bridges both sides."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Jump Discontinuity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Jump Discontinuity  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Jump Discontinuity",
+        "1. Topic Introduction — The Step in the Graph",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Jump Discontinuity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Jump Discontinuity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Jump discontinuity: LHL = L and RHL = M both finite with L != M; two-sided limit DNE; non-removable - no single f(a) repairs it. Jump size = M - L. Detection: compute both one-sided limits (branch selection) and compare. Homes: piecewise functions, floor/ceiling at integers, quantised signals, Heaviside step (0 below, 1 at/above 0, jump 1, right-continuous). One-sided continuity: f(a) = RHL => right-continuous; f(a) = LHL => left-continuous. Graph: vertical gap, closed dot on the owning side.",
+        "jump at a ⟺ LHL = L, RHL = M ∈ ℝ, L ≠ M",
+        "jump size = M − L; Heaviside: jump 1 at 0, right-continuous"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Jump Discontinuity",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A **jump discontinuity** is the finite disagreement: LHL = L and RHL = M both exist with **L ≠ M**, so the two-sided limit does not exist and — unlike the removable case — **no redefinition can help**: there is no single limit value to copy. The **jump size** M − L measures the step (x+2 vs 5−x step by 1 at x = 1, with f(1) = 3 giving left-continuity only). Jumps live where thresholds live: **piecewise rules**, the **floor/ceiling staircases** (unit jumps at every integer, right-continuous with closed dots on the right), the **Heaviside step** (prototype switch, jump 1), and quantised signals. One-sided continuity survives jumps: f(a) = RHL makes f right-continuous even mid-step. Finite sides, unequal, unrepairable — the jump is the honest discontinuity of every threshold in mathematics and policy.",
+          "A jump is structural: the neighbourhoods themselves disagree, so no point-value can reconcile them - removability requires an existing limit to copy.",
+          "Jump discontinuity: LHL = L and RHL = M both finite with L != M; two-sided limit DNE; non-removable - no single f(a) repairs it. Jump size = M - L. Detection: compute both one-sided limits (branch selection) and compare. Homes: piecewise functions, floor/ceiling at integers, quantised signals, Heaviside step (0 below, 1 at/above 0, jump 1, right-continuous). One-sided continuity: f(a) = RHL => right-continuous; f(a) = LHL => left-continuous. Graph: vertical gap, closed dot on the owning side."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Step in the Graph",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Jump at a iff LHL and RHL exist finite and differ; jump size = RHL - LHL; jumps are non-removable.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "jump at a ⟺ LHL = L, RHL = M ∈ ℝ, L ≠ M",
+          "jump size = M − L; Heaviside: jump 1 at 0, right-continuous",
+          "⌊x⌋: LHL = n − 1, RHL = n at each integer n"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The staircase*** - floor(x) steps up by exactly 1 at every integer: LHL n - 1, RHL n, an infinite family of unit jumps along one graph."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ A jump discontinuity can be fixed by redefining the point. ✅ No — the one-sided limits differ; no single value can bridge the gap."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Both branches, both sides, compare. Jump size = RHL - LHL. Check one-sided continuity against f(a). Floor/ceiling: unit jumps at integers.",
+          "State \"both one-sided limits exist but differ\" explicitly - the full sentence, not just DNE, is the classification mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): For f(x) = x + 2 (x < 1), f(x) = 5 − x (x > 1), f(1) = 3: find the one-sided limits at 1, the jump size, and discuss continuity.** — **Left-hand limit:** the left branch is continuous: lim_{x→1⁻} (x + 2) = **3**. **Right-hand limit:** lim_{x→1⁺} (5 − x) = **4**. **Existence:** both one-sided limits exist finitely but **3 ≠ 4** ⟹ the two-sided limit does not exist and f has a **jump discontinuity** at x = 1, with **jump size = RHL − LHL = 1**. **Value analysis:** f(1) = 3 = LHL ⟹ f is **left-continuous** at 1 (the closed dot sits on the left branch) but not right-continuous. **Repair verdict:** none — redefining f(1) can equal at most one of {3, 4}, never both, so the jump is **non-removable**: the disagreement lives in the neighbourhoods, not the point.",
+          "**NEB-style (2m): Show that the floor function f(x) = ⌊x⌋ has a jump discontinuity at every integer and is continuous elsewhere.** — **At an integer n:** approaching from the left, x ∈ [n−1, n) gives ⌊x⌋ = n − 1 constantly ⟹ **LHL = n − 1**; approaching from the right, x ∈ [n, n+1) gives ⌊x⌋ = n ⟹ **RHL = n**. Both finite, **n − 1 ≠ n** ⟹ **jump discontinuity of size 1 at every integer**. **Between integers:** on any open interval (n, n+1), ⌊x⌋ is constant = n, and constants are continuous ⟹ continuous there. **Graph reading:** the staircase — at each integer the graph steps up one unit, with the **closed dot on the right** (⌊n⌋ = n, so f is right-continuous at integers) and the open dot on the left. An infinite family of unit jumps on one curve."
+        ]
+      }
+    ]
+  }
 }

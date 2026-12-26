@@ -189,5 +189,381 @@
   ],
   "importantTasks": [
     "List three impacts and three controls in a two-column table."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Environmental impact of the chemical industry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Environmental impact of the chemical industry Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuous and batch processing",
+        "Environmental impact of the chemical industry",
+        "1. Topic Introduction — The Chemical Industry's Environmental Impact",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Prevention Ranks Above Treatment: Why",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Environmental impact of the chemical industry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Environmental impact of the chemical industry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Wastes: gas (SO2, NOx, CO2, VOCs), liquid (acids, heavy metals, organics - BOD, eutrophication), solid (slag, catalysts, plastics). Treatments: alkaline scrubbing (SO2 + 2NaOH -> Na2SO3 + H2O), catalytic converters, neutralisation, precipitation, biological treatment, encapsulated landfill. Green chemistry: prevention over treatment; atom economy = desired product mass / total reactant mass x 100; catalysis; safer solvents; recycling. Atom economy vs yield: limiting-reactant view vs total-mass view - independent measures. Impacts are flows with fates: acid rain transport, Hg bioaccumulation, CO2 accumulation. Life-cycle assessment prevents burden-shifting.",
+        "- Atom economy = (mass of desired product ÷ total mass of reactants) × 100%\n- SO₂ + 2NaOH → Na₂SO₃ + H₂O (alkaline scrubbing)\n- Yield = (actual ÷ theoretical) × 100% (limiting reactant basis)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamentals-of-applied-chemistry",
+    "syllabusIndex": 122,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Economics of production; cash flow in the production cycle",
+      "Running a chemical plant; designing a chemical plant",
+      "Continuous and batch processing"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamentals of Applied Chemistry",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 122,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamentals of Applied Chemistry), \"Environmental impact of the chemical industry\" is a application & impact topic. It builds on: Running a chemical plant; designing a chemical plant; Continuous and batch processing. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Prevention pays twice - less raw material bought and less treatment built; treatment only moves the waste.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Running a chemical plant; designing a chemical plant and Continuous and batch processing before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Prevention pays twice - less raw material bought and less treatment built; treatment only moves the waste."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Wastes: gas (SO2, NOx, CO2, VOCs), liquid (acids, heavy metals, organics - BOD, eutrophication), solid (slag, catalysts, plastics). Treatments: alkaline scrubbing (SO2 + 2NaOH -> Na2SO3 + H2O), catalytic converters, neutralisation, precipitation, biological treatment, encapsulated landfill. Green chemistry: prevention over treatment; atom economy = desired product mass / total reactant mass x 100; catalysis; safer solvents; recycling. Atom economy vs yield: limiting-reactant view vs total-mass view - independent measures. Impacts are flows with fates: acid rain transport, Hg bioaccumulation, CO2 accumulation. Life-cycle assessment prevents burden-shifting. · Prevention pays twice - less raw material bought and less treatment built; treatment only moves the waste."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Atom economy = (mass of desired product ÷ total mass of reactants) × 100%\n- SO₂ + 2NaOH → Na₂SO₃ + H₂O (alkaline scrubbing)\n- Yield = (actual ÷ theoretical) × 100% (limiting reactant basis)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Chemical Industry's Environmental Impact → 2. Theorem Mirror → 3. Deep Conceptual — Prevention Ranks Above Treatment: Why → 4. Deep Conceptual — The Impact Is a Flow, Not a List"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: environmental impact of the chemical industry (within Fundamentals of Applied Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The 100%-yield dirty route - a substitution at quantitative yield can still send 70% of its mass out as leaving-group waste: yield and atom economy are independent dials. · Classify the chemical industry's wastes into gas, liquid and solid with one harm each. · Write the alkaline scrubbing equation for SO₂ and name the residual problem."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Pair every waste with its treatment AND its residual problem - the three-part answer is the complete one. · Atom economy = mass of desired product / total mass of reactants x 100 - write the fraction before any arithmetic."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Continuous and batch processing",
+      "Read the core definition: Prevention pays twice - less raw material bought and less treatment built; treatment only moves the waste.",
+      "Study 1. Topic Introduction — The Chemical Industry's Environmental Impact",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Prevention Ranks Above Treatment: Why",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Chemical Industry's Environmental Impact",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Prevention Ranks Above Treatment: Why",
+        "4. Deep Conceptual — The Impact Is a Flow, Not a List"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Wr…",
+        "Com…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "The chemical industry's footprint splits into gases (SO₂, NOₓ, CO₂, VOCs), liquids (acids, heavy metals, oxygen-demanding organics) and solids (slag, catalysts, plastics) — each with a mobility and a fate that define its harm. Treatment transfers waste between phases (scrubbing turns air into sludge); green chemistry prevents it — atom economy measuring the mass that becomes product, catalysis replacing stoichiometric reagents, recycling closing loops. Yield and atom economy are independent dials, impacts are flows with fates (Minamata's methylmercury the permanent warning), and the life-cycle view is what stops one problem being renamed as another."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Describe the gaseous, liquid and solid wastes of the chemical industry, giving one example and one environmental harm for each class.** — **Gaseous:** SO₂ from sulphur-burning and metallurgical plants — returns as **acid rain** (damages forests, lakes, buildings); also NOₓ (acid rain + smog), CO₂ (greenhouse), VOCs (smog precursors). **Liquid:** acidic/alkaline effluents and heavy-metal-bearing streams (Pb, Hg, Cd from electroplating, battery manufacture) — **bioaccumulation** in the food chain and pH destruction of aquatic life; organic effluents raise BOD, depleting dissolved oxygen and killing rivers. **Solid:** slag from metallurgy, phosphogypsum from phosphoric acid plants, spent catalysts, plastic wastes — **land persistence** and, for plastics, centuries-long fragmentation. **Deep point:** the three classes differ in *mobility* — gases disperse regionally, liquids enter the water web locally but move biologically, solids stay put but persist; the mobility gradient is why each class needs a different regulatory tool (stack limits, effluent standards, landfill containment).",
+      "**NEB-style (6m): Define atom economy and calculate it for the preparation of ethene by (a) dehydration of ethanol (C2H5OH -> C2H4 + H2O) and (b) cracking of dodecane (C12H26 -> C10H22 + C2H4). Comment on the comparison with yield.** — **Definition:** atom economy = (mass of desired product ÷ total mass of all reactants) × 100% — the fraction of the fed mass that ends up in the wanted molecule. **(a) Dehydration:** reactant C₂H₅OH = 46 g; desired C₂H₄ = 28 g ⟹ atom economy = 28/46 = **60.9%** (the other 39.1% leaves as water). **(b) Cracking:** reactant C₁₂H₂₆ = 170 g; desired C₂H₄ = 28 g ⟹ atom economy = 28/170 = **16.5%** — but the co-product C₁₀H₂₂ is itself a useful fuel, so the *practical* waste is small. **Yield contrast:** both reactions can run at high yield (little of the limiting reactant is lost to side reactions) while their atom economies differ by a factor of four — **yield and atom economy are independent measures**: yield asks how well the reaction ran; atom economy asks whether the *route* was worth running. **Deep point:** the cracking case adds the mature nuance — atom economy assumes co-products are waste; when they are saleable (fuels), the mass-balance verdict softens, and the full tool is life-cycle thinking, not the single fraction.",
+      "**NEB-style (5m): A plant emits SO2. Describe its treatment by alkaline scrubbing with the equation, and explain why scrubbing alone does not end the environmental problem.** — **Scrubbing:** the flue gas passes through a scrubber where an alkaline solution (NaOH or slaked lime slurry) contacts it: **SO₂ + 2NaOH → Na₂SO₃ + H₂O** (with lime: SO₂ + Ca(OH)₂ → CaSO₃ + H₂O); the gas-phase SO₂ is absorbed into the liquid as sulphite/sulphate. **Why the problem persists:** the sulphur has been *transferred*, not destroyed — the scrubber liquor is now a sulphite/sulphate sludge requiring oxidation, neutralisation and disposal; an air-pollution problem has become a solid/liquid-waste problem. **Completing the solution:** the sludge should be converted to a useful product (gypsum for plasterboard, in the lime route) or the process redesigned (Claus process recovering elemental sulphur) — prevention or valorisation, not transfer. **Deep point:** the mass balance never forgets — sulphur in the feed must appear somewhere in the outputs; every treatment choice is a decision about *where*, and only route redesign changes *how much*.",
+      "**NEB-style (6m): Explain how mercury discharged into a river can poison people far downstream and years later. Name the classic case.** — **The mechanism — bioaccumulation and biomagnification:** mercury (especially as methylmercury, formed by anaerobic bacteria in sediments) is absorbed by plankton and algae; small fish eat many plankton, large fish eat many small fish — at each trophic step the mercury **concentrates** (it is excreted far more slowly than it is absorbed), so predators carry concentrations thousands to millions of times the water's. **Time and distance:** the metal persists in sediment for decades and moves with the food web, not the water current — people eating fish from a contaminated river are poisoned long after and far from the discharge point. **The classic case:** **Minamata, Japan** (1950s) — a acetaldehyde plant discharged mercury compounds into Minamata Bay; the community's fish diet delivered methylmercury, causing the neurological disease named for the bay. **Deep point:** the impact chain (discharge → sediment → methylation → plankton → fish → human) explains both the delay and the distance — the pollutant's *fate*, not its discharge point, defines its harm; this is why fate-based regulation (bioaccumulation limits) exists alongside concentration limits.",
+      "***The 100%-yield dirty route*** - a substitution at quantitative yield can still send 70% of its mass out as leaving-group waste: yield and atom economy are independent dials."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Environmental impact of the chemical industry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Environmental impact of the chemical industry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Wastes: gas (SO2, NOx, CO2, VOCs), liquid (acids, heavy metals, organics - BOD, eutrophication), solid (slag, catalysts, plastics). Treatments: alkaline scrubbing (SO2 + 2NaOH -> Na2SO3 + H2O), catalytic converters, neut…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Atom economy = (mass of desired product ÷ total mass of reactants) × 100%\n- SO₂ + 2NaOH → Na₂SO₃ + H₂O (alkaline scrubbing)\n- Yield = (actual ÷ theoretical) × 100% (limiting reactant basis)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Prevention pays twice - less raw material bought and less treatment built; treatment only moves the waste.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Environmental control is a filter bolted on the chimney. ✅ Modern practice is green chemistry",
+          "preventing waste at the design stage (atom economy, catalysis, safer solvents)."
+        ],
+        [
+          "Common error",
+          "❌ Dilution solves water pollution. ✅ Heavy metals and persistent organics concentrate in food chains; effluent must be treated, not diluted."
+        ],
+        [
+          "❌ CO₂ is the only emission that matters. ✅ SO₂/NOx (acid rain), particulates, VOCs and solid waste all carry separate controls",
+          "scrubbers, ETPs, recycling."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Atom economy = (mass of desired product ÷ total mass of reactants) × 100%\n- SO₂ + 2NaOH → Na₂SO₃ + H₂O (alkaline scrubbing)\n- Yield = (actual ÷ theoretical) × 100% (limiting reactant basis)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Atom economy = mass of desired product / total mass of reactants x 100 - write the fraction before any arithmetic.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Acid rain is mainly due to:",
+          "B",
+          "Sulphuric/nitric acid formation."
+        ],
+        [
+          "Q2",
+          "A scrubber removes:",
+          "B",
+          "Absorption tower."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Environmental impact of the chemical industry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Environmental impact of the chemical industry Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Continuous and batch processing",
+        "Environmental impact of the chemical industry",
+        "1. Topic Introduction — The Chemical Industry's Environmental Impact",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Prevention Ranks Above Treatment: Why",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Environmental impact of the chemical industry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Environmental impact of the chemical industry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Wastes: gas (SO2, NOx, CO2, VOCs), liquid (acids, heavy metals, organics - BOD, eutrophication), solid (slag, catalysts, plastics). Treatments: alkaline scrubbing (SO2 + 2NaOH -> Na2SO3 + H2O), catalytic converters, neutralisation, precipitation, biological treatment, encapsulated landfill. Green chemistry: prevention over treatment; atom economy = desired product mass / total reactant mass x 100; catalysis; safer solvents; recycling. Atom economy vs yield: limiting-reactant view vs total-mass view - independent measures. Impacts are flows with fates: acid rain transport, Hg bioaccumulation, CO2 accumulation. Life-cycle assessment prevents burden-shifting.",
+        "- Atom economy = (mass of desired product ÷ total mass of reactants) × 100%\n- SO₂ + 2NaOH → Na₂SO₃ + H₂O (alkaline scrubbing)\n- Yield = (actual ÷ theoretical) × 100% (limiting reactant basis)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Environmental impact of the chemical industry",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The chemical industry's footprint splits into gases (SO₂, NOₓ, CO₂, VOCs), liquids (acids, heavy metals, oxygen-demanding organics) and solids (slag, catalysts, plastics) — each with a mobility and a fate that define its harm. Treatment transfers waste between phases (scrubbing turns air into sludge); green chemistry prevents it — atom economy measuring the mass that becomes product, catalysis replacing stoichiometric reagents, recycling closing loops. Yield and atom economy are independent dials, impacts are flows with fates (Minamata's methylmercury the permanent warning), and the life-cycle view is what stops one problem being renamed as another.",
+          "Prevention pays twice - less raw material bought and less treatment built; treatment only moves the waste.",
+          "Wastes: gas (SO2, NOx, CO2, VOCs), liquid (acids, heavy metals, organics - BOD, eutrophication), solid (slag, catalysts, plastics). Treatments: alkaline scrubbing (SO2 + 2NaOH -> Na2SO3 + H2O), catalytic converters, neutralisation, precipitation, biological treatment, encapsulated landfill. Green chemistry: prevention over treatment; atom economy = desired product mass / total reactant mass x 100; catalysis; safer solvents; recycling. Atom economy vs yield: limiting-reactant view vs total-mass view - independent measures. Impacts are flows with fates: acid rain transport, Hg bioaccumulation, CO2 accumulation. Life-cycle assessment prevents burden-shifting."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Chemical Industry's Environmental Impact",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Prevention Ranks Above Treatment: Why",
+          "4. Deep Conceptual — The Impact Is a Flow, Not a List",
+          "A scrubber converts an air problem into a sludge problem - treatment transfers, prevention eliminates."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Atom economy = (mass of desired product ÷ total mass of reactants) × 100%\n- SO₂ + 2NaOH → Na₂SO₃ + H₂O (alkaline scrubbing)\n- Yield = (actual ÷ theoretical) × 100% (limiting reactant basis)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The 100%-yield dirty route*** - a substitution at quantitative yield can still send 70% of its mass out as leaving-group waste: yield and atom economy are independent dials."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Environmental control is a filter bolted on the chimney. ✅ Modern practice is green chemistry — preventing waste at the design stage (atom economy, catalysis, safer solvents).",
+          "❌ Dilution solves water pollution. ✅ Heavy metals and persistent organics concentrate in food chains; effluent must be treated, not diluted.",
+          "❌ CO₂ is the only emission that matters. ✅ SO₂/NOx (acid rain), particulates, VOCs and solid waste all carry separate controls — scrubbers, ETPs, recycling."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Atom economy = mass of desired product / total mass of reactants x 100 - write the fraction before any arithmetic.",
+          "Pair every waste with its treatment AND its residual problem - the three-part answer is the complete one."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB-style (6m): Describe the gaseous, liquid and solid wastes of the chemical industry, giving one example and one environmental harm for each class.** — **Gaseous:** SO₂ from sulphur-burning and metallurgical plants — returns as **acid rain** (damages forests, lakes, buildings); also NOₓ (acid rain + smog), CO₂ (greenhouse), VOCs (smog precursors). **Liquid:** acidic/alkaline effluents and heavy-metal-bearing streams (Pb, Hg, Cd from electroplating, battery manufacture) — **bioaccumulation** in the food chain and pH destruction of aquatic life; organic effluents raise BOD, depleting dissolved oxygen and killing rivers. **Solid:** slag from metallurgy, phosphogypsum from phosphoric acid plants, spent catalysts, plastic wastes — **land persistence** and, for plastics, centuries-long fragmentation. **Deep point:** the three classes differ in *mobility* — gases disperse regionally, liquids enter the water web locally but move biologically, solids stay put but persist; the mobility gradient is why each class needs a different regulatory tool (stack limits, effluent standards, landfill containment).",
+          "**NEB-style (6m): Define atom economy and calculate it for the preparation of ethene by (a) dehydration of ethanol (C2H5OH -> C2H4 + H2O) and (b) cracking of dodecane (C12H26 -> C10H22 + C2H4). Comment on the comparison with yield.** — **Definition:** atom economy = (mass of desired product ÷ total mass of all reactants) × 100% — the fraction of the fed mass that ends up in the wanted molecule. **(a) Dehydration:** reactant C₂H₅OH = 46 g; desired C₂H₄ = 28 g ⟹ atom economy = 28/46 = **60.9%** (the other 39.1% leaves as water). **(b) Cracking:** reactant C₁₂H₂₆ = 170 g; desired C₂H₄ = 28 g ⟹ atom economy = 28/170 = **16.5%** — but the co-product C₁₀H₂₂ is itself a useful fuel, so the *practical* waste is small. **Yield contrast:** both reactions can run at high yield (little of the limiting reactant is lost to side reactions) while their atom economies differ by a factor of four — **yield and atom economy are independent measures**: yield asks how well the reaction ran; atom economy asks whether the *route* was worth running. **Deep point:** the cracking case adds the mature nuance — atom economy assumes co-products are waste; when they are saleable (fuels), the mass-balance verdict softens, and the full tool is life-cycle thinking, not the single fraction."
+        ]
+      }
+    ]
+  }
 }

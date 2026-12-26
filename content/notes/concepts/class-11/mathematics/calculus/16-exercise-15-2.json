@@ -298,6 +298,392 @@
       "caption": "L'Hôpital's rule application",
       "imageUrl": null,
       "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Limits of Trigonometric Functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits of Trigonometric Functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Limits of Trigonometric Functions",
+        "1. Topic Introduction — Drill Gallery 15.2",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits of Trigonometric Functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits of Trigonometric Functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Exercise 15.2 reduction patterns: (1) coefficient extraction - sin(ax)/x -> a, tan(ax)/x -> a, sin(ax)/sin(bx) -> a/b; (2) half-angle - (1 - cos ax)/x^2 -> a^2/2; (3) exp/log - (e^(ax) - 1)/x -> a, ln(1+ax)/x -> a; (4) 1^inf powers via the bridge e^(lim uv). Mantra: the coefficient a survives, the argument dies. Split only when every factor's limit exists (limit product theorem). u-substitution: inner argument -> 0 licenses the star in u (composite limit theorem). Signature compound: (tan 3x - sin 3x)/x^3 -> 27/2 via three stars.",
+        "sin(ax)/x → a; tan(ax)/x → a; sin(ax)/sin(bx) → a/b",
+        "(1 − cos ax)/x² → a²/2; (e^{ax} − 1)/x → a; ln(1+ax)/x → a"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Limits of Trigonometric Functions\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "15.2 is pure reduction: every exercise is one or more standard stars glued by products, quotients and substitutions - split legally, multiply confidently.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "15.2 is pure reduction: every exercise is one or more standard stars glued by products, quotients and substitutions - split legally, multiply confidently."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Exercise 15.2 reduction patterns: (1) coefficient extraction - sin(ax)/x -> a, tan(ax)/x -> a, sin(ax)/sin(bx) -> a/b; (2) half-angle - (1 - cos ax)/x^2 -> a^2/2; (3) exp/log - (e^(ax) - 1)/x -> a, ln(1+ax)/x -> a; (4) 1^inf powers via the bridge e^(lim uv). Mantra: the coefficient a survives, the argument dies. Split only when every factor's limit exists (limit product theorem). u-substitution: inner argument -> 0 licenses the star in u (composite limit theorem). Signature compound: (tan 3x - sin 3x)/x^3 -> 27/2 via three stars. · 15.2 is pure reduction: every exercise is one or more standard stars glued by products, quotients and substitutions - split legally, multiply confidently."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "sin(ax)/x → a; tan(ax)/x → a; sin(ax)/sin(bx) → a/b · (1 − cos ax)/x² → a²/2; (e^{ax} − 1)/x → a; ln(1+ax)/x → a · (tan ax − sin ax)/x³ → a³/2 · split rule: lim fg = lim f · lim g when both exist"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Drill Gallery 15.2 → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The x-bridge - (e^(2x) - 1)/ln(1+4x) becomes a ratio of two stars by inserting x/x: 2 over 4 - one bridge, two stars, one answer. · Evaluate lim_{x→0} (tan 3x − sin 3x)/x³. · Evaluate lim_{x→0} (e^{2x} − 1)/ln(1 + 4x)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write the insertion step for each star - examiners look for the kx/kx factors as evidence of method, not memorised answers. · Insert ax/ax everywhere. Half-angle for 1 - cos. x-bridge for exp/log ratios. Check factor limits before splitting. Star times 0 = 0."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: 15.2 is pure reduction: every exercise is one or more standard stars glued by products, quotients and substitutions - split legally, multipl…",
+      "Study 1. Topic Introduction — Drill Gallery 15.2",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "1…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Drill Gallery 15.2",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "(…",
+        "(t…",
+        "spl…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "I…"
+      ]
+    },
+    "summary": "Exercise 15.2 is the **standard-limits drill** — every item is a star in costume. **Pattern 1:** coefficient extraction, sin(ax)/x → a, tan(ax)/x → a, sin(ax)/sin(bx) → a/b — insert ax/ax. **Pattern 2:** the half-angle route, (1 − cos ax)/x² → **a²/2**. **Pattern 3:** exponential and logarithm stars, (e^{ax} − 1)/x → a, ln(1+ax)/x → a — and the **x-bridge** turns mixed ratios into star quotients ((e^{2x} − 1)/ln(1+4x) → 2/4 = 1/2). **Pattern 4:** 1^∞ powers through the bridge e^{lim uv}. **Split legally** — only when every factor's limit exists — then multiply (tan 3x − sin 3x over x³ chains three stars into 27/2). **Substitution** steers composite arguments into the star (sin(x²)/x = star × x → 0). The mantra carries the topic: *the coefficient a survives, the argument dies*."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Evaluate lim_{x→0} (tan 3x − sin 3x)/x³.** — **Factor the difference:** tan 3x − sin 3x = sin 3x·(1/cos 3x − 1) = **sin 3x·(1 − cos 3x)/cos 3x**. **Rewrite the quotient:** (tan 3x − sin 3x)/x³ = [sin 3x/x] · [(1 − cos 3x)/x²] · [1/cos 3x] — three factors. **Legality check:** each factor's limit exists (stars and a continuous reciprocal) — the split is licensed. **Evaluate:** sin 3x/x → **3**; (1 − cos 3x)/x² → 3²/2 = **9/2** (half-angle route); 1/cos 3x → **1**. **Product:** 3 · (9/2) · 1 = **27/2**. **General form:** (tan ax − sin ax)/x³ → a³/2 — three standard stars chained in one exercise, the signature 15.2 compound.",
+      "**NEB-style (3m): Evaluate lim_{x→0} (e^{2x} − 1)/ln(1 + 4x).** — **Form:** 0/0 with mismatched stars — exponential over logarithm. **The x-bridge:** multiply and divide by x: = [(e^{2x} − 1)/x] / [ln(1 + 4x)/x]. **Each star:** (e^{2x} − 1)/x → **2** (the exponential star with a = 2); ln(1 + 4x)/x → **4** (the logarithm star with a = 4). **Quotient:** 2/4 = **1/2**. **Mantra confirmed:** the coefficient survives (2 and 4), the arguments (2x, 4x) die into the stars — one bridge, two stars, one clean answer.",
+      "**NEB-style (3m): Evaluate lim_{x→0} sin(x²)/x.** — **Substitution steering:** set u = x²; as x → 0, u → 0 (composite limit theorem licenses the star in u). **Rewrite:** sin(x²)/x = [sin(x²)/(x²)] · x — inserting the x²/x² factor exposes the star. **Evaluate:** sin(x²)/(x²) → **1** (the star at u = x²); the leftover factor x → **0**. **Product:** 1 · 0 = **0**. **Moral:** a standard star times an explicit zero is zero — the star normalises the singular part, and whatever simple factor remains just gets substituted. Not every 0/0 is \"interesting\": this one is a star wearing a hat.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (sin 4x · tan 2x)/(1 − cos 6x), annotating every split and star.** — **Order diagnosis:** sin 4x ~ 4x (order 1); tan 2x ~ 2x (order 1); 1 − cos 6x ~ (6x)²/2 = 18x² (order 2) ⟹ numerator ~ 8x² vs denominator ~ 18x² — same order ⟹ finite nonzero, ratio of coefficients 8/18 = **4/9**. **Rigorous version:** split into factors with existing limits: [(sin 4x)/(4x)]·[(tan 2x)/(2x)]·[(6x)²/(1 − cos 6x)]·[(4x·2x)/(6x)²]. **Star values:** (sin 4x)/(4x) → 1; (tan 2x)/(2x) → 1; (6x)²/(1−cos 6x) → 2 (star (1−cos u)/u² reciprocal, u = 6x); (8x²)/(36x²) = 2/9. **Product: 1·1·2·(2/9) = 4/9** ✓ — matching the order reading. **Deep point:** the order comparison delivered the answer before any algebra; the star decomposition is the *certificate* that the prediction was legitimate — in drills, predict first, then prove.",
+      "**NEB-style (6m): Evaluate lim_{x→0} (e^{2x} − ln(1 + 3x) − 1)/x.** — **Split the numerator legally:** (e^{2x} − 1)/x − ln(1 + 3x)/x — both pieces' limits exist (each is a star over x). **First piece (star (eᵘ−1)/u → 1, u = 2x):** (e^{2x} − 1)/x = 2·(e^{2x} − 1)/(2x) → **2**. **Second piece (star ln(1+u)/u → 1, u = 3x):** ln(1+3x)/x = 3·ln(1+3x)/(3x) → **3**. **Combine: 2 − 3 = −1.** **Order check:** e^{2x} − 1 ~ 2x and ln(1+3x) ~ 3x ⟹ numerator ~ 2x − 3x = −x, over x ⟹ −1 ✓. **Deep point:** linear approximations turn *differences* of stars into arithmetic of coefficients — the whole expression is (2x) − (3x) = −x at first order, and the limit reads off the surviving coefficient; this is the drill's deepest pattern: first-order Taylor arithmetic in disguise."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Limits of Trigonometric Functions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Limits of Trigonometric Functions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Exercise 15.2 reduction patterns: (1) coefficient extraction - sin(ax)/x -> a, tan(ax)/x -> a, sin(ax)/sin(bx) -> a/b; (2) half-angle - (1 - cos ax)/x^2 -> a^2/2; (3) exp/log - (e^(ax) - 1)/x -> a, ln(1+ax)/x -> a; (4) 1…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "sin(ax)/x → a; tan(ax)/x → a; sin(ax)/sin(bx) → a/b",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(1 − cos ax)/x² → a²/2; (e^{ax} − 1)/x → a; ln(1+ax)/x → a",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(tan ax − sin ax)/x³ → a³/2",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "15.2 is pure reduction: every exercise is one or more standard stars glued by products, quotients and substitutions - split legally, multiply confidently.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ ∞/∞ always equals 1. ✅ Compare degrees",
+          "ratio of leading coefficients, or 0, or ∞ — three outcomes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "sin(ax)/x → a; tan(ax)/x → a; sin(ax)/sin(bx) → a/b",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(1 − cos ax)/x² → a²/2; (e^{ax} − 1)/x → a; ln(1+ax)/x → a",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(tan ax − sin ax)/x³ → a³/2",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Insert ax/ax everywhere. Half-angle for 1 - cos. x-bridge for exp/log ratios. Check factor limits before splitting. Star times 0 = 0.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If numerator degree < denominator degree, the limit is:",
+          "B",
+          "Denominator dominates."
+        ],
+        [
+          "Q2",
+          "Equal degrees give:",
+          "B",
+          "Leading terms decide."
+        ],
+        [
+          "Q3",
+          "lim(x→∞) (5x²+1)/(3x²+2) =",
+          "A",
+          "Leading coefficients."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Limits of Trigonometric Functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits of Trigonometric Functions  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Limits of Trigonometric Functions",
+        "1. Topic Introduction — Drill Gallery 15.2",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits of Trigonometric Functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits of Trigonometric Functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Exercise 15.2 reduction patterns: (1) coefficient extraction - sin(ax)/x -> a, tan(ax)/x -> a, sin(ax)/sin(bx) -> a/b; (2) half-angle - (1 - cos ax)/x^2 -> a^2/2; (3) exp/log - (e^(ax) - 1)/x -> a, ln(1+ax)/x -> a; (4) 1^inf powers via the bridge e^(lim uv). Mantra: the coefficient a survives, the argument dies. Split only when every factor's limit exists (limit product theorem). u-substitution: inner argument -> 0 licenses the star in u (composite limit theorem). Signature compound: (tan 3x - sin 3x)/x^3 -> 27/2 via three stars.",
+        "sin(ax)/x → a; tan(ax)/x → a; sin(ax)/sin(bx) → a/b",
+        "(1 − cos ax)/x² → a²/2; (e^{ax} − 1)/x → a; ln(1+ax)/x → a"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Limits of Trigonometric Functions",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Exercise 15.2 is the **standard-limits drill** — every item is a star in costume. **Pattern 1:** coefficient extraction, sin(ax)/x → a, tan(ax)/x → a, sin(ax)/sin(bx) → a/b — insert ax/ax. **Pattern 2:** the half-angle route, (1 − cos ax)/x² → **a²/2**. **Pattern 3:** exponential and logarithm stars, (e^{ax} − 1)/x → a, ln(1+ax)/x → a — and the **x-bridge** turns mixed ratios into star quotients ((e^{2x} − 1)/ln(1+4x) → 2/4 = 1/2). **Pattern 4:** 1^∞ powers through the bridge e^{lim uv}. **Split legally** — only when every factor's limit exists — then multiply (tan 3x − sin 3x over x³ chains three stars into 27/2). **Substitution** steers composite arguments into the star (sin(x²)/x = star × x → 0). The mantra carries the topic: *the coefficient a survives, the argument dies*.",
+          "15.2 is pure reduction: every exercise is one or more standard stars glued by products, quotients and substitutions - split legally, multiply confidently.",
+          "Exercise 15.2 reduction patterns: (1) coefficient extraction - sin(ax)/x -> a, tan(ax)/x -> a, sin(ax)/sin(bx) -> a/b; (2) half-angle - (1 - cos ax)/x^2 -> a^2/2; (3) exp/log - (e^(ax) - 1)/x -> a, ln(1+ax)/x -> a; (4) 1^inf powers via the bridge e^(lim uv). Mantra: the coefficient a survives, the argument dies. Split only when every factor's limit exists (limit product theorem). u-substitution: inner argument -> 0 licenses the star in u (composite limit theorem). Signature compound: (tan 3x - sin 3x)/x^3 -> 27/2 via three stars."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Drill Gallery 15.2",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"sin(ax)/x -> a; (1 - cos ax)/x^2 -> a^2/2; (e^(ax) - 1)/x -> a; ln(1+ax)/x -> a; (1+u)^v -> e^(lim uv).\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "sin(ax)/x → a; tan(ax)/x → a; sin(ax)/sin(bx) → a/b",
+          "(1 − cos ax)/x² → a²/2; (e^{ax} − 1)/x → a; ln(1+ax)/x → a",
+          "(tan ax − sin ax)/x³ → a³/2",
+          "split rule: lim fg = lim f · lim g when both exist"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The x-bridge*** - (e^(2x) - 1)/ln(1+4x) becomes a ratio of two stars by inserting x/x: 2 over 4 - one bridge, two stars, one answer."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ ∞/∞ always equals 1. ✅ Compare degrees: ratio of leading coefficients, or 0, or ∞ — three outcomes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Insert ax/ax everywhere. Half-angle for 1 - cos. x-bridge for exp/log ratios. Check factor limits before splitting. Star times 0 = 0.",
+          "Write the insertion step for each star - examiners look for the kx/kx factors as evidence of method, not memorised answers."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): Evaluate lim_{x→0} (tan 3x − sin 3x)/x³.** — **Factor the difference:** tan 3x − sin 3x = sin 3x·(1/cos 3x − 1) = **sin 3x·(1 − cos 3x)/cos 3x**. **Rewrite the quotient:** (tan 3x − sin 3x)/x³ = [sin 3x/x] · [(1 − cos 3x)/x²] · [1/cos 3x] — three factors. **Legality check:** each factor's limit exists (stars and a continuous reciprocal) — the split is licensed. **Evaluate:** sin 3x/x → **3**; (1 − cos 3x)/x² → 3²/2 = **9/2** (half-angle route); 1/cos 3x → **1**. **Product:** 3 · (9/2) · 1 = **27/2**. **General form:** (tan ax − sin ax)/x³ → a³/2 — three standard stars chained in one exercise, the signature 15.2 compound.",
+          "**NEB-style (3m): Evaluate lim_{x→0} (e^{2x} − 1)/ln(1 + 4x).** — **Form:** 0/0 with mismatched stars — exponential over logarithm. **The x-bridge:** multiply and divide by x: = [(e^{2x} − 1)/x] / [ln(1 + 4x)/x]. **Each star:** (e^{2x} − 1)/x → **2** (the exponential star with a = 2); ln(1 + 4x)/x → **4** (the logarithm star with a = 4). **Quotient:** 2/4 = **1/2**. **Mantra confirmed:** the coefficient survives (2 and 4), the arguments (2x, 4x) die into the stars — one bridge, two stars, one clean answer."
+        ]
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "vectors",
@@ -126,6 +126,7 @@
     "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
     "Resolution of Vectors and Unit Vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
     "Multiplication of Vectors — Vector (Cross) Product covers essential principles and applications.",
+    "Resolution of vectors; unit vectors\n\n## 1. Introduction\nPhysical picture of Resolution of vectors; unit vectors — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Vectors fill pass.\n\n## 2. Co…",
     "Addition of Vectors — Same and Opposite Directions covers essential principles and applications.",
     "Resolution of Vectors — Finding Components covers essential principles and applications.",
     "Types of Vectors covers essential principles and applications.",
@@ -995,6 +996,583 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Triangle, parallelogram and polygon laws of vectors\" is a law & principle topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagonal is asked saves confusion.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagonal is asked saves confusion."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws). · Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ). · Special cases: θ = 0° → A + B; 90° → √(A² + B²); 180° → |A − B|. · Polygon law: head-to-tail for many vectors; a closed polygon means zero resultant (equilibrium)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Triangle law: resultant = third side of head-to-tail triangle · Parallelogram law: R = √(a² + b² + 2ab cos θ), direction tan α = b sin θ/(a + b cos θ) · Polygon law: for many vectors, the closing side of the polygon is the resultant"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: why the parallelogram law is the addition law → Vectors"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Real-world application of Triangle, parallelogram and polygon laws of vectors · Practical demonstration of Triangle, parallelogram and polygon laws of vectors concepts · Diagram-based question on Triangle, parallelogram and polygon laws of vectors"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Always draw the triangle/parallelogram sketch — the diagram carries method marks. · Practice previous year questions on Triangle, parallelogram and polygon laws of vectors · Learn the derivations for Triangle, parallelogram and polygon laws of vectors thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagona…",
+      "Study Deep dive: why the parallelogram law is the addition law",
+      "Study Vectors",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Sp…"
+      ],
+      "mechanism": [
+        "Deep dive: why the parallelogram law is the addition law",
+        "Vectors"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "Po…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Di…",
+        "App…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "On…",
+        "The…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Triangle, parallelogram and polygon laws of vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Triangle, parallelogram and polygon laws of vectors.",
+      "Q3. Differentiate between various aspects of Triangle, parallelogram and polygon laws of vectors.",
+      "Q4. Derive the key formula related to Triangle, parallelogram and polygon laws of vectors.",
+      "Q5. What are the applications of Triangle, parallelogram and polygon laws of vectors?",
+      "Real-world application of Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Triangle, parallelogram and polygon laws of vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Triangle, parallelogram and polygon laws of vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Special cases: θ = 0° → A + B; 90° → √(A² + B²); 180° → |A − B|.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Polygon law: head-to-tail for many vectors; a closed polygon means zero resultant (equilibrium).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Triangle law: resultant = third side of head-to-tail triangle",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Parallelogram law: R = √(a² + b² + 2ab cos θ), direction tan α = b sin θ/(a + b cos θ)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The parallelogram law gives a different result from the triangle law",
+          "They give identical results. The triangle is simply half the parallelogram. The diagonal of the parallelogram is the third side of the triangle."
+        ],
+        [
+          "The angle in the formula is the interior angle of the parallelogram",
+          "The angle $\\theta$ in $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ is the angle between the two vectors when placed tail-to-tail, which equals the interior angle at the common vertex."
+        ],
+        [
+          "Only forces obey the parallelogram law",
+          "All vectors obey it — velocity, displacement, acceleration, electric field, magnetic field, momentum. Any quantity with magnitude and direction that follows vector addition rules obeys this law."
+        ],
+        [
+          "The resultant is always the longer diagonal",
+          "No. The resultant is specifically the diagonal drawn from the common origin point (where the two vectors start). The other diagonal represents $\\vec{P}-\\vec{Q}$."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Triangle law: resultant = third side of head-to-tail triangle",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Parallelogram law: R = √(a² + b² + 2ab cos θ), direction tan α = b sin θ/(a + b cos θ)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Polygon law: for many vectors, the closing side of the polygon is the resultant",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Memorise the four special-angle results — most MCQs use 0°, 90°, 120° or 180°.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For the direction angle, tan α = (b sin θ)/(a + b cos θ) — quote it rather than deriving.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If |A + B| = |A − B|, then A and B are:",
+          "B",
+          "Cosθ = 0."
+        ],
+        [
+          "Q2",
+          "A unit vector has magnitude:",
+          "B",
+          "Pure direction."
+        ],
+        [
+          "Q3",
+          "Which statement about Triangle, parallelogram and polygon laws of vectors is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Scalar and vector products — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dot product A·B = AB cos θ is a scalar: work W = F·d, power P = F·v — it measures how much of one vector lies along the other.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Cross product A×B = AB sin θ n̂ is a vector perpendicular to both, direction by the right-hand rule: torque τ = r×F, magnetic force F = qv×B.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Component forms: A·B = AₓBₓ + A_yB_y + A_zB_z; the cross product's components come from the 3×3 determinant — î(aybz − azby) − ĵ(axbz − azbx) + k̂(axby − aybx).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area).",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Magnitude check: |a| = √(a² + b² + c²) — needed before any unit vector or cross product; (2,3,6) has magnitude 7 exactly.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dot product is just multiplication of magnitudes",
+          "Dot product is $|\\vec{a}||\\vec{b}|\\cos\\theta$, NOT just $|\\vec{a}||\\vec{b}|$. The cosine factor accounts for direction. If $\\vec{a} \\perp \\vec{b}$, the dot product is 0 even though both are non-zero."
+        ],
+        [
+          "Dot product is commutative only sometimes",
+          "Dot product is ALWAYS commutative — $\\vec{a}\\cdot\\vec{b} = \\vec{b}\\cdot\\vec{a}$. There are no exceptions for non-zero vectors."
+        ],
+        [
+          "A negative dot product means one of the vectors is negative",
+          "A negative dot product means the angle between the vectors is obtuse ($> 90°$). Both vectors can be entirely positive (e.g., 5 N and 10 N at 120° give $-25$)."
+        ],
+        [
+          "The dot product depends on the order",
+          "The dot product is independent of order. $\\vec{A}\\cdot\\vec{B} = \\vec{B}\\cdot\\vec{A}$. Only the cross product has order dependence."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area).",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Magnitude check: |a| = √(a² + b² + c²) — needed before any unit vector or cross product; (2,3,6) has magnitude 7 exactly.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Perpendicularity tests are component arithmetic (a·b = 0) — check this before computing any angle; hidden perpendicularity is a favourite MCQ.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For |a+b| given, recover a·b via |a+b|² = |a|² + |b|² + 2a·b — the reverse-use of the expansion.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A×A equals:",
+          "B",
+          "sin0 = 0."
+        ],
+        [
+          "Q2",
+          "Work is an example of:",
+          "B",
+          "F·d scalar."
+        ],
+        [
+          "Q3",
+          "Which statement about Scalar and vector products is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Triangle, parallelogram and polygon laws of vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Triangle, parallelogram and polygon laws of vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Deep dive: why the parallelogram law is the addition law",
+        "Vectors",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Triangle, parallelogram and polygon laws of vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Triangle, parallelogram and polygon laws of vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws).",
+        "Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ).",
+        "Special cases: θ = 0° → A + B; 90° → √(A² + B²); 180° → |A − B|.",
+        "Triangle law: resultant = third side of head-to-tail triangle",
+        "Parallelogram law: R = √(a² + b² + 2ab cos θ), direction tan α = b sin θ/(a + b cos θ)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and vector products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Scalar and vector products",
+        "Deep dive: the dot product measures alignment",
+        "Vectors",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and vector products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and vector products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dot product A·B = AB cos θ is a scalar: work W = F·d, power P = F·v — it measures how much of one vector lies along the other.",
+        "Cross product A×B = AB sin θ n̂ is a vector perpendicular to both, direction by the right-hand rule: torque τ = r×F, magnetic force F = qv×B.",
+        "Component forms: A·B = AₓBₓ + A_yB_y + A_zB_z; the cross product's components come from the 3×3 determinant — î(aybz − azby) − ĵ(axbz − azbx) + k̂(axby − aybx).",
+        "Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+        "Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area)."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Triangle, parallelogram and polygon laws of vectors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Triangle, parallelogram and polygon laws of vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagonal is asked saves confusion.",
+          "Special angles: θ = 0 → a+b; θ = 90° → √(a²+b²); θ = 180° → |a−b|; θ = 120° with a = b → R = a — the four anchor cases.",
+          "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws).",
+          "Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: why the parallelogram law is the addition law",
+          "Vectors",
+          "The law of parallelogram of vectors states that the diagonal of the parallelogram formed on two vectors represents their resultant in magnitude and direction.",
+          "The polygon law generalises vector addition: consecutive sides represent vectors and the closing side represents their resultant."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Triangle law: resultant = third side of head-to-tail triangle",
+          "Parallelogram law: R = √(a² + b² + 2ab cos θ), direction tan α = b sin θ/(a + b cos θ)",
+          "Polygon law: for many vectors, the closing side of the polygon is the resultant"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Real-world application of Triangle, parallelogram and polygon laws of vectors",
+          "Practical demonstration of Triangle, parallelogram and polygon laws of vectors concepts",
+          "Diagram-based question on Triangle, parallelogram and polygon laws of vectors",
+          "Application in daily life involving Triangle, parallelogram and polygon laws of vectors"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "The parallelogram law gives a different result from the triangle law — They give identical results. The triangle is simply half the parallelogram. The diagonal of the parallelogram is the third side of the triangle.",
+          "The angle in the formula is the interior angle of the parallelogram — The angle $\\theta$ in $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ is the angle between the two vectors when placed tail-to-tail, which equals the interior angle at the common vertex.",
+          "Only forces obey the parallelogram law — All vectors obey it: velocity, displacement, acceleration, electric field, magnetic field, momentum. Any quantity with magnitude and direction that follows vector addition rules obeys this law.",
+          "The resultant is always the longer diagonal — No. The resultant is specifically the diagonal drawn from the common origin point (where the two vectors start). The other diagonal represents $\\vec{P}-\\vec{Q}$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Memorise the four special-angle results — most MCQs use 0°, 90°, 120° or 180°.",
+          "For the direction angle, tan α = (b sin θ)/(a + b cos θ) — quote it rather than deriving.",
+          "Always draw the triangle/parallelogram sketch — the diagram carries method marks.",
+          "Practice previous year questions on Triangle, parallelogram and polygon laws of vectors"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "Q2. Solve problems related to Triangle, parallelogram and polygon laws of vectors.",
+          "Q3. Differentiate between various aspects of Triangle, parallelogram and polygon laws of vectors."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: If |A + B| = |A − B|, then A and B are:",
     "saq": "5-mark SAQ: Triangle, parallelogram and polygon laws of vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Triangle law: resultant = third side of head-to-tail triangle. Write five distinct 1-mark elements.",
@@ -1012,6 +1590,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 44,
+    "hdGraphs": 11,
+    "hdDiagrams": 22,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/vectors/04-law-of-parallelogram-of-vectors.json",
       "content/notes/concepts/class-11/physics/vectors/10-multiplication-of-vectors-scalar-dot-product.json",

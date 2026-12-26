@@ -121,52 +121,59 @@
   ],
   "mindmap": {
     "centralConcept": "Area under a curve",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "The basic result",
-            "points": [
-              "Area between y = f(x), the x-axis, and x = a to x = b is the definite integral of f",
-              "Assumes f(x) is non-negative on the interval",
-              "Unit of area is the product of the axis units"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Area under a curve begins with the ledger/map distinction: the definite integral is signed (net displacement), the geometric area is |f| split at the roots (total ground). Symmetry halves or cancels the signed work, and recognised shapes — triangles, trapezoids, quarter circles — replace anti-derivatives with geometry. Find the roots first, ask whether the region is standard, and state which area the question wants; the two answers differ by exactly twice the dipped region.",
+          "One number, two questions: the ledger (net, signed) and the map (total, geometric) - split at roots to convert.",
+          "Signed area: above the axis positive, below negative - the integral is a net. Geometric area: integral of |f| - split at the roots, integrate piecewise, add magnitudes. Displacement vs distance is the same distinction. Symmetry: even f halves the work, odd f cancels to zero on [-a, a]. Recognise standard shapes first: lines give triangles/trapezoids, sqrt(a^2 - x^2) gives quarter circles (pi a^2/4)."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "When f is negative",
-            "points": [
-              "The integral gives signed area, which may be negative",
-              "For geometric area, integrate the absolute value",
-              "Split the interval at the x-intercepts"
-            ]
-          },
-          {
-            "name": "Area with respect to y",
-            "points": [
-              "Integrate x dy when the curve is easier to express as x = g(y)",
-              "Choose the axis that avoids splitting the region",
-              "The two approaches must give the same area"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Area Under a Curve",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Signed vs Geometric: The Ledger and the Map",
+          "4. Deep Conceptual — Symmetry and Standard Shapes as Shortcuts",
+          "Ask \"is this a triangle or a quarter circle?\" before writing any anti-derivative."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Standard procedure",
-            "points": [
-              "Sketch the region first — most errors are setup errors",
-              "Find intersection points to get the limits",
-              "Decide which curve is upper and integrate upper minus lower"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Geometric area = ∫ₐᵇ|f(x)|dx",
+          "∫₀ᵃ√(a² − x²)dx = πa²/4; ∫₋ₐᵃf = 2∫₀ᵃf (even), 0 (odd)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The dip below*** - a curve crossing the axis mid-interval: the raw integral understates the true area by twice the dipped part - split and add magnitudes."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Reporting the signed integral as the area when the curve dips below the axis.",
+          "Forgetting to split at the roots before integrating.",
+          "Writing $+C$ on an area calculation."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Find the roots in [a, b] first - they are the split points for geometric area.",
+          "State whether the question asks for signed area or geometric area; the answers differ whenever the curve dips."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): Find the area under y = x² from x = 0 to x = 3.** — **Sign check:** x² ≥ 0 on [0, 3] ⟹ signed = geometric, no split needed. **Evaluate:** ∫₀³x²dx = [x³/3]₀³ = **9 square units**. **Shape note:** the region is a parabolic segment — no standard shape, so the integral is the tool. **Deep point:** the sign check precedes the evaluation — on intervals where the curve stays on one side, the ledger and the map agree and one anti-derivative answers both questions.",
+          "**NEB-style (6m): Find the geometric area between y = x² − 4 and the x-axis for 0 ≤ x ≤ 5.** — **Roots in [0, 5]:** x² − 4 = 0 ⟹ x = 2 (and −2, outside). **Sign strips:** f < 0 on [0, 2) (dips below), f > 0 on (2, 5]. **Piece 1:** ∫₀²(4 − x²)dx = [4x − x³/3]₀² = 8 − 8/3 = 16/3. **Piece 2:** ∫₂⁵(x² − 4)dx = [x³/3 − 4x]₂⁵ = (125/3 − 20) − (8/3 − 8) = 65/3 − (−16/3) = 65/3 − 8/3 + 8 = 57/3 + 8 = 19 + 8 = 27. **Geometric area: 16/3 + 27 = 16/3 + 81/3 = 97/3 ≈ 32.33.** **Signed comparison:** ∫₀⁵(x²−4)dx = [x³/3 − 4x]₀⁵ = 125/3 − 20 = 65/3 ≈ 21.67 — smaller by exactly 2·(16/3), the double-counted dip. **Deep point:** the raw integral understates the map by twice the below-axis region — the ledger's debit is counted once as negative and should count once as positive; the difference 2·16/3 is the signature of the skipped split."
         ]
       }
     ]
@@ -330,6 +337,331 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Area under a curve — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Area under a curve  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Area under a curve",
+        "1. Topic Introduction — The Companion Doorway to Area Under a Curve",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Signed vs Geometric: The Ledger and the Map",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Area under a curve — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Area under a curve labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Signed area: above the axis positive, below negative - the integral is a net. Geometric area: integral of |f| - split at the roots, integrate piecewise, add magnitudes. Displacement vs distance is the same distinction. Symmetry: even f halves the work, odd f cancels to zero on [-a, a]. Recognise standard shapes first: lines give triangles/trapezoids, sqrt(a^2 - x^2) gives quarter circles (pi a^2/4).",
+        "Geometric area = ∫ₐᵇ|f(x)|dx",
+        "∫₀ᵃ√(a² − x²)dx = πa²/4; ∫₋ₐᵃf = 2∫₀ᵃf (even), 0 (odd)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Area under a curve\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "One number, two questions: the ledger (net, signed) and the map (total, geometric) - split at roots to convert.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One number, two questions: the ledger (net, signed) and the map (total, geometric) - split at roots to convert."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Signed area: above the axis positive, below negative - the integral is a net. Geometric area: integral of |f| - split at the roots, integrate piecewise, add magnitudes. Displacement vs distance is the same distinction. Symmetry: even f halves the work, odd f cancels to zero on [-a, a]. Recognise standard shapes first: lines give triangles/trapezoids, sqrt(a^2 - x^2) gives quarter circles (pi a^2/4). · One number, two questions: the ledger (net, signed) and the map (total, geometric) - split at roots to convert."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Geometric area = ∫ₐᵇ|f(x)|dx · ∫₀ᵃ√(a² − x²)dx = πa²/4; ∫₋ₐᵃf = 2∫₀ᵃf (even), 0 (odd)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Area Under a Curve → 2. Theorem Mirror → 3. Deep Conceptual — Signed vs Geometric: The Ledger and the Map → 4. Deep Conceptual — Symmetry and Standard Shapes as Shortcuts"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The dip below - a curve crossing the axis mid-interval: the raw integral understates the true area by twice the dipped part - split and add magnitudes. · Find the area under y = x² from 0 to 3. · Find the geometric area between y = x² − 4 and the x-axis on [0, 5]."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State whether the question asks for signed area or geometric area; the answers differ whenever the curve dips. · Find the roots in [a, b] first - they are the split points for geometric area."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: One number, two questions: the ledger (net, signed) and the map (total, geometric) - split at roots to convert.",
+      "Study 1. Topic Introduction — The Companion Doorway to Area Under a Curve",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Signed vs Geometric: The Ledger and the Map",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Area Under a Curve",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Signed vs Geometric: The Ledger and the Map",
+        "4. Deep Conceptual — Symmetry and Standard Shapes as Shortcuts"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "∫…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Fi…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "F…",
+        "Wr…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "Area under a curve begins with the ledger/map distinction: the definite integral is signed (net displacement), the geometric area is |f| split at the roots (total ground). Symmetry halves or cancels the signed work, and recognised shapes — triangles, trapezoids, quarter circles — replace anti-derivatives with geometry. Find the roots first, ask whether the region is standard, and state which area the question wants; the two answers differ by exactly twice the dipped region."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Find the area under y = x² from x = 0 to x = 3.** — **Sign check:** x² ≥ 0 on [0, 3] ⟹ signed = geometric, no split needed. **Evaluate:** ∫₀³x²dx = [x³/3]₀³ = **9 square units**. **Shape note:** the region is a parabolic segment — no standard shape, so the integral is the tool. **Deep point:** the sign check precedes the evaluation — on intervals where the curve stays on one side, the ledger and the map agree and one anti-derivative answers both questions.",
+      "**NEB-style (6m): Find the geometric area between y = x² − 4 and the x-axis for 0 ≤ x ≤ 5.** — **Roots in [0, 5]:** x² − 4 = 0 ⟹ x = 2 (and −2, outside). **Sign strips:** f < 0 on [0, 2) (dips below), f > 0 on (2, 5]. **Piece 1:** ∫₀²(4 − x²)dx = [4x − x³/3]₀² = 8 − 8/3 = 16/3. **Piece 2:** ∫₂⁵(x² − 4)dx = [x³/3 − 4x]₂⁵ = (125/3 − 20) − (8/3 − 8) = 65/3 − (−16/3) = 65/3 − 8/3 + 8 = 57/3 + 8 = 19 + 8 = 27. **Geometric area: 16/3 + 27 = 16/3 + 81/3 = 97/3 ≈ 32.33.** **Signed comparison:** ∫₀⁵(x²−4)dx = [x³/3 − 4x]₀⁵ = 125/3 − 20 = 65/3 ≈ 21.67 — smaller by exactly 2·(16/3), the double-counted dip. **Deep point:** the raw integral understates the map by twice the below-axis region — the ledger's debit is counted once as negative and should count once as positive; the difference 2·16/3 is the signature of the skipped split.",
+      "**NEB-style (5m): Evaluate ∫₋₂²x³dx and ∫₋₂²x²dx, and explain the asymmetry.** — **Odd integrand:** x³ is odd ⟹ ∫₋₂²x³dx = **0** — the credit on [0, 2] exactly cancels the debit on [−2, 0]. **Even integrand:** x² is even ⟹ ∫₋₂²x²dx = 2∫₀²x²dx = 2·(8/3) = **16/3**. **Interpretation:** the odd function's signed ledger nets to zero while its geometric area is 2·∫₀²x³dx = 8 — symmetry statements are about the *signed* integral. **Deep point:** even/odd symmetry is a signed-area theorem: halving for even functions, cancellation for odd ones — and confusing the two readings (0 vs 8 for x³) is exactly the ledger/map distinction in action.",
+      "**NEB-style (6m): Find the area enclosed by y = √(9 − x²) and the x-axis, and verify by geometry.** — **Recognise the shape:** y² = 9 − x² ⟹ x² + y² = 9 — the upper semicircle of radius 3. **Domain:** −3 ≤ x ≤ 3; the integrand is nonnegative throughout ⟹ no split. **Evaluate:** area = ∫₋₃³√(9−x²)dx = 2∫₀³√(9−x²)dx = 2·(π·9/4) = **9π/2** — using the quarter-circle standard twice. **Geometric verification:** semicircle area = πr²/2 = 9π/2 ✓. **Deep point:** the integrand's form √(a² − x²) is the circle's signature — recognising it converts the computation to πa²/4 per quarter; the symmetry halving (even function) and the shape recognition are two shortcuts stacking on one integral.",
+      "***The dip below*** - a curve crossing the axis mid-interval: the raw integral understates the true area by twice the dipped part - split and add magnitudes."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Area under a curve\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Area under a curve — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Signed area: above the axis positive, below negative - the integral is a net. Geometric area: integral of |f| - split at the roots, integrate piecewise, add magnitudes. Displacement vs distance is the same distinction. S…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Geometric area = ∫ₐᵇ|f(x)|dx",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "∫₀ᵃ√(a² − x²)dx = πa²/4; ∫₋ₐᵃf = 2∫₀ᵃf (even), 0 (odd)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One number, two questions: the ledger (net, signed) and the map (total, geometric) - split at roots to convert.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Reporting the signed integral as the area when the curve dips below the axis."
+        ],
+        [
+          "Common error",
+          "Forgetting to split at the roots before integrating."
+        ],
+        [
+          "Common error",
+          "Writing $+C$ on an area calculation."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Geometric area = ∫ₐᵇ|f(x)|dx",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "∫₀ᵃ√(a² − x²)dx = πa²/4; ∫₋ₐᵃf = 2∫₀ᵃf (even), 0 (odd)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Find the roots in [a, b] first - they are the split points for geometric area.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The area between $y=x-2$ and the axis on $[0,4]$ is:",
+          "B",
+          "The curve is below the axis on $[0,2]$, so the area is $-\\int_0^2(x-2)dx=2$ square units; the signed integral alone would be $-2$."
+        ],
+        [
+          "Q2",
+          "An area calculation includes $+C$:",
+          "B",
+          "Area is a definite integral, so the constant of integration cancels and must not appear."
+        ],
+        [
+          "Q3",
+          "$\\int_0^\\infty e^{-x}dx$ is:",
+          "B",
+          "$\\lim_{b\\to\\infty}[-e^{-x}]_0^b=0-(-1)=1$: the function is unbounded but the area converges."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Area under a curve — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Area under a curve  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Area under a curve",
+        "1. Topic Introduction — The Companion Doorway to Area Under a Curve",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Signed vs Geometric: The Ledger and the Map",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Area under a curve — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Area under a curve labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Signed area: above the axis positive, below negative - the integral is a net. Geometric area: integral of |f| - split at the roots, integrate piecewise, add magnitudes. Displacement vs distance is the same distinction. Symmetry: even f halves the work, odd f cancels to zero on [-a, a]. Recognise standard shapes first: lines give triangles/trapezoids, sqrt(a^2 - x^2) gives quarter circles (pi a^2/4).",
+        "Geometric area = ∫ₐᵇ|f(x)|dx",
+        "∫₀ᵃ√(a² − x²)dx = πa²/4; ∫₋ₐᵃf = 2∫₀ᵃf (even), 0 (odd)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

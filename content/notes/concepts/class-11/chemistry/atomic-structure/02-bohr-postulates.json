@@ -372,6 +372,386 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Postulates of Bohr's atomic model and its application — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application  diagram",
+      "schematic": true,
+      "nodes": [
+        "Rutherford's atomic model and its limitations",
+        "Postulates of Bohr's atomic model and its application",
+        "1. Topic Introduction — Quantisation Saves the Atom",
+        "2. Fundamental Concepts",
+        "Deep dive — Bohr's four rules and what each one buys",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Postulates of Bohr's atomic model and its application — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Postulates: stationary non-radiating orbits; mvr = nh/2π; hν = |E₂ − E₁|; Coulomb = centripetal. Results: rₙ = 0.529 n²/Z Å; Eₙ = −13.6 Z²/n² eV. NEB 2022: E₂ = −5.45 × 10⁻¹⁹ J.",
+        "- mvr = nh/2π (quantisation)\n- hν = |E₂ − E₁| (frequency condition)\n- rₙ = 0.529 n²/Z Å; vₙ = 2.18 × 10⁶ Z/n m s⁻¹\n- Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J\n- ν̄ = RZ²(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Rutherford's atomic model and its limitations"
+    ],
+    "leadsTo": [
+      "Spectrum of hydrogen atom",
+      "Defects of Bohr's theory",
+      "Elementary idea of quantum mechanical model: de Broglie's wave equation"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Postulates of Bohr's atomic model and its application\" is a application & impact topic. It builds on: Rutherford's atomic model and its limitations. It prepares the learner for: Spectrum of hydrogen atom; Defects of Bohr's theory.",
+    "coreConcept": "Angular-momentum quantisation — the single postulate that creates discrete energy levels and hence line spectra.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Rutherford's atomic model and its limitations before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Angular-momentum quantisation — the single postulate that creates discrete energy levels and hence line spectra."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Postulates: stationary non-radiating orbits; mvr = nh/2π; hν = |E₂ − E₁|; Coulomb = centripetal. Results: rₙ = 0.529 n²/Z Å; Eₙ = −13.6 Z²/n² eV. NEB 2022: E₂ = −5.45 × 10⁻¹⁹ J. · Angular-momentum quantisation — the single postulate that creates discrete energy levels and hence line spectra."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- mvr = nh/2π (quantisation)\n- hν = |E₂ − E₁| (frequency condition)\n- rₙ = 0.529 n²/Z Å; vₙ = 2.18 × 10⁶ Z/n m s⁻¹\n- Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J\n- ν̄ = RZ²(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Quantisation Saves the Atom → 2. Fundamental Concepts → Deep dive — Bohr's four rules and what each one buys → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: postulates of bohr's atomic model, its application (within Atomic Structure). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Bohr radius 0.529 Å — the ground-state orbit of hydrogen: the ruler of the atomic world. · Why is the total energy of a bound electron negative?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "For hydrogen-like ions multiply by Z² (energy) or divide by Z (radius) — He⁺ questions are the standard variant. · \"r ∝ n²/Z; v ∝ Z/n; E ∝ −Z²/n² — remember which quantity squares what.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Rutherford's atomic model and its limitations",
+      "Read the core definition: Angular-momentum quantisation — the single postulate that creates discrete energy levels and hence line spectra.",
+      "Study 1. Topic Introduction — Quantisation Saves the Atom",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive — Bohr's four rules and what each one buys",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Quantisation Saves the Atom",
+        "2. Fundamental Concepts",
+        "Deep dive — Bohr's four rules and what each one buys",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Bohr's model (1913)** keeps Rutherford's nucleus but quantises the electron: stationary non-radiating orbits exist only where mvr = nh/2π; light is emitted or absorbed only in jumps (hν = |E₂ − E₁|); Coulomb force supplies the centripetal force. The results — rₙ = 0.529 n²/Z Å, vₙ = 2.18 × 10⁶ Z/n m s⁻¹, Eₙ = −13.6 Z²/n² eV — explain atomic stability, reproduce the hydrogen spectrum through ν̄ = RZ²(1/n₁² − 1/n₂²), and give ionisation energies scaling as Z² (H 13.6 eV; He⁺ 54.4 eV). E₂ of hydrogen is −5.45 × 10⁻¹⁹ J (NEB 2022). Unlike Rutherford's any-orbit picture, Bohr's quantised orbits forbid radiation inside them; unlike the later orbital, an orbit is a definite path, not a probability cloud."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**NEB 2022 (3m): Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of hydrogen.** — E₂ = −2.18 × 10⁻¹⁸/(2)² = −2.18 × 10⁻¹⁸/4 = **−5.45 × 10⁻¹⁹ J**. The negative sign shows the electron is bound; the zero of energy is at infinite separation.",
+      "***Bohr radius 0.529 Å*** — the ground-state orbit of hydrogen: the ruler of the atomic world.",
+      "Explain: Postulates: stationary non-radiating orbits; mvr = nh/2π; hν = |E₂ − E₁|; Coulomb = centripetal. Results: rₙ = 0.529 n²/Z Å; Eₙ = −13.6 Z²/n² eV. NEB 2022: E₂ = −5.45 × 10⁻¹⁹ J."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Postulates of Bohr's atomic model and its application\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Postulates of Bohr's atomic model and its application — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Postulates: stationary non-radiating orbits; mvr = nh/2π; hν = |E₂ − E₁|; Coulomb = centripetal. Results: rₙ = 0.529 n²/Z Å; Eₙ = −13.6 Z²/n² eV. NEB 2022: E₂ = −5.45 × 10⁻¹⁹ J.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- mvr = nh/2π (quantisation)\n- hν = |E₂ − E₁| (frequency condition)\n- rₙ = 0.529 n²/Z Å; vₙ = 2.18 × 10⁶ Z/n m s⁻¹\n- Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J\n- ν̄ = RZ²(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Angular-momentum quantisation — the single postulate that creates discrete energy levels and hence line spectra.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Orbit vs orbital",
+          "orbit = Bohr's fixed circular path; orbital = quantum probability region — different models, different words."
+        ],
+        [
+          "Emission vs absorption",
+          "falling jump emits hν; rising jump absorbs hν — the frequency condition covers both."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- mvr = nh/2π (quantisation)\n- hν = |E₂ − E₁| (frequency condition)\n- rₙ = 0.529 n²/Z Å; vₙ = 2.18 × 10⁶ Z/n m s⁻¹\n- Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J\n- ν̄ = RZ²(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"r ∝ n²/Z; v ∝ Z/n; E ∝ −Z²/n² — remember which quantity squares what.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Bohr's model was proposed in:",
+          "C",
+          "1913."
+        ],
+        [
+          "Q2",
+          "Angular momentum quantisation is:",
+          "A",
+          "n = 1, 2, 3…"
+        ],
+        [
+          "Q3",
+          "The Bohr radius of hydrogen is:",
+          "A",
+          "n = 1, Z = 1."
+        ],
+        [
+          "Q4",
+          "Energy of the second orbit of H is:",
+          "C",
+          "−13.6/4."
+        ],
+        [
+          "Q5",
+          "Ionisation energy of He⁺ is:",
+          "C",
+          "Z² scaling: 4 × 13.6."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Postulates of Bohr's atomic model and its application — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application  diagram",
+      "schematic": true,
+      "nodes": [
+        "Rutherford's atomic model and its limitations",
+        "Postulates of Bohr's atomic model and its application",
+        "1. Topic Introduction — Quantisation Saves the Atom",
+        "2. Fundamental Concepts",
+        "Deep dive — Bohr's four rules and what each one buys",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Postulates of Bohr's atomic model and its application — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Postulates of Bohr's atomic model and its application labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Postulates: stationary non-radiating orbits; mvr = nh/2π; hν = |E₂ − E₁|; Coulomb = centripetal. Results: rₙ = 0.529 n²/Z Å; Eₙ = −13.6 Z²/n² eV. NEB 2022: E₂ = −5.45 × 10⁻¹⁹ J.",
+        "- mvr = nh/2π (quantisation)\n- hν = |E₂ − E₁| (frequency condition)\n- rₙ = 0.529 n²/Z Å; vₙ = 2.18 × 10⁶ Z/n m s⁻¹\n- Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J\n- ν̄ = RZ²(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Postulates of Bohr's atomic model and its application",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Bohr's model (1913)** keeps Rutherford's nucleus but quantises the electron: stationary non-radiating orbits exist only where mvr = nh/2π; light is emitted or absorbed only in jumps (hν = |E₂ − E₁|); Coulomb force supplies the centripetal force. The results — rₙ = 0.529 n²/Z Å, vₙ = 2.18 × 10⁶ Z/n m s⁻¹, Eₙ = −13.6 Z²/n² eV — explain atomic stability, reproduce the hydrogen spectrum through ν̄ = RZ²(1/n₁² − 1/n₂²), and give ionisation energies scaling as Z² (H 13.6 eV; He⁺ 54.4 eV). E₂ of hydrogen is −5.45 × 10⁻¹⁹ J (NEB 2022). Unlike Rutherford's any-orbit picture, Bohr's quantised orbits forbid radiation inside them; unlike the later orbital, an orbit is a definite path, not a probability cloud.",
+          "**Angular-momentum quantisation** — the single postulate that creates discrete energy levels and hence line spectra.",
+          "Postulates: stationary non-radiating orbits; mvr = nh/2π; hν = |E₂ − E₁|; Coulomb = centripetal. Results: rₙ = 0.529 n²/Z Å; Eₙ = −13.6 Z²/n² eV. NEB 2022: E₂ = −5.45 × 10⁻¹⁹ J."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Quantisation Saves the Atom",
+          "2. Fundamental Concepts",
+          "Deep dive — Bohr's four rules and what each one buys",
+          "3. Conceptual Relationships",
+          "\"The electron does not radiate energy while it remains in a stationary orbit.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- mvr = nh/2π (quantisation)\n- hν = |E₂ − E₁| (frequency condition)\n- rₙ = 0.529 n²/Z Å; vₙ = 2.18 × 10⁶ Z/n m s⁻¹\n- Eₙ = −13.6 Z²/n² eV = −2.18 × 10⁻¹⁸ Z²/n² J\n- ν̄ = RZ²(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Bohr radius 0.529 Å*** — the ground-state orbit of hydrogen: the ruler of the atomic world."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Orbit vs orbital:** orbit = Bohr's fixed circular path; orbital = quantum probability region — different models, different words.",
+          "**Emission vs absorption:** falling jump emits hν; rising jump absorbs hν — the frequency condition covers both."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"r ∝ n²/Z; v ∝ Z/n; E ∝ −Z²/n² — remember which quantity squares what.\"",
+          "For hydrogen-like ions multiply by Z² (energy) or divide by Z (radius) — He⁺ questions are the standard variant."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2022 (3m): Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of hydrogen.** — E₂ = −2.18 × 10⁻¹⁸/(2)² = −2.18 × 10⁻¹⁸/4 = **−5.45 × 10⁻¹⁹ J**. The negative sign shows the electron is bound; the zero of energy is at infinite separation."
+        ]
+      }
+    ]
+  }
 }

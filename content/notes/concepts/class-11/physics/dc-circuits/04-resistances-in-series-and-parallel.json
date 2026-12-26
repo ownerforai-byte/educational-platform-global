@@ -237,69 +237,58 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Series and parallel combinations of resistors",
+    "centralConcept": "Resistances in series and parallel",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Series",
-            "points": [
-              "Same current through every resistor",
-              "Total voltage divides among them",
-              "R_eq = R1 + R2 + R3"
-            ]
-          },
-          {
-            "name": "Parallel",
-            "points": [
-              "Same voltage across every resistor",
-              "Total current divides among them",
-              "1/R_eq = 1/R1 + 1/R2 + 1/R3"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "**Series** resistors share one current and add: R_s = R₁ + R₂ + ⋯ — larger than the largest. **Parallel** resistors share one voltage and add reciprocals: 1/R_p = Σ1/Rᵢ — smaller than the smallest. NEB 2021's trio (2, 3, 6 Ω across 12 V) collapses to 1 Ω drawing 12 A, verified branch by branch (6 + 4 + 2 A) — 4m. NEB 2024's pair (6 Ω, 3 Ω across 12 V) draws 2 A and 4 A with 6 A total (3m). The **Wheatstone bridge** — four resistors in a diamond — balances when P/Q = R/S and no current flows through the galvanometer (NEB 2024, 3m).",
+          "**The branch-current check validates every parallel answer** — currents must sum to the total.",
+          "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ."
         ]
       },
       {
-        "topic": "Level 2 — Core: consequences",
-        "subtopics": [
-          {
-            "name": "Behaviour of the equivalent resistance",
-            "points": [
-              "Series equivalent is always larger than the largest individual resistance",
-              "Parallel equivalent is always smaller than the smallest individual resistance",
-              "Two equal resistors in parallel give half the value"
-            ]
-          },
-          {
-            "name": "Power and division",
-            "points": [
-              "Series: larger resistance dissipates more power (P = I^2 R)",
-              "Parallel: smaller resistance dissipates more power (P = V^2/R)",
-              "Potential divider: V1 = V x R1/(R1+R2)"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Two Ways to Wire Anything",
+          "2. Fundamental Concepts (NEB 2021, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"In a parallel combination the reciprocal of the equivalent resistance equals the sum of the reciprocals of the individual resistances.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Why houses use parallel",
-            "points": [
-              "Parallel connection gives each appliance the full supply voltage",
-              "Each device can be switched independently",
-              "A failure in one branch does not break the others"
-            ]
-          },
-          {
-            "name": "Symmetry shortcuts",
-            "points": [
-              "A balanced Wheatstone bridge has no current through the galvanometer",
-              "Infinite resistor chains and cube networks reduce by symmetry",
-              "Always redraw before calculating — most errors are drawing errors"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2021*** — 2, 3, 6 Ω parallel: R = 1 Ω, I = 12 A."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Series: same current, shared voltage. Parallel: same voltage, shared current.**",
+          "**Parallel resistance is smaller than the smallest branch** — more paths, easier flow."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Two in parallel: product over sum. Three: reciprocals.\"",
+          "Always show the branch-current check — it earns the verification mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): 4 Ω and 12 Ω in parallel across 24 V. Find R_eq and each branch current.** — R_eq = 3 Ω; I₄ = 6 A, I₁₂ = 2 A, total 8 A."
         ]
       }
     ]
@@ -331,5 +320,317 @@
   "numericals": [
     "Problem: Two resistors 4 Ω and 6 Ω in series across 20 V — find current and each voltage drop.",
     "Problem: Apply Kirchhoff's laws to a two-loop circuit and find the currents."
+  ],
+  "diagrams": [
+    {
+      "title": "Resistances in series and parallel — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resistances in series and parallel DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Current-voltage relations; ohmic and non-ohmic resistance",
+        "Resistances in series and parallel",
+        "1. Topic Introduction — The Two Ways to Wire Anything",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resistances in series and parallel — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resistances in series and parallel labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ.",
+        "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 7,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Electric currents; drift velocity and its relation with current",
+      "Ohm's law; electrical resistance; resistivity; conductivity",
+      "Current-voltage relations; ohmic and non-ohmic resistance"
+    ],
+    "leadsTo": [
+      "Potential divider",
+      "Electromotive force of a source, internal resistance",
+      "Work and power in electrical circuits"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 7,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Resistances in series and parallel\" is a quantitative concept topic. It builds on: Ohm's law; electrical resistance; resistivity; conductivity; Current-voltage relations; ohmic and non-ohmic resistance. It prepares the learner for: Potential divider; Electromotive force of a source, internal resistance. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The branch-current check validates every parallel answer — currents must sum to the total.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ohm's law; electrical resistance; resistivity; conductivity and Current-voltage relations; ohmic and non-ohmic resistance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The branch-current check validates every parallel answer — currents must sum to the total."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ. · The branch-current check validates every parallel answer — currents must sum to the total."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Two Ways to Wire Anything → 2. Fundamental Concepts (NEB 2021, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2021 — 2, 3, 6 Ω parallel: R = 1 Ω, I = 12 A. · Why do all lights in a house not dim when one switches on?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Always show the branch-current check — it earns the verification mark. · \"Two in parallel: product over sum. Three: reciprocals.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Current-voltage relations; ohmic and non-ohmic resistance",
+      "Read the core definition: The branch-current check validates every parallel answer — currents must sum to the total.",
+      "Study 1. Topic Introduction — The Two Ways to Wire Anything",
+      "Study 2. Fundamental Concepts (NEB 2021, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Two Ways to Wire Anything",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Series** resistors share one current and add: R_s = R₁ + R₂ + ⋯ — larger than the largest. **Parallel** resistors share one voltage and add reciprocals: 1/R_p = Σ1/Rᵢ — smaller than the smallest. NEB 2021's trio (2, 3, 6 Ω across 12 V) collapses to 1 Ω drawing 12 A, verified branch by branch (6 + 4 + 2 A) — 4m. NEB 2024's pair (6 Ω, 3 Ω across 12 V) draws 2 A and 4 A with 6 A total (3m). The **Wheatstone bridge** — four resistors in a diamond — balances when P/Q = R/S and no current flows through the galvanometer (NEB 2024, 3m)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): 4 Ω and 12 Ω in parallel across 24 V. Find R_eq and each branch current.** — R_eq = 3 Ω; I₄ = 6 A, I₁₂ = 2 A, total 8 A.",
+      "***NEB 2021*** — 2, 3, 6 Ω parallel: R = 1 Ω, I = 12 A.",
+      "Explain: Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resistances in series and parallel\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resistances in series and parallel — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The branch-current check validates every parallel answer — currents must sum to the total.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Series",
+          "same current, shared voltage. Parallel — same voltage, shared current."
+        ],
+        [
+          "Parallel resistance is smaller than the smallest branch",
+          "more paths, easier flow."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Two in parallel: product over sum. Three: reciprocals.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In a series circuit, the quantity that stays the same is:",
+          "B",
+          "Single path."
+        ],
+        [
+          "Q2",
+          "Kirchhoff's junction rule expresses conservation of:",
+          "B",
+          "No charge accumulation."
+        ],
+        [
+          "Q3",
+          "Which statement about Resistances in series and parallel is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resistances in series and parallel — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resistances in series and parallel DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Current-voltage relations; ohmic and non-ohmic resistance",
+        "Resistances in series and parallel",
+        "1. Topic Introduction — The Two Ways to Wire Anything",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resistances in series and parallel — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resistances in series and parallel labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ.",
+        "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

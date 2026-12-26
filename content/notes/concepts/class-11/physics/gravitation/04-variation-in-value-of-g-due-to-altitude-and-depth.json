@@ -259,61 +259,61 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "How g changes with height and depth",
+    "centralConcept": "Variation in value of 'g' due to altitude and depth",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "At the surface",
-            "points": [
-              "g = GM/R^2, about 9.8 m/s^2 on Earth",
-              "R is the Earth's radius, about 6400 km",
-              "g is maximum at the surface, not at the centre"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Surface gravity $g_0 = GM/R^2$ is not constant. At height $h$, $g_h = GM/(R+h)^2 \\approx g_0(1 - 2h/R)$ — a quadratic-then-linear decrease. At depth $d$, the shell theorem leaves only the inner sphere pulling, giving $g_d = g_0(1 - d/R)$ — exactly linear, zero at the centre. The ratio method solves planet problems instantly: a planet with 8× Earth's mass and 2× its radius has $g_p = (8/4) \\times 9.8 = 19.6$ m/s² (NEB 2021). Astronauts float not because gravity is absent at 400 km (it is ~8.7 m/s²) but because they and their spacecraft fall together.",
+          "**Shell theorem drives the depth result:** outer shells cancel, so only the inner sphere's mass counts.",
+          "$g_h = g_0(1+h/R)^{-2} \\approx g_0(1-2h/R)$; $g_d = g_0(1-d/R)$; g = 0 at the centre."
         ]
       },
       {
-        "topic": "Level 2 — Core: the two formulas",
-        "subtopics": [
-          {
-            "name": "Altitude",
-            "points": [
-              "g_h = g (1 - 2h/R) for h much smaller than R",
-              "Exact form: g_h = GM/(R+h)^2",
-              "g decreases with height, falling to zero at infinity"
-            ]
-          },
-          {
-            "name": "Depth",
-            "points": [
-              "g_d = g (1 - d/R) for depth d",
-              "g decreases linearly with depth inside a uniform Earth",
-              "At the centre g = 0 because the mass pulls equally in all directions"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — A Weight That Depends on Where",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The value of g decreases with altitude quadratically and with depth linearly, vanishing at the centre.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: comparisons and traps",
-        "subtopics": [
-          {
-            "name": "Altitude versus depth",
-            "points": [
-              "For the same small distance, the decrease with depth is twice the decrease with altitude",
-              "Reason: at depth only the inner sphere attracts; at altitude the whole mass attracts from farther away",
-              "g falls off as 1/r^2 outside but linearly inside"
-            ]
-          },
-          {
-            "name": "Other variations",
-            "points": [
-              "g is less at the equator than the poles because of rotation and equatorial bulge",
-              "g decreases slightly with latitude-independent factors such as local rock density",
-              "Rotation contributes a centrifugal term that reduces apparent g at the equator"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- g_h = GM/(R+h)² ≈ g₀(1 − 2h/R)\n- g_d = g₀(1 − d/R)\n- Planet: g = GM/R²",
+          "Uniform Density Assumption: The depth formula $g_d = g(1-d/R)$ assumes Earth has uniform density. Real Earth has varying density, so actual variation is more complex.",
+          "Small Altitude Approximation: $g_h \\approx g(1-2h/R)$ is valid only for $h \\ll R$. For large heights, use full inverse-square formula.",
+          "Latitude Effect: Rotation effect on g depends on latitude — zero at poles, maximum at equator."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2021*** — planet 8M, 2R: g_p = (8/4)g = 19.6 m/s²."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Altitude vs depth:** both decrease g, but altitude does so quadratically (≈ 2h/R) while depth is exactly linear (d/R).",
+          "**Weightlessness ≠ zero gravity:** in orbit g is still ~90% of surface value; free fall removes apparent weight."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Planet scaling: g_p/g = (M_p/M)(R/R_p)².\"",
+          "Master the ratio method — the 2021 question is pure ratio, no G needed."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): At what height above Earth's surface does g become half its surface value?** — GM/(R+h)² = GM/2R² → (R+h)² = 2R² → h = R(√2−1) = 6400×0.414 = 2650 km."
         ]
       }
     ]
@@ -395,6 +395,349 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Variation in value of 'g' due to altitude and depth — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Variation in value of 'g' due to altitude and depth Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitational potential; gravitational potential energy",
+        "Variation in value of 'g' due to altitude and depth",
+        "1. Topic Introduction — A Weight That Depends on Where",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Variation in value of 'g' due to altitude and depth — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Variation in value of 'g' due to altitude and depth labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$g_h = g_0(1+h/R)^{-2} \\approx g_0(1-2h/R)$; $g_d = g_0(1-d/R)$; g = 0 at the centre.",
+        "- g_h = GM/(R+h)² ≈ g₀(1 − 2h/R)\n- g_d = g₀(1 − d/R)\n- Planet: g = GM/R²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 3,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of gravitation",
+      "Gravitational field strength",
+      "Gravitational potential; gravitational potential energy"
+    ],
+    "leadsTo": [
+      "Centre of mass and centre of gravity",
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 3,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Variation in value of 'g' due to altitude and depth\" is a quantitative concept topic. It builds on: Gravitational field strength; Gravitational potential; gravitational potential energy. It prepares the learner for: Centre of mass and centre of gravity; Motion of a satellite: orbital velocity and time period of the satellite. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Shell theorem drives the depth result: outer shells cancel, so only the inner sphere's mass counts.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gravitational field strength and Gravitational potential; gravitational potential energy before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Shell theorem drives the depth result: outer shells cancel, so only the inner sphere's mass counts."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$g_h = g_0(1+h/R)^{-2} \\approx g_0(1-2h/R)$; $g_d = g_0(1-d/R)$; g = 0 at the centre. · Shell theorem drives the depth result: outer shells cancel, so only the inner sphere's mass counts."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- g_h = GM/(R+h)² ≈ g₀(1 − 2h/R)\n- g_d = g₀(1 − d/R)\n- Planet: g = GM/R² · Uniform Density Assumption: The depth formula $g_d = g(1-d/R)$ assumes Earth has uniform density. Real Earth has varying density, so actual variation is more complex. · Small Altitude Approximation: $g_h \\approx g(1-2h/R)$ is valid only for $h \\ll R$. For large heights, use full inverse-square formula. · Latitude Effect: Rotation effect on g depends on latitude — zero at poles, maximum at equator."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — A Weight That Depends on Where → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Uniform Density Assumption: The depth formula $g_d = g(1-d/R)$ assumes Earth has uniform density. Real Earth has varying density, so actual variation is more complex. · Small Altitude Approximation: $g_h \\approx g(1-2h/R)$ is valid only for $h \\ll R$. For large heights, use full inverse-square formula. · Latitude Effect: Rotation effect on g depends on latitude — zero at poles, maximum at equator."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2021 — planet 8M, 2R: g_p = (8/4)g = 19.6 m/s². · Where is g larger: 3.2 km up or 3.2 km down?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Master the ratio method — the 2021 question is pure ratio, no G needed. · \"Planet scaling: g_p/g = (M_p/M)(R/R_p)².\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gravitational potential; gravitational potential energy",
+      "Read the core definition: Shell theorem drives the depth result: outer shells cancel, so only the inner sphere's mass counts.",
+      "Study 1. Topic Introduction — A Weight That Depends on Where",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — A Weight That Depends on Where",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "U…",
+        "Sm…",
+        "Lat…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "S…",
+        "La…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Surface gravity $g_0 = GM/R^2$ is not constant. At height $h$, $g_h = GM/(R+h)^2 \\approx g_0(1 - 2h/R)$ — a quadratic-then-linear decrease. At depth $d$, the shell theorem leaves only the inner sphere pulling, giving $g_d = g_0(1 - d/R)$ — exactly linear, zero at the centre. The ratio method solves planet problems instantly: a planet with 8× Earth's mass and 2× its radius has $g_p = (8/4) \\times 9.8 = 19.6$ m/s² (NEB 2021). Astronauts float not because gravity is absent at 400 km (it is ~8.7 m/s²) but because they and their spacecraft fall together."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): At what height above Earth's surface does g become half its surface value?** — GM/(R+h)² = GM/2R² → (R+h)² = 2R² → h = R(√2−1) = 6400×0.414 = 2650 km.",
+      "***NEB 2021*** — planet 8M, 2R: g_p = (8/4)g = 19.6 m/s².",
+      "Explain: $g_h = g_0(1+h/R)^{-2} \\approx g_0(1-2h/R)$; $g_d = g_0(1-d/R)$; g = 0 at the centre."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Variation in value of 'g' due to altitude and depth\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Variation in value of 'g' due to altitude and depth — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$g_h = g_0(1+h/R)^{-2} \\approx g_0(1-2h/R)$; $g_d = g_0(1-d/R)$; g = 0 at the centre.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- g_h = GM/(R+h)² ≈ g₀(1 − 2h/R)\n- g_d = g₀(1 − d/R)\n- Planet: g = GM/R²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Shell theorem drives the depth result: outer shells cancel, so only the inner sphere's mass counts.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Altitude vs depth",
+          "both decrease g, but altitude does so quadratically (≈ 2h/R) while depth is exactly linear (d/R)."
+        ],
+        [
+          "Weightlessness ≠ zero gravity",
+          "in orbit g is still ~90% of surface value; free fall removes apparent weight."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- g_h = GM/(R+h)² ≈ g₀(1 − 2h/R)\n- g_d = g₀(1 − d/R)\n- Planet: g = GM/R²",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Uniform Density Assumption: The depth formula $g_d = g(1-d/R)$ assumes Earth has uniform density. Real Earth has varying density, so actual variation is more complex.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Small Altitude Approximation: $g_h \\approx g(1-2h/R)$ is valid only for $h \\ll R$. For large heights, use full inverse-square formula.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Latitude Effect: Rotation effect on g depends on latitude — zero at poles, maximum at equator.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Planet scaling: g_p/g = (M_p/M)(R/R_p)².\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Acceleration due to gravity at height h (h << R) is approximately:",
+          "B",
+          "$g_h = g(R/(R+h))^2 \\approx g(1 - 2h/R)$ using binomial expansion."
+        ],
+        [
+          "Q2",
+          "Acceleration due to gravity at depth d below surface:",
+          "B",
+          "Assuming uniform density, $g_d = g(1 - d/R)$ — decreases linearly with depth."
+        ],
+        [
+          "Q3",
+          "At Earth's center, acceleration due to gravity is:",
+          "B",
+          "At center, mass is symmetrically distributed — net gravitational pull is zero."
+        ],
+        [
+          "Q4",
+          "For equal small height h and depth d, the decrease in g is:",
+          "C",
+          "Height: Δg ≈ -2gh/R; Depth: Δg = -gd/R. Height decrease is twice depth decrease."
+        ],
+        [
+          "Q5",
+          "g is maximum at:",
+          "B",
+          "Poles: closer to Earth's center (oblateness) + no centrifugal effect from rotation."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Variation in value of 'g' due to altitude and depth — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Variation in value of 'g' due to altitude and depth Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitational potential; gravitational potential energy",
+        "Variation in value of 'g' due to altitude and depth",
+        "1. Topic Introduction — A Weight That Depends on Where",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Variation in value of 'g' due to altitude and depth — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Variation in value of 'g' due to altitude and depth labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$g_h = g_0(1+h/R)^{-2} \\approx g_0(1-2h/R)$; $g_d = g_0(1-d/R)$; g = 0 at the centre.",
+        "- g_h = GM/(R+h)² ≈ g₀(1 − 2h/R)\n- g_d = g₀(1 − d/R)\n- Planet: g = GM/R²"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

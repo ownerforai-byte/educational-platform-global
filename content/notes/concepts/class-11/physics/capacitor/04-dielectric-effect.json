@@ -181,5 +181,441 @@
   "numericals": [
     "Problem: Two capacitors 2 μF and 3 μF in series across 10 V — find charge and voltage on each.",
     "Problem: Find the energy stored in a 4 μF capacitor charged to 100 V."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Effect of a dielectric: polarization and displacement — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Effect of a dielectric: polarization and displacement  diagram",
+      "schematic": true,
+      "nodes": [
+        "Energy of charged capacitor",
+        "Effect of a dielectric: polarization and displacement",
+        "Deep dive: polarization fights the field, capacitance wins",
+        "Capacitors",
+        "Diagram: Effect of a dielectric polarization and displacement - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Effect of a dielectric: polarization and displacement — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Effect of a dielectric: polarization and displacement labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dielectrics lack free electrons; applied electric fields induce dipole alignment and bound surface charge ±σ_p.",
+        "Induced bound surface charge creates an opposing internal field E_p, reducing the net field to E = E₀/κ.",
+        "Polarization vector P has units of C/m² and equals induced bound surface charge density σ_p.",
+        "Electric polarization: $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$",
+        "Electric displacement: $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\kappa \\varepsilon_0 \\vec{E}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "capacitor",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Parallel plate capacitor",
+      "Combination of capacitors",
+      "Energy of charged capacitor"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Effect of a dielectric: polarization and displacement\" is a application & impact topic. It builds on: Combination of capacitors; Energy of charged capacitor. It completes the unit's conceptual chain.",
+    "coreConcept": "Molecular distinction between polar and non-polar dielectrics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Combination of capacitors and Energy of charged capacitor before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Molecular distinction between polar and non-polar dielectrics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dielectrics lack free electrons; applied electric fields induce dipole alignment and bound surface charge ±σ_p. · Induced bound surface charge creates an opposing internal field E_p, reducing the net field to E = E₀/κ. · Polarization vector P has units of C/m² and equals induced bound surface charge density σ_p. · Displacement vector D depends solely on free charges on the conducting plates (D = σ_free)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Electric polarization: $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$ · Electric displacement: $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\kappa \\varepsilon_0 \\vec{E}$ · Susceptibility relation: $\\kappa = 1 + \\chi_e$ · Reduced field in dielectric: $E = E_0 - E_p = \\frac{E_0}{\\kappa}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: polarization fights the field, capacitance wins → Capacitors → Diagram: Effect of a dielectric polarization and displacement - figure 3 → Diagram: Effect of a dielectric polarization and displacement - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Electrolytic capacitors: Use microscopic aluminum oxide dielectric films (κ ≈ 9) of nanometer thickness to achieve ultra-high capacitance (thousands of μF) in miniature form. · Microwave oven: Microwaves oscillate electric fields at 2.45 GHz; water molecules in food rapidly rotate to align their permanent dipoles, generating frictional thermal heat throughout food. · Piezoelectric crystals: Dielectric materials like quartz and lead zirconate titanate (PZT) polarize when subjected to mechanical pressure, converting stress into electrical voltage for ultrasound and spark igniters."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Questions on the distinction between polar and non-polar dielectrics and the derivation of $\\kappa = 1 + \\chi_e$ are standard 3 to 4-mark questions in NEB Class 11 Physics exams. · Bound charge trick: $\\sigma_p = \\sigma(1 - 1/\\kappa)$; for large $\\kappa$, $\\sigma_p \\approx \\sigma$. · Relative permittivity identity: $\\kappa = 1 + \\chi_e$."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Energy of charged capacitor",
+      "Read the core definition: Molecular distinction between polar and non-polar dielectrics.",
+      "Study Deep dive: polarization fights the field, capacitance wins",
+      "Study Capacitors",
+      "Study Diagram: Effect of a dielectric polarization and displacement - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "M…",
+        "Me…"
+      ],
+      "mechanism": [
+        "Deep dive: polarization fights the field, capacitance wins",
+        "Capacitors",
+        "Diagram: Effect of a dielectric polarization and displacement - figure 3",
+        "Diagram: Effect of a dielectric polarization and displacement - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "E…",
+        "Su…",
+        "Red…",
+        "Indu…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "M…",
+        "Pi…",
+        "A p…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Co…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "B…",
+        "Re…",
+        "Ele…"
+      ]
+    },
+    "summary": "Dielectrics are insulators classified into non-polar (zero permanent dipole moment) and polar (permanent dipole moment). An applied field induces dipole alignment, generating bound surface charge density σ_p and an opposing field E_p, diminishing the net field to E = E₀/κ. The polarization vector P = χ_e ε₀ E equals σ_p, while electric displacement D = ε₀E + P = κε₀E accounts strictly for free plate charges, leading to the fundamental constitutive relation κ = 1 + χ_e."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Q1. Differentiate between polar and non-polar dielectrics with two examples of each.",
+      "Q2. Define electric polarization vector P and electric displacement vector D. Write their SI units and dimensional formulas.",
+      "Q3. Derive the relation between dielectric constant κ and electric susceptibility χ_e, showing that κ = 1 + χ_e.",
+      "Q4. A parallel plate capacitor is charged and isolated. Explain what happens to the electric field, potential difference, and capacitance when a dielectric slab fills the plate gap.",
+      "Electrolytic capacitors: Use microscopic aluminum oxide dielectric films (κ ≈ 9) of nanometer thickness to achieve ultra-high capacitance (thousands of μF) in miniature form."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Effect of a dielectric: polarization and displacement\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Effect of a dielectric: polarization and displacement — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dielectrics lack free electrons; applied electric fields induce dipole alignment and bound surface charge ±σ_p.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Induced bound surface charge creates an opposing internal field E_p, reducing the net field to E = E₀/κ.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Polarization vector P has units of C/m² and equals induced bound surface charge density σ_p.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Displacement vector D depends solely on free charges on the conducting plates (D = σ_free).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Electric polarization: $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Electric displacement: $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\kappa \\varepsilon_0 \\vec{E}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking polarization field cancels external field completely",
+          "Unlike an ideal conductor where mobile charges move until E_inside = 0 (so κ → ∞), dielectric bound charges are anchored to molecules, so E_p < E_0 and the net field inside is non-zero — E = E_0 / κ > 0."
+        ],
+        [
+          "Confusing free charge with bound charge",
+          "Free charge resides on the metal capacitor plates (Q_free = σ A), whereas bound charge resides on the dielectric surfaces (Q_p = σ_p A = P A). Bound charges cannot move freely off the dielectric."
+        ],
+        [
+          "Conflating electric susceptibility χ_e with dielectric constant κ",
+          "χ_e measures ease of polarization, whereas κ = 1 + χ_e measures total relative permittivity. In vacuum, χ_e = 0 while κ = 1."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Electric polarization: $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Electric displacement: $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\kappa \\varepsilon_0 \\vec{E}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Susceptibility relation: $\\kappa = 1 + \\chi_e$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Bound charge trick: $\\sigma_p = \\sigma(1 - 1/\\kappa)$; for large $\\kappa$, $\\sigma_p \\approx \\sigma$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Relative permittivity identity: $\\kappa = 1 + \\chi_e$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Electric displacement in uniform plate capacitor: $D = \\sigma_{free} = Q/A$, completely unaffected by dielectric insertion.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which of the following is an example of a polar dielectric?",
+          "B",
+          "Water (H₂O) possesses an asymmetric bent molecular geometry with a permanent electric dipole moment, making it a polar dielectric."
+        ],
+        [
+          "Q2",
+          "The relation between dielectric constant κ and electric susceptibility χ_e is:",
+          "B",
+          "From D = ε₀E + P and substituting D = κε₀E and P = χ_e ε₀E, dividing by ε₀E gives κ = 1 + χ_e."
+        ],
+        [
+          "Q3",
+          "The SI unit of the electric polarization vector P is:",
+          "B",
+          "Polarization P is dipole moment per volume: (C·m) / m³ = C/m², identical to surface charge density."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Effect of a dielectric: polarization and displacement — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Effect of a dielectric: polarization and displacement  diagram",
+      "schematic": true,
+      "nodes": [
+        "Energy of charged capacitor",
+        "Effect of a dielectric: polarization and displacement",
+        "Deep dive: polarization fights the field, capacitance wins",
+        "Capacitors",
+        "Diagram: Effect of a dielectric polarization and displacement - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Effect of a dielectric: polarization and displacement — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Effect of a dielectric: polarization and displacement labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dielectrics lack free electrons; applied electric fields induce dipole alignment and bound surface charge ±σ_p.",
+        "Induced bound surface charge creates an opposing internal field E_p, reducing the net field to E = E₀/κ.",
+        "Polarization vector P has units of C/m² and equals induced bound surface charge density σ_p.",
+        "Electric polarization: $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$",
+        "Electric displacement: $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\kappa \\varepsilon_0 \\vec{E}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Effect of a dielectric: polarization and displacement",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dielectrics are insulators classified into non-polar (zero permanent dipole moment) and polar (permanent dipole moment). An applied field induces dipole alignment, generating bound surface charge density σ_p and an opposing field E_p, diminishing the net field to E = E₀/κ. The polarization vector P = χ_e ε₀ E equals σ_p, while electric displacement D = ε₀E + P = κε₀E accounts strictly for free plate charges, leading to the fundamental constitutive relation κ = 1 + χ_e.",
+          "Molecular distinction between polar and non-polar dielectrics.",
+          "Mechanism of polarization and origin of bound surface charges ±σ_p.",
+          "Definitions and physical significance of field vectors E, P, and D.",
+          "Dielectrics lack free electrons; applied electric fields induce dipole alignment and bound surface charge ±σ_p.",
+          "Induced bound surface charge creates an opposing internal field E_p, reducing the net field to E = E₀/κ."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: polarization fights the field, capacitance wins",
+          "Capacitors",
+          "Diagram: Effect of a dielectric polarization and displacement - figure 3",
+          "Diagram: Effect of a dielectric polarization and displacement - figure 4",
+          "Statement 1: In a dielectric placed in an electric field, induced bound charges appear on opposite faces, producing an internal electric field that opposes the applied field.",
+          "Statement 2: The electric polarization vector P is defined as the induced electric dipole moment per unit volume of the dielectric."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Electric polarization: $\\vec{P} = \\chi_e \\varepsilon_0 \\vec{E}$",
+          "Electric displacement: $\\vec{D} = \\varepsilon_0 \\vec{E} + \\vec{P} = \\kappa \\varepsilon_0 \\vec{E}$",
+          "Susceptibility relation: $\\kappa = 1 + \\chi_e$",
+          "Reduced field in dielectric: $E = E_0 - E_p = \\frac{E_0}{\\kappa}$",
+          "Induced bound surface charge density: $\\sigma_p = P = \\sigma_{free}\\left(1 - \\frac{1}{\\kappa}\\right)$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Electrolytic capacitors: Use microscopic aluminum oxide dielectric films (κ ≈ 9) of nanometer thickness to achieve ultra-high capacitance (thousands of μF) in miniature form.",
+          "Microwave oven: Microwaves oscillate electric fields at 2.45 GHz; water molecules in food rapidly rotate to align their permanent dipoles, generating frictional thermal heat throughout food.",
+          "Piezoelectric crystals: Dielectric materials like quartz and lead zirconate titanate (PZT) polarize when subjected to mechanical pressure, converting stress into electrical voltage for ultrasound and spark igniters."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking polarization field cancels external field completely: Unlike an ideal conductor where mobile charges move until E_inside = 0 (so κ → ∞), dielectric bound charges are anchored to molecules, so E_p < E_0 and the net field inside is non-zero: E = E_0 / κ > 0.",
+          "Confusing free charge with bound charge: Free charge resides on the metal capacitor plates (Q_free = σ A), whereas bound charge resides on the dielectric surfaces (Q_p = σ_p A = P A). Bound charges cannot move freely off the dielectric.",
+          "Conflating electric susceptibility χ_e with dielectric constant κ: χ_e measures ease of polarization, whereas κ = 1 + χ_e measures total relative permittivity. In vacuum, χ_e = 0 while κ = 1."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Bound charge trick: $\\sigma_p = \\sigma(1 - 1/\\kappa)$; for large $\\kappa$, $\\sigma_p \\approx \\sigma$.",
+          "Relative permittivity identity: $\\kappa = 1 + \\chi_e$.",
+          "Electric displacement in uniform plate capacitor: $D = \\sigma_{free} = Q/A$, completely unaffected by dielectric insertion.",
+          "Questions on the distinction between polar and non-polar dielectrics and the derivation of $\\kappa = 1 + \\chi_e$ are standard 3 to 4-mark questions in NEB Class 11 Physics exams."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q1. Differentiate between polar and non-polar dielectrics with two examples of each.",
+          "Q2. Define electric polarization vector P and electric displacement vector D. Write their SI units and dimensional formulas."
+        ]
+      }
+    ]
+  }
 }

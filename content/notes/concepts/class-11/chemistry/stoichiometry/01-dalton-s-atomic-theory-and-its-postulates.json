@@ -184,5 +184,432 @@
   "importantStatements": [
     "Dalton's atomic theory holds that elements consist of identical indivisible atoms which combine in fixed whole-number ratios.",
     "Discoveries of subatomic particles and isotopes modified but did not destroy the atomic hypothesis."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Dalton's atomic theory and its postulates — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dalton's atomic theory and its postulates Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Stoichiometry",
+        "Dalton's atomic theory and its postulates",
+        "Dalton's atomic theory and its postulates",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dalton's atomic theory and its postulates — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dalton's atomic theory and its postulates labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's postulates in modern form: elements are made of atoms; atoms of one element are identical in mass; compounds form from atoms in fixed whole-number ratios; atoms are rearranged, never created or destroyed, in reactions.",
+        "Postulate 3 is the law of definite proportions operationalised: water is always H:O = 2:1 by atoms (11.1 % : 88.9 % by mass) from any source — a testable claim Dalton made falsifiable.",
+        "Postulate 4 is the law of conservation of mass: 2 g H₂ + 16 g O₂ → 18 g H₂O, balances close to milligrams — the postulate that still anchors every stoichiometry problem.",
+        "$$\\text{Law of definite proportions: }\\ \\%\\text{element}=\\frac{\\text{mass of element in compound}}{\\text{molar mass of compound}}\\times100$$",
+        "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\ \\text{chemical mass is not strictly conserved in nuclear change}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 105,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Laws of stoichiometry",
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 105,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Dalton's atomic theory and its postulates\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Laws of stoichiometry; Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Dalton's postulates as explanations: indivisible atoms → conservation of mass; identical atoms → definite proportions; whole-number unions → multiple proportions — each law is a postulate in disguise. Example: CO and CO₂ (carbon to oxygen 1:2 by ratio for fixed carbon) are multiple proportions made visible.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Stoichiometry."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Dalton's postulates as explanations: indivisible atoms → conservation of mass; identical atoms → definite proportions; whole-number unions → multiple proportions — each law is a postulate in disguise. Example: CO and CO₂ (carbon to oxygen 1:2 by ratio for fixed carbon) are multiple proportions made visible."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dalton's postulates in modern form: elements are made of atoms; atoms of one element are identical in mass; compounds form from atoms in fixed whole-number ratios; atoms are rearranged, never created or destroyed, in reactions. · Postulate 3 is the law of definite proportions operationalised: water is always H:O = 2:1 by atoms (11.1 % : 88.9 % by mass) from any source — a testable claim Dalton made falsifiable. · Postulate 4 is the law of conservation of mass: 2 g H₂ + 16 g O₂ → 18 g H₂O, balances close to milligrams — the postulate that still anchors every stoichiometry problem. · Two postulates died: atoms ARE divisible (electrons, protons, neutrons) and identical atoms are NOT all identical (isotopes, e.g. Cl-35 and Cl-37) — a theory surviving by amendment, which is how science works."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\text{Law of definite proportions: }\\ \\%\\text{element}=\\frac{\\text{mass of element in compound}}{\\text{molar mass of compound}}\\times100$$ · $$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\ \\text{chemical mass is not strictly conserved in nuclear change}$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Dalton's atomic theory and its postulates → 2. Fundamental Conceptual Understanding → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: Dalton's atomic theory, its six postulates, laws of chemical combination it explains, successes and limitations (within Stoichiometry). · Out of scope: detailed atomic structure (electron/proton/neutron structure), quantum theory, chemical bonding — these belong to later units. · State the limit/condition where a rule stops being valid before applying it (e.g. conservation of mass holds only for chemical reactions, not nuclear)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Carbon forms CO and CO₂. Show that these data obey the law of multiple proportions. Solution: In CO, 12 g C combines with 16 g O; in CO₂, 12 g C combines with 32 g O. For fixed carbon, oxygen masses are 16:32 = 1:2, a simple whole-number ratio. · Problem: Why does the mass of a sealed tube containing AgNO₃ and NaCl solutions remain constant after mixing and precipitation? Solution: The reacting atoms are only rearranged into AgCl and NaNO₃, so the total mass is unchanged — a direct verification of the law of conservation of mass. · State the six postulates of Dalton's atomic theory in order."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Postulate list + one limitation each — the two-part answer format. · Answer 'state the postulates' with five numbered lines; answer 'evaluate' with a postulate-status table — different question shapes need different formats. · Attach one law to one postulate when evaluating: the mapping is the analytical content examiners seek."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Stoichiometry",
+      "Read the core definition: Dalton's postulates as explanations: indivisible atoms → conservation of mass; identical atoms → definite proportions; whole-number unions →…",
+      "Study Dalton's atomic theory and its postulates",
+      "Study 2. Fundamental Conceptual Understanding",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Dalton's atomic theory and its postulates",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "St…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ N…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "St…",
+        "Whi…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "At…"
+      ]
+    },
+    "summary": "Dalton's atomic theory and its postulates (Stoichiometry, Chemistry, class-11) covers the six postulates of Dalton's atomic theory, the laws of chemical combination they explain (conservation of mass, definite proportions, multiple proportions), successes, and limitations (subatomic particles, isotopes, isobars, nuclear transmutation, mass–energy equivalence). Core idea — matter is atomic and reactions only rearrange atoms — remains valid."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q. State any two postulates of Dalton's atomic theory and give one limitation of each. (2 marks)",
+      "Q. Which law of chemical combination is directly explained by Dalton's theory? (1 mark) — Law of multiple proportions.",
+      "**Problem:** Carbon forms CO and CO₂. Show that these data obey the law of multiple proportions. **Solution:** In CO, 12 g C combines with 16 g O; in CO₂, 12 g C combines with 32 g O. For fixed carbon, oxygen masses are 16:32 = 1:2, a simple whole-number ratio.",
+      "**Problem:** Why does the mass of a sealed tube containing AgNO₃ and NaCl solutions remain constant after mixing and precipitation? **Solution:** The reacting atoms are only rearranged into AgCl and NaNO₃, so the total mass is unchanged — a direct verification of the law of conservation of mass.",
+      "Explain: Dalton's postulates in modern form: elements are made of atoms; atoms of one element are identical in mass; compounds form from atoms in fixed whole-number ratios; atoms are rearranged, never created or destroyed, in reactions."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dalton's atomic theory and its postulates\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dalton's atomic theory and its postulates — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dalton's postulates in modern form: elements are made of atoms; atoms of one element are identical in mass; compounds form from atoms in fixed whole-number ratios; atoms are rearranged, never created or destroyed, in rea…",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Postulate 3 is the law of definite proportions operationalised: water is always H:O = 2:1 by atoms (11.1 % : 88.9 % by mass) from any source — a testable claim Dalton made falsifiable.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Postulate 4 is the law of conservation of mass: 2 g H₂ + 16 g O₂ → 18 g H₂O, balances close to milligrams — the postulate that still anchors every stoichiometry problem.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Two postulates died: atoms ARE divisible (electrons, protons, neutrons) and identical atoms are NOT all identical (isotopes, e.g. Cl-35 and Cl-37) — a theory surviving by amendment, which is how science works.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Law of definite proportions: }\\ \\%\\text{element}=\\frac{\\text{mass of element in compound}}{\\text{molar mass of compound}}\\times100$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\ \\text{chemical mass is not strictly conserved in nuclear change}$$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Dalton's atomic theory is completely wrong today. ✅ Its core",
+          "matter is atomic and reactions only rearrange atoms — is fully valid; only its absolute claims about indivisibility, identical masses and non-convertibility have been modified."
+        ],
+        [
+          "Common error",
+          "❌ Atoms of the same element always have the same mass. ✅ Isotopes such as ³⁵Cl and ³⁷Cl differ in mass while remaining chemically similar."
+        ],
+        [
+          "❌ Dalton explained the law of gaseous volumes. ✅ That was Gay-Lussac (1809); Avogadro's hypothesis was needed to interpret it",
+          "Dalton's theory alone could not accommodate it."
+        ],
+        [
+          "❌ Nuclear reactions obey Dalton's postulates. ✅ They violate them",
+          "atoms are split, elements change and mass is converted into energy."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\text{Law of definite proportions: }\\ \\%\\text{element}=\\frac{\\text{mass of element in compound}}{\\text{molar mass of compound}}\\times100$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\ \\text{chemical mass is not strictly conserved in nuclear change}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Answer 'state the postulates' with five numbered lines; answer 'evaluate' with a postulate-status table — different question shapes need different formats.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Attach one law to one postulate when evaluating: the mapping is the analytical content examiners seek.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Dalton's theory could NOT explain:",
+          "C",
+          "Bonding and atomic structure came later; Dalton treated atoms as solid indivisible spheres."
+        ],
+        [
+          "Q2",
+          "Which postulate of Dalton was later modified?",
+          "A",
+          "Isotopes of the same element differ in mass."
+        ],
+        [
+          "Q3",
+          "Dalton's law of multiple proportions is explained by:",
+          "B",
+          "CO and CO₂ combine C with O in ratio 2 : 1 — whole numbers."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dalton's atomic theory and its postulates — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dalton's atomic theory and its postulates Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Stoichiometry",
+        "Dalton's atomic theory and its postulates",
+        "Dalton's atomic theory and its postulates",
+        "2. Fundamental Conceptual Understanding",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dalton's atomic theory and its postulates — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dalton's atomic theory and its postulates labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's postulates in modern form: elements are made of atoms; atoms of one element are identical in mass; compounds form from atoms in fixed whole-number ratios; atoms are rearranged, never created or destroyed, in reactions.",
+        "Postulate 3 is the law of definite proportions operationalised: water is always H:O = 2:1 by atoms (11.1 % : 88.9 % by mass) from any source — a testable claim Dalton made falsifiable.",
+        "Postulate 4 is the law of conservation of mass: 2 g H₂ + 16 g O₂ → 18 g H₂O, balances close to milligrams — the postulate that still anchors every stoichiometry problem.",
+        "$$\\text{Law of definite proportions: }\\ \\%\\text{element}=\\frac{\\text{mass of element in compound}}{\\text{molar mass of compound}}\\times100$$",
+        "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\ \\text{chemical mass is not strictly conserved in nuclear change}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Dalton's atomic theory and its postulates",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dalton's atomic theory and its postulates (Stoichiometry, Chemistry, class-11) covers the six postulates of Dalton's atomic theory, the laws of chemical combination they explain (conservation of mass, definite proportions, multiple proportions), successes, and limitations (subatomic particles, isotopes, isobars, nuclear transmutation, mass–energy equivalence). Core idea — matter is atomic and reactions only rearrange atoms — remains valid.",
+          "Dalton's postulates as explanations: indivisible atoms → conservation of mass; identical atoms → definite proportions; whole-number unions → multiple proportions — each law is a postulate in disguise. Example: CO and CO₂ (carbon to oxygen 1:2 by ratio for fixed carbon) are multiple proportions made visible.",
+          "The theory's fixes: subatomic particles broke indivisibility, isotopes broke identity, but combination-by-atoms survived — modern chemistry is Dalton minus two postulates.",
+          "Dalton's postulates in modern form: elements are made of atoms; atoms of one element are identical in mass; compounds form from atoms in fixed whole-number ratios; atoms are rearranged, never created or destroyed, in reactions.",
+          "Postulate 3 is the law of definite proportions operationalised: water is always H:O = 2:1 by atoms (11.1 % : 88.9 % by mass) from any source — a testable claim Dalton made falsifiable."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Dalton's atomic theory and its postulates",
+          "2. Fundamental Conceptual Understanding",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "Dalton's atomic theory holds that elements consist of identical indivisible atoms which combine in fixed whole-number ratios.",
+          "Discoveries of subatomic particles and isotopes modified but did not destroy the atomic hypothesis."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\text{Law of definite proportions: }\\ \\%\\text{element}=\\frac{\\text{mass of element in compound}}{\\text{molar mass of compound}}\\times100$$",
+          "$$\\text{Mass defect (nuclear): }\\ \\Delta m=\\frac{E}{c^{2}}\\ \\Rightarrow\\ \\text{chemical mass is not strictly conserved in nuclear change}$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Carbon forms CO and CO₂. Show that these data obey the law of multiple proportions. **Solution:** In CO, 12 g C combines with 16 g O; in CO₂, 12 g C combines with 32 g O. For fixed carbon, oxygen masses are 16:32 = 1:2, a simple whole-number ratio.",
+          "**Problem:** Why does the mass of a sealed tube containing AgNO₃ and NaCl solutions remain constant after mixing and precipitation? **Solution:** The reacting atoms are only rearranged into AgCl and NaNO₃, so the total mass is unchanged — a direct verification of the law of conservation of mass."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Dalton's atomic theory is completely wrong today. ✅ Its core — matter is atomic and reactions only rearrange atoms — is fully valid; only its absolute claims about indivisibility, identical masses and non-convertibility have been modified.",
+          "❌ Atoms of the same element always have the same mass. ✅ Isotopes such as ³⁵Cl and ³⁷Cl differ in mass while remaining chemically similar.",
+          "❌ Dalton explained the law of gaseous volumes. ✅ That was Gay-Lussac (1809); Avogadro's hypothesis was needed to interpret it — Dalton's theory alone could not accommodate it.",
+          "❌ Nuclear reactions obey Dalton's postulates. ✅ They violate them: atoms are split, elements change and mass is converted into energy."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Answer 'state the postulates' with five numbered lines; answer 'evaluate' with a postulate-status table — different question shapes need different formats.",
+          "Attach one law to one postulate when evaluating: the mapping is the analytical content examiners seek.",
+          "Postulate list + one limitation each — the two-part answer format."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q. State any two postulates of Dalton's atomic theory and give one limitation of each. (2 marks)",
+          "Q. Which law of chemical combination is directly explained by Dalton's theory? (1 mark) — Law of multiple proportions."
+        ]
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "heat-and-temperature",
@@ -102,6 +102,7 @@
   ],
   "summary": [
     "Thermal equilibrium occurs when two bodies in contact have no net heat flow — they share the same temperature. The Zeroth Law states that if A is in thermal equilibrium with B, and B with C, then A is in equilibrium with C. This transitive property justifies temperature as a measurable state variable and validates thermometer use.",
+    "Thermal equilibrium is a state in which two or more systems have the same temperature and there is no net heat flow between them.",
     "The zeroth law makes temperature comparison possible: systems in equilibrium with the same thermometer are in equilibrium with each other."
   ],
   "specificConditions": [
@@ -772,6 +773,618 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Heat and Temperature), \"Meaning of thermal equilibrium and Zeroth law of thermodynamics\" is a law & principle topic. It builds on: Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow. It prepares the learner for: Thermal equilibrium as a working principle of a mercury thermometer. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Thermal contact and heat transfer — bodies in contact exchange energy until temperatures equalise; the exchange direction is set solely by the temperature difference. Example: a thermometer in tea exchanges heat until it reads tea's temperature — the reading IS the equilibrium temperature.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Thermal contact and heat transfer — bodies in contact exchange energy until temperatures equalise; the exchange direction is set solely by the temperature difference. Example: a thermometer in tea exchanges heat until it reads tea's temperature — the reading IS the equilibrium temperature."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Thermal equilibrium = no net heat flow = same temperature. · Zeroth Law provides transitivity: A~B and B~C implies A~C. · Temperature is a measurable state variable defined by Zeroth Law. · Thermometers work because of the Zeroth Law."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Condition for thermal equilibrium: $T_A = T_B$ · Zeroth Law (transitivity): $T_A = T_B$ and $T_B = T_C \\Rightarrow T_A = T_C$ · Empirical temperature scales: Linear interpolation between fixed points, e.g., $t = \\frac{X - X_{ice}}{X_{steam} - X_{ice}} \\times 100°C$ · Diathermal Wall Required: Systems must be able to exchange heat to reach equilibrium. Adiabatic isolation prevents equilibrium establishment."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Meaning of thermal equilibrium and Zeroth law of thermodynamics → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Diathermal Wall Required: Systems must be able to exchange heat to reach equilibrium. Adiabatic isolation prevents equilibrium establishment. · Time to Reach Equilibrium: Equilibrium is not instantaneous. Poor conductors take longer. The Zeroth Law applies only AFTER equilibrium is achieved. · Macroscopic Scale: Temperature and equilibrium are statistical concepts valid for large ensembles of particles. They lose meaning for single molecules."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Hot coffee (80°C) in room (25°C): Heat flows from coffee to air until both reach ~25°C. At that point, thermal equilibrium is reached. · Clinical thermometer under tongue: Body (37°C) heats mercury until equilibrium. Reading stabilizes when T_mercury = T_body. · Three blocks A, B, C: A touches B until equilibrium (T_A=T_B). B touches C until equilibrium (T_B=T_C). Then A and C brought together — no heat flows, confirming T_A=T_C."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Define thermal equilibrium precisely: no net heat flow between systems in thermal contact. · State Zeroth Law verbatim and explain its role in defining temperature. · Explain why thermometers give reliable readings using Zeroth Law reasoning."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+      "Read the core definition: Thermal contact and heat transfer — bodies in contact exchange energy until temperatures equalise; the exchange direction is set solely by t…",
+      "Study Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Di…"
+      ],
+      "mechanism": [
+        "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "Z…",
+        "Em…",
+        "Dia…",
+        "Time…",
+        "Macro…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "T…",
+        "Ma…",
+        "No…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Th…",
+        "Ice…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Be…",
+        "Ass…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Ex…",
+        "Dis…"
+      ]
+    },
+    "summary": "Thermal equilibrium occurs when two bodies in contact have no net heat flow — they share the same temperature. The Zeroth Law states that if A is in thermal equilibrium with B, and B with C, then A is in equilibrium with C. This transitive property justifies temperature as a measurable state variable and validates thermometer use."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Heat and Temperature",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 115,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "heat-and-temperature",
+    "syllabusIndex": 115,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow"
+    ],
+    "leadsTo": [
+      "Thermal equilibrium as a working principle of a mercury thermometer"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q1. Define thermal equilibrium. What condition must be satisfied?",
+      "Q2. State the Zeroth Law of Thermodynamics and explain its significance.",
+      "Q3. How does the Zeroth Law justify the use of thermometers?",
+      "Q4. Distinguish between thermal equilibrium and steady-state heat flow.",
+      "Q5. Why was the Zeroth Law formulated after the First and Second Laws?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Meaning of thermal equilibrium and Zeroth law of thermodynamics\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Thermal equilibrium = no net heat flow = same temperature.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Zeroth Law provides transitivity: A~B and B~C implies A~C.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Temperature is a measurable state variable defined by Zeroth Law.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Thermometers work because of the Zeroth Law.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Condition for thermal equilibrium: $T_A = T_B$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Zeroth Law (transitivity): $T_A = T_B$ and $T_B = T_C \\Rightarrow T_A = T_C$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking equal temperature means equal heat content",
+          "Temperature measures average kinetic energy per degree of freedom, not total energy."
+        ],
+        [
+          "Confusing equilibrium with no heat transfer ever",
+          "Equilibrium means no NET flow; microscopic exchanges continue constantly."
+        ],
+        [
+          "Believing Zeroth Law is trivial",
+          "Without it, temperature would lack mathematical foundation and thermometers would be unjustified."
+        ],
+        [
+          "Assuming equilibrium happens instantly",
+          "Real systems require finite time depending on conductivity and heat capacity."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Condition for thermal equilibrium: $T_A = T_B$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Zeroth Law (transitivity): $T_A = T_B$ and $T_B = T_C \\Rightarrow T_A = T_C$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Empirical temperature scales: Linear interpolation between fixed points, e.g., $t = \\frac{X - X_{ice}}{X_{steam} - X_{ice}} \\times 100°C$",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Diathermal Wall Required: Systems must be able to exchange heat to reach equilibrium. Adiabatic isolation prevents equilibrium establishment.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Time to Reach Equilibrium: Equilibrium is not instantaneous. Poor conductors take longer. The Zeroth Law applies only AFTER equilibrium is achieved.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Macroscopic Scale: Temperature and equilibrium are statistical concepts valid for large ensembles of particles. They lose meaning for single molecules.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Two bodies are in thermal equilibrium when:",
+          "B",
+          "Thermal equilibrium is defined by absence of net heat flow, which implies equal temperature."
+        ],
+        [
+          "Q2",
+          "The Zeroth Law of Thermodynamics leads to the definition of:",
+          "C",
+          "Zeroth Law's transitivity allows temperature to be defined as a measurable state variable."
+        ],
+        [
+          "Q3",
+          "If body A is in thermal equilibrium with B, and B with C, then:",
+          "B",
+          "This is the direct statement of the Zeroth Law — transitivity of thermal equilibrium."
+        ],
+        [
+          "Q4",
+          "A thermometer works based on:",
+          "C",
+          "Thermometer reaches equilibrium with system; Zeroth Law guarantees consistency across measurements."
+        ],
+        [
+          "Q5",
+          "Which is TRUE about thermal equilibrium?",
+          "C",
+          "Thermal equilibrium ⇔ same temperature. It requires diathermal contact and finite time."
+        ]
+      ]
+    },
+    {
+      "title": "Thermal Equilibrium and Zeroth Law of Thermodynamics — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Thermal equilibrium is a state in which two or more systems have the same temperature and there is no net heat flow between them.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The Zeroth Law of Thermodynamics states that if two systems are each in thermal equilibrium with a third system, they are in thermal equilibrium with each other.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "The Zeroth Law establishes temperature as a fundamental property that determines thermal equilibrium.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Thermal contact is required for heat transfer between systems.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Thermal equilibrium condition: T_A = T_B = T_C",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Zeroth Law of Thermodynamics: If T_A = T_C and T_B = T_C, then T_A = T_B",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Distinguish between thermal equilibrium and the absence of heat flow. Thermal equilibrium implies equal temperatures and no net heat flow, but individual molecules may still be transferring energy."
+        ],
+        [
+          "Common error",
+          "Understand the significance of the Zeroth Law in defining temperature and establishing thermal equilibrium."
+        ],
+        [
+          "Common error",
+          "Apply the Zeroth Law correctly to determine if two systems are in thermal equilibrium."
+        ],
+        [
+          "Common error",
+          "Distinguish between diathermic and adiabatic walls and their roles in heat transfer."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Thermal equilibrium condition: T_A = T_B = T_C",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Zeroth Law of Thermodynamics: If T_A = T_C and T_B = T_C, then T_A = T_B",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Heat transfer: Q = m c ΔT (for temperature changes)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Thermal Equilibrium: Two systems are in thermal equilibrium if there is no net heat flow between them when they are in thermal contact. This implies that their temperatures are equal.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Zeroth Law of Thermodynamics: If system A is in thermal equilibrium with system C, and system B is in thermal equilibrium with system C, then system A is in thermal equilibrium with system B. This establishes temperature…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Thermal Contact: For heat transfer to occur between two systems, they must be in thermal contact. This means they must be able to exchange heat energy.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Heat flows spontaneously from:",
+          "B",
+          "Second-law direction."
+        ],
+        [
+          "Q2",
+          "Temperature measures:",
+          "B",
+          "Per-particle agitation."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    },
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    },
+    {
+      "title": "Equilibrium / rate progression",
+      "type": "curve-graph",
+      "xAxis": "Time or concentration",
+      "yAxis": "Rate or concentration of product",
+      "relation": "Forward and reverse rates become equal at dynamic equilibrium",
+      "shapeDescription": "Rising product curve meeting falling reactant curve at a plateau",
+      "examUse": "Explain effect of pressure, temperature and catalyst",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Meaning of thermal equilibrium and Zeroth law of thermodynamics Heat and Temperature diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+        "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+        "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Meaning of thermal equilibrium and Zeroth law of thermodynamics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Meaning of thermal equilibrium and Zeroth law of thermodynamics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Thermal equilibrium = no net heat flow = same temperature.",
+        "Zeroth Law provides transitivity: A~B and B~C implies A~C.",
+        "Temperature is a measurable state variable defined by Zeroth Law.",
+        "Condition for thermal equilibrium: $T_A = T_B$",
+        "Zeroth Law (transitivity): $T_A = T_B$ and $T_B = T_C \\Rightarrow T_A = T_C$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Thermal Equilibrium and Zeroth Law of Thermodynamics — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Thermal Equilibrium and Zeroth Law of Thermodynamics Heat and Temperature diagram",
+      "schematic": true,
+      "nodes": [
+        "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+        "Thermal Equilibrium and Zeroth Law of Thermodynamics",
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Thermal equilibrium and zeroth law - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Thermal Equilibrium and Zeroth Law of Thermodynamics — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Thermal Equilibrium and Zeroth Law of Thermodynamics labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Thermal equilibrium is a state in which two or more systems have the same temperature and there is no net heat flow between them.",
+        "The Zeroth Law of Thermodynamics states that if two systems are each in thermal equilibrium with a third system, they are in thermal equilibrium with each other.",
+        "The Zeroth Law establishes temperature as a fundamental property that determines thermal equilibrium.",
+        "Thermal equilibrium condition: T_A = T_B = T_C",
+        "Zeroth Law of Thermodynamics: If T_A = T_C and T_B = T_C, then T_A = T_B"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Thermal equilibrium occurs when two bodies in contact have no net heat flow — they share the same temperature. The Zeroth Law states that if A is in thermal equilibrium with B, and B with C, then A is in equilibrium with C. This transitive property justifies temperature as a measurable state variable and validates thermometer use.",
+          "Thermal contact and heat transfer — bodies in contact exchange energy until temperatures equalise; the exchange direction is set solely by the temperature difference. Example: a thermometer in tea exchanges heat until it reads tea's temperature — the reading IS the equilibrium temperature.",
+          "Diathermic and adiabatic walls — diathermic walls pass heat (the tea warms through the cup wall), adiabatic walls block it (the vacuum flask's double wall). Example: the flask's vacuum layer is an engineered adiabatic wall: no conduction, no convection, only radiation remains.",
+          "Zeroth law of thermodynamics — if A is in equilibrium with C and B is in equilibrium with C, then A and B are in equilibrium with each other: temperature is a well-defined transitive property. Example: the thermometer (C) agrees with the tea (A) and with the milk (B), so tea and milk share a temperature — the entire practice of thermometry rests on this law.",
+          "Thermal equilibrium = no net heat flow = same temperature.",
+          "Zeroth Law provides transitivity: A~B and B~C implies A~C."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Statement 1: Two systems in thermal equilibrium have identical temperatures.",
+          "Statement 2: The Zeroth Law establishes temperature as a valid physical quantity."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Condition for thermal equilibrium: $T_A = T_B$",
+          "Zeroth Law (transitivity): $T_A = T_B$ and $T_B = T_C \\Rightarrow T_A = T_C$",
+          "Empirical temperature scales: Linear interpolation between fixed points, e.g., $t = \\frac{X - X_{ice}}{X_{steam} - X_{ice}} \\times 100°C$",
+          "Diathermal Wall Required: Systems must be able to exchange heat to reach equilibrium. Adiabatic isolation prevents equilibrium establishment.",
+          "Time to Reach Equilibrium: Equilibrium is not instantaneous. Poor conductors take longer. The Zeroth Law applies only AFTER equilibrium is achieved.",
+          "Macroscopic Scale: Temperature and equilibrium are statistical concepts valid for large ensembles of particles. They lose meaning for single molecules."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Hot coffee (80°C) in room (25°C): Heat flows from coffee to air until both reach ~25°C. At that point, thermal equilibrium is reached.",
+          "Clinical thermometer under tongue: Body (37°C) heats mercury until equilibrium. Reading stabilizes when T_mercury = T_body.",
+          "Three blocks A, B, C: A touches B until equilibrium (T_A=T_B). B touches C until equilibrium (T_B=T_C). Then A and C brought together — no heat flows, confirming T_A=T_C.",
+          "Ice-water mixture at 0°C: Ice and water coexist in thermal equilibrium. Adding heat melts ice without raising temperature until all ice melts."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking equal temperature means equal heat content: Temperature measures average kinetic energy per degree of freedom, not total energy.",
+          "Confusing equilibrium with no heat transfer ever: Equilibrium means no NET flow; microscopic exchanges continue constantly.",
+          "Believing Zeroth Law is trivial: Without it, temperature would lack mathematical foundation and thermometers would be unjustified.",
+          "Assuming equilibrium happens instantly: Real systems require finite time depending on conductivity and heat capacity."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Zeroth Law → Transitivity → Temperature definition → Thermometer validity.",
+          "Same T = equilibrium; different T = heat flows hot→cold.",
+          "Thermometer is the middle system (B) linking unknown (A) to scale (C).",
+          "Define thermal equilibrium precisely: no net heat flow between systems in thermal contact.",
+          "State Zeroth Law verbatim and explain its role in defining temperature."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define thermal equilibrium. What condition must be satisfied?",
+          "Q2. State the Zeroth Law of Thermodynamics and explain its significance."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Two bodies are in thermal equilibrium when:",
     "saq": "5-mark SAQ: Thermal equilibrium occurs when two bodies in contact have no net heat flow — they share the same temperature. The Zeroth Law states that if A is in thermal equilibrium with B, and B with C, then A is in equilibrium with C. This transitive property justifies temperature as a measurable state variable and validates thermometer use. Use Condition for thermal equilibrium: $T_A = T_B$. Write five distinct 1-mark elements.",
@@ -789,6 +1402,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/heat-and-temperature/02-meaning-of-thermal-equilibrium-and-zeroth-law-of-thermodynamics.json",
       "content/notes/concepts/class-11/physics/heat-and-temperature/02-thermal-equilibrium-and-zeroth-law-of-thermodynamics.json",

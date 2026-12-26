@@ -270,5 +270,398 @@
   "numericals": [
     "Problem: Two resistors 4 Ω and 6 Ω in series across 20 V — find current and each voltage drop.",
     "Problem: Apply Kirchhoff's laws to a two-loop circuit and find the currents."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Potential Divider — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential Divider DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Resistances in series and parallel",
+        "Potential Divider",
+        "1. Topic Introduction — Tapping a Fraction of a Voltage",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential Divider — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential Divider labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+        "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 10,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ohm's law; electrical resistance; resistivity; conductivity",
+      "Current-voltage relations; ohmic and non-ohmic resistance",
+      "Resistances in series and parallel"
+    ],
+    "leadsTo": [
+      "Electromotive force of a source, internal resistance",
+      "Work and power in electrical circuits"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 90,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 10,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Potential Divider\" is a quantitative concept topic. It builds on: Current-voltage relations; ohmic and non-ohmic resistance; Resistances in series and parallel. It prepares the learner for: Electromotive force of a source, internal resistance; Work and power in electrical circuits. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "A divider taps a fraction; a potentiometer taps any fraction continuously.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Current-voltage relations; ohmic and non-ohmic resistance and Resistances in series and parallel before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "A divider taps a fraction; a potentiometer taps any fraction continuously."
+      },
+      {
+        "stage": "Key principles",
+        "content": "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length. · A divider taps a fraction; a potentiometer taps any fraction continuously."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform · No-Load Assumption: The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of the lower branch. · Loading Effect Formalism: When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1 + R_2'}$. · Design Trade-off: To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance voltage stability against power efficiency."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Tapping a Fraction of a Voltage → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "No-Load Assumption: The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of the lower branch. · Loading Effect Formalism: When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1 + R_2'}$. · Design Trade-off: To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance voltage stability against power efficiency."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Volume knob — a slider sweeping the divider fraction 0→1. · Why does a divider's output sag when a load is connected?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Mention 'null deflection' and 'no current drawn' — the reason for accuracy. · \"E₁/E₂ = l₁/l₂ — lengths replace emfs.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Resistances in series and parallel",
+      "Read the core definition: A divider taps a fraction; a potentiometer taps any fraction continuously.",
+      "Study 1. Topic Introduction — Tapping a Fraction of a Voltage",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Tapping a Fraction of a Voltage",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**D…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A **potential divider** — two series resistors across a source — delivers an output fraction of the input: $V_{out} = V\\frac{R_2}{R_1+R_2}$; a potentiometer makes the fraction continuously adjustable (volume controls, dimmers). As an instrument, the **potentiometer** exploits a uniform wire's constant drop per unit length: balancing each cell against the wire at null deflection compares emfs by lengths, $E_1/E_2 = l_1/l_2$ (NEB 2024, 3m) — accurate because at null the cell supplies no current, so no internal-resistance drop corrupts the reading. Dividers also translate sensor resistance into voltage, the front door of every measurement chain."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (2m): 10 V across 3 kΩ and 2 kΩ in series. Find the voltage across the 2 kΩ.** — V = 10 × 2/5 = 4 V.",
+      "***Volume knob*** — a slider sweeping the divider fraction 0→1.",
+      "Explain: V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Potential Divider\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Potential Divider — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A divider taps a fraction; a potentiometer taps any fraction continuously.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "V_out sits across R₂",
+          "the fraction uses the output resistor in the numerator."
+        ],
+        [
+          "The potentiometer's null method reads the true emf",
+          "no current, no internal drop."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "No-Load Assumption: The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Loading Effect Formalism: When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Design Trade-off: To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance vol…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"E₁/E₂ = l₁/l₂ — lengths replace emfs.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In a series circuit, the quantity that stays the same is:",
+          "B",
+          "Single path."
+        ],
+        [
+          "Q2",
+          "Kirchhoff's junction rule expresses conservation of:",
+          "B",
+          "No charge accumulation."
+        ],
+        [
+          "Q3",
+          "Which statement about Potential Divider is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Potential Divider — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential Divider DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Resistances in series and parallel",
+        "Potential Divider",
+        "1. Topic Introduction — Tapping a Fraction of a Voltage",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential Divider — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential Divider labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+        "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Potential Divider",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A **potential divider** — two series resistors across a source — delivers an output fraction of the input: $V_{out} = V\\frac{R_2}{R_1+R_2}$; a potentiometer makes the fraction continuously adjustable (volume controls, dimmers). As an instrument, the **potentiometer** exploits a uniform wire's constant drop per unit length: balancing each cell against the wire at null deflection compares emfs by lengths, $E_1/E_2 = l_1/l_2$ (NEB 2024, 3m) — accurate because at null the cell supplies no current, so no internal-resistance drop corrupts the reading. Dividers also translate sensor resistance into voltage, the front door of every measurement chain.",
+          "**A divider taps a fraction; a potentiometer taps any fraction continuously.**",
+          "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Tapping a Fraction of a Voltage",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"For a uniform potentiometer wire carrying steady current, the potential drop per unit length is constant.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+          "**No-Load Assumption:** The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of the lower branch.",
+          "**Loading Effect Formalism:** When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1 + R_2'}$.",
+          "**Design Trade-off:** To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance voltage stability against power efficiency."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Volume knob*** — a slider sweeping the divider fraction 0→1."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**V_out sits across R₂** — the fraction uses the *output* resistor in the numerator.",
+          "**The potentiometer's null method** reads the true emf — no current, no internal drop."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"E₁/E₂ = l₁/l₂ — lengths replace emfs.\"",
+          "Mention 'null deflection' and 'no current drawn' — the reason for accuracy."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (2m): 10 V across 3 kΩ and 2 kΩ in series. Find the voltage across the 2 kΩ.** — V = 10 × 2/5 = 4 V."
+        ]
+      }
+    ]
+  }
 }

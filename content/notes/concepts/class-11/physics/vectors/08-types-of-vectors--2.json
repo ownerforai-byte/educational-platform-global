@@ -195,5 +195,444 @@
   "numericals": [
     "Problem: Two forces 3 N and 4 N act at 90°. Find the resultant magnitude and direction.",
     "Problem: Find R for A = 5 N, B = 12 N at θ = 60°."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Types of Vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Types of Vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Types of Vectors",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Types of Vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Types of Vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+        "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+        "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N.",
+        "Unit vector: â = A/|A| — a 5 N force along 3î + 4ĵ direction is F = 5(0.6î + 0.8ĵ) = 3î + 4ĵ N; dividing by the magnitude costs nothing physical and buys pure direction.",
+        "Equal vectors: same magnitude and direction."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Types of Vectors\" is a classification & comparison topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Zero vector — magnitude zero, arbitrary direction: adding it changes nothing. Example: two 5 N forces at 180° sum to the zero vector; the object's acceleration is zero even though forces act.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Zero vector — magnitude zero, arbitrary direction: adding it changes nothing. Example: two 5 N forces at 180° sum to the zero vector; the object's acceleration is zero even though forces act."
+      },
+      {
+        "stage": "Key principles",
+        "content": "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction. · Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m. · Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N. · Zero vector — magnitude zero, arbitrary direction: adding it changes nothing. Example: two 5 N forces at 180° sum to the zero vector; the object's acceleration is zero even though forces act."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Unit vector: â = A/|A| — a 5 N force along 3î + 4ĵ direction is F = 5(0.6î + 0.8ĵ) = 3î + 4ĵ N; dividing by the magnitude costs nothing physical and buys pure direction. · Equal vectors: same magnitude and direction."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons) → Diagram: Types of vectors - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "A zero vector has magnitude zero and no direction. It is the resultant of two equal and opposite vectors. Adding it to a vector leaves that vector unchanged. · A unit vector has magnitude 1 and points in a chosen direction. If A is a non-zero vector, the unit vector along it is Â = A / |A|. The symbols î, ĵ and k̂ are unit vectors along the coordinate axes. · A = 3î + 4ĵ. Find the unit vector along A."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Types of Vectors."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Zero vector — magnitude zero, arbitrary direction: adding it changes nothing. Example: two 5 N forces at 180° sum to the zero vector; the ob…",
+      "Study Vectors",
+      "Study Diagrams",
+      "Study Diagram: Vector addition (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "Z…",
+        "Un…"
+      ],
+      "mechanism": [
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "Diagram: Types of vectors - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "E…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "A…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "E…",
+        "Th…",
+        "î h…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Ho…",
+        "Wha…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Div…"
+      ]
+    },
+    "summary": "Types of Vectors covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "Q1. Define Types of Vectors.",
+      "Q3. Problem on Types of Vectors.",
+      "How is a unit vector formed?",
+      "What makes two vectors equal?",
+      "How does a position vector differ from a displacement?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Types of Vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Types of Vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Unit vector: â = A/|A| — a 5 N force along 3î + 4ĵ direction is F = 5(0.6î + 0.8ĵ) = 3î + 4ĵ N; dividing by the magnitude costs nothing physical and buys pure direction.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Equal vectors: same magnitude and direction.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Zero vector — magnitude zero, arbitrary direction: adding it changes nothing. Example: two 5 N forces at 180° sum to the zero vector; the object's acceleration is zero even though forces act.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A unit vector is not the number 1. It has a direction."
+        ],
+        [
+          "Common error",
+          "Equal vectors need not share a point of application."
+        ],
+        [
+          "Common error",
+          "The zero vector is not a unit vector."
+        ],
+        [
+          "Common error",
+          "î has magnitude 1. A component such as 3î has magnitude 3."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Unit vector: â = A/|A| — a 5 N force along 3î + 4ĵ direction is F = 5(0.6î + 0.8ĵ) = 3î + 4ĵ N; dividing by the magnitude costs nothing physical and buys pure direction.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Equal vectors: same magnitude and direction.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Types of Vectors.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Divide by the magnitude to get the unit vector.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Negative vector: reverse the arrow.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A unit vector along A is",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Equal vectors must have",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "î is",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The negative of a vector",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Types of Vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Types of Vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Types of Vectors",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Types of Vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Types of Vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+        "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+        "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N.",
+        "Unit vector: â = A/|A| — a 5 N force along 3î + 4ĵ direction is F = 5(0.6î + 0.8ĵ) = 3î + 4ĵ N; dividing by the magnitude costs nothing physical and buys pure direction.",
+        "Equal vectors: same magnitude and direction."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Types of Vectors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Types of Vectors covers essential principles and applications.",
+          "Zero vector — magnitude zero, arbitrary direction: adding it changes nothing. Example: two 5 N forces at 180° sum to the zero vector; the object's acceleration is zero even though forces act.",
+          "Unit vector — magnitude 1, pure direction: â = A/|A|; î, ĵ, k̂ mark the axes. Example: writing F = 10(0.6î + 0.8ĵ) N separates 'how much' (10) from 'which way' (0.6, 0.8) — components and direction in one line.",
+          "Equal and negative vectors — equal vectors share magnitude AND direction (parallel, same sense); the negative vector reverses the sense only. Example: the reaction to a 10 N downward push is 10 N upward — equal magnitude, negative vector.",
+          "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+          "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "Diagram: Types of vectors - figure 3",
+          "A zero vector has magnitude zero and no direction. It is the resultant of two equal and opposite vectors. Adding it to a vector leaves that vector unchanged.",
+          "A unit vector has magnitude 1 and points in a chosen direction. If A is a non-zero vector, the unit vector along it is Â = A / |A|. The symbols î, ĵ and k̂ are unit vectors along the coordinate axes."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Unit vector: â = A/|A| — a 5 N force along 3î + 4ĵ direction is F = 5(0.6î + 0.8ĵ) = 3î + 4ĵ N; dividing by the magnitude costs nothing physical and buys pure direction.",
+          "Equal vectors: same magnitude and direction."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "A zero vector has magnitude zero and no direction. It is the resultant of two equal and opposite vectors. Adding it to a vector leaves that vector unchanged.",
+          "A unit vector has magnitude 1 and points in a chosen direction. If A is a non-zero vector, the unit vector along it is Â = A / |A|. The symbols î, ĵ and k̂ are unit vectors along the coordinate axes.",
+          "A = 3î + 4ĵ. Find the unit vector along A."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "A unit vector is not the number 1. It has a direction.",
+          "Equal vectors need not share a point of application.",
+          "The zero vector is not a unit vector.",
+          "î has magnitude 1. A component such as 3î has magnitude 3."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Types of Vectors.",
+          "Divide by the magnitude to get the unit vector.",
+          "Negative vector: reverse the arrow.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "Q1. Define Types of Vectors.",
+          "Q3. Problem on Types of Vectors."
+        ]
+      }
+    ]
+  }
 }

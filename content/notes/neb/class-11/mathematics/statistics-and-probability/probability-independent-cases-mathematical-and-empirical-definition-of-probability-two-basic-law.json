@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "mathematics",
   "unitId": "statistics-and-probability",
@@ -273,6 +273,373 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Statistics and Probability), \"Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof)\" is a derivation & proof topic. It builds on: Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The complement trick converts \"at least one\" questions into one subtraction; Bayes converts evidence about effects back into probabilities of causes.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The complement trick converts \"at least one\" questions into one subtraction; Bayes converts evidence about effects back into probabilities of causes."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Classical definition: P(A) = m/n for equally likely outcomes. Axioms: 0 <= P <= 1; P(S) = 1; complement law P(A) + P(A') = 1, so P(at least one) = 1 - P(none). Addition law: P(A u B) = P(A) + P(B) - P(A n B); mutually exclusive case drops the intersection. Conditional probability: P(A|B) = P(A n B)/P(B). Multiplication law: P(A n B) = P(A) P(B|A). Independent: P(A n B) = P(A) P(B); mutually exclusive events with positive probabilities are NOT independent. Total probability and Bayes' theorem invert conditionals. With replacement = independent draws; without = conditional draws. · The complement trick converts \"at least one\" questions into one subtraction; Bayes converts evidence about effects back into probabilities of causes."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "P(A) = m/n; P(A′) = 1 − P(A) · P(A∪B) = P(A) + P(B) − P(A∩B); exclusive: P(A) + P(B) · P(A|B) = P(A∩B)/P(B); P(A∩B) = P(A)P(B|A) · Bayes: P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ)/Σⱼ P(Aⱼ)P(B|Aⱼ)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Arithmetic of Chance → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: probability, independent cases, mathematical, empirical definition of probability (within Statistics and Probability). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The deck remembers — without replacement the second draw is conditional on the first (3/9 after a red); with replacement it is independent (4/10 again). · If P(A) = 0.6, P(B) = 0.5, P(A∩B) = 0.3, find P(A∪B). · Two balls drawn without replacement from 4 red, 6 black: probability both red?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the case (with/without replacement, exclusive/independent) before computing - the naming is the method mark. · At least one: 1 - P(none). King or heart: add then subtract the overlap. Both-red without replacement: multiply conditionals. Bayes: prior x likelihood over total probability."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+      "Read the core definition: The complement trick converts \"at least one\" questions into one subtraction; Bayes converts evidence about effects back into probabilities o…",
+      "Study 1. Topic Introduction — The Arithmetic of Chance",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Arithmetic of Chance",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "P(…",
+        "Bay…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "I…",
+        "Tw…",
+        "A k…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "Probability quantifies chance: **P(A) = m/n** on equally likely outcomes, bounded by the axioms with the **complement law** P(A) + P(A′) = 1 powering the \"at least one = 1 − none\" shortcut. The **addition law** P(A∪B) = P(A) + P(B) − P(A∩B) subtracts the double-counted overlap (NEB 2022: 0.6 + 0.5 − 0.3 = **0.8**), collapsing to a sum only for mutually exclusive events — which are emphatically **not** independent. **Conditional probability** P(A|B) = P(A∩B)/P(B) and the **multiplication law** handle dependent sequences: without replacement, the deck remembers (both red from 4R/6B: 2/5 × 1/3 = 2/15). **Independence** is P(A∩B) = P(A)P(B); **Bayes' theorem** inverts conditionals — prior × likelihood over total probability — turning \"defective ⟹ machine A\" into 3/8. Exclusive, independent, conditional: name the case, then compute."
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Statistics and Probability",
+    "nebPriorityScore": 43,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 22,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "statistics-and-probability",
+    "syllabusIndex": 22,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2022 (verified PYQ): If P(A) = 0.6, P(B) = 0.5 and P(A∩B) = 0.3, then P(A∪B) is: (1m)** — **Addition law:** P(A∪B) = P(A) + P(B) − P(A∩B) — the intersection must be subtracted because the individual probabilities count it twice. **Substitute:** P(A∪B) = 0.6 + 0.5 − 0.3 = **0.8**. **Bonus observation:** P(A∩B) = 0.3 = P(A)P(B) = (0.6)(0.5), so A and B are in fact independent here — but the union computation itself needs only the addition law, and the overlap term cannot be dropped (the events are not mutually exclusive).",
+      "**NEB-style (3m): A bag contains 4 red and 6 black balls. Two balls are drawn one after the other without replacement. Find the probability that both are red.** — **Case named:** without replacement ⟹ conditional (the deck remembers). **Step 1:** P(first red) = 4/10 = 2/5. **Step 2:** after one red leaves, 3 red among 9 remain: P(second red | first red) = 3/9 = 1/3. **Multiplication law:** P(both red) = (2/5)(1/3) = **2/15 ≈ 0.133**. (With replacement the answer would be (4/10)² = 4/25 = 0.16 — larger, because the red count is never depleted.)",
+      "**NEB-style (2m): One card is drawn from a well-shuffled pack of 52. Find the probability that it is a king or a heart.** — **Sets:** kings (4 cards), hearts (13 cards), and their intersection (king of hearts, 1 card). **Addition law:** P(king ∪ heart) = 4/52 + 13/52 − 1/52 = 16/52 = **4/13**. The subtraction is essential: without it, the king of hearts would be counted in both sets and the probability overcounted — this is exactly the non-exclusive case of the addition theorem.",
+      "**NEB-style (3m): Machine A produces 60% of a factory's items with 2% defective rate; machine B produces 40% with 5% defective rate. An item chosen at random is found defective. Find the probability that it was produced by machine A.** — **Total probability:** P(D) = P(A)P(D|A) + P(B)P(D|B) = (0.6)(0.02) + (0.4)(0.05) = 0.012 + 0.020 = **0.032**. **Bayes' theorem:** P(A|D) = P(A)P(D|A)/P(D) = 0.012/0.032 = **3/8 = 0.375**. **Reading:** although A makes more items and has fewer defects, the evidence \"defective\" shifts the probability toward B — the posterior 0.375 is below the prior 0.6, exactly the re-weighting Bayes formalises.",
+      "***The deck remembers*** — without replacement the second draw is conditional on the first (3/9 after a red); with replacement it is independent (4/10 again)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Classical definition: P(A) = m/n for equally likely outcomes. Axioms: 0 <= P <= 1; P(S) = 1; complement law P(A) + P(A') = 1, so P(at least one) = 1 - P(none). Addition law: P(A u B) = P(A) + P(B) - P(A n B); mutually ex…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "P(A) = m/n; P(A′) = 1 − P(A)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "P(A∪B) = P(A) + P(B) − P(A∩B); exclusive: P(A) + P(B)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "P(A|B) = P(A∩B)/P(B); P(A∩B) = P(A)P(B|A)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The complement trick converts \"at least one\" questions into one subtraction; Bayes converts evidence about effects back into probabilities of causes.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ p(e) = favourable/total. additive law",
+          "p(a∪b) = p(a)+p(b)−p(a∩b). if mutually exclusive, p(a∪b)=p(a)+p(b).."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "P(A) = m/n; P(A′) = 1 − P(A)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "P(A∪B) = P(A) + P(B) − P(A∩B); exclusive: P(A) + P(B)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "P(A|B) = P(A∩B)/P(B); P(A∩B) = P(A)P(B|A)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "At least one: 1 - P(none). King or heart: add then subtract the overlap. Both-red without replacement: multiply conditionals. Bayes: prior x likelihood over total probability.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "P(A) + P(A′) equals:",
+          "B",
+          "Complement law."
+        ],
+        [
+          "Q2",
+          "For mutually exclusive events, P(A∩B) =",
+          "C",
+          "They cannot occur together."
+        ],
+        [
+          "Q3",
+          "Probability lies in:",
+          "B",
+          "From impossible (0) to certain (1)."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof) Statistics and Probability diagram",
+      "schematic": true,
+      "nodes": [
+        "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+        "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof)",
+        "1. Topic Introduction — The Arithmetic of Chance",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Classical definition: P(A) = m/n for equally likely outcomes. Axioms: 0 <= P <= 1; P(S) = 1; complement law P(A) + P(A') = 1, so P(at least one) = 1 - P(none). Addition law: P(A u B) = P(A) + P(B) - P(A n B); mutually exclusive case drops the intersection. Conditional probability: P(A|B) = P(A n B)/P(B). Multiplication law: P(A n B) = P(A) P(B|A). Independent: P(A n B) = P(A) P(B); mutually exclusive events with positive probabilities are NOT independent. Total probability and Bayes' theorem invert conditionals. With replacement = independent draws; without = conditional draws.",
+        "P(A) = m/n; P(A′) = 1 − P(A)",
+        "P(A∪B) = P(A) + P(B) − P(A∩B); exclusive: P(A) + P(B)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof)",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Probability quantifies chance: **P(A) = m/n** on equally likely outcomes, bounded by the axioms with the **complement law** P(A) + P(A′) = 1 powering the \"at least one = 1 − none\" shortcut. The **addition law** P(A∪B) = P(A) + P(B) − P(A∩B) subtracts the double-counted overlap (NEB 2022: 0.6 + 0.5 − 0.3 = **0.8**), collapsing to a sum only for mutually exclusive events — which are emphatically **not** independent. **Conditional probability** P(A|B) = P(A∩B)/P(B) and the **multiplication law** handle dependent sequences: without replacement, the deck remembers (both red from 4R/6B: 2/5 × 1/3 = 2/15). **Independence** is P(A∩B) = P(A)P(B); **Bayes' theorem** inverts conditionals — prior × likelihood over total probability — turning \"defective ⟹ machine A\" into 3/8. Exclusive, independent, conditional: name the case, then compute.",
+          "The complement trick converts \"at least one\" questions into one subtraction; Bayes converts evidence about effects back into probabilities of causes.",
+          "Classical definition: P(A) = m/n for equally likely outcomes. Axioms: 0 <= P <= 1; P(S) = 1; complement law P(A) + P(A') = 1, so P(at least one) = 1 - P(none). Addition law: P(A u B) = P(A) + P(B) - P(A n B); mutually exclusive case drops the intersection. Conditional probability: P(A|B) = P(A n B)/P(B). Multiplication law: P(A n B) = P(A) P(B|A). Independent: P(A n B) = P(A) P(B); mutually exclusive events with positive probabilities are NOT independent. Total probability and Bayes' theorem invert conditionals. With replacement = independent draws; without = conditional draws."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Arithmetic of Chance",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"P(A u B) = P(A) + P(B) - P(A n B); P(A|B) = P(A n B)/P(B); Bayes: P(Ai|B) = P(Ai)P(B|Ai) / sum P(Aj)P(B|Aj).\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "P(A) = m/n; P(A′) = 1 − P(A)",
+          "P(A∪B) = P(A) + P(B) − P(A∩B); exclusive: P(A) + P(B)",
+          "P(A|B) = P(A∩B)/P(B); P(A∩B) = P(A)P(B|A)",
+          "Bayes: P(Aᵢ|B) = P(Aᵢ)P(B|Aᵢ)/Σⱼ P(Aⱼ)P(B|Aⱼ)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The deck remembers*** — without replacement the second draw is conditional on the first (3/9 after a red); with replacement it is independent (4/10 again)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ p(e) = favourable/total. additive law: p(a∪b) = p(a)+p(b)−p(a∩b). if mutually exclusive, p(a∪b)=p(a)+p(b).."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "At least one: 1 - P(none). King or heart: add then subtract the overlap. Both-red without replacement: multiply conditionals. Bayes: prior x likelihood over total probability.",
+          "Name the case (with/without replacement, exclusive/independent) before computing - the naming is the method mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2022 (verified PYQ): If P(A) = 0.6, P(B) = 0.5 and P(A∩B) = 0.3, then P(A∪B) is: (1m)** — **Addition law:** P(A∪B) = P(A) + P(B) − P(A∩B) — the intersection must be subtracted because the individual probabilities count it twice. **Substitute:** P(A∪B) = 0.6 + 0.5 − 0.3 = **0.8**. **Bonus observation:** P(A∩B) = 0.3 = P(A)P(B) = (0.6)(0.5), so A and B are in fact independent here — but the union computation itself needs only the addition law, and the overlap term cannot be dropped (the events are not mutually exclusive).",
+          "**NEB-style (3m): A bag contains 4 red and 6 black balls. Two balls are drawn one after the other without replacement. Find the probability that both are red.** — **Case named:** without replacement ⟹ conditional (the deck remembers). **Step 1:** P(first red) = 4/10 = 2/5. **Step 2:** after one red leaves, 3 red among 9 remain: P(second red | first red) = 3/9 = 1/3. **Multiplication law:** P(both red) = (2/5)(1/3) = **2/15 ≈ 0.133**. (With replacement the answer would be (4/10)² = 4/25 = 0.16 — larger, because the red count is never depleted.)"
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: P(A) + P(A′) equals:",
     "saq": "5-mark SAQ: Probability quantifies chance: **P(A) = m/n** on equally likely outcomes, bounded by the axioms with the **complement law** P(A) + P(A′) = 1 powering the \"at least one = 1 − none\" shortcut. The **addition law** P(A∪B) = P(A) + P(B) − P(A∩B) subtracts the double-counted overlap (NEB 2022: 0.6 + 0.5 − 0.3 = **0.8**), collapsing to a sum only for mutually exclusive events — which are emphatically **not** independent. **Conditional probability** P(A|B) = P(A∩B)/P(B) and the **multiplication law** handle dependent sequences: without replacement, the deck remembers (both red from 4R/6B: 2/5 × 1/3 = 2/15). **Independence** is P(A∩B) = P(A)P(B); **Bayes' theorem** inverts conditionals — prior × likelihood over total probability — turning \"defective ⟹ machine A\" into 3/8. Exclusive, independent, conditional: name the case, then compute. Use P(A) = m/n; P(A′) = 1 − P(A). Write five distinct 1-mark elements.",
@@ -290,6 +657,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/mathematics/statistics-and-probability/02-probability-independent-cases-mathematical-and-empirical-definition-of-probability-two-basic-law.json"
     ]

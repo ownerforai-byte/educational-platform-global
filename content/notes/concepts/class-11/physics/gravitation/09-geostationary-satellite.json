@@ -332,6 +332,391 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Geostationary satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geostationary satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential and kinetic energy of the satellite",
+        "Geostationary satellite",
+        "1. Topic Introduction — Hanging Over One Spot",
+        "2. Fundamental Concepts",
+        "Deep dive: the three conditions, and why the height is fixed",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geostationary satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geostationary satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conditions: T = 24 h (sidereal), equatorial plane, circular, west→east.",
+        "r = (GMT²/4π²)^(1/3) = 42 300 km; h ≈ 36 000 km; v ≈ 3.1 km/s.",
+        "- r = (GMT²/4π²)^(1/3) = 4.23×10⁷ m\n- h = r − R ≈ 3.6×10⁷ m\n- v = 2πr/T ≈ 3.1 km/s"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 18,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite"
+    ],
+    "leadsTo": [
+      "GPS"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 18,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Geostationary satellite\" is a quantitative concept topic. It builds on: Escape velocity; Potential and kinetic energy of the satellite. It prepares the learner for: GPS. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "One period fixes one radius: T² ∝ r³ means a 24-hour orbit has exactly one possible size.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Escape velocity and Potential and kinetic energy of the satellite before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One period fixes one radius: T² ∝ r³ means a 24-hour orbit has exactly one possible size."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Conditions: T = 24 h (sidereal), equatorial plane, circular, west→east. · r = (GMT²/4π²)^(1/3) = 42 300 km; h ≈ 36 000 km; v ≈ 3.1 km/s. · One period fixes one radius: T² ∝ r³ means a 24-hour orbit has exactly one possible size."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- r = (GMT²/4π²)^(1/3) = 4.23×10⁷ m\n- h = r − R ≈ 3.6×10⁷ m\n- v = 2πr/T ≈ 3.1 km/s"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Hanging Over One Spot → 2. Fundamental Concepts → Deep dive: the three conditions, and why the height is fixed → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Radius calculation — r³ = GMT²/4π² = 7.54×10²² m³ → r = 4.23×10⁷ m. · Why can a geostationary satellite not observe the poles?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The height calculation (4m) is the likely numerical; quote h ≈ 36 000 km. · \"r³ = GMT²/4π² — memorise the cube-root formula.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential and kinetic energy of the satellite",
+      "Read the core definition: One period fixes one radius: T² ∝ r³ means a 24-hour orbit has exactly one possible size.",
+      "Study 1. Topic Introduction — Hanging Over One Spot",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: the three conditions, and why the height is fixed",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Hanging Over One Spot",
+        "2. Fundamental Concepts",
+        "Deep dive: the three conditions, and why the height is fixed",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A **geostationary satellite** keeps pace with Earth's rotation, hovering over a fixed equatorial point. Its conditions: period equal to the sidereal day (≈ 24 h), circular orbit **in the equatorial plane**, revolving west→east. Kepler's third law then fixes a unique radius: $r = (GMT^2/4\\pi^2)^{1/3} = 4.23 \\times 10^7$ m — a height of about 36 000 km, with orbital speed ≈ 3.1 km/s. The fixed position lets ground antennas point permanently, powering communication, broadcasting and continuous weather imaging — though polar regions are poorly served and signal delay is ~0.24 s. GPS deliberately breaks all these conditions, using faster 12-hour orbits in six planes."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (4m): Calculate the radius and period-consistency of a geostationary orbit (M = 6×10²⁴ kg, T = 8.64×10⁴ s).** — r³ = GMT²/4π² = (4.00×10¹⁴ × 7.46×10⁹)/39.48 = 7.56×10²² m³ → r = 4.23×10⁷ m; h = 3.59×10⁷ m ≈ 36 000 km.",
+      "***Radius calculation*** — r³ = GMT²/4π² = 7.54×10²² m³ → r = 4.23×10⁷ m.",
+      "Explain: Conditions: T = 24 h (sidereal), equatorial plane, circular, west→east.",
+      "Explain: r = (GMT²/4π²)^(1/3) = 42 300 km; h ≈ 36 000 km; v ≈ 3.1 km/s."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Geostationary satellite\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Geostationary satellite — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Conditions: T = 24 h (sidereal), equatorial plane, circular, west→east.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "r = (GMT²/4π²)^(1/3) = 42 300 km; h ≈ 36 000 km; v ≈ 3.1 km/s.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- r = (GMT²/4π²)^(1/3) = 4.23×10⁷ m\n- h = r − R ≈ 3.6×10⁷ m\n- v = 2πr/T ≈ 3.1 km/s",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One period fixes one radius: T² ∝ r³ means a 24-hour orbit has exactly one possible size.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Radius vs height",
+          "the geostationary radius is 42 300 km; the height above surface is ≈ 36 000 km."
+        ],
+        [
+          "Geostationary ≠ GPS",
+          "GPS satellites orbit at 20 200 km with 12-hour periods across six planes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- r = (GMT²/4π²)^(1/3) = 4.23×10⁷ m\n- h = r − R ≈ 3.6×10⁷ m\n- v = 2πr/T ≈ 3.1 km/s",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"r³ = GMT²/4π² — memorise the cube-root formula.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A geostationary satellite has an orbital period of:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The altitude of a geostationary satellite is approximately:",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "A geostationary satellite must orbit:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The orbital speed of a geostationary satellite is about:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "A satellite with a 24-h period but inclined orbit is called:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Geostationary satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geostationary satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential and kinetic energy of the satellite",
+        "Geostationary satellite",
+        "1. Topic Introduction — Hanging Over One Spot",
+        "2. Fundamental Concepts",
+        "Deep dive: the three conditions, and why the height is fixed",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geostationary satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geostationary satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conditions: T = 24 h (sidereal), equatorial plane, circular, west→east.",
+        "r = (GMT²/4π²)^(1/3) = 42 300 km; h ≈ 36 000 km; v ≈ 3.1 km/s.",
+        "- r = (GMT²/4π²)^(1/3) = 4.23×10⁷ m\n- h = r − R ≈ 3.6×10⁷ m\n- v = 2πr/T ≈ 3.1 km/s"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Geostationary satellite",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A **geostationary satellite** keeps pace with Earth's rotation, hovering over a fixed equatorial point. Its conditions: period equal to the sidereal day (≈ 24 h), circular orbit **in the equatorial plane**, revolving west→east. Kepler's third law then fixes a unique radius: $r = (GMT^2/4\\pi^2)^{1/3} = 4.23 \\times 10^7$ m — a height of about 36 000 km, with orbital speed ≈ 3.1 km/s. The fixed position lets ground antennas point permanently, powering communication, broadcasting and continuous weather imaging — though polar regions are poorly served and signal delay is ~0.24 s. GPS deliberately breaks all these conditions, using faster 12-hour orbits in six planes.",
+          "**One period fixes one radius:** T² ∝ r³ means a 24-hour orbit has exactly one possible size.",
+          "Conditions: T = 24 h (sidereal), equatorial plane, circular, west→east.",
+          "r = (GMT²/4π²)^(1/3) = 42 300 km; h ≈ 36 000 km; v ≈ 3.1 km/s."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Hanging Over One Spot",
+          "2. Fundamental Concepts",
+          "Deep dive: the three conditions, and why the height is fixed",
+          "3. Conceptual Relationships",
+          "\"A geostationary satellite appears stationary relative to Earth's surface.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- r = (GMT²/4π²)^(1/3) = 4.23×10⁷ m\n- h = r − R ≈ 3.6×10⁷ m\n- v = 2πr/T ≈ 3.1 km/s"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Radius calculation*** — r³ = GMT²/4π² = 7.54×10²² m³ → r = 4.23×10⁷ m."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Radius vs height:** the geostationary *radius* is 42 300 km; the *height above surface* is ≈ 36 000 km.",
+          "**Geostationary ≠ GPS:** GPS satellites orbit at 20 200 km with 12-hour periods across six planes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"r³ = GMT²/4π² — memorise the cube-root formula.\"",
+          "The height calculation (4m) is the likely numerical; quote h ≈ 36 000 km."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (4m): Calculate the radius and period-consistency of a geostationary orbit (M = 6×10²⁴ kg, T = 8.64×10⁴ s).** — r³ = GMT²/4π² = (4.00×10¹⁴ × 7.46×10⁹)/39.48 = 7.56×10²² m³ → r = 4.23×10⁷ m; h = 3.59×10⁷ m ≈ 36 000 km."
+        ]
+      }
+    ]
+  }
 }

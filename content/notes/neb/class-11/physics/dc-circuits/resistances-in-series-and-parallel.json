@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "dc-circuits",
@@ -73,6 +73,7 @@
     "### Diagram: Resistances in series and parallel - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resistances in series and parallel - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resistances in series and parallel - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant.",
     "**Series** resistors share one current and add: R_s = R₁ + R₂ + ⋯ — larger than the largest. **Parallel** resistors share one voltage and add reciprocals: 1/R_p = Σ1/Rᵢ — smaller than the smallest. NEB 2021's trio (2, 3, 6 Ω across 12 V) collapses to 1 Ω drawing 12 A, verified branch by branch (6 + 4 + 2 A) — 4m. NEB 2024's pair (6 Ω, 3 Ω across 12 V) draws 2 A and 4 A with 6 A total (3m). The **Wheatstone bridge** — four resistors in a diamond — balances when P/Q = R/S and no current flows through the galvanometer (NEB 2024, 3m)."
   ],
   "specificConditions": [
@@ -360,9 +361,512 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Resistors in Series and Parallel\" is a quantitative concept topic. It builds on: Ohm's law; electrical resistance; resistivity; conductivity; Current-voltage relations; ohmic and non-ohmic resistance. It prepares the learner for: Potential divider; Electromotive force of a source, internal resistance. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The branch-current check validates every parallel answer — currents must sum to the total.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ohm's law; electrical resistance; resistivity; conductivity and Current-voltage relations; ohmic and non-ohmic resistance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The branch-current check validates every parallel answer — currents must sum to the total."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ. · The branch-current check validates every parallel answer — currents must sum to the total."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S · Series Connection Constraints: In a series circuit, the same current flows through all resistors. The equivalent resistance is the sum: $R_{eq} = R_1 + R_2 + \\dots$. The voltage divides proportionally to resistance: $V_i = I R_i$. · Parallel Connection Constraints: In a parallel circuit, the same voltage appears across all resistors. The equivalent conductance is the sum of conductances: $1/R_{eq} = 1/R_1 + 1/R_2 + \\dots$. The current divides inversely to resistance: $I_i = V/R_i$. · Ideal Wire Assumption: These formulas assume ideal wires with zero resistance connecting the components. Real wire resistance must be included as additional series resistors if significant."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "DC circuits → Diagram: Series parallel resistors - figure 2 → Diagram: Series parallel resistors - figure 3 → Diagram: Series parallel resistors - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Series Connection Constraints: In a series circuit, the same current flows through all resistors. The equivalent resistance is the sum: $R_{eq} = R_1 + R_2 + \\dots$. The voltage divides proportionally to resistance: $V_i = I R_i$. · Parallel Connection Constraints: In a parallel circuit, the same voltage appears across all resistors. The equivalent conductance is the sum of conductances: $1/R_{eq} = 1/R_1 + 1/R_2 + \\dots$. The current divides inversely to resistance: $I_i = V/R_i$. · Ideal Wire Assumption: These formulas assume ideal wires with zero resistance connecting the components. Real wire resistance must be included as additional series resistors if significant."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2021 — 2, 3, 6 Ω parallel: R = 1 Ω, I = 12 A. · A filament lamp has a resistance of $20\\\\\\\\,\\\\\\\\Omega$ when cold and $240\\\\\\\\,\\\\\\\\Omega$ when glowing at full brightness. If connected to a 12 V supply, find the current when cold and when glowing. Solution: Cold: $I = V/R = 12/20 = 0.6$ A. Glowing: $I = V/R = 12/240 = 0.05$ A. The inrush current is 12 times the steady-state current. · A silicon diode has a forward voltage drop of 0.7 V at a current of 10 mA. It is connected in series with a 500 $\\\\\\Omega$ resistor and a 5 V battery. Find the current. Solution: The diode drops 0.7 V, so the resistor sees $5 - 0.7 = 4.3$ V. $I = 4.3/500 = 8.6$ mA."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Mark current directions on the circuit diagram before writing loop equations — wrong assumed directions only flip signs, not results. · \"Two in parallel: product over sum. Three: reciprocals.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Current-voltage relations; ohmic and non-ohmic resistance",
+      "Read the core definition: The branch-current check validates every parallel answer — currents must sum to the total.",
+      "Study DC circuits",
+      "Study Diagram: Series parallel resistors - figure 2",
+      "Study Diagram: Series parallel resistors - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "DC circuits",
+        "Diagram: Series parallel resistors - figure 2",
+        "Diagram: Series parallel resistors - figure 3",
+        "Diagram: Series parallel resistors - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**I…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "A…",
+        "A…",
+        "A t…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "Th…",
+        "A d…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 7,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 7,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Electric currents; drift velocity and its relation with current",
+      "Ohm's law; electrical resistance; resistivity; conductivity",
+      "Current-voltage relations; ohmic and non-ohmic resistance"
+    ],
+    "leadsTo": [
+      "Potential divider",
+      "Electromotive force of a source, internal resistance",
+      "Work and power in electrical circuits"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: networks + Kirchhoff + dividers.",
+      "***NEB 2021*** — 2, 3, 6 Ω parallel: R = 1 Ω, I = 12 A.",
+      "Explain: Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resistors in Series and Parallel\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resistors in Series and Parallel — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The branch-current check validates every parallel answer — currents must sum to the total.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Ohm's law $V = IR$ is a definition of resistance, not a law that all materials obey. Only ohmic conductors have a linear $I$-$V$ relationship. For non-ohmic devices, $R = V/I$ is still defined but varies."
+        ],
+        [
+          "Common error",
+          "A filament lamp becomes a better conductor (lower resistance) when cold. This is why bulbs often burn out at the moment they are switched on - the initial current surge is 10 times the steady-state current."
+        ],
+        [
+          "Common error",
+          "The dynamic resistance $dV/dI$ is different from the static resistance $V/I$. For a non-ohmic device, the static resistance is $V/I$ while the dynamic resistance is the slope of the $I$-$V$ curve at that point."
+        ],
+        [
+          "Common error",
+          "A diode is not simply a 'one-way valve' for current. In reverse bias, a tiny leakage current (nA to $\\\\\\mu$A range) still flows. In forward bias, the current is exponentially related to voltage, not linearly."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Series Connection Constraints: In a series circuit, the same current flows through all resistors. The equivalent resistance is the sum: $R_{eq} = R_1 + R_2 + \\dots$. The voltage divides proportionally to resistance: $V_i…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Parallel Connection Constraints: In a parallel circuit, the same voltage appears across all resistors. The equivalent conductance is the sum of conductances: $1/R_{eq} = 1/R_1 + 1/R_2 + \\dots$. The current divides invers…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Ideal Wire Assumption: These formulas assume ideal wires with zero resistance connecting the components. Real wire resistance must be included as additional series resistors if significant.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Two in parallel: product over sum. Three: reciprocals.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In a series circuit, the quantity that stays the same is:",
+          "B",
+          "Single path."
+        ],
+        [
+          "Q2",
+          "Kirchhoff's junction rule expresses conservation of:",
+          "B",
+          "No charge accumulation."
+        ]
+      ]
+    },
+    {
+      "title": "Resistances in series and parallel — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The branch-current check validates every parallel answer — currents must sum to the total.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Series",
+          "same current, shared voltage. Parallel — same voltage, shared current."
+        ],
+        [
+          "Parallel resistance is smaller than the smallest branch",
+          "more paths, easier flow."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Two in parallel: product over sum. Three: reciprocals.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "In a series circuit, the quantity that stays the same is:",
+          "B",
+          "Single path."
+        ],
+        [
+          "Q2",
+          "Kirchhoff's junction rule expresses conservation of:",
+          "B",
+          "No charge accumulation."
+        ],
+        [
+          "Q3",
+          "Which statement about Resistances in series and parallel is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    },
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resistors in Series and Parallel — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resistors in Series and Parallel DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Current-voltage relations; ohmic and non-ohmic resistance",
+        "Resistors in Series and Parallel",
+        "DC circuits",
+        "Diagram: Series parallel resistors - figure 2",
+        "Diagram: Series parallel resistors - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resistors in Series and Parallel — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resistors in Series and Parallel labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ.",
+        "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resistances in series and parallel — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resistances in series and parallel DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Current-voltage relations; ohmic and non-ohmic resistance",
+        "Resistances in series and parallel",
+        "1. Topic Introduction — The Two Ways to Wire Anything",
+        "2. Fundamental Concepts (NEB 2021, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resistances in series and parallel — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resistances in series and parallel labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ.",
+        "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resistors in Series and Parallel",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant.",
+          "**The branch-current check validates every parallel answer** — currents must sum to the total.",
+          "Series: R_s = ΣRᵢ. Parallel: 1/R_p = Σ1/Rᵢ."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "DC circuits",
+          "Diagram: Series parallel resistors - figure 2",
+          "Diagram: Series parallel resistors - figure 3",
+          "Diagram: Series parallel resistors - figure 4",
+          "\"In a parallel combination the reciprocal of the equivalent resistance equals the sum of the reciprocals of the individual resistances.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S",
+          "**Series Connection Constraints:** In a series circuit, the *same current* flows through all resistors. The equivalent resistance is the sum: $R_{eq} = R_1 + R_2 + \\dots$. The voltage divides proportionally to resistance: $V_i = I R_i$.",
+          "**Parallel Connection Constraints:** In a parallel circuit, the *same voltage* appears across all resistors. The equivalent conductance is the sum of conductances: $1/R_{eq} = 1/R_1 + 1/R_2 + \\dots$. The current divides inversely to resistance: $I_i = V/R_i$.",
+          "**Ideal Wire Assumption:** These formulas assume ideal wires with zero resistance connecting the components. Real wire resistance must be included as additional series resistors if significant."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2021*** — 2, 3, 6 Ω parallel: R = 1 Ω, I = 12 A."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Ohm's law $V = IR$ is a definition of resistance, not a law that all materials obey. Only ohmic conductors have a linear $I$-$V$ relationship. For non-ohmic devices, $R = V/I$ is still defined but varies.",
+          "A filament lamp becomes a better conductor (lower resistance) when cold. This is why bulbs often burn out at the moment they are switched on - the initial current surge is 10 times the steady-state current.",
+          "The dynamic resistance $dV/dI$ is different from the static resistance $V/I$. For a non-ohmic device, the static resistance is $V/I$ while the dynamic resistance is the slope of the $I$-$V$ curve at that point.",
+          "A diode is not simply a 'one-way valve' for current. In reverse bias, a tiny leakage current (nA to $\\\\\\mu$A range) still flows. In forward bias, the current is exponentially related to voltage, not linearly."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Two in parallel: product over sum. Three: reciprocals.\"",
+          "Mark current directions on the circuit diagram before writing loop equations — wrong assumed directions only flip signs, not results."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Question bank: networks + Kirchhoff + dividers."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: In a series circuit, the quantity that stays the same is:",
-    "saq": "5-mark SAQ: **Series** resistors share one current and add: R_s = R₁ + R₂ + ⋯ — larger than the largest. **Parallel** resistors share one voltage and add reciprocals: 1/R_p = Σ1/Rᵢ — smaller than the smallest. NEB 2021's trio (2, 3, 6 Ω across 12 V) collapses to 1 Ω drawing 12 A, verified branch by branch (6 + 4 + 2 A) — 4m. NEB 2024's pair (6 Ω, 3 Ω across 12 V) draws 2 A and 4 A with 6 A total (3m). The **Wheatstone bridge** — four resistors in a diamond — balances when P/Q = R/S and no current flows through the galvanometer (NEB 2024, 3m). Use - R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Ohmic conductor: obeys Ohm's law. The $I$-$V$ graph is a straight line through the origin. Resistance is constant. Use - R_s = R₁ + R₂ + R₃\n- 1/R_p = 1/R₁ + 1/R₂ + 1/R₃\n- Two parallel: R₁R₂/(R₁+R₂)\n- Wheatstone balance: P/Q = R/S. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Resistances in series and parallel\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -377,6 +881,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/dc-circuits/03-series-parallel-resistors.json",
       "content/notes/concepts/class-11/physics/dc-circuits/04-resistances-in-series-and-parallel.json"

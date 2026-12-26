@@ -403,6 +403,390 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Orbitals and shape of s and p orbitals only",
+        "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)",
+        "1. Topic Introduction — The Filling Rules That Build the Periodic Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Aufbau: fill lowest energy first — order 1s 2s 2p 3s 3p 4s 3d 4p 5s…, predicted by (n + l), tie → lower n. Pauli: no two electrons share all four quantum numbers → orbital max 2, ↑↓. Hund: degenerate orbitals fill singly with parallel spins before pairing. Exceptions: Cr [Ar] 4s¹3d⁵, Cu [Ar] 4s¹3d¹⁰ (half/full-filled stability). Ions: remove 4s before 3d — Fe³⁺ = [Ar] 3d⁵ extra stable.",
+        "- (n + l) rule: lower (n + l) fills first; tie → lower n\n- Capacity: orbital 2; subshell 2(2l + 1); shell 2n²\n- Cr: [Ar] 4s¹ 3d⁵; Cu: [Ar] 4s¹ 3d¹⁰\n- Fe³⁺: [Ar] 3d⁵ (from Fe [Ar] 4s² 3d⁶)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Heisenberg's Uncertainty Principle and concept of probability",
+      "Quantum numbers",
+      "Orbitals and shape of s and p orbitals only"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)\" is a law & principle topic. It builds on: Quantum numbers; Orbitals and shape of s and p orbitals only. It completes the unit's conceptual chain.",
+    "coreConcept": "(n + l) rule — the quick ordering tool: sum n and l; lower sum fills first; equal sums → lower n first. It reproduces the whole diagonal order without memorising it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Quantum numbers and Orbitals and shape of s and p orbitals only before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "(n + l) rule — the quick ordering tool: sum n and l; lower sum fills first; equal sums → lower n first. It reproduces the whole diagonal order without memorising it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Aufbau: fill lowest energy first — order 1s 2s 2p 3s 3p 4s 3d 4p 5s…, predicted by (n + l), tie → lower n. Pauli: no two electrons share all four quantum numbers → orbital max 2, ↑↓. Hund: degenerate orbitals fill singly with parallel spins before pairing. Exceptions: Cr [Ar] 4s¹3d⁵, Cu [Ar] 4s¹3d¹⁰ (half/full-filled stability). Ions: remove 4s before 3d — Fe³⁺ = [Ar] 3d⁵ extra stable. · (n + l) rule — the quick ordering tool: sum n and l; lower sum fills first; equal sums → lower n first. It reproduces the whole diagonal order without memorising it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- (n + l) rule: lower (n + l) fills first; tie → lower n\n- Capacity: orbital 2; subshell 2(2l + 1); shell 2n²\n- Cr: [Ar] 4s¹ 3d⁵; Cu: [Ar] 4s¹ 3d¹⁰\n- Fe³⁺: [Ar] 3d⁵ (from Fe [Ar] 4s² 3d⁶)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Filling Rules That Build the Periodic Table → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: aufbau principle, pauli's exclusion principle, hund's rule, electronic configurations of atoms (within Atomic Structure). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "K (Z = 19) = [Ar] 4s¹ — the (n + l) rule at work: 4s (4+0 = 4) beats 3d (3+2 = 5), so the 19th electron of potassium enters 4s, not 3d — the single clearest demonstration of Aufbau. · Why is a half-filled d⁵ subshell more stable than d⁴ 4s² would predict? · Write the configurations of Mn²⁺ and Ni²⁺ and state the d-count of each."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write configurations in full for Z ≤ 18; core notation [Ar] is fine beyond. For ions, show the neutral configuration first, then strike out — the marking scheme follows the steps. · Diagonal chant: \"1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p.\" (n + l) check for any disputed pair. Ions: \"last in, first out\" — strip the highest shell."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Orbitals and shape of s and p orbitals only",
+      "Read the core definition: (n + l) rule — the quick ordering tool: sum n and l; lower sum fills first; equal sums → lower n first. It reproduces the whole diagonal ord…",
+      "Study 1. Topic Introduction — The Filling Rules That Build the Periodic Table",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Filling Rules That Build the Periodic Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Wr…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Three rules build every ground-state configuration: **Aufbau** fills the lowest-energy orbital first (order 1s 2s 2p 3s 3p 4s 3d 4p…, predicted by the (n + l) rule — hence K = [Ar] 4s¹, NEB 2023's example); **Pauli** caps each orbital at two opposite-spin electrons by forbidding any shared set of four quantum numbers; **Hund** fills degenerate orbitals singly with parallel spins before pairing (N: 2p ↑ ↑ ↑). Exchange-energy stability bends the rules at Cr ([Ar] 4s¹3d⁵) and Cu ([Ar] 4s¹3d¹⁰), and makes Fe³⁺ ([Ar] 3d⁵) more stable than Fe²⁺. For ions, removal follows \"last in, first out\": 4s empties before 3d. Master the three rules and the configurations up to Z = 30 — and the shape of the periodic table itself — follow mechanically."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2023 (3m): Explain Aufbau's principle with an example.** — Electrons fill orbitals in order of increasing energy, lowest first; the order follows the (n + l) rule (lower n + l first; tie → lower n): 1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p. **Example:** potassium (Z = 19) — after [Ar], the 19th electron enters 4s (n + l = 4) rather than 3d (n + l = 5): K = [Ar] 4s¹. Scandium (Z = 21) is the first element to place an electron in 3d.",
+      "**NEB-style (2m): State Pauli's exclusion principle and one consequence.** — No two electrons in an atom can have the same set of all four quantum numbers. Consequence: an orbital holds at most two electrons with opposite spins (↑↓); shell capacity is 2n².",
+      "**NEB-style (2m): State Hund's rule and write the orbital diagram of nitrogen.** — Degenerate orbitals fill singly with parallel spins before pairing begins. N (1s² 2s² 2p³): 1s ↑↓, 2s ↑↓, 2p ↑ ↑ ↑ — three singly-occupied p orbitals.",
+      "**NEB-style (3m): Write the ground-state configurations of Cr (Z = 24) and Cu (Z = 29) and account for the anomalies.** — Cr: [Ar] 4s¹ 3d⁵; Cu: [Ar] 4s¹ 3d¹⁰. Half-filled (d⁵) and fully-filled (d¹⁰) subshells have maximum exchange energy and symmetrical charge distribution; shifting one 4s electron into 3d (nearly degenerate with 4s) achieves that extra stability.",
+      "***K (Z = 19) = [Ar] 4s¹*** — the (n + l) rule at work: 4s (4+0 = 4) beats 3d (3+2 = 5), so the 19th electron of potassium enters 4s, not 3d — the single clearest demonstration of Aufbau."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Aufbau: fill lowest energy first — order 1s 2s 2p 3s 3p 4s 3d 4p 5s…, predicted by (n + l), tie → lower n. Pauli: no two electrons share all four quantum numbers → orbital max 2, ↑↓. Hund: degenerate orbitals fill singly…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- (n + l) rule: lower (n + l) fills first; tie → lower n\n- Capacity: orbital 2; subshell 2(2l + 1); shell 2n²\n- Cr: [Ar] 4s¹ 3d⁵; Cu: [Ar] 4s¹ 3d¹⁰\n- Fe³⁺: [Ar] 3d⁵ (from Fe [Ar] 4s² 3d⁶)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "(n + l) rule — the quick ordering tool: sum n and l; lower sum fills first; equal sums → lower n first. It reproduces the whole diagonal order without memorising it.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "4s before 3d",
+          "but also 4s out first —  filling order and removal order are different questions. Ions strip the highest-n shell first."
+        ],
+        [
+          "Pairing needs a partner orbital, not the same orbital",
+          "Hund's rule forbids pairing while a degenerate orbital is still empty — O (2p⁴) pairs only because all three p orbitals already hold one electron."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- (n + l) rule: lower (n + l) fills first; tie → lower n\n- Capacity: orbital 2; subshell 2(2l + 1); shell 2n²\n- Cr: [Ar] 4s¹ 3d⁵; Cu: [Ar] 4s¹ 3d¹⁰\n- Fe³⁺: [Ar] 3d⁵ (from Fe [Ar] 4s² 3d⁶)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Diagonal chant: \"1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p.\" (n + l) check for any disputed pair. Ions: \"last in, first out\" — strip the highest shell.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which orbital fills first according to the Aufbau principle?",
+          "B",
+          "(n + l): 4s = 4 < 3d = 5."
+        ],
+        [
+          "Q2",
+          "Pauli's exclusion principle limits an orbital to:",
+          "B",
+          "All four quantum numbers cannot repeat."
+        ],
+        [
+          "Q3",
+          "Hund's rule governs the filling of:",
+          "B",
+          "Singly, parallel spins, then pair."
+        ],
+        [
+          "Q4",
+          "The ground-state configuration of chromium (Z = 24) is:",
+          "B",
+          "Half-filled 3d⁵ extra stable."
+        ],
+        [
+          "Q5",
+          "The ground-state configuration of copper (Z = 29) is:",
+          "C",
+          "Filled 3d¹⁰ extra stable."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Orbitals and shape of s and p orbitals only",
+        "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)",
+        "1. Topic Introduction — The Filling Rules That Build the Periodic Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Aufbau: fill lowest energy first — order 1s 2s 2p 3s 3p 4s 3d 4p 5s…, predicted by (n + l), tie → lower n. Pauli: no two electrons share all four quantum numbers → orbital max 2, ↑↓. Hund: degenerate orbitals fill singly with parallel spins before pairing. Exceptions: Cr [Ar] 4s¹3d⁵, Cu [Ar] 4s¹3d¹⁰ (half/full-filled stability). Ions: remove 4s before 3d — Fe³⁺ = [Ar] 3d⁵ extra stable.",
+        "- (n + l) rule: lower (n + l) fills first; tie → lower n\n- Capacity: orbital 2; subshell 2(2l + 1); shell 2n²\n- Cr: [Ar] 4s¹ 3d⁵; Cu: [Ar] 4s¹ 3d¹⁰\n- Fe³⁺: [Ar] 3d⁵ (from Fe [Ar] 4s² 3d⁶)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Aufbau principle, Pauli's exclusion principle, Hund's rule and electronic configurations of atoms and ions (up to atomic no. 30)",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Three rules build every ground-state configuration: **Aufbau** fills the lowest-energy orbital first (order 1s 2s 2p 3s 3p 4s 3d 4p…, predicted by the (n + l) rule — hence K = [Ar] 4s¹, NEB 2023's example); **Pauli** caps each orbital at two opposite-spin electrons by forbidding any shared set of four quantum numbers; **Hund** fills degenerate orbitals singly with parallel spins before pairing (N: 2p ↑ ↑ ↑). Exchange-energy stability bends the rules at Cr ([Ar] 4s¹3d⁵) and Cu ([Ar] 4s¹3d¹⁰), and makes Fe³⁺ ([Ar] 3d⁵) more stable than Fe²⁺. For ions, removal follows \"last in, first out\": 4s empties before 3d. Master the three rules and the configurations up to Z = 30 — and the shape of the periodic table itself — follow mechanically.",
+          "**(n + l) rule** — the quick ordering tool: sum n and l; lower sum fills first; equal sums → lower n first. It reproduces the whole diagonal order without memorising it.",
+          "Aufbau: fill lowest energy first — order 1s 2s 2p 3s 3p 4s 3d 4p 5s…, predicted by (n + l), tie → lower n. Pauli: no two electrons share all four quantum numbers → orbital max 2, ↑↓. Hund: degenerate orbitals fill singly with parallel spins before pairing. Exceptions: Cr [Ar] 4s¹3d⁵, Cu [Ar] 4s¹3d¹⁰ (half/full-filled stability). Ions: remove 4s before 3d — Fe³⁺ = [Ar] 3d⁵ extra stable."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Filling Rules That Build the Periodic Table",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"No two electrons in an atom can have identical values of all four quantum numbers.\" — Pauli; the reason matter occupies space at all."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- (n + l) rule: lower (n + l) fills first; tie → lower n\n- Capacity: orbital 2; subshell 2(2l + 1); shell 2n²\n- Cr: [Ar] 4s¹ 3d⁵; Cu: [Ar] 4s¹ 3d¹⁰\n- Fe³⁺: [Ar] 3d⁵ (from Fe [Ar] 4s² 3d⁶)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***K (Z = 19) = [Ar] 4s¹*** — the (n + l) rule at work: 4s (4+0 = 4) beats 3d (3+2 = 5), so the 19th electron of potassium enters 4s, not 3d — the single clearest demonstration of Aufbau."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**4s before 3d — but also 4s out first:** filling order and removal order are different questions. Ions strip the highest-n shell first.",
+          "**Pairing needs a partner orbital, not the same orbital:** Hund's rule forbids pairing while a degenerate orbital is still empty — O (2p⁴) pairs only because all three p orbitals already hold one electron."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Diagonal chant: \"1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p.\" (n + l) check for any disputed pair. Ions: \"last in, first out\" — strip the highest shell.",
+          "Write configurations in full for Z ≤ 18; core notation [Ar] is fine beyond. For ions, show the neutral configuration first, then strike out — the marking scheme follows the steps."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2023 (3m): Explain Aufbau's principle with an example.** — Electrons fill orbitals in order of increasing energy, lowest first; the order follows the (n + l) rule (lower n + l first; tie → lower n): 1s < 2s < 2p < 3s < 3p < 4s < 3d < 4p. **Example:** potassium (Z = 19) — after [Ar], the 19th electron enters 4s (n + l = 4) rather than 3d (n + l = 5): K = [Ar] 4s¹. Scandium (Z = 21) is the first element to place an electron in 3d.",
+          "**NEB-style (2m): State Pauli's exclusion principle and one consequence.** — No two electrons in an atom can have the same set of all four quantum numbers. Consequence: an orbital holds at most two electrons with opposite spins (↑↓); shell capacity is 2n²."
+        ]
+      }
+    ]
+  }
 }

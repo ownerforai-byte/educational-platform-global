@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemical-bonding-and-shapes-of-molecules",
@@ -242,6 +242,341 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Elementary idea of Valence Bond Theory\" is a quantitative concept topic. It builds on: Resonance; VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3). It prepares the learner for: Hybridization involving s and p orbitals only; Bond characteristics: bond length, ionic character, dipole moment. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Overlap direction sets bond direction — the geometric seed of hybridisation. And rotation-blockade by π is the origin of cis/trans isomerism: one theory, two downstream topics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Resonance and VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Overlap direction sets bond direction — the geometric seed of hybridisation. And rotation-blockade by π is the origin of cis/trans isomerism: one theory, two downstream topics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "VBT: covalent bond = overlap of half-filled orbitals, opposite spins, energy minimum at bond length. σ: head-on (s–s, s–p, p–p axial), density on axis, stronger, free rotation, can exist alone. π: sideways p–p, density above/below axis, weaker, no rotation, never alone. Ethene (NEB 2023): sp² carbons, 5 σ (sp²–sp², sp²–s) + 1 π (p–p sideways), H–C–H ≈120°, planar. · Overlap direction sets bond direction — the geometric seed of hybridisation. And rotation-blockade by π is the origin of cis/trans isomerism: one theory, two downstream topics."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Double bond = 1σ + 1π; triple = 1σ + 2π\n- C–C 348, C=C 614, C≡C 839 kJ mol⁻¹ (π increments < σ)\n- H–H: 74 pm, 436 kJ mol⁻¹ (σ s–s benchmark)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Bonds as Overlapping Clouds → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Ethene's planarity — all six atoms in one plane because the π overlap demands parallel p orbitals; twist one CH₂ and the π bond breaks. · Why does the π bond block rotation about C=C but the σ bond does not? · Explain why F₂ (s…p–p σ) has a lower bond energy than Cl₂ despite F's higher electronegativity."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For ethene, draw the plane: three sp² orbitals flat, p orbitals vertical, π cloud above/below. Label the five σ and one π explicitly — the count is worth a mark. · σ types: \"s–s (H₂), s–p (HCl), p–p (Cl₂)\". π: \"sideways, weaker, never alone\". Double = 1σ + 1π; triple = 1σ + 2π."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+      "Read the core definition: Overlap direction sets bond direction — the geometric seed of hybridisation. And rotation-blockade by π is the origin of cis/trans isomerism…",
+      "Study 1. Topic Introduction — Bonds as Overlapping Clouds",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Bonds as Overlapping Clouds",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Ide…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "σ…"
+      ]
+    },
+    "summary": "Valence bond theory turns the dot picture into physics: a covalent bond is the **overlap of half-filled orbitals** with opposite-spin pairing, energy minimum at the bond length where nuclear attraction to the shared cloud beats repulsion. **Head-on overlap builds the sigma bond** — density on the axis, the strongest link, free rotation, able to exist alone (H₂ s–s, HCl s–p, Cl₂ p–p). **Sideways overlap of parallel p orbitals builds the pi bond** — density above and below the axis, weaker, rotation-locked, and never found without its sigma partner (double = 1σ + 1π, triple = 1σ + 2π). Ethene is the showcase (NEB 2023): two sp² carbons, five in-plane sigma bonds, one sideways pi cloud, H–C–H ≈120°, and a planarity enforced by the π overlap — the same lock that creates cis/trans isomerism wherever a C=C carries substituents."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 46,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 46,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Lewis dot structure of some common compounds of s and p block elements",
+      "Resonance",
+      "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)"
+    ],
+    "leadsTo": [
+      "Hybridization involving s and p orbitals only",
+      "Bond characteristics: bond length, ionic character, dipole moment",
+      "Vander Waal's force and molecular solids; hydrogen bonding and its application"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (3m): Using valence bond theory, explain the formation of sigma and pi bonds in ethene, C₂H₄. State the hybridisation of each carbon atom and the H–C–H bond angle.** — Each carbon undergoes **sp² hybridisation**: three sp² hybrids lie in a plane at ≈120°, and one unhybridised 2p orbital stands perpendicular to that plane. **Sigma bonds (5):** the two carbons overlap one sp² orbital head-on (sp²–sp²) forming the C–C σ bond; each carbon overlaps its remaining two sp² orbitals with hydrogen 1s orbitals, giving four C–H σ bonds — all five lie in the molecular plane. **Pi bond (1):** the two parallel, unhybridised p orbitals overlap **sideways**, concentrating electron density above and below the C–C axis — the π bond. **H–C–H ≈ 120°** (trigonal planar at each carbon); the π overlap locks the molecule planar and prevents rotation about the C=C bond.",
+      "**NEB-style (2m): Distinguish sigma and pi bonds on the basis of overlap, electron density and rotation.** — **Sigma:** head-on (axial) overlap of s–s, s–p or p–p orbitals; electron density is symmetric about and concentrated on the internuclear axis; stronger; free rotation of the bonded atoms is possible; can exist alone. **Pi:** sideways overlap of two parallel p orbitals; electron density lies above and below the axis with a nodal plane through it; weaker; rotation is blocked (it would destroy the overlap); always accompanies a sigma bond.",
+      "**NEB-style (2m): Explain the bond-energy data: C–C 348, C=C 614, C≡C 839 kJ mol⁻¹.** — A single bond is one σ (348). The double bond adds one π: 614 − 348 = 266 kJ mol⁻¹ for the π component. The triple bond adds a second π: 839 − 614 = 225 kJ mol⁻¹ for the second π. Each π contributes less than a σ would, and successive π bonds contribute less than the first — sideways overlap is intrinsically weaker and becomes less effective as electron density accumulates. Total strength still rises with multiplicity, but in shrinking increments.",
+      "***Ethene's planarity*** — all six atoms in one plane because the π overlap demands parallel p orbitals; twist one CH₂ and the π bond breaks.",
+      "Explain: VBT: covalent bond = overlap of half-filled orbitals, opposite spins, energy minimum at bond length. σ: head-on (s–s, s–p, p–p axial), density on axis, stronger, free rotation, can exist alone. π: sideways p–p, density above/below axis, weaker, no rotation, never alone. Ethene (NEB 2023): sp² carbons, 5 σ (sp²–sp², sp²–s) + 1 π (p–p sideways), H–C–H ≈120°, planar."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Elementary idea of Valence Bond Theory\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Elementary idea of Valence Bond Theory — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "VBT: covalent bond = overlap of half-filled orbitals, opposite spins, energy minimum at bond length. σ: head-on (s–s, s–p, p–p axial), density on axis, stronger, free rotation, can exist alone. π: sideways p–p, density a…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Double bond = 1σ + 1π; triple = 1σ + 2π\n- C–C 348, C=C 614, C≡C 839 kJ mol⁻¹ (π increments < σ)\n- H–H: 74 pm, 436 kJ mol⁻¹ (σ s–s benchmark)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Overlap direction sets bond direction — the geometric seed of hybridisation. And rotation-blockade by π is the origin of cis/trans isomerism: one theory, two downstream topics.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "σ first, π second",
+          "always —  the first bond between any pair of atoms is σ; describing C=C as \"two π bonds\" is a standard error."
+        ],
+        [
+          "Rotation and conformation",
+          "ethane rotates (σ only); ethene cannot (π locks it) — the π bond is the gatekeeper of geometric isomerism."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Double bond = 1σ + 1π; triple = 1σ + 2π\n- C–C 348, C=C 614, C≡C 839 kJ mol⁻¹ (π increments < σ)\n- H–H: 74 pm, 436 kJ mol⁻¹ (σ s–s benchmark)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "σ types: \"s–s (H₂), s–p (HCl), p–p (Cl₂)\". π: \"sideways, weaker, never alone\". Double = 1σ + 1π; triple = 1σ + 2π.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A covalent bond forms in VBT by:",
+          "B",
+          "Paired, shared electrons."
+        ],
+        [
+          "Q2",
+          "Greater orbital overlap gives:",
+          "B",
+          "VBT core idea."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Elementary idea of Valence Bond Theory — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Elementary idea of Valence Bond Theory Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+        "Elementary idea of Valence Bond Theory",
+        "1. Topic Introduction — Bonds as Overlapping Clouds",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Elementary idea of Valence Bond Theory — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Elementary idea of Valence Bond Theory labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "VBT: covalent bond = overlap of half-filled orbitals, opposite spins, energy minimum at bond length. σ: head-on (s–s, s–p, p–p axial), density on axis, stronger, free rotation, can exist alone. π: sideways p–p, density above/below axis, weaker, no rotation, never alone. Ethene (NEB 2023): sp² carbons, 5 σ (sp²–sp², sp²–s) + 1 π (p–p sideways), H–C–H ≈120°, planar.",
+        "- Double bond = 1σ + 1π; triple = 1σ + 2π\n- C–C 348, C=C 614, C≡C 839 kJ mol⁻¹ (π increments < σ)\n- H–H: 74 pm, 436 kJ mol⁻¹ (σ s–s benchmark)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Elementary idea of Valence Bond Theory",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Valence bond theory turns the dot picture into physics: a covalent bond is the **overlap of half-filled orbitals** with opposite-spin pairing, energy minimum at the bond length where nuclear attraction to the shared cloud beats repulsion. **Head-on overlap builds the sigma bond** — density on the axis, the strongest link, free rotation, able to exist alone (H₂ s–s, HCl s–p, Cl₂ p–p). **Sideways overlap of parallel p orbitals builds the pi bond** — density above and below the axis, weaker, rotation-locked, and never found without its sigma partner (double = 1σ + 1π, triple = 1σ + 2π). Ethene is the showcase (NEB 2023): two sp² carbons, five in-plane sigma bonds, one sideways pi cloud, H–C–H ≈120°, and a planarity enforced by the π overlap — the same lock that creates cis/trans isomerism wherever a C=C carries substituents.",
+          "Overlap direction sets bond direction — the geometric seed of hybridisation. And rotation-blockade by π is the origin of cis/trans isomerism: one theory, two downstream topics.",
+          "VBT: covalent bond = overlap of half-filled orbitals, opposite spins, energy minimum at bond length. σ: head-on (s–s, s–p, p–p axial), density on axis, stronger, free rotation, can exist alone. π: sideways p–p, density above/below axis, weaker, no rotation, never alone. Ethene (NEB 2023): sp² carbons, 5 σ (sp²–sp², sp²–s) + 1 π (p–p sideways), H–C–H ≈120°, planar."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Bonds as Overlapping Clouds",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"A covalent bond is formed by the overlap of half-filled atomic orbitals of two atoms, with electron pairing in the region of overlap between the nuclei.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Double bond = 1σ + 1π; triple = 1σ + 2π\n- C–C 348, C=C 614, C≡C 839 kJ mol⁻¹ (π increments < σ)\n- H–H: 74 pm, 436 kJ mol⁻¹ (σ s–s benchmark)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Ethene's planarity*** — all six atoms in one plane because the π overlap demands parallel p orbitals; twist one CH₂ and the π bond breaks."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**σ first, π second — always:** the first bond between any pair of atoms is σ; describing C=C as \"two π bonds\" is a standard error.",
+          "**Rotation and conformation:** ethane rotates (σ only); ethene cannot (π locks it) — the π bond is the gatekeeper of geometric isomerism."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "σ types: \"s–s (H₂), s–p (HCl), p–p (Cl₂)\". π: \"sideways, weaker, never alone\". Double = 1σ + 1π; triple = 1σ + 2π.",
+          "For ethene, draw the plane: three sp² orbitals flat, p orbitals vertical, π cloud above/below. Label the five σ and one π explicitly — the count is worth a mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2023 (3m): Using valence bond theory, explain the formation of sigma and pi bonds in ethene, C₂H₄. State the hybridisation of each carbon atom and the H–C–H bond angle.** — Each carbon undergoes **sp² hybridisation**: three sp² hybrids lie in a plane at ≈120°, and one unhybridised 2p orbital stands perpendicular to that plane. **Sigma bonds (5):** the two carbons overlap one sp² orbital head-on (sp²–sp²) forming the C–C σ bond; each carbon overlaps its remaining two sp² orbitals with hydrogen 1s orbitals, giving four C–H σ bonds — all five lie in the molecular plane. **Pi bond (1):** the two parallel, unhybridised p orbitals overlap **sideways**, concentrating electron density above and below the C–C axis — the π bond. **H–C–H ≈ 120°** (trigonal planar at each carbon); the π overlap locks the molecule planar and prevents rotation about the C=C bond.",
+          "**NEB-style (2m): Distinguish sigma and pi bonds on the basis of overlap, electron density and rotation.** — **Sigma:** head-on (axial) overlap of s–s, s–p or p–p orbitals; electron density is symmetric about and concentrated on the internuclear axis; stronger; free rotation of the bonded atoms is possible; can exist alone. **Pi:** sideways overlap of two parallel p orbitals; electron density lies above and below the axis with a nodal plane through it; weaker; rotation is blocked (it would destroy the overlap); always accompanies a sigma bond."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: A covalent bond forms in VBT by:",
     "saq": "5-mark SAQ: Valence bond theory turns the dot picture into physics: a covalent bond is the **overlap of half-filled orbitals** with opposite-spin pairing, energy minimum at the bond length where nuclear attraction to the shared cloud beats repulsion. **Head-on overlap builds the sigma bond** — density on the axis, the strongest link, free rotation, able to exist alone (H₂ s–s, HCl s–p, Cl₂ p–p). **Sideways overlap of parallel p orbitals builds the pi bond** — density above and below the axis, weaker, rotation-locked, and never found without its sigma partner (double = 1σ + 1π, triple = 1σ + 2π). Ethene is the showcase (NEB 2023): two sp² carbons, five in-plane sigma bonds, one sideways pi cloud, H–C–H ≈120°, and a planarity enforced by the π overlap — the same lock that creates cis/trans isomerism wherever a C=C carries substituents. Use - Double bond = 1σ + 1π; triple = 1σ + 2π\n- C–C 348, C=C 614, C≡C 839 kJ mol⁻¹ (π increments < σ)\n- H–H: 74 pm, 436 kJ mol⁻¹ (σ s–s benchmark). Write five distinct 1-mark elements.",
@@ -259,6 +594,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemical-bonding-and-shapes-of-molecules/07-elementary-idea-of-valence-bond-theory.json"
     ]

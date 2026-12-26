@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "stoichiometry",
@@ -271,6 +271,352 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Mole and its relation with mass, volume and number of particles\" is a quantitative concept topic. It builds on: Laws of stoichiometry; Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles. It prepares the learner for: Calculations based on mole concept; Limiting reactant and excess reactant. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The mole hop — every stoichiometric calculation passes through moles: mass → mol → target quantity.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Laws of stoichiometry and Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The mole hop — every stoichiometric calculation passes through moles: mass → mol → target quantity."
+      },
+      {
+        "stage": "Key principles",
+        "content": "1 mol = 6.022 × 10²³ particles = molar mass in grams = 22.4 L of gas at STP. Conversions: n = m/M = N/Nₐ = V/22.4. · The mole hop — every stoichiometric calculation passes through moles: mass → mol → target quantity."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- n = m/M (mass ↔ moles)\n- N = n × Nₐ, Nₐ = 6.022 × 10²³ (particles)\n- V = n × 22.4 L (gas at STP)\n- Molar mass M = Σ(atomic masses) in g/mol"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Chemistry's Currency Converter → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "36 g of water — 2 mol, 1.204 × 10²⁴ molecules (NEB 2023): the classic definition-plus-numerical question. · How many molecules are in 4.4 g of CO₂? (C = 12, O = 16)"
+      },
+      {
+        "stage": "Exam link",
+        "content": "In definition questions, quote the carbon-12 standard AND Avogadro's number — both carry marks. · \"Mass/M, Particles/Nₐ, Gas/22.4 — three doors into the mole.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Read the core definition: The mole hop — every stoichiometric calculation passes through moles: mass → mol → target quantity.",
+      "Study 1. Topic Introduction — Chemistry's Currency Converter",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Chemistry's Currency Converter",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "H…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **mole** is chemistry's counting unit: 6.022 × 10²³ particles (Avogadro's number), defined against exactly 12 g of carbon-12. One mole equals the molar mass in grams (n = m/M), contains Nₐ particles (N = nNₐ), and occupies 22.4 L as a gas at STP (n = V/22.4). Molar mass (g/mol) and molecular mass (u) are numerically equal but differ in meaning; a mole is a count, a molecule is a particle. 36 g of water = 2 mol = 1.204 × 10²⁴ molecules (NEB 2023)."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 106,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 106,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates",
+      "Laws of stoichiometry",
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles"
+    ],
+    "leadsTo": [
+      "Calculations based on mole concept",
+      "Limiting reactant and excess reactant",
+      "Theoretical yield, experimental yield and % yield"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (3m): What is the mole concept? Calculate the number of molecules in 36 g of water.** — Mole: the amount containing as many particles as atoms in exactly 12 g of C-12; 1 mol = 6.022 × 10²³ particles. M(H₂O) = 18 g/mol; n = 36/18 = 2 mol; N = 2 × 6.022 × 10²³ = **1.204 × 10²⁴ molecules**.",
+      "***36 g of water*** — 2 mol, 1.204 × 10²⁴ molecules (NEB 2023): the classic definition-plus-numerical question.",
+      "Explain: 1 mol = 6.022 × 10²³ particles = molar mass in grams = 22.4 L of gas at STP. Conversions: n = m/M = N/Nₐ = V/22.4."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Mole and its relation with mass, volume and number of particles\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1 mol = 6.022 × 10²³ particles = molar mass in grams = 22.4 L of gas at STP. Conversions: n = m/M = N/Nₐ = V/22.4.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- n = m/M (mass ↔ moles)\n- N = n × Nₐ, Nₐ = 6.022 × 10²³ (particles)\n- V = n × 22.4 L (gas at STP)\n- Molar mass M = Σ(atomic masses) in g/mol",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The mole hop — every stoichiometric calculation passes through moles: mass → mol → target quantity.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Molar mass (g/mol) vs molecular mass (u)",
+          "numerically equal, different units and meaning — one is per mole, the other per molecule."
+        ],
+        [
+          "Nₐ vs 22.4 L",
+          "Nₐ counts particles in one mole of anything; 22.4 L is the volume of one mole of gas at STP only."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- n = m/M (mass ↔ moles)\n- N = n × Nₐ, Nₐ = 6.022 × 10²³ (particles)\n- V = n × 22.4 L (gas at STP)\n- Molar mass M = Σ(atomic masses) in g/mol",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Mass/M, Particles/Nₐ, Gas/22.4 — three doors into the mole.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "One mole contains:",
+          "A",
+          "Avogadro's number."
+        ],
+        [
+          "Q2",
+          "The mole is defined against:",
+          "B",
+          "Carbon-12 standard."
+        ],
+        [
+          "Q3",
+          "Moles in 36 g of water:",
+          "B",
+          "36/18."
+        ],
+        [
+          "Q4",
+          "Number of molecules in 36 g water:",
+          "B",
+          "2 × Nₐ."
+        ],
+        [
+          "Q5",
+          "5.6 L of O₂ at STP weighs:",
+          "B",
+          "0.25 mol × 32."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mole and its relation with mass, volume and number of particles Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+        "Mole and its relation with mass, volume and number of particles",
+        "1. Topic Introduction — Chemistry's Currency Converter",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mole and its relation with mass, volume and number of particles — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mole and its relation with mass, volume and number of particles labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1 mol = 6.022 × 10²³ particles = molar mass in grams = 22.4 L of gas at STP. Conversions: n = m/M = N/Nₐ = V/22.4.",
+        "- n = m/M (mass ↔ moles)\n- N = n × Nₐ, Nₐ = 6.022 × 10²³ (particles)\n- V = n × 22.4 L (gas at STP)\n- Molar mass M = Σ(atomic masses) in g/mol"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Mole and its relation with mass, volume and number of particles",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **mole** is chemistry's counting unit: 6.022 × 10²³ particles (Avogadro's number), defined against exactly 12 g of carbon-12. One mole equals the molar mass in grams (n = m/M), contains Nₐ particles (N = nNₐ), and occupies 22.4 L as a gas at STP (n = V/22.4). Molar mass (g/mol) and molecular mass (u) are numerically equal but differ in meaning; a mole is a count, a molecule is a particle. 36 g of water = 2 mol = 1.204 × 10²⁴ molecules (NEB 2023).",
+          "**The mole hop** — every stoichiometric calculation passes through moles: mass → mol → target quantity.",
+          "1 mol = 6.022 × 10²³ particles = molar mass in grams = 22.4 L of gas at STP. Conversions: n = m/M = N/Nₐ = V/22.4."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Chemistry's Currency Converter",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The mole is the amount of substance containing as many elementary entities as there are atoms in exactly 12 g of carbon-12.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- n = m/M (mass ↔ moles)\n- N = n × Nₐ, Nₐ = 6.022 × 10²³ (particles)\n- V = n × 22.4 L (gas at STP)\n- Molar mass M = Σ(atomic masses) in g/mol"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***36 g of water*** — 2 mol, 1.204 × 10²⁴ molecules (NEB 2023): the classic definition-plus-numerical question."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Molar mass (g/mol) vs molecular mass (u):** numerically equal, different units and meaning — one is per mole, the other per molecule.",
+          "**Nₐ vs 22.4 L:** Nₐ counts particles in one mole of anything; 22.4 L is the volume of one mole of *gas* at STP only."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Mass/M, Particles/Nₐ, Gas/22.4 — three doors into the mole.\"",
+          "In definition questions, quote the carbon-12 standard AND Avogadro's number — both carry marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2023 (3m): What is the mole concept? Calculate the number of molecules in 36 g of water.** — Mole: the amount containing as many particles as atoms in exactly 12 g of C-12; 1 mol = 6.022 × 10²³ particles. M(H₂O) = 18 g/mol; n = 36/18 = 2 mol; N = 2 × 6.022 × 10²³ = **1.204 × 10²⁴ molecules**."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: One mole contains:",
     "saq": "5-mark SAQ: The **mole** is chemistry's counting unit: 6.022 × 10²³ particles (Avogadro's number), defined against exactly 12 g of carbon-12. One mole equals the molar mass in grams (n = m/M), contains Nₐ particles (N = nNₐ), and occupies 22.4 L as a gas at STP (n = V/22.4). Molar mass (g/mol) and molecular mass (u) are numerically equal but differ in meaning; a mole is a count, a molecule is a particle. 36 g of water = 2 mol = 1.204 × 10²⁴ molecules (NEB 2023). Use - n = m/M (mass ↔ moles)\n- N = n × Nₐ, Nₐ = 6.022 × 10²³ (particles)\n- V = n × 22.4 L (gas at STP)\n- Molar mass M = Σ(atomic masses) in g/mol. Write five distinct 1-mark elements.",
@@ -288,6 +634,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/stoichiometry/04-mole-and-its-relation-with-mass-volume-and-number-of-particles.json"
     ]

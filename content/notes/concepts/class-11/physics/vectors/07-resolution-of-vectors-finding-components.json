@@ -222,5 +222,437 @@
     "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
     "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
     "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Deep dive: choosing the reference axis wisely",
+        "Vectors",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+        "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+        "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand.",
+        "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+        "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 63,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors"
+    ],
+    "leadsTo": [
+      "Scalar and vector products"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 63,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Resolution of vectors; unit vectors\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors. It prepares the learner for: Scalar and vector products. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks).",
+    "coreConcept": "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant. · Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning. · Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand. · Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ · Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ · Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: choosing the reference axis wisely → Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: 50 N at 37°: Fₓ = 40 N, F_y = 30 N (3-4-5 triangle in degrees ≈ 37°/53°) — recognise Pythagorean triples to skip trig. · Example: projectile initial velocity u at angle θ: horizontal u cos θ (constant), vertical u sin θ (accelerated) — resolution is the whole projectile chapter's first step. · A force of 20 N acts at 60° above the horizontal. Find its horizontal and vertical components. [Solution: $F_x = 20\\cos60° = 10\\,\\text{N}$. $F_y = 20\\sin60° = 20\\cdot(\\sqrt{3}/2) = 10\\sqrt{3} \\approx 17.32\\,\\text{N}$.]"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors · Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors · Exam Tip 4: Learn the derivations for Resolution of vectors; unit vectors thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Triangle, parallelogram and polygon laws of vectors",
+      "Read the core definition: Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is th…",
+      "Study Deep dive: choosing the reference axis wisely",
+      "Study Vectors",
+      "Study Diagrams",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Deep dive: choosing the reference axis wisely",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "Un…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "A f…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "Co…",
+        "Ang…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
+      "Q2. Solve problems related to Resolution of vectors; unit vectors.",
+      "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
+      "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
+      "Q5. What are the applications of Resolution of vectors; unit vectors?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Resolution of vectors; unit vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Resolution of vectors; unit vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Component formula is always $F\\cos\\theta$",
+          "The component along the axis the angle is measured from uses cosine. The component along the perpendicular axis uses sine. Both formulas change based on reference axis."
+        ],
+        [
+          "The angle 30° means the x-component is $F\\sin30°$",
+          "It depends on which axis 30° is measured from. If 30° is from the x-axis, $F_x = F\\cos30°$ and $F_y = F\\sin30°$. If 30° is from the y-axis, the formulas swap."
+        ],
+        [
+          "Components are always positive",
+          "Components can be negative if the vector points in the negative direction of an axis. Sign indicates direction along that axis, not magnitude."
+        ],
+        [
+          "Angle is always from the x-axis",
+          "The angle can be from any reference axis. You must state which axis the angle is measured from, or use unambiguous notation (e.g., '30° above the horizontal')."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The y-component of A at angle θ to x-axis is:",
+          "B",
+          "Opposite side."
+        ],
+        [
+          "Q2",
+          "Maximum component of a vector is along:",
+          "B",
+          "cos0 = 1."
+        ],
+        [
+          "Q3",
+          "Which statement about Resolution of vectors; unit vectors is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Resolution of vectors; unit vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws of vectors",
+        "Resolution of vectors; unit vectors",
+        "Deep dive: choosing the reference axis wisely",
+        "Vectors",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Resolution of vectors; unit vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Resolution of vectors; unit vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+        "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+        "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand.",
+        "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+        "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Resolution of vectors; unit vectors",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics.",
+          "Components along a direction are projections: the dot product a·n̂ is the component along n̂ — connecting this chapter to dot products.",
+          "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+          "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: choosing the reference axis wisely",
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
+          "R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Components: aₓ = a cos θ, a_y = a sin θ; a = aₓî + a_yĵ",
+          "Recombination: a = √(aₓ² + a_y²), tan θ = a_y/aₓ",
+          "Unit vectors: î ⊥ ĵ ⊥ k̂; any vector = sum of its components"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: 50 N at 37°: Fₓ = 40 N, F_y = 30 N (3-4-5 triangle in degrees ≈ 37°/53°) — recognise Pythagorean triples to skip trig.",
+          "Example: projectile initial velocity u at angle θ: horizontal u cos θ (constant), vertical u sin θ (accelerated) — resolution is the whole projectile chapter's first step."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Component formula is always $F\\cos\\theta$ — The component along the axis the angle is measured from uses cosine. The component along the perpendicular axis uses sine. Both formulas change based on reference axis.",
+          "The angle 30° means the x-component is $F\\sin30°$ — It depends on which axis 30° is measured from. If 30° is from the x-axis, $F_x = F\\cos30°$ and $F_y = F\\sin30°$. If 30° is from the y-axis, the formulas swap.",
+          "Components are always positive — Components can be negative if the vector points in the negative direction of an axis. Sign indicates direction along that axis, not magnitude.",
+          "Angle is always from the x-axis — The angle can be from any reference axis. You must state which axis the angle is measured from, or use unambiguous notation (e.g., '30° above the horizontal')."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+          "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos.",
+          "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
+          "Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+          "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
+          "Q2. Solve problems related to Resolution of vectors; unit vectors."
+        ]
+      }
+    ]
+  }
 }

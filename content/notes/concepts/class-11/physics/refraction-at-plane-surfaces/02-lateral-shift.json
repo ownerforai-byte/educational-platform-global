@@ -261,5 +261,371 @@
   "numericals": [
     "Problem: Light passes from water (n = 1.33) to glass (n = 1.5) at 40° incidence — find the refraction angle.",
     "Problem: Find the critical angle for glass–air (n = 1.5)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Lateral Shift — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lateral Shift Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between refractive indices",
+        "Lateral Shift",
+        "1. Topic Introduction — The Slab That Shifts but Doesn't Bend",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lateral Shift — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lateral Shift labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+        "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-at-plane-surfaces",
+    "syllabusIndex": 79,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Laws of refraction: refractive index",
+      "Relation between refractive indices"
+    ],
+    "leadsTo": [
+      "Total internal reflection"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Refraction at Plane Surfaces",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 79,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction at Plane Surfaces), \"Lateral Shift\" is a quantitative concept topic. It builds on: Laws of refraction: refractive index; Relation between refractive indices. It prepares the learner for: Total internal reflection. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Parallel faces cancel the bending but not the displacement — the essence of slab refraction.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Laws of refraction: refractive index and Relation between refractive indices before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Parallel faces cancel the bending but not the displacement — the essence of slab refraction."
+      },
+      {
+        "stage": "Key principles",
+        "content": "x = t sin(i − r)/cos r; emergent ray ∥ incident ray. · Parallel faces cancel the bending but not the displacement — the essence of slab refraction."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Slab That Shifts but Doesn't Bend → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Thick window pane — objects seen through it sit slightly off-line. · Why do optical instruments use thin windows?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 2m expects the factor list — a compact memorised answer. · \"Name the three factors: thickness, angle of incidence, refractive index.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relation between refractive indices",
+      "Read the core definition: Parallel faces cancel the bending but not the displacement — the essence of slab refraction.",
+      "Study 1. Topic Introduction — The Slab That Shifts but Doesn't Bend",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Slab That Shifts but Doesn't Bend",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A ray passing through a **parallel-sided slab** refracts towards the normal at the first face and away at the second; because the faces are parallel the internal angles match, so the emergent angle equals the incident angle (i = e) and the emergent ray is **parallel** to the incident one. The path is, however, displaced sideways by the **lateral shift** $x = \\dfrac{t\\sin(i-r)}{\\cos r}$, which grows with the **thickness** of the slab, the **angle of incidence** and the **refractive index** of the glass (NEB 2024, 2m), and vanishes at normal incidence. Prisms break this cancellation by using non-parallel faces — the seed of dispersion."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short (2m): Why is the lateral shift zero at normal incidence?** — At i = 0 the ray enters without bending (r = 0); the incident and emergent paths are collinear, so sin(i − r) = 0 and x = 0.",
+      "***Thick window pane*** — objects seen through it sit slightly off-line.",
+      "Explain: x = t sin(i − r)/cos r; emergent ray ∥ incident ray."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Lateral Shift\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Lateral Shift — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Parallel faces cancel the bending but not the displacement — the essence of slab refraction.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Parallel, not coincident",
+          "the emergent ray keeps the incident direction but sits displaced sideways by x."
+        ],
+        [
+          "i = e for a slab",
+          "the two refractions cancel in angle, not in position."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Name the three factors: thickness, angle of incidence, refractive index.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The critical angle for a medium of n = 2 is:",
+          "A",
+          "sin C = 1/2."
+        ],
+        [
+          "Q2",
+          "Light travelling from glass to air above C undergoes:",
+          "C",
+          "No refracted ray."
+        ],
+        [
+          "Q3",
+          "Which statement about Lateral Shift is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Lateral Shift — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lateral Shift Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between refractive indices",
+        "Lateral Shift",
+        "1. Topic Introduction — The Slab That Shifts but Doesn't Bend",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lateral Shift — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lateral Shift labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+        "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Lateral Shift",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A ray passing through a **parallel-sided slab** refracts towards the normal at the first face and away at the second; because the faces are parallel the internal angles match, so the emergent angle equals the incident angle (i = e) and the emergent ray is **parallel** to the incident one. The path is, however, displaced sideways by the **lateral shift** $x = \\dfrac{t\\sin(i-r)}{\\cos r}$, which grows with the **thickness** of the slab, the **angle of incidence** and the **refractive index** of the glass (NEB 2024, 2m), and vanishes at normal incidence. Prisms break this cancellation by using non-parallel faces — the seed of dispersion.",
+          "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction.",
+          "x = t sin(i − r)/cos r; emergent ray ∥ incident ray."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Slab That Shifts but Doesn't Bend",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The lateral shift produced by a parallel-sided slab increases with thickness, angle of incidence and refractive index.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Thick window pane*** — objects seen through it sit slightly off-line."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Parallel, not coincident:** the emergent ray keeps the incident direction but sits displaced sideways by x.",
+          "**i = e for a slab** — the two refractions cancel in angle, not in position."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Name the three factors: thickness, angle of incidence, refractive index.\"",
+          "The 2024 2m expects the factor list — a compact memorised answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Short (2m): Why is the lateral shift zero at normal incidence?** — At i = 0 the ray enters without bending (r = 0); the incident and emergent paths are collinear, so sin(i − r) = 0 and x = 0."
+        ]
+      }
+    ]
+  }
 }

@@ -269,5 +269,374 @@
   "numericals": [
     "Problem: Find the rms speed of O₂ molecules at 300 K (M = 0.032 kg/mol).",
     "Problem: Compute the average translational KE of a gas molecule at 300 K."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Derivation of pressure exerted by gas — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivation of pressure exerted by gas Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Kinetic-molecular model of an ideal gas",
+        "Derivation of pressure exerted by gas",
+        "1. Topic Introduction — From Collisions to Pressure",
+        "2. Fundamental Concepts",
+        "Deep dive: pressure from momentum bookkeeping",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivation of pressure exerted by gas — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivation of pressure exerted by gas labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Pressure derivation P = ⅓ρc̄² = Nmc̄²/3V: each molecule's wall collision transfers 2mvₓ momentum, and summing over N molecules averaging vₓ² = c̄²/3 gives the result — pressure is momentum transfer per area per time.",
+        "- P = Nm c̄²/3V = ⅓ρc̄²\n- ½m c̄² = (3/2)k_BT\n- v_rms = √(3P/ρ) = √(3RT/M)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "ideal-gas",
+    "syllabusIndex": 43,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ideal gas equation",
+      "Molecular properties of matter",
+      "Kinetic-molecular model of an ideal gas"
+    ],
+    "leadsTo": [
+      "Average translational kinetic energy of gas molecule",
+      "Boltzmann constant, root mean square speed",
+      "Heat capacities of gases and solids"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Ideal Gas",
+    "nebPriorityScore": 69,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 43,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Ideal Gas), \"Derivation of pressure exerted by gas\" is a derivation & proof topic. It builds on: Molecular properties of matter; Kinetic-molecular model of an ideal gas. It prepares the learner for: Average translational kinetic energy of gas molecule; Boltzmann constant, root mean square speed. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Momentum per collision = 2mu; time per round trip = 2l/u — the two numbers that build the derivation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Molecular properties of matter and Kinetic-molecular model of an ideal gas before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Momentum per collision = 2mu; time per round trip = 2l/u — the two numbers that build the derivation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Pressure derivation P = ⅓ρc̄² = Nmc̄²/3V: each molecule's wall collision transfers 2mvₓ momentum, and summing over N molecules averaging vₓ² = c̄²/3 gives the result — pressure is momentum transfer per area per time. · Momentum per collision = 2mu; time per round trip = 2l/u — the two numbers that build the derivation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- P = Nm c̄²/3V = ⅓ρc̄²\n- ½m c̄² = (3/2)k_BT\n- v_rms = √(3P/ρ) = √(3RT/M)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — From Collisions to Pressure → 2. Fundamental Concepts → Deep dive: pressure from momentum bookkeeping → 3. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "N₂ at 300 K — v_rms = 517 m/s, faster than a jetliner. · Why does the derivation not need to track molecular paths in detail?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write all six steps; the ⅓ and the averaging are where marks live. · \"Six steps: collision → momentum → time → rate → sum → ⅓.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Kinetic-molecular model of an ideal gas",
+      "Read the core definition: Momentum per collision = 2mu; time per round trip = 2l/u — the two numbers that build the derivation.",
+      "Study 1. Topic Introduction — From Collisions to Pressure",
+      "Study 2. Fundamental Concepts",
+      "Study Deep dive: pressure from momentum bookkeeping",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — From Collisions to Pressure",
+        "2. Fundamental Concepts",
+        "Deep dive: pressure from momentum bookkeeping",
+        "3. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The kinetic-theory pressure derivation proceeds in six steps: one wall collision reverses momentum $mu \\to -mu$ (transfer $2mu$); the round trip takes $2l/u$; one molecule delivers momentum at rate $mu^2/l$; summing over N molecules gives force $m\\sum u_i^2/l$; dividing by the wall area $l^2$ gives $P = Nm\\bar{u^2}/V$; and isotropy ($\\bar{u^2} = \\bar{c^2}/3$) yields the boxed result $P = \\frac{1}{3}\\rho\\bar{c^2}$. Equating with $PV = Nk_BT$ makes temperature molecular: $\\bar{KE} = \\frac{3}{2}k_BT$, and the **rms speed** $v_{rms} = \\sqrt{3RT/M}$ follows — 517 m/s for nitrogen, 1.9 km/s for hydrogen at 300 K."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the rms speed of hydrogen molecules (M = 2 g/mol) at 300 K.** — v_rms = √(3×8.31×300/0.002) = √(3.74×10⁶) = 1934 m/s ≈ 1.9 km/s — why hydrogen escapes Earth's upper atmosphere.",
+      "***N₂ at 300 K*** — v_rms = 517 m/s, faster than a jetliner.",
+      "Explain: Pressure derivation P = ⅓ρc̄² = Nmc̄²/3V: each molecule's wall collision transfers 2mvₓ momentum, and summing over N molecules averaging vₓ² = c̄²/3 gives the result — pressure is momentum transfer per area per time."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Derivation of pressure exerted by gas\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Derivation of pressure exerted by gas — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Pressure derivation P = ⅓ρc̄² = Nmc̄²/3V: each molecule's wall collision transfers 2mvₓ momentum, and summing over N molecules averaging vₓ² = c̄²/3 gives the result — pressure is momentum transfer per area per time.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- P = Nm c̄²/3V = ⅓ρc̄²\n- ½m c̄² = (3/2)k_BT\n- v_rms = √(3P/ρ) = √(3RT/M)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Momentum per collision = 2mu; time per round trip = 2l/u — the two numbers that build the derivation.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The ⅓ comes from three dimensions",
+          "u² = v² = w² = c̄²/3 on average."
+        ],
+        [
+          "Round trip 2l, not l",
+          "the molecule must return before hitting the same wall again."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- P = Nm c̄²/3V = ⅓ρc̄²\n- ½m c̄² = (3/2)k_BT\n- v_rms = √(3P/ρ) = √(3RT/M)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Six steps: collision → momentum → time → rate → sum → ⅓.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Average translational KE of gas molecules is proportional to:",
+          "C",
+          "(3/2)kT."
+        ],
+        [
+          "Q2",
+          "At the same temperature, lighter gas molecules have:",
+          "B",
+          "c ∝ 1/√m."
+        ],
+        [
+          "Q3",
+          "Which statement about Derivation of pressure exerted by gas is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Derivation of pressure exerted by gas — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Derivation of pressure exerted by gas Ideal Gas diagram",
+      "schematic": true,
+      "nodes": [
+        "Kinetic-molecular model of an ideal gas",
+        "Derivation of pressure exerted by gas",
+        "1. Topic Introduction — From Collisions to Pressure",
+        "2. Fundamental Concepts",
+        "Deep dive: pressure from momentum bookkeeping",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Derivation of pressure exerted by gas — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Derivation of pressure exerted by gas labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Pressure derivation P = ⅓ρc̄² = Nmc̄²/3V: each molecule's wall collision transfers 2mvₓ momentum, and summing over N molecules averaging vₓ² = c̄²/3 gives the result — pressure is momentum transfer per area per time.",
+        "- P = Nm c̄²/3V = ⅓ρc̄²\n- ½m c̄² = (3/2)k_BT\n- v_rms = √(3P/ρ) = √(3RT/M)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Derivation of pressure exerted by gas",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The kinetic-theory pressure derivation proceeds in six steps: one wall collision reverses momentum $mu \\to -mu$ (transfer $2mu$); the round trip takes $2l/u$; one molecule delivers momentum at rate $mu^2/l$; summing over N molecules gives force $m\\sum u_i^2/l$; dividing by the wall area $l^2$ gives $P = Nm\\bar{u^2}/V$; and isotropy ($\\bar{u^2} = \\bar{c^2}/3$) yields the boxed result $P = \\frac{1}{3}\\rho\\bar{c^2}$. Equating with $PV = Nk_BT$ makes temperature molecular: $\\bar{KE} = \\frac{3}{2}k_BT$, and the **rms speed** $v_{rms} = \\sqrt{3RT/M}$ follows — 517 m/s for nitrogen, 1.9 km/s for hydrogen at 300 K.",
+          "**Momentum per collision = 2mu; time per round trip = 2l/u** — the two numbers that build the derivation.",
+          "Pressure derivation P = ⅓ρc̄² = Nmc̄²/3V: each molecule's wall collision transfers 2mvₓ momentum, and summing over N molecules averaging vₓ² = c̄²/3 gives the result — pressure is momentum transfer per area per time."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — From Collisions to Pressure",
+          "2. Fundamental Concepts",
+          "Deep dive: pressure from momentum bookkeeping",
+          "3. Conceptual Relationships",
+          "\"The pressure of an ideal gas is two-thirds of the translational kinetic energy per unit volume.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- P = Nm c̄²/3V = ⅓ρc̄²\n- ½m c̄² = (3/2)k_BT\n- v_rms = √(3P/ρ) = √(3RT/M)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***N₂ at 300 K*** — v_rms = 517 m/s, faster than a jetliner."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**The ⅓ comes from three dimensions:** u² = v² = w² = c̄²/3 on average.",
+          "**Round trip 2l, not l:** the molecule must return before hitting the same wall again."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Six steps: collision → momentum → time → rate → sum → ⅓.\"",
+          "Write all six steps; the ⅓ and the averaging are where marks live."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): Find the rms speed of hydrogen molecules (M = 2 g/mol) at 300 K.** — v_rms = √(3×8.31×300/0.002) = √(3.74×10⁶) = 1934 m/s ≈ 1.9 km/s — why hydrogen escapes Earth's upper atmosphere."
+        ]
+      }
+    ]
+  }
 }

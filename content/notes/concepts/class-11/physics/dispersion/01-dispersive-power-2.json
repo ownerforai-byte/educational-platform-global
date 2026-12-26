@@ -180,5 +180,416 @@
   "numericals": [
     "Problem: A 50 N force at 60° moves a body 5 m. Find the work done.",
     "Problem: A 60 kg person climbs 5 m stairs in 10 s. Find the power (g = 10)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Dispersive Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Dispersive Power",
+        "Dispersion",
+        "Diagram: Dispersive power - figure 2",
+        "Diagram: Dispersive power - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dispersive Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dispersive power is dimensionless and material-only: it compares how much a material separates colours relative to how much it bends them.",
+        "Dispersive power: $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$ (μ_y the mean of μ_v and μ_r).",
+        "Angular dispersion: $\\theta = \\delta_v - \\delta_r = (\\mu_v - \\mu_r)A$ for a prism of small angle A."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dispersion",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Dispersive Power\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Dispersion separates white light because refractive index depends on wavelength — n_violet > n_red, so violet bends most and emerges lowest in the spectrum.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Dispersion separates white light because refractive index depends on wavelength — n_violet > n_red, so violet bends most and emerges lowest in the spectrum."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Dispersive power is dimensionless and material-only: it compares how much a material separates colours relative to how much it bends them. · Dispersion separates white light because refractive index depends on wavelength — n_violet > n_red, so violet bends most and emerges lowest in the spectrum. · Dispersive power ω = (n_V − n_R)/(n − 1) measures spread per unit mean deviation — flint glass (ω ≈ 0.05) disperses about twice as strongly as crown glass (ω ≈ 0.02). · Angular dispersion = (n_V − n_R)A is the actual fan-out; dividing by mean deviation δ_y gives the dimensionless dispersive power."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Dispersive power: $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$ (μ_y the mean of μ_v and μ_r). · Angular dispersion: $\\theta = \\delta_v - \\delta_r = (\\mu_v - \\mu_r)A$ for a prism of small angle A."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Dispersion → Diagram: Dispersive power - figure 2 → Diagram: Dispersive power - figure 3 → Diagram: Dispersive power - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: crown prism A = 6°, n_V = 1.525, n_R = 1.515 → angular dispersion = 0.010 × 6° = 0.06°; with n_y = 1.52, ω = 0.010/0.52 ≈ 0.019. · Example: an achromatic combination needs ω₁δ₁ + ω₂δ₂ = 0 — crown (small ω, small δ) plus inverted flint (large ω, opposite δ) cancels colour but keeps some net deviation. · A prism of angle $6°$ has refractive indices $n_r = 1.514$ and $n_v = 1.524$. Calculate the angular dispersion and the dispersive power. Solution: Angular dispersion $= (n_v - n_r)A = (1.524 - 1.514) \\times 6° = 0.06° = 3.6'$. Mean refractive index $n_y \\approx 1.519$, so $\\omega = \\frac{1.524 - 1.514}{1.519 - 1} = \\frac{0.010}{0.519} \\approx 0.0193$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Pure spectrum and dispersive power · Exam Tip 2: Practice previous year questions on Pure spectrum and dispersive power · Exam Tip 4: Learn the derivations for Pure spectrum and dispersive power thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Dispersion separates white light because refractive index depends on wavelength — n_violet > n_red, so violet bends most and emerges lowest…",
+      "Study Dispersion",
+      "Study Diagram: Dispersive power - figure 2",
+      "Study Diagram: Dispersive power - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "Di…"
+      ],
+      "mechanism": [
+        "Dispersion",
+        "Diagram: Dispersive power - figure 2",
+        "Diagram: Dispersive power - figure 3",
+        "Diagram: Dispersive power - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "Di…",
+        "The…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Pure spectrum and dispersive power is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define and explain Pure spectrum and dispersive power with suitable example.",
+      "Q2. Solve problems related to Pure spectrum and dispersive power.",
+      "Q3. Differentiate between various aspects of Pure spectrum and dispersive power.",
+      "Q4. Derive the key formula related to Pure spectrum and dispersive power.",
+      "Q5. What are the applications of Pure spectrum and dispersive power?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dispersive Power\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dispersive Power — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Dispersive power is dimensionless and material-only: it compares how much a material separates colours relative to how much it bends them.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Dispersive power: $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$ (μ_y the mean of μ_v and μ_r).",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Angular dispersion: $\\theta = \\delta_v - \\delta_r = (\\mu_v - \\mu_r)A$ for a prism of small angle A.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Dispersion separates white light because refractive index depends on wavelength — n_violet > n_red, so violet bends most and emerges lowest in the spectrum.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Dispersive power ω = (n_V − n_R)/(n − 1) measures spread per unit mean deviation — flint glass (ω ≈ 0.05) disperses about twice as strongly as crown glass (ω ≈ 0.02).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dispersive power is NOT the same as angular dispersion",
+          "dispersive power is dimensionless (a ratio), while angular dispersion has units of angle and depends on the prism angle."
+        ],
+        [
+          "A larger refractive index does not necessarily mean a larger dispersive power",
+          "flint glass has both a higher $n$ and a higher $\\omega$ than crown glass, but the two properties are independent."
+        ],
+        [
+          "Dispersion is NOT caused by the prism absorbing different colours",
+          "all colours pass through; they simply bend by different amounts because $n$ depends on wavelength."
+        ],
+        [
+          "The colours in a spectrum do not have sharp boundaries",
+          "the seven colours (VIBGYOR) are a convention. The spectrum is a continuous gradient of wavelengths."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Dispersive power: $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$ (μ_y the mean of μ_v and μ_r).",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Angular dispersion: $\\theta = \\delta_v - \\delta_r = (\\mu_v - \\mu_r)A$ for a prism of small angle A.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Compute ω in two moves: numerator (n_V − n_R), denominator (mean n − 1) — never use the prism angle in ω itself.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Spectrum-order memory: 'VIBGYOR from top violet?' — no: violet deviates MOST so it appears at the BOTTOM of the emerging fan; red on top.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Work done by centripetal force in circular motion is:",
+          "B",
+          "Force ⊥ displacement."
+        ],
+        [
+          "Q2",
+          "1 horsepower ≈:",
+          "A",
+          "Standard conversion."
+        ],
+        [
+          "Q3",
+          "Which statement about Pure spectrum and dispersive power is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dispersive Power — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Dispersive Power",
+        "Dispersion",
+        "Diagram: Dispersive power - figure 2",
+        "Diagram: Dispersive power - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dispersive Power — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dispersive Power labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Dispersive power is dimensionless and material-only: it compares how much a material separates colours relative to how much it bends them.",
+        "Dispersive power: $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$ (μ_y the mean of μ_v and μ_r).",
+        "Angular dispersion: $\\theta = \\delta_v - \\delta_r = (\\mu_v - \\mu_r)A$ for a prism of small angle A."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Dispersive Power",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Pure spectrum and dispersive power is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Dispersion separates white light because refractive index depends on wavelength — n_violet > n_red, so violet bends most and emerges lowest in the spectrum.",
+          "Dispersive power ω = (n_V − n_R)/(n − 1) measures spread per unit mean deviation — flint glass (ω ≈ 0.05) disperses about twice as strongly as crown glass (ω ≈ 0.02).",
+          "Angular dispersion = (n_V − n_R)A is the actual fan-out; dividing by mean deviation δ_y gives the dimensionless dispersive power.",
+          "Dispersive power is dimensionless and material-only: it compares how much a material separates colours relative to how much it bends them."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Dispersion",
+          "Diagram: Dispersive power - figure 2",
+          "Diagram: Dispersive power - figure 3",
+          "Diagram: Dispersive power - figure 4",
+          "The dispersive power of a prism is the ratio of the angular dispersion of its extreme wavelengths to its mean deviation.",
+          "Because refractive index increases as wavelength decreases, violet light deviates more than red in a prism, spreading white light into a spectrum."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Dispersive power: $\\omega = \\frac{\\mu_v - \\mu_r}{\\mu_y - 1}$ (μ_y the mean of μ_v and μ_r).",
+          "Angular dispersion: $\\theta = \\delta_v - \\delta_r = (\\mu_v - \\mu_r)A$ for a prism of small angle A."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: crown prism A = 6°, n_V = 1.525, n_R = 1.515 → angular dispersion = 0.010 × 6° = 0.06°; with n_y = 1.52, ω = 0.010/0.52 ≈ 0.019.",
+          "Example: an achromatic combination needs ω₁δ₁ + ω₂δ₂ = 0 — crown (small ω, small δ) plus inverted flint (large ω, opposite δ) cancels colour but keeps some net deviation."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Dispersive power is NOT the same as angular dispersion — dispersive power is dimensionless (a ratio), while angular dispersion has units of angle and depends on the prism angle.",
+          "A larger refractive index does not necessarily mean a larger dispersive power — flint glass has both a higher $n$ and a higher $\\omega$ than crown glass, but the two properties are independent.",
+          "Dispersion is NOT caused by the prism absorbing different colours — all colours pass through; they simply bend by different amounts because $n$ depends on wavelength.",
+          "The colours in a spectrum do not have sharp boundaries — the seven colours (VIBGYOR) are a convention. The spectrum is a continuous gradient of wavelengths."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Compute ω in two moves: numerator (n_V − n_R), denominator (mean n − 1) — never use the prism angle in ω itself.",
+          "Spectrum-order memory: 'VIBGYOR from top violet?' — no: violet deviates MOST so it appears at the BOTTOM of the emerging fan; red on top.",
+          "Exam Tip 1: Focus on numerical problems from Pure spectrum and dispersive power",
+          "Exam Tip 2: Practice previous year questions on Pure spectrum and dispersive power"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q1. Define and explain Pure spectrum and dispersive power with suitable example.",
+          "Q2. Solve problems related to Pure spectrum and dispersive power."
+        ]
+      }
+    ]
+  }
 }

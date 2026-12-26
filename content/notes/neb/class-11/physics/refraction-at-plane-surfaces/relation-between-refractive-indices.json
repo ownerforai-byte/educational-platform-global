@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "refraction-at-plane-surfaces",
@@ -280,6 +280,358 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction at Plane Surfaces), \"Relation between refractive indices\" is a derivation & proof topic. It builds on: Laws of refraction: refractive index. It prepares the learner for: Lateral shift; Total internal reflection. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The Snell's-law constant IS the relative refractive index — one quantity, several faces.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Laws of refraction: refractive index before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The Snell's-law constant IS the relative refractive index — one quantity, several faces."
+      },
+      {
+        "stage": "Key principles",
+        "content": "n₂₁ = n₂/n₁ = v₁/v₂ = sin i/sin r; n₁₂ = 1/n₂₁. · Looking into water, objects appear raised by factor n. · The Snell's-law constant IS the relative refractive index — one quantity, several faces."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- n₂₁ = n₂/n₁ = v₁/v₂\n- Apparent depth = real depth/n\n- n₁₂ = 1/n₂₁"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Chaining Media Together → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — fish at 1.2 m in water: apparent depth 0.9 m. · Why does a bucket of water look shallower than it is?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote the direction of view in the answer — 'appears raised to an observer above'. · \"Divide by n looking down into water; multiply looking from water up.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Laws of refraction: refractive index",
+      "Read the core definition: The Snell's-law constant IS the relative refractive index — one quantity, several faces.",
+      "Study 1. Topic Introduction — Chaining Media Together",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Chaining Media Together",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **relative refractive index** of medium 2 with respect to medium 1 is $n_{21} = n_2/n_1 = v_1/v_2 = \\sin i/\\sin r$; reversing the media simply inverts it ($n_{12} = 1/n_{21}$), and absolute indices (measured against vacuum) chain through any number of media. A direct consequence is **apparent depth**: looking vertically into a medium of index n, depths shrink by the factor n — apparent depth = real depth/n. NEB 2024's fish (1.2 m deep in water, μ = 4/3) appears at 0.9 m (3m), which is exactly why spear-fishers aim below the visible fish."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Refraction at Plane Surfaces",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 69,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-at-plane-surfaces",
+    "syllabusIndex": 69,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Laws of refraction: refractive index"
+    ],
+    "leadsTo": [
+      "Lateral shift",
+      "Total internal reflection"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A coin lies at the bottom of a 3 m deep water tank (n = 4/3). Find its apparent depth.** — apparent = 3/(4/3) = 2.25 m — the coin seems 2.25 m below the surface.",
+      "***NEB 2024*** — fish at 1.2 m in water: apparent depth 0.9 m.",
+      "Explain: n₂₁ = n₂/n₁ = v₁/v₂ = sin i/sin r; n₁₂ = 1/n₂₁.",
+      "Explain: Looking into water, objects appear raised by factor n."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Relation between refractive indices\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Relation between refractive indices — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "n₂₁ = n₂/n₁ = v₁/v₂ = sin i/sin r; n₁₂ = 1/n₂₁.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Looking into water, objects appear raised by factor n.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- n₂₁ = n₂/n₁ = v₁/v₂\n- Apparent depth = real depth/n\n- n₁₂ = 1/n₂₁",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The Snell's-law constant IS the relative refractive index — one quantity, several faces.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Apparent depth = real/n",
+          "the fish looks shallower (closer to the surface), not deeper."
+        ],
+        [
+          "Relative vs absolute",
+          "n₂₁ = n₂/n₁; absolute indices are measured against vacuum."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- n₂₁ = n₂/n₁ = v₁/v₂\n- Apparent depth = real depth/n\n- n₁₂ = 1/n₂₁",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Divide by n looking down into water; multiply looking from water up.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "n₂₁ equals:",
+          "B",
+          "Relative index definition."
+        ],
+        [
+          "Q2",
+          "NEB 2024: fish 1.2 m deep in water (4/3) appears at:",
+          "C",
+          "1.2 × 3/4."
+        ],
+        [
+          "Q3",
+          "Looking into water, apparent depth is:",
+          "B",
+          "Depth shrinks by n."
+        ],
+        [
+          "Q4",
+          "n₁₂ (reverse pair) equals:",
+          "B",
+          "Reciprocal."
+        ],
+        [
+          "Q5",
+          "Light slows from v₁ to v₂ entering medium 2. n₂₁ =",
+          "B",
+          "Speed ratio."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Relation between refractive indices — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Relation between refractive indices Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Laws of refraction: refractive index",
+        "Relation between refractive indices",
+        "1. Topic Introduction — Chaining Media Together",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Relation between refractive indices — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Relation between refractive indices labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "n₂₁ = n₂/n₁ = v₁/v₂ = sin i/sin r; n₁₂ = 1/n₂₁.",
+        "Looking into water, objects appear raised by factor n.",
+        "- n₂₁ = n₂/n₁ = v₁/v₂\n- Apparent depth = real depth/n\n- n₁₂ = 1/n₂₁"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Relation between refractive indices",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **relative refractive index** of medium 2 with respect to medium 1 is $n_{21} = n_2/n_1 = v_1/v_2 = \\sin i/\\sin r$; reversing the media simply inverts it ($n_{12} = 1/n_{21}$), and absolute indices (measured against vacuum) chain through any number of media. A direct consequence is **apparent depth**: looking vertically into a medium of index n, depths shrink by the factor n — apparent depth = real depth/n. NEB 2024's fish (1.2 m deep in water, μ = 4/3) appears at 0.9 m (3m), which is exactly why spear-fishers aim below the visible fish.",
+          "**The Snell's-law constant IS the relative refractive index** — one quantity, several faces.",
+          "n₂₁ = n₂/n₁ = v₁/v₂ = sin i/sin r; n₁₂ = 1/n₂₁.",
+          "Looking into water, objects appear raised by factor n."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Chaining Media Together",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The relative refractive index of medium 2 with respect to medium 1 is the ratio of the absolute refractive index of 2 to that of 1.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- n₂₁ = n₂/n₁ = v₁/v₂\n- Apparent depth = real depth/n\n- n₁₂ = 1/n₂₁"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — fish at 1.2 m in water: apparent depth 0.9 m."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Apparent depth = real/n** — the fish looks *shallower* (closer to the surface), not deeper.",
+          "**Relative vs absolute:** n₂₁ = n₂/n₁; absolute indices are measured against vacuum."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Divide by n looking down into water; multiply looking from water up.\"",
+          "Quote the direction of view in the answer — 'appears raised to an observer above'."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A coin lies at the bottom of a 3 m deep water tank (n = 4/3). Find its apparent depth.** — apparent = 3/(4/3) = 2.25 m — the coin seems 2.25 m below the surface."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: n₂₁ equals:",
     "saq": "5-mark SAQ: The **relative refractive index** of medium 2 with respect to medium 1 is $n_{21} = n_2/n_1 = v_1/v_2 = \\sin i/\\sin r$; reversing the media simply inverts it ($n_{12} = 1/n_{21}$), and absolute indices (measured against vacuum) chain through any number of media. A direct consequence is **apparent depth**: looking vertically into a medium of index n, depths shrink by the factor n — apparent depth = real depth/n. NEB 2024's fish (1.2 m deep in water, μ = 4/3) appears at 0.9 m (3m), which is exactly why spear-fishers aim below the visible fish. Use - n₂₁ = n₂/n₁ = v₁/v₂\n- Apparent depth = real depth/n\n- n₁₂ = 1/n₂₁. Write five distinct 1-mark elements.",
@@ -297,6 +649,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/02-relation-between-refractive-indices.json"
     ]

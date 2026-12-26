@@ -162,5 +162,422 @@
     "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
     "Specific heat of water: 4200 J/kg·K — the reference substance",
     "Heat capacity (whole body): C' = mc; water equivalent W = mc/4200 kg"
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Quantity of heat (H) - mass and temperature dependency — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Quantity of heat (H) - mass and temperature dependency  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Quantity of heat (H) - mass and temperature dependency",
+        "Quantity of heat",
+        "Diagram: Quantity of heat - figure 1",
+        "Diagram: Quantity of heat - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Quantity of heat (H) - mass and temperature dependency — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Quantity of heat (H) - mass and temperature dependency labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Connection of Heat (H) — Mass and Temperature Dependency to other topics",
+        "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
+        "Specific heat of water: 4200 J/kg·K — the reference substance"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Quantity of heat (H) - mass and temperature dependency\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Definition and significance of Heat (H) — Mass and Temperature Dependency.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and significance of Heat (H) — Mass and Temperature Dependency."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Connection of Heat (H) — Mass and Temperature Dependency to other topics · Definition and significance of Heat (H) — Mass and Temperature Dependency."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Heat equation: Q = mcΔT (no state change); Q = mL (state change) · Specific heat of water: 4200 J/kg·K — the reference substance · Heat capacity (whole body): C' = mc; water equivalent W = mc/4200 kg · Heat as Energy Transfer: Heat ($H$) is energy in transit due to temperature difference, not a property of a system. A body contains internal energy $U$; heat is the transfer $\\Delta U = H$ (at constant volume, no work)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Quantity of heat → Diagram: Quantity of heat - figure 1 → Diagram: Quantity of heat - figure 2 → Diagram: Quantity of heat - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Heat as Energy Transfer: Heat ($H$) is energy in transit due to temperature difference, not a property of a system. A body contains internal energy $U$; heat is the transfer $\\Delta U = H$ (at constant volume, no work). · Proportionality Law: $H \\propto m \\Delta\\theta$ for a given substance. This linearity holds only within a single phase (no phase change). During phase transitions, $H = mL$ with constant $\\theta$ — the $H \\propto \\Delta\\theta$ relation breaks down. · Specific Heat Capacity Definition: $c = H/(m\\Delta\\theta)$ is the proportionality constant. It is an intensive property (independent of mass). The SI unit is J/kg·K. Specific heat varies slightly with temperature for real materials; the constant-$c$ approximation is valid for small $\\Delta\\theta$."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "H depends on mass and temperature rise: heating 2 kg of water 20 K takes 168 kJ while 1 kg takes 84 kJ — double either mass or rise and the heat doubles; the cup vs bathtub comparison is this proportionality in daily life. · How much heat is required to raise the temperature of 2.5 kg of water from 20°C to 80°C? $H = mc\\Delta\\theta = 2.5 \\times 4200 \\times 60 = 630{,}000\\text{ J} = 630\\text{ kJ}$. · A 500 g copper block at 100°C is placed in 200 g of water at 20°C. If no heat is lost, what is the final temperature? Set $m_{Cu}c_{Cu}(100 - T) = m_w c_w(T - 20)$. $0.5 \\times 390 \\times (100-T) = 0.2 \\times 4200 \\times (T-20)$. $195(100-T) = 840(T-20)$. $19500 - 195T = 840T - 16800$. $1035T = 36300 \\Rightarrow T \\approx 35.1°\\text{C}$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote water's c = 4200 J/kgK in every solution — it is expected. · Recall the formula for Heat (H) — Mass and Temperature Dependency."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Definition and significance of Heat (H) — Mass and Temperature Dependency.",
+      "Study Quantity of heat",
+      "Study Diagram: Quantity of heat - figure 1",
+      "Study Diagram: Quantity of heat - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "Quantity of heat",
+        "Diagram: Quantity of heat - figure 1",
+        "Diagram: Quantity of heat - figure 2",
+        "Diagram: Quantity of heat - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "He…",
+        "**H…",
+        "**Pr…",
+        "**Spe…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "H…",
+        "A…",
+        "An…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "R…"
+      ]
+    },
+    "summary": "Heat (H) — Mass and Temperature Dependency covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define Heat (H) — Mass and Temperature Dependency.",
+      "Q3. Problem on Heat (H) — Mass and Temperature Dependency.",
+      "H depends on mass and temperature rise: heating 2 kg of water 20 K takes 168 kJ while 1 kg takes 84 kJ — double either mass or rise and the heat doubles; the cup vs bathtub comparison is this proportionality in daily life.",
+      "Explain: Connection of Heat (H) — Mass and Temperature Dependency to other topics"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Quantity of heat (H) - mass and temperature dependency\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Quantity of heat (H) - mass and temperature dependency — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Connection of Heat (H) — Mass and Temperature Dependency to other topics",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Specific heat of water: 4200 J/kg·K — the reference substance",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Heat capacity (whole body): C' = mc; water equivalent W = mc/4200 kg",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Definition and significance of Heat (H) — Mass and Temperature Dependency.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Heat and temperature are the same thing. ✅ Temperature is the average molecular kinetic energy (intensive). Heat is the total energy transferred (extensive). A spark at 2000°C has tiny heat content; a bathtub at 40°C has huge heat content…"
+        ],
+        [
+          "Common error",
+          "❌ A body \"contains\" heat. ✅ A body contains internal energy (kinetic + potential of its molecules). Heat is the TRANSFER of energy due to temperature difference. Once energy is in the body, it's no longer \"heat.\" Think of it like \"payment\"…"
+        ],
+        [
+          "Common error",
+          "❌ All materials heat up at the same rate with the same power. ✅ Different materials have different specific heats. 1 kW heats 1 kg of aluminum ($c=900$) much faster than 1 kg of water ($c=4200$). The aluminum's temperature rises ~4.7× faste…"
+        ],
+        [
+          "Common error",
+          "❌ The formula H = mcΔθ works for phase changes too. ✅ This formula ONLY works when temperature changes WITHOUT a phase change. During melting (ice → water at 0°C) or boiling (water → steam at 100°C), temperature stays constant - you need $H…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Specific heat of water: 4200 J/kg·K — the reference substance",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Heat capacity (whole body): C' = mc; water equivalent W = mc/4200 kg",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Heat as Energy Transfer: Heat ($H$) is energy in transit due to temperature difference, not a property of a system. A body contains internal energy $U$; heat is the transfer $\\Delta U = H$ (at constant volume, no work).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Proportionality Law: $H \\propto m \\Delta\\theta$ for a given substance. This linearity holds only within a single phase (no phase change). During phase transitions, $H = mL$ with constant $\\theta$ — the $H \\propto \\Delta\\…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Specific Heat Capacity Definition: $c = H/(m\\Delta\\theta)$ is the proportionality constant. It is an intensive property (independent of mass). The SI unit is J/kg·K. Specific heat varies slightly with temperature for rea…",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The substance with the highest specific heat is:",
+          "B",
+          "Climate moderator."
+        ],
+        [
+          "Q2",
+          "Heat capacity depends on:",
+          "B",
+          "C = mc."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Quantity of heat (H) - mass and temperature dependency — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Quantity of heat (H) - mass and temperature dependency  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Quantity of heat (H) - mass and temperature dependency",
+        "Quantity of heat",
+        "Diagram: Quantity of heat - figure 1",
+        "Diagram: Quantity of heat - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Quantity of heat (H) - mass and temperature dependency — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Quantity of heat (H) - mass and temperature dependency labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Connection of Heat (H) — Mass and Temperature Dependency to other topics",
+        "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
+        "Specific heat of water: 4200 J/kg·K — the reference substance"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Quantity of heat (H) - mass and temperature dependency",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Heat (H) — Mass and Temperature Dependency covers essential principles and applications.",
+          "Definition and significance of Heat (H) — Mass and Temperature Dependency.",
+          "Connection of Heat (H) — Mass and Temperature Dependency to other topics"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Quantity of heat",
+          "Diagram: Quantity of heat - figure 1",
+          "Diagram: Quantity of heat - figure 2",
+          "Diagram: Quantity of heat - figure 3",
+          "The heat gained or lost by a body without change of state is proportional to its mass and its temperature change.",
+          "Water's high specific heat capacity makes it an effective coolant and heat reservoir in both machines and climate."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Heat equation: Q = mcΔT (no state change); Q = mL (state change)",
+          "Specific heat of water: 4200 J/kg·K — the reference substance",
+          "Heat capacity (whole body): C' = mc; water equivalent W = mc/4200 kg",
+          "**Heat as Energy Transfer:** Heat ($H$) is energy in transit due to temperature difference, not a property of a system. A body contains internal energy $U$; heat is the transfer $\\Delta U = H$ (at constant volume, no work).",
+          "**Proportionality Law:** $H \\propto m \\Delta\\theta$ for a given substance. This linearity holds only within a single phase (no phase change). During phase transitions, $H = mL$ with constant $\\theta$ — the $H \\propto \\Delta\\theta$ relation breaks down.",
+          "**Specific Heat Capacity Definition:** $c = H/(m\\Delta\\theta)$ is the proportionality constant. It is an *intensive* property (independent of mass). The SI unit is J/kg·K. Specific heat varies slightly with temperature for real materials; the constant-$c$ approximation is valid for small $\\Delta\\theta$."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "H depends on mass and temperature rise: heating 2 kg of water 20 K takes 168 kJ while 1 kg takes 84 kJ — double either mass or rise and the heat doubles; the cup vs bathtub comparison is this proportionality in daily life."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Heat and temperature are the same thing. ✅ Temperature is the average molecular kinetic energy (intensive). Heat is the total energy transferred (extensive). A spark at 2000°C has tiny heat content; a bathtub at 40°C has huge heat content.",
+          "❌ A body \"contains\" heat. ✅ A body contains internal energy (kinetic + potential of its molecules). Heat is the TRANSFER of energy due to temperature difference. Once energy is in the body, it's no longer \"heat.\" Think of it like \"payment\" - once received, it's no longer a payment; it's just money in your account.",
+          "❌ All materials heat up at the same rate with the same power. ✅ Different materials have different specific heats. 1 kW heats 1 kg of aluminum ($c=900$) much faster than 1 kg of water ($c=4200$). The aluminum's temperature rises ~4.7× faster.",
+          "❌ The formula H = mcΔθ works for phase changes too. ✅ This formula ONLY works when temperature changes WITHOUT a phase change. During melting (ice → water at 0°C) or boiling (water → steam at 100°C), temperature stays constant - you need $H = mL$ instead."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Heat (H) — Mass and Temperature Dependency.",
+          "Quote water's c = 4200 J/kgK in every solution — it is expected."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q1. Define Heat (H) — Mass and Temperature Dependency.",
+          "Q3. Problem on Heat (H) — Mass and Temperature Dependency."
+        ]
+      }
+    ]
+  }
 }

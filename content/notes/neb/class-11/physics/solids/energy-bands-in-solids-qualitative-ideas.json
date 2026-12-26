@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "solids",
@@ -545,6 +545,607 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Solids), \"Energy bands in solids (qualitative ideas)\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Difference between metals, insulators and semiconductors using band theory; Intrinsic and extrinsic semiconductors. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Solids."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Isolated atoms have discrete levels; solids have energy bands. · N atomic levels split into N closely spaced levels forming a band. · Valence band: highest occupied band at 0 K. · Conduction band: band above valence band where electrons conduct."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Band gap: E_g = E_conduction_bottom - E_valence_top · Number of states in band: ~2N (from N atoms, 2 electrons per state) · Fermi-Dirac: f(E) = 1/(exp((E-E_F)/k_BT) + 1) · Thermal energy at 300 K: k_BT ≈ 0.026 eV"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Energy bands in solids (qualitative ideas) → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Isolated Atom Limit: Discrete levels only for isolated atoms. Bands form only when atoms are close (interatomic interaction). · Temperature Effect: At T > 0, electrons can be thermally excited across band gap if k_BT is comparable to E_g. · Macroscopic Solid: Band concept requires large N — small clusters have discrete levels (quantum dots)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Sodium: 3s band half-filled → metal (one valence electron per atom, band holds 2). · Diamond: valence band full, gap 5.5 eV → insulator. · Silicon: valence band full, gap 1.1 eV → semiconductor."
+      },
+      {
+        "stage": "Exam link",
+        "content": "NEB frequently asks for qualitative explanation of band formation and classification. · Distinguish valence band, conduction band, and band gap clearly. · Explain why metals conduct and insulators don't using band picture."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Solids",
+      "Read the core definition: Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (fil…",
+      "Study Energy bands in solids (qualitative ideas)",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…",
+        "Ba…"
+      ],
+      "mechanism": [
+        "Energy bands in solids (qualitative ideas)",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "Fe…",
+        "The…",
+        "Isol…",
+        "Tempe…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "T…",
+        "Ma…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Si…",
+        "Mag…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "Co…",
+        "Thi…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Ex…",
+        "Dra…"
+      ]
+    },
+    "summary": "In solids, discrete atomic energy levels broaden into energy bands. Valence band (highest occupied at 0 K), conduction band (above, where electrons conduct), and band gap E_g (forbidden region between them). Band structure determines metal/semiconductor/insulator classification."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Solids",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 117,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "solids",
+    "syllabusIndex": 117,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Difference between metals, insulators and semiconductors using band theory",
+      "Intrinsic and extrinsic semiconductors"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Explain qualitatively how energy bands form in solids from atomic energy levels.",
+      "Q2. Distinguish between valence band and conduction band.",
+      "Q3. Define band gap and explain its significance.",
+      "Q4. Using band theory, explain why metals conduct but insulators do not.",
+      "Q5. Draw schematic energy band diagrams for metal, semiconductor, and insulator."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Energy bands in solids (qualitative ideas)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Energy bands in solids (qualitative ideas) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Isolated atoms have discrete levels; solids have energy bands.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "N atomic levels split into N closely spaced levels forming a band.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Valence band: highest occupied band at 0 K.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Conduction band: band above valence band where electrons conduct.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Band gap: E_g = E_conduction_bottom - E_valence_top",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Number of states in band: ~2N (from N atoms, 2 electrons per state)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking bands are like atomic levels",
+          "Bands contain N closely spaced levels, not one level."
+        ],
+        [
+          "Believing valence electrons are the only ones in valence band",
+          "Core electrons also in bands but too tightly bound to conduct."
+        ],
+        [
+          "Confusing band gap with work function",
+          "Band gap is internal to material; work function is energy to remove electron from surface to vacuum."
+        ],
+        [
+          "Thinking all electrons in conduction band conduct",
+          "Only electrons near Fermi level participate significantly."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Band gap: E_g = E_conduction_bottom - E_valence_top",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Number of states in band: ~2N (from N atoms, 2 electrons per state)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Fermi-Dirac: f(E) = 1/(exp((E-E_F)/k_BT) + 1)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Isolated Atom Limit: Discrete levels only for isolated atoms. Bands form only when atoms are close (interatomic interaction).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Temperature Effect: At T > 0, electrons can be thermally excited across band gap if k_BT is comparable to E_g.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Macroscopic Solid: Band concept requires large N — small clusters have discrete levels (quantum dots).",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Energy bands form in solids because:",
+          "B",
+          "N atomic levels split into N closely spaced levels when atoms form a solid."
+        ],
+        [
+          "Q2",
+          "The valence band is:",
+          "B",
+          "Valence band is the highest energy band containing electrons at absolute zero."
+        ],
+        [
+          "Q3",
+          "Band gap E_g is:",
+          "C",
+          "Band gap is the energy range with no allowed electron states."
+        ],
+        [
+          "Q4",
+          "Metals conduct because:",
+          "B",
+          "Electrons can move into empty states within the same band or overlapping band."
+        ],
+        [
+          "Q5",
+          "Band concept requires:",
+          "C",
+          "Many atoms (N ~ 10²³) needed for levels to form quasi-continuous bands."
+        ]
+      ]
+    },
+    {
+      "title": "Energy bands in solids (qualitative ideas) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example:…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "A band gap is a forbidden energy range, not a physical gap in the material."
+        ],
+        [
+          "Common error",
+          "Band gap alone does not determine conductivity without carrier concentration and mobility."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Band gap Eg = Ec − Ev: compare it with kT (0.026 eV at room temperature) — gap ≫ kT means insulator, gap a few eV means semiconductor whose carriers thermally appear in small numbers.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A conductor has",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "An insulator has",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "A semiconductor gap is",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "A 1.55 eV photon against a 1.1 eV gap",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Energy bands in solids (qualitative ideas) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy bands in solids (qualitative ideas) Solids diagram",
+      "schematic": true,
+      "nodes": [
+        "Solids",
+        "Energy bands in solids (qualitative ideas)",
+        "Energy bands in solids (qualitative ideas)",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy bands in solids (qualitative ideas) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy bands in solids (qualitative ideas) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Isolated atoms have discrete levels; solids have energy bands.",
+        "N atomic levels split into N closely spaced levels forming a band.",
+        "Valence band: highest occupied band at 0 K.",
+        "Band gap: E_g = E_conduction_bottom - E_valence_top",
+        "Number of states in band: ~2N (from N atoms, 2 electrons per state)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy bands in solids (qualitative ideas) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy bands in solids (qualitative ideas) Solids diagram",
+      "schematic": true,
+      "nodes": [
+        "Solids",
+        "Energy bands in solids (qualitative ideas)",
+        "Deep dive: bands, gaps and the conductor/insulator switch",
+        "Solids",
+        "Diagram: Energy bands in solids - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy bands in solids (qualitative ideas) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy bands in solids (qualitative ideas) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Convert units before substituting: band gaps quoted in eV convert to joules (1 eV = 1.6 × 10⁻¹⁹ J) before entering kT comparisons — Si's 1.1 eV is 1.76 × 10⁻¹⁹ J.",
+        "Quote the unit with the result: 'Eg = 1.1 eV' or '1.76 × 10⁻¹⁹ J' — electron-volts for band diagrams, joules for thermal comparisons.",
+        "Band gap: Eg = Ec − Ev — conduction-band minimum minus valence-band maximum; Si 1.1 eV, Ge 0.7 eV, diamond 5.5 eV — the single number that sorts conductors from insulators.",
+        "Photon excitation: hν≥Eg; threshold wavelength λ≤hc/Eg."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Energy bands in solids (qualitative ideas)",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "In solids, discrete atomic energy levels broaden into energy bands. Valence band (highest occupied at 0 K), conduction band (above, where electrons conduct), and band gap E_g (forbidden region between them). Band structure determines metal/semiconductor/insulator classification.",
+          "Band formation — bringing N atoms together splits each atomic level into N closely-spaced levels forming continuous bands: valence band (filled, bonding states) and conduction band (empty, free-electron states). Example: silicon's 4 valence electrons fill its valence band completely, leaving the conduction band empty — the band picture behind every semiconductor statement.",
+          "Band gap Eg = Ec − Ev — the forbidden zone between bands; conductors have overlapping bands (no gap), semiconductors a small gap (Si 1.1 eV), insulators a large one (diamond 5.5 eV). Example: 1.1 eV is the photon energy threshold for silicon — visible light (1.6–3 eV) can excite carriers, infrared cannot, which is why silicon is opaque to visible and transparent to IR.",
+          "Classification by gap — conductor (bands overlap or partially filled), semiconductor (small gap, thermally excitable), insulator (large gap, thermally unreachable). Example: at room temperature kT ≈ 0.026 eV, far below silicon's 1.1 eV gap — yet ~10¹⁰ thermal carriers per cm³ still appear, enough to conduct measurably.",
+          "Isolated atoms have discrete levels; solids have energy bands.",
+          "N atomic levels split into N closely spaced levels forming a band."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Energy bands in solids (qualitative ideas)",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Statement 1: In solids, discrete atomic energy levels broaden into energy bands due to interatomic interaction.",
+          "Statement 2: The valence band is the highest energy band occupied by electrons at 0 K."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Band gap: E_g = E_conduction_bottom - E_valence_top",
+          "Number of states in band: ~2N (from N atoms, 2 electrons per state)",
+          "Fermi-Dirac: f(E) = 1/(exp((E-E_F)/k_BT) + 1)",
+          "Thermal energy at 300 K: k_BT ≈ 0.026 eV",
+          "Isolated Atom Limit: Discrete levels only for isolated atoms. Bands form only when atoms are close (interatomic interaction).",
+          "Temperature Effect: At T > 0, electrons can be thermally excited across band gap if k_BT is comparable to E_g."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Sodium: 3s band half-filled → metal (one valence electron per atom, band holds 2).",
+          "Diamond: valence band full, gap 5.5 eV → insulator.",
+          "Silicon: valence band full, gap 1.1 eV → semiconductor.",
+          "Magnesium: 3s band overlaps 3p band → metal despite even valence electrons."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking bands are like atomic levels: Bands contain N closely spaced levels, not one level.",
+          "Believing valence electrons are the only ones in valence band: Core electrons also in bands but too tightly bound to conduct.",
+          "Confusing band gap with work function: Band gap is internal to material; work function is energy to remove electron from surface to vacuum.",
+          "Thinking all electrons in conduction band conduct: Only electrons near Fermi level participate significantly."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Metal: valence band partially filled or overlaps conduction band.",
+          "Insulator: full valence band, large gap (> 3 eV), empty conduction band.",
+          "Semiconductor: full valence band, small gap (~1 eV), some thermal excitation.",
+          "NEB frequently asks for qualitative explanation of band formation and classification.",
+          "Distinguish valence band, conduction band, and band gap clearly."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Explain qualitatively how energy bands form in solids from atomic energy levels.",
+          "Q2. Distinguish between valence band and conduction band."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Energy bands form in solids because:",
     "saq": "5-mark SAQ: In solids, discrete atomic energy levels broaden into energy bands. Valence band (highest occupied at 0 K), conduction band (above, where electrons conduct), and band gap E_g (forbidden region between them). Band structure determines metal/semiconductor/insulator classification. Use Band gap: E_g = E_conduction_bottom - E_valence_top. Write five distinct 1-mark elements.",
@@ -562,6 +1163,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/solids/01-energy-bands-in-solids-qualitative-ideas.json",
       "content/notes/concepts/class-11/physics/solids/01-energy-bands-in-solids.json"

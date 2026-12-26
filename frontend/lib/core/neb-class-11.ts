@@ -91,6 +91,26 @@ export interface NebTopicFile {
     group: string;
   }[];
   nebAnswerBlueprint: NebAnswerBlueprint;
+  highDefinition?: {
+    context: string;
+    coreConcept: string;
+    conceptualExplanation: { stage: string; content: string }[];
+    learningSequence: string[];
+    coverageAreas: Record<string, string[]>;
+    summary: string;
+  } | null;
+  classification?: Record<string, unknown> | null;
+  conceptualOrder?: Record<string, unknown> | null;
+  comprehension?: {
+    bloomLevel: string;
+    conceptualQuestions: string[];
+    selfCheckChecklist: string[];
+    masteryCriteria: string;
+  } | null;
+  tables?: { title: string; kind: string; headers: string[]; rows: string[][] }[];
+  graphs?: { title: string; type: string; xAxis: string; yAxis: string; relation: string; shapeDescription: string; examUse: string; schematic: boolean }[];
+  hdDiagrams?: { title: string; type: string; caption: string; nodes: string[]; schematic: boolean }[];
+  mindmap?: { centralConcept: string; branches: { topic: string; details: string[] }[] } | null;
   nebStudyPrompt: { mcq: string; saq: string; laq: string };
   improvements: {
     wiredConceptFilesMerged: number;
@@ -98,6 +118,10 @@ export interface NebTopicFile {
     authoredNotesMerged: number;
     filledSlots: string[];
     replaces: string[];
+    hdTables?: number;
+    hdGraphs?: number;
+    hdDiagrams?: number;
+    hdMindmap?: boolean;
   };
   emptySlots: string[];
 }

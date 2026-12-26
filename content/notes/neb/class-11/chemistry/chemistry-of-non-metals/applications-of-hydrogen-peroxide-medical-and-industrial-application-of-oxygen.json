@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemistry-of-non-metals",
@@ -70,6 +70,7 @@
     "### Diagram: Applications of hydrogen peroxide medical and industrial - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Applications of hydrogen peroxide medical and industrial - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Applications of hydrogen peroxide medical and industrial - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Oxygen family — allotropes and oxides classified\n\n| Species | Nature | Use/hazard |\n|---|---|---|\n| O2 | Dioxygen, paramagnetic | Combustion, life |\n| O3 | Ozone, powerful oxidant | UV shield; lung irritant |\n| H2O2 | Oxidising and reducing | Antiseptic, bleaching |\n| Metal oxides | Basic (Na2O) to amphoteric (Al2O3) |…",
     "Hydrogen peroxide's career is one decomposition equation played a dozen ways: 2H₂O₂ → 2H₂O + O₂. The **antiseptic fizz** in a 3 % wound wash is catalase running it; the **gentle bleach** of hair, silk, wool and pulp is its selective oxidation sparing protein fibres where chlorine bleaches would chlorinate and weaken them; the **detergent's** perborate and the **rocket's** 85 % HTP live off the same oxygen release; and the **storage rules** — wax-lined glass or plastic, cold, dark, stabilised with urea or pyrophosphate — exist precisely because light, heat and metal ions catalyse that same equation. Oxygen's own industrial ledger is dominated by the **LD converter**, where blown oxygen burns carbon, sulphur and phosphorus out of pig iron to make steel, with the **oxy-acetylene flame** (3200 °C) cutting and welding behind it, the contact and Ostwald processes feeding on it, and medicine breathing it. The topic's one numerical skill is **volume strength**: x-volume solution means x volumes of O₂ at STP per volume of solution, and since 2 mol H₂O₂ give 1 mol O₂, **M = x/11.2** — 10-volume is 0.893 M, the 3 % antiseptic."
   ],
   "specificConditions": [],
@@ -523,9 +524,517 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Non-metals), \"Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen\" is a worked application & numericals topic. It builds on: Application of hydrogen as fuel; heavy water and its applications; Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides). It prepares the learner for: Ozone: occurrence, preparation of ozone from oxygen, structure of ozone, test for ozone, uses of ozone; Ozone layer depletion: causes, effects and control measures. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Oxide classification by behaviour: acidic (CO₂, SO₂, P₄O₁₀), basic (Na₂O, CaO), amphoteric (ZnO, Al₂O₃ — react with BOTH 2HCl and 2NaOH), neutral (CO, NO, N₂O) — test with acid and base and classify by what dissolves.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Application of hydrogen as fuel; heavy water and its applications and Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Oxide classification by behaviour: acidic (CO₂, SO₂, P₄O₁₀), basic (Na₂O, CaO), amphoteric (ZnO, Al₂O₃ — react with BOTH 2HCl and 2NaOH), neutral (CO, NO, N₂O) — test with acid and base and classify by what dissolves."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen. · Oxide classification by behaviour: acidic (CO₂, SO₂, P₄O₁₀), basic (Na₂O, CaO), amphoteric (ZnO, Al₂O₃ — react with BOTH 2HCl and 2NaOH), neutral (CO, NO, N₂O) — test with acid and base and classify by what dissolves. · H₂O₂ duality: as oxidant H₂O₂ → H₂O (+O gains), e.g. 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O; as reductant H₂O₂ → O₂ + 2H⁺ + 2e⁻, e.g. Ag₂O + H₂O₂ → 2Ag + H₂O + O₂; its clean by-product (water) is why it is the 'green' bleach."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemistry of non-metals → Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 1 → Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 2 → Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Oxygen's oxidising power: Fe²⁺ rusts to Fe³⁺ oxides in moist air, and hospital oxygen supports respiration at 2.4 L per minute of rest — both are electron-accepting chemistry. · H₂O₂ as an oxygen donor: 2H₂O₂ → 2H₂O + O₂ (MnO₂ catalyst) bleaches hair and disinfects wounds precisely because it decomposes to give reactive oxygen in situ. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Oxide-classification questions expect five classes with one example each — memorise CO (neutral), ZnO (amphoteric), Na₂O₂ (peroxide). · For H₂O₂, always note its dual character: oxidiser with KMnO₄, reducer with MnO₂/O₃. · Recall the formula for Oxygen — Allotropes, Oxides and Applications."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides)",
+      "Read the core definition: Oxide classification by behaviour: acidic (CO₂, SO₂, P₄O₁₀), basic (Na₂O, CaO), amphoteric (ZnO, Al₂O₃ — react with BOTH 2HCl and 2NaOH), ne…",
+      "Study Chemistry of non-metals",
+      "Study Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 1",
+      "Study Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…",
+        "H₂…"
+      ],
+      "mechanism": [
+        "Chemistry of non-metals",
+        "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 1",
+        "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 2",
+        "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "H…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Re…"
+      ]
+    },
+    "summary": "Oxygen family — allotropes and oxides classified\n\n| Species | Nature | Use/hazard |\n|---|---|---|\n| O2 | Dioxygen, paramagnetic | Combustion, life |\n| O3 | Ozone, powerful oxidant | UV shield; lung irritant |\n| H2O2 | Oxidising and reducing | Antiseptic, bleaching |\n| Metal oxides | Basic (Na2O) to amphoteric (Al2O3) |…"
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Worked application & numericals",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Chemistry of Non-metals",
+    "nebPriorityScore": 92,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 20,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-non-metals",
+    "syllabusIndex": 20,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Hydrogen: chemistry of atomic and nascent hydrogen; isotopes of hydrogen and their uses",
+      "Application of hydrogen as fuel; heavy water and its applications",
+      "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides)"
+    ],
+    "leadsTo": [
+      "Ozone: occurrence, preparation of ozone from oxygen, structure of ozone, test for ozone, uses of ozone",
+      "Ozone layer depletion: causes, effects and control measures",
+      "Nitrogen: reason for inertness of nitrogen and active nitrogen"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Write three reactions of H₂O₂ as oxidant and one as reductant.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Oxide classification by behaviour: acidic (CO₂, SO₂, P₄O₁₀), basic (Na₂O, CaO), amphoteric (ZnO, Al₂O₃ — react with BOTH 2HCl and 2NaOH), neutral (CO, NO, N₂O) — test with acid and base and classify by what dissolves.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "H₂O₂ duality: as oxidant H₂O₂ → H₂O (+O gains), e.g. 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O; as reductant H₂O₂ → O₂ + 2H⁺ + 2e⁻, e.g. Ag₂O + H₂O₂ → 2Ag + H₂O + O₂; its clean by-product (water) is why it is the 'green' bleach.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Oxygen — Allotropes, Oxides and Applications.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hydrogen peroxide is used as:",
+          "B",
+          "Oxidising/bleaching."
+        ],
+        [
+          "Q2",
+          "Oxygen is prepared in lab by heating:",
+          "B",
+          "Catalytic decomposition."
+        ]
+      ]
+    },
+    {
+      "title": "Applications of hydrogen peroxide; medical and industrial application of oxygen — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "H2O2 uses: 3% antiseptic (catalase bubbling), bleaching hair/silk/wool/pulp (gentle oxidation, no chlorine residue), detergent perborates/percarbonates, water and effluent treatment (cyanide, phenol), HTP ~85% rocket pro…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- 2H₂O₂ → 2H₂O + O₂\n- Volume strength: x V ⇒ M = x/11.2; % w/v = 3.4 × M ≈ 0.304 × V\n- 10 V ⇒ M = 0.893 M, ~30.4 g/L ≈ 3 % w/v\n- 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O\n- 2KMnO₄ + 3H₂SO₄ + 5H₂O₂ → 2MnSO₄ + K₂SO₄ + 8H₂O + 5O₂",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One decomposition equation runs the whole topic: 2H₂O₂ → 2H₂O + O₂ — it is the antiseptic's bubble, the bleach's mechanism, the rocket's thrust and the reason storage must be cold, dark and wax-lined.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ H₂O₂ is only an oxidising agent. ✅ It is dual",
+          "oxidant with KMnO₄, reductant with MnO₂ and O₃ — its own oxidation state (−1) sits in the middle."
+        ],
+        [
+          "❌ H₂O₂ bleaching damages fabric like chlorine. ✅ It bleaches mildly by oxidation and leaves only water",
+          "the reason it is used on silk, wool and hair."
+        ],
+        [
+          "❌ H₂O₂ can be stored in any bottle. ✅ It decomposes on rough metal surfaces and light",
+          "stored in wax-lined/plastic amber bottles with stabilisers."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- 2H₂O₂ → 2H₂O + O₂\n- Volume strength: x V ⇒ M = x/11.2; % w/v = 3.4 × M ≈ 0.304 × V\n- 10 V ⇒ M = 0.893 M, ~30.4 g/L ≈ 3 % w/v\n- 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O\n- 2KMnO₄ + 3H₂SO₄ + 5H₂O₂ → 2MnSO₄ + K₂SO₄ + 8H₂O + 5O₂",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "M = volume strength / 11.2 (10 V -> 0.893 M; 3% w/v). Dual nature: oxidant with Fe2+, reductant with KMnO4. Storage trio: cold, dark, wax-lined. Steel = LD converter; flame ladder: oxy-hydrogen 2800, oxy-acetylene 3200.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The antiseptic strength of H2O2 is about:",
+          "B",
+          "10-volume = 3% w/v."
+        ],
+        [
+          "Q2",
+          "In the LD converter, oxygen burns out:",
+          "B",
+          "Pig iron impurities to CO2, SO2, P2O5."
+        ],
+        [
+          "Q3",
+          "10-volume H2O2 has molarity:",
+          "C",
+          "M = volume strength/11.2."
+        ],
+        [
+          "Q4",
+          "H2O2 bleaches silk better than hypochlorite because it:",
+          "B",
+          "Chlorination weakens protein fibres."
+        ],
+        [
+          "Q5",
+          "H2O2 is stored in wax-lined bottles to avoid:",
+          "B",
+          "2H2O2 -> 2H2O + O2 accelerated by metals/light."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides)",
+        "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen",
+        "Chemistry of non-metals",
+        "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 1",
+        "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen.",
+        "$F = m \\cdot a$ (relevant formula for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications of hydrogen peroxide; medical and industrial application of oxygen — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Applications of hydrogen peroxide; medical and industrial application of oxygen Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides (acidic, basic, neutral, amphoteric, peroxide and mixed oxides)",
+        "Applications of hydrogen peroxide; medical and industrial application of oxygen",
+        "1. Topic Introduction — The Bleach That Bleaches Itself",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications of hydrogen peroxide; medical and industrial application of oxygen — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Applications of hydrogen peroxide; medical and industrial application of oxygen labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "H2O2 uses: 3% antiseptic (catalase bubbling), bleaching hair/silk/wool/pulp (gentle oxidation, no chlorine residue), detergent perborates/percarbonates, water and effluent treatment (cyanide, phenol), HTP ~85% rocket propellant. Oxygen uses: LD steelmaking (burns C, S, P from pig iron), oxy-acetylene flame 3200 C welding, medical, contact + Ostwald processes, life support. Volume strength: volumes of O2 at STP per volume of solution; 2H2O2 -> 2H2O + O2; M = V/11.2 (10 V = 0.893 M = ~3% w/v). Storage: wax-lined glass/plastic, cold, dark, stabilisers (urea, pyrophosphate); light/heat/metal ions catalyse 2H2O2 -> 2H2O + O2.",
+        "- 2H₂O₂ → 2H₂O + O₂\n- Volume strength: x V ⇒ M = x/11.2; % w/v = 3.4 × M ≈ 0.304 × V\n- 10 V ⇒ M = 0.893 M, ~30.4 g/L ≈ 3 % w/v\n- 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O\n- 2KMnO₄ + 3H₂SO₄ + 5H₂O₂ → 2MnSO₄ + K₂SO₄ + 8H₂O + 5O₂"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Allotropes of oxygen: definition of allotropy and examples; oxygen — types of oxides; applications of hydrogen peroxide; medical and industrial application of oxygen",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Oxygen family — allotropes and oxides classified\n\n| Species | Nature | Use/hazard |\n|---|---|---|\n| O2 | Dioxygen, paramagnetic | Combustion, life |\n| O3 | Ozone, powerful oxidant | UV shield; lung irritant |\n| H2O2 | Oxidising and reducing | Antiseptic, bleaching |\n| Metal oxides | Basic (Na2O) to amphoteric (Al2O3) |…",
+          "Oxide classification by behaviour: acidic (CO₂, SO₂, P₄O₁₀), basic (Na₂O, CaO), amphoteric (ZnO, Al₂O₃ — react with BOTH 2HCl and 2NaOH), neutral (CO, NO, N₂O) — test with acid and base and classify by what dissolves.",
+          "H₂O₂ duality: as oxidant H₂O₂ → H₂O (+O gains), e.g. 2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O; as reductant H₂O₂ → O₂ + 2H⁺ + 2e⁻, e.g. Ag₂O + H₂O₂ → 2Ag + H₂O + O₂; its clean by-product (water) is why it is the 'green' bleach.",
+          "Core point for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Chemistry of non-metals",
+          "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 1",
+          "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 2",
+          "Diagram: Allotropes of oxygen oxides applications of hydrogen - figure 3",
+          "Key statement for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Oxygen's oxidising power: Fe²⁺ rusts to Fe³⁺ oxides in moist air, and hospital oxygen supports respiration at 2.4 L per minute of rest — both are electron-accepting chemistry.",
+          "H₂O₂ as an oxygen donor: 2H₂O₂ → 2H₂O + O₂ (MnO₂ catalyst) bleaches hair and disinfects wounds precisely because it decomposes to give reactive oxygen in situ."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Oxygen — Allotropes, Oxides and Applications.",
+          "Oxide-classification questions expect five classes with one example each — memorise CO (neutral), ZnO (amphoteric), Na₂O₂ (peroxide).",
+          "For H₂O₂, always note its dual character: oxidiser with KMnO₄, reducer with MnO₂/O₃."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Write three reactions of H₂O₂ as oxidant and one as reductant.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Hydrogen peroxide is used as:",
-    "saq": "5-mark SAQ: Hydrogen peroxide's career is one decomposition equation played a dozen ways: 2H₂O₂ → 2H₂O + O₂. The **antiseptic fizz** in a 3 % wound wash is catalase running it; the **gentle bleach** of hair, silk, wool and pulp is its selective oxidation sparing protein fibres where chlorine bleaches would chlorinate and weaken them; the **detergent's** perborate and the **rocket's** 85 % HTP live off the same oxygen release; and the **storage rules** — wax-lined glass or plastic, cold, dark, stabilised with urea or pyrophosphate — exist precisely because light, heat and metal ions catalyse that same equation. Oxygen's own industrial ledger is dominated by the **LD converter**, where blown oxygen burns carbon, sulphur and phosphorus out of pig iron to make steel, with the **oxy-acetylene flame** (3200 °C) cutting and welding behind it, the contact and Ostwald processes feeding on it, and medicine breathing it. The topic's one numerical skill is **volume strength**: x-volume solution means x volumes of O₂ at STP per volume of solution, and since 2 mol H₂O₂ give 1 mol O₂, **M = x/11.2** — 10-volume is 0.893 M, the 3 % antiseptic. Use $F = m \\cdot a$ (relevant formula for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Oxygen family — allotropes and oxides classified\n\n| Species | Nature | Use/hazard |\n|---|---|---|\n| O2 | Dioxygen, paramagnetic | Combustion, life |\n| O3 | Ozone, powerful oxidant | UV shield; lung irritant |\n| H2O2 | Oxidising and reducing | Antiseptic, bleaching |\n| Metal oxides | Basic (Na2O) to amphoteric (Al2O3) |… Use $F = m \\cdot a$ (relevant formula for 02 allotropes of oxygen oxides applications of hydrogen peroxide medical and industrial application of oxygen). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Applications of hydrogen peroxide; medical and industrial application of oxygen\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -540,6 +1049,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/02-allotropes-of-oxygen-oxides-applications-of-hydrogen-peroxide-medical-and-industrial-application-of-oxygen.json",
       "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/04-applications-of-hydrogen-peroxide-medical-and-industrial-application-of-oxygen.json"

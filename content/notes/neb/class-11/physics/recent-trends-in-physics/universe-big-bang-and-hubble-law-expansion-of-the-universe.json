@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "recent-trends-in-physics",
@@ -622,6 +622,594 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Recent Trends in Physics), \"Universe: Big Bang and Hubble law — expansion of the Universe\" is a law & principle topic. It builds on: Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos). It prepares the learner for: Dark matter, black hole and gravitational wave. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Redshift of distant galaxies (recession ∝ distance) is direct evidence of expansion — not galaxies flying through space but SPACE ITSELF stretching.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Redshift of distant galaxies (recession ∝ distance) is direct evidence of expansion — not galaxies flying through space but SPACE ITSELF stretching."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Universe originated ~13.8 Gyr ago from hot, dense state (Big Bang). · Hubble's Law v = H₀d proves cosmic expansion. · CMB at 2.725 K is relic radiation from recombination epoch. · Redshift measures expansion of space, not Doppler motion."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc; redshift z = Δλ/λ ≈ v/c for small z · Age estimate: t ≈ 1/H₀ ≈ 14 billion years · Evidence chain: redshift → recession → expansion → hot dense beginning (CMB at 2.7 K)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: redshift as the engine of cosmology → Recent trends → Diagram: Big bang and hubble law expansion of - figure 3 → Diagram: Big bang and hubble law expansion of - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: galaxy at 100 Mpc recedes at ~7000 km/s (Hubble flow) — recession velocity grows linearly with distance. · Example: CMB discovered in 1965 at 2.7 K — the cooled remnant glow of the hot early universe, predicted before detection. · A galaxy is observed to have a recession velocity of 14,000 km/s. Using $H_0 = 70$ km/s/Mpc, find its distance. $d = v/H_0 = 14,000/70 = 200$ Mpc. At 1 Mpc = 3.26 million light years, this galaxy is $200 \\times 3.26 = 652$ million light-years away."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Universe: Big Bang and Hubble law — expansion of the Universe · Exam Tip 2: Practice previous year questions on Universe: Big Bang and Hubble law — expansion of the Universe · Exam Tip 4: Learn the derivations for Universe: Big Bang and Hubble law — expansion of the Universe thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)",
+      "Read the core definition: Redshift of distant galaxies (recession ∝ distance) is direct evidence of expansion — not galaxies flying through space but SPACE ITSELF str…",
+      "Study Deep dive: redshift as the engine of cosmology",
+      "Study Recent trends",
+      "Study Diagram: Big bang and hubble law expansion of - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Deep dive: redshift as the engine of cosmology",
+        "Recent trends",
+        "Diagram: Big bang and hubble law expansion of - figure 3",
+        "Diagram: Big bang and hubble law expansion of - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "Ev…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "A g…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Universe: Big Bang and Hubble law — expansion of the Universe is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Recent Trends in Physics",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 91,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "recent-trends-in-physics",
+    "syllabusIndex": 91,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)"
+    ],
+    "leadsTo": [
+      "Dark matter, black hole and gravitational wave"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q1. Define and explain Universe: Big Bang and Hubble law — expansion of the Universe with suitable example.",
+      "Q2. Solve problems related to Universe: Big Bang and Hubble law — expansion of the Universe.",
+      "Q3. Differentiate between various aspects of Universe: Big Bang and Hubble law — expansion of the Universe.",
+      "Q4. Derive the key formula related to Universe: Big Bang and Hubble law — expansion of the Universe.",
+      "Q5. What are the applications of Universe: Big Bang and Hubble law — expansion of the Universe?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Universe: Big Bang and Hubble law — expansion of the Universe\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Universe: Big Bang and Hubble law — expansion of the Universe — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Universe originated ~13.8 Gyr ago from hot, dense state (Big Bang).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Hubble's Law v = H₀d proves cosmic expansion.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "CMB at 2.725 K is relic radiation from recombination epoch.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Redshift measures expansion of space, not Doppler motion.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc; redshift z = Δλ/λ ≈ v/c for small z",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Age estimate: t ≈ 1/H₀ ≈ 14 billion years",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The Big Bang was an explosion in space. ✅ The Big Bang was the BEGINNING of space and time itself. There was no pre-existing space into which the universe exploded. Space, time, matter, and energy all came into existence together."
+        ],
+        [
+          "Common error",
+          "❌ Hubble's law applies to all galaxies in the same way. ✅ Hubble's law $v = H_0 d$ applies to galaxies that are not gravitationally bound to each other. Galaxies within the same cluster can have peculiar velocities that deviate from the Hub…"
+        ],
+        [
+          "Common error",
+          "❌ Redshift means galaxies are moving through space away from us. ✅ Cosmological redshift is caused by the EXPANSION OF SPACE ITSELF. Galaxies are at rest in their local frame; space expands and stretches the wavelength of light as it travel…"
+        ],
+        [
+          "Common error",
+          "❌ The universe was always expanding at the current rate. ✅ The expansion rate has changed dramatically over cosmic history. In the early universe, expansion was decelerating due to gravity; around 4 billion years ago, dark energy began to d…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc; redshift z = Δλ/λ ≈ v/c for small z",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Age estimate: t ≈ 1/H₀ ≈ 14 billion years",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Evidence chain: redshift → recession → expansion → hot dense beginning (CMB at 2.7 K)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Hubble numericals: v = H₀d — convert Mpc to km (1 Mpc = 3.086×10¹⁹ km) before multiplying.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Age-of-universe questions: t = 1/H₀ — dimensional analysis alone gives ~10¹⁰ years for H₀ ~ 70 km/s/Mpc.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hubble's law relates recession velocity to:",
+          "B",
+          "v = H₀d."
+        ],
+        [
+          "Q2",
+          "The cosmic microwave background is evidence for:",
+          "B",
+          "Primordial radiation."
+        ],
+        [
+          "Q3",
+          "Which statement about Universe: Big Bang and Hubble law — expansion of the Universe is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Universe: Big Bang and Hubble law — expansion of the Universe — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Universe originated ~13.8 Gyr ago from hot, dense state (Big Bang).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Hubble's Law v = H₀d proves cosmic expansion.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "CMB at 2.725 K is relic radiation from recombination epoch.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Redshift measures expansion of space, not Doppler motion.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc — a galaxy 100 Mpc away recedes at 7,000 km/s; redshift measurements of distant galaxies plotted against distance give the straight line that defines cosmic expansion.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Redshift: $z = \\frac{\\lambda_{obs} - \\lambda_{emit}}{\\lambda_{emit}} = \\frac{a(t_{now})}{a(t_{emit})} - 1$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking Big Bang was explosion IN space",
+          "It was expansion OF space itself — no pre-existing void."
+        ],
+        [
+          "Believing galaxies move THROUGH space",
+          "Comoving galaxies are stationary; space stretches between them."
+        ],
+        [
+          "Assuming universe expands into something",
+          "There is no 'outside' — spacetime is self-contained."
+        ],
+        [
+          "Confusing Hubble flow with peculiar motion",
+          "Local gravitational interactions cause deviations from pure Hubble flow."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc — a galaxy 100 Mpc away recedes at 7,000 km/s; redshift measurements of distant galaxies plotted against distance give the straight line that defines cosmic expansion.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Redshift: $z = \\frac{\\lambda_{obs} - \\lambda_{emit}}{\\lambda_{emit}} = \\frac{a(t_{now})}{a(t_{emit})} - 1$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Hubble time: t_H = 1/H₀ ≈ 14 billion years — the age the universe would have if expansion had always run at today's rate; the measured cosmic age (13.8 Gyr) hovers near it.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Homogeneity and Isotropy: Cosmological principle assumes universe looks same everywhere (homogeneous) and in all directions (isotropic) on large scales (>100 Mpc). Validated by CMB uniformity and galaxy surveys.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "General Relativity Framework: Expansion described by Friedmann-Lemaître-Robertson-Walker metric derived from Einstein's field equations. Newtonian mechanics insufficient for cosmological scales.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Redshift-Distance Relation Linear Only Locally: v = H₀d holds for z < 0.1. Higher redshifts require full relativistic treatment with scale factor a(t) and cosmological parameters Ω_m, Ω_Λ.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hubble's Law states that:",
+          "B",
+          "v = H₀d: recession velocity proportional to proper distance."
+        ],
+        [
+          "Q2",
+          "Cosmic microwave background temperature is approximately:",
+          "B",
+          "CMB measured at 2.725 K, consistent with cooled remnant of hot Big Bang."
+        ],
+        [
+          "Q3",
+          "Cosmological redshift is caused by:",
+          "C",
+          "Wavelengths stretch as space expands during photon transit."
+        ],
+        [
+          "Q4",
+          "Current age of the universe is approximately:",
+          "C",
+          "Best-fit ΛCDM model gives 13.8 ± 0.02 Gyr from Planck CMB data."
+        ],
+        [
+          "Q5",
+          "Accelerated expansion is attributed to:",
+          "B",
+          "Dark energy (~68% of energy density) drives acceleration per supernova observations."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Universe: Big Bang and Hubble law — expansion of the Universe — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Universe: Big Bang and Hubble law — expansion of the Universe Recent Trends in Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)",
+        "Universe: Big Bang and Hubble law — expansion of the Universe",
+        "Deep dive: redshift as the engine of cosmology",
+        "Recent trends",
+        "Diagram: Big bang and hubble law expansion of - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Universe: Big Bang and Hubble law — expansion of the Universe — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Universe: Big Bang and Hubble law — expansion of the Universe labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe originated ~13.8 Gyr ago from hot, dense state (Big Bang).",
+        "Hubble's Law v = H₀d proves cosmic expansion.",
+        "CMB at 2.725 K is relic radiation from recombination epoch.",
+        "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc; redshift z = Δλ/λ ≈ v/c for small z",
+        "Age estimate: t ≈ 1/H₀ ≈ 14 billion years"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Universe: Big Bang and Hubble law — expansion of the Universe — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Universe: Big Bang and Hubble law — expansion of the Universe Recent Trends in Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)",
+        "Universe: Big Bang and Hubble law — expansion of the Universe",
+        "Universe: Big Bang and Hubble law — expansion of the Universe",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Universe: Big Bang and Hubble law — expansion of the Universe — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Universe: Big Bang and Hubble law — expansion of the Universe labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Universe originated ~13.8 Gyr ago from hot, dense state (Big Bang).",
+        "Hubble's Law v = H₀d proves cosmic expansion.",
+        "CMB at 2.725 K is relic radiation from recombination epoch.",
+        "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc — a galaxy 100 Mpc away recedes at 7,000 km/s; redshift measurements of distant galaxies plotted against distance give the straight line that defines cosmic expansion.",
+        "Redshift: $z = \\frac{\\lambda_{obs} - \\lambda_{emit}}{\\lambda_{emit}} = \\frac{a(t_{now})}{a(t_{emit})} - 1$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Universe: Big Bang and Hubble law — expansion of the Universe",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Universe: Big Bang and Hubble law — expansion of the Universe is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Redshift of distant galaxies (recession ∝ distance) is direct evidence of expansion — not galaxies flying through space but SPACE ITSELF stretching.",
+          "The Big Bang timeline: inflation → nucleosynthesis (H/He) → recombination (CMB release) → galaxy formation — each era leaves an observable signature.",
+          "Universe originated ~13.8 Gyr ago from hot, dense state (Big Bang).",
+          "Hubble's Law v = H₀d proves cosmic expansion."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: redshift as the engine of cosmology",
+          "Recent trends",
+          "Diagram: Big bang and hubble law expansion of - figure 3",
+          "Diagram: Big bang and hubble law expansion of - figure 4",
+          "Hubble's law states that the recessional velocity of a galaxy is proportional to its distance from us.",
+          "The cosmic microwave background is the redshifted remnant radiation of the early hot universe, now at about 2.7 K."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc; redshift z = Δλ/λ ≈ v/c for small z",
+          "Age estimate: t ≈ 1/H₀ ≈ 14 billion years",
+          "Evidence chain: redshift → recession → expansion → hot dense beginning (CMB at 2.7 K)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: galaxy at 100 Mpc recedes at ~7000 km/s (Hubble flow) — recession velocity grows linearly with distance.",
+          "Example: CMB discovered in 1965 at 2.7 K — the cooled remnant glow of the hot early universe, predicted before detection."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The Big Bang was an explosion in space. ✅ The Big Bang was the BEGINNING of space and time itself. There was no pre-existing space into which the universe exploded. Space, time, matter, and energy all came into existence together.",
+          "❌ Hubble's law applies to all galaxies in the same way. ✅ Hubble's law $v = H_0 d$ applies to galaxies that are not gravitationally bound to each other. Galaxies within the same cluster can have peculiar velocities that deviate from the Hubble flow.",
+          "❌ Redshift means galaxies are moving through space away from us. ✅ Cosmological redshift is caused by the EXPANSION OF SPACE ITSELF. Galaxies are at rest in their local frame; space expands and stretches the wavelength of light as it travels.",
+          "❌ The universe was always expanding at the current rate. ✅ The expansion rate has changed dramatically over cosmic history. In the early universe, expansion was decelerating due to gravity; around 4 billion years ago, dark energy began to dominate and expansion began accelerating."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Hubble numericals: v = H₀d — convert Mpc to km (1 Mpc = 3.086×10¹⁹ km) before multiplying.",
+          "Age-of-universe questions: t = 1/H₀ — dimensional analysis alone gives ~10¹⁰ years for H₀ ~ 70 km/s/Mpc.",
+          "Exam Tip 1: Focus on numerical problems from Universe: Big Bang and Hubble law — expansion of the Universe",
+          "Exam Tip 2: Practice previous year questions on Universe: Big Bang and Hubble law — expansion of the Universe"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define and explain Universe: Big Bang and Hubble law — expansion of the Universe with suitable example.",
+          "Q2. Solve problems related to Universe: Big Bang and Hubble law — expansion of the Universe."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Hubble's law relates recession velocity to:",
     "saq": "5-mark SAQ: Universe: Big Bang and Hubble law — expansion of the Universe is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Hubble's law: v = H₀d with H₀ ≈ 70 km/s/Mpc; redshift z = Δλ/λ ≈ v/c for small z. Write five distinct 1-mark elements.",
@@ -639,6 +1227,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/recent-trends-in-physics/02-big-bang-and-hubble-law-expansion-of-the-universe.json",
       "content/notes/concepts/class-11/physics/recent-trends-in-physics/02-universe-big-bang-and-hubble-law-expansion-of-the-universe.json"

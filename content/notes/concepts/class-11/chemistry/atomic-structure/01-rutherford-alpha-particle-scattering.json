@@ -220,6 +220,409 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Rutherford's atomic model and its limitations",
+        "Focus of this tab",
+        "Apparatus, quantity by quantity",
+        "Deep dive — why every design choice matters",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The gold-foil experiment's numbers tell the story: most α-particles passed straight through (atom mostly empty), about 1 in 8000 deflected beyond 90° (a dense positive core), and ~1 in 10⁴ bounced back.",
+        "The nucleus holds 99.9 % of the atom's mass in ~10⁻¹⁵ m — the atom is 10⁵ times wider than its core, the emptiness that lets α-particles sail through electron clouds.",
+        "$$r_{0}=\\frac{2Ze^{2}}{4\\pi\\varepsilon_{0}\\,KE},\\qquad N(\\theta)\\propto\\frac{1}{\\sin^{4}(\\theta/2)}$$",
+        "$$b=\\frac{kZe^{2}}{KE}\\cot\\frac{\\theta}{2}$$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "summary": "A close-up of the α-scattering experiment itself: the apparatus, the counting data, and the two quantitative results (distance of closest approach and the scattering law) that NEB numericals are built on. The full model and its limitations are in the main note.",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Postulates of Bohr's atomic model and its application",
+      "Spectrum of hydrogen atom",
+      "Defects of Bohr's theory"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Rutherford's atomic model and its limitations\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Postulates of Bohr's atomic model and its application; Spectrum of hydrogen atom.",
+    "coreConcept": "Rutherford's planetary model: electrons orbit a tiny positive nucleus like planets around the sun — electrostatic attraction replacing gravity. Example: the model predicted atomic size ~10⁻¹⁰ m correctly but could not explain why orbiting electrons do not radiate away their energy.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Rutherford's planetary model: electrons orbit a tiny positive nucleus like planets around the sun — electrostatic attraction replacing gravity. Example: the model predicted atomic size ~10⁻¹⁰ m correctly but could not explain why orbiting electrons do not radiate away their energy."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The gold-foil experiment's numbers tell the story: most α-particles passed straight through (atom mostly empty), about 1 in 8000 deflected beyond 90° (a dense positive core), and ~1 in 10⁴ bounced back. · The nucleus holds 99.9 % of the atom's mass in ~10⁻¹⁵ m — the atom is 10⁵ times wider than its core, the emptiness that lets α-particles sail through electron clouds. · Rutherford's planetary model: electrons orbit a tiny positive nucleus like planets around the sun — electrostatic attraction replacing gravity. Example: the model predicted atomic size ~10⁻¹⁰ m correctly but could not explain why orbiting electrons do not radiate away their energy. · Deflection geometry fixes nuclear size: the rare back-scattering of 5.5 MeV α-particles sets an upper bound of ~10⁻¹⁴ m on the nucleus — far smaller than the atom's 10⁻¹⁰ m. Example: the closer the α-particle's aim to the centre, the larger the deflection, following a 1/sin⁴(θ/2) law that Rutherford's analysis confirmed."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$r_{0}=\\frac{2Ze^{2}}{4\\pi\\varepsilon_{0}\\,KE},\\qquad N(\\theta)\\propto\\frac{1}{\\sin^{4}(\\theta/2)}$$ · $$b=\\frac{kZe^{2}}{KE}\\cot\\frac{\\theta}{2}$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → Apparatus, quantity by quantity → Deep dive — why every design choice matters → The counting data (Geiger–Marsden)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: α-particles of 4 MeV approach silver (Z = 47). Find r₀. Solution: r₀ = 2kZe²/KE = (2 × 9×10⁹ × 47 × (1.6×10⁻¹⁹)²)/(4 × 1.6×10⁻¹³) ≈ 3.4 × 10⁻¹⁴ m — the measurement is a nucleus-size upper limit, not the radius itself. · Draw the α-scattering arrangement and explain the function of the lead block, gold foil and ZnS screen. · Calculate r₀ for a 5.5 MeV α-particle against a gold nucleus (Z = 79)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Link each observation (most pass, few deflect, rare rebound) to its conclusion — observation–conclusion pairs earn full marks. · Quote the three observations in order (mostly straight through, some large deflections, rare bounce-backs) and pair each with its conclusion — the observation-conclusion pairing is the whole answer. · Size comparison memory hook: nucleus : atom = cricket ball : the stadium it sits in — the ratio carries the model's meaning."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Rutherford's planetary model: electrons orbit a tiny positive nucleus like planets around the sun — electrostatic attraction replacing gravi…",
+      "Study Focus of this tab",
+      "Study Apparatus, quantity by quantity",
+      "Study Deep dive — why every design choice matters",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "De…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "Apparatus, quantity by quantity",
+        "Deep dive — why every design choice matters",
+        "The counting data (Geiger–Marsden)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Ca…",
+        "How…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "Q…",
+        "Si…"
+      ]
+    },
+    "summary": "A close-up of the α-scattering experiment itself: the apparatus, the counting data, and the two quantitative results (distance of closest approach and the scattering law) that NEB numericals are built on. The full model and its limitations are in the main note."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: experiment + conclusions + limitations.",
+      "**Problem:** α-particles of 4 MeV approach silver (Z = 47). Find r₀. **Solution:** r₀ = 2kZe²/KE = (2 × 9×10⁹ × 47 × (1.6×10⁻¹⁹)²)/(4 × 1.6×10⁻¹³) ≈ 3.4 × 10⁻¹⁴ m — the measurement is a nucleus-size upper limit, not the radius itself.",
+      "Explain: The gold-foil experiment's numbers tell the story: most α-particles passed straight through (atom mostly empty), about 1 in 8000 deflected beyond 90° (a dense positive core), and ~1 in 10⁴ bounced back.",
+      "Explain: The nucleus holds 99.9 % of the atom's mass in ~10⁻¹⁵ m — the atom is 10⁵ times wider than its core, the emptiness that lets α-particles sail through electron clouds."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Rutherford's atomic model and its limitations\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Rutherford's atomic model and its limitations — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The gold-foil experiment's numbers tell the story: most α-particles passed straight through (atom mostly empty), about 1 in 8000 deflected beyond 90° (a dense positive core), and ~1 in 10⁴ bounced back.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The nucleus holds 99.9 % of the atom's mass in ~10⁻¹⁵ m — the atom is 10⁵ times wider than its core, the emptiness that lets α-particles sail through electron clouds.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$r_{0}=\\frac{2Ze^{2}}{4\\pi\\varepsilon_{0}\\,KE},\\qquad N(\\theta)\\propto\\frac{1}{\\sin^{4}(\\theta/2)}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$b=\\frac{kZe^{2}}{KE}\\cot\\frac{\\theta}{2}$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Rutherford's planetary model: electrons orbit a tiny positive nucleus like planets around the sun — electrostatic attraction replacing gravity. Example: the model predicted atomic size ~10⁻¹⁰ m correctly but could not ex…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Deflection geometry fixes nuclear size: the rare back-scattering of 5.5 MeV α-particles sets an upper bound of ~10⁻¹⁴ m on the nucleus — far smaller than the atom's 10⁻¹⁰ m. Example: the closer the α-particle's aim to th…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The foil must be thick for good scattering. ✅ It must be extremely thin (≈1000 atoms) so an α-particle meets at most a few nuclei; a thick foil would absorb the particles."
+        ],
+        [
+          "Common error",
+          "❌ Electrons deflect the α-particles. ✅ Electron mass is ≈1/7300 of the α-mass, so momentum transfer is negligible; only the nucleus can scatter."
+        ],
+        [
+          "❌ r₀ is the nuclear radius. ✅ It is the distance of closest approach",
+          "an upper limit; the nuclear radius is ≈10⁻¹⁵ m, ten times smaller."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$r_{0}=\\frac{2Ze^{2}}{4\\pi\\varepsilon_{0}\\,KE},\\qquad N(\\theta)\\propto\\frac{1}{\\sin^{4}(\\theta/2)}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$b=\\frac{kZe^{2}}{KE}\\cot\\frac{\\theta}{2}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Quote the three observations in order (mostly straight through, some large deflections, rare bounce-backs) and pair each with its conclusion — the observation-conclusion pairing is the whole answer.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Size comparison memory hook: nucleus : atom = cricket ball : the stadium it sits in — the ratio carries the model's meaning.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Rutherford's model failed because orbiting electrons should:",
+          "B",
+          "Classical EM prediction."
+        ],
+        [
+          "Q2",
+          "Most α-particles passed straight through gold foil because the atom is:",
+          "B",
+          "Nucleus is tiny."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Rutherford's atomic model and its limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Rutherford's atomic model and its limitations",
+        "Focus of this tab",
+        "Apparatus, quantity by quantity",
+        "Deep dive — why every design choice matters",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The gold-foil experiment's numbers tell the story: most α-particles passed straight through (atom mostly empty), about 1 in 8000 deflected beyond 90° (a dense positive core), and ~1 in 10⁴ bounced back.",
+        "The nucleus holds 99.9 % of the atom's mass in ~10⁻¹⁵ m — the atom is 10⁵ times wider than its core, the emptiness that lets α-particles sail through electron clouds.",
+        "$$r_{0}=\\frac{2Ze^{2}}{4\\pi\\varepsilon_{0}\\,KE},\\qquad N(\\theta)\\propto\\frac{1}{\\sin^{4}(\\theta/2)}$$",
+        "$$b=\\frac{kZe^{2}}{KE}\\cot\\frac{\\theta}{2}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Rutherford's atomic model and its limitations",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A close-up of the α-scattering experiment itself: the apparatus, the counting data, and the two quantitative results (distance of closest approach and the scattering law) that NEB numericals are built on. The full model and its limitations are in the main note.",
+          "Rutherford's planetary model: electrons orbit a tiny positive nucleus like planets around the sun — electrostatic attraction replacing gravity. Example: the model predicted atomic size ~10⁻¹⁰ m correctly but could not explain why orbiting electrons do not radiate away their energy.",
+          "Deflection geometry fixes nuclear size: the rare back-scattering of 5.5 MeV α-particles sets an upper bound of ~10⁻¹⁴ m on the nucleus — far smaller than the atom's 10⁻¹⁰ m. Example: the closer the α-particle's aim to the centre, the larger the deflection, following a 1/sin⁴(θ/2) law that Rutherford's analysis confirmed.",
+          "The gold-foil experiment's numbers tell the story: most α-particles passed straight through (atom mostly empty), about 1 in 8000 deflected beyond 90° (a dense positive core), and ~1 in 10⁴ bounced back.",
+          "The nucleus holds 99.9 % of the atom's mass in ~10⁻¹⁵ m — the atom is 10⁵ times wider than its core, the emptiness that lets α-particles sail through electron clouds."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "Apparatus, quantity by quantity",
+          "Deep dive — why every design choice matters",
+          "The counting data (Geiger–Marsden)",
+          "Rutherford's scattering experiment established that an atom's positive charge and nearly all its mass are concentrated in a tiny central nucleus.",
+          "Most of the atom is empty space, which is why the great majority of α-particles pass through the gold foil undeflected."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$r_{0}=\\frac{2Ze^{2}}{4\\pi\\varepsilon_{0}\\,KE},\\qquad N(\\theta)\\propto\\frac{1}{\\sin^{4}(\\theta/2)}$$",
+          "$$b=\\frac{kZe^{2}}{KE}\\cot\\frac{\\theta}{2}$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** α-particles of 4 MeV approach silver (Z = 47). Find r₀. **Solution:** r₀ = 2kZe²/KE = (2 × 9×10⁹ × 47 × (1.6×10⁻¹⁹)²)/(4 × 1.6×10⁻¹³) ≈ 3.4 × 10⁻¹⁴ m — the measurement is a nucleus-size upper limit, not the radius itself."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The foil must be thick for good scattering. ✅ It must be extremely thin (≈1000 atoms) so an α-particle meets at most a few nuclei; a thick foil would absorb the particles.",
+          "❌ Electrons deflect the α-particles. ✅ Electron mass is ≈1/7300 of the α-mass, so momentum transfer is negligible; only the nucleus can scatter.",
+          "❌ r₀ is the nuclear radius. ✅ It is the distance of closest approach — an upper limit; the nuclear radius is ≈10⁻¹⁵ m, ten times smaller."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Quote the three observations in order (mostly straight through, some large deflections, rare bounce-backs) and pair each with its conclusion — the observation-conclusion pairing is the whole answer.",
+          "Size comparison memory hook: nucleus : atom = cricket ball : the stadium it sits in — the ratio carries the model's meaning.",
+          "Link each observation (most pass, few deflect, rare rebound) to its conclusion — observation–conclusion pairs earn full marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: experiment + conclusions + limitations."
+        ]
+      }
+    ]
+  }
 }

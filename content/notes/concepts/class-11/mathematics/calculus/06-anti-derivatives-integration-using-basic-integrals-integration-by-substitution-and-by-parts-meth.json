@@ -1,289 +1,697 @@
 {
-    "title":  "Anti-derivatives: integration using basic integrals, inte…",
-    "unitSlug":  "calculus",
-    "topicSlug":  "anti-derivatives-integration-using-basic-integrals-integration-by-substitution-and-by-parts-meth",
-    "topicTitle":  "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
-    "relevance":  100,
-    "source":  "generated",
-    "generatedAt":  "2026-09-10T13:48:26.104Z",
-    "notes":  [
-                  "## 1. Topic Introduction — Differentiation in Reverse\n\n**Anti-derivatives and integration**: the basic integral table, **integration by substitution**, and **integration by parts** — running the derivative machinery backwards.",
-                  "## 2. Fundamental Concepts\n\n### 2.1 Anti-derivative and the indefinite integral\n\n- **F is an anti-derivative of f** ⟺ F′ = f. **∫f(x)dx = F(x) + C** — the whole family, since constants differentiate to 0. **Uniqueness theorem:** two anti-derivatives of the same f differ by a constant.\n- **Basic table (reverse of the derivative table):** ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C; ∫aˣdx = aˣ/ln a + C; ∫sin x dx = −cos x + C; ∫cos x dx = sin x + C; ∫sec²x dx = tan x + C; ∫1/(1+x²)dx = tan⁻¹x + C; ∫1/√(1−x²)dx = sin⁻¹x + C.\n\n### 2.2 Linearity\n\n- ∫(af + bg)dx = a∫f dx + b∫g dx — term-by-term integration with constants carried.\n\n### 2.3 Integration by substitution\n\n- **Theorem:** ∫f(g(x))g′(x)dx = ∫f(u)du with u = g(x) — the chain rule reversed. Procedure: spot the inner function, let u = g(x), compute du = g′(x)dx, transform, integrate, substitute back.\n- **Workhorses:** ∫f(ax+b)dx = (1/a)F(ax+b) + C; ∫f′/f dx = ln|f| + C; ∫fⁿf′dx = fⁿ⁺¹/(n+1) + C.\n\n### 2.4 Integration by parts\n\n- **Theorem:** ∫u·v dx = u·v − ∫u′·v dx (from the product rule integrated). **LIATE ordering** for choosing u: Log, Inverse trig, Algebraic, Trig, Exponential — differentiate the earlier class.\n- **Classic cycles:** ∫x·eˣdx = xeˣ − eˣ + C; ∫ln x dx = x ln x − x + C; ∫x·sin x dx = −x cos x + sin x + C; repeated parts for ∫eˣ sin x dx (two cycles then solve linearly).",
-                  "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Anti-derivative** | F′ = f | x² for 2x |\n| **+C** | The constant family | all solutions |\n| **Substitution** | Chain rule reversed | u = g(x) |\n| **Parts** | Product rule reversed | ∫u dv = uv − ∫v du |",
-                  "## 4. Detailed Explanation\n\n### 4.1 Why + C is not decoration\n\n- Differentiation destroys constants; integration must restore the whole family. Initial conditions (a point the curve passes through) pin C — the constant is where physical initial data enters calculus.\n\n### 4.2 Substitution as pattern recognition\n\n- The integrand must contain the inner function\u0027s derivative (up to a constant): ∫2x·e^{x²}dx has g = x², g′ = 2x present ⟹ u = x² gives ∫eᵘdu = e^{x²} + C. When g′ is absent, rescale constants; when absent entirely, substitution fails.\n\n### 4.3 Parts as rearrangement\n\n- Parts trades one integral for another: choose u so that u′ simplifies (LIATE) and dv so that ∫v dx is doable. Cyclic integrands (eˣ sin x) return to themselves after two applications — solve the resulting linear equation.",
-                  "## 5. Comparison Tables\n\n**Method selector**\n\n| Integrand shape | Method |\n|---|---|\n| f(ax + b) | linear substitution |\n| f′(x)/f(x) | u = f: ln\\|f\\| |\n| fⁿ·f′ | power substitution |\n| xⁿ·(exp/trig) | parts (u = xⁿ) |\n| ln x, tan⁻¹x alone | parts (u = the function) |\n| eˣ·sin x | parts twice + solve |",
-                  "## 6. Common Confusions\n\n**Forgetting + C:** the indefinite integral is a family; omitting C loses a mark every time.\n**∫dx/x = ln|x|:** the absolute value is part of the answer (domain symmetry).\n**Parts u-choice:** differentiate the LIATE-earlier factor — choosing u = eˣ in ∫xeˣdx loops forever.",
-                  "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity + power rule reversed:** ∫3x²dx = x³; ∫2x dx = x²; ∫(−1)dx = −x. **Result: x³ + x² − x + C.** (Check: d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓.)",
-                  "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Substitution:** u = x², du = 2x dx ⟹ ∫eᵘdu = eᵘ + C ⟹ **e^{x²} + C**. The integrand contains the inner function\u0027s derivative exactly — the substitution licence is complete.",
-                  "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Parts** (LIATE: Log before Algebraic ⟹ u = ln x, dv = x dx): du = dx/x, v = x²/2. ∫x ln x dx = (x²/2)ln x − ∫(x²/2)(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**.",
-                  "## 8. Deep Conceptual — The Substitution Licence and Its Limits\n\n- **The licence:** substitution u = g(x) is legal exactly when the integrand contains g′(x)dx — i.e. the integrand has the shape f(g(x))·g′(x) (up to a constant). The constant is absorbable (multiply by 1/a), the *absence* is fatal.\n- **Why the constant is absorbable:** ∫f(g)·c·g′dx = c∫f(g)g′dx — pull the constant out, substitute, push it back. **Why absence is fatal:** without g′ inside, the substitution introduces an x-dependence (dx = du/g′(x)) that cannot be eliminated — the method stalls by design, signalling a different technique is needed.\n- **The reverse-chain test:** after any substitution answer, differentiate it back — if the chain rule reproduces the integrand, the substitution was legal. Verification is the substitute for certainty.",
-                  "## 9. Deep Conceptual — Parts as Strategic Regression\n\n- **Parts trades integrals:** ∫u dv = uv − ∫v du. The trade is good when the new integral is *simpler* — which the LIATE choice of u engineers (differentiate the factor that simplifies fastest: logs → algebraic; inverse trig → algebraic; algebraic → constant; trig → itself; exponential → itself).\n- **The leaderboard logic:** LIATE ranks factor types by how fast differentiation tames them. u must come from the *earlier* class so that u′ drops a rank while dv stays integrable. Choosing u from the later class (e.g. u = eˣ in ∫xeˣdx) regresses — the new integral is harder and the method loops.\n- **Cyclic integrands are the exception:** eˣ sin x returns to itself after two parts applications — the \"regression\" becomes an equation I = expression − kI, solved algebraically. Parts can also *create* structure: ∫ln x dx uses dv = dx (no real partner) and still wins.",
-                  "## 10. Deep Conceptual — Integration as Pattern Recognition, Not Algorithm\n\n- **No algorithm exists:** unlike differentiation (mechanical rules), integration is a search over patterns — the tables encode the known patterns, and the methods (substitution, parts, partial fractions, trig identities) are *transformations* that reshape unknown integrands into known ones.\n- **The three questions:** does the integrand contain an inner derivative? (substitute) Is it a product of unlike types? (parts) Can an identity split it? (trig/algebraic reduction). Every technique answers one of these.\n- **Verification culture:** because no algorithm guarantees success, *differentiate your answer back* — the only universal correctness test in integration, and a habit that catches every sign and coefficient slip.",
-                  "```svg Substitution rewires the integrand; parts splits it\n\u003csvg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"\u003e\u003crect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/\u003e\u003cg text-anchor=\"middle\"\u003e\u003crect x=\"80\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/\u003e\u003ctext x=\"180\" y=\"95\" fill=\"#1d4ed8\"\u003esubstitution\u003c/text\u003e\u003ctext x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003eu = g(x), du = g\u0026#8242;dx\u003c/text\u003e\u003crect x=\"360\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/\u003e\u003ctext x=\"460\" y=\"95\" fill=\"#a16207\"\u003eby parts\u003c/text\u003e\u003ctext x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003e\u0026#8747;u dv = uv \u0026#8722; \u0026#8747;v du\u003c/text\u003e\u003c/g\u003e\u003c/svg\u003e\n```",
-                  "## Calculus",
-                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
-                  "### Diagram: Anti derivatives integration using basic integrals integrati - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 2 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration using basic integrals integrati - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Anti derivatives integration using basic integrals integrati - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 3 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration using basic integrals integrati - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Anti derivatives integration using basic integrals integrati - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 4 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ea² − b²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a − b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration using basic integrals integrati - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Anti derivatives integration using basic integrals integrati - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 5 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eAnti derivatives integration using basic integrals integrati - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
-              ],
-    "confusion":  [
-                      "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-                      "❌ answer with no steps → ✅ show each step and box the result.",
-                      "❌ skip the key fact → ✅ derivative f\u0027(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
-                  ],
-    "bounds":  [
-                   "Covers only: anti-derivatives, integration using basic integrals, integration by substitution, by parts methods (within Calculus).",
-                   "Out of scope here: topics of neighbouring units in Mathematics — don\u0027t mix them.",
-                   "State the limit / condition where a formula or rule stops being valid before applying it.",
-                   "Limit to remember: derivative f\u0027(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain."
-               ],
-    "practice":  [
-                     "Evaluate ∫(3x² + 2x − 1)dx.",
-                     "Evaluate ∫2x·e^{x²}dx.",
-                     "Evaluate ∫x·ln x dx."
-                 ],
-    "universalFacts":  [
-                           "Odometers integrate speedometers: distance is the anti-derivative of velocity - the + C is where the trip started."
-                       ],
-    "examples":  [
-                     "***The cyclic integral*** - e^x sin x returns to itself after two parts applications: I = e^x(sin x - cos x)/2 - the equation-solving finish that parts uniquely demands."
-                 ],
-    "practiceQuestions":  [
-                              "**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity:** split into three integrals with constants carried: ∫3x²dx + ∫2x dx + ∫(−1)dx. **Power rule reversed term by term:** ∫3x²dx = 3·x³/3 = **x³**; ∫2x dx = 2·x²/2 = **x²**; ∫(−1)dx = **−x**. **Result: x³ + x² − x + C** — the constant C is mandatory (the anti-derivative is a family). **Verification:** d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓ — differentiation returns the integrand exactly.",
-                              "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Spot the composite:** e^{x²} is e^u with u = x², and the integrand contains u′ = 2x as a factor — the substitution licence is complete. **Transform:** let u = x², du = 2x dx; the integral becomes ∫eᵘdu. **Integrate:** eᵘ + C. **Substitute back: e^{x²} + C.** **Verify:** d/dx e^{x²} = e^{x²}·2x ✓ (chain rule) — the answer differentiates back to the integrand. This is the chain rule reversed in its purest recognisable form: inner function present, inner derivative attached.",
-                              "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Method selection:** a product of unlike types (algebraic × logarithmic) ⟹ **integration by parts**. **LIATE ordering:** Log ranks before Algebraic ⟹ choose **u = ln x** (differentiate the logarithm) and **dv = x dx** (integrate the power). **Compute pieces:** du = dx/x; v = ∫x dx = x²/2. **Apply the formula** ∫u dv = uv − ∫v du: ∫x ln x dx = (x²/2)·ln x − ∫(x²/2)·(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**. **Verify:** d/dx[(x²/2)ln x − x²/4] = x ln x + x/2 − x/2 = x ln x ✓. The LIATE choice is what made the new integral *simpler* — the whole art of parts.",
-                              "**NEB-style (6m): Evaluate ∫x²·eˣ dx using integration by parts (applied twice), and verify your answer.** — **First parts (LIATE: Algebraic before Exponential ⟹ u = x², dv = eˣdx):** du = 2x dx, v = eˣ ⟹ ∫x²eˣdx = x²eˣ − ∫2x·eˣdx. **Second parts** (u = x, dv = eˣdx): du = dx, v = eˣ ⟹ ∫2x·eˣdx = 2[xeˣ − ∫eˣdx] = 2xeˣ − 2eˣ. **Assemble:** ∫x²eˣdx = x²eˣ − 2xeˣ + 2eˣ + C = **eˣ(x² − 2x + 2) + C**. **Verification (differentiate back):** d/dx[eˣ(x² − 2x + 2)] = eˣ(x² − 2x + 2) + eˣ(2x − 2) = eˣ(x² − 2x + 2 + 2x − 2) = **x²eˣ** ✓. **Deep point:** each parts application drops the polynomial\u0027s degree by one (x² → x → constant) — repeated parts always terminates on polynomial × exponential products, with the answer eˣ times a polynomial of the same degree (here the pattern n!Σ(−x)ᵏ/k! begins to show).",
-                              "**NEB-style (5m): Evaluate ∫dx/(x·ln x).** — **Spot the nested structure:** the integrand is (1/ln x)·(1/x) — and 1/x is exactly the derivative of ln x. **Substitute:** u = ln x, du = dx/x ⟹ the integral becomes ∫du/u. **Integrate:** ln|u| + C. **Substitute back: ln|ln x| + C** (x \u003e 0, x ≠ 1 for the original domain). **Verification:** d/dx[ln|ln x|] = (1/ln x)·(1/x) ✓ — the chain rule returns the integrand exactly. **Deep points:** (1) a **nested substitution** — the inner function\u0027s derivative is itself a standard integrand; the log-of-a-log answer is the signature of f′/f patterns stacked twice; (2) the f′/f master pattern (∫f′/f dx = ln|f| + C) applies with f = ln x here — recognising the pattern, not computing, is the entire skill.",
-                              "**NEB-style (6m): Evaluate ∫eˣ·sin x dx using integration by parts twice and solving the resulting equation.** — **Let I = ∫eˣ sin x dx.** **First parts** (LIATE: Trig before Exponential ⟹ u = sin x, dv = eˣdx): I = eˣ sin x − ∫eˣ cos x dx. **Second parts** (u = cos x, dv = eˣdx): ∫eˣ cos x dx = eˣ cos x − ∫eˣ(−sin x)dx = eˣ cos x + I. **Substitute back:** I = eˣ sin x − [eˣ cos x + I] = eˣ(sin x − cos x) − I. **The cyclic equation:** the original integral has returned — collect it: **2I = eˣ(sin x − cos x)** ⟹ **I = eˣ(sin x − cos x)/2 + C**. **Verification:** d/dx{eˣ(sin x − cos x)/2} = ½[eˣ(sin x − cos x) + eˣ(cos x + sin x)] = ½eˣ·2 sin x = eˣ sin x ✓. **Deep point:** the cyclic integrand is the one case where parts\u0027 \"regression\" becomes *progress* — returning to I converts the method into a linear equation, and the solve is the finish. The factor 1/2 arises because eˣ and sin x each contribute a factor √2 of phase shift — the amplitude bookkeeping of the product-to-sum identity agrees.",
-                              "**NEB-style (5m): Evaluate ∫(2x + 3)/(x² + 3x + 5) dx.** — **Recognise the f′/f pattern:** the denominator\u0027s derivative is d/dx(x² + 3x + 5) = **2x + 3** — exactly the numerator. **Apply the master pattern:** ∫f′(x)/f(x) dx = ln|f(x)| + C with f(x) = x² + 3x + 5 ⟹ the integral = **ln(x² + 3x + 5) + C** (absolute value unnecessary: the discriminant 9 − 20 \u003c 0 ⟹ the quadratic is always positive). **Verification:** d/dx[ln(x²+3x+5)] = (2x+3)/(x²+3x+5) ✓. **Extension — the near-miss case:** for ∫(2x + 1)/(x² + 3x + 5)dx the numerator is *not* f′; split it: (2x+1) = (2x+3) − 2 ⟹ integral = ln(x²+3x+5) − 2∫dx/[(x+3/2)² + 11/4] = ln(x²+3x+5) − (4/√11)tan⁻¹((2x+3)/√11) + C — the f′/f recognition is always the first move; the remainder goes to the arctangent pattern."
-                          ],
-    "formulas":  [
-                     "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C",
-                     "∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C",
-                     "∫u dv = uv − ∫v du (LIATE for u)"
-                 ],
-    "numericals":  [
-                       "∫₀¹ (3x²) dx = [x³]₀¹ = 1 — definite integral via antiderivative (FTC).",
-                       "∫₁ᵉ (1/x) dx = [ln x]₁ᵉ = 1 — the natural-log integral."
-                   ],
-    "keyPoints":  [
-                      "Anti-derivative: F\u0027 = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g\u0027 dx; workhorses f(ax+b) =\u003e (1/a)F(ax+b), f\u0027/f =\u003e ln|f|, f^n f\u0027 =\u003e f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve."
-                  ],
-    "summary":  "**Integration** runs differentiation backwards. An **anti-derivative** satisfies F′ = f, and ∫f dx = F + C — the **+C** restores the family constants destroyed by differentiation (two anti-derivatives differ by a constant). The **basic table** mirrors the derivative table (power rule reversed, ln|x|, eˣ, −cos x, tan⁻¹x, sin⁻¹x), and **linearity** integrates term by term (NEB 2023: 3x² + 2x − 1 → x³ + x² − x + C). **Substitution** reverses the chain rule: spot the inner function with its derivative attached (2x·e^{x²} → e^{x²} + C), with the workhorses f(ax+b), f′/f → ln|f|, fⁿf′. **Parts** reverses the product rule — ∫u dv = uv − ∫v du — with **LIATE** choosing u so the new integral simplifies (∫x ln x dx → (x²/2)ln x − x²/4 + C); cyclic integrands like eˣ sin x need two passes and a linear solve. Method selection is the exam skill: spot f′, or multiply unlike types, or differentiate the LIATE-earlier factor — then verify by differentiating back.",
-    "mcqs":  [
-                 {
-                     "question":  "Which of the following is a distinct sub-topic under \"Anti-derivatives: integration using basic integrals, inte…\"?",
-                     "options":  [
-                                     "Anti-derivatives",
-                                     "Integration using basic integrals",
-                                     "Unrelated topic",
-                                     "None of the above"
-                                 ],
-                     "answer":  "A",
-                     "explanation":  "Anti-derivatives is listed among the official sub-ideas of Anti-derivatives: integration using basic integrals, inte…; the others are not part of this topic."
-                 },
-                 {
-                     "question":  "A common examiner point on \"Anti-derivatives: integration using basic integrals, inte…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
-                     "options":  [
-                                     "True",
-                                     "False"
-                                 ],
-                     "answer":  "True",
-                     "explanation":  "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
-                 }
-             ],
-    "examShortTricks":  [
-                            "Spot f\u0027 inside: substitute. Product of unlike types: parts with LIATE. ln x alone: parts with u = ln x. Always + C; always check by differentiating."
-                        ],
-    "enrichedContent":  {
-                            "notes":  [
-                                          "## 1. Topic Introduction — Differentiation in Reverse\n\n**Anti-derivatives and integration**: the basic integral table, **integration by substitution**, and **integration by parts** — running the derivative machinery backwards.",
-                                          "## 2. Fundamental Concepts\n\n### 2.1 Anti-derivative and the indefinite integral\n\n- **F is an anti-derivative of f** ⟺ F′ = f. **∫f(x)dx = F(x) + C** — the whole family, since constants differentiate to 0. **Uniqueness theorem:** two anti-derivatives of the same f differ by a constant.\n- **Basic table (reverse of the derivative table):** ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C; ∫aˣdx = aˣ/ln a + C; ∫sin x dx = −cos x + C; ∫cos x dx = sin x + C; ∫sec²x dx = tan x + C; ∫1/(1+x²)dx = tan⁻¹x + C; ∫1/√(1−x²)dx = sin⁻¹x + C.\n\n### 2.2 Linearity\n\n- ∫(af + bg)dx = a∫f dx + b∫g dx — term-by-term integration with constants carried.\n\n### 2.3 Integration by substitution\n\n- **Theorem:** ∫f(g(x))g′(x)dx = ∫f(u)du with u = g(x) — the chain rule reversed. Procedure: spot the inner function, let u = g(x), compute du = g′(x)dx, transform, integrate, substitute back.\n- **Workhorses:** ∫f(ax+b)dx = (1/a)F(ax+b) + C; ∫f′/f dx = ln|f| + C; ∫fⁿf′dx = fⁿ⁺¹/(n+1) + C.\n\n### 2.4 Integration by parts\n\n- **Theorem:** ∫u·v dx = u·v − ∫u′·v dx (from the product rule integrated). **LIATE ordering** for choosing u: Log, Inverse trig, Algebraic, Trig, Exponential — differentiate the earlier class.\n- **Classic cycles:** ∫x·eˣdx = xeˣ − eˣ + C; ∫ln x dx = x ln x − x + C; ∫x·sin x dx = −x cos x + sin x + C; repeated parts for ∫eˣ sin x dx (two cycles then solve linearly).",
-                                          "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Anti-derivative** | F′ = f | x² for 2x |\n| **+C** | The constant family | all solutions |\n| **Substitution** | Chain rule reversed | u = g(x) |\n| **Parts** | Product rule reversed | ∫u dv = uv − ∫v du |",
-                                          "## 4. Detailed Explanation\n\n### 4.1 Why + C is not decoration\n\n- Differentiation destroys constants; integration must restore the whole family. Initial conditions (a point the curve passes through) pin C — the constant is where physical initial data enters calculus.\n\n### 4.2 Substitution as pattern recognition\n\n- The integrand must contain the inner function\u0027s derivative (up to a constant): ∫2x·e^{x²}dx has g = x², g′ = 2x present ⟹ u = x² gives ∫eᵘdu = e^{x²} + C. When g′ is absent, rescale constants; when absent entirely, substitution fails.\n\n### 4.3 Parts as rearrangement\n\n- Parts trades one integral for another: choose u so that u′ simplifies (LIATE) and dv so that ∫v dx is doable. Cyclic integrands (eˣ sin x) return to themselves after two applications — solve the resulting linear equation.",
-                                          "## 5. Comparison Tables\n\n**Method selector**\n\n| Integrand shape | Method |\n|---|---|\n| f(ax + b) | linear substitution |\n| f′(x)/f(x) | u = f: ln\\|f\\| |\n| fⁿ·f′ | power substitution |\n| xⁿ·(exp/trig) | parts (u = xⁿ) |\n| ln x, tan⁻¹x alone | parts (u = the function) |\n| eˣ·sin x | parts twice + solve |",
-                                          "## 6. Common Confusions\n\n**Forgetting + C:** the indefinite integral is a family; omitting C loses a mark every time.\n**∫dx/x = ln|x|:** the absolute value is part of the answer (domain symmetry).\n**Parts u-choice:** differentiate the LIATE-earlier factor — choosing u = eˣ in ∫xeˣdx loops forever.",
-                                          "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity + power rule reversed:** ∫3x²dx = x³; ∫2x dx = x²; ∫(−1)dx = −x. **Result: x³ + x² − x + C.** (Check: d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓.)",
-                                          "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Substitution:** u = x², du = 2x dx ⟹ ∫eᵘdu = eᵘ + C ⟹ **e^{x²} + C**. The integrand contains the inner function\u0027s derivative exactly — the substitution licence is complete.",
-                                          "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Parts** (LIATE: Log before Algebraic ⟹ u = ln x, dv = x dx): du = dx/x, v = x²/2. ∫x ln x dx = (x²/2)ln x − ∫(x²/2)(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**.",
-                                          "## 8. Deep Conceptual — The Substitution Licence and Its Limits\n\n- **The licence:** substitution u = g(x) is legal exactly when the integrand contains g′(x)dx — i.e. the integrand has the shape f(g(x))·g′(x) (up to a constant). The constant is absorbable (multiply by 1/a), the *absence* is fatal.\n- **Why the constant is absorbable:** ∫f(g)·c·g′dx = c∫f(g)g′dx — pull the constant out, substitute, push it back. **Why absence is fatal:** without g′ inside, the substitution introduces an x-dependence (dx = du/g′(x)) that cannot be eliminated — the method stalls by design, signalling a different technique is needed.\n- **The reverse-chain test:** after any substitution answer, differentiate it back — if the chain rule reproduces the integrand, the substitution was legal. Verification is the substitute for certainty.",
-                                          "## 9. Deep Conceptual — Parts as Strategic Regression\n\n- **Parts trades integrals:** ∫u dv = uv − ∫v du. The trade is good when the new integral is *simpler* — which the LIATE choice of u engineers (differentiate the factor that simplifies fastest: logs → algebraic; inverse trig → algebraic; algebraic → constant; trig → itself; exponential → itself).\n- **The leaderboard logic:** LIATE ranks factor types by how fast differentiation tames them. u must come from the *earlier* class so that u′ drops a rank while dv stays integrable. Choosing u from the later class (e.g. u = eˣ in ∫xeˣdx) regresses — the new integral is harder and the method loops.\n- **Cyclic integrands are the exception:** eˣ sin x returns to itself after two parts applications — the \"regression\" becomes an equation I = expression − kI, solved algebraically. Parts can also *create* structure: ∫ln x dx uses dv = dx (no real partner) and still wins.",
-                                          "## 10. Deep Conceptual — Integration as Pattern Recognition, Not Algorithm\n\n- **No algorithm exists:** unlike differentiation (mechanical rules), integration is a search over patterns — the tables encode the known patterns, and the methods (substitution, parts, partial fractions, trig identities) are *transformations* that reshape unknown integrands into known ones.\n- **The three questions:** does the integrand contain an inner derivative? (substitute) Is it a product of unlike types? (parts) Can an identity split it? (trig/algebraic reduction). Every technique answers one of these.\n- **Verification culture:** because no algorithm guarantees success, *differentiate your answer back* — the only universal correctness test in integration, and a habit that catches every sign and coefficient slip.",
-                                          "```svg Substitution rewires the integrand; parts splits it\n\u003csvg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"\u003e\u003crect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/\u003e\u003cg text-anchor=\"middle\"\u003e\u003crect x=\"80\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/\u003e\u003ctext x=\"180\" y=\"95\" fill=\"#1d4ed8\"\u003esubstitution\u003c/text\u003e\u003ctext x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003eu = g(x), du = g\u0026#8242;dx\u003c/text\u003e\u003crect x=\"360\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/\u003e\u003ctext x=\"460\" y=\"95\" fill=\"#a16207\"\u003eby parts\u003c/text\u003e\u003ctext x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003e\u0026#8747;u dv = uv \u0026#8722; \u0026#8747;v du\u003c/text\u003e\u003c/g\u003e\u003c/svg\u003e\n```"
-                                      ],
-                            "keyPoints":  [
-                                              "Anti-derivative: F\u0027 = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g\u0027 dx; workhorses f(ax+b) =\u003e (1/a)F(ax+b), f\u0027/f =\u003e ln|f|, f^n f\u0027 =\u003e f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve."
-                                          ],
-                            "importantConcepts":  [
-                                                      "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards."
-                                                  ],
-                            "examples":  [
-                                             "***The cyclic integral*** - e^x sin x returns to itself after two parts applications: I = e^x(sin x - cos x)/2 - the equation-solving finish that parts uniquely demands."
-                                         ],
-                            "universalFacts":  [
-                                                   "Odometers integrate speedometers: distance is the anti-derivative of velocity - the + C is where the trip started."
-                                               ],
-                            "importantStatements":  [
-                                                        "\"F\u0027 = f defines the anti-derivative; substitution reverses the chain rule; parts: uv - integral v du with LIATE choosing u.\""
-                                                    ],
-                            "importantNotes":  [
-                                                   "Verified PYQ: NEB 2023 integral of 3x^2 + 2x - 1 - assigned to this row. Other items NEB-style practice."
-                                               ],
-                            "examShortTricks":  [
-                                                    "Spot f\u0027 inside: substitute. Product of unlike types: parts with LIATE. ln x alone: parts with u = ln x. Always + C; always check by differentiating."
-                                                ],
-                            "examNotes":  [
-                                              "Verify your answer by differentiating it back - the check is fast and catches sign slips in parts computations."
-                                          ],
-                            "formulas":  [
-                                             "- ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C\n- ∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C\n- ∫u dv = uv − ∫v du (LIATE for u)"
-                                         ],
-                            "practice":  [
-                                             "Evaluate ∫(3x² + 2x − 1)dx.",
-                                             "Evaluate ∫2x·e^{x²}dx.",
-                                             "Evaluate ∫x·ln x dx."
-                                         ],
-                            "practiceQuestions":  [
-                                                      "**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity:** split into three integrals with constants carried: ∫3x²dx + ∫2x dx + ∫(−1)dx. **Power rule reversed term by term:** ∫3x²dx = 3·x³/3 = **x³**; ∫2x dx = 2·x²/2 = **x²**; ∫(−1)dx = **−x**. **Result: x³ + x² − x + C** — the constant C is mandatory (the anti-derivative is a family). **Verification:** d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓ — differentiation returns the integrand exactly.",
-                                                      "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Spot the composite:** e^{x²} is e^u with u = x², and the integrand contains u′ = 2x as a factor — the substitution licence is complete. **Transform:** let u = x², du = 2x dx; the integral becomes ∫eᵘdu. **Integrate:** eᵘ + C. **Substitute back: e^{x²} + C.** **Verify:** d/dx e^{x²} = e^{x²}·2x ✓ (chain rule) — the answer differentiates back to the integrand. This is the chain rule reversed in its purest recognisable form: inner function present, inner derivative attached.",
-                                                      "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Method selection:** a product of unlike types (algebraic × logarithmic) ⟹ **integration by parts**. **LIATE ordering:** Log ranks before Algebraic ⟹ choose **u = ln x** (differentiate the logarithm) and **dv = x dx** (integrate the power). **Compute pieces:** du = dx/x; v = ∫x dx = x²/2. **Apply the formula** ∫u dv = uv − ∫v du: ∫x ln x dx = (x²/2)·ln x − ∫(x²/2)·(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**. **Verify:** d/dx[(x²/2)ln x − x²/4] = x ln x + x/2 − x/2 = x ln x ✓. The LIATE choice is what made the new integral *simpler* — the whole art of parts.",
-                                                      "**NEB-style (6m): Evaluate ∫x²·eˣ dx using integration by parts (applied twice), and verify your answer.** — **First parts (LIATE: Algebraic before Exponential ⟹ u = x², dv = eˣdx):** du = 2x dx, v = eˣ ⟹ ∫x²eˣdx = x²eˣ − ∫2x·eˣdx. **Second parts** (u = x, dv = eˣdx): du = dx, v = eˣ ⟹ ∫2x·eˣdx = 2[xeˣ − ∫eˣdx] = 2xeˣ − 2eˣ. **Assemble:** ∫x²eˣdx = x²eˣ − 2xeˣ + 2eˣ + C = **eˣ(x² − 2x + 2) + C**. **Verification (differentiate back):** d/dx[eˣ(x² − 2x + 2)] = eˣ(x² − 2x + 2) + eˣ(2x − 2) = eˣ(x² − 2x + 2 + 2x − 2) = **x²eˣ** ✓. **Deep point:** each parts application drops the polynomial\u0027s degree by one (x² → x → constant) — repeated parts always terminates on polynomial × exponential products, with the answer eˣ times a polynomial of the same degree (here the pattern n!Σ(−x)ᵏ/k! begins to show).",
-                                                      "**NEB-style (5m): Evaluate ∫dx/(x·ln x).** — **Spot the nested structure:** the integrand is (1/ln x)·(1/x) — and 1/x is exactly the derivative of ln x. **Substitute:** u = ln x, du = dx/x ⟹ the integral becomes ∫du/u. **Integrate:** ln|u| + C. **Substitute back: ln|ln x| + C** (x \u003e 0, x ≠ 1 for the original domain). **Verification:** d/dx[ln|ln x|] = (1/ln x)·(1/x) ✓ — the chain rule returns the integrand exactly. **Deep points:** (1) a **nested substitution** — the inner function\u0027s derivative is itself a standard integrand; the log-of-a-log answer is the signature of f′/f patterns stacked twice; (2) the f′/f master pattern (∫f′/f dx = ln|f| + C) applies with f = ln x here — recognising the pattern, not computing, is the entire skill.",
-                                                      "**NEB-style (6m): Evaluate ∫eˣ·sin x dx using integration by parts twice and solving the resulting equation.** — **Let I = ∫eˣ sin x dx.** **First parts** (LIATE: Trig before Exponential ⟹ u = sin x, dv = eˣdx): I = eˣ sin x − ∫eˣ cos x dx. **Second parts** (u = cos x, dv = eˣdx): ∫eˣ cos x dx = eˣ cos x − ∫eˣ(−sin x)dx = eˣ cos x + I. **Substitute back:** I = eˣ sin x − [eˣ cos x + I] = eˣ(sin x − cos x) − I. **The cyclic equation:** the original integral has returned — collect it: **2I = eˣ(sin x − cos x)** ⟹ **I = eˣ(sin x − cos x)/2 + C**. **Verification:** d/dx{eˣ(sin x − cos x)/2} = ½[eˣ(sin x − cos x) + eˣ(cos x + sin x)] = ½eˣ·2 sin x = eˣ sin x ✓. **Deep point:** the cyclic integrand is the one case where parts\u0027 \"regression\" becomes *progress* — returning to I converts the method into a linear equation, and the solve is the finish. The factor 1/2 arises because eˣ and sin x each contribute a factor √2 of phase shift — the amplitude bookkeeping of the product-to-sum identity agrees.",
-                                                      "**NEB-style (5m): Evaluate ∫(2x + 3)/(x² + 3x + 5) dx.** — **Recognise the f′/f pattern:** the denominator\u0027s derivative is d/dx(x² + 3x + 5) = **2x + 3** — exactly the numerator. **Apply the master pattern:** ∫f′(x)/f(x) dx = ln|f(x)| + C with f(x) = x² + 3x + 5 ⟹ the integral = **ln(x² + 3x + 5) + C** (absolute value unnecessary: the discriminant 9 − 20 \u003c 0 ⟹ the quadratic is always positive). **Verification:** d/dx[ln(x²+3x+5)] = (2x+3)/(x²+3x+5) ✓. **Extension — the near-miss case:** for ∫(2x + 1)/(x² + 3x + 5)dx the numerator is *not* f′; split it: (2x+1) = (2x+3) − 2 ⟹ integral = ln(x²+3x+5) − 2∫dx/[(x+3/2)² + 11/4] = ln(x²+3x+5) − (4/√11)tan⁻¹((2x+3)/√11) + C — the f′/f recognition is always the first move; the remainder goes to the arctangent pattern."
-                                                  ]
-                        },
-    "importantConcepts":  [
-                              "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards."
-                          ],
-    "importantStatements":  [
-                                "\"F\u0027 = f defines the anti-derivative; substitution reverses the chain rule; parts: uv - integral v du with LIATE choosing u.\""
-                            ],
-    "importantNotes":  [
-                           "Verified PYQ: NEB 2023 integral of 3x^2 + 2x - 1 - assigned to this row. Other items NEB-style practice."
-                       ],
-    "examNotes":  [
-                      "Verify your answer by differentiating it back - the check is fast and catches sign slips in parts computations."
-                  ],
-    "exercises":  [
-                      {
-                          "id":  "1",
-                          "question":  "Evaluate ∫(3x² + 2x + 1) dx.",
-                          "steps":  [
-                                        "Term-by-term power rule",
-                                        "x³ + x² + x + C",
-                                        "Always add C for indefinite integrals"
-                                    ],
-                          "answer":  "x³ + x² + x + C."
-                      },
-                      {
-                          "id":  "2",
-                          "question":  "Evaluate ∫2x·(x² + 1)³ dx by substitution.",
-                          "steps":  [
-                                        "u = x² + 1 → du = 2x dx",
-                                        "∫u³ du = u⁴/4"
-                                    ],
-                          "answer":  "(x² + 1)⁴/4 + C."
-                      },
-                      {
-                          "id":  "3",
-                          "question":  "Evaluate ∫x·eˣ dx.",
-                          "steps":  [
-                                        "By parts: ∫u dv = uv − ∫v du",
-                                        "u = x, dv = eˣ dx",
-                                        "x·eˣ − ∫eˣ dx"
-                                    ],
-                          "answer":  "x eˣ − eˣ + C."
-                      }
-                  ],
-    "mcs":  [
-                {
-                    "question":  "∫(1/x) dx =",
-                    "options":  [
-                                    "ln|x| + C",
-                                    "x⁻¹⁰/... ",
-                                    "−1/x² + C",
-                                    "eˣ + C"
-                                ],
-                    "answer":  "A",
-                    "explanation":  "The log integral — absolute value for negative x."
-                },
-                {
-                    "question":  "Integration by parts formula:",
-                    "options":  [
-                                    "uv − ∫v du",
-                                    "u′v − uv′",
-                                    "uv′ + u′v",
-                                    "∫u∫v"
-                                ],
-                    "answer":  "A",
-                    "explanation":  "∫u dv = uv − ∫v du."
-                },
-                {
-                    "question":  "The constant C in indefinite integrals:",
-                    "options":  [
-                                    "Is optional",
-                                    "Represents a family of antiderivatives",
-                                    "Is always 0",
-                                    "Is the slope"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "Antiderivatives differ by a constant."
-                }
-            ],
-    "specialNotes":  [
-                         "Substitution choice: pick u = the inner function whose derivative also appears — match du with the rest of the integrand.",
-                         "By-parts LIATE ordering (Log, Inverse trig, Algebraic, Trig, Exponential) picks u; the wrong choice loops forever."
-                     ],
-    "importantTasks":  [
-                           "Integrate six functions: power, 1/x, substitution, by parts, trig, exponential.",
-                           "State and verify the Fundamental Theorem of Calculus on one definite integral."
-                       ],
-    "diagrams":  [
-                     {
-                         "caption":  "Derivative as tangent slope",
-                         "searchQuery":  "derivative tangent slope secant line graph"
-                     },
-                     {
-                         "caption":  "Chain rule composite function",
-                         "searchQuery":  "chain rule composite function differentiation diagram"
-                     },
-                     {
-                         "caption":  "Increasing decreasing function",
-                         "searchQuery":  "increasing decreasing function f prime positive negative"
-                     },
-                     {
-                         "caption":  "Local maxima and minima",
-                         "searchQuery":  "local maxima minima critical points derivative zero graph"
-                     },
-                     {
-                         "caption":  "Concavity and inflection point",
-                         "searchQuery":  "concavity inflection point second derivative graph"
-                     },
-                     {
-                         "caption":  "Limit approaching from left and right",
-                         "searchQuery":  "limit left right approach graph function"
-                     },
-                     {
-                         "caption":  "Discontinuity types",
-                         "searchQuery":  "types discontinuity removable jump infinite graph"
-                     },
-                     {
-                         "caption":  "Rolle\u0027s theorem and MVT",
-                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
-                     },
-                     {
-                         "caption":  "L Hopital rule form",
-                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
-                     },
-                     {
-                         "caption":  "Tangent and normal to a curve",
-                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
-                     },
-                     {
-                         "caption":  "Fundamental theorem of calculus area",
-                         "searchQuery":  "fundamental theorem calculus area under curve integral"
-                     }
-                 ]
+  "title": "Anti-derivatives: integration using basic integrals, inte…",
+  "unitSlug": "calculus",
+  "topicSlug": "anti-derivatives-integration-using-basic-integrals-integration-by-substitution-and-by-parts-meth",
+  "topicTitle": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Differentiation in Reverse\n\n**Anti-derivatives and integration**: the basic integral table, **integration by substitution**, and **integration by parts** — running the derivative machinery backwards.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Anti-derivative and the indefinite integral\n\n- **F is an anti-derivative of f** ⟺ F′ = f. **∫f(x)dx = F(x) + C** — the whole family, since constants differentiate to 0. **Uniqueness theorem:** two anti-derivatives of the same f differ by a constant.\n- **Basic table (reverse of the derivative table):** ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C; ∫aˣdx = aˣ/ln a + C; ∫sin x dx = −cos x + C; ∫cos x dx = sin x + C; ∫sec²x dx = tan x + C; ∫1/(1+x²)dx = tan⁻¹x + C; ∫1/√(1−x²)dx = sin⁻¹x + C.\n\n### 2.2 Linearity\n\n- ∫(af + bg)dx = a∫f dx + b∫g dx — term-by-term integration with constants carried.\n\n### 2.3 Integration by substitution\n\n- **Theorem:** ∫f(g(x))g′(x)dx = ∫f(u)du with u = g(x) — the chain rule reversed. Procedure: spot the inner function, let u = g(x), compute du = g′(x)dx, transform, integrate, substitute back.\n- **Workhorses:** ∫f(ax+b)dx = (1/a)F(ax+b) + C; ∫f′/f dx = ln|f| + C; ∫fⁿf′dx = fⁿ⁺¹/(n+1) + C.\n\n### 2.4 Integration by parts\n\n- **Theorem:** ∫u·v dx = u·v − ∫u′·v dx (from the product rule integrated). **LIATE ordering** for choosing u: Log, Inverse trig, Algebraic, Trig, Exponential — differentiate the earlier class.\n- **Classic cycles:** ∫x·eˣdx = xeˣ − eˣ + C; ∫ln x dx = x ln x − x + C; ∫x·sin x dx = −x cos x + sin x + C; repeated parts for ∫eˣ sin x dx (two cycles then solve linearly).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Anti-derivative** | F′ = f | x² for 2x |\n| **+C** | The constant family | all solutions |\n| **Substitution** | Chain rule reversed | u = g(x) |\n| **Parts** | Product rule reversed | ∫u dv = uv − ∫v du |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why + C is not decoration\n\n- Differentiation destroys constants; integration must restore the whole family. Initial conditions (a point the curve passes through) pin C — the constant is where physical initial data enters calculus.\n\n### 4.2 Substitution as pattern recognition\n\n- The integrand must contain the inner function's derivative (up to a constant): ∫2x·e^{x²}dx has g = x², g′ = 2x present ⟹ u = x² gives ∫eᵘdu = e^{x²} + C. When g′ is absent, rescale constants; when absent entirely, substitution fails.\n\n### 4.3 Parts as rearrangement\n\n- Parts trades one integral for another: choose u so that u′ simplifies (LIATE) and dv so that ∫v dx is doable. Cyclic integrands (eˣ sin x) return to themselves after two applications — solve the resulting linear equation.",
+    "## 5. Comparison Tables\n\n**Method selector**\n\n| Integrand shape | Method |\n|---|---|\n| f(ax + b) | linear substitution |\n| f′(x)/f(x) | u = f: ln\\|f\\| |\n| fⁿ·f′ | power substitution |\n| xⁿ·(exp/trig) | parts (u = xⁿ) |\n| ln x, tan⁻¹x alone | parts (u = the function) |\n| eˣ·sin x | parts twice + solve |",
+    "## 6. Common Confusions\n\n**Forgetting + C:** the indefinite integral is a family; omitting C loses a mark every time.\n**∫dx/x = ln|x|:** the absolute value is part of the answer (domain symmetry).\n**Parts u-choice:** differentiate the LIATE-earlier factor — choosing u = eˣ in ∫xeˣdx loops forever.",
+    "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity + power rule reversed:** ∫3x²dx = x³; ∫2x dx = x²; ∫(−1)dx = −x. **Result: x³ + x² − x + C.** (Check: d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓.)",
+    "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Substitution:** u = x², du = 2x dx ⟹ ∫eᵘdu = eᵘ + C ⟹ **e^{x²} + C**. The integrand contains the inner function's derivative exactly — the substitution licence is complete.",
+    "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Parts** (LIATE: Log before Algebraic ⟹ u = ln x, dv = x dx): du = dx/x, v = x²/2. ∫x ln x dx = (x²/2)ln x − ∫(x²/2)(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**.",
+    "## 8. Deep Conceptual — The Substitution Licence and Its Limits\n\n- **The licence:** substitution u = g(x) is legal exactly when the integrand contains g′(x)dx — i.e. the integrand has the shape f(g(x))·g′(x) (up to a constant). The constant is absorbable (multiply by 1/a), the *absence* is fatal.\n- **Why the constant is absorbable:** ∫f(g)·c·g′dx = c∫f(g)g′dx — pull the constant out, substitute, push it back. **Why absence is fatal:** without g′ inside, the substitution introduces an x-dependence (dx = du/g′(x)) that cannot be eliminated — the method stalls by design, signalling a different technique is needed.\n- **The reverse-chain test:** after any substitution answer, differentiate it back — if the chain rule reproduces the integrand, the substitution was legal. Verification is the substitute for certainty.",
+    "## 9. Deep Conceptual — Parts as Strategic Regression\n\n- **Parts trades integrals:** ∫u dv = uv − ∫v du. The trade is good when the new integral is *simpler* — which the LIATE choice of u engineers (differentiate the factor that simplifies fastest: logs → algebraic; inverse trig → algebraic; algebraic → constant; trig → itself; exponential → itself).\n- **The leaderboard logic:** LIATE ranks factor types by how fast differentiation tames them. u must come from the *earlier* class so that u′ drops a rank while dv stays integrable. Choosing u from the later class (e.g. u = eˣ in ∫xeˣdx) regresses — the new integral is harder and the method loops.\n- **Cyclic integrands are the exception:** eˣ sin x returns to itself after two parts applications — the \"regression\" becomes an equation I = expression − kI, solved algebraically. Parts can also *create* structure: ∫ln x dx uses dv = dx (no real partner) and still wins.",
+    "## 10. Deep Conceptual — Integration as Pattern Recognition, Not Algorithm\n\n- **No algorithm exists:** unlike differentiation (mechanical rules), integration is a search over patterns — the tables encode the known patterns, and the methods (substitution, parts, partial fractions, trig identities) are *transformations* that reshape unknown integrands into known ones.\n- **The three questions:** does the integrand contain an inner derivative? (substitute) Is it a product of unlike types? (parts) Can an identity split it? (trig/algebraic reduction). Every technique answers one of these.\n- **Verification culture:** because no algorithm guarantees success, *differentiate your answer back* — the only universal correctness test in integration, and a habit that catches every sign and coefficient slip.",
+    "```svg Substitution rewires the integrand; parts splits it\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"95\" fill=\"#1d4ed8\">substitution</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">u = g(x), du = g&#8242;dx</text><rect x=\"360\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"95\" fill=\"#a16207\">by parts</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">&#8747;u dv = uv &#8722; &#8747;v du</text></g></svg>\n```",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Anti derivatives integration using basic integrals integrati - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration using basic integrals integrati - figure 2</text>\n</svg>\n```",
+    "### Diagram: Anti derivatives integration using basic integrals integrati - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration using basic integrals integrati - figure 3</text>\n</svg>\n```",
+    "### Diagram: Anti derivatives integration using basic integrals integrati - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration using basic integrals integrati - figure 4</text>\n</svg>\n```",
+    "### Diagram: Anti derivatives integration using basic integrals integrati - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Anti derivatives integration using basic integrals integrati - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Anti derivatives integration using basic integrals integrati - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+    "❌ answer with no steps → ✅ show each step and box the result.",
+    "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
+  ],
+  "bounds": [
+    "Covers only: anti-derivatives, integration using basic integrals, integration by substitution, by parts methods (within Calculus).",
+    "Out of scope here: topics of neighbouring units in Mathematics — don't mix them.",
+    "State the limit / condition where a formula or rule stops being valid before applying it.",
+    "Limit to remember: derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain."
+  ],
+  "practice": [
+    "Evaluate ∫(3x² + 2x − 1)dx.",
+    "Evaluate ∫2x·e^{x²}dx.",
+    "Evaluate ∫x·ln x dx."
+  ],
+  "universalFacts": [
+    "Odometers integrate speedometers: distance is the anti-derivative of velocity - the + C is where the trip started."
+  ],
+  "examples": [
+    "***The cyclic integral*** - e^x sin x returns to itself after two parts applications: I = e^x(sin x - cos x)/2 - the equation-solving finish that parts uniquely demands."
+  ],
+  "practiceQuestions": [
+    "**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity:** split into three integrals with constants carried: ∫3x²dx + ∫2x dx + ∫(−1)dx. **Power rule reversed term by term:** ∫3x²dx = 3·x³/3 = **x³**; ∫2x dx = 2·x²/2 = **x²**; ∫(−1)dx = **−x**. **Result: x³ + x² − x + C** — the constant C is mandatory (the anti-derivative is a family). **Verification:** d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓ — differentiation returns the integrand exactly.",
+    "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Spot the composite:** e^{x²} is e^u with u = x², and the integrand contains u′ = 2x as a factor — the substitution licence is complete. **Transform:** let u = x², du = 2x dx; the integral becomes ∫eᵘdu. **Integrate:** eᵘ + C. **Substitute back: e^{x²} + C.** **Verify:** d/dx e^{x²} = e^{x²}·2x ✓ (chain rule) — the answer differentiates back to the integrand. This is the chain rule reversed in its purest recognisable form: inner function present, inner derivative attached.",
+    "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Method selection:** a product of unlike types (algebraic × logarithmic) ⟹ **integration by parts**. **LIATE ordering:** Log ranks before Algebraic ⟹ choose **u = ln x** (differentiate the logarithm) and **dv = x dx** (integrate the power). **Compute pieces:** du = dx/x; v = ∫x dx = x²/2. **Apply the formula** ∫u dv = uv − ∫v du: ∫x ln x dx = (x²/2)·ln x − ∫(x²/2)·(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**. **Verify:** d/dx[(x²/2)ln x − x²/4] = x ln x + x/2 − x/2 = x ln x ✓. The LIATE choice is what made the new integral *simpler* — the whole art of parts.",
+    "**NEB-style (6m): Evaluate ∫x²·eˣ dx using integration by parts (applied twice), and verify your answer.** — **First parts (LIATE: Algebraic before Exponential ⟹ u = x², dv = eˣdx):** du = 2x dx, v = eˣ ⟹ ∫x²eˣdx = x²eˣ − ∫2x·eˣdx. **Second parts** (u = x, dv = eˣdx): du = dx, v = eˣ ⟹ ∫2x·eˣdx = 2[xeˣ − ∫eˣdx] = 2xeˣ − 2eˣ. **Assemble:** ∫x²eˣdx = x²eˣ − 2xeˣ + 2eˣ + C = **eˣ(x² − 2x + 2) + C**. **Verification (differentiate back):** d/dx[eˣ(x² − 2x + 2)] = eˣ(x² − 2x + 2) + eˣ(2x − 2) = eˣ(x² − 2x + 2 + 2x − 2) = **x²eˣ** ✓. **Deep point:** each parts application drops the polynomial's degree by one (x² → x → constant) — repeated parts always terminates on polynomial × exponential products, with the answer eˣ times a polynomial of the same degree (here the pattern n!Σ(−x)ᵏ/k! begins to show).",
+    "**NEB-style (5m): Evaluate ∫dx/(x·ln x).** — **Spot the nested structure:** the integrand is (1/ln x)·(1/x) — and 1/x is exactly the derivative of ln x. **Substitute:** u = ln x, du = dx/x ⟹ the integral becomes ∫du/u. **Integrate:** ln|u| + C. **Substitute back: ln|ln x| + C** (x > 0, x ≠ 1 for the original domain). **Verification:** d/dx[ln|ln x|] = (1/ln x)·(1/x) ✓ — the chain rule returns the integrand exactly. **Deep points:** (1) a **nested substitution** — the inner function's derivative is itself a standard integrand; the log-of-a-log answer is the signature of f′/f patterns stacked twice; (2) the f′/f master pattern (∫f′/f dx = ln|f| + C) applies with f = ln x here — recognising the pattern, not computing, is the entire skill.",
+    "**NEB-style (6m): Evaluate ∫eˣ·sin x dx using integration by parts twice and solving the resulting equation.** — **Let I = ∫eˣ sin x dx.** **First parts** (LIATE: Trig before Exponential ⟹ u = sin x, dv = eˣdx): I = eˣ sin x − ∫eˣ cos x dx. **Second parts** (u = cos x, dv = eˣdx): ∫eˣ cos x dx = eˣ cos x − ∫eˣ(−sin x)dx = eˣ cos x + I. **Substitute back:** I = eˣ sin x − [eˣ cos x + I] = eˣ(sin x − cos x) − I. **The cyclic equation:** the original integral has returned — collect it: **2I = eˣ(sin x − cos x)** ⟹ **I = eˣ(sin x − cos x)/2 + C**. **Verification:** d/dx{eˣ(sin x − cos x)/2} = ½[eˣ(sin x − cos x) + eˣ(cos x + sin x)] = ½eˣ·2 sin x = eˣ sin x ✓. **Deep point:** the cyclic integrand is the one case where parts' \"regression\" becomes *progress* — returning to I converts the method into a linear equation, and the solve is the finish. The factor 1/2 arises because eˣ and sin x each contribute a factor √2 of phase shift — the amplitude bookkeeping of the product-to-sum identity agrees.",
+    "**NEB-style (5m): Evaluate ∫(2x + 3)/(x² + 3x + 5) dx.** — **Recognise the f′/f pattern:** the denominator's derivative is d/dx(x² + 3x + 5) = **2x + 3** — exactly the numerator. **Apply the master pattern:** ∫f′(x)/f(x) dx = ln|f(x)| + C with f(x) = x² + 3x + 5 ⟹ the integral = **ln(x² + 3x + 5) + C** (absolute value unnecessary: the discriminant 9 − 20 < 0 ⟹ the quadratic is always positive). **Verification:** d/dx[ln(x²+3x+5)] = (2x+3)/(x²+3x+5) ✓. **Extension — the near-miss case:** for ∫(2x + 1)/(x² + 3x + 5)dx the numerator is *not* f′; split it: (2x+1) = (2x+3) − 2 ⟹ integral = ln(x²+3x+5) − 2∫dx/[(x+3/2)² + 11/4] = ln(x²+3x+5) − (4/√11)tan⁻¹((2x+3)/√11) + C — the f′/f recognition is always the first move; the remainder goes to the arctangent pattern."
+  ],
+  "formulas": [
+    "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C",
+    "∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C",
+    "∫u dv = uv − ∫v du (LIATE for u)"
+  ],
+  "numericals": [
+    "∫₀¹ (3x²) dx = [x³]₀¹ = 1 — definite integral via antiderivative (FTC).",
+    "∫₁ᵉ (1/x) dx = [ln x]₁ᵉ = 1 — the natural-log integral."
+  ],
+  "keyPoints": [
+    "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g' dx; workhorses f(ax+b) => (1/a)F(ax+b), f'/f => ln|f|, f^n f' => f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve."
+  ],
+  "summary": "**Integration** runs differentiation backwards. An **anti-derivative** satisfies F′ = f, and ∫f dx = F + C — the **+C** restores the family constants destroyed by differentiation (two anti-derivatives differ by a constant). The **basic table** mirrors the derivative table (power rule reversed, ln|x|, eˣ, −cos x, tan⁻¹x, sin⁻¹x), and **linearity** integrates term by term (NEB 2023: 3x² + 2x − 1 → x³ + x² − x + C). **Substitution** reverses the chain rule: spot the inner function with its derivative attached (2x·e^{x²} → e^{x²} + C), with the workhorses f(ax+b), f′/f → ln|f|, fⁿf′. **Parts** reverses the product rule — ∫u dv = uv − ∫v du — with **LIATE** choosing u so the new integral simplifies (∫x ln x dx → (x²/2)ln x − x²/4 + C); cyclic integrands like eˣ sin x need two passes and a linear solve. Method selection is the exam skill: spot f′, or multiply unlike types, or differentiate the LIATE-earlier factor — then verify by differentiating back.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Anti-derivatives: integration using basic integrals, inte…\"?",
+      "options": [
+        "Anti-derivatives",
+        "Integration using basic integrals",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "A",
+      "explanation": "Anti-derivatives is listed among the official sub-ideas of Anti-derivatives: integration using basic integrals, inte…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Anti-derivatives: integration using basic integrals, inte…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "Spot f' inside: substitute. Product of unlike types: parts with LIATE. ln x alone: parts with u = ln x. Always + C; always check by differentiating."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Differentiation in Reverse\n\n**Anti-derivatives and integration**: the basic integral table, **integration by substitution**, and **integration by parts** — running the derivative machinery backwards.",
+      "## 2. Fundamental Concepts\n\n### 2.1 Anti-derivative and the indefinite integral\n\n- **F is an anti-derivative of f** ⟺ F′ = f. **∫f(x)dx = F(x) + C** — the whole family, since constants differentiate to 0. **Uniqueness theorem:** two anti-derivatives of the same f differ by a constant.\n- **Basic table (reverse of the derivative table):** ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C; ∫aˣdx = aˣ/ln a + C; ∫sin x dx = −cos x + C; ∫cos x dx = sin x + C; ∫sec²x dx = tan x + C; ∫1/(1+x²)dx = tan⁻¹x + C; ∫1/√(1−x²)dx = sin⁻¹x + C.\n\n### 2.2 Linearity\n\n- ∫(af + bg)dx = a∫f dx + b∫g dx — term-by-term integration with constants carried.\n\n### 2.3 Integration by substitution\n\n- **Theorem:** ∫f(g(x))g′(x)dx = ∫f(u)du with u = g(x) — the chain rule reversed. Procedure: spot the inner function, let u = g(x), compute du = g′(x)dx, transform, integrate, substitute back.\n- **Workhorses:** ∫f(ax+b)dx = (1/a)F(ax+b) + C; ∫f′/f dx = ln|f| + C; ∫fⁿf′dx = fⁿ⁺¹/(n+1) + C.\n\n### 2.4 Integration by parts\n\n- **Theorem:** ∫u·v dx = u·v − ∫u′·v dx (from the product rule integrated). **LIATE ordering** for choosing u: Log, Inverse trig, Algebraic, Trig, Exponential — differentiate the earlier class.\n- **Classic cycles:** ∫x·eˣdx = xeˣ − eˣ + C; ∫ln x dx = x ln x − x + C; ∫x·sin x dx = −x cos x + sin x + C; repeated parts for ∫eˣ sin x dx (two cycles then solve linearly).",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Anti-derivative** | F′ = f | x² for 2x |\n| **+C** | The constant family | all solutions |\n| **Substitution** | Chain rule reversed | u = g(x) |\n| **Parts** | Product rule reversed | ∫u dv = uv − ∫v du |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why + C is not decoration\n\n- Differentiation destroys constants; integration must restore the whole family. Initial conditions (a point the curve passes through) pin C — the constant is where physical initial data enters calculus.\n\n### 4.2 Substitution as pattern recognition\n\n- The integrand must contain the inner function's derivative (up to a constant): ∫2x·e^{x²}dx has g = x², g′ = 2x present ⟹ u = x² gives ∫eᵘdu = e^{x²} + C. When g′ is absent, rescale constants; when absent entirely, substitution fails.\n\n### 4.3 Parts as rearrangement\n\n- Parts trades one integral for another: choose u so that u′ simplifies (LIATE) and dv so that ∫v dx is doable. Cyclic integrands (eˣ sin x) return to themselves after two applications — solve the resulting linear equation.",
+      "## 5. Comparison Tables\n\n**Method selector**\n\n| Integrand shape | Method |\n|---|---|\n| f(ax + b) | linear substitution |\n| f′(x)/f(x) | u = f: ln\\|f\\| |\n| fⁿ·f′ | power substitution |\n| xⁿ·(exp/trig) | parts (u = xⁿ) |\n| ln x, tan⁻¹x alone | parts (u = the function) |\n| eˣ·sin x | parts twice + solve |",
+      "## 6. Common Confusions\n\n**Forgetting + C:** the indefinite integral is a family; omitting C loses a mark every time.\n**∫dx/x = ln|x|:** the absolute value is part of the answer (domain symmetry).\n**Parts u-choice:** differentiate the LIATE-earlier factor — choosing u = eˣ in ∫xeˣdx loops forever.",
+      "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity + power rule reversed:** ∫3x²dx = x³; ∫2x dx = x²; ∫(−1)dx = −x. **Result: x³ + x² − x + C.** (Check: d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓.)",
+      "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Substitution:** u = x², du = 2x dx ⟹ ∫eᵘdu = eᵘ + C ⟹ **e^{x²} + C**. The integrand contains the inner function's derivative exactly — the substitution licence is complete.",
+      "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Parts** (LIATE: Log before Algebraic ⟹ u = ln x, dv = x dx): du = dx/x, v = x²/2. ∫x ln x dx = (x²/2)ln x − ∫(x²/2)(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**.",
+      "## 8. Deep Conceptual — The Substitution Licence and Its Limits\n\n- **The licence:** substitution u = g(x) is legal exactly when the integrand contains g′(x)dx — i.e. the integrand has the shape f(g(x))·g′(x) (up to a constant). The constant is absorbable (multiply by 1/a), the *absence* is fatal.\n- **Why the constant is absorbable:** ∫f(g)·c·g′dx = c∫f(g)g′dx — pull the constant out, substitute, push it back. **Why absence is fatal:** without g′ inside, the substitution introduces an x-dependence (dx = du/g′(x)) that cannot be eliminated — the method stalls by design, signalling a different technique is needed.\n- **The reverse-chain test:** after any substitution answer, differentiate it back — if the chain rule reproduces the integrand, the substitution was legal. Verification is the substitute for certainty.",
+      "## 9. Deep Conceptual — Parts as Strategic Regression\n\n- **Parts trades integrals:** ∫u dv = uv − ∫v du. The trade is good when the new integral is *simpler* — which the LIATE choice of u engineers (differentiate the factor that simplifies fastest: logs → algebraic; inverse trig → algebraic; algebraic → constant; trig → itself; exponential → itself).\n- **The leaderboard logic:** LIATE ranks factor types by how fast differentiation tames them. u must come from the *earlier* class so that u′ drops a rank while dv stays integrable. Choosing u from the later class (e.g. u = eˣ in ∫xeˣdx) regresses — the new integral is harder and the method loops.\n- **Cyclic integrands are the exception:** eˣ sin x returns to itself after two parts applications — the \"regression\" becomes an equation I = expression − kI, solved algebraically. Parts can also *create* structure: ∫ln x dx uses dv = dx (no real partner) and still wins.",
+      "## 10. Deep Conceptual — Integration as Pattern Recognition, Not Algorithm\n\n- **No algorithm exists:** unlike differentiation (mechanical rules), integration is a search over patterns — the tables encode the known patterns, and the methods (substitution, parts, partial fractions, trig identities) are *transformations* that reshape unknown integrands into known ones.\n- **The three questions:** does the integrand contain an inner derivative? (substitute) Is it a product of unlike types? (parts) Can an identity split it? (trig/algebraic reduction). Every technique answers one of these.\n- **Verification culture:** because no algorithm guarantees success, *differentiate your answer back* — the only universal correctness test in integration, and a habit that catches every sign and coefficient slip.",
+      "```svg Substitution rewires the integrand; parts splits it\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"95\" fill=\"#1d4ed8\">substitution</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">u = g(x), du = g&#8242;dx</text><rect x=\"360\" y=\"60\" width=\"200\" height=\"80\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"95\" fill=\"#a16207\">by parts</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">&#8747;u dv = uv &#8722; &#8747;v du</text></g></svg>\n```"
+    ],
+    "keyPoints": [
+      "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g' dx; workhorses f(ax+b) => (1/a)F(ax+b), f'/f => ln|f|, f^n f' => f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve."
+    ],
+    "importantConcepts": [
+      "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards."
+    ],
+    "examples": [
+      "***The cyclic integral*** - e^x sin x returns to itself after two parts applications: I = e^x(sin x - cos x)/2 - the equation-solving finish that parts uniquely demands."
+    ],
+    "universalFacts": [
+      "Odometers integrate speedometers: distance is the anti-derivative of velocity - the + C is where the trip started."
+    ],
+    "importantStatements": [
+      "\"F' = f defines the anti-derivative; substitution reverses the chain rule; parts: uv - integral v du with LIATE choosing u.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ: NEB 2023 integral of 3x^2 + 2x - 1 - assigned to this row. Other items NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Spot f' inside: substitute. Product of unlike types: parts with LIATE. ln x alone: parts with u = ln x. Always + C; always check by differentiating."
+    ],
+    "examNotes": [
+      "Verify your answer by differentiating it back - the check is fast and catches sign slips in parts computations."
+    ],
+    "formulas": [
+      "- ∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C\n- ∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C\n- ∫u dv = uv − ∫v du (LIATE for u)"
+    ],
+    "practice": [
+      "Evaluate ∫(3x² + 2x − 1)dx.",
+      "Evaluate ∫2x·e^{x²}dx.",
+      "Evaluate ∫x·ln x dx."
+    ],
+    "practiceQuestions": [
+      "**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity:** split into three integrals with constants carried: ∫3x²dx + ∫2x dx + ∫(−1)dx. **Power rule reversed term by term:** ∫3x²dx = 3·x³/3 = **x³**; ∫2x dx = 2·x²/2 = **x²**; ∫(−1)dx = **−x**. **Result: x³ + x² − x + C** — the constant C is mandatory (the anti-derivative is a family). **Verification:** d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓ — differentiation returns the integrand exactly.",
+      "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Spot the composite:** e^{x²} is e^u with u = x², and the integrand contains u′ = 2x as a factor — the substitution licence is complete. **Transform:** let u = x², du = 2x dx; the integral becomes ∫eᵘdu. **Integrate:** eᵘ + C. **Substitute back: e^{x²} + C.** **Verify:** d/dx e^{x²} = e^{x²}·2x ✓ (chain rule) — the answer differentiates back to the integrand. This is the chain rule reversed in its purest recognisable form: inner function present, inner derivative attached.",
+      "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Method selection:** a product of unlike types (algebraic × logarithmic) ⟹ **integration by parts**. **LIATE ordering:** Log ranks before Algebraic ⟹ choose **u = ln x** (differentiate the logarithm) and **dv = x dx** (integrate the power). **Compute pieces:** du = dx/x; v = ∫x dx = x²/2. **Apply the formula** ∫u dv = uv − ∫v du: ∫x ln x dx = (x²/2)·ln x − ∫(x²/2)·(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**. **Verify:** d/dx[(x²/2)ln x − x²/4] = x ln x + x/2 − x/2 = x ln x ✓. The LIATE choice is what made the new integral *simpler* — the whole art of parts.",
+      "**NEB-style (6m): Evaluate ∫x²·eˣ dx using integration by parts (applied twice), and verify your answer.** — **First parts (LIATE: Algebraic before Exponential ⟹ u = x², dv = eˣdx):** du = 2x dx, v = eˣ ⟹ ∫x²eˣdx = x²eˣ − ∫2x·eˣdx. **Second parts** (u = x, dv = eˣdx): du = dx, v = eˣ ⟹ ∫2x·eˣdx = 2[xeˣ − ∫eˣdx] = 2xeˣ − 2eˣ. **Assemble:** ∫x²eˣdx = x²eˣ − 2xeˣ + 2eˣ + C = **eˣ(x² − 2x + 2) + C**. **Verification (differentiate back):** d/dx[eˣ(x² − 2x + 2)] = eˣ(x² − 2x + 2) + eˣ(2x − 2) = eˣ(x² − 2x + 2 + 2x − 2) = **x²eˣ** ✓. **Deep point:** each parts application drops the polynomial's degree by one (x² → x → constant) — repeated parts always terminates on polynomial × exponential products, with the answer eˣ times a polynomial of the same degree (here the pattern n!Σ(−x)ᵏ/k! begins to show).",
+      "**NEB-style (5m): Evaluate ∫dx/(x·ln x).** — **Spot the nested structure:** the integrand is (1/ln x)·(1/x) — and 1/x is exactly the derivative of ln x. **Substitute:** u = ln x, du = dx/x ⟹ the integral becomes ∫du/u. **Integrate:** ln|u| + C. **Substitute back: ln|ln x| + C** (x > 0, x ≠ 1 for the original domain). **Verification:** d/dx[ln|ln x|] = (1/ln x)·(1/x) ✓ — the chain rule returns the integrand exactly. **Deep points:** (1) a **nested substitution** — the inner function's derivative is itself a standard integrand; the log-of-a-log answer is the signature of f′/f patterns stacked twice; (2) the f′/f master pattern (∫f′/f dx = ln|f| + C) applies with f = ln x here — recognising the pattern, not computing, is the entire skill.",
+      "**NEB-style (6m): Evaluate ∫eˣ·sin x dx using integration by parts twice and solving the resulting equation.** — **Let I = ∫eˣ sin x dx.** **First parts** (LIATE: Trig before Exponential ⟹ u = sin x, dv = eˣdx): I = eˣ sin x − ∫eˣ cos x dx. **Second parts** (u = cos x, dv = eˣdx): ∫eˣ cos x dx = eˣ cos x − ∫eˣ(−sin x)dx = eˣ cos x + I. **Substitute back:** I = eˣ sin x − [eˣ cos x + I] = eˣ(sin x − cos x) − I. **The cyclic equation:** the original integral has returned — collect it: **2I = eˣ(sin x − cos x)** ⟹ **I = eˣ(sin x − cos x)/2 + C**. **Verification:** d/dx{eˣ(sin x − cos x)/2} = ½[eˣ(sin x − cos x) + eˣ(cos x + sin x)] = ½eˣ·2 sin x = eˣ sin x ✓. **Deep point:** the cyclic integrand is the one case where parts' \"regression\" becomes *progress* — returning to I converts the method into a linear equation, and the solve is the finish. The factor 1/2 arises because eˣ and sin x each contribute a factor √2 of phase shift — the amplitude bookkeeping of the product-to-sum identity agrees.",
+      "**NEB-style (5m): Evaluate ∫(2x + 3)/(x² + 3x + 5) dx.** — **Recognise the f′/f pattern:** the denominator's derivative is d/dx(x² + 3x + 5) = **2x + 3** — exactly the numerator. **Apply the master pattern:** ∫f′(x)/f(x) dx = ln|f(x)| + C with f(x) = x² + 3x + 5 ⟹ the integral = **ln(x² + 3x + 5) + C** (absolute value unnecessary: the discriminant 9 − 20 < 0 ⟹ the quadratic is always positive). **Verification:** d/dx[ln(x²+3x+5)] = (2x+3)/(x²+3x+5) ✓. **Extension — the near-miss case:** for ∫(2x + 1)/(x² + 3x + 5)dx the numerator is *not* f′; split it: (2x+1) = (2x+3) − 2 ⟹ integral = ln(x²+3x+5) − 2∫dx/[(x+3/2)² + 11/4] = ln(x²+3x+5) − (4/√11)tan⁻¹((2x+3)/√11) + C — the f′/f recognition is always the first move; the remainder goes to the arctangent pattern."
+    ]
+  },
+  "importantConcepts": [
+    "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards."
+  ],
+  "importantStatements": [
+    "\"F' = f defines the anti-derivative; substitution reverses the chain rule; parts: uv - integral v du with LIATE choosing u.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ: NEB 2023 integral of 3x^2 + 2x - 1 - assigned to this row. Other items NEB-style practice."
+  ],
+  "examNotes": [
+    "Verify your answer by differentiating it back - the check is fast and catches sign slips in parts computations."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate ∫(3x² + 2x + 1) dx.",
+      "steps": [
+        "Term-by-term power rule",
+        "x³ + x² + x + C",
+        "Always add C for indefinite integrals"
+      ],
+      "answer": "x³ + x² + x + C."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate ∫2x·(x² + 1)³ dx by substitution.",
+      "steps": [
+        "u = x² + 1 → du = 2x dx",
+        "∫u³ du = u⁴/4"
+      ],
+      "answer": "(x² + 1)⁴/4 + C."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate ∫x·eˣ dx.",
+      "steps": [
+        "By parts: ∫u dv = uv − ∫v du",
+        "u = x, dv = eˣ dx",
+        "x·eˣ − ∫eˣ dx"
+      ],
+      "answer": "x eˣ − eˣ + C."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "∫(1/x) dx =",
+      "options": [
+        "ln|x| + C",
+        "x⁻¹⁰/... ",
+        "−1/x² + C",
+        "eˣ + C"
+      ],
+      "answer": "A",
+      "explanation": "The log integral — absolute value for negative x."
+    },
+    {
+      "question": "Integration by parts formula:",
+      "options": [
+        "uv − ∫v du",
+        "u′v − uv′",
+        "uv′ + u′v",
+        "∫u∫v"
+      ],
+      "answer": "A",
+      "explanation": "∫u dv = uv − ∫v du."
+    },
+    {
+      "question": "The constant C in indefinite integrals:",
+      "options": [
+        "Is optional",
+        "Represents a family of antiderivatives",
+        "Is always 0",
+        "Is the slope"
+      ],
+      "answer": "B",
+      "explanation": "Antiderivatives differ by a constant."
+    }
+  ],
+  "specialNotes": [
+    "Substitution choice: pick u = the inner function whose derivative also appears — match du with the rest of the integrand.",
+    "By-parts LIATE ordering (Log, Inverse trig, Algebraic, Trig, Exponential) picks u; the wrong choice loops forever."
+  ],
+  "importantTasks": [
+    "Integrate six functions: power, 1/x, substitution, by parts, trig, exponential.",
+    "State and verify the Fundamental Theorem of Calculus on one definite integral."
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+        "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+        "1. Topic Introduction — Differentiation in Reverse",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g' dx; workhorses f(ax+b) => (1/a)F(ax+b), f'/f => ln|f|, f^n f' => f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve.",
+        "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C",
+        "∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 6,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection"
+    ],
+    "leadsTo": [
+      "The definite integral; the definite integral as an area under the given curve; area between two curves"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 6,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods\" is a derivation & proof topic. It builds on: Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives; Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection. It prepares the learner for: The definite integral; the definite integral as an area under the given curve; area between two curves. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives and Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g' dx; workhorses f(ax+b) => (1/a)F(ax+b), f'/f => ln|f|, f^n f' => f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve. · Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C · ∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C · ∫u dv = uv − ∫v du (LIATE for u)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Differentiation in Reverse → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: anti-derivatives, integration using basic integrals, integration by substitution, by parts methods (within Calculus). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The cyclic integral - e^x sin x returns to itself after two parts applications: I = e^x(sin x - cos x)/2 - the equation-solving finish that parts uniquely demands. · Evaluate ∫(3x² + 2x − 1)dx. · Evaluate ∫2x·e^{x²}dx."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Verify your answer by differentiating it back - the check is fast and catches sign slips in parts computations. · Spot f' inside: substitute. Product of unlike types: parts with LIATE. ln x alone: parts with u = ln x. Always + C; always check by differentiating."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+      "Read the core definition: Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivativ…",
+      "Study 1. Topic Introduction — Differentiation in Reverse",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "I…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Differentiation in Reverse",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "∫…",
+        "∫u…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "**Integration** runs differentiation backwards. An **anti-derivative** satisfies F′ = f, and ∫f dx = F + C — the **+C** restores the family constants destroyed by differentiation (two anti-derivatives differ by a constant). The **basic table** mirrors the derivative table (power rule reversed, ln|x|, eˣ, −cos x, tan⁻¹x, sin⁻¹x), and **linearity** integrates term by term (NEB 2023: 3x² + 2x − 1 → x³ + x² − x + C). **Substitution** reverses the chain rule: spot the inner function with its derivative attached (2x·e^{x²} → e^{x²} + C), with the workhorses f(ax+b), f′/f → ln|f|, fⁿf′. **Parts** reverses the product rule — ∫u dv = uv − ∫v du — with **LIATE** choosing u so the new integral simplifies (∫x ln x dx → (x²/2)ln x − x²/4 + C); cyclic integrands like eˣ sin x need two passes and a linear solve. Method selection is the exam skill: spot f′, or multiply unlike types, or differentiate the LIATE-earlier factor — then verify by differentiating back."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity:** split into three integrals with constants carried: ∫3x²dx + ∫2x dx + ∫(−1)dx. **Power rule reversed term by term:** ∫3x²dx = 3·x³/3 = **x³**; ∫2x dx = 2·x²/2 = **x²**; ∫(−1)dx = **−x**. **Result: x³ + x² − x + C** — the constant C is mandatory (the anti-derivative is a family). **Verification:** d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓ — differentiation returns the integrand exactly.",
+      "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Spot the composite:** e^{x²} is e^u with u = x², and the integrand contains u′ = 2x as a factor — the substitution licence is complete. **Transform:** let u = x², du = 2x dx; the integral becomes ∫eᵘdu. **Integrate:** eᵘ + C. **Substitute back: e^{x²} + C.** **Verify:** d/dx e^{x²} = e^{x²}·2x ✓ (chain rule) — the answer differentiates back to the integrand. This is the chain rule reversed in its purest recognisable form: inner function present, inner derivative attached.",
+      "**NEB-style (3m): Evaluate ∫x·ln x dx.** — **Method selection:** a product of unlike types (algebraic × logarithmic) ⟹ **integration by parts**. **LIATE ordering:** Log ranks before Algebraic ⟹ choose **u = ln x** (differentiate the logarithm) and **dv = x dx** (integrate the power). **Compute pieces:** du = dx/x; v = ∫x dx = x²/2. **Apply the formula** ∫u dv = uv − ∫v du: ∫x ln x dx = (x²/2)·ln x − ∫(x²/2)·(1/x)dx = (x²/2)ln x − (1/2)∫x dx = **(x²/2)ln x − x²/4 + C**. **Verify:** d/dx[(x²/2)ln x − x²/4] = x ln x + x/2 − x/2 = x ln x ✓. The LIATE choice is what made the new integral *simpler* — the whole art of parts.",
+      "**NEB-style (6m): Evaluate ∫x²·eˣ dx using integration by parts (applied twice), and verify your answer.** — **First parts (LIATE: Algebraic before Exponential ⟹ u = x², dv = eˣdx):** du = 2x dx, v = eˣ ⟹ ∫x²eˣdx = x²eˣ − ∫2x·eˣdx. **Second parts** (u = x, dv = eˣdx): du = dx, v = eˣ ⟹ ∫2x·eˣdx = 2[xeˣ − ∫eˣdx] = 2xeˣ − 2eˣ. **Assemble:** ∫x²eˣdx = x²eˣ − 2xeˣ + 2eˣ + C = **eˣ(x² − 2x + 2) + C**. **Verification (differentiate back):** d/dx[eˣ(x² − 2x + 2)] = eˣ(x² − 2x + 2) + eˣ(2x − 2) = eˣ(x² − 2x + 2 + 2x − 2) = **x²eˣ** ✓. **Deep point:** each parts application drops the polynomial's degree by one (x² → x → constant) — repeated parts always terminates on polynomial × exponential products, with the answer eˣ times a polynomial of the same degree (here the pattern n!Σ(−x)ᵏ/k! begins to show).",
+      "**NEB-style (5m): Evaluate ∫dx/(x·ln x).** — **Spot the nested structure:** the integrand is (1/ln x)·(1/x) — and 1/x is exactly the derivative of ln x. **Substitute:** u = ln x, du = dx/x ⟹ the integral becomes ∫du/u. **Integrate:** ln|u| + C. **Substitute back: ln|ln x| + C** (x > 0, x ≠ 1 for the original domain). **Verification:** d/dx[ln|ln x|] = (1/ln x)·(1/x) ✓ — the chain rule returns the integrand exactly. **Deep points:** (1) a **nested substitution** — the inner function's derivative is itself a standard integrand; the log-of-a-log answer is the signature of f′/f patterns stacked twice; (2) the f′/f master pattern (∫f′/f dx = ln|f| + C) applies with f = ln x here — recognising the pattern, not computing, is the entire skill."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearit…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "∫u dv = uv − ∫v du (LIATE for u)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules",
+          "sum, product, quotient, chain.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "∫u dv = uv − ∫v du (LIATE for u)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Spot f' inside: substitute. Product of unlike types: parts with LIATE. ln x alone: parts with u = ln x. Always + C; always check by differentiating.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "∫(1/x) dx =",
+          "A",
+          "The log integral — absolute value for negative x."
+        ],
+        [
+          "Q2",
+          "Integration by parts formula:",
+          "A",
+          "∫u dv = uv − ∫v du."
+        ],
+        [
+          "Q3",
+          "The constant C in indefinite integrals:",
+          "B",
+          "Antiderivatives differ by a constant."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+        "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+        "1. Topic Introduction — Differentiation in Reverse",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g' dx; workhorses f(ax+b) => (1/a)F(ax+b), f'/f => ln|f|, f^n f' => f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve.",
+        "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C",
+        "∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Integration** runs differentiation backwards. An **anti-derivative** satisfies F′ = f, and ∫f dx = F + C — the **+C** restores the family constants destroyed by differentiation (two anti-derivatives differ by a constant). The **basic table** mirrors the derivative table (power rule reversed, ln|x|, eˣ, −cos x, tan⁻¹x, sin⁻¹x), and **linearity** integrates term by term (NEB 2023: 3x² + 2x − 1 → x³ + x² − x + C). **Substitution** reverses the chain rule: spot the inner function with its derivative attached (2x·e^{x²} → e^{x²} + C), with the workhorses f(ax+b), f′/f → ln|f|, fⁿf′. **Parts** reverses the product rule — ∫u dv = uv − ∫v du — with **LIATE** choosing u so the new integral simplifies (∫x ln x dx → (x²/2)ln x − x²/4 + C); cyclic integrands like eˣ sin x need two passes and a linear solve. Method selection is the exam skill: spot f′, or multiply unlike types, or differentiate the LIATE-earlier factor — then verify by differentiating back.",
+          "Integration is differentiation reversed: substitution reverses the chain rule, parts reverses the product rule - every method is a derivative theorem read backwards.",
+          "Anti-derivative: F' = f; indefinite integral is the family F + C (two anti-derivatives differ by a constant). Basic table: x^(n+1)/(n+1) (n != -1), ln|x|, e^x, a^x/ln a, -cos x, sin x, tan x, tan^-1 x, sin^-1 x. Linearity: term by term. Substitution (chain rule reversed): u = g(x), du = g' dx; workhorses f(ax+b) => (1/a)F(ax+b), f'/f => ln|f|, f^n f' => f^(n+1)/(n+1). Parts (product rule reversed): integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential); cyclic integrands (e^x sin x) need two passes plus linear solve."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Differentiation in Reverse",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"F' = f defines the anti-derivative; substitution reverses the chain rule; parts: uv - integral v du with LIATE choosing u.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "∫xⁿdx = xⁿ⁺¹/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C; ∫eˣdx = eˣ + C",
+          "∫f(g)g′dx = ∫f(u)du; ∫f′/f dx = ln|f| + C",
+          "∫u dv = uv − ∫v du (LIATE for u)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The cyclic integral*** - e^x sin x returns to itself after two parts applications: I = e^x(sin x - cos x)/2 - the equation-solving finish that parts uniquely demands."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ derivative f'(x) = lim_{h→0} [f(x+h) − f(x)]/h = tangent slope; rules: sum, product, quotient, chain.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Spot f' inside: substitute. Product of unlike types: parts with LIATE. ln x alone: parts with u = ln x. Always + C; always check by differentiating.",
+          "Verify your answer by differentiating it back - the check is fast and catches sign slips in parts computations."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2023 (verified PYQ): Evaluate ∫(3x² + 2x − 1)dx. (3m)** — **Linearity:** split into three integrals with constants carried: ∫3x²dx + ∫2x dx + ∫(−1)dx. **Power rule reversed term by term:** ∫3x²dx = 3·x³/3 = **x³**; ∫2x dx = 2·x²/2 = **x²**; ∫(−1)dx = **−x**. **Result: x³ + x² − x + C** — the constant C is mandatory (the anti-derivative is a family). **Verification:** d/dx(x³ + x² − x + C) = 3x² + 2x − 1 ✓ — differentiation returns the integrand exactly.",
+          "**NEB-style (3m): Evaluate ∫2x·e^{x²}dx.** — **Spot the composite:** e^{x²} is e^u with u = x², and the integrand contains u′ = 2x as a factor — the substitution licence is complete. **Transform:** let u = x², du = 2x dx; the integral becomes ∫eᵘdu. **Integrate:** eᵘ + C. **Substitute back: e^{x²} + C.** **Verify:** d/dx e^{x²} = e^{x²}·2x ✓ (chain rule) — the answer differentiates back to the integrand. This is the chain rule reversed in its purest recognisable form: inner function present, inner derivative attached."
+        ]
+      }
+    ]
+  }
 }

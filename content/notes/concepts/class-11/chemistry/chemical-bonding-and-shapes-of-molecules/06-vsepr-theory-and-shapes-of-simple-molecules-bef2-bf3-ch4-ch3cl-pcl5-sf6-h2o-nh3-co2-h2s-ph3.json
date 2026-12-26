@@ -375,63 +375,59 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Predicting molecular shape from electron-pair repulsion",
+    "centralConcept": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: counting pairs",
-        "subtopics": [
-          {
-            "name": "Steric number",
-            "points": [
-              "Steric number = bonding pairs + lone pairs on the central atom",
-              "The steric number sets the electron geometry; lone pairs then modify the molecular shape",
-              "Always draw the Lewis structure first"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Electron pairs repel; geometry is the truce. VSEPR counts the domains around the central atom — bonding pairs plus lone pairs, multiple bonds counting once — and spreads them to minimum repulsion: two domains linear (BeCl₂, CO₂), three trigonal planar (BF₃), four tetrahedral (CH₄), five trigonal bipyramidal (PCl₅, axial 219 pm vs equatorial 204 pm), six octahedral (SF₆). Lone pairs repel hardest — lp–lp > lp–bp > bp–bp — so they compress angles and rename shapes: NH₃ pyramidal at 107° (NEB 2020, 2024), H₂O bent at 104.5°, H₂S bent at ≈92°, PH₃ at ≈93°. The two NEB 2024 contrasts carry the logic: NH₃ is pyramidal while CH₄ is tetrahedral because one of four domains is a lone pair; H₂O is bent while CO₂ is linear because oxygen's lone pairs bend what carbon's absent lone pairs leave straight. Domain count → geometry → lone-pair correction → shape and angle: four lines that answer every shape question NEB has asked.",
+          "One count — bonding pairs + lone pairs — drives everything: the domain number fixes the electron geometry; the lone-pair number fixes the distortion and the shape name. NH₃ vs CH₄ (NEB 2024) and H₂O vs CO₂ (NEB 2024) are the two contrasts to rehearse.",
+          "VSEPR postulates: shape set by central-atom electron pairs; minimum repulsion = maximum separation; lp–lp > lp–bp > bp–bp; multiple bond = one domain. Parent geometries: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedral 109.5°, 5 TBP 120/90, 6 octahedral 90. Corrections: NH₃ 107° (1 LP), H₂O 104.5° (2 LP), H₂S ≈92°, PH₃ ≈93°. PCl₅ axial (219 pm) longer than equatorial (204 pm)."
         ]
       },
       {
-        "topic": "Level 2 — Core: the named molecules",
-        "subtopics": [
-          {
-            "name": "No lone pairs",
-            "points": [
-              "BeF2: 2 pairs, linear, 180 degrees",
-              "BF3: 3 pairs, trigonal planar, 120 degrees",
-              "CH4: 4 pairs, tetrahedral, 109.5 degrees",
-              "PCl5: 5 pairs, trigonal bipyramidal; SF6: 6 pairs, octahedral"
-            ]
-          },
-          {
-            "name": "With lone pairs",
-            "points": [
-              "H2O: 4 pairs, 2 lone, bent, 104.5 degrees",
-              "NH3: 4 pairs, 1 lone, pyramidal, 107 degrees",
-              "H2S: bent, ~92 degrees — smaller than water because sulfur is less electronegative",
-              "PH3: pyramidal, ~93.5 degrees"
-            ]
-          },
-          {
-            "name": "Special cases",
-            "points": [
-              "CO2: two double bonds, linear, 180 degrees",
-              "CH3Cl: tetrahedral geometry, but the molecule is polar because of the C-Cl bond",
-              "Multiple bonds count as one electron domain for geometry"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Geometry from Repulsion",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The shape of a molecule is that which minimises electron-pair repulsion around the central atom — lone pairs repel more strongly than bond pairs.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: polarity follows shape",
-        "subtopics": [
-          {
-            "name": "Symmetry decides polarity",
-            "points": [
-              "CO2 has polar bonds but is non-polar — the two dipoles cancel",
-              "H2O has polar bonds and is polar — the bent shape leaves a net dipole",
-              "CCl4 is non-polar while CHCl3 is polar, purely because of symmetry"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- Domains = BP + LP (multiple bond = 1 domain)\n- Angle compression: each LP ≈ −2 to −2.5° (second-row centres)\n- Repulsion: lp–lp > lp–bp > bp–bp"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***PCl₅'s two bond lengths*** — axial 219 pm vs equatorial 204 pm: the axial pair suffers 90° repulsion from three neighbours, the equatorial only two — VSEPR's repulsion logic made measurable."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Domains, not bonds:** double bonds are one domain each — counting CO₂ as four domains gives a false tetrahedral answer.",
+          "**Lone pairs shape the molecule but never name it:** \"pyramidal\" and \"bent\" describe atom positions; the lone pair is the invisible puppeteer."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Domain count → geometry: \"2 lin, 3 tri, 4 tet, 5 TBP, 6 oct.\" Angle ladder: CH₄ 109.5 > NH₃ 107 > H₂O 104.5 > H₂S 92 > PH₃ 93 (≈). Lone pairs: subtract 2–2.5° each (2nd row).",
+          "Every shape answer: domain count → electron geometry → lone-pair correction → shape name + angle. Four lines, full marks. For PCl₅ add the axial/equatorial distinction — it is the mark-separator."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2022 (3m): Predict the shape, hybridisation and bond angle of (a) PCl₅ (b) SF₆ (c) BeCl₂ (d) H₂S using VSEPR theory.** — **(a) PCl₅:** five bond pairs, no lone pair → **trigonal bipyramidal** (sp³d); three equatorial P–Cl at 120°, two axial at 90°; axial bonds longer (219 pm) than equatorial (204 pm). **(b) SF₆:** six bond pairs → **octahedral** (sp³d²), all F–S–F = 90°. **(c) BeCl₂:** two bond pairs → **linear** (sp), 180°. **(d) H₂S:** two bond pairs + two lone pairs → **bent (V-shaped)**, ≈92° — sulphur's large lone pairs and long S–H bonds compress the angle far below water's 104.5°.",
+          "**NEB 2020 (3m): Using VSEPR theory, explain the shape of ammonia, its hybridisation and bond angle. Why is its bond angle less than that of methane?** — Nitrogen in NH₃ carries three bond pairs and **one lone pair** — four electron domains with tetrahedral electron geometry (sp³ hybridisation). The three H atoms occupy three tetrahedral corners, giving a **pyramidal shape** with H–N–H ≈ **107°**. The angle is less than methane's 109.5° because the lone pair, held by one nucleus only, spreads wider and repels each N–H bond pair more strongly (lp–bp > bp–bp), squeezing the three bonds together by about 2.5°."
         ]
       }
     ]
@@ -491,6 +487,338 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Resonance",
+        "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+        "1. Topic Introduction — Geometry from Repulsion",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "VSEPR postulates: shape set by central-atom electron pairs; minimum repulsion = maximum separation; lp–lp > lp–bp > bp–bp; multiple bond = one domain. Parent geometries: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedral 109.5°, 5 TBP 120/90, 6 octahedral 90. Corrections: NH₃ 107° (1 LP), H₂O 104.5° (2 LP), H₂S ≈92°, PH₃ ≈93°. PCl₅ axial (219 pm) longer than equatorial (204 pm).",
+        "- Domains = BP + LP (multiple bond = 1 domain)\n- Angle compression: each LP ≈ −2 to −2.5° (second-row centres)\n- Repulsion: lp–lp > lp–bp > bp–bp"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 45,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+      "Lewis dot structure of some common compounds of s and p block elements",
+      "Resonance"
+    ],
+    "leadsTo": [
+      "Elementary idea of Valence Bond Theory",
+      "Hybridization involving s and p orbitals only",
+      "Bond characteristics: bond length, ionic character, dipole moment"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 45,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)\" is a structure & morphology topic. It builds on: Lewis dot structure of some common compounds of s and p block elements; Resonance. It prepares the learner for: Elementary idea of Valence Bond Theory; Hybridization involving s and p orbitals only. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "One count — bonding pairs + lone pairs — drives everything: the domain number fixes the electron geometry; the lone-pair number fixes the distortion and the shape name. NH₃ vs CH₄ (NEB 2024) and H₂O vs CO₂ (NEB 2024) are the two contrasts to rehearse.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Lewis dot structure of some common compounds of s and p block elements and Resonance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One count — bonding pairs + lone pairs — drives everything: the domain number fixes the electron geometry; the lone-pair number fixes the distortion and the shape name. NH₃ vs CH₄ (NEB 2024) and H₂O vs CO₂ (NEB 2024) are the two contrasts to rehearse."
+      },
+      {
+        "stage": "Key principles",
+        "content": "VSEPR postulates: shape set by central-atom electron pairs; minimum repulsion = maximum separation; lp–lp > lp–bp > bp–bp; multiple bond = one domain. Parent geometries: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedral 109.5°, 5 TBP 120/90, 6 octahedral 90. Corrections: NH₃ 107° (1 LP), H₂O 104.5° (2 LP), H₂S ≈92°, PH₃ ≈93°. PCl₅ axial (219 pm) longer than equatorial (204 pm). · One count — bonding pairs + lone pairs — drives everything: the domain number fixes the electron geometry; the lone-pair number fixes the distortion and the shape name. NH₃ vs CH₄ (NEB 2024) and H₂O vs CO₂ (NEB 2024) are the two contrasts to rehearse."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Domains = BP + LP (multiple bond = 1 domain)\n- Angle compression: each LP ≈ −2 to −2.5° (second-row centres)\n- Repulsion: lp–lp > lp–bp > bp–bp"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Geometry from Repulsion → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: vsepr theory, shapes of simple molecules, bef2, ch3cl (within Chemical Bonding and Shapes of Molecules). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "PCl₅'s two bond lengths — axial 219 pm vs equatorial 204 pm: the axial pair suffers 90° repulsion from three neighbours, the equatorial only two — VSEPR's repulsion logic made measurable. · Why are the axial bonds of PCl₅ longer than the equatorial bonds? · Predict the shape and angle of ClF₃ (3 BP + 2 LP) and name the geometry type."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Every shape answer: domain count → electron geometry → lone-pair correction → shape name + angle. Four lines, full marks. For PCl₅ add the axial/equatorial distinction — it is the mark-separator. · Domain count → geometry: \"2 lin, 3 tri, 4 tet, 5 TBP, 6 oct.\" Angle ladder: CH₄ 109.5 > NH₃ 107 > H₂O 104.5 > H₂S 92 > PH₃ 93 (≈). Lone pairs: subtract 2–2.5° each (2nd row)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Resonance",
+      "Read the core definition: One count — bonding pairs + lone pairs — drives everything: the domain number fixes the electron geometry; the lone-pair number fixes the di…",
+      "Study 1. Topic Introduction — Geometry from Repulsion",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Geometry from Repulsion",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Pr…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Pre…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Electron pairs repel; geometry is the truce. VSEPR counts the domains around the central atom — bonding pairs plus lone pairs, multiple bonds counting once — and spreads them to minimum repulsion: two domains linear (BeCl₂, CO₂), three trigonal planar (BF₃), four tetrahedral (CH₄), five trigonal bipyramidal (PCl₅, axial 219 pm vs equatorial 204 pm), six octahedral (SF₆). Lone pairs repel hardest — lp–lp > lp–bp > bp–bp — so they compress angles and rename shapes: NH₃ pyramidal at 107° (NEB 2020, 2024), H₂O bent at 104.5°, H₂S bent at ≈92°, PH₃ at ≈93°. The two NEB 2024 contrasts carry the logic: NH₃ is pyramidal while CH₄ is tetrahedral because one of four domains is a lone pair; H₂O is bent while CO₂ is linear because oxygen's lone pairs bend what carbon's absent lone pairs leave straight. Domain count → geometry → lone-pair correction → shape and angle: four lines that answer every shape question NEB has asked."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB 2022 (3m): Predict the shape, hybridisation and bond angle of (a) PCl₅ (b) SF₆ (c) BeCl₂ (d) H₂S using VSEPR theory.** — **(a) PCl₅:** five bond pairs, no lone pair → **trigonal bipyramidal** (sp³d); three equatorial P–Cl at 120°, two axial at 90°; axial bonds longer (219 pm) than equatorial (204 pm). **(b) SF₆:** six bond pairs → **octahedral** (sp³d²), all F–S–F = 90°. **(c) BeCl₂:** two bond pairs → **linear** (sp), 180°. **(d) H₂S:** two bond pairs + two lone pairs → **bent (V-shaped)**, ≈92° — sulphur's large lone pairs and long S–H bonds compress the angle far below water's 104.5°.",
+      "**NEB 2020 (3m): Using VSEPR theory, explain the shape of ammonia, its hybridisation and bond angle. Why is its bond angle less than that of methane?** — Nitrogen in NH₃ carries three bond pairs and **one lone pair** — four electron domains with tetrahedral electron geometry (sp³ hybridisation). The three H atoms occupy three tetrahedral corners, giving a **pyramidal shape** with H–N–H ≈ **107°**. The angle is less than methane's 109.5° because the lone pair, held by one nucleus only, spreads wider and repels each N–H bond pair more strongly (lp–bp > bp–bp), squeezing the three bonds together by about 2.5°.",
+      "**NEB 2024 (3m): Explain why H₂O is bent while CO₂ is linear.** — **CO₂:** carbon has two electron domains (two C=O double bonds — each counts once) and **no lone pairs**; minimum repulsion puts the domains 180° apart → **linear**. **H₂O:** oxygen has two O–H bond pairs plus **two lone pairs** — four domains with tetrahedral electron geometry; the two hydrogen atoms occupy only two corners, so the molecular shape is **bent (V-shaped)** with H–O–H ≈ 104.5°. The deciding variable is the lone-pair count on the central atom: two lone pairs bend water, none leave carbon dioxide straight — and the two lone pairs also make H₂O strongly polar while CO₂'s equal dipoles cancel.",
+      "***PCl₅'s two bond lengths*** — axial 219 pm vs equatorial 204 pm: the axial pair suffers 90° repulsion from three neighbours, the equatorial only two — VSEPR's repulsion logic made measurable.",
+      "Explain: VSEPR postulates: shape set by central-atom electron pairs; minimum repulsion = maximum separation; lp–lp > lp–bp > bp–bp; multiple bond = one domain. Parent geometries: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedral 109.5°, 5 TBP 120/90, 6 octahedral 90. Corrections: NH₃ 107° (1 LP), H₂O 104.5° (2 LP), H₂S ≈92°, PH₃ ≈93°. PCl₅ axial (219 pm) longer than equatorial (204 pm)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "VSEPR postulates: shape set by central-atom electron pairs; minimum repulsion = maximum separation; lp–lp > lp–bp > bp–bp; multiple bond = one domain. Parent geometries: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedr…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Domains = BP + LP (multiple bond = 1 domain)\n- Angle compression: each LP ≈ −2 to −2.5° (second-row centres)\n- Repulsion: lp–lp > lp–bp > bp–bp",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One count — bonding pairs + lone pairs — drives everything: the domain number fixes the electron geometry; the lone-pair number fixes the distortion and the shape name. NH₃ vs CH₄ (NEB 2024) and H₂O vs CO₂ (NEB 2024) are…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Domains, not bonds",
+          "double bonds are one domain each — counting CO₂ as four domains gives a false tetrahedral answer."
+        ],
+        [
+          "Lone pairs shape the molecule but never name it",
+          "\"pyramidal\" and \"bent\" describe atom positions; the lone pair is the invisible puppeteer."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Domains = BP + LP (multiple bond = 1 domain)\n- Angle compression: each LP ≈ −2 to −2.5° (second-row centres)\n- Repulsion: lp–lp > lp–bp > bp–bp",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Domain count → geometry: \"2 lin, 3 tri, 4 tet, 5 TBP, 6 oct.\" Angle ladder: CH₄ 109.5 > NH₃ 107 > H₂O 104.5 > H₂S 92 > PH₃ 93 (≈). Lone pairs: subtract 2–2.5° each (2nd row).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The repulsion order in VSEPR is:",
+          "B",
+          "Lone pairs spread wider and repel hardest."
+        ],
+        [
+          "Q2",
+          "The shape of PCl5 is:",
+          "B",
+          "Five bond pairs - 3 equatorial + 2 axial."
+        ],
+        [
+          "Q3",
+          "The H-N-H angle in NH3 is about:",
+          "B",
+          "One lone pair compresses 109.5 by ~2.5 degrees."
+        ],
+        [
+          "Q4",
+          "BeCl2 is linear because Be has:",
+          "B",
+          "Two domains - 180 degrees apart."
+        ],
+        [
+          "Q5",
+          "The H-S-H angle in H2S is about:",
+          "C",
+          "Large diffuse S lone pairs and long S-H bonds."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Resonance",
+        "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)",
+        "1. Topic Introduction — Geometry from Repulsion",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "VSEPR postulates: shape set by central-atom electron pairs; minimum repulsion = maximum separation; lp–lp > lp–bp > bp–bp; multiple bond = one domain. Parent geometries: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedral 109.5°, 5 TBP 120/90, 6 octahedral 90. Corrections: NH₃ 107° (1 LP), H₂O 104.5° (2 LP), H₂S ≈92°, PH₃ ≈93°. PCl₅ axial (219 pm) longer than equatorial (204 pm).",
+        "- Domains = BP + LP (multiple bond = 1 domain)\n- Angle compression: each LP ≈ −2 to −2.5° (second-row centres)\n- Repulsion: lp–lp > lp–bp > bp–bp"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

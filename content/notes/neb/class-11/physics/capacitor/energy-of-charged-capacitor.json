@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "capacitor",
@@ -416,6 +416,560 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Capacitor), \"Energy of charged capacitor\" is a quantitative concept topic. It builds on: Parallel plate capacitor; Combination of capacitors. It prepares the learner for: Effect of a dielectric: polarization and displacement. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Energy stored as the work of charging — U = ½CV²: charging moves charge against a rising voltage, so the average voltage is V/2, not V. Example: a 100 μF capacitor at 20 V stores ½ × 10⁻⁴ × 400 = 0.02 J — small, but released in microseconds it is a camera flash.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Parallel plate capacitor and Combination of capacitors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Energy stored as the work of charging — U = ½CV²: charging moves charge against a rising voltage, so the average voltage is V/2, not V. Example: a 100 μF capacitor at 20 V stores ½ × 10⁻⁴ × 400 = 0.02 J — small, but released in microseconds it is a camera flash."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Electrostatic energy stored equals work performed in transferring charge against accumulating electric potential: U = ½ CV². · A battery does work W = QV in delivering charge Q at constant voltage V; exactly 50% is stored, 50% is lost as heat. · Energy is physically localized in the electric field between plates with volume density u = ½ ε₀ E². · For an isolated charged capacitor, increasing plate separation d increases stored energy U because positive external work is done against electrostatic attraction."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$ · Work done by charging battery: $W_{battery} = Q V = C V^2$ · Charging efficiency: $\\eta = \\frac{U}{W_{battery}} = 50\\%$ · Electrostatic energy density: $u = \\frac{1}{2}\\varepsilon_0 E^2$ (in vacuum) or $u = \\frac{1}{2}\\varepsilon E^2$ (in medium)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: where the energy lives — in the field, not the plates → Capacitors → Diagram: Energy of a charged capacitor - figure 3 → Diagram: Energy of a charged capacitor - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Defibrillator: Charges an internal 32 μF capacitor to 5000 V to store U = ½(32×10⁻⁶)(25×10⁶) = 400 J, delivering a synchronized electric shock to reset lethal cardiac fibrillations. · Photoflash capacitor: A photoflash circuit charges a small capacitor to 330 V to deliver instantaneous high power: P = U / Δt = 15 J / 1 ms = 15 kW. · Pulsed laser fusion: High-energy glass lasers use room-sized capacitor banks storing hundreds of megajoules to trigger fusion target implosions."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Derivation of $U = \\frac{1}{2}CV^2$ by integration and subsequent derivation of energy density $u = \\frac{1}{2}\\varepsilon_0 E^2$ is an essential 3 to 4-mark question in NEB exams. · Definition, then formula, then substitution. · A vector answer is incomplete without its direction."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Combination of capacitors",
+      "Read the core definition: Energy stored as the work of charging — U = ½CV²: charging moves charge against a rising voltage, so the average voltage is V/2, not V. Exam…",
+      "Study Deep dive: where the energy lives — in the field, not the plates",
+      "Study Capacitors",
+      "Study Diagram: Energy of a charged capacitor - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Deep dive: where the energy lives — in the field, not the plates",
+        "Capacitors",
+        "Diagram: Energy of a charged capacitor - figure 3",
+        "Diagram: Energy of a charged capacitor - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "W…",
+        "Ch…",
+        "Ele…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pu…",
+        "A $…"
+      ],
+      "commonErrors": [
+        "…",
+        "F…",
+        "Be…",
+        "A s…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "A…",
+        "Ave…"
+      ]
+    },
+    "summary": "The electrostatic energy stored in a charged capacitor is the total mechanical work done against mutual charge repulsion during charging, expressed as U = ½ CV² = Q² / (2C) = ½ QV. A battery of EMF V does total work W = QV, meaning 50% is stored while 50% is dissipated as heat. The energy is distributed throughout the space occupied by the electric field with uniform electrostatic energy density u = ½ ε₀ E²."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Capacitor",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 56,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "capacitor",
+    "syllabusIndex": 56,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Capacitance and capacitor",
+      "Parallel plate capacitor",
+      "Combination of capacitors"
+    ],
+    "leadsTo": [
+      "Effect of a dielectric: polarization and displacement"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Derive the expression for the electrostatic potential energy stored in a charged capacitor, U = ½ CV².",
+      "Q2. Deduce an expression for the electrostatic energy density of a parallel plate capacitor and show that it is proportional to the square of the electric field.",
+      "Q3. A capacitor is charged by a battery of potential V. Prove that the energy stored in the capacitor is only half the work done by the battery.",
+      "Q4. If the plate separation of an isolated charged capacitor is doubled, what happens to its stored energy, and where does this change in energy come from?",
+      "Defibrillator: Charges an internal 32 μF capacitor to 5000 V to store U = ½(32×10⁻⁶)(25×10⁶) = 400 J, delivering a synchronized electric shock to reset lethal cardiac fibrillations."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Energy of charged capacitor\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Energy of charged capacitor — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electrostatic energy stored equals work performed in transferring charge against accumulating electric potential: U = ½ CV².",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "A battery does work W = QV in delivering charge Q at constant voltage V; exactly 50% is stored, 50% is lost as heat.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Energy is physically localized in the electric field between plates with volume density u = ½ ε₀ E².",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "For an isolated charged capacitor, increasing plate separation d increases stored energy U because positive external work is done against electrostatic attraction.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Work done by charging battery: $W_{battery} = Q V = C V^2$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking all battery energy enters the capacitor",
+          "The battery delivers $W = QV = CV^2$, but the capacitor only stores $U = \\frac{1}{2}QV = \\frac{1}{2}CV^2$. The remaining $50\\%$ is always converted into heat in circuit wires during transient charging."
+        ],
+        [
+          "Factor of 1/2 misconception",
+          "Why is there a factor of $\\frac{1}{2}$? Because the potential across the plates starts at $0$ and linearly rises to $V$, making the effective average charging potential $\\bar{V} = \\frac{0 + V}{2} = \\frac{V}{2}$."
+        ],
+        [
+          "Believing energy resides in the metal plates",
+          "Electrostatic potential energy is stored in the electric field throughout the space (dielectric volume) between plates, not inside the conducting metal itself."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Work done by charging battery: $W_{battery} = Q V = C V^2$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Charging efficiency: $\\eta = \\frac{U}{W_{battery}} = 50\\%$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Average voltage trick: $W = Q \\times V_{avg} = Q \\times \\frac{V}{2} = \\frac{1}{2}QV$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Battery work is always double stored capacitor energy: $W_{battery} = 2 U_{cap}$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Energy density is quadratic with field: doubling $E$ quadruples energy density $u$.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For an isolated capacitor, stored energy is best written",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Separating the plates of an isolated capacitor",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "The battery, while connected, holds",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "Half the battery energy is stored and half is",
+          "B",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Energy of charged capacitor — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored e…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Average voltage V/2 during charging is where the ½ comes from.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The ½ is real",
+          "U = ½CV² = ½QV = Q²/2C — three equivalent forms."
+        ],
+        [
+          "Energy sits in the field, not \"on the plates\"",
+          "density ½ε₀E²."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"U = ½ × μF × V² — watch the exponents.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Energy density in vacuum is",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "Doubling E multiplies the energy density by",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "U = (1/2) Q V is",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The energy is stored",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Energy of charged capacitor — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Combination of capacitors",
+        "Energy of charged capacitor",
+        "Deep dive: where the energy lives — in the field, not the plates",
+        "Capacitors",
+        "Diagram: Energy of a charged capacitor - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy of charged capacitor — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrostatic energy stored equals work performed in transferring charge against accumulating electric potential: U = ½ CV².",
+        "A battery does work W = QV in delivering charge Q at constant voltage V; exactly 50% is stored, 50% is lost as heat.",
+        "Energy is physically localized in the electric field between plates with volume density u = ½ ε₀ E².",
+        "Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$",
+        "Work done by charging battery: $W_{battery} = Q V = C V^2$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy of charged capacitor — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor Capacitor diagram",
+      "schematic": true,
+      "nodes": [
+        "Combination of capacitors",
+        "Energy of charged capacitor",
+        "1. Topic Introduction — Energy Held in Empty Space",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Energy of charged capacitor — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Energy of charged capacitor labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "U = ½CV² = ½QV = Q²/2C: three faces of the same energy — pick V-form for fixed voltage (battery connected), Q-form for fixed charge (battery removed); the choice decides whether a dielectric raises or lowers the stored energy.",
+        "- U = ½CV² = ½QV = Q²/2C\n- Energy density: u = ½ε₀E²"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Energy of charged capacitor",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The electrostatic energy stored in a charged capacitor is the total mechanical work done against mutual charge repulsion during charging, expressed as U = ½ CV² = Q² / (2C) = ½ QV. A battery of EMF V does total work W = QV, meaning 50% is stored while 50% is dissipated as heat. The energy is distributed throughout the space occupied by the electric field with uniform electrostatic energy density u = ½ ε₀ E².",
+          "Energy stored as the work of charging — U = ½CV²: charging moves charge against a rising voltage, so the average voltage is V/2, not V. Example: a 100 μF capacitor at 20 V stores ½ × 10⁻⁴ × 400 = 0.02 J — small, but released in microseconds it is a camera flash.",
+          "Three equivalent forms — U = ½CV² = ½QV = Q²/2C: pick by what is held constant. Example: a capacitor disconnected from its battery (Q fixed) loses energy when a dielectric is inserted — U = Q²/2C halves as C doubles; connected instead (V fixed), energy DOUBLES. Same slab, opposite outcomes, and the formula choice explains it.",
+          "Battery work vs stored energy — the battery does QV of work but stores only ½QV; the missing half is heat/radiation in the charging circuit. Example: charging the 100 μF cap costs the battery 0.04 J while the capacitor holds 0.02 J — the 50 % efficiency is a law, not a design flaw.",
+          "Electrostatic energy stored equals work performed in transferring charge against accumulating electric potential: U = ½ CV².",
+          "A battery does work W = QV in delivering charge Q at constant voltage V; exactly 50% is stored, 50% is lost as heat."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: where the energy lives — in the field, not the plates",
+          "Capacitors",
+          "Diagram: Energy of a charged capacitor - figure 3",
+          "Diagram: Energy of a charged capacitor - figure 4",
+          "Pulling the plates of an isolated charged capacitor farther apart lowers the capacitance while the charge stays fixed, so the stored energy Q squared over 2C rises. That extra energy is the work you do against the attraction of the plates.",
+          "The working relations are U = (1/2) C V^2 and Battery work = C V^2. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$",
+          "Work done by charging battery: $W_{battery} = Q V = C V^2$",
+          "Charging efficiency: $\\eta = \\frac{U}{W_{battery}} = 50\\%$",
+          "Electrostatic energy density: $u = \\frac{1}{2}\\varepsilon_0 E^2$ (in vacuum) or $u = \\frac{1}{2}\\varepsilon E^2$ (in medium)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Defibrillator: Charges an internal 32 μF capacitor to 5000 V to store U = ½(32×10⁻⁶)(25×10⁶) = 400 J, delivering a synchronized electric shock to reset lethal cardiac fibrillations.",
+          "Photoflash capacitor: A photoflash circuit charges a small capacitor to 330 V to deliver instantaneous high power: P = U / Δt = 15 J / 1 ms = 15 kW.",
+          "Pulsed laser fusion: High-energy glass lasers use room-sized capacitor banks storing hundreds of megajoules to trigger fusion target implosions."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking all battery energy enters the capacitor: The battery delivers $W = QV = CV^2$, but the capacitor only stores $U = \\frac{1}{2}QV = \\frac{1}{2}CV^2$. The remaining $50\\%$ is always converted into heat in circuit wires during transient charging.",
+          "Factor of 1/2 misconception: Why is there a factor of $\\frac{1}{2}$? Because the potential across the plates starts at $0$ and linearly rises to $V$, making the effective average charging potential $\\bar{V} = \\frac{0 + V}{2} = \\frac{V}{2}$.",
+          "Believing energy resides in the metal plates: Electrostatic potential energy is stored in the electric field throughout the space (dielectric volume) between plates, not inside the conducting metal itself.",
+          "A symbol is not a number until the unit is named."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Average voltage trick: $W = Q \\times V_{avg} = Q \\times \\frac{V}{2} = \\frac{1}{2}QV$.",
+          "Battery work is always double stored capacitor energy: $W_{battery} = 2 U_{cap}$.",
+          "Energy density is quadratic with field: doubling $E$ quadruples energy density $u$.",
+          "Derivation of $U = \\frac{1}{2}CV^2$ by integration and subsequent derivation of energy density $u = \\frac{1}{2}\\varepsilon_0 E^2$ is an essential 3 to 4-mark question in NEB exams.",
+          "Definition, then formula, then substitution."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. Derive the expression for the electrostatic potential energy stored in a charged capacitor, U = ½ CV².",
+          "Q2. Deduce an expression for the electrostatic energy density of a parallel plate capacitor and show that it is proportional to the square of the electric field."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: For an isolated capacitor, stored energy is best written",
     "saq": "5-mark SAQ: The electrostatic energy stored in a charged capacitor is the total mechanical work done against mutual charge repulsion during charging, expressed as U = ½ CV² = Q² / (2C) = ½ QV. A battery of EMF V does total work W = QV, meaning 50% is stored while 50% is dissipated as heat. The energy is distributed throughout the space occupied by the electric field with uniform electrostatic energy density u = ½ ε₀ E². Use Stored electrostatic energy: $U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V$. Write five distinct 1-mark elements.",
@@ -433,6 +987,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/capacitor/03-energy-charged-capacitor.json",
       "content/notes/concepts/class-11/physics/capacitor/04-energy-of-charged-capacitor.json"

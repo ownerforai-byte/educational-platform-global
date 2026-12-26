@@ -260,6 +260,453 @@
       "caption": "Heat engine efficiency Carnot cycle",
       "imageUrl": null,
       "searchQuery": "Carnot cycle heat engine efficiency PV diagram"
+    },
+    {
+      "title": "Quantity of Heat — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Quantity of Heat  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Quantity of Heat",
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Quantity of heat - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Quantity of Heat — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Quantity of Heat labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Q = mcΔθ for temperature change: 2 kg water through 20 K takes 168 kJ — mass, specific heat and rise multiply line by line.",
+        "Q = mL at a change of state: 0.5 kg ice melts for 167 kJ at constant 0 °C — no temperature change, all latent.",
+        "Convert units before substituting: grams to kg and °C changes equal K changes (only differences matter) — but absolute temperatures in gas laws do NOT transfer between scales.",
+        "No phase change: Q=mcΔT; heat capacity C=mc.",
+        "Phase change: Q=mL; isolated calorimetry: ΣQ=0."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "heat-and-temperature",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Quantity of Heat\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Heat as energy in transit — measured in joules; a body never 'contains heat', it contains internal energy; heat is what flows. Example: 200 J 'of heat' means 200 J transferred, not stored — the distinction examiners check.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Heat as energy in transit — measured in joules; a body never 'contains heat', it contains internal energy; heat is what flows. Example: 200 J 'of heat' means 200 J transferred, not stored — the distinction examiners check."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Q = mcΔθ for temperature change: 2 kg water through 20 K takes 168 kJ — mass, specific heat and rise multiply line by line. · Q = mL at a change of state: 0.5 kg ice melts for 167 kJ at constant 0 °C — no temperature change, all latent. · Convert units before substituting: grams to kg and °C changes equal K changes (only differences matter) — but absolute temperatures in gas laws do NOT transfer between scales. · Quote the unit with the result: 'Q = 168 kJ' or 1.68 × 10⁵ J — the joule is the SI unit; calories need a stated conversion (1 cal = 4.186 J)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "No phase change: Q=mcΔT; heat capacity C=mc. · Phase change: Q=mL; isolated calorimetry: ΣQ=0. · Heat Capacity Definition: Heat capacity $C = \\Delta Q/\\Delta T$ is the heat required to raise temperature by 1 K. Specific heat capacity $c = C/m$ is per unit mass (J/kg·K). Molar heat capacity $C_m = C/n$ is per mole (J/mol·K). · Phase Change Latent Heat: During phase change (melting, boiling), temperature is constant while heat is absorbed/released as latent heat: $Q = mL$. Latent heat of fusion $L_f$ (solid↔liquid) and vaporization $L_v$ (liquid↔gas) are material properties."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Heat and temperature → Diagrams → Diagram: Quantity of heat - figure 1 → Diagram: Quantity of heat - figure 2"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Heat Capacity Definition: Heat capacity $C = \\Delta Q/\\Delta T$ is the heat required to raise temperature by 1 K. Specific heat capacity $c = C/m$ is per unit mass (J/kg·K). Molar heat capacity $C_m = C/n$ is per mole (J/mol·K). · Phase Change Latent Heat: During phase change (melting, boiling), temperature is constant while heat is absorbed/released as latent heat: $Q = mL$. Latent heat of fusion $L_f$ (solid↔liquid) and vaporization $L_v$ (liquid↔gas) are material properties. · Calorimetry Principle: In an isolated system, heat lost by hot bodies = heat gained by cold bodies. This assumes no heat loss to surroundings and no phase changes unless accounted for. The final equilibrium temperature is found by equating $m_1 c_1 (T_f - T_1) = m_2 c_2 (T_2 - T_f)$."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "0.50 kg aluminium, c=900 and ΔT=20 K requires 9.0 kJ. · 0.10 kg ice melting at 0°C requires 33.4 kJ using Lf=334 kJ kg⁻¹. · Heat that changes temperature is m c Δθ. Heat that changes state at constant temperature is m L, with no Δθ in the formula. A melting calculation often needs both: warm the ice to 0°C, melt it, then warm the water."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Find the heat to raise 0.20 kg water by 15 K using c=4200 J kg⁻¹ K⁻¹. · Why is temperature constant during melting? · Write the energy balance for hot metal placed in cooler water."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Heat as energy in transit — measured in joules; a body never 'contains heat', it contains internal energy; heat is what flows. Example: 200…",
+      "Study Heat and temperature",
+      "Study Diagrams",
+      "Study Diagram: Quantity of heat - figure 1",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "H…",
+        "Qu…"
+      ],
+      "mechanism": [
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Quantity of heat - figure 1",
+        "Diagram: Quantity of heat - figure 2"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "**…",
+        "**P…",
+        "**Ca…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "0…",
+        "He…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "Wr…",
+        "How…"
+      ],
+      "examFocus": [
+        "…",
+        "W…",
+        "Wr…",
+        "No…"
+      ]
+    },
+    "summary": "Heat calculations separate temperature change from phase change: Q=mcΔT and Q=mL. Insulated calorimetry follows energy conservation."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Find the heat to raise 0.20 kg water by 15 K using c=4200 J kg⁻¹ K⁻¹.",
+      "Why is temperature constant during melting?",
+      "Write the energy balance for hot metal placed in cooler water.",
+      "0.50 kg aluminium, c=900 and ΔT=20 K requires 9.0 kJ.",
+      "0.10 kg ice melting at 0°C requires 33.4 kJ using Lf=334 kJ kg⁻¹."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Quantity of Heat\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Quantity of Heat — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Q = mcΔθ for temperature change: 2 kg water through 20 K takes 168 kJ — mass, specific heat and rise multiply line by line.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Q = mL at a change of state: 0.5 kg ice melts for 167 kJ at constant 0 °C — no temperature change, all latent.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: grams to kg and °C changes equal K changes (only differences matter) — but absolute temperatures in gas laws do NOT transfer between scales.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'Q = 168 kJ' or 1.68 × 10⁵ J — the joule is the SI unit; calories need a stated conversion (1 cal = 4.186 J).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "No phase change: Q=mcΔT; heat capacity C=mc.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Phase change: Q=mL; isolated calorimetry: ΣQ=0.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Do not use Q=mcΔT across an interval that includes melting or boiling."
+        ],
+        [
+          "Common error",
+          "Celsius is not an absolute temperature for gas-law calculations."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "No phase change: Q=mcΔT; heat capacity C=mc.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Phase change: Q=mL; isolated calorimetry: ΣQ=0.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Heat Capacity Definition: Heat capacity $C = \\Delta Q/\\Delta T$ is the heat required to raise temperature by 1 K. Specific heat capacity $c = C/m$ is per unit mass (J/kg·K). Molar heat capacity $C_m = C/n$ is per mole (J…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Phase Change Latent Heat: During phase change (melting, boiling), temperature is constant while heat is absorbed/released as latent heat: $Q = mL$. Latent heat of fusion $L_f$ (solid↔liquid) and vaporization $L_v$ (liqui…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Calorimetry Principle: In an isolated system, heat lost by hot bodies = heat gained by cold bodies. This assumes no heat loss to surroundings and no phase changes unless accounted for. The final equilibrium temperature i…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "No phase change: Q=mcΔT; heat capacity C=mc.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Heating without a change of state uses",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "Melting at the melting point uses",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "During melting the temperature",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "A full ice-to-warm-water sum",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Quantity of Heat — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Quantity of Heat  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Quantity of Heat",
+        "Heat and temperature",
+        "Diagrams",
+        "Diagram: Quantity of heat - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Quantity of Heat — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Quantity of Heat labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Q = mcΔθ for temperature change: 2 kg water through 20 K takes 168 kJ — mass, specific heat and rise multiply line by line.",
+        "Q = mL at a change of state: 0.5 kg ice melts for 167 kJ at constant 0 °C — no temperature change, all latent.",
+        "Convert units before substituting: grams to kg and °C changes equal K changes (only differences matter) — but absolute temperatures in gas laws do NOT transfer between scales.",
+        "No phase change: Q=mcΔT; heat capacity C=mc.",
+        "Phase change: Q=mL; isolated calorimetry: ΣQ=0."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Quantity of Heat",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Heat calculations separate temperature change from phase change: Q=mcΔT and Q=mL. Insulated calorimetry follows energy conservation.",
+          "Heat as energy in transit — measured in joules; a body never 'contains heat', it contains internal energy; heat is what flows. Example: 200 J 'of heat' means 200 J transferred, not stored — the distinction examiners check.",
+          "Quantity of heat by temperature change — Q = mcΔθ for sensible heating: 2 kg water through 20 K takes 2 × 4200 × 20 = 168 kJ. Example: the same 168 kJ through the same rise needs only 0.4 kg of water — mass and specific heat both scale the answer.",
+          "Quantity of heat by phase change — Q = mL at constant temperature: 0.5 kg ice melting takes 0.5 × 334,000 = 167 kJ without a single degree of warming. Example: the two formulas stack — ice at −10 °C to steam at 110 °C needs five separate Q terms added in order.",
+          "Q = mcΔθ for temperature change: 2 kg water through 20 K takes 168 kJ — mass, specific heat and rise multiply line by line.",
+          "Q = mL at a change of state: 0.5 kg ice melts for 167 kJ at constant 0 °C — no temperature change, all latent."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Heat and temperature",
+          "Diagrams",
+          "Diagram: Quantity of heat - figure 1",
+          "Diagram: Quantity of heat - figure 2",
+          "Use mcΔT for sensible heating and mL for phase change.",
+          "Temperature differences can use °C or K; absolute temperature must use K."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "No phase change: Q=mcΔT; heat capacity C=mc.",
+          "Phase change: Q=mL; isolated calorimetry: ΣQ=0.",
+          "**Heat Capacity Definition:** Heat capacity $C = \\Delta Q/\\Delta T$ is the heat required to raise temperature by 1 K. Specific heat capacity $c = C/m$ is per unit mass (J/kg·K). Molar heat capacity $C_m = C/n$ is per mole (J/mol·K).",
+          "**Phase Change Latent Heat:** During phase change (melting, boiling), temperature is constant while heat is absorbed/released as latent heat: $Q = mL$. Latent heat of fusion $L_f$ (solid↔liquid) and vaporization $L_v$ (liquid↔gas) are material properties.",
+          "**Calorimetry Principle:** In an isolated system, heat lost by hot bodies = heat gained by cold bodies. This assumes no heat loss to surroundings and no phase changes unless accounted for. The final equilibrium temperature is found by equating $m_1 c_1 (T_f - T_1) = m_2 c_2 (T_2 - T_f)$."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "0.50 kg aluminium, c=900 and ΔT=20 K requires 9.0 kJ.",
+          "0.10 kg ice melting at 0°C requires 33.4 kJ using Lf=334 kJ kg⁻¹.",
+          "Heat that changes temperature is m c Δθ. Heat that changes state at constant temperature is m L, with no Δθ in the formula. A melting calculation often needs both: warm the ice to 0°C, melt it, then warm the water.",
+          "The working relations are Q = m c Δθ and Q = m L at a change of state. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Do not use Q=mcΔT across an interval that includes melting or boiling.",
+          "Celsius is not an absolute temperature for gas-law calculations.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "No phase change: Q=mcΔT; heat capacity C=mc.",
+          "Phase change: Q=mL; isolated calorimetry: ΣQ=0.",
+          "Find the heat to raise 0.20 kg water by 15 K using c=4200 J kg⁻¹ K⁻¹.",
+          "Why is temperature constant during melting?"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Find the heat to raise 0.20 kg water by 15 K using c=4200 J kg⁻¹ K⁻¹.",
+          "Why is temperature constant during melting?"
+        ]
+      }
+    ]
+  }
 }

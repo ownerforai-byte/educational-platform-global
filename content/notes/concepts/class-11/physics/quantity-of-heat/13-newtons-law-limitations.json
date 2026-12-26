@@ -330,5 +330,421 @@
       ],
       "answer": "Comparing cooling curves under identical conditions yields the unknown specific heat."
     }
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Newton's law of cooling — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's law of cooling Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantity of Heat",
+        "Newton's law of cooling",
+        "Deep dive: where the straight-line approximation breaks",
+        "Quantity of heat",
+        "Diagram: Newton s law of cooling - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's law of cooling — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's law of cooling labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+        "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling.",
+        "Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 67,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Measurement of specific heat capacity of solids and liquids",
+      "Change of phases: latent heat",
+      "Specific latent heat of fusion and vaporization"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 67,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Newton's law of cooling\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Measurement of specific heat capacity of solids and liquids; Change of phases: latent heat. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Quantity of Heat."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line. · It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling. · Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates. · Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: where the straight-line approximation breaks → Quantity of heat → Diagram: Newton s law of cooling - figure 3 → Diagram: Newton s law of cooling - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: newton's law of cooling (within Quantity of Heat). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Real-world application of Newton's law of cooling · Practical demonstration of Newton's law of cooling concepts · Diagram-based question on Newton's law of cooling"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the law's validity conditions (small ΔT, still air or forced convection) — often asked. · Practice previous year questions on Newton's law of cooling · Learn the derivations for Newton's law of cooling thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Quantity of Heat",
+      "Read the core definition: Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+      "Study Deep dive: where the straight-line approximation breaks",
+      "Study Quantity of heat",
+      "Study Diagram: Newton s law of cooling - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "N…",
+        "Ex…"
+      ],
+      "mechanism": [
+        "Deep dive: where the straight-line approximation breaks",
+        "Quantity of heat",
+        "Diagram: Newton s law of cooling - figure 3",
+        "Diagram: Newton s law of cooling - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "P…",
+        "Di…",
+        "App…"
+      ],
+      "commonErrors": [
+        "…",
+        "T…",
+        "A…",
+        "Sur…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Newton's law of cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Water Equivalent (W) — Definition & Derivation covers essential principles and applications. Measuring Cooling Rate in the Lab (Time-Based 'Method of Cooling') covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Newton's law of cooling.",
+      "Q3. Differentiate between various aspects of Newton's law of cooling.",
+      "Q4. Derive the key formula related to Newton's law of cooling.",
+      "Q5. What are the applications of Newton's law of cooling?",
+      "state + explain the main idea of \"Newton's law of cooling\" with one example."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Newton's law of cooling\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Newton's law of cooling — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Newton's law of cooling works for all temperature differences",
+          "It is valid only for $|T - T_0| < 30^\\circ\\text{C}$ (approx). For large differences, radiative cooling dominates and follows $T^4 - T_0^4$, giving faster cooling than the linear law predicts."
+        ],
+        [
+          "The cooling constant $k$ is always the same",
+          "$k = hA/(mc)$ depends on heat transfer coefficient $h$ which varies with temperature, air velocity, and surface conditions. $k$ is only approximately constant within the small $\\Delta T$ range."
+        ],
+        [
+          "A large body cools the same way as a small body",
+          "For large bodies, Biot number $Bi = hL_c/K$ determines if lumped capacitance applies. Large $Bi$ (metals, large solids) → significant temperature gradient inside body → Newton's law fails."
+        ],
+        [
+          "Surrounding temperature $T_0$ can change during cooling",
+          "$T_0$ must be constant. If surroundings heat up (sun, nearby heater), or if the body itself warms the air around it, $k$ is not constant and the exponential solution $T(t) = T_0 + (T_i-T_0)e^{-kt}$ is invalid."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Limitations to quote: (1) excess must be small, (2) surrounding temperature must stay constant, (3) convection must be the dominant mode — three conditions, three marks.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For large excess (red-hot bodies) use Stefan's law: rate ∝ (T⁴ − T_s⁴) — knowing WHEN each law applies is the tested skill.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Newton's cooling law states the rate of cooling is proportional to:",
+          "B",
+          "T − T_s."
+        ],
+        [
+          "Q2",
+          "Newton's law of cooling is valid for:",
+          "B",
+          "Linear approximation."
+        ],
+        [
+          "Q3",
+          "Which statement about Newton's law of cooling is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Newton's law of cooling — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's law of cooling Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantity of Heat",
+        "Newton's law of cooling",
+        "Deep dive: where the straight-line approximation breaks",
+        "Quantity of heat",
+        "Diagram: Newton s law of cooling - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's law of cooling — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's law of cooling labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+        "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling.",
+        "Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Newton's law of cooling",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Newton's law of cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Water Equivalent (W) — Definition & Derivation covers essential principles and applications. Measuring Cooling Rate in the Lab (Time-Based 'Method of Cooling') covers essential principles and applications.",
+          "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+          "Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law.",
+          "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+          "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: where the straight-line approximation breaks",
+          "Quantity of heat",
+          "Diagram: Newton s law of cooling - figure 3",
+          "Diagram: Newton s law of cooling - figure 4",
+          "Newton's law of cooling holds only for small excess temperatures, where radiation's fourth-power dependence linearises into proportionality to the temperature difference.",
+          "For large temperature differences the cooling rate follows Stefan's law, proportional to (T⁴ − T_s⁴), and Newton's linear law fails visibly on the cooling curve."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Real-world application of Newton's law of cooling",
+          "Practical demonstration of Newton's law of cooling concepts",
+          "Diagram-based question on Newton's law of cooling",
+          "Application in daily life involving Newton's law of cooling"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Newton's law of cooling works for all temperature differences — It is valid only for $|T - T_0| < 30^\\circ\\text{C}$ (approx). For large differences, radiative cooling dominates and follows $T^4 - T_0^4$, giving faster cooling than the linear law predicts.",
+          "The cooling constant $k$ is always the same — $k = hA/(mc)$ depends on heat transfer coefficient $h$ which varies with temperature, air velocity, and surface conditions. $k$ is only approximately constant within the small $\\Delta T$ range.",
+          "A large body cools the same way as a small body — For large bodies, **Biot number $Bi = hL_c/K$** determines if lumped capacitance applies. Large $Bi$ (metals, large solids) → significant temperature gradient inside body → Newton's law fails.",
+          "Surrounding temperature $T_0$ can change during cooling — $T_0$ must be **constant**. If surroundings heat up (sun, nearby heater), or if the body itself warms the air around it, $k$ is not constant and the exponential solution $T(t) = T_0 + (T_i-T_0)e^{-kt}$ is invalid."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Limitations to quote: (1) excess must be small, (2) surrounding temperature must stay constant, (3) convection must be the dominant mode — three conditions, three marks.",
+          "For large excess (red-hot bodies) use Stefan's law: rate ∝ (T⁴ − T_s⁴) — knowing WHEN each law applies is the tested skill.",
+          "State the law's validity conditions (small ΔT, still air or forced convection) — often asked.",
+          "Practice previous year questions on Newton's law of cooling"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q2. Solve problems related to Newton's law of cooling.",
+          "Q3. Differentiate between various aspects of Newton's law of cooling."
+        ]
+      }
+    ]
+  }
 }

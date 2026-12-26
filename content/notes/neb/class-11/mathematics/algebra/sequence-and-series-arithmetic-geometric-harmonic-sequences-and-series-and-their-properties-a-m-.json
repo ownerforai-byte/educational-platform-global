@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "mathematics",
   "unitId": "algebra",
@@ -450,6 +450,552 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Sequence and series: arithmetic, geometric, harmonic sequences\" is a quantitative concept topic. It builds on: Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions; Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx). It prepares the learner for: Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof); Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Convergence hangs on r^n: |r| < 1 kills it, and only then does a/(1 - r) mean anything - the formula is licensed by the limit, not the other way round.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions and Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Convergence hangs on r^n: |r| < 1 kills it, and only then does a/(1 - r) mean anything - the formula is licensed by the limit, not the other way round."
+      },
+      {
+        "stage": "Key principles",
+        "content": "AP: a_n = a + (n-1)d; S_n = n/2[2a + (n-1)d] = n/2(a + l); arithmetic mean b = (a + c)/2. GP: a_n = ar^(n-1); S_n = a(r^n - 1)/(r - 1); sum to infinity S_inf = a/(1 - r) iff |r| < 1; geometric mean b^2 = ac. HP: reciprocals form an AP. AM-GM-HM: AM = (a+b)/2 >= GM = sqrt(ab) >= HM = 2ab/(a+b), equality iff a = b; AM x HM = GM^2. Special sums: sum i = n(n+1)/2; sum i^2 = n(n+1)(2n+1)/6; sum i^3 = [n(n+1)/2]^2. Gauss pairing proves the AP sum; the fate of r^n decides GP convergence. · Convergence hangs on r^n: |r| < 1 kills it, and only then does a/(1 - r) mean anything - the formula is licensed by the limit, not the other way round."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "AP: aₙ = a + (n−1)d; Sₙ = n/2[2a + (n−1)d] = n/2(a + l) · GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ−1)/(r−1); S∞ = a/(1−r) iff |r| < 1 · AM = (a+b)/2 ≥ GM = √(ab) ≥ HM = 2ab/(a+b); AM·HM = GM² · Σi = n(n+1)/2; Σi² = n(n+1)(2n+1)/6; Σi³ = [n(n+1)/2]²"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Progress With a Pattern → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Gauss's pairing - write the AP sum forwards and backwards; every column pairs to a + l, giving S_n = n(a + l)/2 without any algebra. · In an AP, S₁₀ = 175 and a = 5; find d and a₁₀. · Find the sum to infinity of 8 − 4 + 2 − 1 + ⋯"
+      },
+      {
+        "stage": "Exam link",
+        "content": "For S_inf questions, write the convergence check |r| < 1 as a separate line - it is a mark even when the arithmetic is trivial. · AP sum: pair first and last. GP S_inf: check |r| < 1 first. Means insertion: count terms then solve for d or r. AM-GM: expand (a - b)^2 >= 0."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+      "Read the core definition: Convergence hangs on r^n: |r| < 1 kills it, and only then does a/(1 - r) mean anything - the formula is licensed by the limit, not the other…",
+      "Study 1. Topic Introduction — Progress With a Pattern",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Progress With a Pattern",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "G…",
+        "AM…",
+        "Σi…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "I…",
+        "Fi…",
+        "Pro…"
+      ],
+      "commonErrors": [
+        "…",
+        "x…",
+        "x…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "Sequences impose patterns; series sum them. **AP** (constant difference): aₙ = a + (n−1)d and **Sₙ = n/2(a + l)** — Gauss's forward–backward pairing proves it in one line. **GP** (constant ratio): aₙ = arⁿ⁻¹, Sₙ = a(rⁿ−1)/(r−1), and the **sum to infinity S∞ = a/(1 − r) exists iff |r| < 1** — the fate of rⁿ is the whole story (8 − 4 + 2 − 1 + ⋯ with r = −½ sums to 16/3). **HP** hides an AP in the reciprocals. The **means order**: AM = (a+b)/2 ≥ GM = √(ab) ≥ HM = 2ab/(a+b), equality iff a = b, proved by expanding (a − b)² ≥ 0. Insertion problems reduce to counting terms and solving for d or r (4→16 with three arithmetic means: d = 3, giving 7, 10, 13). The special sums Σi = n(n+1)/2, Σi² = n(n+1)(2n+1)/6, Σi³ = [n(n+1)/2]² — the cube sum squaring the triangular number — close the toolkit."
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 85,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 14,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 14,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Real numbers: geometric representation of real numbers, interval, absolute value",
+      "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+      "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)"
+    ],
+    "leadsTo": [
+      "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+      "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common",
+      "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): The sum of the first 10 terms of an AP is 175 and its first term is 5. Find the common difference and the 10th term.** — **Sum formula:** S₁₀ = n/2[2a + (n−1)d] = (10/2)[2(5) + 9d] = 5(10 + 9d). **Set equal:** 5(10 + 9d) = 175 ⟹ 10 + 9d = 35 ⟹ **d = 25/9**. **Tenth term:** a₁₀ = a + 9d = 5 + 9(25/9) = 5 + 25 = **30**. **Verification via the paired formula:** S₁₀ = n/2(a + l) = (10/2)(5 + 30) = 5 × 35 = 175 ✓ — the two sum formulas agree, confirming both answers.",
+      "**NEB-style (3m): Find the sum to infinity of the geometric series 8 − 4 + 2 − 1 + ⋯** — **Step 1 — ratio:** r = (−4)/8 = **−1/2**. **Step 2 — convergence check:** |r| = 1/2 < 1 ✓ — the necessary licence for using S∞; without it the formula is meaningless. **Step 3 — formula:** S∞ = a/(1 − r) = 8/(1 − (−½)) = 8/(3/2) = **16/3 ≈ 5.33**. **Partial-sum sanity:** S₄ = 8 − 4 + 2 − 1 = 5, S₅ = 5.5, oscillating ever closer to 5.33 — the alternating signs make the partial sums bracket the limit from both sides.",
+      "**NEB-style (2m): Insert three arithmetic means between 4 and 16, and verify the block.** — The sequence 4, A₁, A₂, A₃, 16 must be an AP with first term a = 4, fifth term 16, so 5 terms total. **Solve for d:** a₅ = a + 4d ⟹ 16 = 4 + 4d ⟹ **d = 3**. **Means:** A₁ = 4 + 3 = **7**, A₂ = **10**, A₃ = **13**. **Verification:** the block 4, 7, 10, 13, 16 has constant difference 3 ✓ and 4 + 7 + 10 + 13 + 16 = 50 = n/2(a + l) = (5/2)(20) ✓. (The geometric counterpart would use 16 = 4r⁴ ⟹ r = 2^{1/2}, giving means 4√2, 8, 8√2 — same endpoints, multiplicative spacing.)",
+      "***Gauss's pairing*** - write the AP sum forwards and backwards; every column pairs to a + l, giving S_n = n(a + l)/2 without any algebra.",
+      "Explain: AP: a_n = a + (n-1)d; S_n = n/2[2a + (n-1)d] = n/2(a + l); arithmetic mean b = (a + c)/2. GP: a_n = ar^(n-1); S_n = a(r^n - 1)/(r - 1); sum to infinity S_inf = a/(1 - r) iff |r| < 1; geometric mean b^2 = ac. HP: reciprocals form an AP. AM-GM-HM: AM = (a+b)/2 >= GM = sqrt(ab) >= HM = 2ab/(a+b), equality iff a = b; AM x HM = GM^2. Special sums: sum i = n(n+1)/2; sum i^2 = n(n+1)(2n+1)/6; sum i^3 = [n(n+1)/2]^2. Gauss pairing proves the AP sum; the fate of r^n decides GP convergence."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Sequence and series: arithmetic, geometric, harmonic sequences\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Sequence and series: arithmetic, geometric, harmonic sequences — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "AP: a_n = a + (n-1)d; S_n = n/2[2a + (n-1)d] = n/2(a + l); arithmetic mean b = (a + c)/2. GP: a_n = ar^(n-1); S_n = a(r^n - 1)/(r - 1); sum to infinity S_inf = a/(1 - r) iff |r| < 1; geometric mean b^2 = ac. HP: reciproc…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "AP: aₙ = a + (n−1)d; Sₙ = n/2[2a + (n−1)d] = n/2(a + l)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ−1)/(r−1); S∞ = a/(1−r) iff |r| < 1",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "AM = (a+b)/2 ≥ GM = √(ab) ≥ HM = 2ab/(a+b); AM·HM = GM²",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Convergence hangs on r^n: |r| < 1 kills it, and only then does a/(1 - r) mean anything - the formula is licensed by the limit, not the other way round.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "x HP has a direct sum formula. x Take reciprocals, use AP sum."
+        ],
+        [
+          "Common error",
+          "x r can be any value in infinite GP. x Must have |r| < 1 for convergence."
+        ],
+        [
+          "Common error",
+          "x AM = GM always. x AM >= GM, equality only when all terms equal."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "AP: aₙ = a + (n−1)d; Sₙ = n/2[2a + (n−1)d] = n/2(a + l)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ−1)/(r−1); S∞ = a/(1−r) iff |r| < 1",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "AM = (a+b)/2 ≥ GM = √(ab) ≥ HM = 2ab/(a+b); AM·HM = GM²",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "AP sum: pair first and last. GP S_inf: check |r| < 1 first. Means insertion: count terms then solve for d or r. AM-GM: expand (a - b)^2 >= 0.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The 20th term of the AP 3, 7, 11, ... is",
+          "B",
+          "Here a = 3 and d = 4, so a_20 = a + (20 - 1)d = 3 + 19 x 4 = 79. Reaching the 20th term needs 19 jumps, not 20."
+        ],
+        [
+          "Q2",
+          "The sum to infinity of the series 1 + 1/3 + 1/9 + ... is",
+          "A",
+          "Here a = 1 and r = 1/3 with |r| < 1, so the sum is a/(1 - r) = 1/(1 - 1/3) = 1/(2/3) = 3/2."
+        ],
+        [
+          "Q3",
+          "The 8th term of the GP 2, 6, 18, ... is",
+          "A",
+          "The common ratio is r = 6/2 = 3, so a_8 = a r^7 = 2 x 3^7 = 2 x 2187 = 4374. The exponent is 7 because a r^0 is the first term."
+        ],
+        [
+          "Q4",
+          "An infinite geometric series with common ratio r converges to a finite sum only when",
+          "C",
+          "The terms must tend to zero, which requires |r| < 1. For r = 1 the sum is na and diverges, and for |r| > 1 the terms grow without bound."
+        ],
+        [
+          "Q5",
+          "The AM and GM of two positive numbers are 13 and 12 respectively. The numbers are",
+          "A",
+          "AM = 13 gives x + y = 26 and GM = 12 gives xy = 144, so t^2 - 26t + 144 = 0 = (t - 8)(t - 18). Hence the numbers are 8 and 18."
+        ]
+      ]
+    },
+    {
+      "title": "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Special sums: sum i = n(n+1)/2 (Gauss pairing); sum i^2 = n(n+1)(2n+1)/6 and sum i^3 = [n(n+1)/2]^2 (telescoping via (k+1)^3 - k^3 = 3k^2 + 3k + 1, or induction). Telescoping: sum (b_k - b_{k+1}) = b_1 - lim b_{n+1}; con…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Σi = n(n+1)/2; Σi² = n(n+1)(2n+1)/6; Σi³ = [n(n+1)/2]²",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Σₖ₌₁ⁿ (bₖ − bₖ₊₁) = b₁ − bₙ₊₁; sum to ∞: b₁ − lim bₙ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Σₖ₌₁ⁿ kxᵏ⁻¹ = (1 − xⁿ)/(1−x)² − nxⁿ/(1−x) → 1/(1−x)² for |x| < 1",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Telescoping is cancellation engineering: partial fractions build the collapse, and the limit of the surviving tail decides convergence.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ ap",
+          "aₙ = a + (n−1)d; sₙ = n/2 [2a + (n−1)d]. gp — aₙ = ar^{n−1}; sₙ = a(rⁿ−1)/(r−1); infinite (|r|<1) — s = a/(1−r).."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Σi = n(n+1)/2; Σi² = n(n+1)(2n+1)/6; Σi³ = [n(n+1)/2]²",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Σₖ₌₁ⁿ (bₖ − bₖ₊₁) = b₁ − bₙ₊₁; sum to ∞: b₁ − lim bₙ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Σₖ₌₁ⁿ kxᵏ⁻¹ = (1 − xⁿ)/(1−x)² − nxⁿ/(1−x) → 1/(1−x)² for |x| < 1",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "n(n+1) sums: split into k^2 + k. 1/(k(k+1)): partial fractions then telescope. n x^(n-1): shift trick. Always end telescoping answers with the limit.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The sum of the first n odd numbers is:",
+          "B",
+          "1 + 3 + 5 + … + (2n−1) = n²."
+        ],
+        [
+          "Q2",
+          "A GP converges only when:",
+          "B",
+          "S∞ = a/(1−r) needs |r| < 1."
+        ],
+        [
+          "Q3",
+          "The harmonic mean of 2 and 6 is:",
+          "B",
+          "HM = 2ab/(a+b) = 24/8 = 3."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Sequence and series: arithmetic, geometric, harmonic sequences — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Sequence and series: arithmetic, geometric, harmonic sequences Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+        "Sequence and series: arithmetic, geometric, harmonic sequences",
+        "1. Topic Introduction — Progress With a Pattern",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Sequence and series: arithmetic, geometric, harmonic sequences — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Sequence and series: arithmetic, geometric, harmonic sequences labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "AP: a_n = a + (n-1)d; S_n = n/2[2a + (n-1)d] = n/2(a + l); arithmetic mean b = (a + c)/2. GP: a_n = ar^(n-1); S_n = a(r^n - 1)/(r - 1); sum to infinity S_inf = a/(1 - r) iff |r| < 1; geometric mean b^2 = ac. HP: reciprocals form an AP. AM-GM-HM: AM = (a+b)/2 >= GM = sqrt(ab) >= HM = 2ab/(a+b), equality iff a = b; AM x HM = GM^2. Special sums: sum i = n(n+1)/2; sum i^2 = n(n+1)(2n+1)/6; sum i^3 = [n(n+1)/2]^2. Gauss pairing proves the AP sum; the fate of r^n decides GP convergence.",
+        "AP: aₙ = a + (n−1)d; Sₙ = n/2[2a + (n−1)d] = n/2(a + l)",
+        "GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ−1)/(r−1); S∞ = a/(1−r) iff |r| < 1"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+        "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+        "1. Topic Introduction — Series With Structure",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Special sums: sum i = n(n+1)/2 (Gauss pairing); sum i^2 = n(n+1)(2n+1)/6 and sum i^3 = [n(n+1)/2]^2 (telescoping via (k+1)^3 - k^3 = 3k^2 + 3k + 1, or induction). Telescoping: sum (b_k - b_{k+1}) = b_1 - lim b_{n+1}; converges iff the tail converges; partial fractions manufacture telescopes (1/(k(k+1)) = 1/k - 1/(k+1), sum to infinity = 1). Arithmetico-geometric (a + (n-1)d)r^(n-1): shift trick - multiply by r, subtract aligned indices; sum n x^(n-1) = (1 - x^n)/(1-x)^2 - n x^n/(1-x), limit 1/(1-x)^2 for |x| < 1. Linearity of summation: split and scale.",
+        "Σi = n(n+1)/2; Σi² = n(n+1)(2n+1)/6; Σi³ = [n(n+1)/2]²",
+        "Σₖ₌₁ⁿ (bₖ − bₖ₊₁) = b₁ − bₙ₊₁; sum to ∞: b₁ − lim bₙ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Sequence and series: arithmetic, geometric, harmonic sequences",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Sequences impose patterns; series sum them. **AP** (constant difference): aₙ = a + (n−1)d and **Sₙ = n/2(a + l)** — Gauss's forward–backward pairing proves it in one line. **GP** (constant ratio): aₙ = arⁿ⁻¹, Sₙ = a(rⁿ−1)/(r−1), and the **sum to infinity S∞ = a/(1 − r) exists iff |r| < 1** — the fate of rⁿ is the whole story (8 − 4 + 2 − 1 + ⋯ with r = −½ sums to 16/3). **HP** hides an AP in the reciprocals. The **means order**: AM = (a+b)/2 ≥ GM = √(ab) ≥ HM = 2ab/(a+b), equality iff a = b, proved by expanding (a − b)² ≥ 0. Insertion problems reduce to counting terms and solving for d or r (4→16 with three arithmetic means: d = 3, giving 7, 10, 13). The special sums Σi = n(n+1)/2, Σi² = n(n+1)(2n+1)/6, Σi³ = [n(n+1)/2]² — the cube sum squaring the triangular number — close the toolkit.",
+          "Convergence hangs on r^n: |r| < 1 kills it, and only then does a/(1 - r) mean anything - the formula is licensed by the limit, not the other way round.",
+          "AP: a_n = a + (n-1)d; S_n = n/2[2a + (n-1)d] = n/2(a + l); arithmetic mean b = (a + c)/2. GP: a_n = ar^(n-1); S_n = a(r^n - 1)/(r - 1); sum to infinity S_inf = a/(1 - r) iff |r| < 1; geometric mean b^2 = ac. HP: reciprocals form an AP. AM-GM-HM: AM = (a+b)/2 >= GM = sqrt(ab) >= HM = 2ab/(a+b), equality iff a = b; AM x HM = GM^2. Special sums: sum i = n(n+1)/2; sum i^2 = n(n+1)(2n+1)/6; sum i^3 = [n(n+1)/2]^2. Gauss pairing proves the AP sum; the fate of r^n decides GP convergence."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Progress With a Pattern",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"S_inf = a/(1 - r) iff |r| < 1; AM >= GM >= HM with equality iff a = b; sum i^3 = [n(n+1)/2]^2.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "AP: aₙ = a + (n−1)d; Sₙ = n/2[2a + (n−1)d] = n/2(a + l)",
+          "GP: aₙ = arⁿ⁻¹; Sₙ = a(rⁿ−1)/(r−1); S∞ = a/(1−r) iff |r| < 1",
+          "AM = (a+b)/2 ≥ GM = √(ab) ≥ HM = 2ab/(a+b); AM·HM = GM²",
+          "Σi = n(n+1)/2; Σi² = n(n+1)(2n+1)/6; Σi³ = [n(n+1)/2]²"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Gauss's pairing*** - write the AP sum forwards and backwards; every column pairs to a + l, giving S_n = n(a + l)/2 without any algebra."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "x HP has a direct sum formula. x Take reciprocals, use AP sum.",
+          "x r can be any value in infinite GP. x Must have |r| < 1 for convergence.",
+          "x AM = GM always. x AM >= GM, equality only when all terms equal."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "AP sum: pair first and last. GP S_inf: check |r| < 1 first. Means insertion: count terms then solve for d or r. AM-GM: expand (a - b)^2 >= 0.",
+          "For S_inf questions, write the convergence check |r| < 1 as a separate line - it is a mark even when the arithmetic is trivial."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): The sum of the first 10 terms of an AP is 175 and its first term is 5. Find the common difference and the 10th term.** — **Sum formula:** S₁₀ = n/2[2a + (n−1)d] = (10/2)[2(5) + 9d] = 5(10 + 9d). **Set equal:** 5(10 + 9d) = 175 ⟹ 10 + 9d = 35 ⟹ **d = 25/9**. **Tenth term:** a₁₀ = a + 9d = 5 + 9(25/9) = 5 + 25 = **30**. **Verification via the paired formula:** S₁₀ = n/2(a + l) = (10/2)(5 + 30) = 5 × 35 = 175 ✓ — the two sum formulas agree, confirming both answers.",
+          "**NEB-style (3m): Find the sum to infinity of the geometric series 8 − 4 + 2 − 1 + ⋯** — **Step 1 — ratio:** r = (−4)/8 = **−1/2**. **Step 2 — convergence check:** |r| = 1/2 < 1 ✓ — the necessary licence for using S∞; without it the formula is meaningless. **Step 3 — formula:** S∞ = a/(1 − r) = 8/(1 − (−½)) = 8/(3/2) = **16/3 ≈ 5.33**. **Partial-sum sanity:** S₄ = 8 − 4 + 2 − 1 = 5, S₅ = 5.5, oscillating ever closer to 5.33 — the alternating signs make the partial sums bracket the limit from both sides."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The 20th term of the AP 3, 7, 11, ... is",
     "saq": "5-mark SAQ: Sequences impose patterns; series sum them. **AP** (constant difference): aₙ = a + (n−1)d and **Sₙ = n/2(a + l)** — Gauss's forward–backward pairing proves it in one line. **GP** (constant ratio): aₙ = arⁿ⁻¹, Sₙ = a(rⁿ−1)/(r−1), and the **sum to infinity S∞ = a/(1 − r) exists iff |r| < 1** — the fate of rⁿ is the whole story (8 − 4 + 2 − 1 + ⋯ with r = −½ sums to 16/3). **HP** hides an AP in the reciprocals. The **means order**: AM = (a+b)/2 ≥ GM = √(ab) ≥ HM = 2ab/(a+b), equality iff a = b, proved by expanding (a − b)² ≥ 0. Insertion problems reduce to counting terms and solving for d or r (4→16 with three arithmetic means: d = 3, giving 7, 10, 13). The special sums Σi = n(n+1)/2, Σi² = n(n+1)(2n+1)/6, Σi³ = [n(n+1)/2]² — the cube sum squaring the triangular number — close the toolkit. Use AP: aₙ = a + (n−1)d; Sₙ = n/2[2a + (n−1)d] = n/2(a + l). Write five distinct 1-mark elements.",
@@ -467,6 +1013,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/mathematics/algebra/02-sequence-and-series-arithmetic-geometric-harmonic-sequences.json",
       "content/notes/concepts/class-11/mathematics/algebra/05-sequence-and-series-arithmetic-geometric-harmonic-sequences-and-series-and-their-properties-a-m-.json"

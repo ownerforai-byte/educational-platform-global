@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "states-of-matter",
@@ -54,7 +54,9 @@
     "### Diagram: Liquid state physical properties of liquids evaporation - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Liquid state physical properties of liquids evaporation - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Liquid state physical properties of liquids evaporation - figure 4</text>\n</svg>\n```",
     "### Diagram: Liquid state physical properties of liquids evaporation - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Liquid state physical properties of liquids evaporation - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Liquid state physical properties of liquids evaporation - figure 5</text>\n</svg>\n```"
   ],
-  "summary": [],
+  "summary": [
+    "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\n\n## 1. Introduction\nChemical picture of Liquid state — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fit…"
+  ],
   "specificConditions": [],
   "importantStatements": [
     "The vapour pressure of a liquid is the pressure exerted by its vapour in equilibrium with the liquid at a given temperature.",
@@ -226,9 +228,382 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\" is a quantitative concept topic. It builds on: Ideal gas and ideal gas equation; universal gas constant and its significance; Deviation of real gas from ideality (solving related numerical problems based on gas laws). It prepares the learner for: Liquid crystals and their applications; Solid state: types of solids, amorphous and crystalline solids. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Evaporation is surface escape of the fastest molecules: the distribution's high-energy tail leaves, cooling the remainder — why sweat cools. Example: alcohol's higher vapour pressure (weaker H-bonding) makes it feel colder than water.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ideal gas and ideal gas equation; universal gas constant and its significance and Deviation of real gas from ideality (solving related numerical problems based on gas laws) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Evaporation is surface escape of the fastest molecules: the distribution's high-energy tail leaves, cooling the remainder — why sweat cools. Example: alcohol's higher vapour pressure (weaker H-bonding) makes it feel colder than water."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Vapour pressure: pressure exerted by vapour in equilibrium with its liquid at a given temperature. · Boiling occurs when vapour pressure equals the external pressure. · Surface tension and viscosity decrease with rising temperature. · Evaporation is endothermic and increases with temperature and surface area."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Vapour pressure vs temperature: rises exponentially — water: 17.5 mmHg at 20 °C, 31.8 mmHg at 30 °C, 760 mmHg at 100 °C. · Boiling condition: P_vapour = P_external — at Everest (P ≈ 260 mmHg), water boils at ≈ 70 °C."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) → 3. Reaction and equation block → 4. Mechanism, IUPAC and structures → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: altitude cooking — at 4,000 m water boils near 86 °C; dal needs 40 % longer — the boiling-condition equation on a trek. · Example: vacuum evaporation in sugar refining — reduced pressure boils syrup below 100 °C without burning it. · Distinguish between evaporation and boiling."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Boiling vs evaporation distinction (bulk vs surface, temperature-dependent) is the core question. · Trick 1: Boiling point rises when vapour pressure falls — solutes, strong IMFs and external pressure all raise b.p.; quote 'VP = atmospheric pressure' as the boiling condition. · Trick 2: Vapour pressure vs temperature is exponential (Clausius) — VP always increases with T, never linearly."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Read the core definition: Evaporation is surface escape of the fastest molecules: the distribution's high-energy tail leaves, cooling the remainder — why sweat cools.…",
+      "Study Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Study 3. Reaction and equation block",
+      "Study 4. Mechanism, IUPAC and structures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Va…"
+      ],
+      "mechanism": [
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "B…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Di…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\n\n## 1. Introduction\nChemical picture of Liquid state — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fit…"
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 139,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 139,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)"
+    ],
+    "leadsTo": [
+      "Liquid crystals and their applications",
+      "Solid state: types of solids, amorphous and crystalline solids",
+      "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q. Why does water boil below 100 °C on Mount Everest? (1 mark) — lower atmospheric pressure; VP reaches it earlier.",
+      "Q. Why does salt raise the boiling point of water? (2 marks) — solute lowers vapour pressure, so a higher temperature is needed to reach 1 atm.",
+      "Example: altitude cooking — at 4,000 m water boils near 86 °C; dal needs 40 % longer — the boiling-condition equation on a trek.",
+      "Example: vacuum evaporation in sugar refining — reduced pressure boils syrup below 100 °C without burning it.",
+      "Explain: Vapour pressure: pressure exerted by vapour in equilibrium with its liquid at a given temperature."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Vapour pressure: pressure exerted by vapour in equilibrium with its liquid at a given temperature.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Boiling occurs when vapour pressure equals the external pressure.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Surface tension and viscosity decrease with rising temperature.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Evaporation is endothermic and increases with temperature and surface area.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Vapour pressure vs temperature: rises exponentially — water: 17.5 mmHg at 20 °C, 31.8 mmHg at 30 °C, 760 mmHg at 100 °C.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Boiling condition: P_vapour = P_external — at Everest (P ≈ 260 mmHg), water boils at ≈ 70 °C.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Vapour pressure depends on liquid amount. ✅ At fixed T it depends only on the liquid's nature and temperature."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Vapour pressure vs temperature: rises exponentially — water: 17.5 mmHg at 20 °C, 31.8 mmHg at 30 °C, 760 mmHg at 100 °C.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Boiling condition: P_vapour = P_external — at Everest (P ≈ 260 mmHg), water boils at ≈ 70 °C.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Boiling point rises when vapour pressure falls — solutes, strong IMFs and external pressure all raise b.p.; quote 'VP = atmospheric pressure' as the boiling condition.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: Vapour pressure vs temperature is exponential (Clausius) — VP always increases with T, never linearly.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Surface tension falls with temperature and vanishes at the critical temperature; viscosity also falls with T (opposite to gases).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A liquid boils when its vapour pressure equals:",
+          "B",
+          "Bubbles can form."
+        ],
+        [
+          "Q2",
+          "Vapour pressure of a liquid:",
+          "B",
+          "More energetic molecules escape."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Vapour pressure: pressure exerted by vapour in equilibrium with its liquid at a given temperature.",
+        "Boiling occurs when vapour pressure equals the external pressure.",
+        "Surface tension and viscosity decrease with rising temperature.",
+        "Vapour pressure vs temperature: rises exponentially — water: 17.5 mmHg at 20 °C, 31.8 mmHg at 30 °C, 760 mmHg at 100 °C.",
+        "Boiling condition: P_vapour = P_external — at Everest (P ≈ 260 mmHg), water boils at ≈ 70 °C."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\n\n## 1. Introduction\nChemical picture of Liquid state — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fit…",
+          "Evaporation is surface escape of the fastest molecules: the distribution's high-energy tail leaves, cooling the remainder — why sweat cools. Example: alcohol's higher vapour pressure (weaker H-bonding) makes it feel colder than water.",
+          "Vapour pressure is equilibrium pressure: in a closed flask escape and return balance; the value depends only on T and the liquid's identity. Example: petrol (high v.p.) evaporates from an open can, cooking oil (low) does not.",
+          "Boiling = internal bubble formation: bubbles survive only when vapour pressure matches the burden above — hence pressure cookers (2 atm → 121 °C) cook faster.",
+          "Vapour pressure: pressure exerted by vapour in equilibrium with its liquid at a given temperature.",
+          "Boiling occurs when vapour pressure equals the external pressure."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+          "3. Reaction and equation block",
+          "4. Mechanism, IUPAC and structures",
+          "5. Diagrams and figures",
+          "The vapour pressure of a liquid is the pressure exerted by its vapour in equilibrium with the liquid at a given temperature.",
+          "A liquid boils when its vapour pressure equals the external pressure."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Vapour pressure vs temperature: rises exponentially — water: 17.5 mmHg at 20 °C, 31.8 mmHg at 30 °C, 760 mmHg at 100 °C.",
+          "Boiling condition: P_vapour = P_external — at Everest (P ≈ 260 mmHg), water boils at ≈ 70 °C."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: altitude cooking — at 4,000 m water boils near 86 °C; dal needs 40 % longer — the boiling-condition equation on a trek.",
+          "Example: vacuum evaporation in sugar refining — reduced pressure boils syrup below 100 °C without burning it."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Vapour pressure depends on liquid amount. ✅ At fixed T it depends only on the liquid's nature and temperature."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Boiling point rises when vapour pressure falls — solutes, strong IMFs and external pressure all raise b.p.; quote 'VP = atmospheric pressure' as the boiling condition.",
+          "Trick 2: Vapour pressure vs temperature is exponential (Clausius) — VP always increases with T, never linearly.",
+          "Trick 3: Surface tension falls with temperature and vanishes at the critical temperature; viscosity also falls with T (opposite to gases).",
+          "Boiling vs evaporation distinction (bulk vs surface, temperature-dependent) is the core question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q. Why does water boil below 100 °C on Mount Everest? (1 mark) — lower atmospheric pressure; VP reaches it earlier.",
+          "Q. Why does salt raise the boiling point of water? (2 marks) — solute lowers vapour pressure, so a higher temperature is needed to reach 1 atm."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: A liquid boils when its vapour pressure equals:",
-    "saq": "5-mark SAQ: # Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\n\n## 1. Introduction\nChemical picture of **Liquid state** — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth is written in the States of Matter fill pass.\n\n## 2. Concepts and definitions\n### Liquid state: physical properties of liquids — evaporation and condensation\n### vapour pressure and boiling point\n### surface tension and viscosity (qualitative idea only)\n\nEach definition exam-safe; each formula with its validity condition (§3, block II). Use Vapour pressure vs temperature: rises exponentially — water: 17.5 mmHg at 20 °C, 31.8 mmHg at 30 °C, 760 mmHg at 100 °C.. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\n\n## 1. Introduction\nChemical picture of Liquid state — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fit… Use Vapour pressure vs temperature: rises exponentially — water: 17.5 mmHg at 20 °C, 31.8 mmHg at 30 °C, 760 mmHg at 100 °C.. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -243,6 +618,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/states-of-matter/05-liquid-state-physical-properties-of-liquids-evaporation-and-condensation-vapour-pressure-and-boi.json"
     ]

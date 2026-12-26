@@ -169,5 +169,422 @@
   ],
   "importantStatements": [
     "\"Atomic radius decreases across a period because the increasing effective nuclear charge pulls the same shell inward.\""
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear charge and effective nuclear charge",
+        "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)",
+        "1. Meaning of periodicity",
+        "2. Atomic radii",
+        "Deep dive — the trends as one story, with the two famous dips",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Atomic radius falls left→right across a period (Z_eff rises, shells unchanged: Na 186 → Cl 99 pm) and rises down a group (new shells added: Li 152 → Cs 262 pm).",
+        "Ionic radius: cations shrink below the parent atom (Na 186 → Na⁺ 102 pm) because a shell is lost; anions expand (Cl 99 → Cl⁻ 181 pm) from added repulsion.",
+        "Ionisation energy rises across a period (harder to strip a tightly-held electron) and falls down a group (outer electron farther out) — with Be→B and N→O dips from subshell structure.",
+        "$$IE:\\ X(g)\\rightarrow X^{+}(g)+e^{-},\\qquad EA:\\ X(g)+e^{-}\\rightarrow X^{-}(g)$$",
+        "$$\\text{electronegativity (Mulliken)}\\approx\\frac{IE+EA}{2}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Classification of elements into different groups, periods and blocks",
+      "IUPAC classification of elements",
+      "Nuclear charge and effective nuclear charge"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)\" is a quantitative concept topic. It builds on: IUPAC classification of elements; Nuclear charge and effective nuclear charge. It completes the unit's conceptual chain.",
+    "coreConcept": "Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall IUPAC classification of elements and Nuclear charge and effective nuclear charge before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Atomic radius falls left→right across a period (Z_eff rises, shells unchanged: Na 186 → Cl 99 pm) and rises down a group (new shells added: Li 152 → Cs 262 pm). · Ionic radius: cations shrink below the parent atom (Na 186 → Na⁺ 102 pm) because a shell is lost; anions expand (Cl 99 → Cl⁻ 181 pm) from added repulsion. · Ionisation energy rises across a period (harder to strip a tightly-held electron) and falls down a group (outer electron farther out) — with Be→B and N→O dips from subshell structure. · Electron affinity is most negative for halogens (Cl −349 kJ/mol) and rises across a period; Group 18 shows near-zero values because their octets are already full."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$IE:\\ X(g)\\rightarrow X^{+}(g)+e^{-},\\qquad EA:\\ X(g)+e^{-}\\rightarrow X^{-}(g)$$ · $$\\text{electronegativity (Mulliken)}\\approx\\frac{IE+EA}{2}$$ · $$\\Delta EN>1.7\\ \\text{ionic},\\quad 0.5<\\Delta EN<1.7\\ \\text{polar covalent},\\quad \\Delta EN<0.5\\ \\text{non-polar}$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning of periodicity → 2. Atomic radii → Deep dive — the trends as one story, with the two famous dips → 3. Ionic radii"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: periodic trend, periodicity: atomic radii, ionic radii, ionization energy (within Classification of Elements and Periodic Table). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Arrange Mg²⁺, Na⁺, F⁻, O²⁻ in decreasing size. Solution: they are isoelectronic (10 electrons), so the smallest nuclear charge gives the largest radius → O²⁻ (Z = 8) > F⁻ (9) > Na⁺ (11) > Mg²⁺ (12). · Problem: Which has the higher first ionisation energy, Be or B? Solution: Be (899 kJ mol⁻¹) > B (801 kJ mol⁻¹), since Be's 2s² is a filled subshell and its electron penetrates closer to the nucleus than B's 2p electron. · Arrange N³⁻, O²⁻, F⁻, Na⁺ and Mg²⁺ in order of increasing radius and justify the order."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State each trend's direction across a period and down a group with the Zeff/shielding reason. · \"Across: small, tight, greedy, non-metallic. Down: big, loose, generous, metallic.\" IE dips: \"Be-B = s vs p; N-O = half-filled vs pair.\" Isoelectronic: more protons, smaller ion."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Nuclear charge and effective nuclear charge",
+      "Read the core definition: Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O fo…",
+      "Study 1. Meaning of periodicity",
+      "Study 2. Atomic radii",
+      "Study Deep dive — the trends as one story, with the two famous dips",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Meaning of periodicity",
+        "2. Atomic radii",
+        "Deep dive — the trends as one story, with the two famous dips",
+        "3. Ionic radii"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "Ar…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ F…"
+      ],
+      "workedPractice": [
+        "…",
+        "C…",
+        "Re…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Periodic trend and periodicity: atomic radii, ionic radii… (Classification of Elements and Periodic Table, Chemistry, class-11-notes) covers Periodic trend, periodicity: atomic radii, ionic radii. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Explain the small increases and dips in ionization energy across period 2 (B < Be, O < N) using subshell stability.",
+      "Compare the ionic radii of the isoelectronic series O²⁻, F⁻, Na⁺, Mg²⁺ and justify the order.",
+      "Relate electronegativity difference to bond type: pick Na–Cl, H–Cl, Cl–Cl and classify each bond.",
+      "**Problem:** Arrange Mg²⁺, Na⁺, F⁻, O²⁻ in decreasing size. **Solution:** they are isoelectronic (10 electrons), so the smallest nuclear charge gives the largest radius → O²⁻ (Z = 8) > F⁻ (9) > Na⁺ (11) > Mg²⁺ (12).",
+      "**Problem:** Which has the higher first ionisation energy, Be or B? **Solution:** Be (899 kJ mol⁻¹) > B (801 kJ mol⁻¹), since Be's 2s² is a filled subshell and its electron penetrates closer to the nucleus than B's 2p electron."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Atomic radius falls left→right across a period (Z_eff rises, shells unchanged: Na 186 → Cl 99 pm) and rises down a group (new shells added: Li 152 → Cs 262 pm).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Ionic radius: cations shrink below the parent atom (Na 186 → Na⁺ 102 pm) because a shell is lost; anions expand (Cl 99 → Cl⁻ 181 pm) from added repulsion.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Ionisation energy rises across a period (harder to strip a tightly-held electron) and falls down a group (outer electron farther out) — with Be→B and N→O dips from subshell structure.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Electron affinity is most negative for halogens (Cl −349 kJ/mol) and rises across a period; Group 18 shows near-zero values because their octets are already full.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$IE:\\ X(g)\\rightarrow X^{+}(g)+e^{-},\\qquad EA:\\ X(g)+e^{-}\\rightarrow X^{-}(g)$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{electronegativity (Mulliken)}\\approx\\frac{IE+EA}{2}$$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Atomic radius increases across a period. ✅ It decreases because Z_eff rises faster than shielding."
+        ],
+        [
+          "❌ An anion is smaller than its parent atom. ✅ It is larger",
+          "added electrons increase repulsion while nuclear charge stays the same."
+        ],
+        [
+          "Common error",
+          "❌ IE increases smoothly across a period. ✅ Be > B and N > O (also Mg > Al, P > S) are standard breaks from 2s² stability and 2p pairing."
+        ],
+        [
+          "Common error",
+          "❌ Fluorine has the highest electron affinity. ✅ Chlorine does (349 vs 328 kJ mol⁻¹) because of extra repulsion in F's tiny 2p shell."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$IE:\\ X(g)\\rightarrow X^{+}(g)+e^{-},\\qquad EA:\\ X(g)+e^{-}\\rightarrow X^{-}(g)$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{electronegativity (Mulliken)}\\approx\\frac{IE+EA}{2}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\Delta EN>1.7\\ \\text{ionic},\\quad 0.5<\\Delta EN<1.7\\ \\text{polar covalent},\\quad \\Delta EN<0.5\\ \\text{non-polar}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Across: small, tight, greedy, non-metallic. Down: big, loose, generous, metallic.\" IE dips: \"Be-B = s vs p; N-O = half-filled vs pair.\" Isoelectronic: more protons, smaller ion.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which has the largest atomic radius: Na, Mg, Al or Cl?",
+          "A",
+          "Radius falls across period."
+        ],
+        [
+          "Q2",
+          "The ionization energy of N is ___ than O.",
+          "B",
+          "Half-filled stability."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)  diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear charge and effective nuclear charge",
+        "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)",
+        "1. Meaning of periodicity",
+        "2. Atomic radii",
+        "Deep dive — the trends as one story, with the two famous dips",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Atomic radius falls left→right across a period (Z_eff rises, shells unchanged: Na 186 → Cl 99 pm) and rises down a group (new shells added: Li 152 → Cs 262 pm).",
+        "Ionic radius: cations shrink below the parent atom (Na 186 → Na⁺ 102 pm) because a shell is lost; anions expand (Cl 99 → Cl⁻ 181 pm) from added repulsion.",
+        "Ionisation energy rises across a period (harder to strip a tightly-held electron) and falls down a group (outer electron farther out) — with Be→B and N→O dips from subshell structure.",
+        "$$IE:\\ X(g)\\rightarrow X^{+}(g)+e^{-},\\qquad EA:\\ X(g)+e^{-}\\rightarrow X^{-}(g)$$",
+        "$$\\text{electronegativity (Mulliken)}\\approx\\frac{IE+EA}{2}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Periodic trend and periodicity: atomic radii, ionic radii… (Classification of Elements and Periodic Table, Chemistry, class-11-notes) covers Periodic trend, periodicity: atomic radii, ionic radii. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+          "**Irregularities are the exam:** Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture.",
+          "Atomic radius falls left→right across a period (Z_eff rises, shells unchanged: Na 186 → Cl 99 pm) and rises down a group (new shells added: Li 152 → Cs 262 pm).",
+          "Ionic radius: cations shrink below the parent atom (Na 186 → Na⁺ 102 pm) because a shell is lost; anions expand (Cl 99 → Cl⁻ 181 pm) from added repulsion."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning of periodicity",
+          "2. Atomic radii",
+          "Deep dive — the trends as one story, with the two famous dips",
+          "3. Ionic radii",
+          "\"Atomic radius decreases across a period because the increasing effective nuclear charge pulls the same shell inward.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$IE:\\ X(g)\\rightarrow X^{+}(g)+e^{-},\\qquad EA:\\ X(g)+e^{-}\\rightarrow X^{-}(g)$$",
+          "$$\\text{electronegativity (Mulliken)}\\approx\\frac{IE+EA}{2}$$",
+          "$$\\Delta EN>1.7\\ \\text{ionic},\\quad 0.5<\\Delta EN<1.7\\ \\text{polar covalent},\\quad \\Delta EN<0.5\\ \\text{non-polar}$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Arrange Mg²⁺, Na⁺, F⁻, O²⁻ in decreasing size. **Solution:** they are isoelectronic (10 electrons), so the smallest nuclear charge gives the largest radius → O²⁻ (Z = 8) > F⁻ (9) > Na⁺ (11) > Mg²⁺ (12).",
+          "**Problem:** Which has the higher first ionisation energy, Be or B? **Solution:** Be (899 kJ mol⁻¹) > B (801 kJ mol⁻¹), since Be's 2s² is a filled subshell and its electron penetrates closer to the nucleus than B's 2p electron."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Atomic radius increases across a period. ✅ It decreases because Z_eff rises faster than shielding.",
+          "❌ An anion is smaller than its parent atom. ✅ It is larger — added electrons increase repulsion while nuclear charge stays the same.",
+          "❌ IE increases smoothly across a period. ✅ Be > B and N > O (also Mg > Al, P > S) are standard breaks from 2s² stability and 2p pairing.",
+          "❌ Fluorine has the highest electron affinity. ✅ Chlorine does (349 vs 328 kJ mol⁻¹) because of extra repulsion in F's tiny 2p shell."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Across: small, tight, greedy, non-metallic. Down: big, loose, generous, metallic.\" IE dips: \"Be-B = s vs p; N-O = half-filled vs pair.\" Isoelectronic: more protons, smaller ion.",
+          "State each trend's direction across a period and down a group with the Zeff/shielding reason."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Explain the small increases and dips in ionization energy across period 2 (B < Be, O < N) using subshell stability.",
+          "Compare the ionic radii of the isoelectronic series O²⁻, F⁻, Na⁺, Mg²⁺ and justify the order."
+        ]
+      }
+    ]
+  }
 }

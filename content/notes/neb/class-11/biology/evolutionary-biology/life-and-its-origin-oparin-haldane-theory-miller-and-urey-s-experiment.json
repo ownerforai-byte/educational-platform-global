@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "biology",
   "unitId": "evolutionary-biology",
@@ -239,6 +239,363 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Evolutionary Biology), \"Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Evidences of evolution: Morphological, Anatomical, Paleontological, Embryological and Biochemical; Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Reducing atmosphere = accumulation: without free O₂ to burn them, organics could build up for millions of years — the precondition of the primordial soup.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Evolutionary Biology."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Reducing atmosphere = accumulation: without free O₂ to burn them, organics could build up for millions of years — the precondition of the primordial soup."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Oparin–Haldane: reducing atmosphere (CH4, NH3, H2, H2O) + UV/lightning → simple organics → primordial soup → macromolecules → coacervates/protobionts → RNA-first self-replication → first anaerobic heterotrophic cells → photosynthesis adds O2. · Miller–Urey 1953: CH4 + NH3 + H2 + H2O vapour + electric discharge, one week → glycine, alanine, aspartic, glutamic acids + organic compounds; supports chemical evolution. · Reducing atmosphere = accumulation: without free O₂ to burn them, organics could build up for millions of years — the precondition of the primordial soup."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life · Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — How the First Cell Arose → 2. The Early Earth and the Setting for Life → 3. The Oparin–Haldane Hypothesis (1920s) → 4. The Miller–Urey Experiment (1953) — NEB 2022"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Stromatolites — layered fossil mounds built by cyanobacteria ~3.5 bya; Earth's oldest fossils. · Why would an oxygen-rich atmosphere have prevented the primordial soup?\n\nAnswer. Oxygen is strongly oxidising: it would attack and break down reduced organic molecules (amino acids, sugars) about as fast as they formed, so nothing could accumulate. Chemical evolution therefore requires a reducing atmosphere (CH₄, NH₃, H₂, H₂O vapour) in which organics build up instead of being burnt back to CO₂ and water. Free O₂ appeared only later, after cyanobacterial photosynthesis drove the Great Oxidation Event (~2.5 bya)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: Miller–Urey (2022). Diagram-worthy: the Miller–Urey apparatus loop (boiler → chamber with electrodes → condenser → trap). · \"CH4-NH3-H2-H2O + sparks = amino acids in a week.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Evolutionary Biology",
+      "Read the core definition: Reducing atmosphere = accumulation: without free O₂ to burn them, organics could build up for millions of years — the precondition of the pr…",
+      "Study 1. Topic Introduction — How the First Cell Arose",
+      "Study 2. The Early Earth and the Setting for Life",
+      "Study 3. The Oparin–Haldane Hypothesis (1920s)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — How the First Cell Arose",
+        "2. The Early Earth and the Setting for Life",
+        "3. The Oparin–Haldane Hypothesis (1920s)",
+        "4. The Miller–Urey Experiment (1953) — NEB 2022"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Life's origin is a chemistry story. Oparin and Haldane proposed that a reducing early atmosphere — methane, ammonia, hydrogen and water vapour — energised by lightning and ultraviolet light, cooked simple organics into the oceans' primordial soup, where macromolecules, coacervate droplets and finally self-replicating RNA systems gave rise to the first anaerobic cells. In 1953 Miller and Urey tested the idea: circulating those exact gases past electric sparks for a week produced glycine, alanine and other amino acids — the first laboratory proof that life's building blocks arise without life. Cyanobacteria then oxygenated the air, and biological evolution took over from chemical evolution."
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Evolutionary Biology",
+    "nebPriorityScore": 59,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 32,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "evolutionary-biology",
+    "syllabusIndex": 32,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Evidences of evolution: Morphological, Anatomical, Paleontological, Embryological and Biochemical",
+      "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism",
+      "Human evolution: Position of man in animal kingdom"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Q.** What was the primordial soup?\n\n**Answer.** The early ocean (roughly 4.0–3.8 bya) enriched with **abiotically synthesised organic molecules** — amino acids, sugars, nitrogenous bases and simple acids — formed under the reducing atmosphere (CH₄, NH₃, H₂, H₂O) energised by UV radiation and lightning. It was the nutrient medium in which coacervates/protobionts and eventually the first anaerobic heterotrophic cells arose.",
+      "***Stromatolites*** — layered fossil mounds built by cyanobacteria ~3.5 bya; Earth's oldest fossils.",
+      "Explain: Oparin–Haldane: reducing atmosphere (CH4, NH3, H2, H2O) + UV/lightning → simple organics → primordial soup → macromolecules → coacervates/protobionts → RNA-first self-replication → first anaerobic heterotrophic cells → photosynthesis adds O2.",
+      "Explain: Miller–Urey 1953: CH4 + NH3 + H2 + H2O vapour + electric discharge, one week → glycine, alanine, aspartic, glutamic acids + organic compounds; supports chemical evolution."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Oparin–Haldane: reducing atmosphere (CH4, NH3, H2, H2O) + UV/lightning → simple organics → primordial soup → macromolecules → coacervates/protobionts → RNA-first self-replication → first anaerobic heterotrophic cells → p…",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Miller–Urey 1953: CH4 + NH3 + H2 + H2O vapour + electric discharge, one week → glycine, alanine, aspartic, glutamic acids + organic compounds; supports chemical evolution.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Reducing atmosphere = accumulation: without free O₂ to burn them, organics could build up for millions of years — the precondition of the primordial soup.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Coacervate vs cell",
+          "coacervate = protein-lipid droplet with some internal chemistry but no true heredity; a cell has a genome and division."
+        ],
+        [
+          "Chemical vs biological evolution",
+          "chemical evolution built the first molecules/cells; biological evolution (natural selection) acts on replicating organisms afterwards."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"CH4-NH3-H2-H2O + sparks = amino acids in a week.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The Miller-Urey experiment produced:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The Oparin-Haldane theory proposed that the early atmosphere was:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "The \"RNA world\" hypothesis suggests that:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "Abiogenesis refers to:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment Evolutionary Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Evolutionary Biology",
+        "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment",
+        "1. Topic Introduction — How the First Cell Arose",
+        "2. The Early Earth and the Setting for Life",
+        "3. The Oparin–Haldane Hypothesis (1920s)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Oparin–Haldane: reducing atmosphere (CH4, NH3, H2, H2O) + UV/lightning → simple organics → primordial soup → macromolecules → coacervates/protobionts → RNA-first self-replication → first anaerobic heterotrophic cells → photosynthesis adds O2.",
+        "Miller–Urey 1953: CH4 + NH3 + H2 + H2O vapour + electric discharge, one week → glycine, alanine, aspartic, glutamic acids + organic compounds; supports chemical evolution.",
+        "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+        "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Life's origin is a chemistry story. Oparin and Haldane proposed that a reducing early atmosphere — methane, ammonia, hydrogen and water vapour — energised by lightning and ultraviolet light, cooked simple organics into the oceans' primordial soup, where macromolecules, coacervate droplets and finally self-replicating RNA systems gave rise to the first anaerobic cells. In 1953 Miller and Urey tested the idea: circulating those exact gases past electric sparks for a week produced glycine, alanine and other amino acids — the first laboratory proof that life's building blocks arise without life. Cyanobacteria then oxygenated the air, and biological evolution took over from chemical evolution.",
+          "**Reducing atmosphere = accumulation:** without free O₂ to burn them, organics could build up for millions of years — the precondition of the primordial soup.",
+          "Oparin–Haldane: reducing atmosphere (CH4, NH3, H2, H2O) + UV/lightning → simple organics → primordial soup → macromolecules → coacervates/protobionts → RNA-first self-replication → first anaerobic heterotrophic cells → photosynthesis adds O2.",
+          "Miller–Urey 1953: CH4 + NH3 + H2 + H2O vapour + electric discharge, one week → glycine, alanine, aspartic, glutamic acids + organic compounds; supports chemical evolution."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — How the First Cell Arose",
+          "2. The Early Earth and the Setting for Life",
+          "3. The Oparin–Haldane Hypothesis (1920s)",
+          "4. The Miller–Urey Experiment (1953) — NEB 2022",
+          "\"Life is a product of chemistry given enough time, energy and water.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life",
+          "Miller-Urey: electric sparks (lightning) + reducing atmosphere → amino acids"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Stromatolites*** — layered fossil mounds built by cyanobacteria ~3.5 bya; Earth's oldest fossils."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Coacervate vs cell:** coacervate = protein-lipid droplet with some internal chemistry but no true heredity; a cell has a genome and division.",
+          "**Chemical vs biological evolution:** chemical evolution built the first molecules/cells; biological evolution (natural selection) acts on replicating organisms afterwards."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"CH4-NH3-H2-H2O + sparks = amino acids in a week.\"",
+          "Most-tested: Miller–Urey (2022). Diagram-worthy: the Miller–Urey apparatus loop (boiler → chamber with electrodes → condenser → trap)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Q.** What was the primordial soup?\n\n**Answer.** The early ocean (roughly 4.0–3.8 bya) enriched with **abiotically synthesised organic molecules** — amino acids, sugars, nitrogenous bases and simple acids — formed under the reducing atmosphere (CH₄, NH₃, H₂, H₂O) energised by UV radiation and lightning. It was the nutrient medium in which coacervates/protobionts and eventually the first anaerobic heterotrophic cells arose."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The Miller-Urey experiment produced:",
     "saq": "5-mark SAQ: Life's origin is a chemistry story. Oparin and Haldane proposed that a reducing early atmosphere — methane, ammonia, hydrogen and water vapour — energised by lightning and ultraviolet light, cooked simple organics into the oceans' primordial soup, where macromolecules, coacervate droplets and finally self-replicating RNA systems gave rise to the first anaerobic cells. In 1953 Miller and Urey tested the idea: circulating those exact gases past electric sparks for a week produced glycine, alanine and other amino acids — the first laboratory proof that life's building blocks arise without life. Cyanobacteria then oxygenated the air, and biological evolution took over from chemical evolution. Use Chemical evolution: Inorganic (CH4, NH3, H2O, H2) → Simple organics (amino acids, sugars, bases) → Polymers → Proto-cells → Life. Write five distinct 1-mark elements.",
@@ -256,6 +613,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/biology/evolutionary-biology/01-life-and-its-origin-oparin-haldane-theory-miller-and-urey-s-experiment.json"
     ]

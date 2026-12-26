@@ -323,6 +323,387 @@
       "caption": "Heat engine efficiency Carnot cycle",
       "imageUrl": null,
       "searchQuery": "Carnot cycle heat engine efficiency PV diagram"
+    },
+    {
+      "title": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow Heat and Temperature diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat and Temperature",
+        "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+        "1. Topic Introduction — Two Words That Are Not Synonyms",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Temperature ∝ average translational KE; heat flows hot → cold due to ΔT.",
+        "Units: heat — joule; temperature — kelvin.",
+        "- T_K = T_C + 273.15\n- KE_avg = (3/2)k_B T\n- 1 cal = 4.186 J"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "heat-and-temperature",
+    "syllabusIndex": 78,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Meaning of thermal equilibrium and Zeroth law of thermodynamics",
+      "Thermal equilibrium as a working principle of a mercury thermometer"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Heat and Temperature",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 78,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Heat and Temperature), \"Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Meaning of thermal equilibrium and Zeroth law of thermodynamics; Thermal equilibrium as a working principle of a mercury thermometer. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Intensive vs extensive: temperature is intensive (independent of size); heat/thermal energy is extensive (scales with mass).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Heat and Temperature."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Intensive vs extensive: temperature is intensive (independent of size); heat/thermal energy is extensive (scales with mass)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Temperature ∝ average translational KE; heat flows hot → cold due to ΔT. · Units: heat — joule; temperature — kelvin. · Intensive vs extensive: temperature is intensive (independent of size); heat/thermal energy is extensive (scales with mass)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- T_K = T_C + 273.15\n- KE_avg = (3/2)k_B T\n- 1 cal = 4.186 J"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Two Words That Are Not Synonyms → 2. Fundamental Concepts (NEB 2021, 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: molecular concept of thermal energy, heat, temperature, cause (within Heat and Temperature). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Sparkler vs bathtub — a 1000 °C spark has tiny energy; a 40 °C bathtub scalds — temperature ≠ energy. · Why does metal at 20 °C feel colder than wood at 20 °C?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2m difference question appeared in three years — memorise the four contrasts. · \"Two-row table: definition, unit, mass-dependence, instrument.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Heat and Temperature",
+      "Read the core definition: Intensive vs extensive: temperature is intensive (independent of size); heat/thermal energy is extensive (scales with mass).",
+      "Study 1. Topic Introduction — Two Words That Are Not Synonyms",
+      "Study 2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Two Words That Are Not Synonyms",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Molecules of every body are in ceaseless random motion; their total kinetic and potential energies make up **thermal energy**. **Temperature** measures the *average* translational kinetic energy ($\\bar{KE} = \\frac{3}{2}k_BT$) — an intensive quantity in kelvin that decides the direction of heat flow. **Heat** is the energy *in transit* between bodies because of a temperature difference — an extensive quantity in joules, flowing spontaneously from hotter to colder until thermal equilibrium. A sparkler's spark outranks a bathtub in temperature but not in energy. NEB asks the distinction repeatedly (2021, 2022, 2024, 2m): definition, unit, mass-dependence, measuring instrument."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short (2m): A red-hot nail and a bucket of warm water — which has more thermal energy? Which has higher temperature?** — The nail has higher temperature; the bucket of water (much larger mass) has more thermal energy. Temperature is intensive, energy extensive.",
+      "***Sparkler vs bathtub*** — a 1000 °C spark has tiny energy; a 40 °C bathtub scalds — temperature ≠ energy.",
+      "Explain: Temperature ∝ average translational KE; heat flows hot → cold due to ΔT.",
+      "Explain: Units: heat — joule; temperature — kelvin."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Temperature ∝ average translational KE; heat flows hot → cold due to ΔT.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Units: heat — joule; temperature — kelvin.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- T_K = T_C + 273.15\n- KE_avg = (3/2)k_B T\n- 1 cal = 4.186 J",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Intensive vs extensive: temperature is intensive (independent of size); heat/thermal energy is extensive (scales with mass).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Heat ≠ temperature",
+          "heat is energy in transit (J); temperature is average molecular KE (K)."
+        ],
+        [
+          "Bodies don't 'contain heat'",
+          "they contain internal energy; heat describes the transfer."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- T_K = T_C + 273.15\n- KE_avg = (3/2)k_B T\n- 1 cal = 4.186 J",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Two-row table: definition, unit, mass-dependence, instrument.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Heat flows",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Temperature of an ideal gas tracks",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "At thermal equilibrium",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "A metal feels colder than wood at the same temperature because",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow Heat and Temperature diagram",
+      "schematic": true,
+      "nodes": [
+        "Heat and Temperature",
+        "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+        "1. Topic Introduction — Two Words That Are Not Synonyms",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Temperature ∝ average translational KE; heat flows hot → cold due to ΔT.",
+        "Units: heat — joule; temperature — kelvin.",
+        "- T_K = T_C + 273.15\n- KE_avg = (3/2)k_B T\n- 1 cal = 4.186 J"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Molecular concept of thermal energy, heat and temperature; cause and direction of heat flow",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Molecules of every body are in ceaseless random motion; their total kinetic and potential energies make up **thermal energy**. **Temperature** measures the *average* translational kinetic energy ($\\bar{KE} = \\frac{3}{2}k_BT$) — an intensive quantity in kelvin that decides the direction of heat flow. **Heat** is the energy *in transit* between bodies because of a temperature difference — an extensive quantity in joules, flowing spontaneously from hotter to colder until thermal equilibrium. A sparkler's spark outranks a bathtub in temperature but not in energy. NEB asks the distinction repeatedly (2021, 2022, 2024, 2m): definition, unit, mass-dependence, measuring instrument.",
+          "**Intensive vs extensive:** temperature is intensive (independent of size); heat/thermal energy is extensive (scales with mass).",
+          "Temperature ∝ average translational KE; heat flows hot → cold due to ΔT.",
+          "Units: heat — joule; temperature — kelvin."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Two Words That Are Not Synonyms",
+          "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Heat is the energy in transit due to temperature difference; temperature measures the average kinetic energy of molecules.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- T_K = T_C + 273.15\n- KE_avg = (3/2)k_B T\n- 1 cal = 4.186 J"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Sparkler vs bathtub*** — a 1000 °C spark has tiny energy; a 40 °C bathtub scalds — temperature ≠ energy."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Heat ≠ temperature:** heat is energy in transit (J); temperature is average molecular KE (K).",
+          "**Bodies don't 'contain heat'** — they contain internal energy; heat describes the transfer."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Two-row table: definition, unit, mass-dependence, instrument.\"",
+          "The 2m difference question appeared in three years — memorise the four contrasts."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short (2m): A red-hot nail and a bucket of warm water — which has more thermal energy? Which has higher temperature?** — The nail has higher temperature; the bucket of water (much larger mass) has more thermal energy. Temperature is intensive, energy extensive."
+        ]
+      }
+    ]
+  }
 }

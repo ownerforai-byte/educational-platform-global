@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "fundamental-principles-of-organic-chemistry",
@@ -83,6 +83,8 @@
     "### Diagram: Inductive effect i and i effect - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inductive effect i and i effect - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inductive effect i and i effect - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "```svg −I pulls through the σ chain — and fades with distance\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g font-size=\"15\" text-anchor=\"middle\"><circle cx=\"110\" cy=\"140\" r=\"22\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"110\" y=\"146\" fill=\"#…",
+    "Inductive effect: electron withdrawal/donation through σ bonds.",
     "The **inductive effect** is the **permanent polarisation of σ bonds** along a carbon chain, born of an electronegativity difference and fading to nothing within three or four bonds. **−I groups** (−NO₂, −CN, −COOH, −CHO, the halogens, −OH) pull σ-electrons toward themselves, leaving the chain δ+; **+I groups** (alkyl) push electrons into the chain. The consequences are order-of-strength rules: **acidity** rises as −I groups stabilise the carboxylate anion (**CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH**); **basicity** of amines rises with +I alkyl donation; and **carbocation stability** follows 3° > 2° > 1° > CH₃⁺ as alkyl groups disperse the positive charge. One physics — charge dispersal — read in both directions explains them all."
   ],
   "specificConditions": [],
@@ -529,9 +531,521 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Inductive effect: +I and -I effect\" is a application & impact topic. It builds on: Preliminary idea of reaction mechanism: homolytic and heterolytic fission; Electrophiles, nucleophiles and free-radicals. It prepares the learner for: Resonance effect: +R and -R effect. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "−I groups (−NO₂ > −CN > −COOH > −F > −Cl > −Br > −I) pull σ-electron density, stabilising the conjugate base and INCREASING acidity: Cl₃CCOOH (pKa 0.7) ≫ ClCH₂COOH (2.9) ≫ CH₃COOH (4.8).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Preliminary idea of reaction mechanism: homolytic and heterolytic fission and Electrophiles, nucleophiles and free-radicals before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "−I groups (−NO₂ > −CN > −COOH > −F > −Cl > −Br > −I) pull σ-electron density, stabilising the conjugate base and INCREASING acidity: Cl₃CCOOH (pKa 0.7) ≫ ClCH₂COOH (2.9) ≫ CH₃COOH (4.8)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 06 inductive effect plus i and minus i effect. · −I groups (−NO₂ > −CN > −COOH > −F > −Cl > −Br > −I) pull σ-electron density, stabilising the conjugate base and INCREASING acidity: Cl₃CCOOH (pKa 0.7) ≫ ClCH₂COOH (2.9) ≫ CH₃COOH (4.8). · +I groups (alkyl) push density, destabilising anions and DECREASING acidity but INCREASING basicity of amines: (CH₃)₂NH > CH₃NH₂ > NH₃ in the gas phase. · The effect dies with distance: each additional σ bond attenuates it roughly by a factor of a few — γ-chloro butyric acid is barely stronger than butyric acid."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 06 inductive effect plus i and minus i effect)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive — the permanent, distance-decaying effect → Principles of organic chemistry → Diagram: Inductive effect plus i and minus i - figure 2 → Diagram: Inductive effect plus i and minus i - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "CH₄ + Cl₂ → CH₃Cl (free radical substitution) · Practice distinguishing prokaryotic from eukaryotic cells. · Practice drawing and labeling the fluid mosaic model of the cell membrane."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Inductive effect answers must say 'permanent, through σ bonds, dies out over 2–3 bonds' — the contrast with resonance (through π, long-range) is the mark. · Acidity comparisons: more −I groups nearer –COOH → stronger acid: Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH. · Recall the formula for Inductive Effect — +I and -I."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electrophiles, nucleophiles and free-radicals",
+      "Read the core definition: −I groups (−NO₂ > −CN > −COOH > −F > −Cl > −Br > −I) pull σ-electron density, stabilising the conjugate base and INCREASING acidity: Cl₃CCOO…",
+      "Study Deep dive — the permanent, distance-decaying effect",
+      "Study Principles of organic chemistry",
+      "Study Diagram: Inductive effect plus i and minus i - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "−…",
+        "+I…"
+      ],
+      "mechanism": [
+        "Deep dive — the permanent, distance-decaying effect",
+        "Principles of organic chemistry",
+        "Diagram: Inductive effect plus i and minus i - figure 2",
+        "Diagram: Inductive effect plus i and minus i - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…"
+      ]
+    },
+    "summary": "```svg −I pulls through the σ chain — and fades with distance\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g font-size=\"15\" text-anchor=\"middle\"><circle cx=\"110\" cy=\"140\" r=\"22\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"110\" y=\"146\" fill=\"#…"
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 74,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 74,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+      "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+      "Electrophiles, nucleophiles and free-radicals"
+    ],
+    "leadsTo": [
+      "Resonance effect: +R and -R effect"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Order CH₃COOH < ClCH₂COOH < Cl₂CHCOOH < Cl₃CCOOH by acidity.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Inductive effect: +I and -I effect\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Inductive effect: +I and -I effect — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 06 inductive effect plus i and minus i effect.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 06 inductive effect plus i and minus i effect)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "−I groups (−NO₂ > −CN > −COOH > −F > −Cl > −Br > −I) pull σ-electron density, stabilising the conjugate base and INCREASING acidity: Cl₃CCOOH (pKa 0.7) ≫ ClCH₂COOH (2.9) ≫ CH₃COOH (4.8).",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "+I groups (alkyl) push density, destabilising anions and DECREASING acidity but INCREASING basicity of amines: (CH₃)₂NH > CH₃NH₂ > NH₃ in the gas phase.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 06 inductive effect plus i and minus i effect)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Inductive Effect — +I and -I.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The −I effect ___ acidity of carboxylic acids.",
+          "B",
+          "Stabilises the anion."
+        ],
+        [
+          "Q2",
+          "Which group shows +I effect?",
+          "C",
+          "Electron releasing."
+        ]
+      ]
+    },
+    {
+      "title": "04 inductive effect — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 04 inductive effect.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 04 inductive effect)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The inductive effect is PERMANENT (σ-framework polarity from electronegativity differences) and weakens along the chain — distinguish it from the temporary, π-based electromeric effect that appears only during reaction.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Acidity ladder via −I: CH₃COOH (4.8) < ClCH₂COOH (2.9) < Cl₂CHCOOH (1.3) < Cl₃CCOOH (0.7) — each chlorine stabilises the carboxylate anion further.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 04 inductive effect)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "For 'stronger acid?' comparisons: count −I groups, then compare their strength (F > Cl > Br > I), then distance — three criteria in order.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Base questions invert: +I groups (alkyl) strengthen amines; −I groups weaken them — remember the inversion to avoid auto-pilot errors.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The −I effect ___ acidity of carboxylic acids.",
+          "B",
+          "Stabilises the anion."
+        ],
+        [
+          "Q2",
+          "Which group shows +I effect?",
+          "C",
+          "Electron releasing."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Inductive effect: +I and -I effect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Inductive effect: +I and -I effect Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrophiles, nucleophiles and free-radicals",
+        "Inductive effect: +I and -I effect",
+        "Deep dive — the permanent, distance-decaying effect",
+        "Principles of organic chemistry",
+        "Diagram: Inductive effect plus i and minus i - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Inductive effect: +I and -I effect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Inductive effect: +I and -I effect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 06 inductive effect plus i and minus i effect.",
+        "$F = m \\cdot a$ (relevant formula for 06 inductive effect plus i and minus i effect)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "04 inductive effect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "04 inductive effect Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrophiles, nucleophiles and free-radicals",
+        "04 inductive effect",
+        "Principles of organic chemistry",
+        "Diagram: Inductive effect - figure 1",
+        "Diagram: Inductive effect - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "04 inductive effect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "04 inductive effect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 04 inductive effect.",
+        "$F = m \\cdot a$ (relevant formula for 04 inductive effect)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Inductive effect: +I and -I effect",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "```svg −I pulls through the σ chain — and fades with distance\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g font-size=\"15\" text-anchor=\"middle\"><circle cx=\"110\" cy=\"140\" r=\"22\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"110\" y=\"146\" fill=\"#…",
+          "−I groups (−NO₂ > −CN > −COOH > −F > −Cl > −Br > −I) pull σ-electron density, stabilising the conjugate base and INCREASING acidity: Cl₃CCOOH (pKa 0.7) ≫ ClCH₂COOH (2.9) ≫ CH₃COOH (4.8).",
+          "+I groups (alkyl) push density, destabilising anions and DECREASING acidity but INCREASING basicity of amines: (CH₃)₂NH > CH₃NH₂ > NH₃ in the gas phase.",
+          "The effect dies with distance: each additional σ bond attenuates it roughly by a factor of a few — γ-chloro butyric acid is barely stronger than butyric acid.",
+          "Core point for 06 inductive effect plus i and minus i effect."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive — the permanent, distance-decaying effect",
+          "Principles of organic chemistry",
+          "Diagram: Inductive effect plus i and minus i - figure 2",
+          "Diagram: Inductive effect plus i and minus i - figure 3",
+          "Key statement for 06 inductive effect plus i and minus i effect."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 06 inductive effect plus i and minus i effect)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "CH₄ + Cl₂ → CH₃Cl (free radical substitution)"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Inductive Effect — +I and -I.",
+          "Inductive effect answers must say 'permanent, through σ bonds, dies out over 2–3 bonds' — the contrast with resonance (through π, long-range) is the mark.",
+          "Acidity comparisons: more −I groups nearer –COOH → stronger acid: Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH > CH₃COOH."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Order CH₃COOH < ClCH₂COOH < Cl₂CHCOOH < Cl₃CCOOH by acidity.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The −I effect ___ acidity of carboxylic acids.",
-    "saq": "5-mark SAQ: The **inductive effect** is the **permanent polarisation of σ bonds** along a carbon chain, born of an electronegativity difference and fading to nothing within three or four bonds. **−I groups** (−NO₂, −CN, −COOH, −CHO, the halogens, −OH) pull σ-electrons toward themselves, leaving the chain δ+; **+I groups** (alkyl) push electrons into the chain. The consequences are order-of-strength rules: **acidity** rises as −I groups stabilise the carboxylate anion (**CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH**); **basicity** of amines rises with +I alkyl donation; and **carbocation stability** follows 3° > 2° > 1° > CH₃⁺ as alkyl groups disperse the positive charge. One physics — charge dispersal — read in both directions explains them all. Use $F = m \\cdot a$ (relevant formula for 06 inductive effect plus i and minus i effect). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: ```svg −I pulls through the σ chain — and fades with distance\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g font-size=\"15\" text-anchor=\"middle\"><circle cx=\"110\" cy=\"140\" r=\"22\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"110\" y=\"146\" fill=\"#… Use $F = m \\cdot a$ (relevant formula for 06 inductive effect plus i and minus i effect). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Inductive effect: +I and -I effect\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -546,6 +1060,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/06-inductive-effect-plus-i-and-minus-i-effect.json",
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/04-inductive-effect.json",

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "dc-circuits",
@@ -240,6 +240,375 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (DC Circuits), \"Electromotive force of a source, internal resistance\" is a quantitative concept topic. It builds on: Resistances in series and parallel; Potential divider. It prepares the learner for: Work and power in electrical circuits. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The internal drop Ir is the voltage the circuit never sees.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Resistances in series and parallel and Potential divider before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The internal drop Ir is the voltage the circuit never sees."
+      },
+      {
+        "stage": "Key principles",
+        "content": "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops. · The internal drop Ir is the voltage the circuit never sees."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- V = E − Ir (discharge); V = E + Ir (charging)\n- I = E/(R + r)\n- KCL: ΣI = 0 at a junction; KVL: ΣE = ΣIR in a loop · EMF vs Terminal Voltage: EMF $\\mathcal{E}$ is the open-circuit terminal voltage ($I=0$). Terminal voltage $V = \\mathcal{E} - Ir$ drops as current increases due to internal resistance. · Internal Resistance Effects: Internal resistance causes voltage drop ($Ir$), power loss ($I^2r$), and heating inside the source. It limits maximum deliverable current and power. · Maximum Power Transfer: Maximum power is delivered to load when load resistance equals internal resistance ($R = r$). This is important for matching circuits but not for efficiency (efficiency is only 50% at this point)."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Why Batteries Sag Under Load → 2. Fundamental Concepts (NEB 2022, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "EMF vs Terminal Voltage: EMF $\\mathcal{E}$ is the open-circuit terminal voltage ($I=0$). Terminal voltage $V = \\mathcal{E} - Ir$ drops as current increases due to internal resistance. · Internal Resistance Effects: Internal resistance causes voltage drop ($Ir$), power loss ($I^2r$), and heating inside the source. It limits maximum deliverable current and power. · Maximum Power Transfer: Maximum power is delivered to load when load resistance equals internal resistance ($R = r$). This is important for matching circuits but not for efficiency (efficiency is only 50% at this point)."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — E = 2 V, r = 0.5 Ω, R = 3.5 Ω: V = 1.75 V. · Why does a battery feel warm after heavy use?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the conservation principle behind each Kirchhoff law — examiners look for it. · \"I = E/(R + r); V = IR = E − Ir — compute both ways as a check.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential divider",
+      "Read the core definition: The internal drop Ir is the voltage the circuit never sees.",
+      "Study 1. Topic Introduction — Why Batteries Sag Under Load",
+      "Study 2. Fundamental Concepts (NEB 2022, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Why Batteries Sag Under Load",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "E…",
+        "In…",
+        "Max…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "I…",
+        "Ma…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A real source has **internal resistance** r. Its **emf** E is the work per unit charge driving charge around the whole circuit (the open-circuit voltage); the **terminal voltage** under current I is $V = E - Ir$ — the internal drop is lost inside. Kirchhoff's laws organise any circuit: **KCL** (ΣI = 0 at a junction — charge conservation) and **KVL** (ΣE = ΣIR round a loop — energy conservation). NEB 2022 and 2024 both asked the 5m statement-plus-application: 5 V emf, 2 Ω internal, 5 Ω load → I = 5/7 ≈ 0.71 A. The 2024 3m numerical: E = 2 V, r = 0.5 Ω, R = 3.5 Ω gives I = 0.5 A and V = 1.75 V."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "DC Circuits",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 8,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dc-circuits",
+    "syllabusIndex": 8,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Current-voltage relations; ohmic and non-ohmic resistance",
+      "Resistances in series and parallel",
+      "Potential divider"
+    ],
+    "leadsTo": [
+      "Work and power in electrical circuits"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): E = 9 V, r = 1 Ω, R = 8 Ω. Find I, V and the internal drop.** — I = 1 A; V = 8 V; internal drop = 1 V (dissipated inside the battery).",
+      "***NEB 2024*** — E = 2 V, r = 0.5 Ω, R = 3.5 Ω: V = 1.75 V.",
+      "Explain: V = E − Ir; I = E/(R + r); KCL junctions, KVL loops."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Electromotive force of a source, internal resistance\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Electromotive force of a source, internal resistance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- V = E − Ir (discharge); V = E + Ir (charging)\n- I = E/(R + r)\n- KCL: ΣI = 0 at a junction; KVL: ΣE = ΣIR in a loop",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The internal drop Ir is the voltage the circuit never sees.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "EMF ≠ terminal voltage",
+          "V = E − Ir once current flows; they coincide only when I = 0."
+        ],
+        [
+          "KCL conserves charge; KVL conserves energy",
+          "quote both physics reasons."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- V = E − Ir (discharge); V = E + Ir (charging)\n- I = E/(R + r)\n- KCL: ΣI = 0 at a junction; KVL: ΣE = ΣIR in a loop",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "EMF vs Terminal Voltage: EMF $\\mathcal{E}$ is the open-circuit terminal voltage ($I=0$). Terminal voltage $V = \\mathcal{E} - Ir$ drops as current increases due to internal resistance.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Internal Resistance Effects: Internal resistance causes voltage drop ($Ir$), power loss ($I^2r$), and heating inside the source. It limits maximum deliverable current and power.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Maximum Power Transfer: Maximum power is delivered to load when load resistance equals internal resistance ($R = r$). This is important for matching circuits but not for efficiency (efficiency is only 50% at this point).",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"I = E/(R + r); V = IR = E − Ir — compute both ways as a check.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The terminal voltage of a cell supplying current is:",
+          "B",
+          "$V = \\mathcal{E} - Ir$, so terminal voltage is less than EMF when current flows."
+        ],
+        [
+          "Q2",
+          "Internal resistance of a cell causes:",
+          "B",
+          "Internal resistance causes voltage drop $Ir$, reducing terminal voltage below EMF."
+        ],
+        [
+          "Q3",
+          "Cells in parallel have equivalent:",
+          "B",
+          "Parallel identical cells: $\\mathcal{E}_\\text{eq} = \\mathcal{E}$, $r_\\text{eq} = r/n$."
+        ],
+        [
+          "Q4",
+          "Maximum power is delivered to load when:",
+          "B",
+          "Maximum power transfer theorem: $R = r$ for max power to load."
+        ],
+        [
+          "Q5",
+          "Open circuit terminal voltage equals:",
+          "B",
+          "When $I = 0$, $V = \\mathcal{E} - 0 = \\mathcal{E}$."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Electromotive force of a source, internal resistance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Electromotive force of a source, internal resistance DC Circuits diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential divider",
+        "Electromotive force of a source, internal resistance",
+        "1. Topic Introduction — Why Batteries Sag Under Load",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Electromotive force of a source, internal resistance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Electromotive force of a source, internal resistance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops.",
+        "- V = E − Ir (discharge); V = E + Ir (charging)\n- I = E/(R + r)\n- KCL: ΣI = 0 at a junction; KVL: ΣE = ΣIR in a loop"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Electromotive force of a source, internal resistance",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A real source has **internal resistance** r. Its **emf** E is the work per unit charge driving charge around the whole circuit (the open-circuit voltage); the **terminal voltage** under current I is $V = E - Ir$ — the internal drop is lost inside. Kirchhoff's laws organise any circuit: **KCL** (ΣI = 0 at a junction — charge conservation) and **KVL** (ΣE = ΣIR round a loop — energy conservation). NEB 2022 and 2024 both asked the 5m statement-plus-application: 5 V emf, 2 Ω internal, 5 Ω load → I = 5/7 ≈ 0.71 A. The 2024 3m numerical: E = 2 V, r = 0.5 Ω, R = 3.5 Ω gives I = 0.5 A and V = 1.75 V.",
+          "**The internal drop Ir is the voltage the circuit never sees.**",
+          "V = E − Ir; I = E/(R + r); KCL junctions, KVL loops."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Why Batteries Sag Under Load",
+          "2. Fundamental Concepts (NEB 2022, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Kirchhoff's voltage law: the algebraic sum of the emfs in a closed loop equals the algebraic sum of the potential drops.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- V = E − Ir (discharge); V = E + Ir (charging)\n- I = E/(R + r)\n- KCL: ΣI = 0 at a junction; KVL: ΣE = ΣIR in a loop",
+          "EMF vs Terminal Voltage: EMF $\\mathcal{E}$ is the open-circuit terminal voltage ($I=0$). Terminal voltage $V = \\mathcal{E} - Ir$ drops as current increases due to internal resistance.",
+          "Internal Resistance Effects: Internal resistance causes voltage drop ($Ir$), power loss ($I^2r$), and heating inside the source. It limits maximum deliverable current and power.",
+          "Maximum Power Transfer: Maximum power is delivered to load when load resistance equals internal resistance ($R = r$). This is important for matching circuits but not for efficiency (efficiency is only 50% at this point)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — E = 2 V, r = 0.5 Ω, R = 3.5 Ω: V = 1.75 V."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**EMF ≠ terminal voltage:** V = E − Ir once current flows; they coincide only when I = 0.",
+          "**KCL conserves charge; KVL conserves energy** — quote both physics reasons."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"I = E/(R + r); V = IR = E − Ir — compute both ways as a check.\"",
+          "State the conservation principle behind each Kirchhoff law — examiners look for it."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): E = 9 V, r = 1 Ω, R = 8 Ω. Find I, V and the internal drop.** — I = 1 A; V = 8 V; internal drop = 1 V (dissipated inside the battery)."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The terminal voltage of a cell supplying current is:",
     "saq": "5-mark SAQ: A real source has **internal resistance** r. Its **emf** E is the work per unit charge driving charge around the whole circuit (the open-circuit voltage); the **terminal voltage** under current I is $V = E - Ir$ — the internal drop is lost inside. Kirchhoff's laws organise any circuit: **KCL** (ΣI = 0 at a junction — charge conservation) and **KVL** (ΣE = ΣIR round a loop — energy conservation). NEB 2022 and 2024 both asked the 5m statement-plus-application: 5 V emf, 2 Ω internal, 5 Ω load → I = 5/7 ≈ 0.71 A. The 2024 3m numerical: E = 2 V, r = 0.5 Ω, R = 3.5 Ω gives I = 0.5 A and V = 1.75 V. Use - V = E − Ir (discharge); V = E + Ir (charging)\n- I = E/(R + r)\n- KCL: ΣI = 0 at a junction; KVL: ΣE = ΣIR in a loop. Write five distinct 1-mark elements.",
@@ -257,6 +626,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/dc-circuits/06-electromotive-force-of-a-source-internal-resistance.json"
     ]

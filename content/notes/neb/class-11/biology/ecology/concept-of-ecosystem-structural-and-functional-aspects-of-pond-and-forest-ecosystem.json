@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "biology",
   "unitId": "ecology",
@@ -232,6 +232,374 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Ecology), \"Concept of ecosystem, structural and functional aspects of pond and forest ecosystem\" is a structure & morphology topic. It builds on: Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions. It prepares the learner for: Food chain, food web, trophic level, ecological pyramids, productivity; Biogeochemical cycles: carbon and nitrogen cycles; concept of succession. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Self-sustaining test: a real ecosystem needs only sunlight — everything else (matter) is internally recycled; artificial ecosystems (aquarium) need constant human input.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Self-sustaining test: a real ecosystem needs only sunlight — everything else (matter) is internally recycled; artificial ecosystems (aquarium) need constant human input."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Ecosystem (Tansley, 1935): self-sustaining unit = biotic community + abiotic environment + energy flow + nutrient cycling. · Structure: abiotic (inorganic, organic, climate) + biotic (producers, consumers, decomposers) + functional (energy flow, cycling, homeostasis). · Pond zones: littoral, limnetic, profundal/benthic. Forest layers: canopy, understorey, floor (detritus chain dominates). · 5m PYQ repeated 2023 and 2024 — definition + structure + diagram."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "10% law (Lindeman): each trophic level receives ~10% of the energy of the level below — E(n+1) ≈ 0.1 × E(n); e.g. 10,000 kJ of plants → 1,000 kJ of herbivores → 100 kJ of carnivores. · Net primary productivity = gross primary productivity − respiration of the producers."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Ecosystem as a Working Machine → 2. Definition and Structure of an Ecosystem → 3. Functional Aspects — How the Machine Runs → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Pond — the classic diagram ecosystem: phytoplankton → zooplankton → fish with benthic decomposers. · Forest — high-biomass ecosystem where the detritus chain outweighs the grazing chain. · Why does an aquarium need frequent cleaning while a pond does not?\n\nAnswer. A pond is a complete, self-sustaining ecosystem: enough producers, consumers and — crucially — decomposers to cycle nutrients and keep oxygen balanced (ecosystem homeostasis). An aquarium is an incomplete artificial ecosystem: its producer and decomposer populations are too small for the fish biomass, so waste accumulates, ammonia rises and oxygen falls. The owner must repeatedly act as the missing decomposer service, removing waste and renewing water."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: definition + structure + diagram (2023, 2024). Diagram-worthy: pond cross-section with zones, arrows for energy and nutrients. · \"I-O-C / P-C-D: Inorganic, Organic, Climate / Producers, Consumers, Decomposers.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions",
+      "Read the core definition: Self-sustaining test: a real ecosystem needs only sunlight — everything else (matter) is internally recycled; artificial ecosystems (aquariu…",
+      "Study 1. Topic Introduction — Ecosystem as a Working Machine",
+      "Study 2. Definition and Structure of an Ecosystem",
+      "Study 3. Functional Aspects — How the Machine Runs",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Ecosystem as a Working Machine",
+        "2. Definition and Structure of an Ecosystem",
+        "3. Functional Aspects — How the Machine Runs",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "Wh…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "An ecosystem (Tansley, 1935) is nature's self-sustaining unit: a biotic community running on its abiotic environment through one-way energy flow and cyclic nutrients. Its structure has three layers — abiotic components (inorganic nutrients, organic detritus, climate), biotic components (producers, consumers, decomposers) and functional links (energy flow, nutrient cycling, homeostasis). The pond shows it in cross-section: littoral rooted plants, limnetic plankton and fish, benthic decomposers feeding a grazing chain back with nutrients. The forest shows it in layers: canopy, understorey and a litter floor where the detritus chain dominates. Asked in both 2023 and 2024 for 5 marks, this structure-with-diagram answer is the single most valuable paragraph in ecology."
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ecology",
+    "nebPriorityScore": 64,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 28,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "ecology",
+    "syllabusIndex": 28,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions"
+    ],
+    "leadsTo": [
+      "Food chain, food web, trophic level, ecological pyramids, productivity",
+      "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession",
+      "Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Short answer (2m):** Name the zones of a pond ecosystem.\n\n**Answer.** **Littoral** — shallow edges, rooted plants, snails, insect larvae, frogs.\n**Limnetic** — open water down to light depth, phytoplankton, zooplankton, fish.\n**Profundal/benthic** — deep, dark bottom, decomposers and anaerobic bacteria.",
+      "***Pond*** — the classic diagram ecosystem: phytoplankton → zooplankton → fish with benthic decomposers.",
+      "***Forest*** — high-biomass ecosystem where the detritus chain outweighs the grazing chain.",
+      "Explain: Ecosystem (Tansley, 1935): self-sustaining unit = biotic community + abiotic environment + energy flow + nutrient cycling.",
+      "Explain: Structure: abiotic (inorganic, organic, climate) + biotic (producers, consumers, decomposers) + functional (energy flow, cycling, homeostasis)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Concept of ecosystem, structural and functional aspects of pond and forest ecosystem\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Ecosystem (Tansley, 1935): self-sustaining unit = biotic community + abiotic environment + energy flow + nutrient cycling.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Structure: abiotic (inorganic, organic, climate) + biotic (producers, consumers, decomposers) + functional (energy flow, cycling, homeostasis).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Pond zones: littoral, limnetic, profundal/benthic. Forest layers: canopy, understorey, floor (detritus chain dominates).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "5m PYQ repeated 2023 and 2024 — definition + structure + diagram.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "10% law (Lindeman): each trophic level receives ~10% of the energy of the level below — E(n+1) ≈ 0.1 × E(n); e.g. 10,000 kJ of plants → 1,000 kJ of herbivores → 100 kJ of carnivores.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Net primary productivity = gross primary productivity − respiration of the producers.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Littoral vs limnetic",
+          "littoral = shallow near-shore zone with rooted plants; limnetic = open, well-lit water of plankton and fish."
+        ],
+        [
+          "Ecosystem vs community",
+          "community = only the living populations; ecosystem = community + abiotic environment + their interactions."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "10% law (Lindeman): each trophic level receives ~10% of the energy of the level below — E(n+1) ≈ 0.1 × E(n); e.g. 10,000 kJ of plants → 1,000 kJ of herbivores → 100 kJ of carnivores.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Net primary productivity = gross primary productivity − respiration of the producers.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"I-O-C / P-C-D: Inorganic, Organic, Climate / Producers, Consumers, Decomposers.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The profundal zone of a pond is",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Under the ten percent law, 10,000 kJ in producers leaves about how much at the tertiary consumer?",
+          "D",
+          ""
+        ],
+        [
+          "Q3",
+          "Net primary productivity equals",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "Energy flow differs from nutrient cycling because energy",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem Ecology diagram",
+      "schematic": true,
+      "nodes": [
+        "Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions",
+        "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+        "1. Topic Introduction — Ecosystem as a Working Machine",
+        "2. Definition and Structure of an Ecosystem",
+        "3. Functional Aspects — How the Machine Runs",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Ecosystem (Tansley, 1935): self-sustaining unit = biotic community + abiotic environment + energy flow + nutrient cycling.",
+        "Structure: abiotic (inorganic, organic, climate) + biotic (producers, consumers, decomposers) + functional (energy flow, cycling, homeostasis).",
+        "Pond zones: littoral, limnetic, profundal/benthic. Forest layers: canopy, understorey, floor (detritus chain dominates).",
+        "10% law (Lindeman): each trophic level receives ~10% of the energy of the level below — E(n+1) ≈ 0.1 × E(n); e.g. 10,000 kJ of plants → 1,000 kJ of herbivores → 100 kJ of carnivores.",
+        "Net primary productivity = gross primary productivity − respiration of the producers."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "An ecosystem (Tansley, 1935) is nature's self-sustaining unit: a biotic community running on its abiotic environment through one-way energy flow and cyclic nutrients. Its structure has three layers — abiotic components (inorganic nutrients, organic detritus, climate), biotic components (producers, consumers, decomposers) and functional links (energy flow, nutrient cycling, homeostasis). The pond shows it in cross-section: littoral rooted plants, limnetic plankton and fish, benthic decomposers feeding a grazing chain back with nutrients. The forest shows it in layers: canopy, understorey and a litter floor where the detritus chain dominates. Asked in both 2023 and 2024 for 5 marks, this structure-with-diagram answer is the single most valuable paragraph in ecology.",
+          "**Self-sustaining test:** a real ecosystem needs only sunlight — everything else (matter) is internally recycled; artificial ecosystems (aquarium) need constant human input.",
+          "Ecosystem (Tansley, 1935): self-sustaining unit = biotic community + abiotic environment + energy flow + nutrient cycling.",
+          "Structure: abiotic (inorganic, organic, climate) + biotic (producers, consumers, decomposers) + functional (energy flow, cycling, homeostasis)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Ecosystem as a Working Machine",
+          "2. Definition and Structure of an Ecosystem",
+          "3. Functional Aspects — How the Machine Runs",
+          "4. Conceptual Relationships",
+          "\"An ecosystem is a community with a metabolism.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "10% law (Lindeman): each trophic level receives ~10% of the energy of the level below — E(n+1) ≈ 0.1 × E(n); e.g. 10,000 kJ of plants → 1,000 kJ of herbivores → 100 kJ of carnivores.",
+          "Net primary productivity = gross primary productivity − respiration of the producers."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Pond*** — the classic diagram ecosystem: phytoplankton → zooplankton → fish with benthic decomposers.",
+          "***Forest*** — high-biomass ecosystem where the detritus chain outweighs the grazing chain."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Littoral vs limnetic:** littoral = shallow near-shore zone with rooted plants; limnetic = open, well-lit water of plankton and fish.",
+          "**Ecosystem vs community:** community = only the living populations; ecosystem = community + abiotic environment + their interactions."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"I-O-C / P-C-D: Inorganic, Organic, Climate / Producers, Consumers, Decomposers.\"",
+          "Most-tested: definition + structure + diagram (2023, 2024). Diagram-worthy: pond cross-section with zones, arrows for energy and nutrients."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short answer (2m):** Name the zones of a pond ecosystem.\n\n**Answer.** **Littoral** — shallow edges, rooted plants, snails, insect larvae, frogs.\n**Limnetic** — open water down to light depth, phytoplankton, zooplankton, fish.\n**Profundal/benthic** — deep, dark bottom, decomposers and anaerobic bacteria."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The profundal zone of a pond is",
     "saq": "5-mark SAQ: An ecosystem (Tansley, 1935) is nature's self-sustaining unit: a biotic community running on its abiotic environment through one-way energy flow and cyclic nutrients. Its structure has three layers — abiotic components (inorganic nutrients, organic detritus, climate), biotic components (producers, consumers, decomposers) and functional links (energy flow, nutrient cycling, homeostasis). The pond shows it in cross-section: littoral rooted plants, limnetic plankton and fish, benthic decomposers feeding a grazing chain back with nutrients. The forest shows it in layers: canopy, understorey and a litter floor where the detritus chain dominates. Asked in both 2023 and 2024 for 5 marks, this structure-with-diagram answer is the single most valuable paragraph in ecology. Use 10% law (Lindeman): each trophic level receives ~10% of the energy of the level below — E(n+1) ≈ 0.1 × E(n); e.g. 10,000 kJ of plants → 1,000 kJ of herbivores → 100 kJ of carnivores.. Write five distinct 1-mark elements.",
@@ -249,6 +617,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/biology/ecology/02-concept-of-ecosystem-structural-and-functional-aspects-of-pond-and-forest-ecosystem.json"
     ]

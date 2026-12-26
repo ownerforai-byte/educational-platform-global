@@ -245,5 +245,432 @@
   "numericals": [
     "Problem: How much heat raises 2 kg of water from 20 °C to 80 °C? (c = 4200 J/kgK)",
     "Problem: A 0.5 kg metal at 100 °C dropped into 0.4 kg water at 20 °C raises it to 25 °C — find the metal's c (neglect calorimeter)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids  diagram",
+      "schematic": true,
+      "nodes": [
+        "Newton's law of cooling",
+        "Measurement of specific heat capacity of solids and liquids",
+        "Deep dive: the method of cooling rates",
+        "Quantity of heat",
+        "Diagram: Measurement of specific heat capacity of solids - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Use a known liquid, usually water: c₁ = 4,200 J/kg·K anchors the comparison.",
+        "Times are measured, not assumed: the two cooling times over the SAME interval carry the answer.",
+        "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — equal masses make it a pure time ratio.",
+        "Application formula for Measurement of specific heat capacity of solids and liquids",
+        "Derivation result for Measurement of specific heat capacity of solids and liquids"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of cooling"
+    ],
+    "leadsTo": [
+      "Change of phases: latent heat",
+      "Specific latent heat of fusion and vaporization",
+      "Measurement of specific latent heat of fusion and vaporization"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Measurement of specific heat capacity of solids and liquids\" is a quantitative concept topic. It builds on: Newton's law of cooling. It prepares the learner for: Change of phases: latent heat; Specific latent heat of fusion and vaporization.",
+    "coreConcept": "Cooling-curve comparison method: two calorimeters (one with water, one with the test liquid) cooling in the same environment lose heat at rates proportional to their heat capacities — the ratio of cooling times gives the unknown specific heat.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Newton's law of cooling before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Cooling-curve comparison method: two calorimeters (one with water, one with the test liquid) cooling in the same environment lose heat at rates proportional to their heat capacities — the ratio of cooling times gives the unknown specific heat."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Use a known liquid, usually water: c₁ = 4,200 J/kg·K anchors the comparison. · Times are measured, not assumed: the two cooling times over the SAME interval carry the answer. · Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — equal masses make it a pure time ratio. · Cooling-curve comparison method: two calorimeters (one with water, one with the test liquid) cooling in the same environment lose heat at rates proportional to their heat capacities — the ratio of cooling times gives the unknown specific heat."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Application formula for Measurement of specific heat capacity of solids and liquids · Derivation result for Measurement of specific heat capacity of solids and liquids"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: the method of cooling rates → Quantity of heat → Diagram: Measurement of specific heat capacity of solids - figure 3 → Diagram: Measurement of specific heat capacity of solids - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Practical demonstration of Measurement of specific heat capacity of solids and liquids concepts · Diagram-based question on Measurement of specific heat capacity of solids and liquids · Application in daily life involving Measurement of specific heat capacity of solids and liquids"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote water's c = 4200 J/kgK in every solution — it is expected. · Practice previous year questions on Measurement of specific heat capacity of solids and liquids · Learn the derivations for Measurement of specific heat capacity of solids and liquids thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Newton's law of cooling",
+      "Read the core definition: Cooling-curve comparison method: two calorimeters (one with water, one with the test liquid) cooling in the same environment lose heat at ra…",
+      "Study Deep dive: the method of cooling rates",
+      "Study Quantity of heat",
+      "Study Diagram: Measurement of specific heat capacity of solids - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Deep dive: the method of cooling rates",
+        "Quantity of heat",
+        "Diagram: Measurement of specific heat capacity of solids - figure 3",
+        "Diagram: Measurement of specific heat capacity of solids - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Ap…",
+        "Wha…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ A…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Measurement of specific heat capacity of solids and liquids is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Measurement of specific heat capacity of solids and liquids.",
+      "Q3. Differentiate between various aspects of Measurement of specific heat capacity of solids and liquids.",
+      "Q4. Derive the key formula related to Measurement of specific heat capacity of solids and liquids.",
+      "Q5. What are the applications of Measurement of specific heat capacity of solids and liquids?",
+      "Practical demonstration of Measurement of specific heat capacity of solids and liquids concepts"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Measurement of specific heat capacity of solids and liquids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Use a known liquid, usually water: c₁ = 4,200 J/kg·K anchors the comparison.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Times are measured, not assumed: the two cooling times over the SAME interval carry the answer.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — equal masses make it a pure time ratio.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Application formula for Measurement of specific heat capacity of solids and liquids",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Derivation result for Measurement of specific heat capacity of solids and liquids",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Cooling-curve comparison method: two calorimeters (one with water, one with the test liquid) cooling in the same environment lose heat at rates proportional to their heat capacities — the ratio of cooling times gives the…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Specific heat capacity is the same for all states of a substance. ✅ Ice ($c=2100$), liquid water ($c=4186$), and steam ($c=2010$) all have different specific heats. The value changes at phase transitions."
+        ],
+        [
+          "Common error",
+          "❌ Specific heat depends on the shape/size of the object. ✅ Specific heat is an INTENSIVE property - it depends only on the material, not on the object's shape, size, or mass. A gold ring and a gold bar have the same $c$."
+        ],
+        [
+          "Common error",
+          "❌ $c_p$ and $c_v$ are the same for all substances. ✅ For solids and liquids, $c_p \\approx c_v$ because they barely expand. For gases, $c_p > c_v$ significantly because gases expand and do work. The difference is $c_p - c_v = R/M$ (per kg) o…"
+        ],
+        [
+          "Common error",
+          "❌ A substance with high specific heat is always \"hotter.\" ✅ High $c$ means the substance RESISTS temperature change - it takes a lot of heat to raise its temperature. Water at 20°C has high $c$ but isn't \"hot\" - it just requires a lot of en…"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Application formula for Measurement of specific heat capacity of solids and liquids",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Derivation result for Measurement of specific heat capacity of solids and liquids",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Ratio setup: (m₁c₁ + w₁)/(m₂c₂ + w₂) = t₁/t₂ for equal temperature falls — include both water equivalents w.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Assumptions to state: identical containers, same excess temperature range, same surroundings — three lines earn the discussion marks.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The substance with the highest specific heat is:",
+          "B",
+          "Climate moderator."
+        ],
+        [
+          "Q2",
+          "Heat capacity depends on:",
+          "B",
+          "C = mc."
+        ],
+        [
+          "Q3",
+          "Which statement about Measurement of specific heat capacity of solids and liquids is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids  diagram",
+      "schematic": true,
+      "nodes": [
+        "Newton's law of cooling",
+        "Measurement of specific heat capacity of solids and liquids",
+        "Deep dive: the method of cooling rates",
+        "Quantity of heat",
+        "Diagram: Measurement of specific heat capacity of solids - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Measurement of specific heat capacity of solids and liquids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Measurement of specific heat capacity of solids and liquids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Use a known liquid, usually water: c₁ = 4,200 J/kg·K anchors the comparison.",
+        "Times are measured, not assumed: the two cooling times over the SAME interval carry the answer.",
+        "Solve for the unknown c: c₂ = m₁c₁t₂/(m₂t₁) — equal masses make it a pure time ratio.",
+        "Application formula for Measurement of specific heat capacity of solids and liquids",
+        "Derivation result for Measurement of specific heat capacity of solids and liquids"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Measurement of specific heat capacity of solids and liquids",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Measurement of specific heat capacity of solids and liquids is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Cooling-curve comparison method: two calorimeters (one with water, one with the test liquid) cooling in the same environment lose heat at rates proportional to their heat capacities — the ratio of cooling times gives the unknown specific heat.",
+          "The method avoids measuring absolute heat loss: only the RATIO between the known (water) and unknown enters the answer, cancelling systematic errors.",
+          "Use a known liquid, usually water: c₁ = 4,200 J/kg·K anchors the comparison.",
+          "Times are measured, not assumed: the two cooling times over the SAME interval carry the answer."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: the method of cooling rates",
+          "Quantity of heat",
+          "Diagram: Measurement of specific heat capacity of solids - figure 3",
+          "Diagram: Measurement of specific heat capacity of solids - figure 4",
+          "An unknown specific heat can be found by timing how long the liquid takes to cool through a chosen interval, then repeating the run with water in the same calorimeter.",
+          "Newton's law says the time is proportional to the heat capacity when the surface factor and the temperature limits are unchanged. So (m_u c_u + W) / t_u = (m_w c_w + W) / t_w if the water equivalent W of the cup is included."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Application formula for Measurement of specific heat capacity of solids and liquids",
+          "Derivation result for Measurement of specific heat capacity of solids and liquids"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Practical demonstration of Measurement of specific heat capacity of solids and liquids concepts",
+          "Diagram-based question on Measurement of specific heat capacity of solids and liquids",
+          "Application in daily life involving Measurement of specific heat capacity of solids and liquids"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Specific heat capacity is the same for all states of a substance. ✅ Ice ($c=2100$), liquid water ($c=4186$), and steam ($c=2010$) all have different specific heats. The value changes at phase transitions.",
+          "❌ Specific heat depends on the shape/size of the object. ✅ Specific heat is an INTENSIVE property - it depends only on the material, not on the object's shape, size, or mass. A gold ring and a gold bar have the same $c$.",
+          "❌ $c_p$ and $c_v$ are the same for all substances. ✅ For solids and liquids, $c_p \\approx c_v$ because they barely expand. For gases, $c_p > c_v$ significantly because gases expand and do work. The difference is $c_p - c_v = R/M$ (per kg) or $R$ (per mole).",
+          "❌ A substance with high specific heat is always \"hotter.\" ✅ High $c$ means the substance RESISTS temperature change - it takes a lot of heat to raise its temperature. Water at 20°C has high $c$ but isn't \"hot\" - it just requires a lot of energy to change its temperature."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Ratio setup: (m₁c₁ + w₁)/(m₂c₂ + w₂) = t₁/t₂ for equal temperature falls — include both water equivalents w.",
+          "Assumptions to state: identical containers, same excess temperature range, same surroundings — three lines earn the discussion marks.",
+          "Quote water's c = 4200 J/kgK in every solution — it is expected.",
+          "Practice previous year questions on Measurement of specific heat capacity of solids and liquids"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q2. Solve problems related to Measurement of specific heat capacity of solids and liquids.",
+          "Q3. Differentiate between various aspects of Measurement of specific heat capacity of solids and liquids."
+        ]
+      }
+    ]
+  }
 }

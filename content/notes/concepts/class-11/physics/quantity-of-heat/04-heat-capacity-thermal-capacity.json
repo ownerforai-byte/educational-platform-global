@@ -159,5 +159,402 @@
     "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
     "Water equivalent W = mc/4200 (kg of water with the same capacity)",
     "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Heat capacity (thermal capacity, C') — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C')  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Heat capacity (thermal capacity, C')",
+        "Quantity of heat",
+        "Diagram: Heat capacity - figure 1",
+        "Diagram: Heat capacity - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacity (thermal capacity, C') — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C') labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Connection of Heat Capacity (Thermal Capacity, C′) to other topics",
+        "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+        "Water equivalent W = mc/4200 (kg of water with the same capacity)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (), \"Heat capacity (thermal capacity, C')\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Definition and significance of Heat Capacity (Thermal Capacity, C′).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and significance of Heat Capacity (Thermal Capacity, C′)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Connection of Heat Capacity (Thermal Capacity, C′) to other topics · Definition and significance of Heat Capacity (Thermal Capacity, C′)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body · Water equivalent W = mc/4200 (kg of water with the same capacity) · Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Quantity of heat → Diagram: Heat capacity - figure 1 → Diagram: Heat capacity - figure 2 → Diagram: Heat capacity - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily. · A 2 kg iron block ($c = 450\\text{ J/kg·K}$) is heated from 20°C to 80°C. Find its heat capacity and the heat required. $C' = 2 \\times 450 = 900\\text{ J/K}$. $H = 900 \\times 60 = 54{,}000\\text{ J} = 54\\text{ kJ}$. · An object has heat capacity 840 J/K. How much heat raises its temperature by 15°C? $H = C'\\Delta\\theta = 840 \\times 15 = 12{,}600\\text{ J} = 12.6\\text{ kJ}$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote water's c = 4200 J/kgK in every solution — it is expected. · Recall the formula for Heat Capacity (Thermal Capacity, C′)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Definition and significance of Heat Capacity (Thermal Capacity, C′).",
+      "Study Quantity of heat",
+      "Study Diagram: Heat capacity - figure 1",
+      "Study Diagram: Heat capacity - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…"
+      ],
+      "mechanism": [
+        "Quantity of heat",
+        "Diagram: Heat capacity - figure 1",
+        "Diagram: Heat capacity - figure 2",
+        "Diagram: Heat capacity - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "W…",
+        "Wa…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "An…",
+        "A c…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "De…"
+      ],
+      "examFocus": [
+        "…",
+        "R…"
+      ]
+    },
+    "summary": "Heat Capacity (Thermal Capacity, C′) covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define Heat Capacity (Thermal Capacity, C′).",
+      "Q3. Problem on Heat Capacity (Thermal Capacity, C′).",
+      "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily.",
+      "Explain: Connection of Heat Capacity (Thermal Capacity, C′) to other topics"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Heat capacity (thermal capacity, C')\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Heat capacity (thermal capacity, C') — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Connection of Heat Capacity (Thermal Capacity, C′) to other topics",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Definition and significance of Heat Capacity (Thermal Capacity, C′).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Heat capacity and specific heat are the same thing. ✅ Heat capacity ($C'$) depends on the object's mass; specific heat ($c$) is a property of the material alone. $C' = mc$ - they are related but not identical."
+        ],
+        [
+          "Common error",
+          "❌ A larger object always has a larger heat capacity. ✅ For the SAME material, yes. But a small lead weight ($c=130$) may have a smaller $C'$ than a large aluminum block ($c=900$) even if the lead is more massive."
+        ],
+        [
+          "❌ Heat capacity has no units. ✅ Heat capacity has units",
+          "J/K (SI) or cal/°C (CGS). Specific heat has units J/kg·K or cal/g·°C. The units are different by a factor of mass."
+        ],
+        [
+          "Common error",
+          "❌ Heat capacity is the same for all objects of the same material. ✅ Heat capacity depends on BOTH material and mass. Two copper objects have the same $c$ but different $C'$ if their masses differ."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Heat Capacity (Thermal Capacity, C′).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The substance with the highest specific heat is:",
+          "B",
+          "Climate moderator."
+        ],
+        [
+          "Q2",
+          "Heat capacity depends on:",
+          "B",
+          "C = mc."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Heat capacity (thermal capacity, C') — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C')  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Heat capacity (thermal capacity, C')",
+        "Quantity of heat",
+        "Diagram: Heat capacity - figure 1",
+        "Diagram: Heat capacity - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Heat capacity (thermal capacity, C') — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Heat capacity (thermal capacity, C') labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Connection of Heat Capacity (Thermal Capacity, C′) to other topics",
+        "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+        "Water equivalent W = mc/4200 (kg of water with the same capacity)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Heat capacity (thermal capacity, C')",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Heat Capacity (Thermal Capacity, C′) covers essential principles and applications.",
+          "Definition and significance of Heat Capacity (Thermal Capacity, C′).",
+          "Connection of Heat Capacity (Thermal Capacity, C′) to other topics"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Quantity of heat",
+          "Diagram: Heat capacity - figure 1",
+          "Diagram: Heat capacity - figure 2",
+          "Diagram: Heat capacity - figure 3",
+          "The thermal capacity of a body is the heat required to raise its temperature by one kelvin, equal to the product of its mass and specific heat.",
+          "The water equivalent of a body is the mass of water requiring the same heat for the same temperature rise."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Thermal capacity C' = mc (J/K) — heat per kelvin for the WHOLE body",
+          "Water equivalent W = mc/4200 (kg of water with the same capacity)",
+          "Water equivalent: W = C′/4200 — a body with C′ = 8,400 J/K behaves thermally like 2 kg of water; expressing heat capacity as 'water equivalent kg' makes mixture problems one-step."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Heat capacity in practice: a 2 kg cast-iron pan (C = 2 × 450 = 900 J/K) stays hot long after leaving the stove — its large C means a small ΔT per joule lost; the same reason oil-filled radiators warm rooms steadily."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Heat capacity and specific heat are the same thing. ✅ Heat capacity ($C'$) depends on the object's mass; specific heat ($c$) is a property of the material alone. $C' = mc$ - they are related but not identical.",
+          "❌ A larger object always has a larger heat capacity. ✅ For the SAME material, yes. But a small lead weight ($c=130$) may have a smaller $C'$ than a large aluminum block ($c=900$) even if the lead is more massive.",
+          "❌ Heat capacity has no units. ✅ Heat capacity has units: J/K (SI) or cal/°C (CGS). Specific heat has units J/kg·K or cal/g·°C. The units are different by a factor of mass.",
+          "❌ Heat capacity is the same for all objects of the same material. ✅ Heat capacity depends on BOTH material and mass. Two copper objects have the same $c$ but different $C'$ if their masses differ."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Heat Capacity (Thermal Capacity, C′).",
+          "Quote water's c = 4200 J/kgK in every solution — it is expected."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Q1. Define Heat Capacity (Thermal Capacity, C′).",
+          "Q3. Problem on Heat Capacity (Thermal Capacity, C′)."
+        ]
+      }
+    ]
+  }
 }

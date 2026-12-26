@@ -301,6 +301,390 @@
       "caption": "L'Hôpital's rule application",
       "imageUrl": null,
       "searchQuery": "L Hopital rule 0/0 infinity form graph diagram"
+    },
+    {
+      "title": "Continuity of a Function (Intuitive) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a Function (Intuitive)  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Continuity of a Function (Intuitive)",
+        "1. Topic Introduction — Continuity You Can See",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of a Function (Intuitive) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a Function (Intuitive) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Pen test: continuous where the graph draws without lifting. Three-part test: f(a) exists, lim exists, f(a) = lim - each failure independently named. Continuous families: polynomials (all R), rationals (denominator != 0), roots (domain), sin/cos (all R); sums, products, quotients, compositions of continuous functions are continuous (closure theorems). Composition theorem: g continuous at a and f at g(a) => f o g continuous at a. Continuity on [a, b]: interior two-sided + endpoint one-sided - the EVT/IVT hypothesis. Squeeze can certify continuity where closure fails (x^2 sin(1/x) at 0). Continuous does not imply differentiable (|x| at 0).",
+        "continuity at a: f(a) = lim_{x→a} f(x), both existing",
+        "closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Continuity of a Function (Intuitive)\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressions without fresh tests.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressions without fresh tests."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Pen test: continuous where the graph draws without lifting. Three-part test: f(a) exists, lim exists, f(a) = lim - each failure independently named. Continuous families: polynomials (all R), rationals (denominator != 0), roots (domain), sin/cos (all R); sums, products, quotients, compositions of continuous functions are continuous (closure theorems). Composition theorem: g continuous at a and f at g(a) => f o g continuous at a. Continuity on [a, b]: interior two-sided + endpoint one-sided - the EVT/IVT hypothesis. Squeeze can certify continuity where closure fails (x^2 sin(1/x) at 0). Continuous does not imply differentiable (|x| at 0). · Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressions without fresh tests."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "continuity at a: f(a) = lim_{x→a} f(x), both existing · closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous · rational p/q continuous on {q ≠ 0}; |x|, sin, cos, eˣ continuous on ℝ"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Continuity You Can See → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The damped wiggler - x^2 sin(1/x) fails every closure route at 0 yet is continuous there: the x^2 factor squeezes the wild oscillation to 0. · Show f(x) = x² sin(1/x) (x≠0), f(0) = 0 is continuous at 0. · Locate and classify the discontinuity of (x² − 1)/(x + 1)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote which part of the three-part test fails - naming the failing condition is the analysis the marker wants. · Test the three parts in order. Build continuity by closure theorems. Rational functions: continuous off the denominator zeros. Endpoints: one-sided test."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressio…",
+      "Study 1. Topic Introduction — Continuity You Can See",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Continuity You Can See",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "c…",
+        "ra…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Lo…",
+        "Pro…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "T…"
+      ]
+    },
+    "summary": "**Intuitive continuity** is the pen test — drawable without lifting — and its formal face is the **three-part theorem**: f(a) exists, lim_{x→a} f(x) exists, and they are **equal**. Each part can fail alone, and the failure names the discontinuity (removable hole, jump, infinite). **Closure theorems** make continuity cheap: polynomials, rationals (off denominator zeros), roots, sin, cos are continuous, and sums, products, quotients and **compositions** inherit it — f∘g continuous by neighbourhood-nesting ε–δ chaining. Where closure fails, the **squeeze** can still certify continuity: x² sin(1/x) with f(0) = 0 is continuous at 0 because x² damps the oscillation to 0. **Continuity on [a, b]** adds one-sided endpoint tests — the hypothesis the Extreme Value and Intermediate Value theorems will demand. And continuity ≠ differentiability: |x| bends without breaking. Three boxes, closure shortcuts, squeeze rescues — the whole continuity toolkit."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (2m): Show that f(x) = x² sin(1/x) for x ≠ 0, with f(0) = 0, is continuous at x = 0.** — **The obstacle:** sin(1/x) has no limit at 0 (oscillation), so no closure theorem applies — continuity must be earned directly. **Squeeze argument:** −1 ≤ sin(1/x) ≤ 1 for every x ≠ 0, so multiplying by the non-negative x²: **−x² ≤ x² sin(1/x) ≤ x²**. Both bounds → 0 as x → 0, so by the **squeeze theorem** lim_{x→0} x² sin(1/x) = 0. **Three-part test:** (1) f(0) = 0 exists ✓; (2) the limit exists and equals 0 ✓; (3) f(0) = 0 = limit ✓ ⟹ **f is continuous at 0**. The moral: damping factors can tame oscillation — continuity by squeeze where composition fails.",
+      "**NEB-style (2m): Determine where f(x) = (x² − 1)/(x + 1) is continuous and classify the discontinuity.** — **Closure route:** f is a rational function, continuous wherever its denominator is non-zero: **continuous on ℝ \\ {−1}**. **At x = −1:** condition 1 of the three-part test fails — f(−1) is undefined (0/0). **Limit check:** factoring, (x² − 1)/(x + 1) = x − 1 for x ≠ −1, so lim_{x→−1} f(x) = −2 — the limit **exists**. **Classification:** missing value with existing limit ⟹ **removable discontinuity**: a hole at the point (−1, −2); defining f(−1) = −2 would make f continuous on all of ℝ. The factor-and-cancel pattern is the signature of every removable rational break.",
+      "**NEB-style (2m): Prove that if g is continuous at a and f is continuous at g(a), then f∘g is continuous at a.** — **Proof (ε–δ chaining).** Let ε > 0 be given. Since f is continuous at g(a), there is δ₁ > 0 such that |u − g(a)| < δ₁ ⟹ |f(u) − f(g(a))| < ε. Since g is continuous at a, there is δ > 0 such that |x − a| < δ ⟹ |g(x) − g(a)| < δ₁. **Chain the implications:** for |x − a| < δ, set u = g(x); then |u − g(a)| < δ₁, so |f(g(x)) − f(g(a))| < ε. This is precisely the ε–δ statement that f∘g is continuous at a. ∎ **Reading:** the neighbourhoods **nest** — f's tolerance δ₁ becomes g's target — which is the entire mechanism; the theorem is why sin(x²), e^{sin x} and √(1 + x²) inherit continuity for free.",
+      "**NEB-style (6m): Use the Intermediate Value Theorem to show that x³ + x − 3 = 0 has a root between 1 and 2, and explain what continuity contributes.** — **Setup:** let f(x) = x³ + x − 3, continuous everywhere (polynomial). **Evaluate the endpoints:** f(1) = 1 + 1 − 3 = **−1** (negative); f(2) = 8 + 2 − 3 = **7** (positive). **Apply the IVT:** f is continuous on [1, 2] and 0 lies between f(1) = −1 and f(2) = 7 ⟹ there exists c ∈ (1, 2) with **f(c) = 0** — a root exists in (1, 2). **What continuity contributes:** the IVT is *false* without it — a discontinuous function can step over 0 between its endpoint values (e.g. a function that is −1 just below 1.5 and +7 just above, never 0). Continuity is the hypothesis that the graph, in travelling from −1 to 7, must pass through every intermediate height. **Deep point:** the IVT certifies *existence*, not location or uniqueness — pinning c tighter needs more endpoint bisections or monotonicity, but the guarantee itself cost only two evaluations and one continuity check.",
+      "**NEB-style (5m): The function f(x) = (x² − 4)/(x − 2) for x ≠ 2, f(2) = 3. Is f continuous on [0, 4]? Justify with the three-part test at the suspect point.** — **Where continuity can fail:** f is a rational function — continuous at every point of its domain — so the only suspect is the excluded point x = 2. **Part 1:** f(2) = 3 exists ✓. **Part 2:** lim_{x→2} f(x) — factoring gives x + 2 for x ≠ 2 ⟹ limit = **4** ✓. **Part 3:** f(2) = 3 ≠ 4 ✗ — the test fails. **Verdict:** f is continuous on [0, 4] **except at x = 2**; the discontinuity is **removable** (redefine f(2) = 4). **Deep point:** the triage is domain-first — rational functions are continuous wherever defined, so all scrutiny concentrates on the excluded point; the three-part test then localises the failure to the value (Part 3), which is what makes the break repairable."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Continuity of a Function (Intuitive)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Continuity of a Function (Intuitive) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Pen test: continuous where the graph draws without lifting. Three-part test: f(a) exists, lim exists, f(a) = lim - each failure independently named. Continuous families: polynomials (all R), rationals (denominator != 0),…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "continuity at a: f(a) = lim_{x→a} f(x), both existing",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "rational p/q continuous on {q ≠ 0}; |x|, sin, cos, eˣ continuous on ℝ",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressions without fresh tests.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ A continuous function can be drawn without lifting the pen, so polynomials are the only continuous functions. ✅ Many non-polynomial functions (sin, eˣ, √x on…",
+          "the pen test is intuition, not a proof."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "continuity at a: f(a) = lim_{x→a} f(x), both existing",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "rational p/q continuous on {q ≠ 0}; |x|, sin, cos, eˣ continuous on ℝ",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Test the three parts in order. Build continuity by closure theorems. Rational functions: continuous off the denominator zeros. Endpoints: one-sided test.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A continuous function's graph:",
+          "C",
+          "Unbroken curve."
+        ],
+        [
+          "Q2",
+          "If f and g are continuous, f∘g is:",
+          "B",
+          "Composition preserves continuity."
+        ],
+        [
+          "Q3",
+          "tan x is discontinuous at:",
+          "B",
+          "cos x = 0 — vertical asymptotes."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Continuity of a Function (Intuitive) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a Function (Intuitive)  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Continuity of a Function (Intuitive)",
+        "1. Topic Introduction — Continuity You Can See",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuity of a Function (Intuitive) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuity of a Function (Intuitive) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Pen test: continuous where the graph draws without lifting. Three-part test: f(a) exists, lim exists, f(a) = lim - each failure independently named. Continuous families: polynomials (all R), rationals (denominator != 0), roots (domain), sin/cos (all R); sums, products, quotients, compositions of continuous functions are continuous (closure theorems). Composition theorem: g continuous at a and f at g(a) => f o g continuous at a. Continuity on [a, b]: interior two-sided + endpoint one-sided - the EVT/IVT hypothesis. Squeeze can certify continuity where closure fails (x^2 sin(1/x) at 0). Continuous does not imply differentiable (|x| at 0).",
+        "continuity at a: f(a) = lim_{x→a} f(x), both existing",
+        "closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Continuity of a Function (Intuitive)",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "**Intuitive continuity** is the pen test — drawable without lifting — and its formal face is the **three-part theorem**: f(a) exists, lim_{x→a} f(x) exists, and they are **equal**. Each part can fail alone, and the failure names the discontinuity (removable hole, jump, infinite). **Closure theorems** make continuity cheap: polynomials, rationals (off denominator zeros), roots, sin, cos are continuous, and sums, products, quotients and **compositions** inherit it — f∘g continuous by neighbourhood-nesting ε–δ chaining. Where closure fails, the **squeeze** can still certify continuity: x² sin(1/x) with f(0) = 0 is continuous at 0 because x² damps the oscillation to 0. **Continuity on [a, b]** adds one-sided endpoint tests — the hypothesis the Extreme Value and Intermediate Value theorems will demand. And continuity ≠ differentiability: |x| bends without breaking. Three boxes, closure shortcuts, squeeze rescues — the whole continuity toolkit.",
+          "Continuity is a stability contract - small input changes, small output changes - and the closure theorems let you build continuous expressions without fresh tests.",
+          "Pen test: continuous where the graph draws without lifting. Three-part test: f(a) exists, lim exists, f(a) = lim - each failure independently named. Continuous families: polynomials (all R), rationals (denominator != 0), roots (domain), sin/cos (all R); sums, products, quotients, compositions of continuous functions are continuous (closure theorems). Composition theorem: g continuous at a and f at g(a) => f o g continuous at a. Continuity on [a, b]: interior two-sided + endpoint one-sided - the EVT/IVT hypothesis. Squeeze can certify continuity where closure fails (x^2 sin(1/x) at 0). Continuous does not imply differentiable (|x| at 0)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Continuity You Can See",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"f is continuous at a iff f(a) = lim_{x->a} f(x) with both existing; compositions and sums/products/quotients of continuous functions are continuous.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "continuity at a: f(a) = lim_{x→a} f(x), both existing",
+          "closure: f, g continuous ⟹ f ± g, f·g, f/g (g ≠ 0), f∘g continuous",
+          "rational p/q continuous on {q ≠ 0}; |x|, sin, cos, eˣ continuous on ℝ"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The damped wiggler*** - x^2 sin(1/x) fails every closure route at 0 yet is continuous there: the x^2 factor squeezes the wild oscillation to 0."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ A continuous function can be drawn without lifting the pen, so polynomials are the only continuous functions. ✅ Many non-polynomial functions (sin, eˣ, √x on [0,∞)) are continuous too — the pen test is intuition, not a proof."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Test the three parts in order. Build continuity by closure theorems. Rational functions: continuous off the denominator zeros. Endpoints: one-sided test.",
+          "Quote which part of the three-part test fails - naming the failing condition is the analysis the marker wants."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (2m): Show that f(x) = x² sin(1/x) for x ≠ 0, with f(0) = 0, is continuous at x = 0.** — **The obstacle:** sin(1/x) has no limit at 0 (oscillation), so no closure theorem applies — continuity must be earned directly. **Squeeze argument:** −1 ≤ sin(1/x) ≤ 1 for every x ≠ 0, so multiplying by the non-negative x²: **−x² ≤ x² sin(1/x) ≤ x²**. Both bounds → 0 as x → 0, so by the **squeeze theorem** lim_{x→0} x² sin(1/x) = 0. **Three-part test:** (1) f(0) = 0 exists ✓; (2) the limit exists and equals 0 ✓; (3) f(0) = 0 = limit ✓ ⟹ **f is continuous at 0**. The moral: damping factors can tame oscillation — continuity by squeeze where composition fails.",
+          "**NEB-style (2m): Determine where f(x) = (x² − 1)/(x + 1) is continuous and classify the discontinuity.** — **Closure route:** f is a rational function, continuous wherever its denominator is non-zero: **continuous on ℝ \\ {−1}**. **At x = −1:** condition 1 of the three-part test fails — f(−1) is undefined (0/0). **Limit check:** factoring, (x² − 1)/(x + 1) = x − 1 for x ≠ −1, so lim_{x→−1} f(x) = −2 — the limit **exists**. **Classification:** missing value with existing limit ⟹ **removable discontinuity**: a hole at the point (−1, −2); defining f(−1) = −2 would make f continuous on all of ℝ. The factor-and-cancel pattern is the signature of every removable rational break."
+        ]
+      }
+    ]
+  }
 }

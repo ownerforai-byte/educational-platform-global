@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "nepali",
   "unitId": "lekhan-ra-rachana",
@@ -58,7 +58,9 @@
     "## अनुप्रयोग र अभ्यास प्रक्रिया\nभाषणको योजनामा सम्बोधन, परिचय, मुख्य दाबी, तीन कारण, दुई उदाहरण र अपिल लेख्नुहोस्। रिपोर्टको योजनामा शीर्षक, मिति-स्थान, घटना, सहभागी, फलत्फल र निष्कर्ष राख्नुहोस्। दुवै तयार गरेर ‘बोल्ने’ र ‘लेख्ने’ भाषाको फरक जाँच्नुहोस्।",
     "## लेखनको योजना\n- **उद्देश्य:** भाषणमार्फत विचार प्रस्तुत गर्नु वा रिपोर्टमार्फत घटनाको तथ्यपूर्ण विवरण दिनु।\n- **पाठक:** भाषणको श्रोता वा रिपोर्ट पढ्ने व्यक्ति।\n- **ढाँचा:** भाषणमा सम्बोधन-मुख्य विचार-अपिल; रिपोर्टमा शीर्षक-मिति-घटना-फलत्फल-निष्कर्ष।\n- **प्रक्रिया:** उद्देश्य छान्नु, विषयका तथ्य टिप्नु, क्रम बनाउनु, भाषण वा प्रतिवेदन लेख्नु र जाँच्नु।\n\n**नमुना:** भाषण: ‘सम्मानित अतिथिहरू र साथीहरू, जलस्रोत संरक्षण आजको आवश्यकता हो। नल जाने पानी र बिजुली बचाउनुहोस्।’ रिपोर्ट: ‘शुक्रबार विद्यालयमा स्वच्छता कार्यक्रम भयो। विद्यार्थी र शिक्षकले सहभागिता निकाले।’"
   ],
-  "summary": [],
+  "summary": [
+    "वक्तृता र रिपोर्ताजमूलक रचना\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nवक्तृता र रिपोर्ताजमूलक रचना को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना।"
+  ],
   "specificConditions": [],
   "importantStatements": [
     "वक्तृता-लेखनमा अभिवादन, हुक, स्पष्ट बुँदा-क्रम र स्मरणीय अन्त्य आवश्यक हुन्छ।",
@@ -291,9 +293,378 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Nepali (लेखन र रचना), \"वक्तृता र रिपोर्ताजमूलक रचना\" is a reading & comprehension topic. It builds on: संवाद लेखन; दैनिकी लेखन. It completes the unit's conceptual chain. NEB asks it through Q8–Q12 (साहित्य / पठनबोध).",
+    "coreConcept": "वक्तृता कानका लागि: छोटा वाक्य, दोहोर्‍याइँ, प्रत्यक्ष सम्बोधन ('साथीहरू') — सुन्दालै बुझिने गरी लेख्ने।",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall संवाद लेखन and दैनिकी लेखन before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "वक्तृता कानका लागि: छोटा वाक्य, दोहोर्‍याइँ, प्रत्यक्ष सम्बोधन ('साथीहरू') — सुन्दालै बुझिने गरी लेख्ने।"
+      },
+      {
+        "stage": "Key principles",
+        "content": "वक्तृता = सुनाउने; रिपोर्ताज = देखेको कुरा लेख्ने — उद्देश्य फरक। · वक्तृताको अन्त्य आह्वानमा, रिपोर्ताजको निष्कर्षमा। · भाषणको ढाँचा — ‘सम्मानित अतिथिहरू, शिक्षकहरू र साथीहरू’ भाषणको उपयुक्त सम्बोधन हो। · रिपोर्टको ढाँचा — ‘सफलताको कथा’ रिपोर्टमा पहिलै मुख्य सफलता देखाइन्छ।"
+      },
+      {
+        "stage": "Structure & form",
+        "content": "नमुना — वक्तृता-ढाँचा: अभिवादन → हुक (प्रश्न/उद्धरण) → ३ बुँदा ('पहिलो... दोस्रो... अन्त्यमा...') → स्मरणीय अन्त्य ('धन्यवाद')। · नमुना — रिपोर्ताज-ढाँचा: शीर्षक → देख → स्थल/मिति/स्रोत → मुख्य समाचार-क्रम → प्रतिक्रिया-उद्धरण → निष्कर्ष।"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "वक्तृता र रिपोर्ताजमूलक रचना → २. सारांश → ३. प्रारूप तथा नमुना → ४. चित्र"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Textual / writing application",
+        "content": "उदाहरण: 'जलस्रोत र ऊर्जा' (पाठ १२) — वक्तृता-शैलीको पाठ; अभिवादन, हुक, बुँदा-क्रमको नमुना। · उदाहरण: 'सफलताको कथा' (पाठ ९) — रिपोर्ताजमूलक रचना; स्थल-अवलोकन, स्रोत-उद्धरण, वस्तुनिष्ठ स्वर। · एक घटनाको रिपोर्ताज लेख्दा इन्द्रिय-वर्णन प्रयोग गर्नुहोस्।"
+      },
+      {
+        "stage": "Exam link",
+        "content": "रिपोर्ताजमा स्थान-मिति-अवलोकनको तथ्य नभए रिपोर्ताज नै हुँदैन — तीनै तत्त्व देखाउनुहोस्। · प्रश्नको पहिलो शब्द हेर्नुहोस्। वक्तृता भने सम्बोधन लेख्नुहोस्। रिपोर्ताज भने नाम लेख्नुहोस्। · वक्तृताको अपील दुई वटा भन्दा बढी नराख्नुहोस्।"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: दैनिकी लेखन",
+      "Read the core definition: वक्तृता कानका लागि: छोटा वाक्य, दोहोर्‍याइँ, प्रत्यक्ष सम्बोधन ('साथीहरू') — सुन्दालै बुझिने गरी लेख्ने।",
+      "Study वक्तृता र रिपोर्ताजमूलक रचना",
+      "Study २. सारांश",
+      "Study ३. प्रारूप तथा नमुना",
+      "Master structure and usage",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Q8–Q12 (साहित्य / पठनबोध) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "व…",
+        "रि…"
+      ],
+      "mechanism": [
+        "वक्तृता र रिपोर्ताजमूलक रचना",
+        "२. सारांश",
+        "३. प्रारूप तथा नमुना",
+        "४. चित्र"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "न…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "उ…",
+        "एक…",
+        "कक्…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "‘…",
+        "वक…",
+        "भाष…"
+      ],
+      "examFocus": [
+        "…",
+        "प…",
+        "वक…",
+        "रिप…"
+      ]
+    },
+    "summary": "वक्तृता र रिपोर्ताजमूलक रचना\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nवक्तृता र रिपोर्ताजमूलक रचना को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना।"
+  },
+  "classification": {
+    "domain": "nepali",
+    "category": "Reading & comprehension",
+    "bloomLevel": "Understand",
+    "difficulty": "Foundation",
+    "nebContentArea": "लेखन र रचना",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 17,
+    "nebQuestionNumbers": "Q8–Q12 (साहित्य / पठनबोध)",
+    "askingPattern": "पाठ-बोध र साहित्यिक विश्लेषण"
+  },
+  "conceptualOrder": {
+    "subject": "nepali",
+    "unitId": "lekhan-ra-rachana",
+    "syllabusIndex": 17,
+    "conceptualStage": "term",
+    "prerequisites": [
+      "चिठी लेखन — औपचारिक र अनौपचारिक",
+      "संवाद लेखन",
+      "दैनिकी लेखन"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "term",
+      "rule",
+      "examples",
+      "usage",
+      "exceptions",
+      "practice",
+      "exam-answer"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "‘वक्तृता’ को सरल अर्थ के हो?",
+      "‘रिपोर्ट’ शब्दलाई एउटा वाक्यमा प्रयोग गर्नुहोस्।",
+      "वक्तृता र रिपोर्ताजमूलक रचना को मुख्य विषय आफ्नै शब्दमा लेख्नुहोस्।",
+      "भाषणको ढाँचा भन्ने विषय के हो?",
+      "वक्तृता र रिपोर्ताजमूलक रचना विषयमा उद्देश्य, पाठक र ढाँचा तय गरी एउटा पूरा नमुना लेख्नुहोस्।"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"वक्तृता र रिपोर्ताजमूलक रचना\" without looking?",
+      "Can I state the structure and purpose?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Q8–Q12 (साहित्य / पठनबोध) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "वक्तृता र रिपोर्ताजमूलक रचना — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "वक्तृता = सुनाउने; रिपोर्ताज = देखेको कुरा लेख्ने — उद्देश्य फरक।",
+          "text/usage"
+        ],
+        [
+          "Key point 2",
+          "वक्तृताको अन्त्य आह्वानमा, रिपोर्ताजको निष्कर्षमा।",
+          "text/usage"
+        ],
+        [
+          "Key point 3",
+          "भाषणको ढाँचा — ‘सम्मानित अतिथिहरू, शिक्षकहरू र साथीहरू’ भाषणको उपयुक्त सम्बोधन हो।",
+          "text/usage"
+        ],
+        [
+          "Key point 4",
+          "रिपोर्टको ढाँचा — ‘सफलताको कथा’ रिपोर्टमा पहिलै मुख्य सफलता देखाइन्छ।",
+          "text/usage"
+        ],
+        [
+          "Core relation",
+          "नमुना — वक्तृता-ढाँचा: अभिवादन → हुक (प्रश्न/उद्धरण) → ३ बुँदा ('पहिलो... दोस्रो... अन्त्यमा...') → स्मरणीय अन्त्य ('धन्यवाद')।",
+          "form"
+        ],
+        [
+          "Core relation",
+          "नमुना — रिपोर्ताज-ढाँचा: शीर्षक → देख → स्थल/मिति/स्रोत → मुख्य समाचार-क्रम → प्रतिक्रिया-उद्धरण → निष्कर्ष।",
+          "form"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ रिपोर्ताज र प्रतिवेदन एउटै हुन्। ✅ रिपोर्ताज अनुभूति-सहितको साहित्यिक वर्णन; प्रतिवेदन तथ्य-तालिका-प्रधान प्रशासनिक लेख।"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "नमुना — वक्तृता-ढाँचा: अभिवादन → हुक (प्रश्न/उद्धरण) → ३ बुँदा ('पहिलो... दोस्रो... अन्त्यमा...') → स्मरणीय अन्त्य ('धन्यवाद')।",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "नमुना — रिपोर्ताज-ढाँचा: शीर्षक → देख → स्थल/मिति/स्रोत → मुख्य समाचार-क्रम → प्रतिक्रिया-उद्धरण → निष्कर्ष।",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "प्रश्नको पहिलो शब्द हेर्नुहोस्। वक्तृता भने सम्बोधन लेख्नुहोस्। रिपोर्ताज भने नाम लेख्नुहोस्।",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "वक्तृताको अपील दुई वटा भन्दा बढी नराख्नुहोस्।",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "रिपोर्ताजमा एउटा उद्धरण राख्नुहोस्।",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "भाषणको सुरुवातमा के हुन्छ?",
+          "A",
+          "सम्बोधन र स्वागतले श्रोतासँग सम्बन्ध बनाउँछ।"
+        ],
+        [
+          "Q2",
+          "रिपोर्टमा प्रमुख के हुन्छ?",
+          "A",
+          "तथ्य र क्रमले प्रतिवेदनलाई भरपर्दो बनाउँछ।"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual progression map",
+      "type": "schematic-map",
+      "xAxis": "Learning stage (context → form → analysis → answer)",
+      "yAxis": "Depth of comprehension",
+      "relation": "Each stage builds the answer expected in the NEB paper",
+      "shapeDescription": "Ascending stepped path from literal understanding to evaluation",
+      "examUse": "Plan a complete 5-mark or 10-mark written response",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "वक्तृता र रिपोर्ताजमूलक रचना — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → structure/usage → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "वक्तृता र रिपोर्ताजमूलक रचना लेखन र रचना diagram",
+      "schematic": true,
+      "nodes": [
+        "दैनिकी लेखन",
+        "वक्तृता र रिपोर्ताजमूलक रचना",
+        "वक्तृता र रिपोर्ताजमूलक रचना",
+        "२. सारांश",
+        "३. प्रारूप तथा नमुना",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "वक्तृता र रिपोर्ताजमूलक रचना — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "वक्तृता र रिपोर्ताजमूलक रचना labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "वक्तृता = सुनाउने; रिपोर्ताज = देखेको कुरा लेख्ने — उद्देश्य फरक।",
+        "वक्तृताको अन्त्य आह्वानमा, रिपोर्ताजको निष्कर्षमा।",
+        "भाषणको ढाँचा — ‘सम्मानित अतिथिहरू, शिक्षकहरू र साथीहरू’ भाषणको उपयुक्त सम्बोधन हो।",
+        "नमुना — वक्तृता-ढाँचा: अभिवादन → हुक (प्रश्न/उद्धरण) → ३ बुँदा ('पहिलो... दोस्रो... अन्त्यमा...') → स्मरणीय अन्त्य ('धन्यवाद')।",
+        "नमुना — रिपोर्ताज-ढाँचा: शीर्षक → देख → स्थल/मिति/स्रोत → मुख्य समाचार-क्रम → प्रतिक्रिया-उद्धरण → निष्कर्ष।"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "वक्तृता र रिपोर्ताजमूलक रचना",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "वक्तृता र रिपोर्ताजमूलक रचना\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nवक्तृता र रिपोर्ताजमूलक रचना को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना।",
+          "वक्तृता कानका लागि: छोटा वाक्य, दोहोर्‍याइँ, प्रत्यक्ष सम्बोधन ('साथीहरू') — सुन्दालै बुझिने गरी लेख्ने।",
+          "रिपोर्ताजको वस्तुनिष्ठता: अनुभूति भए पनि तथ्य प्रधान — स्रोत-उद्धरण ('स्थानीयवासीले भने...') अनिवार्य।",
+          "देख-शैली: रिपोर्ताजमा स्थलको दृश्य-चित्रण समाचारलाई साहित्यिक बनाउँछ — 'पानीको धारो तालाबभित्र पसेको थियो।'",
+          "वक्तृता = सुनाउने; रिपोर्ताज = देखेको कुरा लेख्ने — उद्देश्य फरक।",
+          "वक्तृताको अन्त्य आह्वानमा, रिपोर्ताजको निष्कर्षमा।"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "वक्तृता र रिपोर्ताजमूलक रचना",
+          "२. सारांश",
+          "३. प्रारूप तथा नमुना",
+          "४. चित्र",
+          "वक्तृता-लेखनमा अभिवादन, हुक, स्पष्ट बुँदा-क्रम र स्मरणीय अन्त्य आवश्यक हुन्छ।",
+          "रिपोर्ताजमा स्थलगत अवलोकन, स्रोत-उद्धरण र वस्तुनिष्ठ स्वर कायम राख्नुपर्छ।"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "नमुना — वक्तृता-ढाँचा: अभिवादन → हुक (प्रश्न/उद्धरण) → ३ बुँदा ('पहिलो... दोस्रो... अन्त्यमा...') → स्मरणीय अन्त्य ('धन्यवाद')।",
+          "नमुना — रिपोर्ताज-ढाँचा: शीर्षक → देख → स्थल/मिति/स्रोत → मुख्य समाचार-क्रम → प्रतिक्रिया-उद्धरण → निष्कर्ष।"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "उदाहरण: 'जलस्रोत र ऊर्जा' (पाठ १२) — वक्तृता-शैलीको पाठ; अभिवादन, हुक, बुँदा-क्रमको नमुना।",
+          "उदाहरण: 'सफलताको कथा' (पाठ ९) — रिपोर्ताजमूलक रचना; स्थल-अवलोकन, स्रोत-उद्धरण, वस्तुनिष्ठ स्वर।"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ रिपोर्ताज र प्रतिवेदन एउटै हुन्। ✅ रिपोर्ताज अनुभूति-सहितको साहित्यिक वर्णन; प्रतिवेदन तथ्य-तालिका-प्रधान प्रशासनिक लेख।"
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "प्रश्नको पहिलो शब्द हेर्नुहोस्। वक्तृता भने सम्बोधन लेख्नुहोस्। रिपोर्ताज भने नाम लेख्नुहोस्।",
+          "वक्तृताको अपील दुई वटा भन्दा बढी नराख्नुहोस्।",
+          "रिपोर्ताजमा एउटा उद्धरण राख्नुहोस्।",
+          "रिपोर्ताजमा स्थान-मिति-अवलोकनको तथ्य नभए रिपोर्ताज नै हुँदैन — तीनै तत्त्व देखाउनुहोस्।"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Q8–Q12 (साहित्य / पठनबोध)",
+          "‘वक्तृता’ को सरल अर्थ के हो?",
+          "‘रिपोर्ट’ शब्दलाई एउटा वाक्यमा प्रयोग गर्नुहोस्।"
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: भाषणको सुरुवातमा के हुन्छ?",
-    "saq": "5-mark SAQ: # वक्तृता र रिपोर्ताजमूलक रचना\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\n**वक्तृता र रिपोर्ताजमूलक रचना** को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना। Use नमुना — वक्तृता-ढाँचा: अभिवादन → हुक (प्रश्न/उद्धरण) → ३ बुँदा ('पहिलो... दोस्रो... अन्त्यमा...') → स्मरणीय अन्त्य ('धन्यवाद')।. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: वक्तृता र रिपोर्ताजमूलक रचना\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nवक्तृता र रिपोर्ताजमूलक रचना को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना। Use नमुना — वक्तृता-ढाँचा: अभिवादन → हुक (प्रश्न/उद्धरण) → ३ बुँदा ('पहिलो... दोस्रो... अन्त्यमा...') → स्मरणीय अन्त्य ('धन्यवाद')।. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"वक्तृता र रिपोर्ताजमूलक रचना\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -308,6 +679,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/nepali/lekhan-ra-rachana/05-वक्तृता-र-रिपोर्ताजमूलक-रचना.json"
     ]

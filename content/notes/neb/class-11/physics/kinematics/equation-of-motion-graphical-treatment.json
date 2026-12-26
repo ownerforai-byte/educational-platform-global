@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "kinematics",
@@ -661,6 +661,631 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Kinematics), \"Equation of motion (graphical treatment)\" is a quantitative concept topic. It builds on: Instantaneous velocity and acceleration; Relative velocity. It prepares the learner for: Motion of a freely falling body; Projectile motion and its applications. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Concept 1: Graphical derivation — slope gives $v = u + at$; area gives $s = ut + \\tfrac{1}{2}at^2$.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Instantaneous velocity and acceleration and Relative velocity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Concept 1: Graphical derivation — slope gives $v = u + at$; area gives $s = ut + \\tfrac{1}{2}at^2$."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Slope of $v$–$t$ = acceleration; area under $v$–$t$ = displacement. · The three equations hold ONLY for constant acceleration. · $v^2 = u^2 + 2as$ is the equation of choice when time is unknown. · $s = \\left(\\frac{u+v}{2}\\right)t$ is the graphical 'average velocity × time' form."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$v = u + at$  (slope of $v$–$t$ line) · $s = ut + \\tfrac{1}{2}at^2$  (rectangle + triangle area) · $s = \\left(\\frac{u+v}{2}\\right)t$  (trapezoid mean-height form) · $v^2 = u^2 + 2as$  (time eliminated)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Equation of motion (graphical treatment) → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Constant Acceleration Requirement: The three equations $v = u + at$, $s = ut + \\frac{1}{2}at^2$, $v^2 = u^2 + 2as$ are valid only when acceleration is constant. If $a$ varies with time, position, or velocity, these algebraic equations fail — one must use the graphical area method or calculus ($v = \\int a dt$, $s = \\int v dt$). · Graphical Derivation Logic: The $v$-$t$ graph for constant $a$ is a straight line. Slope = $a$ gives $v = u + at$. Area (trapezoid) = $s = \\frac{u+v}{2}t = ut + \\frac{1}{2}at^2$. Eliminating $t$ gives $v^2 = u^2 + 2as$. These derivations are NEB favorites. · Sign Convention Consistency: Choose one positive direction (e.g., up = +) and keep it. For free fall, $a = -g$ if up is +. For braking, $a$ is opposite to $v$. The equations work with signed quantities; plug in signs consistently."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example 1 (slope): a cyclist's $v$–$t$ line rises from 2 m/s to 10 m/s in 4 s → $a = \\frac{10-2}{4} = 2$ m/s², read straight off the graph. · Example 2 (area): the same cyclist covers $s = \\frac{2+10}{2} \\times 4 = 24$ m — the trapezoid area, no equation needed. · Example 3 (third equation): a car at 25 m/s needs to stop within 50 m. Required deceleration: $0 = 25^2 + 2a(50) \\Rightarrow a = -6.25$ m/s² — time never enters, which is why this equation fits."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: The graphical derivation of $v = u + at$ and $s = ut + \\tfrac{1}{2}at^2$ is a repeating NEB theory question — practise the labelled figure. · Exam Tip 2: In numericals, write the chosen equation first, then substitute — method marks live in the equation selection. · Exam Tip 3: Convert all units to SI (km/h ÷ 3.6) before any substitution, and state the sign convention used."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relative velocity",
+      "Read the core definition: Concept 1: Graphical derivation — slope gives $v = u + at$; area gives $s = ut + \\tfrac{1}{2}at^2$.",
+      "Study Equation of motion (graphical treatment)",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Equation of motion (graphical treatment)",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$s…",
+        "$v^…",
+        "$s_n…",
+        "**Con…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "All three equations of motion follow from the straight-line $v$–$t$ graph of uniform acceleration: the slope gives $v = u + at$; the area (rectangle + triangle, or the trapezoid mean-height $\\frac{u+v}{2}t$) gives $s = ut + \\tfrac{1}{2}at^2$; eliminating $t$ yields $v^2 = u^2 + 2as$. The $a$–$t$ graph (area = change in velocity) and the $x$–$t$ parabola complete the graphical picture. These derivations are standard NEB questions, and the equations themselves — with careful sign conventions — solve braking, free-fall and multi-stage motion numericals."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Kinematics",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 46,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 46,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Instantaneous velocity and acceleration",
+      "Relative velocity"
+    ],
+    "leadsTo": [
+      "Motion of a freely falling body",
+      "Projectile motion and its applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Derive the three equations of motion using a velocity–time graph (label the initial velocity, final velocity, time and area regions).",
+      "Q2. Show that the area under the $v$–$t$ graph equals $ut + \\tfrac{1}{2}at^2$ for uniformly accelerated motion.",
+      "Q3. A bus moving at 60 km/h decelerates uniformly at 2 m/s². Find the time and distance to stop.",
+      "Q4. Derive the distance covered in the $n$-th second, $s_n = u + \\tfrac{a}{2}(2n-1)$, using two areas.",
+      "Q5. State the condition of validity of the equations of motion and what replaces them when the condition fails."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Equation of motion (graphical treatment)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Equation of motion (graphical treatment) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Slope of $v$–$t$ = acceleration; area under $v$–$t$ = displacement.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The three equations hold ONLY for constant acceleration.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "$v^2 = u^2 + 2as$ is the equation of choice when time is unknown.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "$s = \\left(\\frac{u+v}{2}\\right)t$ is the graphical 'average velocity × time' form.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$v = u + at$  (slope of $v$–$t$ line)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$s = ut + \\tfrac{1}{2}at^2$  (rectangle + triangle area)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'The area under the $v$–$t$ graph gives acceleration.' ✅ Area gives DISPLACEMENT; the SLOPE gives acceleration. Swap-proof",
+          "slope of $v$–$t$ = $a$ (m/s²), area of $v$–$t$ = $s$ (m)."
+        ],
+        [
+          "Common error",
+          "❌ Using $s = ut + \\tfrac{1}{2}at^2$ for the distance in the $n$-th second directly with $t = n$. ✅ That gives the total distance in $n$ seconds. The $n$-th SECOND distance is $s_n = u + \\tfrac{a}{2}(2n-1)$, i.e. $s(n) - s(n-1)$."
+        ],
+        [
+          "❌ Applying $v^2 = u^2 + 2as$ with sign errors during braking. ✅ Take one positive direction and keep it",
+          "braking at 20 m/s with $a = -5$ m/s² gives $0 = 400 + 2(-5)s \\Rightarrow s = 40$ m — the minus sign is essential."
+        ],
+        [
+          "Common error",
+          "❌ 'The equations work if acceleration changes gradually.' ✅ All three equations REQUIRE constant acceleration; if $a$ varies, use graphs/areas or calculus."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$v = u + at$  (slope of $v$–$t$ line)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$s = ut + \\tfrac{1}{2}at^2$  (rectangle + triangle area)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$s = \\left(\\frac{u+v}{2}\\right)t$  (trapezoid mean-height form)",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Constant Acceleration Requirement: The three equations $v = u + at$, $s = ut + \\frac{1}{2}at^2$, $v^2 = u^2 + 2as$ are valid only when acceleration is constant. If $a$ varies with time, position, or velocity, these algeb…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Graphical Derivation Logic: The $v$-$t$ graph for constant $a$ is a straight line. Slope = $a$ gives $v = u + at$. Area (trapezoid) = $s = \\frac{u+v}{2}t = ut + \\frac{1}{2}at^2$. Eliminating $t$ gives $v^2 = u^2 + 2as$.…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Sign Convention Consistency: Choose one positive direction (e.g., up = +) and keep it. For free fall, $a = -g$ if up is +. For braking, $a$ is opposite to $v$. The equations work with signed quantities; plug in signs con…",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The slope of a velocity–time graph gives:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The area under a velocity–time graph gives:",
+          "C",
+          ""
+        ],
+        [
+          "Q3",
+          "A body starts from rest with a = 4 m/s². Its displacement in the 3rd second is:",
+          "A",
+          "s₃ = 0 + 2(5) = 10 m"
+        ],
+        [
+          "Q4",
+          "Which equation is most direct for finding stopping distance when brakes give constant deceleration?",
+          "C",
+          ""
+        ],
+        [
+          "Q5",
+          "The equations of motion are NOT valid for:",
+          "C",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Equations of Motion (Graphical Derivation) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "The equations fail when acceleration changes with time."
+        ],
+        [
+          "Common error",
+          "Area under a v–t graph is displacement, not acceleration."
+        ],
+        [
+          "Common error",
+          "At the top of a vertical throw the velocity is zero, but the acceleration is still g downward."
+        ],
+        [
+          "Common error",
+          "s in these equations is displacement along the line of motion, not necessarily the path length if the body turns back."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "v² = u² + 2as: the time-free equation — braking 20 m/s to rest over 25 m gives a = −400/50 = −8 m/s²; use it whenever t is neither given nor asked.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Equations of Motion (Graphical Derivation).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "No time in the data: use v^2 = u^2 + 2as.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Decide the positive direction before giving g a sign.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The slope of a velocity–time graph is",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The area under a velocity–time graph is",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "v^2 = u^2 + 2as is used when",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "At the top of a vertical throw",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    },
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    },
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Equation of motion (graphical treatment) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equation of motion (graphical treatment) Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Relative velocity",
+        "Equation of motion (graphical treatment)",
+        "Equation of motion (graphical treatment)",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equation of motion (graphical treatment) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equation of motion (graphical treatment) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Slope of $v$–$t$ = acceleration; area under $v$–$t$ = displacement.",
+        "The three equations hold ONLY for constant acceleration.",
+        "$v^2 = u^2 + 2as$ is the equation of choice when time is unknown.",
+        "$v = u + at$  (slope of $v$–$t$ line)",
+        "$s = ut + \\tfrac{1}{2}at^2$  (rectangle + triangle area)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equations of Motion (Graphical Derivation) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equations of Motion (Graphical Derivation) Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Relative velocity",
+        "Equations of Motion (Graphical Derivation)",
+        "Motion",
+        "Diagrams",
+        "Diagram: Projectile motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equations of Motion (Graphical Derivation) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equations of Motion (Graphical Derivation) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Free fall uses a = g downward: thrown-up objects decelerate at +9.8 m/s² (taking up as positive), fall back accelerating — the sign convention must be stated once and kept.",
+        "Convert units before substituting: 72 km/h is 20 m/s — the equations assume SI; a km/h input silently multiplies every answer by 3.6.",
+        "Quote the unit with the result: 's = 25 m', 'a = −8 m/s²' — the minus sign means opposite to the chosen positive direction, and the unit must still ride along.",
+        "v = u + at: final velocity from initial velocity, acceleration and time — a car from rest at 2 m/s² for 5 s reaches 10 m/s; the slope of the v–t graph IS this equation.",
+        "s = ut + ½at²: displacement as rectangle (ut) plus triangle (½at²) on the v–t graph — from rest, s = ½at²: 5 s at 2 m/s² covers 25 m."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Equation of motion (graphical treatment)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "All three equations of motion follow from the straight-line $v$–$t$ graph of uniform acceleration: the slope gives $v = u + at$; the area (rectangle + triangle, or the trapezoid mean-height $\\frac{u+v}{2}t$) gives $s = ut + \\tfrac{1}{2}at^2$; eliminating $t$ yields $v^2 = u^2 + 2as$. The $a$–$t$ graph (area = change in velocity) and the $x$–$t$ parabola complete the graphical picture. These derivations are standard NEB questions, and the equations themselves — with careful sign conventions — solve braking, free-fall and multi-stage motion numericals.",
+          "Concept 1: Graphical derivation — slope gives $v = u + at$; area gives $s = ut + \\tfrac{1}{2}at^2$.",
+          "Concept 2: Eliminating $t$ between equations yields the time-free form $v^2 = u^2 + 2as$.",
+          "Concept 3: Average-velocity form $s = \\frac{u+v}{2}t$ as the trapezoid mean height.",
+          "Slope of $v$–$t$ = acceleration; area under $v$–$t$ = displacement.",
+          "The three equations hold ONLY for constant acceleration."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Equation of motion (graphical treatment)",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Statement 1: For uniformly accelerated motion, the velocity–time graph is a straight line whose slope equals the acceleration.",
+          "Statement 2: The displacement in uniformly accelerated motion equals the area of the trapezoid under the $v$–$t$ line."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$v = u + at$  (slope of $v$–$t$ line)",
+          "$s = ut + \\tfrac{1}{2}at^2$  (rectangle + triangle area)",
+          "$s = \\left(\\frac{u+v}{2}\\right)t$  (trapezoid mean-height form)",
+          "$v^2 = u^2 + 2as$  (time eliminated)",
+          "$s_n = u + \\tfrac{a}{2}(2n - 1)$  (distance in the $n$-th second)",
+          "**Constant Acceleration Requirement:** The three equations $v = u + at$, $s = ut + \\frac{1}{2}at^2$, $v^2 = u^2 + 2as$ are valid *only* when acceleration is constant. If $a$ varies with time, position, or velocity, these algebraic equations fail — one must use the graphical area method or calculus ($v = \\int a dt$, $s = \\int v dt$)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example 1 (slope): a cyclist's $v$–$t$ line rises from 2 m/s to 10 m/s in 4 s → $a = \\frac{10-2}{4} = 2$ m/s², read straight off the graph.",
+          "Example 2 (area): the same cyclist covers $s = \\frac{2+10}{2} \\times 4 = 24$ m — the trapezoid area, no equation needed.",
+          "Example 3 (third equation): a car at 25 m/s needs to stop within 50 m. Required deceleration: $0 = 25^2 + 2a(50) \\Rightarrow a = -6.25$ m/s² — time never enters, which is why this equation fits.",
+          "Example 4 (two-stage motion): a train accelerates at 1 m/s² for 20 s then brakes at 2 m/s² to stop. Draw the $v$–$t$ trapezoid; peak speed 20 m/s; total distance = area = 300 m."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'The area under the $v$–$t$ graph gives acceleration.' ✅ Area gives DISPLACEMENT; the SLOPE gives acceleration. Swap-proof: slope of $v$–$t$ = $a$ (m/s²), area of $v$–$t$ = $s$ (m).",
+          "❌ Using $s = ut + \\tfrac{1}{2}at^2$ for the distance in the $n$-th second directly with $t = n$. ✅ That gives the total distance in $n$ seconds. The $n$-th SECOND distance is $s_n = u + \\tfrac{a}{2}(2n-1)$, i.e. $s(n) - s(n-1)$.",
+          "❌ Applying $v^2 = u^2 + 2as$ with sign errors during braking. ✅ Take one positive direction and keep it: braking at 20 m/s with $a = -5$ m/s² gives $0 = 400 + 2(-5)s \\Rightarrow s = 40$ m — the minus sign is essential.",
+          "❌ 'The equations work if acceleration changes gradually.' ✅ All three equations REQUIRE constant acceleration; if $a$ varies, use graphs/areas or calculus."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Given/asked table — list u, v, a, t, s; the equation missing BOTH the unknown and the unwanted quantity is your equation.",
+          "Trick 2: Braking distance without time: $s = u^2/2|a|$ — memorise this special case of the third equation.",
+          "Trick 3: Odd-number rule for drop from rest: distances in successive seconds are 1:3:5:7 (× g/2).",
+          "Exam Tip 1: The graphical derivation of $v = u + at$ and $s = ut + \\tfrac{1}{2}at^2$ is a repeating NEB theory question — practise the labelled figure.",
+          "Exam Tip 2: In numericals, write the chosen equation first, then substitute — method marks live in the equation selection."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Derive the three equations of motion using a velocity–time graph (label the initial velocity, final velocity, time and area regions).",
+          "Q2. Show that the area under the $v$–$t$ graph equals $ut + \\tfrac{1}{2}at^2$ for uniformly accelerated motion."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The slope of a velocity–time graph gives:",
     "saq": "5-mark SAQ: All three equations of motion follow from the straight-line $v$–$t$ graph of uniform acceleration: the slope gives $v = u + at$; the area (rectangle + triangle, or the trapezoid mean-height $\\frac{u+v}{2}t$) gives $s = ut + \\tfrac{1}{2}at^2$; eliminating $t$ yields $v^2 = u^2 + 2as$. The $a$–$t$ graph (area = change in velocity) and the $x$–$t$ parabola complete the graphical picture. These derivations are standard NEB questions, and the equations themselves — with careful sign conventions — solve braking, free-fall and multi-stage motion numericals. Use $v = u + at$  (slope of $v$–$t$ line). Write five distinct 1-mark elements.",
@@ -678,6 +1303,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/kinematics/03-equation-of-motion-graphical-treatment.json",
       "content/notes/concepts/class-11/physics/kinematics/04-equations-of-motion-graphical.json",

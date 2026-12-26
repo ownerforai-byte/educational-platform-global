@@ -784,83 +784,74 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Cell cycle, mitosis and meiosis — and why both exist",
+    "centralConcept": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "The cycle",
-            "points": [
-              "Interphase: G1 (growth), S (DNA replication), G2 (preparation)",
-              "M phase: nuclear division (karyokinesis) then cytoplasmic division (cytokinesis)",
-              "Duration varies by cell type; human epithelial cells cycle in roughly 24 hours"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The cell cycle runs through interphase — G₁ growth, S DNA replication, G₂ preparation — into the M phase. Amitosis is a rare, imprecise direct splitting. Mitosis (prophase → metaphase → anaphase → telophase, then cytokinesis by cell plate in plants or cleavage furrow in animals) produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis — one replication followed by two divisions — produces four genetically unique haploid cells: prophase I (leptotene, zygotene synapsis, pachytene crossing over, diplotene, diakinesis), metaphase I with bivalents in two rows, anaphase I separating whole homologs, then the equational meiosis II. Meiosis keeps chromosome numbers constant across generations and generates the variation on which evolution acts; its failure (nondisjunction) and mitosis's failure (checkpoint loss → cancer) show why precise division matters.",
+          "**Reduction then equation:** meiosis I halves the number (homologs separate); meiosis II halves the chromatid count (centromeres split) — together they convert one 2n cell into four n cells.",
+          "**Variation machinery:** crossing over (pachytene) + independent assortment (metaphase I) are the two engines of genetic diversity.",
+          "**Cancer = cell-cycle control failure:** checkpoints lost → endless mitosis; the clinical shadow of this topic.",
+          "Cell cycle = interphase (G₁ growth, S DNA synthesis, G₂ preparation) + M phase (mitosis) + cytokinesis; checkpoints guard the transitions; G₀ = quiescent exit.",
+          "Interphase is the most active phase — DNA replication and growth happen there."
         ]
       },
       {
-        "topic": "Level 2 — Core: mitosis vs meiosis",
-        "subtopics": [
-          {
-            "name": "Mitosis",
-            "points": [
-              "One division, two diploid daughter cells identical to the parent",
-              "Homologous chromosomes do not pair; no crossing over",
-              "Purpose: growth, repair, asexual reproduction"
-            ]
-          },
-          {
-            "name": "Meiosis",
-            "points": [
-              "Two successive divisions, four haploid daughter cells",
-              "Meiosis I is reductional: homologous chromosomes pair, cross over and separate",
-              "Meiosis II is equational: sister chromatids separate",
-              "Purpose: gamete formation and generation of genetic variation"
-            ]
-          },
-          {
-            "name": "Sources of variation in meiosis",
-            "points": [
-              "Crossing over in prophase I recombines maternal and paternal segments",
-              "Independent assortment of homologues at metaphase I gives 2^n combinations",
-              "Random fertilisation adds a further layer of variation"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — How Life Copies Itself at the Cellular Level",
+          "2. The Cell Cycle — The Cell's Life Story",
+          "3. Amitosis — Direct Division",
+          "4. Mitosis — Equational Division",
+          "\"Mitosis preserves the individual; meiosis preserves the species — and gives it room to evolve.\"",
+          "\"Interphase is the working phase; mitosis is the distributing phase.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: significance and numbers",
-        "subtopics": [
-          {
-            "name": "Why both are necessary",
-            "points": [
-              "Mitosis preserves; meiosis varies — a species needs both stability and diversity",
-              "Without meiosis, chromosome number would double every generation in sexual reproduction",
-              "Variation from meiosis is the raw material natural selection acts on"
-            ]
-          },
-          {
-            "name": "Quantitative anchors",
-            "points": [
-              "Human diploid number 2n = 46; haploid n = 23",
-              "Independent assortment in humans gives 2^23 = 8,388,608 combinations before crossing over",
-              "Meiosis produces four cells; mitosis produces two"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Mitosis: 2n → 2 daughter cells of 2n",
+          "Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46.",
+          "Crossing over (Prophase I) + independent assortment (Metaphase I) → variation",
+          "Chromosome count: after S each chromosome = 2 chromatids"
         ]
       },
       {
-        "topic": "Exam traps",
-        "subtopics": [
-          {
-            "name": "Frequently missed",
-            "points": [
-              "DNA replicates once but the cell divides twice in meiosis",
-              "Crossing over happens in prophase I, not prophase II",
-              "Sister chromatids separate in anaphase of mitosis AND anaphase II of meiosis — homologues separate in anaphase I"
-            ]
-          }
+        "topic": "Worked examples",
+        "details": [
+          "**Bone marrow** — mitotic factory replacing blood cells (~200 billion RBCs/day).",
+          "**Healing skin wound** — mitosis fills the gap from the wound edge.",
+          "**Human spermatogenesis** — meiosis I + II convert one spermatogonium into 4 haploid spermatids.",
+          "**Lily anther sporocytes** — classic meiosis-I slide material; pollen grains are the haploid products."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Chromatid vs chromosome:** after S phase, each chromosome consists of two sister chromatids joined at one centromere — it is still ONE chromosome. The count changes only when centromeres split (anaphase).",
+          "**Mitosis vs meiosis II:** both split centromeres and separate sister chromatids, but meiosis II starts from haploid, recombined cells and follows meiosis I without new DNA replication.",
+          "**Crossing over vs independent assortment:** crossing over = physical exchange between non-sister chromatids (pachytene); independent assortment = random orientation of bivalents at metaphase I. Both create variation, by different mechanisms.",
+          "**Interkinesis vs interphase:** interkinesis between meiosis I and II has NO DNA replication; interphase of the cell cycle always includes S phase."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Prophase I order: \"**L**eap **Z**ebra **P**igs **D**ance **D**aily\" — Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis.",
+          "\"Mitosis = Multiplication (identical); Meiosis = Me-half\" — number halved.",
+          "\"Centromere splits in A-II, not A-I\" — the single most-dropped mark in meiosis answers.",
+          "Most-tested: mitosis stages, prophase I substages, mitosis vs meiosis table, significance lists.",
+          "Diagram-worthy: all four mitosis stages, metaphase I (two rows) vs metaphase II (one row), crossing over with chiasma, cell plate vs cleavage furrow."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short answer (2m): Define cell cycle.** — The sequence of events by which a cell grows, replicates its DNA and divides into two daughter cells; it comprises interphase (G₁, S, G₂) and the M phase with cytokinesis.",
+          "**Short answer (2m): What is crossing over?** — The exchange of corresponding segments between non-sister chromatids of homologous chromosomes during pachytene of prophase I, producing recombined chromosomes and genetic variation."
         ]
       }
     ]
@@ -923,6 +914,386 @@
       "caption": "Endoplasmic reticulum structure",
       "imageUrl": null,
       "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances Biomolecules and Cell Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+        "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "1. Topic Introduction — How Life Copies Itself at the Cellular Level",
+        "2. The Cell Cycle — The Cell's Life Story",
+        "3. Amitosis — Direct Division",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell cycle = interphase (G₁ growth, S DNA synthesis, G₂ preparation) + M phase (mitosis) + cytokinesis; checkpoints guard the transitions; G₀ = quiescent exit.",
+        "Interphase is the most active phase — DNA replication and growth happen there.",
+        "Amitosis: direct splitting, no spindle, imprecise (Remak, 1841).",
+        "Mitosis: 2n → 2 daughter cells of 2n",
+        "Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 40,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Biomolecules: Introduction and functions of carbohydrates, proteins, lipids, nucleic acids, minerals, enzymes and water",
+      "Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells",
+      "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Biomolecules and Cell Biology",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 40,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Biomolecules and Cell Biology), \"Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances\" is a classification & comparison topic. It builds on: Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells; Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Reduction then equation: meiosis I halves the number (homologs separate); meiosis II halves the chromatid count (centromeres split) — together they convert one 2n cell into four n cells.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Cell: Introduction of cell, concepts of prokaryotic and eukaryotic cells and Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Reduction then equation: meiosis I halves the number (homologs separate); meiosis II halves the chromatid count (centromeres split) — together they convert one 2n cell into four n cells."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Cell cycle = interphase (G₁ growth, S DNA synthesis, G₂ preparation) + M phase (mitosis) + cytokinesis; checkpoints guard the transitions; G₀ = quiescent exit. · Interphase is the most active phase — DNA replication and growth happen there. · Amitosis: direct splitting, no spindle, imprecise (Remak, 1841). · Mitosis (Flemming, 1882): prophase → metaphase → anaphase → telophase; centromeres split in anaphase; 2 identical 2n daughters; growth, repair, asexual reproduction."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Mitosis: 2n → 2 daughter cells of 2n · Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46. · Crossing over (Prophase I) + independent assortment (Metaphase I) → variation · Chromosome count: after S each chromosome = 2 chromatids"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — How Life Copies Itself at the Cellular Level → 2. The Cell Cycle — The Cell's Life Story → 3. Amitosis — Direct Division → 4. Mitosis — Equational Division"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Bone marrow — mitotic factory replacing blood cells (~200 billion RBCs/day). · Healing skin wound — mitosis fills the gap from the wound edge. · Human spermatogenesis — meiosis I + II convert one spermatogonium into 4 haploid spermatids."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: mitosis stages, prophase I substages, mitosis vs meiosis table, significance lists. · Diagram-worthy: all four mitosis stages, metaphase I (two rows) vs metaphase II (one row), crossing over with chiasma, cell plate vs cleavage furrow. · Prophase I order: \"Leap Zebra Pigs Dance Daily\" — Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+      "Read the core definition: Reduction then equation: meiosis I halves the number (homologs separate); meiosis II halves the chromatid count (centromeres split) — togeth…",
+      "Study 1. Topic Introduction — How Life Copies Itself at the Cellular Level",
+      "Study 2. The Cell Cycle — The Cell's Life Story",
+      "Study 3. Amitosis — Direct Division",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — How Life Copies Itself at the Cellular Level",
+        "2. The Cell Cycle — The Cell's Life Story",
+        "3. Amitosis — Direct Division",
+        "4. Mitosis — Equational Division"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…",
+        "Cr…",
+        "Chr…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "**L…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…",
+        "**…",
+        "**I…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**S…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Pr…",
+        "\"Mi…"
+      ]
+    },
+    "summary": "The cell cycle runs through interphase — G₁ growth, S DNA replication, G₂ preparation — into the M phase. Amitosis is a rare, imprecise direct splitting. Mitosis (prophase → metaphase → anaphase → telophase, then cytokinesis by cell plate in plants or cleavage furrow in animals) produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis — one replication followed by two divisions — produces four genetically unique haploid cells: prophase I (leptotene, zygotene synapsis, pachytene crossing over, diplotene, diakinesis), metaphase I with bivalents in two rows, anaphase I separating whole homologs, then the equational meiosis II. Meiosis keeps chromosome numbers constant across generations and generates the variation on which evolution acts; its failure (nondisjunction) and mitosis's failure (checkpoint loss → cancer) show why precise division matters."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**Short answer (2m): Define cell cycle.** — The sequence of events by which a cell grows, replicates its DNA and divides into two daughter cells; it comprises interphase (G₁, S, G₂) and the M phase with cytokinesis.",
+      "**Short answer (2m): What is crossing over?** — The exchange of corresponding segments between non-sister chromatids of homologous chromosomes during pachytene of prophase I, producing recombined chromosomes and genetic variation.",
+      "**Short answer (2m): What is a bivalent?** — The pair of homologous chromosomes (four chromatids, hence \"tetrad\") formed by synapsis during zygotene of prophase I.",
+      "**Short answer (2m): What is the G₀ phase?** — A quiescent state outside the active cycle into which cells withdraw after mitosis (e.g. mature neurons); they remain metabolically active but do not divide, though some can re-enter the cycle on stimulus.",
+      "**Long answer (5m): Describe the stages of mitosis with labelled diagrams and state its significance.** — Prophase (condensation, spindle, envelope loss) → metaphase (equatorial plate, spindle attachment) → anaphase (centromere split, chromatids to poles) → telophase (re-formation of nuclei) → cytokinesis (cell plate vs furrow). Significance: growth, repair, genetic stability, asexual reproduction, regeneration."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Cell cycle = interphase (G₁ growth, S DNA synthesis, G₂ preparation) + M phase (mitosis) + cytokinesis; checkpoints guard the transitions; G₀ = quiescent exit.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Interphase is the most active phase — DNA replication and growth happen there.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Amitosis: direct splitting, no spindle, imprecise (Remak, 1841).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Mitosis (Flemming, 1882): prophase → metaphase → anaphase → telophase; centromeres split in anaphase; 2 identical 2n daughters; growth, repair, asexual reproduction.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Mitosis: 2n → 2 daughter cells of 2n",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Chromatid vs chromosome",
+          "after S phase, each chromosome consists of two sister chromatids joined at one centromere — it is still ONE chromosome. The count changes only when centromeres split (anaphase)."
+        ],
+        [
+          "Mitosis vs meiosis II",
+          "both split centromeres and separate sister chromatids, but meiosis II starts from haploid, recombined cells and follows meiosis I without new DNA replication."
+        ],
+        [
+          "Crossing over vs independent assortment",
+          "crossing over = physical exchange between non-sister chromatids (pachytene); independent assortment = random orientation of bivalents at metaphase I. Both create variation, by different mechanisms."
+        ],
+        [
+          "Interkinesis vs interphase",
+          "interkinesis between meiosis I and II has NO DNA replication; interphase of the cell cycle always includes S phase."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Mitosis: 2n → 2 daughter cells of 2n",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Crossing over (Prophase I) + independent assortment (Metaphase I) → variation",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Prophase I order: \"Leap Zebra Pigs Dance Daily\" — Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "\"Mitosis = Multiplication (identical); Meiosis = Me-half\" — number halved.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "\"Centromere splits in A-II, not A-I\" — the single most-dropped mark in meiosis answers.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "DNA replication occurs during which phase of the cell cycle?",
+          "B",
+          "The synthesis (S) phase replicates DNA so each chromosome becomes two sister chromatids; G₁ grows, G₂ prepares for division."
+        ],
+        [
+          "Q2",
+          "Chromosomes align on the equatorial plate during:",
+          "B",
+          "Metaphase lines chromosomes at the equator with spindle fibres attached — the best stage for chromosome counting/karyotyping."
+        ],
+        [
+          "Q3",
+          "During anaphase I of meiosis, what separates?",
+          "B",
+          "Anaphase I pulls whole homologous chromosomes to opposite poles; centromeres do NOT split until anaphase II."
+        ],
+        [
+          "Q4",
+          "Crossing over occurs during which substage of prophase I?",
+          "C",
+          "Pachytene: recombination nodules appear and non-sister chromatids exchange segments; chiasmata become visible at diplotene."
+        ],
+        [
+          "Q5",
+          "Synapsis of homologous chromosomes occurs during:",
+          "B",
+          "Zygotene pairs homologs (synapsis) with formation of the synaptonemal complex, creating bivalents."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances Biomolecules and Cell Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Detail structure of eukaryotic cells: cell wall, cell membrane, mitochondria, plastids, endoplasmic reticulum, golgi bodies, lysosomes, ribosomes, nucleus, chromosomes, cilia, flagella and cell inclusions",
+        "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "1. Topic Introduction — How Life Copies Itself at the Cellular Level",
+        "2. The Cell Cycle — The Cell's Life Story",
+        "3. Amitosis — Direct Division",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cell division: concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Cell cycle = interphase (G₁ growth, S DNA synthesis, G₂ preparation) + M phase (mitosis) + cytokinesis; checkpoints guard the transitions; G₀ = quiescent exit.",
+        "Interphase is the most active phase — DNA replication and growth happen there.",
+        "Amitosis: direct splitting, no spindle, imprecise (Remak, 1841).",
+        "Mitosis: 2n → 2 daughter cells of 2n",
+        "Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46."
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

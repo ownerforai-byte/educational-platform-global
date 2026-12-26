@@ -270,5 +270,399 @@
   "numericals": [
     "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
     "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Achromatism and its applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Achromatism and its applications Dispersion diagram",
+      "schematic": true,
+      "nodes": [
+        "Chromatic and spherical aberration",
+        "Achromatism and its applications",
+        "1. Topic Introduction — Cancelling Colour",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Achromatism and its applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Achromatism and its applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Condition: ω₁δ_y1 = ω₂δ_y2 (equal and opposite angular dispersions).",
+        "- ω₁δ_y1 = ω₂δ_y2 (achromatism)\n- A₂ = A₁ω₁/ω₂ (prism angles)\n- Doublet: ω₁/f₁ + ω₂/f₂ = 0"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dispersion",
+    "syllabusIndex": 96,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Pure spectrum and dispersive power",
+      "Chromatic and spherical aberration"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dispersion",
+    "nebPriorityScore": 50,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 96,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dispersion), \"Achromatism and its applications\" is a application & impact topic. It builds on: Pure spectrum and dispersive power; Chromatic and spherical aberration. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Cancel the spread, keep the bend — the design principle of every colour-corrected optical system.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Pure spectrum and dispersive power and Chromatic and spherical aberration before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Cancel the spread, keep the bend — the design principle of every colour-corrected optical system."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Condition: ω₁δ_y1 = ω₂δ_y2 (equal and opposite angular dispersions). · Cancel the spread, keep the bend — the design principle of every colour-corrected optical system."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ω₁δ_y1 = ω₂δ_y2 (achromatism)\n- A₂ = A₁ω₁/ω₂ (prism angles)\n- Doublet: ω₁/f₁ + ω₂/f₂ = 0 · Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger). · Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Cancelling Colour → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$). · Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger). · Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Telescope objective — crown + flint doublet gives colour-sharp star images. · Why do good camera lenses contain many elements?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 3m wants definition + condition — two sentences and one equation. · \"State: different glasses, opposite orientation, ω₁δ₁ = ω₂δ₂.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Chromatic and spherical aberration",
+      "Read the core definition: Cancel the spread, keep the bend — the design principle of every colour-corrected optical system.",
+      "Study 1. Topic Introduction — Cancelling Colour",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Cancelling Colour",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**P…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "An **achromatic combination** pairs two prisms of different glasses (crown + flint) with their edges oppositely oriented so that their angular dispersions are equal and opposite — colours recombine while a net deviation remains. The condition is $\\omega_1\\delta_{y1} = \\omega_2\\delta_{y2}$, fixed by choosing unequal angles (A₂ = A₁ω₁/ω₂) (NEB 2024, 3m). In lenses the same logic builds the **achromatic doublet** — a convex crown lens with a concave flint lens in contact satisfying $\\omega_1/f_1 + \\omega_2/f_2 = 0$ — the colour-corrected heart of telescope, camera and microscope objectives. Achromatism kills the *chromatic* defect while leaving the useful bending intact."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**Short (2m): Why must the two prisms of an achromatic combination be of different materials?** — Equal and opposite dispersion requires different dispersive powers ω; with the same ω, equal dispersion would force equal deviation, cancelling the useful bending too and never correcting colour.",
+      "***Telescope objective*** — crown + flint doublet gives colour-sharp star images.",
+      "Explain: Condition: ω₁δ_y1 = ω₂δ_y2 (equal and opposite angular dispersions)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Achromatism and its applications\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Achromatism and its applications — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Condition: ω₁δ_y1 = ω₂δ_y2 (equal and opposite angular dispersions).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ω₁δ_y1 = ω₂δ_y2 (achromatism)\n- A₂ = A₁ω₁/ω₂ (prism angles)\n- Doublet: ω₁/f₁ + ω₂/f₂ = 0",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Cancel the spread, keep the bend — the design principle of every colour-corrected optical system.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Achromatic ≠ undeviated",
+          "dispersion cancels, the net deviation survives."
+        ],
+        [
+          "Different glasses are essential",
+          "two prisms of the same glass cannot cancel dispersion."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ω₁δ_y1 = ω₂δ_y2 (achromatism)\n- A₂ = A₁ω₁/ω₂ (prism angles)\n- Doublet: ω₁/f₁ + ω₂/f₂ = 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Dispersion Definition: Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Cauchy's Equation: For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Prism Validity: The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"State: different glasses, opposite orientation, ω₁δ₁ = ω₂δ₂.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Achromatic contact lenses satisfy",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "Flint is used as",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "The combination of a stronger crown convex lens and a weaker flint concave lens",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "ω of flint is",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Achromatism and its applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Achromatism and its applications Dispersion diagram",
+      "schematic": true,
+      "nodes": [
+        "Chromatic and spherical aberration",
+        "Achromatism and its applications",
+        "1. Topic Introduction — Cancelling Colour",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Achromatism and its applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Achromatism and its applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Condition: ω₁δ_y1 = ω₂δ_y2 (equal and opposite angular dispersions).",
+        "- ω₁δ_y1 = ω₂δ_y2 (achromatism)\n- A₂ = A₁ω₁/ω₂ (prism angles)\n- Doublet: ω₁/f₁ + ω₂/f₂ = 0"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Achromatism and its applications",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "An **achromatic combination** pairs two prisms of different glasses (crown + flint) with their edges oppositely oriented so that their angular dispersions are equal and opposite — colours recombine while a net deviation remains. The condition is $\\omega_1\\delta_{y1} = \\omega_2\\delta_{y2}$, fixed by choosing unequal angles (A₂ = A₁ω₁/ω₂) (NEB 2024, 3m). In lenses the same logic builds the **achromatic doublet** — a convex crown lens with a concave flint lens in contact satisfying $\\omega_1/f_1 + \\omega_2/f_2 = 0$ — the colour-corrected heart of telescope, camera and microscope objectives. Achromatism kills the *chromatic* defect while leaving the useful bending intact.",
+          "**Cancel the spread, keep the bend** — the design principle of every colour-corrected optical system.",
+          "Condition: ω₁δ_y1 = ω₂δ_y2 (equal and opposite angular dispersions)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Cancelling Colour",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"An achromatic combination produces dispersion-free deviation: the angular dispersions of its parts are equal and opposite.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- ω₁δ_y1 = ω₂δ_y2 (achromatism)\n- A₂ = A₁ω₁/ω₂ (prism angles)\n- Doublet: ω₁/f₁ + ω₂/f₂ = 0",
+          "**Dispersion Definition:** Dispersion is the separation of white light into its constituent colors (spectrum) due to the dependence of the refractive index $n$ on the wavelength $\\lambda$ of light ($n(\\lambda)$).",
+          "**Cauchy's Equation:** For many transparent materials, the refractive index follows Cauchy's equation $n(\\lambda) = A + B/\\lambda^2 + C/\\lambda^4$. This explains why blue light ($\\lambda$ smaller) is refracted more than red light ($\\lambda$ larger).",
+          "**Prism Validity:** The formula for dispersive power $\\omega = (n_v - n_r)/(n_y - 1)$ assumes small angle of deviation and that the prism is in air. For non-thin prisms or different mediums, angular dispersion depends on the geometry."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Telescope objective*** — crown + flint doublet gives colour-sharp star images."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Achromatic ≠ undeviated:** dispersion cancels, the net deviation survives.",
+          "**Different glasses are essential** — two prisms of the same glass cannot cancel dispersion."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"State: different glasses, opposite orientation, ω₁δ₁ = ω₂δ₂.\"",
+          "The 2024 3m wants definition + condition — two sentences and one equation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short (2m): Why must the two prisms of an achromatic combination be of different materials?** — Equal and opposite dispersion requires different dispersive powers ω; with the same ω, equal dispersion would force equal deviation, cancelling the useful bending too and never correcting colour."
+        ]
+      }
+    ]
+  }
 }

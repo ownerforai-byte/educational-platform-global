@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemical-equilibrium",
@@ -314,6 +314,351 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Equilibrium), \"Expression for equilibrium constant and its importance\" is a quantitative concept topic. It builds on: Physical and chemical equilibrium; dynamic nature of chemical equilibrium; Law of mass action. It prepares the learner for: Relationship between Kp and Kc; Le Chatelier's Principle (numericals not required). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The single most reused NEB skill: substitute equilibrium concentrations into the mass-action fraction and solve for the unknown — every power is an exponent, every solid is silent.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Physical and chemical equilibrium; dynamic nature of chemical equilibrium and Law of mass action before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The single most reused NEB skill: substitute equilibrium concentrations into the mass-action fraction and solve for the unknown — every power is an exponent, every solid is silent."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Kc ≫ 1: products dominate; Kc ≪ 1: reactants dominate; Kc ≈ 1: both appreciable. Qc (same expression, any moment): Qc<Kc forward, Qc>Kc reverse, Qc=Kc equilibrium. Kc depends only on T. Importance: extent, direction, ΔG° = −RT ln K, industrial design. Worked NEB 2024: Kc = 0.5 = [NH3]2/(1.0 × 0.125) → [NH3] = 0.25 M. · The single most reused NEB skill: substitute equilibrium concentrations into the mass-action fraction and solve for the unknown — every power is an exponent, every solid is silent."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Kc = [C]^c[D]^d / [A]^a[B]^b\n- Qc = same expression, non-equilibrium concentrations\n- ΔG° = −RT ln K\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³); NEB 2024: [NH₃] = 0.25 M"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Reading the Constant, Computing the Concentration → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The 0.25 M answer — the exact numerical NEB 2024 demanded: square the hydrogen concentration (0.125), multiply by Kc (0.0625), take the root (0.25 M). Four lines, full marks. · For PCl₅ ⇌ PCl₃ + Cl₂, Kc = 0.08 at 250 °C. At equilibrium [PCl₃] = [Cl₂] = 0.2 M. Find [PCl₅]. · Kc = 50 for A ⇌ B. A mixture has [A] = 2 M, [B] = 0.1 M. Which way does it move?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Always write the Kc expression before substituting — the substitution without the expression forfeits a method mark even if the arithmetic is right. · Numerical recipe: expression → substitute → isolate square → root. (0.5)³ = 0.125 by heart. Qc<Kc → forward. Big Kc = product-rich."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Law of mass action",
+      "Read the core definition: The single most reused NEB skill: substitute equilibrium concentrations into the mass-action fraction and solve for the unknown — every powe…",
+      "Study 1. Topic Introduction — Reading the Constant, Computing the Concentration",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Reading the Constant, Computing the Concentration",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Kc…",
+        "Cla…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Cal…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "Kc is a number that speaks. **Big Kc** (10⁵ and up) declares the reaction practically complete; **small Kc** (10⁻⁵ and down) declares it stillborn; **Kc near 1** declares a true contest. The same fraction evaluated off-equilibrium is the **reaction quotient Qc** — Qc < Kc drives forward, Qc > Kc drives back, Qc = Kc is the resting state — making the constant a compass as well as a scoreboard. Its practical importance reaches into thermodynamics (ΔG° = −RT ln K) and industry (Haber and contact processes tune pressure and temperature against a known Kc). Numerically, the skill is mechanical: write the mass-action fraction, substitute the known equilibrium concentrations with coefficients as exponents, and solve — as NEB 2024 required for ammonia synthesis, where Kc = 0.5, [N₂] = 1.0 M and [H₂] = 0.5 M gave [NH₃]² = 0.0625 and **[NH₃] = 0.25 M**. Powers as exponents, solids as absent, temperature as the only parent: three habits that make every equilibrium numerical routine."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Equilibrium",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 111,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-equilibrium",
+    "syllabusIndex": 111,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+      "Law of mass action"
+    ],
+    "leadsTo": [
+      "Relationship between Kp and Kc",
+      "Le Chatelier's Principle (numericals not required)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Verified NEB 2024 (2m): For the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kc = 0.5 at a certain temperature. If [N₂] = 1.0 M and [H₂] = 0.5 M at equilibrium, calculate the equilibrium concentration of ammonia.** — The equilibrium constant expression is Kc = [NH₃]²/([N₂][H₂]³). Substituting the given values: 0.5 = [NH₃]² / (1.0 × (0.5)³) = [NH₃]² / (1.0 × 0.125) = [NH₃]² / 0.125. Hence [NH₃]² = 0.5 × 0.125 = 0.0625, and taking the square root gives **[NH₃] = 0.25 mol/L**. (Note the coefficient 3 on H₂ enters as a cube, and the coefficient 2 on NH₃ as a square — the stoichiometry is carried entirely by the exponents.)",
+      "**NEB-style (2m): State two uses of the equilibrium constant.** — **(1) Predicting the extent of reaction:** the magnitude of Kc tells how far the reaction proceeds before equilibrium — a very large Kc means the products overwhelmingly dominate the equilibrium mixture (the reaction is virtually complete), a very small Kc means the reactants remain dominant (negligible conversion), and Kc ≈ 1 means appreciable quantities of both. **(2) Predicting the direction of a reaction:** by computing the reaction quotient Qc from the concentrations present and comparing it with Kc — if Qc < Kc the forward reaction proceeds, if Qc > Kc the reverse reaction proceeds, and if Qc = Kc the system is already at equilibrium. (Additionally, Kc connects to energetics through ΔG° = −RT ln K and guides industrial condition-setting, e.g. the Haber process.)",
+      "**NEB-style (2m): For N₂O₄(g) ⇌ 2NO₂(g), Kc = 4.0 at temperature T. A vessel contains [N₂O₄] = 0.5 M and [NO₂] = 1.0 M. Predict the direction of the net reaction.** — Compute the reaction quotient with the same expression as Kc: Qc = [NO₂]²/[N₂O₄] = (1.0)²/(0.5) = 2.0. Since Qc (2.0) is less than Kc (4.0), the ratio of products to reactants is below its equilibrium value — the vessel holds too little NO₂. The **forward reaction proceeds** (N₂O₄ → NO₂), consuming N₂O₄ and raising [NO₂] until Qc climbs to 4.0 and equilibrium is restored.",
+      "***The 0.25 M answer*** — the exact numerical NEB 2024 demanded: square the hydrogen concentration (0.125), multiply by Kc (0.0625), take the root (0.25 M). Four lines, full marks.",
+      "Explain: Kc ≫ 1: products dominate; Kc ≪ 1: reactants dominate; Kc ≈ 1: both appreciable. Qc (same expression, any moment): Qc<Kc forward, Qc>Kc reverse, Qc=Kc equilibrium. Kc depends only on T. Importance: extent, direction, ΔG° = −RT ln K, industrial design. Worked NEB 2024: Kc = 0.5 = [NH3]2/(1.0 × 0.125) → [NH3] = 0.25 M."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Expression for equilibrium constant and its importance\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Expression for equilibrium constant and its importance — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Kc ≫ 1: products dominate; Kc ≪ 1: reactants dominate; Kc ≈ 1: both appreciable. Qc (same expression, any moment): Qc<Kc forward, Qc>Kc reverse, Qc=Kc equilibrium. Kc depends only on T. Importance: extent, direction, ΔG°…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Kc = [C]^c[D]^d / [A]^a[B]^b\n- Qc = same expression, non-equilibrium concentrations\n- ΔG° = −RT ln K\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³); NEB 2024: [NH₃] = 0.25 M",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The single most reused NEB skill: substitute equilibrium concentrations into the mass-action fraction and solve for the unknown — every power is an exponent, every solid is silent.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Kc = [C]^c[D]^d / [A]^a[B]^b\n- Qc = same expression, non-equilibrium concentrations\n- ΔG° = −RT ln K\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³); NEB 2024: [NH₃] = 0.25 M",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Numerical recipe: expression → substitute → isolate square → root. (0.5)³ = 0.125 by heart. Qc<Kc → forward. Big Kc = product-rich.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Adding more solid reactant to an equilibrium changes:",
+          "B",
+          "Activity of pure solid = 1."
+        ],
+        [
+          "Q2",
+          "K changes only when ___ changes:",
+          "C",
+          "Thermodynamic constant."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Equilibrium / rate progression",
+      "type": "curve-graph",
+      "xAxis": "Time or concentration",
+      "yAxis": "Rate or concentration of product",
+      "relation": "Forward and reverse rates become equal at dynamic equilibrium",
+      "shapeDescription": "Rising product curve meeting falling reactant curve at a plateau",
+      "examUse": "Explain effect of pressure, temperature and catalyst",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Expression for equilibrium constant and its importance — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Expression for equilibrium constant and its importance Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Law of mass action",
+        "Expression for equilibrium constant and its importance",
+        "1. Topic Introduction — Reading the Constant, Computing the Concentration",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Expression for equilibrium constant and its importance — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Expression for equilibrium constant and its importance labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Kc ≫ 1: products dominate; Kc ≪ 1: reactants dominate; Kc ≈ 1: both appreciable. Qc (same expression, any moment): Qc<Kc forward, Qc>Kc reverse, Qc=Kc equilibrium. Kc depends only on T. Importance: extent, direction, ΔG° = −RT ln K, industrial design. Worked NEB 2024: Kc = 0.5 = [NH3]2/(1.0 × 0.125) → [NH3] = 0.25 M.",
+        "- Kc = [C]^c[D]^d / [A]^a[B]^b\n- Qc = same expression, non-equilibrium concentrations\n- ΔG° = −RT ln K\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³); NEB 2024: [NH₃] = 0.25 M"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Expression for equilibrium constant and its importance",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Kc is a number that speaks. **Big Kc** (10⁵ and up) declares the reaction practically complete; **small Kc** (10⁻⁵ and down) declares it stillborn; **Kc near 1** declares a true contest. The same fraction evaluated off-equilibrium is the **reaction quotient Qc** — Qc < Kc drives forward, Qc > Kc drives back, Qc = Kc is the resting state — making the constant a compass as well as a scoreboard. Its practical importance reaches into thermodynamics (ΔG° = −RT ln K) and industry (Haber and contact processes tune pressure and temperature against a known Kc). Numerically, the skill is mechanical: write the mass-action fraction, substitute the known equilibrium concentrations with coefficients as exponents, and solve — as NEB 2024 required for ammonia synthesis, where Kc = 0.5, [N₂] = 1.0 M and [H₂] = 0.5 M gave [NH₃]² = 0.0625 and **[NH₃] = 0.25 M**. Powers as exponents, solids as absent, temperature as the only parent: three habits that make every equilibrium numerical routine.",
+          "The single most reused NEB skill: substitute equilibrium concentrations into the mass-action fraction and solve for the unknown — every power is an exponent, every solid is silent.",
+          "Kc ≫ 1: products dominate; Kc ≪ 1: reactants dominate; Kc ≈ 1: both appreciable. Qc (same expression, any moment): Qc<Kc forward, Qc>Kc reverse, Qc=Kc equilibrium. Kc depends only on T. Importance: extent, direction, ΔG° = −RT ln K, industrial design. Worked NEB 2024: Kc = 0.5 = [NH3]2/(1.0 × 0.125) → [NH3] = 0.25 M."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Reading the Constant, Computing the Concentration",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The larger the value of the equilibrium constant, the greater the proportion of products at equilibrium.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Kc = [C]^c[D]^d / [A]^a[B]^b\n- Qc = same expression, non-equilibrium concentrations\n- ΔG° = −RT ln K\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³); NEB 2024: [NH₃] = 0.25 M"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The 0.25 M answer*** — the exact numerical NEB 2024 demanded: square the hydrogen concentration (0.125), multiply by Kc (0.0625), take the root (0.25 M). Four lines, full marks."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Numerical recipe: expression → substitute → isolate square → root. (0.5)³ = 0.125 by heart. Qc<Kc → forward. Big Kc = product-rich.",
+          "Always write the Kc expression before substituting — the substitution without the expression forfeits a method mark even if the arithmetic is right."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Verified NEB 2024 (2m): For the reaction N₂(g) + 3H₂(g) ⇌ 2NH₃(g), Kc = 0.5 at a certain temperature. If [N₂] = 1.0 M and [H₂] = 0.5 M at equilibrium, calculate the equilibrium concentration of ammonia.** — The equilibrium constant expression is Kc = [NH₃]²/([N₂][H₂]³). Substituting the given values: 0.5 = [NH₃]² / (1.0 × (0.5)³) = [NH₃]² / (1.0 × 0.125) = [NH₃]² / 0.125. Hence [NH₃]² = 0.5 × 0.125 = 0.0625, and taking the square root gives **[NH₃] = 0.25 mol/L**. (Note the coefficient 3 on H₂ enters as a cube, and the coefficient 2 on NH₃ as a square — the stoichiometry is carried entirely by the exponents.)",
+          "**NEB-style (2m): State two uses of the equilibrium constant.** — **(1) Predicting the extent of reaction:** the magnitude of Kc tells how far the reaction proceeds before equilibrium — a very large Kc means the products overwhelmingly dominate the equilibrium mixture (the reaction is virtually complete), a very small Kc means the reactants remain dominant (negligible conversion), and Kc ≈ 1 means appreciable quantities of both. **(2) Predicting the direction of a reaction:** by computing the reaction quotient Qc from the concentrations present and comparing it with Kc — if Qc < Kc the forward reaction proceeds, if Qc > Kc the reverse reaction proceeds, and if Qc = Kc the system is already at equilibrium. (Additionally, Kc connects to energetics through ΔG° = −RT ln K and guides industrial condition-setting, e.g. the Haber process.)"
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Adding more solid reactant to an equilibrium changes:",
     "saq": "5-mark SAQ: Kc is a number that speaks. **Big Kc** (10⁵ and up) declares the reaction practically complete; **small Kc** (10⁻⁵ and down) declares it stillborn; **Kc near 1** declares a true contest. The same fraction evaluated off-equilibrium is the **reaction quotient Qc** — Qc < Kc drives forward, Qc > Kc drives back, Qc = Kc is the resting state — making the constant a compass as well as a scoreboard. Its practical importance reaches into thermodynamics (ΔG° = −RT ln K) and industry (Haber and contact processes tune pressure and temperature against a known Kc). Numerically, the skill is mechanical: write the mass-action fraction, substitute the known equilibrium concentrations with coefficients as exponents, and solve — as NEB 2024 required for ammonia synthesis, where Kc = 0.5, [N₂] = 1.0 M and [H₂] = 0.5 M gave [NH₃]² = 0.0625 and **[NH₃] = 0.25 M**. Powers as exponents, solids as absent, temperature as the only parent: three habits that make every equilibrium numerical routine. Use - Kc = [C]^c[D]^d / [A]^a[B]^b\n- Qc = same expression, non-equilibrium concentrations\n- ΔG° = −RT ln K\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³); NEB 2024: [NH₃] = 0.25 M. Write five distinct 1-mark elements.",
@@ -331,6 +676,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemical-equilibrium/03-expression-for-equilibrium-constant-and-its-importance.json"
     ]

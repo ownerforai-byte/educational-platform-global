@@ -292,6 +292,396 @@
       "caption": "Vector polygon law",
       "imageUrl": null,
       "searchQuery": "polygon law vector addition closed figure diagram"
+    },
+    {
+      "title": "Applications: work, torque, angular momentum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Applications: work, torque, angular momentum  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Applications: work, torque, angular momentum",
+        "1. Topic Introduction — Vectors at Work (Literally)",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications: work, torque, angular momentum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Applications: work, torque, angular momentum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Work: W = F.d = F d cos th; scalar, unit joule; zero when F perp d; negative when opposing. Torque: tau = r x F; magnitude r F sin th = moment arm x force; axial vector by right-hand rule; unit N.m; zero when force line passes through the pivot. Angular momentum: L = r x p; conserved when net torque is zero (tau = dL/dt). Parallelogram law of forces: resultant magnitude sqrt(F1^2 + F2^2 + 2F1F2 cos alpha). Component route: torque from determinant |i j k; rx ry rz; Fx Fy Fz|.",
+        "W = F·d = Fd cos θ (J)",
+        "τ = r × F, |τ| = rF sin θ (N·m); L = r × p; τ_net = 0 ⟹ L conserved"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "vectors",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Applications: work, torque, angular momentum\" is a application & impact topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The two products split mechanics: projections (dot) earn energy, perpendiculars (cross) turn things - cos th and sin th are the physics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The two products split mechanics: projections (dot) earn energy, perpendiculars (cross) turn things - cos th and sin th are the physics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Work: W = F.d = F d cos th; scalar, unit joule; zero when F perp d; negative when opposing. Torque: tau = r x F; magnitude r F sin th = moment arm x force; axial vector by right-hand rule; unit N.m; zero when force line passes through the pivot. Angular momentum: L = r x p; conserved when net torque is zero (tau = dL/dt). Parallelogram law of forces: resultant magnitude sqrt(F1^2 + F2^2 + 2F1F2 cos alpha). Component route: torque from determinant |i j k; rx ry rz; Fx Fy Fz|. · The two products split mechanics: projections (dot) earn energy, perpendiculars (cross) turn things - cos th and sin th are the physics."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "W = F·d = Fd cos θ (J) · τ = r × F, |τ| = rF sin θ (N·m); L = r × p; τ_net = 0 ⟹ L conserved · Resultant of two forces: √(F₁² + F₂² + 2F₁F₂cos α)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Vectors at Work (Literally) → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The hinge theorem — a door's handle is far from the hinge because torque scales with r: same push, more turn. · Compute the work done by 10 N at 60° over 5 m. · Find the torque of F = 3î + 4ĵ N acting at r = 2î + ĵ m."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote units: joules for work, N·m for torque - mixing them is a real mark loss. · Work: F d cos th. Torque magnitude: r F sin th. Component torque: determinant, keep the k-hat for planar forces. Zero cases: perpendicular force (work), force through pivot (torque)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: The two products split mechanics: projections (dot) earn energy, perpendiculars (cross) turn things - cos th and sin th are the physics.",
+      "Study 1. Topic Introduction — Vectors at Work (Literally)",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Vectors at Work (Literally)",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "τ…",
+        "Re…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Fi…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "W…"
+      ]
+    },
+    "summary": "Vectors run mechanics. **Work** is the dot product **W = F·d = Fd cos θ** — a signed scalar, zero for perpendicular force, measured in joules (10 N at 60° over 5 m gives 25 J). **Torque** is the cross product **τ = r × F**, magnitude **rF sin θ** = moment arm × force, an axial vector in N·m, zero when the force's line passes through the pivot (the hinge principle); computed from components as a determinant (3î+4ĵ N at 2î+ĵ gives 5k̂ N·m). **Angular momentum** L = r × p is conserved whenever net torque vanishes — the theorem behind Kepler's second law. The parallelogram law √(F₁² + F₂² + 2F₁F₂cos α) closes the statics bridge. Dot for along, cross for across: the whole topic in six words."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**NEB-style (3m): A force of 10 N acts at 60° to a displacement of 5 m. Find the work done.** — **Formula:** W = **F·d** = F d cos θ, the dot product of force and displacement. **Substitute:** W = 10 × 5 × cos 60° = 50 × ½ = **25 J**. **Reading:** the force component along the displacement is F cos θ = 10 cos 60° = 5 N; only this component earns energy, while the perpendicular component F sin θ = 5√3 N does zero work (θ = 90° case of the theorem). The answer is positive because the force assists the motion.",
+      "**NEB-style (3m): A force F = 3î + 4ĵ N acts at a point with position vector r = 2î + ĵ m from the pivot. Find the torque about the pivot.** — **Formula:** τ = **r × F**. **Determinant:** |î ĵ k̂; 2 1 0; 3 4 0| = î[(1)(0) − (0)(4)] − ĵ[(2)(0) − (0)(3)] + k̂[(2)(4) − (1)(3)] = 0î − 0ĵ + **5k̂**. **Answer:** τ = **5k̂ N·m** — magnitude 5 N·m directed along the positive z-axis (out of the plane), by the right-hand rule. Since all r and F vectors lie in the xy-plane, the torque is purely axial about z — the determinant's î and ĵ components vanish exactly because rz = Fz = 0.",
+      "**NEB-style (2m): Explain why a force directed along the line joining the pivot to its point of application produces no torque.** — Torque is **τ = r × F** with magnitude rF sin θ, where θ is the angle between the position vector r and the force F. If F points **along the line through the pivot**, then θ = 0° or 180° and **sin θ = 0**, so |τ| = 0 — the force's line of action passes through the pivot and its **moment arm** (perpendicular distance r sin θ) is zero. Physically: pushing a door directly at the hinge cannot rotate it, no matter how hard you push. The same theorem explains why central forces (gravity along r) give planets zero torque and conserved angular momentum.",
+      "***The hinge theorem*** — a door's handle is far from the hinge because torque scales with r: same push, more turn.",
+      "Explain: Work: W = F.d = F d cos th; scalar, unit joule; zero when F perp d; negative when opposing. Torque: tau = r x F; magnitude r F sin th = moment arm x force; axial vector by right-hand rule; unit N.m; zero when force line passes through the pivot. Angular momentum: L = r x p; conserved when net torque is zero (tau = dL/dt). Parallelogram law of forces: resultant magnitude sqrt(F1^2 + F2^2 + 2F1F2 cos alpha). Component route: torque from determinant |i j k; rx ry rz; Fx Fy Fz|."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Applications: work, torque, angular momentum\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Applications: work, torque, angular momentum — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Work: W = F.d = F d cos th; scalar, unit joule; zero when F perp d; negative when opposing. Torque: tau = r x F; magnitude r F sin th = moment arm x force; axial vector by right-hand rule; unit N.m; zero when force line…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "W = F·d = Fd cos θ (J)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "τ = r × F, |τ| = rF sin θ (N·m); L = r × p; τ_net = 0 ⟹ L conserved",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Resultant of two forces: √(F₁² + F₂² + 2F₁F₂cos α)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The two products split mechanics: projections (dot) earn energy, perpendiculars (cross) turn things - cos th and sin th are the physics.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Work is a vector quantity. ✅ Work is scalar",
+          "the dot product F·d has magnitude only."
+        ],
+        [
+          "❌ Torque r×F equals F×r. ✅ Cross products anti-commute",
+          "r×F = −F×r; the rotation direction flips."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "W = F·d = Fd cos θ (J)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "τ = r × F, |τ| = rF sin θ (N·m); L = r × p; τ_net = 0 ⟹ L conserved",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Resultant of two forces: √(F₁² + F₂² + 2F₁F₂cos α)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Work: F d cos th. Torque magnitude: r F sin th. Component torque: determinant, keep the k-hat for planar forces. Zero cases: perpendicular force (work), force through pivot (torque).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Work done is maximum when force and displacement are:",
+          "B",
+          "cosθ = 1 for parallel."
+        ],
+        [
+          "Q2",
+          "Torque is zero when:",
+          "B",
+          "sinθ = 0 — force through the pivot."
+        ],
+        [
+          "Q3",
+          "Angular momentum is conserved when:",
+          "B",
+          "dL/dt = τ — zero torque conserves L."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Applications: work, torque, angular momentum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Applications: work, torque, angular momentum  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Applications: work, torque, angular momentum",
+        "1. Topic Introduction — Vectors at Work (Literally)",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Applications: work, torque, angular momentum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Applications: work, torque, angular momentum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Work: W = F.d = F d cos th; scalar, unit joule; zero when F perp d; negative when opposing. Torque: tau = r x F; magnitude r F sin th = moment arm x force; axial vector by right-hand rule; unit N.m; zero when force line passes through the pivot. Angular momentum: L = r x p; conserved when net torque is zero (tau = dL/dt). Parallelogram law of forces: resultant magnitude sqrt(F1^2 + F2^2 + 2F1F2 cos alpha). Component route: torque from determinant |i j k; rx ry rz; Fx Fy Fz|.",
+        "W = F·d = Fd cos θ (J)",
+        "τ = r × F, |τ| = rF sin θ (N·m); L = r × p; τ_net = 0 ⟹ L conserved"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Applications: work, torque, angular momentum",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Vectors run mechanics. **Work** is the dot product **W = F·d = Fd cos θ** — a signed scalar, zero for perpendicular force, measured in joules (10 N at 60° over 5 m gives 25 J). **Torque** is the cross product **τ = r × F**, magnitude **rF sin θ** = moment arm × force, an axial vector in N·m, zero when the force's line passes through the pivot (the hinge principle); computed from components as a determinant (3î+4ĵ N at 2î+ĵ gives 5k̂ N·m). **Angular momentum** L = r × p is conserved whenever net torque vanishes — the theorem behind Kepler's second law. The parallelogram law √(F₁² + F₂² + 2F₁F₂cos α) closes the statics bridge. Dot for along, cross for across: the whole topic in six words.",
+          "The two products split mechanics: projections (dot) earn energy, perpendiculars (cross) turn things - cos th and sin th are the physics.",
+          "Work: W = F.d = F d cos th; scalar, unit joule; zero when F perp d; negative when opposing. Torque: tau = r x F; magnitude r F sin th = moment arm x force; axial vector by right-hand rule; unit N.m; zero when force line passes through the pivot. Angular momentum: L = r x p; conserved when net torque is zero (tau = dL/dt). Parallelogram law of forces: resultant magnitude sqrt(F1^2 + F2^2 + 2F1F2 cos alpha). Component route: torque from determinant |i j k; rx ry rz; Fx Fy Fz|."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Vectors at Work (Literally)",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"W = F.d; tau = r x F with magnitude = moment arm x force; L = r x p is conserved when net torque vanishes.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "W = F·d = Fd cos θ (J)",
+          "τ = r × F, |τ| = rF sin θ (N·m); L = r × p; τ_net = 0 ⟹ L conserved",
+          "Resultant of two forces: √(F₁² + F₂² + 2F₁F₂cos α)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The hinge theorem*** — a door's handle is far from the hinge because torque scales with r: same push, more turn."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Work is a vector quantity. ✅ Work is scalar — the dot product F·d has magnitude only.",
+          "❌ Torque r×F equals F×r. ✅ Cross products anti-commute — r×F = −F×r; the rotation direction flips."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Work: F d cos th. Torque magnitude: r F sin th. Component torque: determinant, keep the k-hat for planar forces. Zero cases: perpendicular force (work), force through pivot (torque).",
+          "Quote units: joules for work, N·m for torque - mixing them is a real mark loss."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (3m): A force of 10 N acts at 60° to a displacement of 5 m. Find the work done.** — **Formula:** W = **F·d** = F d cos θ, the dot product of force and displacement. **Substitute:** W = 10 × 5 × cos 60° = 50 × ½ = **25 J**. **Reading:** the force component along the displacement is F cos θ = 10 cos 60° = 5 N; only this component earns energy, while the perpendicular component F sin θ = 5√3 N does zero work (θ = 90° case of the theorem). The answer is positive because the force assists the motion.",
+          "**NEB-style (3m): A force F = 3î + 4ĵ N acts at a point with position vector r = 2î + ĵ m from the pivot. Find the torque about the pivot.** — **Formula:** τ = **r × F**. **Determinant:** |î ĵ k̂; 2 1 0; 3 4 0| = î[(1)(0) − (0)(4)] − ĵ[(2)(0) − (0)(3)] + k̂[(2)(4) − (1)(3)] = 0î − 0ĵ + **5k̂**. **Answer:** τ = **5k̂ N·m** — magnitude 5 N·m directed along the positive z-axis (out of the plane), by the right-hand rule. Since all r and F vectors lie in the xy-plane, the torque is purely axial about z — the determinant's î and ĵ components vanish exactly because rz = Fz = 0."
+        ]
+      }
+    ]
+  }
 }

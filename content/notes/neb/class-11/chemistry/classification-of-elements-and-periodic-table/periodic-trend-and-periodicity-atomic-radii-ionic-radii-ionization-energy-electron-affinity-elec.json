@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "classification-of-elements-and-periodic-table",
@@ -326,6 +326,355 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Classification of Elements and Periodic Table), \"Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)\" is a quantitative concept topic. It builds on: IUPAC classification of elements; Nuclear charge and effective nuclear charge. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall IUPAC classification of elements and Nuclear charge and effective nuclear charge before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Radius: covalent/van der Waals/metallic definitions; decreases across (Z_eff ↑), increases down (new shell). Cation < atom < anion; isoelectronic size falls as Z rises. IE rises across (dips Be→B: 2s² vs 2p¹; N→O: half-filled vs pairing), falls down; IE₁ < IE₂ < IE₃ with a huge jump at core crossing. EA: Cl most negative (−349); noble gases positive. EN: F = 4.0 max. Metallic character falls across, rises down. · Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Z_eff = Z − σ (drives every trend)\n- M(g) → M⁺(g) + e⁻, IE₁; IE₁ < IE₂ < IE₃\n- Isoelectronic radius ∝ 1/Z (approx)\n- Pauling EN: F 4.0 > O 3.5 > N 3.0 > Cl 3.0 … Cs 0.7"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — One Contest, Six Trends → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Na IE₁ = 496 → IE₂ = 4562 kJ mol⁻¹ — a 9× jump: the second electron comes from the neon core. Successive-IE jumps are how shell structure was proven. · Why is the van der Waals radius of Ar larger than the covalent radius of Cl? · Predict and explain the trend in IE for the third-period elements Na to Ar, naming both dips in period 2 analogues."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For irregularity questions, always write both configurations first (Mg 3s², Al 3s²3p¹) — the subshell contrast is the mark-earner; the numbers (738 vs 578) are garnish. · \"Across: small, tight, greedy, non-metallic. Down: big, loose, generous, metallic.\" IE dips: \"Be-B = s vs p; N-O = half-filled vs pair.\" Isoelectronic: more protons, smaller ion."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Nuclear charge and effective nuclear charge",
+      "Read the core definition: Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O fo…",
+      "Study 1. Topic Introduction — One Contest, Six Trends",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — One Contest, Six Trends",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Pr…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Six trends, one contest. Across a period Z_eff climbs (same-shell shielding is poor): **radii shrink** (Na 186 → Cl 99 pm), **ionisation energy climbs** with two dips — Be→B (2s² vs 2p¹) and N→O (half-filled vs pairing) — **electron affinity and electronegativity rise** (Cl most negative EA, F highest EN), and **metallic character falls**. Down a group each new shell wins the contest: radii grow, IE falls, metals get more reactive (Cs the practical extreme). Ionic sizes obey Z_eff per electron: cations shrink below their atoms (Na⁺ 95 pm), anions swell above theirs (Cl⁻ 181 pm), and isoelectronic ions shrink as Z rises (O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺). NEB 2022's irregularities — Mg > Al in IE and Na > Cl in radius — are not exceptions to the trends but their sharpest demonstrations: subshell stability and Z_eff decide everything."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Classification of Elements and Periodic Table",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 133,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 133,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Classification of elements into different groups, periods and blocks",
+      "IUPAC classification of elements",
+      "Nuclear charge and effective nuclear charge"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2022 (3m): Explain the periodic irregularities: (a) IE₁ of Mg is greater than that of Al although Mg is to the left of Al; (b) the atomic radius of Na is greater than that of Cl.** — **(a)** Mg = [Ne] 3s², Al = [Ne] 3s² 3p¹. Mg's first electron is removed from a **completely filled, stable 3s²** subshell; Al's from the higher-energy, shielded **3p** electron — easier to remove (Mg 738 vs Al 578 kJ mol⁻¹). **(b)** Both atoms fill n = 3, but Z_eff on that shell rises from ≈ +1 (Na, 3s¹) to ≈ +7 (Cl, 3s²3p⁵); the stronger net pull drags chlorine's shell inward — Na 186 pm vs Cl 99 pm. Radius tracks Z_eff, not electron count.",
+      "**NEB-style (3m): How do atomic radii vary across a period and down a group? Give one reason for each.** — **Across a period:** radius decreases (Li 152 → F 71 pm; Na 186 → Cl 99 pm) — electrons enter the same shell while Z_eff rises, pulling the shell inward. **Down a group:** radius increases (Li 152 → Na 186 → K 231 pm) — each element adds a new principal shell, and shielding keeps Z_eff on the valence shell nearly constant, so the extra n dominates.",
+      "**NEB-style (2m): Define ionisation energy and explain why IE₁ < IE₂ < IE₃.** — IE₁ is the minimum energy to remove the most loosely bound electron from an isolated gaseous atom. Each successive removal pulls a more tightly held electron from an **increasingly positive ion** (higher Z_eff per electron), so IE₁ < IE₂ < IE₃, with a sharp jump at a core-shell crossing.",
+      "**NEB-style (2m): Distinguish electron affinity from electronegativity.** — **EA:** energy released when an **isolated gaseous atom** gains an electron (Cl: −349 kJ mol⁻¹) — a measurable thermodynamic quantity. **EN:** the relative tendency of a **bonded** atom to attract the shared electron pair (Pauling scale, F = 4.0) — a unitless comparative index. Both rise across and fall down the table, but they are not the same quantity.",
+      "***Na IE₁ = 496 → IE₂ = 4562 kJ mol⁻¹*** — a 9× jump: the second electron comes from the neon core. Successive-IE jumps are how shell structure was proven."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Radius: covalent/van der Waals/metallic definitions; decreases across (Z_eff ↑), increases down (new shell). Cation < atom < anion; isoelectronic size falls as Z rises. IE rises across (dips Be→B: 2s² vs 2p¹; N→O: half-f…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Z_eff = Z − σ (drives every trend)\n- M(g) → M⁺(g) + e⁻, IE₁; IE₁ < IE₂ < IE₃\n- Isoelectronic radius ∝ 1/Z (approx)\n- Pauling EN: F 4.0 > O 3.5 > N 3.0 > Cl 3.0 … Cs 0.7",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Irregularities are the exam: Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "IE dips vs steady rise",
+          "the period trend is \"increases with two dips\" — Be→B and N→O. A flat \"increases\" answer misses the marks reserved for the irregularities."
+        ],
+        [
+          "Cation shrinkage is not just electron loss",
+          "losing the whole outer shell (Na⁺) dominates; but even same-shell loss (Fe³⁺ vs Fe²⁺) shrinks the ion because Z_eff per electron rises."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Z_eff = Z − σ (drives every trend)\n- M(g) → M⁺(g) + e⁻, IE₁; IE₁ < IE₂ < IE₃\n- Isoelectronic radius ∝ 1/Z (approx)\n- Pauling EN: F 4.0 > O 3.5 > N 3.0 > Cl 3.0 … Cs 0.7",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Across: small, tight, greedy, non-metallic. Down: big, loose, generous, metallic.\" IE dips: \"Be-B = s vs p; N-O = half-filled vs pair.\" Isoelectronic: more protons, smaller ion.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Across a period, atomic radius:",
+          "B",
+          "Rising Z_eff pulls the same shell inward."
+        ],
+        [
+          "Q2",
+          "Down a group, ionisation energy:",
+          "B",
+          "Larger n and stronger shielding."
+        ],
+        [
+          "Q3",
+          "The first ionisation energy of Al is lower than Mg because Al's electron is removed from:",
+          "B",
+          "Higher-energy, shielded 3p vs stable filled 3s²."
+        ],
+        [
+          "Q4",
+          "The most negative electron affinity belongs to:",
+          "B",
+          "Cl: −349 kJ mol⁻¹."
+        ],
+        [
+          "Q5",
+          "The element with the highest electronegativity is:",
+          "B",
+          "Pauling 4.0."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear charge and effective nuclear charge",
+        "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)",
+        "1. Topic Introduction — One Contest, Six Trends",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Radius: covalent/van der Waals/metallic definitions; decreases across (Z_eff ↑), increases down (new shell). Cation < atom < anion; isoelectronic size falls as Z rises. IE rises across (dips Be→B: 2s² vs 2p¹; N→O: half-filled vs pairing), falls down; IE₁ < IE₂ < IE₃ with a huge jump at core crossing. EA: Cl most negative (−349); noble gases positive. EN: F = 4.0 max. Metallic character falls across, rises down.",
+        "- Z_eff = Z − σ (drives every trend)\n- M(g) → M⁺(g) + e⁻, IE₁; IE₁ < IE₂ < IE₃\n- Isoelectronic radius ∝ 1/Z (approx)\n- Pauling EN: F 4.0 > O 3.5 > N 3.0 > Cl 3.0 … Cs 0.7"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Six trends, one contest. Across a period Z_eff climbs (same-shell shielding is poor): **radii shrink** (Na 186 → Cl 99 pm), **ionisation energy climbs** with two dips — Be→B (2s² vs 2p¹) and N→O (half-filled vs pairing) — **electron affinity and electronegativity rise** (Cl most negative EA, F highest EN), and **metallic character falls**. Down a group each new shell wins the contest: radii grow, IE falls, metals get more reactive (Cs the practical extreme). Ionic sizes obey Z_eff per electron: cations shrink below their atoms (Na⁺ 95 pm), anions swell above theirs (Cl⁻ 181 pm), and isoelectronic ions shrink as Z rises (O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺). NEB 2022's irregularities — Mg > Al in IE and Na > Cl in radius — are not exceptions to the trends but their sharpest demonstrations: subshell stability and Z_eff decide everything.",
+          "**Irregularities are the exam:** Mg > Al (3s² filled vs 3p¹) and Na > Cl radius (Z_eff on the same shell) — NEB 2022's pair; add Be→B and N→O for the complete IE picture.",
+          "Radius: covalent/van der Waals/metallic definitions; decreases across (Z_eff ↑), increases down (new shell). Cation < atom < anion; isoelectronic size falls as Z rises. IE rises across (dips Be→B: 2s² vs 2p¹; N→O: half-filled vs pairing), falls down; IE₁ < IE₂ < IE₃ with a huge jump at core crossing. EA: Cl most negative (−349); noble gases positive. EN: F = 4.0 max. Metallic character falls across, rises down."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — One Contest, Six Trends",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Atomic radius decreases across a period because the increasing effective nuclear charge pulls the same shell inward.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Z_eff = Z − σ (drives every trend)\n- M(g) → M⁺(g) + e⁻, IE₁; IE₁ < IE₂ < IE₃\n- Isoelectronic radius ∝ 1/Z (approx)\n- Pauling EN: F 4.0 > O 3.5 > N 3.0 > Cl 3.0 … Cs 0.7"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Na IE₁ = 496 → IE₂ = 4562 kJ mol⁻¹*** — a 9× jump: the second electron comes from the neon core. Successive-IE jumps are how shell structure was proven."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**IE dips vs steady rise:** the period trend is \"increases with two dips\" — Be→B and N→O. A flat \"increases\" answer misses the marks reserved for the irregularities.",
+          "**Cation shrinkage is not just electron loss:** losing the whole outer shell (Na⁺) dominates; but even same-shell loss (Fe³⁺ vs Fe²⁺) shrinks the ion because Z_eff per electron rises."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Across: small, tight, greedy, non-metallic. Down: big, loose, generous, metallic.\" IE dips: \"Be-B = s vs p; N-O = half-filled vs pair.\" Isoelectronic: more protons, smaller ion.",
+          "For irregularity questions, always write both configurations first (Mg 3s², Al 3s²3p¹) — the subshell contrast is the mark-earner; the numbers (738 vs 578) are garnish."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2022 (3m): Explain the periodic irregularities: (a) IE₁ of Mg is greater than that of Al although Mg is to the left of Al; (b) the atomic radius of Na is greater than that of Cl.** — **(a)** Mg = [Ne] 3s², Al = [Ne] 3s² 3p¹. Mg's first electron is removed from a **completely filled, stable 3s²** subshell; Al's from the higher-energy, shielded **3p** electron — easier to remove (Mg 738 vs Al 578 kJ mol⁻¹). **(b)** Both atoms fill n = 3, but Z_eff on that shell rises from ≈ +1 (Na, 3s¹) to ≈ +7 (Cl, 3s²3p⁵); the stronger net pull drags chlorine's shell inward — Na 186 pm vs Cl 99 pm. Radius tracks Z_eff, not electron count.",
+          "**NEB-style (3m): How do atomic radii vary across a period and down a group? Give one reason for each.** — **Across a period:** radius decreases (Li 152 → F 71 pm; Na 186 → Cl 99 pm) — electrons enter the same shell while Z_eff rises, pulling the shell inward. **Down a group:** radius increases (Li 152 → Na 186 → K 231 pm) — each element adds a new principal shell, and shielding keeps Z_eff on the valence shell nearly constant, so the extra n dominates."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Across a period, atomic radius:",
     "saq": "5-mark SAQ: Six trends, one contest. Across a period Z_eff climbs (same-shell shielding is poor): **radii shrink** (Na 186 → Cl 99 pm), **ionisation energy climbs** with two dips — Be→B (2s² vs 2p¹) and N→O (half-filled vs pairing) — **electron affinity and electronegativity rise** (Cl most negative EA, F highest EN), and **metallic character falls**. Down a group each new shell wins the contest: radii grow, IE falls, metals get more reactive (Cs the practical extreme). Ionic sizes obey Z_eff per electron: cations shrink below their atoms (Na⁺ 95 pm), anions swell above theirs (Cl⁻ 181 pm), and isoelectronic ions shrink as Z rises (O²⁻ > F⁻ > Na⁺ > Mg²⁺ > Al³⁺). NEB 2022's irregularities — Mg > Al in IE and Na > Cl in radius — are not exceptions to the trends but their sharpest demonstrations: subshell stability and Z_eff decide everything. Use - Z_eff = Z − σ (drives every trend)\n- M(g) → M⁺(g) + e⁻, IE₁; IE₁ < IE₂ < IE₃\n- Isoelectronic radius ∝ 1/Z (approx)\n- Pauling EN: F 4.0 > O 3.5 > N 3.0 > Cl 3.0 … Cs 0.7. Write five distinct 1-mark elements.",
@@ -343,6 +692,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/05-periodic-trend-and-periodicity-atomic-radii-ionic-radii-ionization-energy-electron-affinity-elec.json"
     ]

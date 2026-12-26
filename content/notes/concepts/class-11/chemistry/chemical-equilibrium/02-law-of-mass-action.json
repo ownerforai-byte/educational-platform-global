@@ -298,5 +298,384 @@
   },
   "numericals": [
     "Problem: Derive the Kc expression for PCl₅ ⇌ PCl₃ + Cl₂."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Law of mass action — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Law of mass action Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+        "Law of mass action",
+        "1. Topic Introduction — The Law Behind Every Equilibrium Constant",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Law of mass action — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Law of mass action labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Active mass = molar concentration; solids/pure liquids = constant (omitted). Law of mass action: rate proportional to product of active masses raised to coefficients. Derivation: k_f[A]^a[B]^b = k_r[C]^c[D]^d → Kc = k_f/k_r = [C]^c[D]^d/[A]^a[B]^b. Kc depends only on temperature; catalyst no effect. Reverse → 1/Kc; double → Kc². Units (mol/L)^Δn; N₂+3H₂⇌2NH₃ gives (mol/L)⁻²; HI gives dimensionless.",
+        "- rate = k[A]^a[B]^b\n- Kc = [C]^c[D]^d / [A]^a[B]^b = k_f/k_r\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³)\n- CaCO₃(s) ⇌ CaO(s) + CO₂(g): Kc = [CO₂]\n- Units of Kc = (mol/L)^Δn"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-equilibrium",
+    "syllabusIndex": 110,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Physical and chemical equilibrium; dynamic nature of chemical equilibrium"
+    ],
+    "leadsTo": [
+      "Expression for equilibrium constant and its importance",
+      "Relationship between Kp and Kc",
+      "Le Chatelier's Principle (numericals not required)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Equilibrium",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 110,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Equilibrium), \"Law of mass action\" is a law & principle topic. It builds on: Physical and chemical equilibrium; dynamic nature of chemical equilibrium. It prepares the learner for: Expression for equilibrium constant and its importance; Relationship between Kp and Kc. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The law of mass action is Le Chatelier's quantitative root: adding reactant raises the denominator, unbalancing the fraction, and the reaction must shift forward to restore Kc — concentration effects are arithmetic, not mystery.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Physical and chemical equilibrium; dynamic nature of chemical equilibrium before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The law of mass action is Le Chatelier's quantitative root: adding reactant raises the denominator, unbalancing the fraction, and the reaction must shift forward to restore Kc — concentration effects are arithmetic, not mystery."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Active mass = molar concentration; solids/pure liquids = constant (omitted). Law of mass action: rate proportional to product of active masses raised to coefficients. Derivation: k_f[A]^a[B]^b = k_r[C]^c[D]^d → Kc = k_f/k_r = [C]^c[D]^d/[A]^a[B]^b. Kc depends only on temperature; catalyst no effect. Reverse → 1/Kc; double → Kc². Units (mol/L)^Δn; N₂+3H₂⇌2NH₃ gives (mol/L)⁻²; HI gives dimensionless. · The law of mass action is Le Chatelier's quantitative root: adding reactant raises the denominator, unbalancing the fraction, and the reaction must shift forward to restore Kc — concentration effects are arithmetic, not mystery."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- rate = k[A]^a[B]^b\n- Kc = [C]^c[D]^d / [A]^a[B]^b = k_f/k_r\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³)\n- CaCO₃(s) ⇌ CaO(s) + CO₂(g): Kc = [CO₂]\n- Units of Kc = (mol/L)^Δn"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Law Behind Every Equilibrium Constant → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The Haber expression — [NH₃]²/([N₂][H₂]³) printed on every fertiliser-plant flow sheet: the whole ammonia industry optimises against one fraction. · Write Kc expressions with units for PCl₅ ⇌ PCl₃ + Cl₂ and 2SO₂ + O₂ ⇌ 2SO₃. · If Kc = 4 for A ⇌ B, find Kc for 2B ⇌ 2A."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In derivations, define active mass before using it and show the rate-equality step explicitly — the algebra from rates to Kc is where the marks live. · Expression recipe: \"products up, reactants down, coefficients as powers, solids out\". Flip/scale rules: reverse 1/Kc, double Kc², halve √Kc. Units: (mol/L)^Δn."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+      "Read the core definition: The law of mass action is Le Chatelier's quantitative root: adding reactant raises the denominator, unbalancing the fraction, and the reacti…",
+      "Study 1. Topic Introduction — The Law Behind Every Equilibrium Constant",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Law Behind Every Equilibrium Constant",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "If…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Cal…"
+      ],
+      "examFocus": [
+        "…",
+        "E…"
+      ]
+    },
+    "summary": "The law of mass action converts equilibrium's rate-tie into a fraction. **Active mass** is molar concentration — except for pure solids and liquids, whose constant active masses (unity) banish them from every expression. Stated, the law says rate ∝ product of active masses raised to their coefficients; applied to aA + bB ⇌ cC + dD, the tie k_f[A]^a[B]^b = k_r[C]^c[D]^d rearranges to **Kc = [C]^c[D]^d/[A]^a[B]^b = k_f/k_r** — a constant that answers to temperature alone. The bookkeeping rules follow: reverse the equation and Kc flips to 1/Kc, scale the coefficients and Kc takes the corresponding power, and units are (mol/L)^Δn (−2 for ammonia synthesis, zero for HI). The expression gallery — [NH₃]²/([N₂][H₂]³), [NO₂]²/[N₂O₄], bare [CO₂] for calcite — is the alphabet of topics 54 and 55, and the same fraction unbalancing under added reactant is the engine of Le Chatelier."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB-style (3m): State the law of mass action. Derive the expression for the equilibrium constant Kc for the general reaction aA + bB ⇌ cC + dD.** — **Statement:** at constant temperature, the rate of a chemical reaction is directly proportional to the product of the active masses (molar concentrations) of the reactants, each raised to the power of its stoichiometric coefficient in the balanced equation. **Derivation:** for aA + bB ⇌ cC + dD, the law gives rate(forward) = k_f[A]^a[B]^b and rate(reverse) = k_r[C]^c[D]^d, where k_f and k_r are the specific rate constants of the forward and reverse reactions. At equilibrium the two rates are equal: k_f[A]^a[B]^b = k_r[C]^c[D]^d. Dividing both sides by [A]^a[B]^b and by k_r: [C]^c[D]^d / [A]^a[B]^b = k_f/k_r. The ratio of two constants (both depending only on temperature) is itself a constant — the **equilibrium constant Kc**: Kc = [C]^c[D]^d / [A]^a[B]^b. Its value depends only on temperature; initial concentrations, pressure and catalysts do not affect it.",
+      "**NEB-style (2m): Write the equilibrium constant expression and units for (a) N₂(g) + 3H₂(g) ⇌ 2NH₃(g) and (b) CaCO₃(s) ⇌ CaO(s) + CO₂(g).** — **(a)** Kc = [NH₃]² / ([N₂][H₂]³) — each coefficient becomes a power. Δn = (moles gaseous products) − (moles gaseous reactants) = 2 − 4 = −2, so the units are (mol/L)⁻², i.e. L²/mol². **(b)** Calcium carbonate and calcium oxide are pure solids: their active masses are constant and conventionally taken as unity, so they do not appear. Kc = **[CO₂]**, with Δn = 1 and units mol/L.",
+      "**NEB-style (2m): The equilibrium constant for H₂(g) + I₂(g) ⇌ 2HI(g) is 49 at 450 °C. Calculate Kc for (a) 2HI ⇌ H₂ + I₂ and (b) ½H₂ + ½I₂ ⇌ HI at the same temperature.** — **(a)** Reversing an equation inverts its equilibrium constant: Kc = 1/49 ≈ **0.0204**. **(b)** Halving all coefficients takes the square root of the constant: Kc = √49 = **7**. Both values hold only at the same temperature (450 °C), since Kc is a function of temperature alone.",
+      "***The Haber expression*** — [NH₃]²/([N₂][H₂]³) printed on every fertiliser-plant flow sheet: the whole ammonia industry optimises against one fraction.",
+      "Explain: Active mass = molar concentration; solids/pure liquids = constant (omitted). Law of mass action: rate proportional to product of active masses raised to coefficients. Derivation: k_f[A]^a[B]^b = k_r[C]^c[D]^d → Kc = k_f/k_r = [C]^c[D]^d/[A]^a[B]^b. Kc depends only on temperature; catalyst no effect. Reverse → 1/Kc; double → Kc². Units (mol/L)^Δn; N₂+3H₂⇌2NH₃ gives (mol/L)⁻²; HI gives dimensionless."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Law of mass action\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Law of mass action — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Active mass = molar concentration; solids/pure liquids = constant (omitted). Law of mass action: rate proportional to product of active masses raised to coefficients. Derivation: k_f[A]^a[B]^b = k_r[C]^c[D]^d → Kc = k_f/…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- rate = k[A]^a[B]^b\n- Kc = [C]^c[D]^d / [A]^a[B]^b = k_f/k_r\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³)\n- CaCO₃(s) ⇌ CaO(s) + CO₂(g): Kc = [CO₂]\n- Units of Kc = (mol/L)^Δn",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The law of mass action is Le Chatelier's quantitative root: adding reactant raises the denominator, unbalancing the fraction, and the reaction must shift forward to restore Kc — concentration effects are arithmetic, not…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- rate = k[A]^a[B]^b\n- Kc = [C]^c[D]^d / [A]^a[B]^b = k_f/k_r\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³)\n- CaCO₃(s) ⇌ CaO(s) + CO₂(g): Kc = [CO₂]\n- Units of Kc = (mol/L)^Δn",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Expression recipe: \"products up, reactants down, coefficients as powers, solids out\". Flip/scale rules: reverse 1/Kc, double Kc², halve √Kc. Units: (mol/L)^Δn.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The law of mass action relates rate to:",
+          "B",
+          "Rate ∝ product of concentrations."
+        ],
+        [
+          "Q2",
+          "Kc is independent of:",
+          "B",
+          "Depends only on T."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Law of mass action — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Law of mass action Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+        "Law of mass action",
+        "1. Topic Introduction — The Law Behind Every Equilibrium Constant",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Law of mass action — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Law of mass action labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Active mass = molar concentration; solids/pure liquids = constant (omitted). Law of mass action: rate proportional to product of active masses raised to coefficients. Derivation: k_f[A]^a[B]^b = k_r[C]^c[D]^d → Kc = k_f/k_r = [C]^c[D]^d/[A]^a[B]^b. Kc depends only on temperature; catalyst no effect. Reverse → 1/Kc; double → Kc². Units (mol/L)^Δn; N₂+3H₂⇌2NH₃ gives (mol/L)⁻²; HI gives dimensionless.",
+        "- rate = k[A]^a[B]^b\n- Kc = [C]^c[D]^d / [A]^a[B]^b = k_f/k_r\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³)\n- CaCO₃(s) ⇌ CaO(s) + CO₂(g): Kc = [CO₂]\n- Units of Kc = (mol/L)^Δn"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Law of mass action",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The law of mass action converts equilibrium's rate-tie into a fraction. **Active mass** is molar concentration — except for pure solids and liquids, whose constant active masses (unity) banish them from every expression. Stated, the law says rate ∝ product of active masses raised to their coefficients; applied to aA + bB ⇌ cC + dD, the tie k_f[A]^a[B]^b = k_r[C]^c[D]^d rearranges to **Kc = [C]^c[D]^d/[A]^a[B]^b = k_f/k_r** — a constant that answers to temperature alone. The bookkeeping rules follow: reverse the equation and Kc flips to 1/Kc, scale the coefficients and Kc takes the corresponding power, and units are (mol/L)^Δn (−2 for ammonia synthesis, zero for HI). The expression gallery — [NH₃]²/([N₂][H₂]³), [NO₂]²/[N₂O₄], bare [CO₂] for calcite — is the alphabet of topics 54 and 55, and the same fraction unbalancing under added reactant is the engine of Le Chatelier.",
+          "The law of mass action is Le Chatelier's quantitative root: adding reactant raises the denominator, unbalancing the fraction, and the reaction must shift forward to restore Kc — concentration effects are arithmetic, not mystery.",
+          "Active mass = molar concentration; solids/pure liquids = constant (omitted). Law of mass action: rate proportional to product of active masses raised to coefficients. Derivation: k_f[A]^a[B]^b = k_r[C]^c[D]^d → Kc = k_f/k_r = [C]^c[D]^d/[A]^a[B]^b. Kc depends only on temperature; catalyst no effect. Reverse → 1/Kc; double → Kc². Units (mol/L)^Δn; N₂+3H₂⇌2NH₃ gives (mol/L)⁻²; HI gives dimensionless."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Law Behind Every Equilibrium Constant",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"At constant temperature, the rate of a chemical reaction is directly proportional to the product of the active masses of the reactants.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- rate = k[A]^a[B]^b\n- Kc = [C]^c[D]^d / [A]^a[B]^b = k_f/k_r\n- N₂ + 3H₂ ⇌ 2NH₃: Kc = [NH₃]²/([N₂][H₂]³)\n- CaCO₃(s) ⇌ CaO(s) + CO₂(g): Kc = [CO₂]\n- Units of Kc = (mol/L)^Δn"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The Haber expression*** — [NH₃]²/([N₂][H₂]³) printed on every fertiliser-plant flow sheet: the whole ammonia industry optimises against one fraction."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Expression recipe: \"products up, reactants down, coefficients as powers, solids out\". Flip/scale rules: reverse 1/Kc, double Kc², halve √Kc. Units: (mol/L)^Δn.",
+          "In derivations, define active mass before using it and show the rate-equality step explicitly — the algebra from rates to Kc is where the marks live."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): State the law of mass action. Derive the expression for the equilibrium constant Kc for the general reaction aA + bB ⇌ cC + dD.** — **Statement:** at constant temperature, the rate of a chemical reaction is directly proportional to the product of the active masses (molar concentrations) of the reactants, each raised to the power of its stoichiometric coefficient in the balanced equation. **Derivation:** for aA + bB ⇌ cC + dD, the law gives rate(forward) = k_f[A]^a[B]^b and rate(reverse) = k_r[C]^c[D]^d, where k_f and k_r are the specific rate constants of the forward and reverse reactions. At equilibrium the two rates are equal: k_f[A]^a[B]^b = k_r[C]^c[D]^d. Dividing both sides by [A]^a[B]^b and by k_r: [C]^c[D]^d / [A]^a[B]^b = k_f/k_r. The ratio of two constants (both depending only on temperature) is itself a constant — the **equilibrium constant Kc**: Kc = [C]^c[D]^d / [A]^a[B]^b. Its value depends only on temperature; initial concentrations, pressure and catalysts do not affect it.",
+          "**NEB-style (2m): Write the equilibrium constant expression and units for (a) N₂(g) + 3H₂(g) ⇌ 2NH₃(g) and (b) CaCO₃(s) ⇌ CaO(s) + CO₂(g).** — **(a)** Kc = [NH₃]² / ([N₂][H₂]³) — each coefficient becomes a power. Δn = (moles gaseous products) − (moles gaseous reactants) = 2 − 4 = −2, so the units are (mol/L)⁻², i.e. L²/mol². **(b)** Calcium carbonate and calcium oxide are pure solids: their active masses are constant and conventionally taken as unity, so they do not appear. Kc = **[CO₂]**, with Δn = 1 and units mol/L."
+        ]
+      }
+    ]
+  }
 }

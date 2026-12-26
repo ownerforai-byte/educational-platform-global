@@ -121,52 +121,59 @@
   ],
   "mindmap": {
     "centralConcept": "Concavity and points of inflection",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Concavity",
-            "points": [
-              "Concave up when f''(x) > 0 — the curve holds water",
-              "Concave down when f''(x) < 0 — the curve spills water",
-              "Concavity describes how the slope itself is changing"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Concavity is the slope's own story: f″ > 0 cups upward with increasing slopes, f″ < 0 domes downward, and inflection points are where the bend switches — the slope's own extrema, marked by crossing tangents. The candidate/verdict split rules both tables: f′ = 0 and f″ = 0 are candidate lists, sign changes are verdicts, and x⁴'s flattening cup is the permanent warning. The five-layer sketch protocol turns the two derivative tables into a picture whose every feature is a cited theorem.",
+          "Concavity is the monotonicity of the slope: the second derivative tells the first derivative's story.",
+          "f'' > 0 => concave up (slopes increasing); f'' < 0 => concave down. Point of inflection: concavity CHANGES - f'' = 0 is only a candidate; x^4 at 0 is the counterexample. Inflection candidates include f'' failures. At an inflection, f' has its own extremum - the growth rate peaks there. Tangent at inflection crosses the curve. Sketching protocol: domain, symmetry, f' table, f'' table, asymptotes."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Points of inflection",
-            "points": [
-              "A point where concavity changes sign",
-              "Necessary condition: f''(x) = 0 or undefined",
-              "Must verify the sign of f'' actually changes across the point"
-            ]
-          },
-          {
-            "name": "Testing",
-            "points": [
-              "Find where f''(x) = 0",
-              "Test the sign of f'' on each side",
-              "A sign change confirms an inflection; no change means it is not one"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Concavity and Points of Inflection",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Concavity Is the Slope's Story",
+          "4. Deep Conceptual — The Full Sketching Protocol",
+          "The definition of inflection is the sign change of f''; zeros are candidates, not verdicts."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Traps",
-            "points": [
-              "f''(x) = 0 does NOT guarantee an inflection — f(x) = x^4 at 0 is the standard counterexample",
-              "An inflection point need not be a stationary point",
-              "Concavity and monotonicity are independent properties"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "f″ > 0 ⟹ concave up; f″ < 0 ⟹ concave down",
+          "Inflection at c ⟺ f″ changes sign at c"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The flattening cup*** - x^4 at 0: f'' = 12x^2 = 0 but no sign change - the cup flattens without switching bend, so no inflection."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Declaring an inflection wherever $f''=0$, which incorrectly includes $x^4$ at 0.",
+          "Assuming every inflection point is also a maximum or minimum; $x^3$ at 0 refutes this.",
+          "Testing only whether $f''=0$ and forgetting points where $f''$ is undefined but the concavity changes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Parallel habit: f' = 0 candidates need sign changes for extrema; f'' = 0 candidates need sign changes for inflections.",
+          "In sketch questions, present the f'' table separately from the f' table - two tables, two marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): Find the intervals of concavity and the inflection points of y = x³ − 6x² + 9x.** — **Second derivative:** y″ = 6x − 12 = 6(x − 2); zero at x = 2. **Sign table:** y″ < 0 on (−∞, 2) (test 0: −12) ⟹ concave down; y″ > 0 on (2, ∞) (test 3: 6) ⟹ concave up. **Inflection:** the sign changes at x = 2 ⟹ point (2, f(2)) = (2, 8 − 24 + 18) = **(2, 2)**. **Tangent there:** y′ = 3x² − 12x + 9 ⟹ y′(2) = −3 ⟹ tangent y − 2 = −3(x − 2), which crosses the curve at the inflection. **Deep point:** the candidate (y″ = 0) became a verdict only through the sign change — and the crossing tangent is the geometric certificate that the bend truly switched.",
+          "**NEB-style (5m): Show that y = x⁴ has no inflection point even though y″(0) = 0.** — **Second derivative:** y″ = 12x²; zero at x = 0. **Sign study:** 12x² ≥ 0 for **all** x — the second derivative never changes sign ⟹ concave up on (−∞, 0) and (0, ∞) alike ⟹ **no inflection at 0**. **What happens at 0:** the cup merely flattens (y′ = 4x³ has a horizontal tangent there and y′′′(0) = 0 too) — a stationary point and absolute minimum, but the bend never switches. **Deep point:** the definition of inflection is the *sign change*, and x⁴ is its permanent counterexample to the \"y″ = 0 ⟹ inflection\" reflex; candidate and verdict are different ranks."
         ]
       }
     ]
@@ -329,6 +336,331 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Concavity and points of inflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Concavity and points of inflection  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Concavity and points of inflection",
+        "1. Topic Introduction — The Companion Doorway to Concavity and Points of Inflection",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Concavity Is the Slope's Story",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Concavity and points of inflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Concavity and points of inflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f'' > 0 => concave up (slopes increasing); f'' < 0 => concave down. Point of inflection: concavity CHANGES - f'' = 0 is only a candidate; x^4 at 0 is the counterexample. Inflection candidates include f'' failures. At an inflection, f' has its own extremum - the growth rate peaks there. Tangent at inflection crosses the curve. Sketching protocol: domain, symmetry, f' table, f'' table, asymptotes.",
+        "f″ > 0 ⟹ concave up; f″ < 0 ⟹ concave down",
+        "Inflection at c ⟺ f″ changes sign at c"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Concavity and points of inflection\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Concavity is the monotonicity of the slope: the second derivative tells the first derivative's story.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Concavity is the monotonicity of the slope: the second derivative tells the first derivative's story."
+      },
+      {
+        "stage": "Key principles",
+        "content": "f'' > 0 => concave up (slopes increasing); f'' < 0 => concave down. Point of inflection: concavity CHANGES - f'' = 0 is only a candidate; x^4 at 0 is the counterexample. Inflection candidates include f'' failures. At an inflection, f' has its own extremum - the growth rate peaks there. Tangent at inflection crosses the curve. Sketching protocol: domain, symmetry, f' table, f'' table, asymptotes. · Concavity is the monotonicity of the slope: the second derivative tells the first derivative's story."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "f″ > 0 ⟹ concave up; f″ < 0 ⟹ concave down · Inflection at c ⟺ f″ changes sign at c"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Concavity and Points of Inflection → 2. Theorem Mirror → 3. Deep Conceptual — Concavity Is the Slope's Story → 4. Deep Conceptual — The Full Sketching Protocol"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The flattening cup - x^4 at 0: f'' = 12x^2 = 0 but no sign change - the cup flattens without switching bend, so no inflection. · Find the intervals of concavity and inflection points of y = x³ − 6x² + 9x. · Show that y = x⁴ has no inflection point despite y″(0) = 0."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In sketch questions, present the f'' table separately from the f' table - two tables, two marks. · Parallel habit: f' = 0 candidates need sign changes for extrema; f'' = 0 candidates need sign changes for inflections."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Concavity is the monotonicity of the slope: the second derivative tells the first derivative's story.",
+      "Study 1. Topic Introduction — The Companion Doorway to Concavity and Points of Inflection",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Concavity Is the Slope's Story",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Concavity and Points of Inflection",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Concavity Is the Slope's Story",
+        "4. Deep Conceptual — The Full Sketching Protocol"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "I…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Sh…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "Te…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "Concavity is the slope's own story: f″ > 0 cups upward with increasing slopes, f″ < 0 domes downward, and inflection points are where the bend switches — the slope's own extrema, marked by crossing tangents. The candidate/verdict split rules both tables: f′ = 0 and f″ = 0 are candidate lists, sign changes are verdicts, and x⁴'s flattening cup is the permanent warning. The five-layer sketch protocol turns the two derivative tables into a picture whose every feature is a cited theorem."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Find the intervals of concavity and the inflection points of y = x³ − 6x² + 9x.** — **Second derivative:** y″ = 6x − 12 = 6(x − 2); zero at x = 2. **Sign table:** y″ < 0 on (−∞, 2) (test 0: −12) ⟹ concave down; y″ > 0 on (2, ∞) (test 3: 6) ⟹ concave up. **Inflection:** the sign changes at x = 2 ⟹ point (2, f(2)) = (2, 8 − 24 + 18) = **(2, 2)**. **Tangent there:** y′ = 3x² − 12x + 9 ⟹ y′(2) = −3 ⟹ tangent y − 2 = −3(x − 2), which crosses the curve at the inflection. **Deep point:** the candidate (y″ = 0) became a verdict only through the sign change — and the crossing tangent is the geometric certificate that the bend truly switched.",
+      "**NEB-style (5m): Show that y = x⁴ has no inflection point even though y″(0) = 0.** — **Second derivative:** y″ = 12x²; zero at x = 0. **Sign study:** 12x² ≥ 0 for **all** x — the second derivative never changes sign ⟹ concave up on (−∞, 0) and (0, ∞) alike ⟹ **no inflection at 0**. **What happens at 0:** the cup merely flattens (y′ = 4x³ has a horizontal tangent there and y′′′(0) = 0 too) — a stationary point and absolute minimum, but the bend never switches. **Deep point:** the definition of inflection is the *sign change*, and x⁴ is its permanent counterexample to the \"y″ = 0 ⟹ inflection\" reflex; candidate and verdict are different ranks.",
+      "**NEB-style (6m): Find all inflection points of y = x⁴ − 6x² and describe the curve's bend story.** — **Second derivative:** y″ = 12x² − 12 = 12(x − 1)(x + 1); candidates x = ±1. **Sign table:** y″ > 0 on (−∞, −1) (test −2: 36) ⟹ concave up; y″ < 0 on (−1, 1) (test 0: −12) ⟹ concave down; y″ > 0 on (1, ∞) ⟹ concave up. **Inflections:** sign changes at both ±1 ⟹ points (1, 1 − 6) = **(1, −5)** and (−1, −5). **Bend story:** the W-shaped quartic is cup-up outside ±1 (the two valleys' arms) and dome-down between them (the central hump at x = 0, y = 0). **Deep point:** two inflections frame the central dome — the quartic's extra pair of roots in y″ (compared to the cubic's one) is exactly the extra bend the W-shape demands; the concavity table is the curve's skeleton.",
+      "**NEB-style (6m): For y = x³ − 3x, find the local extrema and the inflection point, then assemble the sketch protocol's summary.** — **f′ = 3x² − 3 = 3(x−1)(x+1):** local max at (−1, 2), local min at (1, −2) (sign changes + → − and − → +). **f″ = 6x:** zero at 0, sign changes − to + ⟹ inflection at (0, 0). **Concavity:** down on (−∞, 0), up on (0, ∞). **Assembly:** the curve rises to the summit (−1, 2), descends through the inflection (0, 0) — where the descent is steepest (slope −3) — and bottoms at (1, −2) before rising again; the inflection sits exactly midway between the extremum pair, as symmetry demands for an odd cubic. **Deep point:** the inflection's slope (−3) is the steepest point of the descent — the slope's own minimum — confirming that inflection points are extrema of f′; the sketch protocol's layers interlock because each derivative narrates the next.",
+      "***The flattening cup*** - x^4 at 0: f'' = 12x^2 = 0 but no sign change - the cup flattens without switching bend, so no inflection."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Concavity and points of inflection\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Concavity and points of inflection — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "f'' > 0 => concave up (slopes increasing); f'' < 0 => concave down. Point of inflection: concavity CHANGES - f'' = 0 is only a candidate; x^4 at 0 is the counterexample. Inflection candidates include f'' failures. At an…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "f″ > 0 ⟹ concave up; f″ < 0 ⟹ concave down",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Inflection at c ⟺ f″ changes sign at c",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Concavity is the monotonicity of the slope: the second derivative tells the first derivative's story.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Declaring an inflection wherever $f''=0$, which incorrectly includes $x^4$ at 0."
+        ],
+        [
+          "Common error",
+          "Assuming every inflection point is also a maximum or minimum; $x^3$ at 0 refutes this."
+        ],
+        [
+          "Common error",
+          "Testing only whether $f''=0$ and forgetting points where $f''$ is undefined but the concavity changes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "f″ > 0 ⟹ concave up; f″ < 0 ⟹ concave down",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Inflection at c ⟺ f″ changes sign at c",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Parallel habit: f' = 0 candidates need sign changes for extrema; f'' = 0 candidates need sign changes for inflections.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "$f''(a)=0$ at a stationary point implies:",
+          "D",
+          "The second-derivative test is inconclusive when $f''(a)=0$; $x^4$ gives a minimum and $x^3$ gives an inflection, so no conclusion follows."
+        ],
+        [
+          "Q2",
+          "For $f(x)=x^4$, the point $x=0$ is:",
+          "C",
+          "$f''=12x^2\\ge0$ on both sides, so there is no sign change and therefore no inflection, even though $0$ is a minimum."
+        ],
+        [
+          "Q3",
+          "A curve is concave up on an interval when:",
+          "B",
+          "Concavity is governed by the second derivative; the first derivative governs increasing or decreasing, a different question."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Concavity and points of inflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Concavity and points of inflection  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Concavity and points of inflection",
+        "1. Topic Introduction — The Companion Doorway to Concavity and Points of Inflection",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Concavity Is the Slope's Story",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Concavity and points of inflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Concavity and points of inflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f'' > 0 => concave up (slopes increasing); f'' < 0 => concave down. Point of inflection: concavity CHANGES - f'' = 0 is only a candidate; x^4 at 0 is the counterexample. Inflection candidates include f'' failures. At an inflection, f' has its own extremum - the growth rate peaks there. Tangent at inflection crosses the curve. Sketching protocol: domain, symmetry, f' table, f'' table, asymptotes.",
+        "f″ > 0 ⟹ concave up; f″ < 0 ⟹ concave down",
+        "Inflection at c ⟺ f″ changes sign at c"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

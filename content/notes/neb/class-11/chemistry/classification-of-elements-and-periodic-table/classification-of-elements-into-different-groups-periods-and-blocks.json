@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "classification-of-elements-and-periodic-table",
@@ -72,7 +72,8 @@
     "### Diagram: Classification of elements into different groups periods - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
-    "The long-form table is a configuration map: **7 periods** (2, 8, 8, 18, 18, 32, 32 elements — the period number is the highest shell n being filled) and **18 groups** (same outer configuration = same family: s-block groups 1–2, p-block 13–18 counted as 10 + outer electrons, d-block 3–12 counted as s electrons + 10). The **four blocks** are named for the subshell receiving the last electron: s (reactive metals), p (the full metal→non-metal sweep ending in noble gases), d (transition metals — variable valency, coloured ions) and f (inner-transition lanthanoids and actinoids). Long periods exist because ten (n−1)d electrons fill between ns and np. Every \"locate the element\" question — Fe (Z = 26) → period 4, group 8, d-block — is the same three-step read-off from the configuration."
+    "The long-form table is a configuration map: **7 periods** (2, 8, 8, 18, 18, 32, 32 elements — the period number is the highest shell n being filled) and **18 groups** (same outer configuration = same family: s-block groups 1–2, p-block 13–18 counted as 10 + outer electrons, d-block 3–12 counted as s electrons + 10). The **four blocks** are named for the subshell receiving the last electron: s (reactive metals), p (the full metal→non-metal sweep ending in noble gases), d (transition metals — variable valency, coloured ions) and f (inner-transition lanthanoids and actinoids). Long periods exist because ten (n−1)d electrons fill between ns and np. Every \"locate the element\" question — Fe (Z = 26) → period 4, group 8, d-block — is the same three-step read-off from the configuration.",
+    "Classification of elements into different groups, periods and blocks\n\n## 1. Introduction\nChemical picture of Classification of elements into different groups — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (ch…"
   ],
   "specificConditions": [],
   "importantStatements": [
@@ -411,6 +412,508 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Classification of Elements and Periodic Table), \"Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals\" is a classification & comparison topic. It builds on: Modern periodic law and modern periodic table. It prepares the learner for: IUPAC classification of elements; Nuclear charge and effective nuclear charge. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Configuration ⇄ position: every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Modern periodic law and modern periodic table before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Configuration ⇄ position: every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group."
+      },
+      {
+        "stage": "Key principles",
+        "content": "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe (Z = 26): period 4, group 8, d-block. Short periods fill ns/np only; long periods add the (n−1)d ten. · Configuration ⇄ position: every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Reading the Table Like a Map → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: classification of elements into different groups, periods, blocks (within Classification of Elements and Periodic Table). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Fe = [Ar] 4s² 3d⁶ → period 4, group 8, d-block — the model answer chain: read n, read last subshell, count s electrons + 10. · Why does period 6 contain 32 elements while period 3 contains only 8? · Classify Zn as transition or non-transition and justify both readings."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For \"determine period/group/block\" questions, show the configuration first — the marking scheme awards the configuration, then each read-off. Never skip writing the configuration. · \"Row = shell, column = family, block = last subshell.\" Group chant: s-block count them, p-block add ten, d-block s-plus-ten. Period sizes: 2-8-8-18-18-32-32."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Modern periodic law and modern periodic table",
+      "Read the core definition: Configuration ⇄ position: every position question is a configuration question — highest n gives the period, the last-entering subshell gives…",
+      "Study 1. Topic Introduction — Reading the Table Like a Map",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Reading the Table Like a Map",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Cl…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The long-form table is a configuration map: **7 periods** (2, 8, 8, 18, 18, 32, 32 elements — the period number is the highest shell n being filled) and **18 groups** (same outer configuration = same family: s-block groups 1–2, p-block 13–18 counted as 10 + outer electrons, d-block 3–12 counted as s electrons + 10). The **four blocks** are named for the subshell receiving the last electron: s (reactive metals), p (the full metal→non-metal sweep ending in noble gases), d (transition metals — variable valency, coloured ions) and f (inner-transition lanthanoids and actinoids). Long periods exist because ten (n−1)d electrons fill between ns and np. Every \"locate the element\" question — Fe (Z = 26) → period 4, group 8, d-block — is the same three-step read-off from the configuration."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Classification of Elements and Periodic Table",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 88,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 88,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Modern periodic law and modern periodic table"
+    ],
+    "leadsTo": [
+      "IUPAC classification of elements",
+      "Nuclear charge and effective nuclear charge",
+      "Periodic trend and periodicity: atomic radii, ionic radii, ionization energy, electron affinity, electronegativity, metallic characters (general trend and explanation only)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Name the four blocks of the periodic table, the subshell each fills, and one characteristic of each block.** — **s-block:** fills ns (groups 1–2); reactive metals forming +1/+2 ions. **p-block:** fills np (13–18); metals, metalloids, non-metals and noble gases. **d-block:** fills (n−1)d (3–12); transition metals with variable valency and coloured ions. **f-block:** fills (n−2)f (lanthanoids and actinoids); inner-transition metals placed below the main table.",
+      "**NEB-style (2m): How many elements are in each of the seven periods and why do periods 4 and 5 hold 18?** — 2, 8, 8, 18, 18, 32, 32. Periods 4–5 hold 18 because after the ns² pair, **ten (n−1)d electrons** fill before the six np electrons — adding a transition series of ten elements to the eight of a short period.",
+      "**NEB-style (3m): An element has Z = 26. Write its configuration and determine its period, group, block and name.** — Fe: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. Highest n = 4 → **period 4**; last electron enters 3d → **d-block**; group = s electrons + 10 = 2 + 10 = **group 8**; the element is **iron**, a transition metal.",
+      "**NEB-style (2m): Distinguish normal and transition elements.** — **Normal (representative) elements:** s- and p-block; their outer shell is being filled; fixed valency (= group number or 8 − group). **Transition elements:** d-block; the penultimate d subshell is being filled; variable valency, coloured ions, catalysis are characteristic.",
+      "***Fe = [Ar] 4s² 3d⁶ → period 4, group 8, d-block*** — the model answer chain: read n, read last subshell, count s electrons + 10."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Configuration ⇄ position: every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Period ≠ group",
+          "period counts shells (highest n); group counts outer electrons. K and Cs share group 1 but sit in periods 4 and 6."
+        ],
+        [
+          "d-block group arithmetic",
+          "Sc = 4s²3d¹ → 2 + 10 = group 3; Mn = 4s²3d⁵ → group 7; Zn = 4s²3d¹⁰ → group 12. Adding s + d electrons gives wrong answers."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Row = shell, column = family, block = last subshell.\" Group chant: s-block count them, p-block add ten, d-block s-plus-ten. Period sizes: 2-8-8-18-18-32-32.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Period 4 of the periodic table contains:",
+          "B",
+          "4s 3d 4p = 2+10+6."
+        ],
+        [
+          "Q2",
+          "The number of groups in the long form is:",
+          "C",
+          "18 vertical columns."
+        ],
+        [
+          "Q3",
+          "The last electron of a p-block element enters:",
+          "C",
+          "np — groups 13–18."
+        ],
+        [
+          "Q4",
+          "d-block elements are called transition elements because:",
+          "B",
+          "Bridge between electropositive s and electronegative p blocks."
+        ],
+        [
+          "Q5",
+          "The group of iron (Z = 26) is:",
+          "B",
+          "4s² → 2 + 10 = group 8."
+        ]
+      ]
+    },
+    {
+      "title": "Classification of elements into different groups, periods and blocks — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Elements are arranged in 7 periods and 18 groups in increasing atomic number.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "s-block: groups 1 and 2; p-block: groups 13–18; d-block: groups 3–12; f-block: lanthanides and actinides.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Group number reflects valence-shell configuration.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Configuration ⇄ position: every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Periodic properties repeat with atomic mass. ✅ They repeat with atomic NUMBER",
+          "Moseley's correction."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Period number = shell being filled (n); group of s-block = valence electrons; group of p-block = 10 + valence electrons; d-block group = (n−1)d + ns electrons.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: Quick placements: Na (2,8,1) → group 1 period 3; Cl (2,8,7) → group 17 period 3; Fe (2,8,14,2) → group 8 period 4.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Diagonal relationships (Li–Mg, Be–Al, B–Si) come from similar ionic potentials — a favourite 1-marker.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The modern periodic table is based on:",
+          "B",
+          "Moseley's work."
+        ],
+        [
+          "Q2",
+          "Elements in a group have the same:",
+          "B",
+          "Similar configurations."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Modern periodic law and modern periodic table",
+        "Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals",
+        "1. Topic Introduction — Reading the Table Like a Map",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe (Z = 26): period 4, group 8, d-block. Short periods fill ns/np only; long periods add the (n−1)d ten.",
+        "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Classification of elements into different groups, periods and blocks — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Classification of elements into different groups, periods and blocks Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Modern periodic law and modern periodic table",
+        "Classification of elements into different groups, periods and blocks",
+        "Classification of elements into different groups, periods and blocks",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Classification of elements into different groups, periods and blocks — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Classification of elements into different groups, periods and blocks labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Elements are arranged in 7 periods and 18 groups in increasing atomic number.",
+        "s-block: groups 1 and 2; p-block: groups 13–18; d-block: groups 3–12; f-block: lanthanides and actinides.",
+        "Group number reflects valence-shell configuration.",
+        "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Classification of elements into different groups, periods and blocks: s, p, d, f blocks; Metals, Non-metals, Metalloids, Coinage metals, Volatile metals",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The long-form table is a configuration map: **7 periods** (2, 8, 8, 18, 18, 32, 32 elements — the period number is the highest shell n being filled) and **18 groups** (same outer configuration = same family: s-block groups 1–2, p-block 13–18 counted as 10 + outer electrons, d-block 3–12 counted as s electrons + 10). The **four blocks** are named for the subshell receiving the last electron: s (reactive metals), p (the full metal→non-metal sweep ending in noble gases), d (transition metals — variable valency, coloured ions) and f (inner-transition lanthanoids and actinoids). Long periods exist because ten (n−1)d electrons fill between ns and np. Every \"locate the element\" question — Fe (Z = 26) → period 4, group 8, d-block — is the same three-step read-off from the configuration.",
+          "**Configuration ⇄ position:** every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+          "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe (Z = 26): period 4, group 8, d-block. Short periods fill ns/np only; long periods add the (n−1)d ten."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Reading the Table Like a Map",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Elements of the same group have the same number of valence electrons and hence similar chemical properties.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Fe = [Ar] 4s² 3d⁶ → period 4, group 8, d-block*** — the model answer chain: read n, read last subshell, count s electrons + 10."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Period ≠ group:** period counts shells (highest n); group counts outer electrons. K and Cs share group 1 but sit in periods 4 and 6.",
+          "**d-block group arithmetic:** Sc = 4s²3d¹ → 2 + 10 = group 3; Mn = 4s²3d⁵ → group 7; Zn = 4s²3d¹⁰ → group 12. Adding s + d electrons gives wrong answers."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Row = shell, column = family, block = last subshell.\" Group chant: s-block count them, p-block add ten, d-block s-plus-ten. Period sizes: 2-8-8-18-18-32-32.",
+          "For \"determine period/group/block\" questions, show the configuration first — the marking scheme awards the configuration, then each read-off. Never skip writing the configuration."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Name the four blocks of the periodic table, the subshell each fills, and one characteristic of each block.** — **s-block:** fills ns (groups 1–2); reactive metals forming +1/+2 ions. **p-block:** fills np (13–18); metals, metalloids, non-metals and noble gases. **d-block:** fills (n−1)d (3–12); transition metals with variable valency and coloured ions. **f-block:** fills (n−2)f (lanthanoids and actinoids); inner-transition metals placed below the main table.",
+          "**NEB-style (2m): How many elements are in each of the seven periods and why do periods 4 and 5 hold 18?** — 2, 8, 8, 18, 18, 32, 32. Periods 4–5 hold 18 because after the ns² pair, **ten (n−1)d electrons** fill before the six np electrons — adding a transition series of ten elements to the eight of a short period."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Period 4 of the periodic table contains:",
     "saq": "5-mark SAQ: The long-form table is a configuration map: **7 periods** (2, 8, 8, 18, 18, 32, 32 elements — the period number is the highest shell n being filled) and **18 groups** (same outer configuration = same family: s-block groups 1–2, p-block 13–18 counted as 10 + outer electrons, d-block 3–12 counted as s electrons + 10). The **four blocks** are named for the subshell receiving the last electron: s (reactive metals), p (the full metal→non-metal sweep ending in noble gases), d (transition metals — variable valency, coloured ions) and f (inner-transition lanthanoids and actinoids). Long periods exist because ten (n−1)d electrons fill between ns and np. Every \"locate the element\" question — Fe (Z = 26) → period 4, group 8, d-block — is the same three-step read-off from the configuration. Use - Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32. Write five distinct 1-mark elements.",
@@ -428,6 +931,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/02-classification-into-groups-periods-and-blocks.json",
       "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/02-classification-of-elements-into-different-groups-periods-and-blocks.json"

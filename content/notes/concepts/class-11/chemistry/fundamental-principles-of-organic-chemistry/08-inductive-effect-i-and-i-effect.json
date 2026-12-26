@@ -183,5 +183,382 @@
   ],
   "numericals": [
     "Problem: Explain why trichloroacetic acid is far stronger than acetic acid."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Inductive effect: +I and -I effect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Inductive effect: +I and -I effect Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrophiles, nucleophiles and free-radicals",
+        "Inductive effect: +I and -I effect",
+        "1. Topic Introduction — The Chain Reaction of Charge",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Inductive effect: +I and -I effect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Inductive effect: +I and -I effect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Inductive effect (I): permanent displacement of sigma-bond electrons along a chain due to electronegativity difference; transmitted through sigma bonds; fades rapidly (negligible after ~3 carbons). -I (withdrawing): -NO2, -CN, -COOH, -CHO, -F, -Cl, -Br, -I, -OH — pull electrons, leave chain delta+. +I (releasing): alkyl groups -CH3, -C2H5, metals — push electrons toward chain. Consequences: acidity ClCH2COOH > CH3COOH (CCl3COOH strongest — -I stabilises carboxylate); amine basicity rises with +I alkyl groups; carbocation stability 3° > 2° > 1° > CH3+ (+I disperses positive charge).",
+        "- −I: −NO₂ > −CN > −COOH > −F > −Cl > −Br > −I (typical order)\n- Acidity: CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH\n- Carbocations: 3° > 2° > 1° > CH₃⁺\n- Distance: effect ≈ negligible beyond 3–4 σ bonds"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 74,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+      "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+      "Electrophiles, nucleophiles and free-radicals"
+    ],
+    "leadsTo": [
+      "Resonance effect: +R and -R effect"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 74,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Inductive effect: +I and -I effect\" is a application & impact topic. It builds on: Preliminary idea of reaction mechanism: homolytic and heterolytic fission; Electrophiles, nucleophiles and free-radicals. It prepares the learner for: Resonance effect: +R and -R effect. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Stability is charge dispersal: −I groups stabilise negative centres, +I groups stabilise positive centres — acidity orders and carbocation orders are one physics read both ways.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Preliminary idea of reaction mechanism: homolytic and heterolytic fission and Electrophiles, nucleophiles and free-radicals before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Stability is charge dispersal: −I groups stabilise negative centres, +I groups stabilise positive centres — acidity orders and carbocation orders are one physics read both ways."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Inductive effect (I): permanent displacement of sigma-bond electrons along a chain due to electronegativity difference; transmitted through sigma bonds; fades rapidly (negligible after ~3 carbons). -I (withdrawing): -NO2, -CN, -COOH, -CHO, -F, -Cl, -Br, -I, -OH — pull electrons, leave chain delta+. +I (releasing): alkyl groups -CH3, -C2H5, metals — push electrons toward chain. Consequences: acidity ClCH2COOH > CH3COOH (CCl3COOH strongest — -I stabilises carboxylate); amine basicity rises with +I alkyl groups; carbocation stability 3° > 2° > 1° > CH3+ (+I disperses positive charge). · Stability is charge dispersal: −I groups stabilise negative centres, +I groups stabilise positive centres — acidity orders and carbocation orders are one physics read both ways."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- −I: −NO₂ > −CN > −COOH > −F > −Cl > −Br > −I (typical order)\n- Acidity: CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH\n- Carbocations: 3° > 2° > 1° > CH₃⁺\n- Distance: effect ≈ negligible beyond 3–4 σ bonds"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Chain Reaction of Charge → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: inductive effect, -i effect (within Fundamental Principles of Organic Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Three chlorines, one strong acid — CCl3COOH is nearly a mineral-strength acid because each chlorine tugs sigma electrons and locks the carboxylate anion into stability — inductive effect at triple strength. · Define the inductive effect and classify −I and +I groups with examples. · Explain the acidity order of acetic, chloroacetic and trichloroacetic acids."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Always connect the effect to a stability statement (anion stabilised → acid stronger; cation dispersed → carbocation stable) — the causal sentence carries the mark. · −I list: NO2, CN, COOH, CHO, X, OH. +I: alkyl. Distance rule: fades by C3–C4. Acidity ladder: CCl3COOH > CHCl2COOH > ClCH2COOH > CH3COOH. Carbocations: 3° > 2° > 1°."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electrophiles, nucleophiles and free-radicals",
+      "Read the core definition: Stability is charge dispersal: −I groups stabilise negative centres, +I groups stabilise positive centres — acidity orders and carbocation o…",
+      "Study 1. Topic Introduction — The Chain Reaction of Charge",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Chain Reaction of Charge",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Ex…",
+        "Acc…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "−…"
+      ]
+    },
+    "summary": "The **inductive effect** is the **permanent polarisation of σ bonds** along a carbon chain, born of an electronegativity difference and fading to nothing within three or four bonds. **−I groups** (−NO₂, −CN, −COOH, −CHO, the halogens, −OH) pull σ-electrons toward themselves, leaving the chain δ+; **+I groups** (alkyl) push electrons into the chain. The consequences are order-of-strength rules: **acidity** rises as −I groups stabilise the carboxylate anion (**CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH**); **basicity** of amines rises with +I alkyl donation; and **carbocation stability** follows 3° > 2° > 1° > CH₃⁺ as alkyl groups disperse the positive charge. One physics — charge dispersal — read in both directions explains them all."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "**NEB-style (3m): What is inductive effect? Explain −I and +I effects with examples.** — The **inductive effect (I effect)** is the **permanent displacement of σ-bonding electrons along a saturated carbon chain**, produced when an atom or group attached to the chain is more (or less) electronegative than carbon. The displacement is transmitted through successive **σ bonds** and **diminishes rapidly with distance**, becoming negligible after about the third carbon. **−I effect (electron-withdrawing):** groups **more electronegative than carbon** — **−NO₂, −CN, −COOH, −CHO, −F, −Cl, −Br, −I, −OH** — pull the σ-electron pair toward themselves, leaving successive chain carbons with decreasing partial positive charges (δ+, δδ+…). Example: in CH₃–CH₂–CH₂–Cl the chlorine withdraws electron density through the chain. **+I effect (electron-releasing):** groups **less electronegative than carbon** — the **alkyl groups (–CH₃, –C₂H₅)** and electropositive metals — push σ-electrons toward the chain, enriching it with electron density.",
+      "**NEB-style (2m): Explain why chloroacetic acid is a stronger acid than acetic acid.** — When **chloroacetic acid** ionises, the conjugate base **ClCH₂COO⁻** carries its negative charge on the carboxylate. The **chlorine atom exerts a −I effect**, withdrawing σ-electron density and thereby **dispersing and stabilising that negative charge**. A more stable conjugate base corresponds to a stronger acid. **Acetic acid's** methyl group does the opposite — its **+I effect** pushes electron density toward the carboxylate, intensifying and destabilising the negative charge. Hence the acidity order **ClCH₂COOH > CH₃COOH** — and with three withdrawing chlorines, **CCl₃COOH** is stronger still.",
+      "**NEB-style (2m): Why is a tertiary carbocation more stable than a primary carbocation?** — A **tertiary (3°) carbocation** is bonded to **three alkyl groups**, each exerting a **+I (electron-releasing) effect** that pushes σ-electron density toward the electron-deficient carbon and **spreads the positive charge** over the alkyl substituents — charge dispersal stabilises the ion. A **primary (1°) carbocation** has only **one alkyl group**, so the positive charge remains concentrated on a single carbon with minimal dispersal. The stability order is therefore **3° > 2° > 1° > CH₃⁺**, which is why carbocation-forming reactions occur most readily at tertiary centres.",
+      "***Three chlorines, one strong acid*** — CCl3COOH is nearly a mineral-strength acid because each chlorine tugs sigma electrons and locks the carboxylate anion into stability — inductive effect at triple strength.",
+      "Explain: Inductive effect (I): permanent displacement of sigma-bond electrons along a chain due to electronegativity difference; transmitted through sigma bonds; fades rapidly (negligible after ~3 carbons). -I (withdrawing): -NO2, -CN, -COOH, -CHO, -F, -Cl, -Br, -I, -OH — pull electrons, leave chain delta+. +I (releasing): alkyl groups -CH3, -C2H5, metals — push electrons toward chain. Consequences: acidity ClCH2COOH > CH3COOH (CCl3COOH strongest — -I stabilises carboxylate); amine basicity rises with +I alkyl groups; carbocation stability 3° > 2° > 1° > CH3+ (+I disperses positive charge)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Inductive effect: +I and -I effect\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Inductive effect: +I and -I effect — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Inductive effect (I): permanent displacement of sigma-bond electrons along a chain due to electronegativity difference; transmitted through sigma bonds; fades rapidly (negligible after ~3 carbons). -I (withdrawing): -NO2…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- −I: −NO₂ > −CN > −COOH > −F > −Cl > −Br > −I (typical order)\n- Acidity: CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH\n- Carbocations: 3° > 2° > 1° > CH₃⁺\n- Distance: effect ≈ negligible beyond 3–4 σ bonds",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Stability is charge dispersal: −I groups stabilise negative centres, +I groups stabilise positive centres — acidity orders and carbocation orders are one physics read both ways.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Inductive effect travels through the whole molecule unchanged. ✅ It weakens rapidly and is negligible beyond 2–3 σ bonds",
+          "unlike resonance, which reaches across the π system."
+        ],
+        [
+          "Common error",
+          "❌ –CH₃ is electron-withdrawing by −I. ✅ CH₃ is the standard +I (electron-donating) group; its donors raise electron density and activate acid... it weakens acids."
+        ],
+        [
+          "Common error",
+          "❌ Inductive effect needs conjugation to operate. ✅ It operates along σ bonds only; conjugation is the resonance effect's channel."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- −I: −NO₂ > −CN > −COOH > −F > −Cl > −Br > −I (typical order)\n- Acidity: CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH\n- Carbocations: 3° > 2° > 1° > CH₃⁺\n- Distance: effect ≈ negligible beyond 3–4 σ bonds",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "−I list: NO2, CN, COOH, CHO, X, OH. +I: alkyl. Distance rule: fades by C3–C4. Acidity ladder: CCl3COOH > CHCl2COOH > ClCH2COOH > CH3COOH. Carbocations: 3° > 2° > 1°.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which group shows −I effect?",
+          "B",
+          "Electron withdrawing."
+        ],
+        [
+          "Q2",
+          "Inductive effect operates through:",
+          "B",
+          "Sigma framework."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Inductive effect: +I and -I effect — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Inductive effect: +I and -I effect Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Electrophiles, nucleophiles and free-radicals",
+        "Inductive effect: +I and -I effect",
+        "1. Topic Introduction — The Chain Reaction of Charge",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Inductive effect: +I and -I effect — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Inductive effect: +I and -I effect labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Inductive effect (I): permanent displacement of sigma-bond electrons along a chain due to electronegativity difference; transmitted through sigma bonds; fades rapidly (negligible after ~3 carbons). -I (withdrawing): -NO2, -CN, -COOH, -CHO, -F, -Cl, -Br, -I, -OH — pull electrons, leave chain delta+. +I (releasing): alkyl groups -CH3, -C2H5, metals — push electrons toward chain. Consequences: acidity ClCH2COOH > CH3COOH (CCl3COOH strongest — -I stabilises carboxylate); amine basicity rises with +I alkyl groups; carbocation stability 3° > 2° > 1° > CH3+ (+I disperses positive charge).",
+        "- −I: −NO₂ > −CN > −COOH > −F > −Cl > −Br > −I (typical order)\n- Acidity: CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH\n- Carbocations: 3° > 2° > 1° > CH₃⁺\n- Distance: effect ≈ negligible beyond 3–4 σ bonds"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Inductive effect: +I and -I effect",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **inductive effect** is the **permanent polarisation of σ bonds** along a carbon chain, born of an electronegativity difference and fading to nothing within three or four bonds. **−I groups** (−NO₂, −CN, −COOH, −CHO, the halogens, −OH) pull σ-electrons toward themselves, leaving the chain δ+; **+I groups** (alkyl) push electrons into the chain. The consequences are order-of-strength rules: **acidity** rises as −I groups stabilise the carboxylate anion (**CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH**); **basicity** of amines rises with +I alkyl donation; and **carbocation stability** follows 3° > 2° > 1° > CH₃⁺ as alkyl groups disperse the positive charge. One physics — charge dispersal — read in both directions explains them all.",
+          "Stability is charge dispersal: −I groups stabilise negative centres, +I groups stabilise positive centres — acidity orders and carbocation orders are one physics read both ways.",
+          "Inductive effect (I): permanent displacement of sigma-bond electrons along a chain due to electronegativity difference; transmitted through sigma bonds; fades rapidly (negligible after ~3 carbons). -I (withdrawing): -NO2, -CN, -COOH, -CHO, -F, -Cl, -Br, -I, -OH — pull electrons, leave chain delta+. +I (releasing): alkyl groups -CH3, -C2H5, metals — push electrons toward chain. Consequences: acidity ClCH2COOH > CH3COOH (CCl3COOH strongest — -I stabilises carboxylate); amine basicity rises with +I alkyl groups; carbocation stability 3° > 2° > 1° > CH3+ (+I disperses positive charge)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Chain Reaction of Charge",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"The inductive effect is the permanent polarisation of sigma bonds along a chain by an electronegativity difference, classified as the electron-withdrawing (−I) and electron-releasing (+I) effects.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- −I: −NO₂ > −CN > −COOH > −F > −Cl > −Br > −I (typical order)\n- Acidity: CCl₃COOH > CHCl₂COOH > ClCH₂COOH > CH₃COOH\n- Carbocations: 3° > 2° > 1° > CH₃⁺\n- Distance: effect ≈ negligible beyond 3–4 σ bonds"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Three chlorines, one strong acid*** — CCl3COOH is nearly a mineral-strength acid because each chlorine tugs sigma electrons and locks the carboxylate anion into stability — inductive effect at triple strength."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Inductive effect travels through the whole molecule unchanged. ✅ It weakens rapidly and is negligible beyond 2–3 σ bonds — unlike resonance, which reaches across the π system.",
+          "❌ –CH₃ is electron-withdrawing by −I. ✅ CH₃ is the standard +I (electron-donating) group; its donors raise electron density and activate acid... it weakens acids.",
+          "❌ Inductive effect needs conjugation to operate. ✅ It operates along σ bonds only; conjugation is the resonance effect's channel."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "−I list: NO2, CN, COOH, CHO, X, OH. +I: alkyl. Distance rule: fades by C3–C4. Acidity ladder: CCl3COOH > CHCl2COOH > ClCH2COOH > CH3COOH. Carbocations: 3° > 2° > 1°.",
+          "Always connect the effect to a stability statement (anion stabilised → acid stronger; cation dispersed → carbocation stable) — the causal sentence carries the mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): What is inductive effect? Explain −I and +I effects with examples.** — The **inductive effect (I effect)** is the **permanent displacement of σ-bonding electrons along a saturated carbon chain**, produced when an atom or group attached to the chain is more (or less) electronegative than carbon. The displacement is transmitted through successive **σ bonds** and **diminishes rapidly with distance**, becoming negligible after about the third carbon. **−I effect (electron-withdrawing):** groups **more electronegative than carbon** — **−NO₂, −CN, −COOH, −CHO, −F, −Cl, −Br, −I, −OH** — pull the σ-electron pair toward themselves, leaving successive chain carbons with decreasing partial positive charges (δ+, δδ+…). Example: in CH₃–CH₂–CH₂–Cl the chlorine withdraws electron density through the chain. **+I effect (electron-releasing):** groups **less electronegative than carbon** — the **alkyl groups (–CH₃, –C₂H₅)** and electropositive metals — push σ-electrons toward the chain, enriching it with electron density.",
+          "**NEB-style (2m): Explain why chloroacetic acid is a stronger acid than acetic acid.** — When **chloroacetic acid** ionises, the conjugate base **ClCH₂COO⁻** carries its negative charge on the carboxylate. The **chlorine atom exerts a −I effect**, withdrawing σ-electron density and thereby **dispersing and stabilising that negative charge**. A more stable conjugate base corresponds to a stronger acid. **Acetic acid's** methyl group does the opposite — its **+I effect** pushes electron density toward the carboxylate, intensifying and destabilising the negative charge. Hence the acidity order **ClCH₂COOH > CH₃COOH** — and with three withdrawing chlorines, **CCl₃COOH** is stronger still."
+        ]
+      }
+    ]
+  }
 }

@@ -209,6 +209,408 @@
       "caption": "Thomson plum pudding model vs Rutherford",
       "imageUrl": null,
       "searchQuery": "Thomson plum pudding Rutherford model comparison"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Rutherford's atomic model and its limitations",
+        "Focus of this tab",
+        "Definitions with examples",
+        "Deep dive — the family tree of atom pairs",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Four nuclear families by their number-pairs: isotopes (same Z, different A — ¹H, ²H, ³H), isobars (same A, different Z — ¹⁴C and ¹⁴N), isotones (same neutrons — ³H and ¹⁴C have 2 and 8... use ³⁶S and ³⁷Cl with 20 neutrons each), isodiaphers (same A − Z difference).",
+        "$$\\text{average atomic mass}=\\sum(\\text{abundance}\\times\\text{isotopic mass}),\\qquad N=A-Z$$",
+        "$$\\text{isotopes: }Z_{1}=Z_{2};\\quad \\text{isobars: }A_{1}=A_{2};\\quad \\text{isotones: }N_{1}=N_{2};\\quad \\text{isodiaphers: }(N-Z)_{1}=(N-Z)_{2}$$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "summary": "The family of 'same/different' atom pairs that the nuclear model makes possible — definitions, examples and exam traps. These follow directly from the concepts of Z and A.",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "atomic-structure",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Postulates of Bohr's atomic model and its application",
+      "Spectrum of hydrogen atom",
+      "Defects of Bohr's theory"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Rutherford's atomic model and its limitations\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Postulates of Bohr's atomic model and its application; Spectrum of hydrogen atom.",
+    "coreConcept": "Isotopes share chemistry, differ in mass: same electrons, so the same reactions; radio-dating and tracing exploit the mass difference. Example: ¹²C and ¹⁴C behave identically in metabolism — which is why ¹⁴C dates organic matter.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Isotopes share chemistry, differ in mass: same electrons, so the same reactions; radio-dating and tracing exploit the mass difference. Example: ¹²C and ¹⁴C behave identically in metabolism — which is why ¹⁴C dates organic matter."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Four nuclear families by their number-pairs: isotopes (same Z, different A — ¹H, ²H, ³H), isobars (same A, different Z — ¹⁴C and ¹⁴N), isotones (same neutrons — ³H and ¹⁴C have 2 and 8... use ³⁶S and ³⁷Cl with 20 neutrons each), isodiaphers (same A − Z difference). · Isotopes share chemistry, differ in mass: same electrons, so the same reactions; radio-dating and tracing exploit the mass difference. Example: ¹²C and ¹⁴C behave identically in metabolism — which is why ¹⁴C dates organic matter. · Isobars share mass, differ in chemistry: different elements with the same mass number. Example: ⁴⁰Ar, ⁴⁰K, ⁴⁰Ca — three elements, one mass; potassium-argon dating rests on this family. · Isotones share neutron count: n = A − Z equal. Example: ³⁶S (16 p, 20 n) and ³⁷Cl (17 p, 20 n) — same neutrons, neighbours on the chart."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\text{average atomic mass}=\\sum(\\text{abundance}\\times\\text{isotopic mass}),\\qquad N=A-Z$$ · $$\\text{isotopes: }Z_{1}=Z_{2};\\quad \\text{isobars: }A_{1}=A_{2};\\quad \\text{isotones: }N_{1}=N_{2};\\quad \\text{isodiaphers: }(N-Z)_{1}=(N-Z)_{2}$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → Definitions with examples → Deep dive — the family tree of atom pairs → Why they exist"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Boron is 20% ¹⁰B and 80% ¹¹B. Find its atomic mass. Solution: 0.20 × 10 + 0.80 × 11 = 10.8 u — matching the tabulated 10.81 u. · Problem: Show that ¹⁴C and ¹⁴N are isobars. Solution: ¹⁴C: Z = 6, N = 8, A = 14; ¹⁴N: Z = 7, N = 7, A = 14 — same A, different Z. · Define isotopes, isobars, isotones and isodiaphers with one example each."
+      },
+      {
+        "stage": "Exam link",
+        "content": "The four 'iso' definitions must each carry a one-line criterion — memorise the quartet. · Compute before classifying: write (Z, A − Z) for each species, then compare — the numbers decide the family, never the name. · Family-memory line: 'Isotopes = same protons; isobars = same mass; isotones = same neutrons; isodiaphers = same (A − Z)'."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Isotopes share chemistry, differ in mass: same electrons, so the same reactions; radio-dating and tracing exploit the mass difference. Examp…",
+      "Study Focus of this tab",
+      "Study Definitions with examples",
+      "Study Deep dive — the family tree of atom pairs",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "I…",
+        "Is…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "Definitions with examples",
+        "Deep dive — the family tree of atom pairs",
+        "Why they exist"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "De…",
+        "Whi…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ ¹…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Fa…"
+      ]
+    },
+    "summary": "The family of 'same/different' atom pairs that the nuclear model makes possible — definitions, examples and exam traps. These follow directly from the concepts of Z and A."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Question bank: definitions + classification.",
+      "**Problem:** Boron is 20% ¹⁰B and 80% ¹¹B. Find its atomic mass. **Solution:** 0.20 × 10 + 0.80 × 11 = 10.8 u — matching the tabulated 10.81 u.",
+      "**Problem:** Show that ¹⁴C and ¹⁴N are isobars. **Solution:** ¹⁴C: Z = 6, N = 8, A = 14; ¹⁴N: Z = 7, N = 7, A = 14 — same A, different Z.",
+      "Explain: Four nuclear families by their number-pairs: isotopes (same Z, different A — ¹H, ²H, ³H), isobars (same A, different Z — ¹⁴C and ¹⁴N), isotones (same neutrons — ³H and ¹⁴C have 2 and 8... use ³⁶S and ³⁷Cl with 20 neutrons each), isodiaphers (same A − Z difference)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Rutherford's atomic model and its limitations\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Rutherford's atomic model and its limitations — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Four nuclear families by their number-pairs: isotopes (same Z, different A — ¹H, ²H, ³H), isobars (same A, different Z — ¹⁴C and ¹⁴N), isotones (same neutrons — ³H and ¹⁴C have 2 and 8... use ³⁶S and ³⁷Cl with 20 neutron…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\text{average atomic mass}=\\sum(\\text{abundance}\\times\\text{isotopic mass}),\\qquad N=A-Z$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{isotopes: }Z_{1}=Z_{2};\\quad \\text{isobars: }A_{1}=A_{2};\\quad \\text{isotones: }N_{1}=N_{2};\\quad \\text{isodiaphers: }(N-Z)_{1}=(N-Z)_{2}$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Isotopes share chemistry, differ in mass: same electrons, so the same reactions; radio-dating and tracing exploit the mass difference. Example: ¹²C and ¹⁴C behave identically in metabolism — which is why ¹⁴C dates organi…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Isobars share mass, differ in chemistry: different elements with the same mass number. Example: ⁴⁰Ar, ⁴⁰K, ⁴⁰Ca — three elements, one mass; potassium-argon dating rests on this family.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Isotopes have different chemical properties. ✅ Nearly identical chemically; they differ in mass and nuclear stability."
+        ],
+        [
+          "❌ Isobars are atoms of the same element. ✅ Same A but different Z",
+          "different elements entirely."
+        ],
+        [
+          "Common error",
+          "❌ Isotones are defined by equal protons. ✅ Equal neutron number (N = A − Z)."
+        ],
+        [
+          "Common error",
+          "❌ ¹²C and ¹⁴C belong to different elements. ✅ Both are carbon (Z = 6); ¹⁴C is simply radioactive."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\text{average atomic mass}=\\sum(\\text{abundance}\\times\\text{isotopic mass}),\\qquad N=A-Z$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{isotopes: }Z_{1}=Z_{2};\\quad \\text{isobars: }A_{1}=A_{2};\\quad \\text{isotones: }N_{1}=N_{2};\\quad \\text{isodiaphers: }(N-Z)_{1}=(N-Z)_{2}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Compute before classifying: write (Z, A − Z) for each species, then compare — the numbers decide the family, never the name.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Family-memory line: 'Isotopes = same protons; isobars = same mass; isotones = same neutrons; isodiaphers = same (A − Z)'.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Isobars have the same:",
+          "B",
+          "Mass number equal."
+        ],
+        [
+          "Q2",
+          "Isotones share the same:",
+          "B",
+          "N equal."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Rutherford's atomic model and its limitations — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Rutherford's atomic model and its limitations",
+        "Focus of this tab",
+        "Definitions with examples",
+        "Deep dive — the family tree of atom pairs",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rutherford's atomic model and its limitations — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rutherford's atomic model and its limitations labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Four nuclear families by their number-pairs: isotopes (same Z, different A — ¹H, ²H, ³H), isobars (same A, different Z — ¹⁴C and ¹⁴N), isotones (same neutrons — ³H and ¹⁴C have 2 and 8... use ³⁶S and ³⁷Cl with 20 neutrons each), isodiaphers (same A − Z difference).",
+        "$$\\text{average atomic mass}=\\sum(\\text{abundance}\\times\\text{isotopic mass}),\\qquad N=A-Z$$",
+        "$$\\text{isotopes: }Z_{1}=Z_{2};\\quad \\text{isobars: }A_{1}=A_{2};\\quad \\text{isotones: }N_{1}=N_{2};\\quad \\text{isodiaphers: }(N-Z)_{1}=(N-Z)_{2}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Rutherford's atomic model and its limitations",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The family of 'same/different' atom pairs that the nuclear model makes possible — definitions, examples and exam traps. These follow directly from the concepts of Z and A.",
+          "Isotopes share chemistry, differ in mass: same electrons, so the same reactions; radio-dating and tracing exploit the mass difference. Example: ¹²C and ¹⁴C behave identically in metabolism — which is why ¹⁴C dates organic matter.",
+          "Isobars share mass, differ in chemistry: different elements with the same mass number. Example: ⁴⁰Ar, ⁴⁰K, ⁴⁰Ca — three elements, one mass; potassium-argon dating rests on this family.",
+          "Isotones share neutron count: n = A − Z equal. Example: ³⁶S (16 p, 20 n) and ³⁷Cl (17 p, 20 n) — same neutrons, neighbours on the chart.",
+          "Four nuclear families by their number-pairs: isotopes (same Z, different A — ¹H, ²H, ³H), isobars (same A, different Z — ¹⁴C and ¹⁴N), isotones (same neutrons — ³H and ¹⁴C have 2 and 8... use ³⁶S and ³⁷Cl with 20 neutrons each), isodiaphers (same A − Z difference)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "Definitions with examples",
+          "Deep dive — the family tree of atom pairs",
+          "Why they exist",
+          "Isotopes have identical atomic numbers but different mass numbers; isobars have identical mass numbers but different atomic numbers.",
+          "Isotones are nuclides containing the same number of neutrons."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\text{average atomic mass}=\\sum(\\text{abundance}\\times\\text{isotopic mass}),\\qquad N=A-Z$$",
+          "$$\\text{isotopes: }Z_{1}=Z_{2};\\quad \\text{isobars: }A_{1}=A_{2};\\quad \\text{isotones: }N_{1}=N_{2};\\quad \\text{isodiaphers: }(N-Z)_{1}=(N-Z)_{2}$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Boron is 20% ¹⁰B and 80% ¹¹B. Find its atomic mass. **Solution:** 0.20 × 10 + 0.80 × 11 = 10.8 u — matching the tabulated 10.81 u.",
+          "**Problem:** Show that ¹⁴C and ¹⁴N are isobars. **Solution:** ¹⁴C: Z = 6, N = 8, A = 14; ¹⁴N: Z = 7, N = 7, A = 14 — same A, different Z."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Isotopes have different chemical properties. ✅ Nearly identical chemically; they differ in mass and nuclear stability.",
+          "❌ Isobars are atoms of the same element. ✅ Same A but different Z — different elements entirely.",
+          "❌ Isotones are defined by equal protons. ✅ Equal neutron number (N = A − Z).",
+          "❌ ¹²C and ¹⁴C belong to different elements. ✅ Both are carbon (Z = 6); ¹⁴C is simply radioactive."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Compute before classifying: write (Z, A − Z) for each species, then compare — the numbers decide the family, never the name.",
+          "Family-memory line: 'Isotopes = same protons; isobars = same mass; isotones = same neutrons; isodiaphers = same (A − Z)'.",
+          "The four 'iso' definitions must each carry a one-line criterion — memorise the quartet."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: definitions + classification."
+        ]
+      }
+    ]
+  }
 }

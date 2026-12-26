@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "lenses",
@@ -390,6 +390,579 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Lenses), \"Lens Maker's Formula\" is a quantitative concept topic. It builds on: Spherical lenses, angular magnification. It prepares the learner for: Power of a lens. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Lens maker's formula — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from the glass index and the two surface radii; the lens grinder's equation. Example: a biconvex lens with R₁ = 20 cm, R₂ = −20 cm, μ = 1.5 gives 1/f = 0.5 × (1/20 + 1/20) = 1/20 → f = 20 cm.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Spherical lenses, angular magnification before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Lens maker's formula — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from the glass index and the two surface radii; the lens grinder's equation. Example: a biconvex lens with R₁ = 20 cm, R₂ = −20 cm, μ = 1.5 gives 1/f = 0.5 × (1/20 + 1/20) = 1/20 → f = 20 cm."
+      },
+      {
+        "stage": "Key principles",
+        "content": "1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from material and geometry — μ = 1.5 glass, R₁ = 20 cm, R₂ = −20 cm gives f = 20 cm. · Convert units before substituting: radii in cm give f in cm; convert to metres only for power (P = 1/f) — 20 cm is +5 D. · Quote the unit with the result: 'f = 20 cm (converging)' — the sign of f already says converging/diverging; say it in words as well. · Lens maker's formula — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from the glass index and the two surface radii; the lens grinder's equation. Example: a biconvex lens with R₁ = 20 cm, R₂ = −20 cm, μ = 1.5 gives 1/f = 0.5 × (1/20 + 1/20) = 1/20 → f = 20 cm."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Thin lens in air: 1/f=(n−1)(1/R1−1/R2). · In a medium use nrel=nlens/nmedium; keep length units consistent. · Thin Lens Approximation: The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a thin lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used. · Sign Convention for Radii: Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the right of the surface (convex toward incident light), negative if to the left (concave). This is opposite to some older conventions."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Lenses → Diagram: Lens maker formula - figure 1 → Diagram: Lens maker formula - figure 2 → Diagram: Lens maker formula - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Thin Lens Approximation: The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a thin lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used. · Sign Convention for Radii: Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the right of the surface (convex toward incident light), negative if to the left (concave). This is opposite to some older conventions. · Material and Medium Dependence: The formula uses relative refractive index $n = n_{lens}/n_{medium}$. For a lens in air, $n_{medium} \\approx 1$. If immersed in water ($n \\approx 1.33$), the focal length increases by factor $n_{lens}/n_{water}$ relative to air."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "n=1.50, R1=+20 cm and R2=−20 cm give f=+20 cm. · If relative index tends to 1, lens power tends to zero and focal length magnitude grows. · The lens-maker formula builds the focal length from the glass index and the two radii. For a double-convex lens used with light travelling left to right, the first centre is to the right of its surface and the second centre is to the left, so the two contributions add."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Find f for n=1.60, R1=+30 cm, R2=−30 cm. · Why do radii carry signs? Because (1/R₁ − 1/R₂) must encode surface orientation: biconvex gives (1/R + 1/R) > 0 (converging), biconcave gives negative (diverging), and a meniscus's sign depends on which radius wins — unsigned radii cannot make these distinctions. · How does immersion in a higher-index liquid change lens power?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Spherical lenses, angular magnification",
+      "Read the core definition: Lens maker's formula — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from the glass index and the two surface radii; the lens grinder's equation.…",
+      "Study Lenses",
+      "Study Diagram: Lens maker formula - figure 1",
+      "Study Diagram: Lens maker formula - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "L…",
+        "Si…"
+      ],
+      "mechanism": [
+        "Lenses",
+        "Diagram: Lens maker formula - figure 1",
+        "Diagram: Lens maker formula - figure 2",
+        "Diagram: Lens maker formula - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "I…",
+        "**…",
+        "**S…",
+        "**Ma…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "I…",
+        "Th…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "D…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "Ho…",
+        "μ =…"
+      ],
+      "examFocus": [
+        "…",
+        "W…",
+        "Ho…",
+        "Thi…"
+      ]
+    },
+    "summary": "The lens-maker formula links curvature and relative refractive index to focal length. Signed radii and the surrounding medium determine the correct optical power."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Lenses",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 81,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "lenses",
+    "syllabusIndex": 81,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Spherical lenses, angular magnification"
+    ],
+    "leadsTo": [
+      "Power of a lens"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Find f for n=1.60, R1=+30 cm, R2=−30 cm.",
+      "Why do radii carry signs?",
+      "How does immersion in a higher-index liquid change lens power?",
+      "n=1.50, R1=+20 cm and R2=−20 cm give f=+20 cm.",
+      "If relative index tends to 1, lens power tends to zero and focal length magnitude grows."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Lens Maker's Formula\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Lens Maker's Formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from material and geometry — μ = 1.5 glass, R₁ = 20 cm, R₂ = −20 cm gives f = 20 cm.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Convert units before substituting: radii in cm give f in cm; convert to metres only for power (P = 1/f) — 20 cm is +5 D.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Quote the unit with the result: 'f = 20 cm (converging)' — the sign of f already says converging/diverging; say it in words as well.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Thin lens in air: 1/f=(n−1)(1/R1−1/R2).",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "In a medium use nrel=nlens/nmedium; keep length units consistent.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Lens maker's formula — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from the glass index and the two surface radii; the lens grinder's equation. Example: a biconvex lens with R₁ = 20 cm, R₂ = −20 cm, μ = 1.5 gives 1/f = 0.5…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "The formula assumes a thin lens and paraxial rays."
+        ],
+        [
+          "Common error",
+          "Do not replace signed radii by their magnitudes."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Thin lens in air: 1/f=(n−1)(1/R1−1/R2).",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "In a medium use nrel=nlens/nmedium; keep length units consistent.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Thin Lens Approximation: The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a thin lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula wi…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Sign Convention for Radii: Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the right of the surface (convex toward incident light), negative if to the l…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Material and Medium Dependence: The formula uses relative refractive index $n = n_{lens}/n_{medium}$. For a lens in air, $n_{medium} \\approx 1$. If immersed in water ($n \\approx 1.33$), the focal length increases by fact…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "Thin lens in air: 1/f=(n−1)(1/R1−1/R2).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The lens-maker formula is",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "For a symmetric convex lens the radii",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "A higher index, with the same shape,",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "This f is for the lens",
+          "A",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Lens maker's formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1/f = (n − 1)(1/R₁ − 1/R₂): with n = 1.5, R₁ = +20 cm, R₂ = −20 cm → f = +20 cm (converging); flip both radii and f goes negative (diverging) — the signs do the physics.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- 1/f = (n − 1)(1/R₁ − 1/R₂)\n- Single surface: n₂/v − n₁/u = (n₂ − n₁)/R",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Two refractions in series — the intermediate image at the first surface is the object for the second.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "The lens works because n ≠ surroundings",
+          "in a liquid with n equal to the glass, the lens stops focusing."
+        ],
+        [
+          "Signs of R",
+          "convex towards incident light → positive; concave → negative."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- 1/f = (n − 1)(1/R₁ − 1/R₂)\n- Single surface: n₂/v − n₁/u = (n₂ − n₁)/R",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Thin Lens Approximation: The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a thin lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula wi…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Sign Convention for Radii: Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the right of the surface (convex toward incident light), negative if to the l…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Material and Medium Dependence: The formula uses relative refractive index $n = n_{lens}/n_{medium}$. For a lens in air, $n_{medium} \\approx 1$. If immersed in water ($n \\approx 1.33$), the focal length increases by fact…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Biconvex equal radii: 1/f = (n−1) × 2/R.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A flat face contributes",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "Power uses f in",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "μ = 1.60 means",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "P and f are",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Lens Maker's Formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lens Maker's Formula Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Spherical lenses, angular magnification",
+        "Lens Maker's Formula",
+        "Lenses",
+        "Diagram: Lens maker formula - figure 1",
+        "Diagram: Lens maker formula - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lens Maker's Formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lens Maker's Formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from material and geometry — μ = 1.5 glass, R₁ = 20 cm, R₂ = −20 cm gives f = 20 cm.",
+        "Convert units before substituting: radii in cm give f in cm; convert to metres only for power (P = 1/f) — 20 cm is +5 D.",
+        "Quote the unit with the result: 'f = 20 cm (converging)' — the sign of f already says converging/diverging; say it in words as well.",
+        "Thin lens in air: 1/f=(n−1)(1/R1−1/R2).",
+        "In a medium use nrel=nlens/nmedium; keep length units consistent."
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lens maker's formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Lens maker's formula Lenses diagram",
+      "schematic": true,
+      "nodes": [
+        "Spherical lenses, angular magnification",
+        "Lens maker's formula",
+        "1. Topic Introduction — Designing a Lens on Paper",
+        "2. Fundamental Concepts (NEB 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Lens maker's formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Lens maker's formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/f = (n − 1)(1/R₁ − 1/R₂): with n = 1.5, R₁ = +20 cm, R₂ = −20 cm → f = +20 cm (converging); flip both radii and f goes negative (diverging) — the signs do the physics.",
+        "- 1/f = (n − 1)(1/R₁ − 1/R₂)\n- Single surface: n₂/v − n₁/u = (n₂ − n₁)/R"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Lens Maker's Formula",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The lens-maker formula links curvature and relative refractive index to focal length. Signed radii and the surrounding medium determine the correct optical power.",
+          "Lens maker's formula — 1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from the glass index and the two surface radii; the lens grinder's equation. Example: a biconvex lens with R₁ = 20 cm, R₂ = −20 cm, μ = 1.5 gives 1/f = 0.5 × (1/20 + 1/20) = 1/20 → f = 20 cm.",
+          "Sign convention for radii — R positive if the surface bulges toward the incident light; the formula's minus handles the orientation. Example: swapping the lens in air for one in water (μ_rel = 1.5/1.33 = 1.13) drops f from 20 cm to ~77 cm — the lens maker's formula explains why spectacles change power underwater.",
+          "Why radii carry signs — the formula must produce f > 0 for converging and f < 0 for diverging regardless of which face meets the light first; the radii's signs carry that information. Example: a meniscus lens (both surfaces curved the same way) converges or diverges according to which radius is larger — only the signed subtraction (1/R₁ − 1/R₂) can encode this.",
+          "1/f = (μ − 1)(1/R₁ − 1/R₂): focal length from material and geometry — μ = 1.5 glass, R₁ = 20 cm, R₂ = −20 cm gives f = 20 cm.",
+          "Convert units before substituting: radii in cm give f in cm; convert to metres only for power (P = 1/f) — 20 cm is +5 D."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Lenses",
+          "Diagram: Lens maker formula - figure 1",
+          "Diagram: Lens maker formula - figure 2",
+          "Diagram: Lens maker formula - figure 3",
+          "Focal length depends on curvature and relative refractive index.",
+          "A consistent sign convention is essential."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Thin lens in air: 1/f=(n−1)(1/R1−1/R2).",
+          "In a medium use nrel=nlens/nmedium; keep length units consistent.",
+          "**Thin Lens Approximation:** The lens maker's formula $\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right)$ assumes a *thin* lens (thickness $\\ll$ radii of curvature). For thick lenses, the full Gullstrand formula with principal planes must be used.",
+          "**Sign Convention for Radii:** Using the Cartesian sign convention (light travels left to right): $R$ is positive if the center of curvature is to the *right* of the surface (convex toward incident light), negative if to the *left* (concave). This is opposite to some older conventions.",
+          "**Material and Medium Dependence:** The formula uses relative refractive index $n = n_{lens}/n_{medium}$. For a lens in air, $n_{medium} \\approx 1$. If immersed in water ($n \\approx 1.33$), the focal length increases by factor $n_{lens}/n_{water}$ relative to air."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "n=1.50, R1=+20 cm and R2=−20 cm give f=+20 cm.",
+          "If relative index tends to 1, lens power tends to zero and focal length magnitude grows.",
+          "The lens-maker formula builds the focal length from the glass index and the two radii. For a double-convex lens used with light travelling left to right, the first centre is to the right of its surface and the second centre is to the left, so the two contributions add.",
+          "The working relations are 1/f = (μ − 1)(1/R1 − 1/R2) and A symmetric convex lens has R2 = −R1. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "The formula assumes a thin lens and paraxial rays.",
+          "Do not replace signed radii by their magnitudes.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Thin lens in air: 1/f=(n−1)(1/R1−1/R2).",
+          "In a medium use nrel=nlens/nmedium; keep length units consistent.",
+          "Find f for n=1.60, R1=+30 cm, R2=−30 cm.",
+          "Why do radii carry signs? Because (1/R₁ − 1/R₂) must encode surface orientation: biconvex gives (1/R + 1/R) > 0 (converging), biconcave gives negative (diverging), and a meniscus's sign depends on which radius wins — unsigned radii cannot make these distinctions."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Find f for n=1.60, R1=+30 cm, R2=−30 cm.",
+          "Why do radii carry signs?"
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The lens-maker formula is",
     "saq": "5-mark SAQ: The lens-maker formula links curvature and relative refractive index to focal length. Signed radii and the surrounding medium determine the correct optical power. Use Thin lens in air: 1/f=(n−1)(1/R1−1/R2).. Write five distinct 1-mark elements.",
@@ -407,6 +980,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/lenses/01-lens-maker-formula.json",
       "content/notes/concepts/class-11/physics/lenses/02-lens-maker-s-formula.json"

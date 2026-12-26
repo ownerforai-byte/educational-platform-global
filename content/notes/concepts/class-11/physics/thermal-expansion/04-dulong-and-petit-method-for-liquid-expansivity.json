@@ -190,5 +190,427 @@
   "keyPoints": [
     "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
     "Apparatus: two bulbs (different materials) + U-tube, heated uniformly."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid expansion: absolute and apparent",
+        "Dulong and Petit method of determining expansivity of liquid",
+        "Deep dive: balancing two columns of the same liquid",
+        "Thermal expansion",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+        "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+        "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+        "Balance-column method: the liquid column height compensates expansion — γ from the column shift"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 107,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear expansion and its measurement",
+      "Cubical expansion, superficial expansion and their relation with linear expansion",
+      "Liquid expansion: absolute and apparent"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 107,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Dulong and Petit method of determining expansivity of liquid\" is a quantitative concept topic. It builds on: Cubical expansion, superficial expansion and their relation with linear expansion; Liquid expansion: absolute and apparent. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Cubical expansion, superficial expansion and their relation with linear expansion and Liquid expansion: absolute and apparent before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back."
+      },
+      {
+        "stage": "Key principles",
+        "content": "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}. · Apparatus: two bulbs (different materials) + U-tube, heated uniformly. · Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back. · The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb) · Balance-column method: the liquid column height compensates expansion — γ from the column shift"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: balancing two columns of the same liquid → Thermal expansion → Diagrams → Diagram: Dulong and petit method for liquid expansivity - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: measured apparent γ = 150×10⁻⁶ with glass bulb γ = 27×10⁻⁶ → real γ = 177×10⁻⁶ (typical of a liquid like olive oil). · In a Dulong-Petit experiment, $h_0 = 60.0$ cm and $h_{100} = 61.8$ cm. Find $\\gamma_{app}$ and $\\gamma_{abs}$ for the liquid. $\\gamma_{app} = \\frac{61.8 - 60.0}{60.0 \\times 100} = \\frac{1.8}{6000} = 3.0 \\times 10^{-4}$ K⁻¹. $\\gamma_{abs} = 3.0 \\times 10^{-4} + 2.7 \\times 10^{-5} = 3.27 \\times 10^{-4}$ K⁻¹. This is close to water's expansion coefficient. · A liquid gives $h_{cold} = 45.0$ cm and $h_{hot} = 46.35$ cm at $\\Delta T = 100$ K. If $\\gamma_{glass} = 2.4 \\times 10^{-5}$ K⁻¹, find the absolute expansion coefficient. $\\gamma_{app} = \\frac{46.35 - 45.0}{45.0 \\times 100} = \\frac{1.35}{4500} = 3.0 \\times 10^{-4}$ K⁻¹. $\\gamma_{abs} = 3.0 \\times 10^{-4} + 0.24 \\times 10^{-4} = 3.24 \\times 10^{-4}$ K⁻¹."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Dulong and Petit method of determining expansivity of liquid · Exam Tip 2: Practice previous year questions on Dulong and Petit method of determining expansivity of liquid · Exam Tip 4: Learn the derivations for Dulong and Petit method of determining expansivity of liquid thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Liquid expansion: absolute and apparent",
+      "Read the core definition: Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+      "Study Deep dive: balancing two columns of the same liquid",
+      "Study Thermal expansion",
+      "Study Diagrams",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Deep dive: balancing two columns of the same liquid",
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Dulong and petit method for liquid expansivity - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "B…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "I…",
+        "A…",
+        "Sho…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Dulong and Petit method of determining expansivity of liquid is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define and explain Dulong and Petit method of determining expansivity of liquid with suitable example.",
+      "Q2. Solve problems related to Dulong and Petit method of determining expansivity of liquid.",
+      "Q3. Differentiate between various aspects of Dulong and Petit method of determining expansivity of liquid.",
+      "Q4. Derive the key formula related to Dulong and Petit method of determining expansivity of liquid.",
+      "Q5. What are the applications of Dulong and Petit method of determining expansivity of liquid?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Dulong and Petit method of determining expansivity of liquid\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Balance-column method: the liquid column height compensates expansion — γ from the column shift",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The formula is $\\gamma = \\frac{h_0 - h_{100}}{h_0 \\Delta T}$. ✅ The correct formula is $\\gamma_{abs} = \\frac{h_0 - h_{100}}{h_{100} \\Delta T}$. The denominator uses $h_{100}$ (the hot limb height), not $h_0$."
+        ],
+        [
+          "Common error",
+          "❌ The apparent expansion is greater than the absolute expansion. ✅ Apparent expansion is LESS than absolute expansion because the glass container also expands. $\\gamma_{app} = \\gamma_{abs} - \\gamma_{glass} < \\gamma_{abs}$."
+        ],
+        [
+          "Common error",
+          "❌ The U-tube method measures absolute expansion directly. ✅ It measures APPARENT expansion (read from the glass scale). The glass expansion must be added to get the absolute expansion."
+        ],
+        [
+          "Common error",
+          "❌ The hot limb has a shorter column because the liquid expands. ✅ The hot limb has a TALLER column because the liquid is LESS dense. A longer column of less-dense liquid produces the same pressure as a shorter column of denser liquid."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Balance-column method: the liquid column height compensates expansion — γ from the column shift",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Always add the container's γ to the measured apparent value — real = apparent + vessel.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Describe the apparatus in one sentence (U-tube, two baths, level difference) for the diagram mark.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "γ_absolute = γ_apparent +",
+          "B",
+          "Vessel expands too."
+        ],
+        [
+          "Q2",
+          "Water's density is maximum at:",
+          "B",
+          "Anomalous expansion."
+        ],
+        [
+          "Q3",
+          "Which statement about Dulong and Petit method of determining expansivity of liquid is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid expansion: absolute and apparent",
+        "Dulong and Petit method of determining expansivity of liquid",
+        "Deep dive: balancing two columns of the same liquid",
+        "Thermal expansion",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Dulong and Petit method of determining expansivity of liquid — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Dulong and Petit method of determining expansivity of liquid labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+        "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+        "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+        "Balance-column method: the liquid column height compensates expansion — γ from the column shift"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Dulong and Petit method of determining expansivity of liquid",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Dulong and Petit method of determining expansivity of liquid is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+          "The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly.",
+          "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+          "Apparatus: two bulbs (different materials) + U-tube, heated uniformly."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: balancing two columns of the same liquid",
+          "Thermal expansion",
+          "Diagrams",
+          "Diagram: Dulong and petit method for liquid expansivity - figure 3",
+          "The Dulong and Petit method determines the real expansivity of a liquid by measuring its apparent expansion and correcting for the expansion of the containing vessel.",
+          "The real cubical expansivity of a liquid is the sum of its apparent expansivity in a given vessel and the cubical expansivity of that vessel."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+          "Balance-column method: the liquid column height compensates expansion — γ from the column shift"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: measured apparent γ = 150×10⁻⁶ with glass bulb γ = 27×10⁻⁶ → real γ = 177×10⁻⁶ (typical of a liquid like olive oil)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The formula is $\\gamma = \\frac{h_0 - h_{100}}{h_0 \\Delta T}$. ✅ The correct formula is $\\gamma_{abs} = \\frac{h_0 - h_{100}}{h_{100} \\Delta T}$. The denominator uses $h_{100}$ (the hot limb height), not $h_0$.",
+          "❌ The apparent expansion is greater than the absolute expansion. ✅ Apparent expansion is LESS than absolute expansion because the glass container also expands. $\\gamma_{app} = \\gamma_{abs} - \\gamma_{glass} < \\gamma_{abs}$.",
+          "❌ The U-tube method measures absolute expansion directly. ✅ It measures APPARENT expansion (read from the glass scale). The glass expansion must be added to get the absolute expansion.",
+          "❌ The hot limb has a shorter column because the liquid expands. ✅ The hot limb has a TALLER column because the liquid is LESS dense. A longer column of less-dense liquid produces the same pressure as a shorter column of denser liquid."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Always add the container's γ to the measured apparent value — real = apparent + vessel.",
+          "Describe the apparatus in one sentence (U-tube, two baths, level difference) for the diagram mark.",
+          "Exam Tip 1: Focus on numerical problems from Dulong and Petit method of determining expansivity of liquid",
+          "Exam Tip 2: Practice previous year questions on Dulong and Petit method of determining expansivity of liquid"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define and explain Dulong and Petit method of determining expansivity of liquid with suitable example.",
+          "Q2. Solve problems related to Dulong and Petit method of determining expansivity of liquid."
+        ]
+      }
+    ]
+  }
 }

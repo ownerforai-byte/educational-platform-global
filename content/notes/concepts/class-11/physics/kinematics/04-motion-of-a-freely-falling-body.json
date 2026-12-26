@@ -130,42 +130,62 @@
   ],
   "source": "skeleton-v2",
   "mindmap": {
-    "centralConcept": "Free Fall",
+    "centralConcept": "Motion of a freely falling body",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Definition",
+        "topic": "Core definition",
         "details": [
-          "Motion under gravity alone — air resistance neglected",
-          "Acceleration is g ≈ 9.8 m/s² downward, independent of mass",
-          "Heavy and light bodies fall together in vacuum (Galileo)",
-          "Takes u = 0 for a body dropped from rest"
+          "Free fall strips motion to its essence: constant acceleration g ≈ 9.8 m/s² downward, independent of mass. With one sign convention held throughout, the equations of motion specialise: a dropped body falls $h = \\frac{1}{2}gt^2$ and hits at $v = \\sqrt{2gh}$ — a stone from 200 m takes 6.32 s and lands at 63.2 m/s (NEB 2023, g = 10). A body thrown up with speed u rises for $u/g$ seconds to $h_{max} = u^2/2g$ and returns after $T = 2u/g$ with equal and opposite velocity. Mass never enters; air resistance is the only spoiler. The same motion verifies conservation of energy — mgh becoming ½mv² — and is the vertical half of every projectile.",
+          "**Mass never appears:** in vacuum a feather and a hammer fall identically — Apollo 15 proved it on the Moon.",
+          "Free fall: a = g ≈ 9.8 (or 10) m/s² downward, independent of mass.",
+          "Dropped: h = ½gt², v = √(2gh). Thrown up: t_up = u/g, h_max = u²/2g, T = 2u/g."
         ]
       },
       {
-        "topic": "Equations with a = g",
+        "topic": "Principles & structure",
         "details": [
-          "v = u + gt",
-          "h = ut + ½gt²",
-          "v² = u² + 2gh",
-          "Take downward as positive to keep every term positive"
+          "1. Topic Introduction — The Cleanest Laboratory in Physics",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Free fall forgets the mass — only g remains.\""
         ]
       },
       {
-        "topic": "Key results for a dropped body",
+        "topic": "Formulas & rules",
         "details": [
-          "Fall time from height h: t = √(2h/g)",
-          "Impact speed: v = √(2gh)",
-          "Distances in successive equal intervals follow the 1 : 3 : 5 : 7 ratio",
-          "Velocity increases uniformly — v–t graph is a straight line"
+          "- Dropped: h = ½gt²; v = √(2gh)\n- Thrown up: t_up = u/g; h_max = u²/2g; T = 2u/g\n- Sign convention: up positive → a = −g",
+          "**Universality of Free Fall:** All bodies fall with the same acceleration $g \\approx 9.8 \\text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational mass. The Apollo 15 hammer-feather drop on the Moon confirmed this.",
+          "**Sign Convention Discipline:** Choose one positive direction (e.g., up = +) and use it consistently. For up-positive: $a = -g$, $v = u - gt$, $h = ut - \\frac{1}{2}gt^2$. The sign of $g$ goes into the equation ONCE — never mix conventions.",
+          "**Up-Down Symmetry (No Air Resistance):** Time up = time down = $u/g$. Velocity at equal heights going up and down are equal in magnitude, opposite in direction. At the top, $v=0$ but $a=g$ downward — zero velocity does NOT mean zero acceleration."
         ]
       },
       {
-        "topic": "Thrown upward",
+        "topic": "Worked examples",
         "details": [
-          "Time to reach the top = u/g; total flight = 2u/g",
-          "Maximum height = u²/2g",
-          "Speed at a given height is the same going up and coming down",
-          "Acceleration stays g downward throughout — even at the top"
+          "***Stone dropped from 200 m*** — t = 6.32 s, v = 63.2 m/s (NEB 2023, g = 10)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Dropped vs thrown down:** dropped means u = 0; thrown down means u ≠ 0 downward — different v and t.",
+          "**Time to top vs time of flight:** t_up = u/g; total flight T = 2u/g — double, by symmetry."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"v = √(2gh) — the two-line answer for dropped bodies.\"",
+          "Most-tested: drop numericals (2023). Also expect thrown-up questions (h_max, T) and the energy verification (2020)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): A ball is thrown upward at 29.4 m/s. Find the maximum height and total time of flight (g = 9.8 m/s²).** — h_max = u²/2g = 29.4²/19.6 = 44.1 m; T = 2u/g = 58.8/9.8 = 6 s."
         ]
       }
     ]
@@ -390,6 +410,364 @@
       "caption": "Range and maximum height of projectile",
       "imageUrl": null,
       "searchQuery": "projectile range maximum height angle 45 diagram"
+    },
+    {
+      "title": "Motion of a freely falling body — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a freely falling body Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Equation of motion (graphical treatment)",
+        "Motion of a freely falling body",
+        "1. Topic Introduction — The Cleanest Laboratory in Physics",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a freely falling body — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a freely falling body labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Free fall: a = g ≈ 9.8 (or 10) m/s² downward, independent of mass.",
+        "Dropped: h = ½gt², v = √(2gh). Thrown up: t_up = u/g, h_max = u²/2g, T = 2u/g.",
+        "Fix one sign convention and keep it through the whole problem.",
+        "- Dropped: h = ½gt²; v = √(2gh)\n- Thrown up: t_up = u/g; h_max = u²/2g; T = 2u/g\n- Sign convention: up positive → a = −g"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "kinematics",
+    "syllabusIndex": 47,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Instantaneous velocity and acceleration",
+      "Relative velocity",
+      "Equation of motion (graphical treatment)"
+    ],
+    "leadsTo": [
+      "Projectile motion and its applications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Kinematics",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 47,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Kinematics), \"Motion of a freely falling body\" is a quantitative concept topic. It builds on: Relative velocity; Equation of motion (graphical treatment). It prepares the learner for: Projectile motion and its applications. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Mass never appears: in vacuum a feather and a hammer fall identically — Apollo 15 proved it on the Moon.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Relative velocity and Equation of motion (graphical treatment) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Mass never appears: in vacuum a feather and a hammer fall identically — Apollo 15 proved it on the Moon."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Free fall: a = g ≈ 9.8 (or 10) m/s² downward, independent of mass. · Dropped: h = ½gt², v = √(2gh). Thrown up: t_up = u/g, h_max = u²/2g, T = 2u/g. · Fix one sign convention and keep it through the whole problem. · Mass never appears: in vacuum a feather and a hammer fall identically — Apollo 15 proved it on the Moon."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Dropped: h = ½gt²; v = √(2gh)\n- Thrown up: t_up = u/g; h_max = u²/2g; T = 2u/g\n- Sign convention: up positive → a = −g · Universality of Free Fall: All bodies fall with the same acceleration $g \\approx 9.8 \\text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational mass. The Apollo 15 hammer-feather drop on the Moon confirmed this. · Sign Convention Discipline: Choose one positive direction (e.g., up = +) and use it consistently. For up-positive: $a = -g$, $v = u - gt$, $h = ut - \\frac{1}{2}gt^2$. The sign of $g$ goes into the equation ONCE — never mix conventions. · Up-Down Symmetry (No Air Resistance): Time up = time down = $u/g$. Velocity at equal heights going up and down are equal in magnitude, opposite in direction. At the top, $v=0$ but $a=g$ downward — zero velocity does NOT mean zero acceleration."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Cleanest Laboratory in Physics → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Universality of Free Fall: All bodies fall with the same acceleration $g \\approx 9.8 \\text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational mass. The Apollo 15 hammer-feather drop on the Moon confirmed this. · Sign Convention Discipline: Choose one positive direction (e.g., up = +) and use it consistently. For up-positive: $a = -g$, $v = u - gt$, $h = ut - \\frac{1}{2}gt^2$. The sign of $g$ goes into the equation ONCE — never mix conventions. · Up-Down Symmetry (No Air Resistance): Time up = time down = $u/g$. Velocity at equal heights going up and down are equal in magnitude, opposite in direction. At the top, $v=0$ but $a=g$ downward — zero velocity does NOT mean zero acceleration."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Stone dropped from 200 m — t = 6.32 s, v = 63.2 m/s (NEB 2023, g = 10). · Why does a crumpled paper fall slower than a flat sheet?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: drop numericals (2023). Also expect thrown-up questions (h_max, T) and the energy verification (2020). · \"v = √(2gh) — the two-line answer for dropped bodies.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Equation of motion (graphical treatment)",
+      "Read the core definition: Mass never appears: in vacuum a feather and a hammer fall identically — Apollo 15 proved it on the Moon.",
+      "Study 1. Topic Introduction — The Cleanest Laboratory in Physics",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Cleanest Laboratory in Physics",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**U…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "So…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Free fall strips motion to its essence: constant acceleration g ≈ 9.8 m/s² downward, independent of mass. With one sign convention held throughout, the equations of motion specialise: a dropped body falls $h = \\frac{1}{2}gt^2$ and hits at $v = \\sqrt{2gh}$ — a stone from 200 m takes 6.32 s and lands at 63.2 m/s (NEB 2023, g = 10). A body thrown up with speed u rises for $u/g$ seconds to $h_{max} = u^2/2g$ and returns after $T = 2u/g$ with equal and opposite velocity. Mass never enters; air resistance is the only spoiler. The same motion verifies conservation of energy — mgh becoming ½mv² — and is the vertical half of every projectile."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A ball is thrown upward at 29.4 m/s. Find the maximum height and total time of flight (g = 9.8 m/s²).** — h_max = u²/2g = 29.4²/19.6 = 44.1 m; T = 2u/g = 58.8/9.8 = 6 s.",
+      "***Stone dropped from 200 m*** — t = 6.32 s, v = 63.2 m/s (NEB 2023, g = 10).",
+      "Explain: Free fall: a = g ≈ 9.8 (or 10) m/s² downward, independent of mass.",
+      "Explain: Dropped: h = ½gt², v = √(2gh). Thrown up: t_up = u/g, h_max = u²/2g, T = 2u/g.",
+      "Explain: Fix one sign convention and keep it through the whole problem."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Motion of a freely falling body\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Motion of a freely falling body — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Free fall: a = g ≈ 9.8 (or 10) m/s² downward, independent of mass.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Dropped: h = ½gt², v = √(2gh). Thrown up: t_up = u/g, h_max = u²/2g, T = 2u/g.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Fix one sign convention and keep it through the whole problem.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Dropped: h = ½gt²; v = √(2gh)\n- Thrown up: t_up = u/g; h_max = u²/2g; T = 2u/g\n- Sign convention: up positive → a = −g",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Mass never appears: in vacuum a feather and a hammer fall identically — Apollo 15 proved it on the Moon.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Dropped vs thrown down",
+          "dropped means u = 0; thrown down means u ≠ 0 downward — different v and t."
+        ],
+        [
+          "Time to top vs time of flight",
+          "t_up = u/g; total flight T = 2u/g — double, by symmetry."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Dropped: h = ½gt²; v = √(2gh)\n- Thrown up: t_up = u/g; h_max = u²/2g; T = 2u/g\n- Sign convention: up positive → a = −g",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Universality of Free Fall: All bodies fall with the same acceleration $g \\approx 9.8 \\text{ m/s}^2$ in vacuum (no air resistance). This is a consequence of the equivalence principle — inertial mass equals gravitational m…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Sign Convention Discipline: Choose one positive direction (e.g., up = +) and use it consistently. For up-positive: $a = -g$, $v = u - gt$, $h = ut - \\frac{1}{2}gt^2$. The sign of $g$ goes into the equation ONCE — never m…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Up-Down Symmetry (No Air Resistance): Time up = time down = $u/g$. Velocity at equal heights going up and down are equal in magnitude, opposite in direction. At the top, $v=0$ but $a=g$ downward — zero velocity does NOT…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"v = √(2gh) — the two-line answer for dropped bodies.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At the top of its flight, a ball thrown upward has:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "A body dropped from rest falls h in 2 s. In 4 s it falls:",
+          "C",
+          "h ∝ t²"
+        ],
+        [
+          "Q3",
+          "A ball thrown up at 20 m/s (g = 10) returns to the thrower after:",
+          "B",
+          "T = 2u/g"
+        ],
+        [
+          "Q4",
+          "Two stones of masses 1 kg and 5 kg are dropped together from a cliff. They land:",
+          "C",
+          ""
+        ],
+        [
+          "Q5",
+          "A body thrown up returns with a speed that is (neglecting air resistance):",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Motion of a freely falling body — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a freely falling body Kinematics diagram",
+      "schematic": true,
+      "nodes": [
+        "Equation of motion (graphical treatment)",
+        "Motion of a freely falling body",
+        "1. Topic Introduction — The Cleanest Laboratory in Physics",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a freely falling body — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a freely falling body labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Free fall: a = g ≈ 9.8 (or 10) m/s² downward, independent of mass.",
+        "Dropped: h = ½gt², v = √(2gh). Thrown up: t_up = u/g, h_max = u²/2g, T = 2u/g.",
+        "Fix one sign convention and keep it through the whole problem.",
+        "- Dropped: h = ½gt²; v = √(2gh)\n- Thrown up: t_up = u/g; h_max = u²/2g; T = 2u/g\n- Sign convention: up positive → a = −g"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

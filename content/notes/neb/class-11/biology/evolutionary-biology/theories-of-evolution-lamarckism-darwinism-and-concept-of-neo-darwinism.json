@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "biology",
   "unitId": "evolutionary-biology",
@@ -251,6 +251,384 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Evolutionary Biology), \"Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism\" is a quantitative concept topic. It builds on: Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment; Evidences of evolution: Morphological, Anatomical, Paleontological, Embryological and Biochemical. It prepares the learner for: Human evolution: Position of man in animal kingdom; Differences between new world monkeys and old-world monkeys, apes and man. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Selection needs three ingredients: variation, heritability, differential success — remove any one and evolution stalls. Selection does not create variation; it filters it.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment and Evidences of evolution: Morphological, Anatomical, Paleontological, Embryological and Biochemical before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Selection needs three ingredients: variation, heritability, differential success — remove any one and evolution stalls. Selection does not create variation; it filters it."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Lamarckism: vital forces, new needs, use/disuse, inheritance of acquired characters; giraffe by stretching; disproved by Weismann's germplasm theory (tail-cutting mice). · Darwinism: overproduction → struggle → variation → survival of the fittest → selection and inheritance → descent with modification; example: industrial melanism (Biston betularia), giraffe, antibiotic resistance. · Neo-Darwinism: mutation + recombination + gene flow + selection + drift + isolation → allele-frequency change → speciation. · Selection needs three ingredients: variation, heritability, differential success — remove any one and evolution stalls. Selection does not create variation; it filters it."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Hardy-Weinberg: p² + 2pq + q² = 1 (p = dominant allele freq, q = recessive) · Natural selection: variation → struggle → survival of fittest → adaptation · Evolution (modern): change in allele frequencies in a population over generations"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Two Theories and Their Modern Merger → 2. Lamarckism — Inheritance of Acquired Characters (1809, Jean-Baptiste Lamarck) → 3. Darwinism — Natural Selection (1859, On the Origin of Species) → 4. Lamarckism vs Darwinism (NEB 2024 comparison)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Biston betularia — peppered moth; the textbook live demonstration of selection. · Weismann's mice — 22 generations of tail-cutting, all born tailed: acquired characters not inherited. · Why does antibiotic overuse create resistance so fast?\n\nAnswer. Antibiotic overuse is a powerful selection pressure on an enormous, fast-reproducing population (billions of cells doubling every ~20 minutes):\n\n1. Rare resistant mutants (or cells carrying R-plasmids) survive the dose.\n2. With susceptible competitors killed, the resistant cells multiply without competition.\n3. Conjugation/plasmid transfer spreads resistance genes between species.\n\nWithin days the population is dominated by resistant strains — Darwinian natural selection running in a petri dish. Overuse also selects resistance in harmless bacteria, which then pass the genes to pathogens."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: Darwin 5m (2023, 2024), Lamarck vs Darwin (2024). · Diagram-worthy: peppered moth on light vs dark trunks; giraffe neck under the two theories side by side. · \"Over-struggle-variation-fittest-inherit\" — the Darwin ladder."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Evidences of evolution: Morphological, Anatomical, Paleontological, Embryological and Biochemical",
+      "Read the core definition: Selection needs three ingredients: variation, heritability, differential success — remove any one and evolution stalls. Selection does not c…",
+      "Study 1. Topic Introduction — Two Theories and Their Modern Merger",
+      "Study 2. Lamarckism — Inheritance of Acquired Characters (1809, Jean-Baptiste Lamarck)",
+      "Study 3. Darwinism — Natural Selection (1859, On the Origin of Species)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Two Theories and Their Modern Merger",
+        "2. Lamarckism — Inheritance of Acquired Characters (1809, Jean-Baptiste Lamarck)",
+        "3. Darwinism — Natural Selection (1859, On the Origin of Species)",
+        "4. Lamarckism vs Darwinism (NEB 2024 comparison)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "Ev…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "Wh…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "I…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "\"O…"
+      ]
+    },
+    "summary": "Two theories explain life's change. Lamarck said organisms acquire characters through use and need and pass them on — the stretched giraffe neck — but Weismann's germplasm theory and genetics killed inheritance of acquired characters. Darwin said the opposite: variation arises randomly and heritably, the struggle for existence filters it, and the fittest — meaning the most reproductively successful — leave more offspring, shifting populations generation by generation until new species form. Industrial melanism proved it live: soot-darkened trunks flipped the peppered moth's selection pressure within decades. The modern synthesis (neo-Darwinism) added mutation, recombination, drift and isolation to Darwin's filter, turning evolution into measurable change in allele frequencies — the theory that every later topic in this unit assumes."
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Evolutionary Biology",
+    "nebPriorityScore": 69,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 26,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "evolutionary-biology",
+    "syllabusIndex": 26,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Life and its origin: Oparin-Haldane theory, Miller and Urey's experiment",
+      "Evidences of evolution: Morphological, Anatomical, Paleontological, Embryological and Biochemical"
+    ],
+    "leadsTo": [
+      "Human evolution: Position of man in animal kingdom",
+      "Differences between new world monkeys and old-world monkeys, apes and man",
+      "Evolution of modern man starting from anthropoid ancestor"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Q.** What is industrial melanism?\n\n**Answer.** The rise of **dark (melanic) forms of the peppered moth** (*Biston betularia*) in soot-blackened industrial England: light lichened trunks turned dark, so birds could no longer spot the melanic moths, which survived and reproduced disproportionately. When pollution control cleaned the trunks, light forms returned — natural selection observed reversing within decades.",
+      "***Biston betularia*** — peppered moth; the textbook live demonstration of selection.",
+      "***Weismann's mice*** — 22 generations of tail-cutting, all born tailed: acquired characters not inherited.",
+      "Explain: Lamarckism: vital forces, new needs, use/disuse, inheritance of acquired characters; giraffe by stretching; disproved by Weismann's germplasm theory (tail-cutting mice).",
+      "Explain: Darwinism: overproduction → struggle → variation → survival of the fittest → selection and inheritance → descent with modification; example: industrial melanism (Biston betularia), giraffe, antibiotic resistance."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Lamarckism: vital forces, new needs, use/disuse, inheritance of acquired characters; giraffe by stretching; disproved by Weismann's germplasm theory (tail-cutting mice).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Darwinism: overproduction → struggle → variation → survival of the fittest → selection and inheritance → descent with modification; example: industrial melanism (Biston betularia), giraffe, antibiotic resistance.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Neo-Darwinism: mutation + recombination + gene flow + selection + drift + isolation → allele-frequency change → speciation.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Hardy-Weinberg: p² + 2pq + q² = 1 (p = dominant allele freq, q = recessive)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Natural selection: variation → struggle → survival of fittest → adaptation",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Evolution (modern): change in allele frequencies in a population over generations",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Natural selection vs genetic drift",
+          "selection is non-random, direction-giving; drift is random change in allele frequencies, strongest in small populations."
+        ],
+        [
+          "Darwinism vs neo-Darwinism",
+          "Darwin lacked the inheritance mechanism; the modern synthesis adds Mendelian genetics, mutation, drift and isolation."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Hardy-Weinberg: p² + 2pq + q² = 1 (p = dominant allele freq, q = recessive)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Natural selection: variation → struggle → survival of fittest → adaptation",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Evolution (modern): change in allele frequencies in a population over generations",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Over-struggle-variation-fittest-inherit\" — the Darwin ladder.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Lamarck's idea of \"inheritance of acquired characteristics\" is now:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The \"modern synthesis\" (Neo-Darwinism) integrates natural selection with:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Genetic drift is:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "In Hardy-Weinberg equilibrium, the sum of genotype frequencies equals:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism Evolutionary Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Evidences of evolution: Morphological, Anatomical, Paleontological, Embryological and Biochemical",
+        "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism",
+        "1. Topic Introduction — Two Theories and Their Modern Merger",
+        "2. Lamarckism — Inheritance of Acquired Characters (1809, Jean-Baptiste Lamarck)",
+        "3. Darwinism — Natural Selection (1859, On the Origin of Species)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Lamarckism: vital forces, new needs, use/disuse, inheritance of acquired characters; giraffe by stretching; disproved by Weismann's germplasm theory (tail-cutting mice).",
+        "Darwinism: overproduction → struggle → variation → survival of the fittest → selection and inheritance → descent with modification; example: industrial melanism (Biston betularia), giraffe, antibiotic resistance.",
+        "Neo-Darwinism: mutation + recombination + gene flow + selection + drift + isolation → allele-frequency change → speciation.",
+        "Hardy-Weinberg: p² + 2pq + q² = 1 (p = dominant allele freq, q = recessive)",
+        "Natural selection: variation → struggle → survival of fittest → adaptation"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Theories of evolution: Lamarckism, Darwinism and concept of Neo-Darwinism",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Two theories explain life's change. Lamarck said organisms acquire characters through use and need and pass them on — the stretched giraffe neck — but Weismann's germplasm theory and genetics killed inheritance of acquired characters. Darwin said the opposite: variation arises randomly and heritably, the struggle for existence filters it, and the fittest — meaning the most reproductively successful — leave more offspring, shifting populations generation by generation until new species form. Industrial melanism proved it live: soot-darkened trunks flipped the peppered moth's selection pressure within decades. The modern synthesis (neo-Darwinism) added mutation, recombination, drift and isolation to Darwin's filter, turning evolution into measurable change in allele frequencies — the theory that every later topic in this unit assumes.",
+          "**Selection needs three ingredients:** variation, heritability, differential success — remove any one and evolution stalls. Selection does not create variation; it filters it.",
+          "Lamarckism: vital forces, new needs, use/disuse, inheritance of acquired characters; giraffe by stretching; disproved by Weismann's germplasm theory (tail-cutting mice).",
+          "Darwinism: overproduction → struggle → variation → survival of the fittest → selection and inheritance → descent with modification; example: industrial melanism (Biston betularia), giraffe, antibiotic resistance."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Two Theories and Their Modern Merger",
+          "2. Lamarckism — Inheritance of Acquired Characters (1809, Jean-Baptiste Lamarck)",
+          "3. Darwinism — Natural Selection (1859, On the Origin of Species)",
+          "4. Lamarckism vs Darwinism (NEB 2024 comparison)",
+          "\"Natural selection is not a force but a filter.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Hardy-Weinberg: p² + 2pq + q² = 1 (p = dominant allele freq, q = recessive)",
+          "Natural selection: variation → struggle → survival of fittest → adaptation",
+          "Evolution (modern): change in allele frequencies in a population over generations"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Biston betularia*** — peppered moth; the textbook live demonstration of selection.",
+          "***Weismann's mice*** — 22 generations of tail-cutting, all born tailed: acquired characters not inherited."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Natural selection vs genetic drift:** selection is non-random, direction-giving; drift is random change in allele frequencies, strongest in small populations.",
+          "**Darwinism vs neo-Darwinism:** Darwin lacked the inheritance mechanism; the modern synthesis adds Mendelian genetics, mutation, drift and isolation."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Over-struggle-variation-fittest-inherit\" — the Darwin ladder.",
+          "Most-tested: Darwin 5m (2023, 2024), Lamarck vs Darwin (2024).",
+          "Diagram-worthy: peppered moth on light vs dark trunks; giraffe neck under the two theories side by side."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Q.** What is industrial melanism?\n\n**Answer.** The rise of **dark (melanic) forms of the peppered moth** (*Biston betularia*) in soot-blackened industrial England: light lichened trunks turned dark, so birds could no longer spot the melanic moths, which survived and reproduced disproportionately. When pollution control cleaned the trunks, light forms returned — natural selection observed reversing within decades."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Lamarck's idea of \"inheritance of acquired characteristics\" is now:",
     "saq": "5-mark SAQ: Two theories explain life's change. Lamarck said organisms acquire characters through use and need and pass them on — the stretched giraffe neck — but Weismann's germplasm theory and genetics killed inheritance of acquired characters. Darwin said the opposite: variation arises randomly and heritably, the struggle for existence filters it, and the fittest — meaning the most reproductively successful — leave more offspring, shifting populations generation by generation until new species form. Industrial melanism proved it live: soot-darkened trunks flipped the peppered moth's selection pressure within decades. The modern synthesis (neo-Darwinism) added mutation, recombination, drift and isolation to Darwin's filter, turning evolution into measurable change in allele frequencies — the theory that every later topic in this unit assumes. Use Hardy-Weinberg: p² + 2pq + q² = 1 (p = dominant allele freq, q = recessive). Write five distinct 1-mark elements.",
@@ -268,6 +646,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/biology/evolutionary-biology/03-theories-of-evolution-lamarckism-darwinism-and-concept-of-neo-darwinism.json"
     ]

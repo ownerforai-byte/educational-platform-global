@@ -187,5 +187,432 @@
   "numericals": [
     "Problem: A 50 m steel bridge expands 3 cm in summer. Find α (ΔT = 30 K).",
     "Problem: A solid's α = 1.2×10⁻⁵ K⁻¹. Find β and γ."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Cubical and Superficial Expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical and Superficial Expansion",
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Cubical superficial expansion - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical and Superficial Expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+        "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+        "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres.",
+        "Application formula for Cubical and Superficial Expansion",
+        "Derivation result for Cubical and Superficial Expansion"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 106,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear expansion and its measurement"
+    ],
+    "leadsTo": [
+      "Liquid expansion: absolute and apparent",
+      "Dulong and Petit method of determining expansivity of liquid"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 106,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Cubical and Superficial Expansion\" is a quantitative concept topic. It builds on: Linear expansion and its measurement. It prepares the learner for: Liquid expansion: absolute and apparent; Dulong and Petit method of determining expansivity of liquid. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear expansion and its measurement before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT. · Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K. · Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres. · Quote the unit with the result: 'ΔV = 3.6 cm³' — coefficients carry K⁻¹, expansions carry the length unit cubed; state which."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Application formula for Cubical and Superficial Expansion · Derivation result for Cubical and Superficial Expansion"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Thermal expansion → Diagrams → Diagram: Cubical superficial expansion - figure 1 → Diagram: Cubical superficial expansion - figure 2"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Practical demonstration of Cubical and Superficial Expansion concepts · Diagram-based question on Cubical and Superficial Expansion · Application in daily life involving Cubical and Superficial Expansion"
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the small-expansion approximation when using β = 2α, γ = 3α. · Practice previous year questions on Cubical and Superficial Expansion · Learn the derivations for Cubical and Superficial Expansion thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Linear expansion and its measurement",
+      "Read the core definition: The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+      "Study Thermal expansion",
+      "Study Diagrams",
+      "Study Diagram: Cubical superficial expansion - figure 1",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Li…"
+      ],
+      "mechanism": [
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Cubical superficial expansion - figure 1",
+        "Diagram: Cubical superficial expansion - figure 2"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Ap…",
+        "Sol…"
+      ],
+      "commonErrors": [
+        "…",
+        "P…",
+        "Pr…",
+        "A s…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Cubical and Superficial Expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define and explain Cubical and Superficial Expansion with suitable example.",
+      "Q2. Solve problems related to Cubical and Superficial Expansion.",
+      "Q3. Differentiate between various aspects of Cubical and Superficial Expansion.",
+      "Q4. Derive the key formula related to Cubical and Superficial Expansion.",
+      "Q5. What are the applications of Cubical and Superficial Expansion?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cubical and Superficial Expansion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cubical and Superficial Expansion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'ΔV = 3.6 cm³' — coefficients carry K⁻¹, expansions carry the length unit cubed; state which.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Application formula for Cubical and Superficial Expansion",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Derivation result for Cubical and Superficial Expansion",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Carefully distinguish between similar-looking concepts in cubical and superficial expansion."
+        ],
+        [
+          "Common error",
+          "Pay attention to the conditions under which formulas and theorems apply."
+        ],
+        [
+          "Common error",
+          "Practice with multiple examples to solidify your understanding."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Application formula for Cubical and Superficial Expansion",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Derivation result for Cubical and Superficial Expansion",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Give α, derive β and γ mentally (×2, ×3) — coefficient-conversion questions are free marks.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Liquid-in-container numericals: subtract... add the vessel's γ to the measured apparent value; the direction ('real is bigger') prevents sign errors.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If α = 2×10⁻⁵ K⁻¹, then γ =",
+          "C",
+          "γ = 3α."
+        ],
+        [
+          "Q2",
+          "A bimetallic strip bends because metals have different:",
+          "B",
+          "Differential expansion."
+        ],
+        [
+          "Q3",
+          "Which statement about Cubical and Superficial Expansion is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cubical and Superficial Expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical and Superficial Expansion",
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Cubical superficial expansion - figure 1",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical and Superficial Expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical and Superficial Expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+        "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K.",
+        "Convert units before substituting: ΔT in K equals ΔT in °C (differences agree), but l₀ must be in the unit you want Δl in — metres with α per kelvin give metres.",
+        "Application formula for Cubical and Superficial Expansion",
+        "Derivation result for Cubical and Superficial Expansion"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Cubical and Superficial Expansion",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Cubical and Superficial Expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "The factor ladder β = 2α and γ = 3α comes from expanding (1 + αΔT)² and (1 + αΔT)³ to first order — geometry, not new physics.",
+          "Liquids show only APPARENT expansion in a vessel: γ_real = γ_apparent + γ_vessel — the container's own expansion hides part of the liquid's.",
+          "γ = 3α for an isotropic solid: the cube's side grows by α, so its volume grows thrice — (1 + αΔT)³ ≈ 1 + 3αΔT for small ΔT.",
+          "Superficial expansion β = 2α: the square's area grows twice as fast as its side — a 1 m² steel plate (α = 1.2 × 10⁻⁵) gains 24 × 10⁻⁶ m² per 10 K."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Thermal expansion",
+          "Diagrams",
+          "Diagram: Cubical superficial expansion - figure 1",
+          "Diagram: Cubical superficial expansion - figure 2",
+          "Linear expansion α is the fractional change in length per kelvin. An area, with two lengths, expands with β = 2α. A volume, with three lengths, expands with γ = 3α, if the solid is the same in every direction. A hole in a metal plate expands as if it were filled with the same metal.",
+          "The working relations are γ = 3α for an isotropic solid and Superficial expansion β = 2α. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Application formula for Cubical and Superficial Expansion",
+          "Derivation result for Cubical and Superficial Expansion"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Practical demonstration of Cubical and Superficial Expansion concepts",
+          "Diagram-based question on Cubical and Superficial Expansion",
+          "Application in daily life involving Cubical and Superficial Expansion"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Carefully distinguish between similar-looking concepts in cubical and superficial expansion.",
+          "Pay attention to the conditions under which formulas and theorems apply.",
+          "Practice with multiple examples to solidify your understanding.",
+          "A symbol is not a number until the unit is named."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Give α, derive β and γ mentally (×2, ×3) — coefficient-conversion questions are free marks.",
+          "Liquid-in-container numericals: subtract... add the vessel's γ to the measured apparent value; the direction ('real is bigger') prevents sign errors.",
+          "State the small-expansion approximation when using β = 2α, γ = 3α.",
+          "Practice previous year questions on Cubical and Superficial Expansion"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define and explain Cubical and Superficial Expansion with suitable example.",
+          "Q2. Solve problems related to Cubical and Superficial Expansion."
+        ]
+      }
+    ]
+  }
 }

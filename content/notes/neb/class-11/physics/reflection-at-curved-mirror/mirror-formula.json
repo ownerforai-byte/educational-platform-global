@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "reflection-at-curved-mirror",
@@ -391,6 +391,542 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Reflection at Curved Mirror), \"Mirror Formula\" is a quantitative concept topic. It builds on: Real and virtual images. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Mirror formula derivation sketch — from similar triangles in the ray diagram (paraxial rays, small angles), 1/f = 1/v + 1/u emerges with f = R/2 built in. Example: u = 30 cm, f = 10 cm gives 1/v = 1/10 − 1/30 = 2/30 → v = 15 cm, between f and 2f, inverted and reduced — the formula's numbers match the diagram every time.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Real and virtual images before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Mirror formula derivation sketch — from similar triangles in the ray diagram (paraxial rays, small angles), 1/f = 1/v + 1/u emerges with f = R/2 built in. Example: u = 30 cm, f = 10 cm gives 1/v = 1/10 − 1/30 = 2/30 → v = 15 cm, between f and 2f, inverted and reduced — the formula's numbers match the diagram every time."
+      },
+      {
+        "stage": "Key principles",
+        "content": "1/v + 1/u = 1/f: the mirror equation — every concave/convex numerical reduces to this plus m = −v/u. · m = −v/u: negative means inverted (real), positive means upright (virtual) — the sign of m IS the orientation answer. · Convert units before substituting: u, v, f all in cm (or all in m); mixing them inside one fraction is the fastest route to a nonsense image distance. · Quote the unit with the result: 'v = 15 cm behind the mirror (virtual, upright, 2×)' — the image nature in words completes the numerical."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Spherical mirror paraxial relation: f=R/2. · Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Reflection at curved mirrors → Diagram: Mirror formula - figure 1 → Diagram: Mirror formula - figure 2 → Diagram: Mirror formula - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "f=−15 cm and u=−30 cm give v=−30 cm and m=−1. · A convex mirror has a virtual focus behind its reflecting surface. · The Cartesian mirror formula is 1/v + 1/u = 1/f. A real object has negative u, a concave mirror has negative f, and a real image has negative v. Magnification is −v/u, so an inverted image carries a negative sign even when v and u are both negative."
+      },
+      {
+        "stage": "Exam link",
+        "content": "A concave mirror has R=40 cm. Find signed f in the stated convention. · Describe two principal rays for a concave-mirror construction. · Why are paraxial rays assumed? The derivation uses sin θ ≈ θ for small angles; wide-angle rays from a spherical mirror focus progressively nearer the mirror (spherical aberration), so a single focal length — and a single formula — exists only for paraxial rays."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Real and virtual images",
+      "Read the core definition: Mirror formula derivation sketch — from similar triangles in the ray diagram (paraxial rays, small angles), 1/f = 1/v + 1/u emerges with f =…",
+      "Study Reflection at curved mirrors",
+      "Study Diagram: Mirror formula - figure 1",
+      "Study Diagram: Mirror formula - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "M…",
+        "Ma…"
+      ],
+      "mechanism": [
+        "Reflection at curved mirrors",
+        "Diagram: Mirror formula - figure 1",
+        "Diagram: Mirror formula - figure 2",
+        "Diagram: Mirror formula - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Th…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "f…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Wh…",
+        "A c…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Wh…",
+        "Sph…"
+      ]
+    },
+    "summary": "Curved-mirror image formation follows reflection geometry. The paraxial focus lies halfway to the centre of curvature, and signed equations agree with ray constructions."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Reflection at Curved Mirror",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 102,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "reflection-at-curved-mirror",
+    "syllabusIndex": 102,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Real and virtual images"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A concave mirror has R=40 cm. Find signed f in the stated convention.",
+      "Describe two principal rays for a concave-mirror construction.",
+      "Why are paraxial rays assumed?",
+      "f=−15 cm and u=−30 cm give v=−30 cm and m=−1.",
+      "A convex mirror has a virtual focus behind its reflecting surface."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Mirror Formula\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Mirror Formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1/v + 1/u = 1/f: the mirror equation — every concave/convex numerical reduces to this plus m = −v/u.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "m = −v/u: negative means inverted (real), positive means upright (virtual) — the sign of m IS the orientation answer.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: u, v, f all in cm (or all in m); mixing them inside one fraction is the fastest route to a nonsense image distance.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'v = 15 cm behind the mirror (virtual, upright, 2×)' — the image nature in words completes the numerical.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Spherical mirror paraxial relation: f=R/2.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Do not substitute the thin-lens equation for the mirror equation."
+        ],
+        [
+          "Common error",
+          "f=R/2 assumes a spherical reflecting surface and small angles."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Spherical mirror paraxial relation: f=R/2.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Spherical mirror paraxial relation: f=R/2.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The mirror formula is",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "Concave f is",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Mirror magnification is",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "An object at the centre gives",
+          "A",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Mirror formula — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Sign convention first, algebra second — the formula is universal, the signs carry the physics.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Sign errors kill mirror-formula marks",
+          "in the Cartesian convention u is negative for a real object and f is negative for concave mirrors."
+        ],
+        [
+          "Common error",
+          "Negative magnification = inverted (real) image, not a \"negative-size\" image."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Solve every numerical with 1/v = 1/f − 1/u, then m = −v/u.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Inside the focus, a concave mirror gives",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "A positive v for a mirror means",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "The formula used is still",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "The magnification here is",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Mirror Formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mirror Formula Reflection at Curved Mirror diagram",
+      "schematic": true,
+      "nodes": [
+        "Real and virtual images",
+        "Mirror Formula",
+        "Reflection at curved mirrors",
+        "Diagram: Mirror formula - figure 1",
+        "Diagram: Mirror formula - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mirror Formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mirror Formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/v + 1/u = 1/f: the mirror equation — every concave/convex numerical reduces to this plus m = −v/u.",
+        "m = −v/u: negative means inverted (real), positive means upright (virtual) — the sign of m IS the orientation answer.",
+        "Convert units before substituting: u, v, f all in cm (or all in m); mixing them inside one fraction is the fastest route to a nonsense image distance.",
+        "Spherical mirror paraxial relation: f=R/2.",
+        "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u."
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mirror formula — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Mirror formula Reflection at Curved Mirror diagram",
+      "schematic": true,
+      "nodes": [
+        "Real and virtual images",
+        "Mirror formula",
+        "1. Topic Introduction — One Equation for Every Mirror Image",
+        "2. Fundamental Concepts (NEB 2021, 2022, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Mirror formula — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Mirror formula labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "1/v + 1/u = 1/f; m = h'/h = −v/u; f = R/2.",
+        "- 1/v + 1/u = 1/f = 2/R\n- m = h'/h = −v/u\n- f = R/2 (paraxial rays)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Mirror Formula",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Curved-mirror image formation follows reflection geometry. The paraxial focus lies halfway to the centre of curvature, and signed equations agree with ray constructions.",
+          "Mirror formula derivation sketch — from similar triangles in the ray diagram (paraxial rays, small angles), 1/f = 1/v + 1/u emerges with f = R/2 built in. Example: u = 30 cm, f = 10 cm gives 1/v = 1/10 − 1/30 = 2/30 → v = 15 cm, between f and 2f, inverted and reduced — the formula's numbers match the diagram every time.",
+          "Magnification and image nature — m = −v/u: negative m means inverted real image, positive m upright virtual. Example: the u = 30 case gives m = −15/30 = −0.5: half-size, inverted, real; move the object inside f and m turns positive — virtual, upright, magnified, the shaving-mirror regime.",
+          "Sign convention discipline — distances measured from the pole, real-is-positive for mirrors; stating the convention once prevents every downstream sign error. Example: the same numbers under the Cartesian convention (real-is-negative) give the same PHYSICS with different signed algebra — the convention is a tool, not the truth.",
+          "1/v + 1/u = 1/f: the mirror equation — every concave/convex numerical reduces to this plus m = −v/u.",
+          "m = −v/u: negative means inverted (real), positive means upright (virtual) — the sign of m IS the orientation answer."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Reflection at curved mirrors",
+          "Diagram: Mirror formula - figure 1",
+          "Diagram: Mirror formula - figure 2",
+          "Diagram: Mirror formula - figure 3",
+          "Keep mirror signs consistent with the stated convention.",
+          "R is measured from pole to centre of curvature."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Spherical mirror paraxial relation: f=R/2.",
+          "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "f=−15 cm and u=−30 cm give v=−30 cm and m=−1.",
+          "A convex mirror has a virtual focus behind its reflecting surface.",
+          "The Cartesian mirror formula is 1/v + 1/u = 1/f. A real object has negative u, a concave mirror has negative f, and a real image has negative v. Magnification is −v/u, so an inverted image carries a negative sign even when v and u are both negative.",
+          "The working relations are 1/v + 1/u = 1/f and m = −v/u. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Do not substitute the thin-lens equation for the mirror equation.",
+          "f=R/2 assumes a spherical reflecting surface and small angles.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Spherical mirror paraxial relation: f=R/2.",
+          "Cartesian mirror equation: 1/f=1/v+1/u; magnification m=−v/u.",
+          "A concave mirror has R=40 cm. Find signed f in the stated convention.",
+          "Describe two principal rays for a concave-mirror construction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A concave mirror has R=40 cm. Find signed f in the stated convention.",
+          "Describe two principal rays for a concave-mirror construction."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The mirror formula is",
     "saq": "5-mark SAQ: Curved-mirror image formation follows reflection geometry. The paraxial focus lies halfway to the centre of curvature, and signed equations agree with ray constructions. Use Spherical mirror paraxial relation: f=R/2.. Write five distinct 1-mark elements.",
@@ -408,6 +944,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/reflection-at-curved-mirror/01-mirror-formula.json",
       "content/notes/concepts/class-11/physics/reflection-at-curved-mirror/02-mirror-formula.json"

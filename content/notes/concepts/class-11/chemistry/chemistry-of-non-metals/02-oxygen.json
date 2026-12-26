@@ -133,7 +133,7 @@
   "keyPoints": [
     "Oxygen is the most abundant element in Earth's crust (~46 % by mass); its chemistry is oxidation: it supports combustion, respiration and rusting, and forms oxides with every element except the noble gases."
   ],
-  "summary": "",
+  "summary": "Oxygen — preparations classified by source\n\n| Source | Method | Scale |\n|---|---|---|\n| Air | Fractional liquefaction | Industrial |\n| Water | Electrolysis | Small scale |\n| Hydrogen peroxide | MnO2-catalysed decomposition | Lab |\n| KMnO4/KClO3 | Heating with catalyst | Lab classic |",
   "specialNotes": [
     "H₂O₂ acts as oxidant AND reductant depending on the partner — the duality is the exam core."
   ],
@@ -257,5 +257,387 @@
   "importantConcepts": [
     "Lab preparation: 2KClO₃ →(MnO₂ catalyst, 240 °C) 2KCl + 3O₂ — MnO₂ lowers the decomposition temperature by ~200 °C without being consumed; industrial O₂ comes from fractional distillation of liquid air (b.p. N₂ 77 K vs O₂ 90 K).",
     "Allotropy: O₂ (dioxygen, paramagnetic with two unpaired π* electrons — MOT explains what Lewis cannot) vs O₃ (ozone, diamagnetic, bent 117°, stronger oxidant)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Oxygen — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Oxygen  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Oxygen",
+        "Chemistry of non-metals",
+        "Diagram: Oxygen - figure 1",
+        "Diagram: Oxygen - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Oxygen — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Oxygen labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Oxygen is the most abundant element in Earth's crust (~46 % by mass); its chemistry is oxidation: it supports combustion, respiration and rusting, and forms oxides with every element except the noble gases.",
+        "$F = m \\cdot a$ (relevant formula for 02 oxygen)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-non-metals",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Oxygen\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Lab preparation: 2KClO₃ →(MnO₂ catalyst, 240 °C) 2KCl + 3O₂ — MnO₂ lowers the decomposition temperature by ~200 °C without being consumed; industrial O₂ comes from fractional distillation of liquid air (b.p. N₂ 77 K vs O₂ 90 K).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Lab preparation: 2KClO₃ →(MnO₂ catalyst, 240 °C) 2KCl + 3O₂ — MnO₂ lowers the decomposition temperature by ~200 °C without being consumed; industrial O₂ comes from fractional distillation of liquid air (b.p. N₂ 77 K vs O₂ 90 K)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Oxygen is the most abundant element in Earth's crust (~46 % by mass); its chemistry is oxidation: it supports combustion, respiration and rusting, and forms oxides with every element except the noble gases. · Lab preparation: 2KClO₃ →(MnO₂ catalyst, 240 °C) 2KCl + 3O₂ — MnO₂ lowers the decomposition temperature by ~200 °C without being consumed; industrial O₂ comes from fractional distillation of liquid air (b.p. N₂ 77 K vs O₂ 90 K). · Allotropy: O₂ (dioxygen, paramagnetic with two unpaired π electrons — MOT explains what Lewis cannot) vs O₃ (ozone, diamagnetic, bent 117°, stronger oxidant)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 oxygen)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemistry of non-metals → Diagram: Oxygen - figure 1 → Diagram: Oxygen - figure 2 → Diagram: Oxygen - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Oxygen in action: steel-making blasts O₂ through molten pig iron to burn off carbon (basic oxygen process), and hospital cylinders deliver the O₂ that keeps respiration going. · Ozone vs oxygen: O₂ is the stable form we breathe; its allotrope O₃ absorbs UV in the stratosphere — same element, different bonding, different job. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Oxide-classification questions expect five classes with one example each — memorise CO (neutral), ZnO (amphoteric), Na₂O₂ (peroxide). · For H₂O₂, always note its dual character: oxidiser with KMnO₄, reducer with MnO₂/O₃. · Oxygen's formulas to recall: O₂ (dioxygen, paramagnetic), O₃ (ozone, diamagnetic, bent 117°), and peroxide O₂²⁻ in H₂O₂ — three oxygen species, three magnetic behaviours."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Lab preparation: 2KClO₃ →(MnO₂ catalyst, 240 °C) 2KCl + 3O₂ — MnO₂ lowers the decomposition temperature by ~200 °C without being consumed; i…",
+      "Study Chemistry of non-metals",
+      "Study Diagram: Oxygen - figure 1",
+      "Study Diagram: Oxygen - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "L…",
+        "Al…"
+      ],
+      "mechanism": [
+        "Chemistry of non-metals",
+        "Diagram: Oxygen - figure 1",
+        "Diagram: Oxygen - figure 2",
+        "Diagram: Oxygen - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "O…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Ox…"
+      ]
+    },
+    "summary": "Oxygen — preparations classified by source\n\n| Source | Method | Scale |\n|---|---|---|\n| Air | Fractional liquefaction | Industrial |\n| Water | Electrolysis | Small scale |\n| Hydrogen peroxide | MnO2-catalysed decomposition | Lab |\n| KMnO4/KClO3 | Heating with catalyst | Lab classic |"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Write three reactions of H₂O₂ as oxidant and one as reductant.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Oxygen\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Oxygen — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Oxygen is the most abundant element in Earth's crust (~46 % by mass); its chemistry is oxidation: it supports combustion, respiration and rusting, and forms oxides with every element except the noble gases.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 02 oxygen)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Lab preparation: 2KClO₃ →(MnO₂ catalyst, 240 °C) 2KCl + 3O₂ — MnO₂ lowers the decomposition temperature by ~200 °C without being consumed; industrial O₂ comes from fractional distillation of liquid air (b.p. N₂ 77 K vs O…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Allotropy: O₂ (dioxygen, paramagnetic with two unpaired π electrons — MOT explains what Lewis cannot) vs O₃ (ozone, diamagnetic, bent 117°, stronger oxidant).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 02 oxygen)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Oxygen's formulas to recall: O₂ (dioxygen, paramagnetic), O₃ (ozone, diamagnetic, bent 117°), and peroxide O₂²⁻ in H₂O₂ — three oxygen species, three magnetic behaviours.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Hydrogen peroxide is used as:",
+          "B",
+          "Oxidising/bleaching."
+        ],
+        [
+          "Q2",
+          "Oxygen is prepared in lab by heating:",
+          "B",
+          "Catalytic decomposition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Oxygen — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Oxygen  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Oxygen",
+        "Chemistry of non-metals",
+        "Diagram: Oxygen - figure 1",
+        "Diagram: Oxygen - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Oxygen — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Oxygen labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Oxygen is the most abundant element in Earth's crust (~46 % by mass); its chemistry is oxidation: it supports combustion, respiration and rusting, and forms oxides with every element except the noble gases.",
+        "$F = m \\cdot a$ (relevant formula for 02 oxygen)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Oxygen",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Oxygen — preparations classified by source\n\n| Source | Method | Scale |\n|---|---|---|\n| Air | Fractional liquefaction | Industrial |\n| Water | Electrolysis | Small scale |\n| Hydrogen peroxide | MnO2-catalysed decomposition | Lab |\n| KMnO4/KClO3 | Heating with catalyst | Lab classic |",
+          "Lab preparation: 2KClO₃ →(MnO₂ catalyst, 240 °C) 2KCl + 3O₂ — MnO₂ lowers the decomposition temperature by ~200 °C without being consumed; industrial O₂ comes from fractional distillation of liquid air (b.p. N₂ 77 K vs O₂ 90 K).",
+          "Allotropy: O₂ (dioxygen, paramagnetic with two unpaired π* electrons — MOT explains what Lewis cannot) vs O₃ (ozone, diamagnetic, bent 117°, stronger oxidant).",
+          "Oxygen is the most abundant element in Earth's crust (~46 % by mass); its chemistry is oxidation: it supports combustion, respiration and rusting, and forms oxides with every element except the noble gases."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Chemistry of non-metals",
+          "Diagram: Oxygen - figure 1",
+          "Diagram: Oxygen - figure 2",
+          "Diagram: Oxygen - figure 3",
+          "Oxygen's reactivity comes from its high electronegativity (3.44) and the two unpaired electrons in π* orbitals — the only common paramagnetic gas, which liquid-oxygen demonstrations make visible."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 02 oxygen)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Oxygen in action: steel-making blasts O₂ through molten pig iron to burn off carbon (basic oxygen process), and hospital cylinders deliver the O₂ that keeps respiration going.",
+          "Ozone vs oxygen: O₂ is the stable form we breathe; its allotrope O₃ absorbs UV in the stratosphere — same element, different bonding, different job."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Oxygen's formulas to recall: O₂ (dioxygen, paramagnetic), O₃ (ozone, diamagnetic, bent 117°), and peroxide O₂²⁻ in H₂O₂ — three oxygen species, three magnetic behaviours.",
+          "Oxide-classification questions expect five classes with one example each — memorise CO (neutral), ZnO (amphoteric), Na₂O₂ (peroxide).",
+          "For H₂O₂, always note its dual character: oxidiser with KMnO₄, reducer with MnO₂/O₃."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Write three reactions of H₂O₂ as oxidant and one as reductant.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  }
 }

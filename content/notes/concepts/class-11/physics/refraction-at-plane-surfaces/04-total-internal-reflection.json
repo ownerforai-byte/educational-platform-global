@@ -165,5 +165,388 @@
   ],
   "importantStatements": [
     "\"When light travels from a denser to a rarer medium at an angle greater than the critical angle, it is totally reflected back into the denser medium.\""
-  ]
+  ],
+  "summary": "Total internal reflection\n\n## 1. Introduction\nPhysical picture of Total internal reflection — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. C…",
+  "diagrams": [
+    {
+      "title": "Total internal reflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Total internal reflection Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Lateral shift",
+        "Total internal reflection",
+        "Total internal reflection",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Total internal reflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Total internal reflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conditions: denser→rarer; i > C. sin C = 1/n.",
+        "TIR is lossless — better than any silvered mirror.",
+        "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-at-plane-surfaces",
+    "syllabusIndex": 70,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Laws of refraction: refractive index",
+      "Relation between refractive indices",
+      "Lateral shift"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Refraction at Plane Surfaces",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 70,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction at Plane Surfaces), \"Total internal reflection\" is a quantitative concept topic. It builds on: Relation between refractive indices; Lateral shift. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Relation between refractive indices and Lateral shift before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Conditions: denser→rarer; i > C. sin C = 1/n. · TIR is lossless — better than any silvered mirror. · The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Total internal reflection → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Diamond — C = 24.4° traps light, creating brilliance. · Solve at least 5 problems on total internal reflection from your textbook. · Try to derive the key formulas from first principles."
+      },
+      {
+        "stage": "Exam link",
+        "content": "TIR needs BOTH conditions stated — angle and direction of density change. · Practice previous year questions on Total Internal Reflection · Learn the derivations for Total Internal Reflection thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Lateral shift",
+      "Read the core definition: The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°.",
+      "Study Total internal reflection",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Total internal reflection",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Tr…",
+        "Cre…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Total internal reflection\n\n## 1. Introduction\nPhysical picture of Total internal reflection — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. C…"
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Total Internal Reflection.",
+      "Q3. Differentiate between various aspects of Total Internal Reflection.",
+      "Q4. Derive the key formula related to Total Internal Reflection.",
+      "Q5. What are the applications of Total Internal Reflection?",
+      "***Diamond*** — C = 24.4° traps light, creating brilliance."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Total internal reflection\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Total internal reflection — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Conditions: denser→rarer; i > C. sin C = 1/n.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "TIR is lossless — better than any silvered mirror.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The critical angle is where refraction dies — sin C = 1/n comes straight from Snell's law with r = 90°.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Refraction occurs entering any medium. ✅ At normal incidence light slows but does NOT bend",
+          "angle change needs oblique incidence."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Two conditions for TIR: travel dense→rare AND i > C where sin C = 1/n — check both before answering.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Applications with numbers: optical fibres (n_core > n_clad), diamond brilliance (C ≈ 24°), mirage (air gradient) — one example each.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The critical angle for a medium of n = 2 is:",
+          "A",
+          "sin C = 1/2."
+        ],
+        [
+          "Q2",
+          "Light travelling from glass to air above C undergoes:",
+          "C",
+          "No refracted ray."
+        ],
+        [
+          "Q3",
+          "Which statement about Total Internal Reflection is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Total internal reflection — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Total internal reflection Refraction at Plane Surfaces diagram",
+      "schematic": true,
+      "nodes": [
+        "Lateral shift",
+        "Total internal reflection",
+        "Total internal reflection",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Total internal reflection — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Total internal reflection labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conditions: denser→rarer; i > C. sin C = 1/n.",
+        "TIR is lossless — better than any silvered mirror.",
+        "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Total internal reflection",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Total internal reflection\n\n## 1. Introduction\nPhysical picture of Total internal reflection — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. C…",
+          "**The critical angle is where refraction dies** — sin C = 1/n comes straight from Snell's law with r = 90°.",
+          "Conditions: denser→rarer; i > C. sin C = 1/n.",
+          "TIR is lossless — better than any silvered mirror."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Total internal reflection",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "\"When light travels from a denser to a rarer medium at an angle greater than the critical angle, it is totally reflected back into the denser medium.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- sin C = 1/n = n₂/n₁\n- Glass-air: C ≈ 41.8°; diamond: C ≈ 24.4°"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Diamond*** — C = 24.4° traps light, creating brilliance."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Refraction occurs entering any medium. ✅ At normal incidence light slows but does NOT bend — angle change needs oblique incidence."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Two conditions for TIR: travel dense→rare AND i > C where sin C = 1/n — check both before answering.",
+          "Applications with numbers: optical fibres (n_core > n_clad), diamond brilliance (C ≈ 24°), mirage (air gradient) — one example each.",
+          "TIR needs BOTH conditions stated — angle and direction of density change.",
+          "Practice previous year questions on Total Internal Reflection"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q2. Solve problems related to Total Internal Reflection.",
+          "Q3. Differentiate between various aspects of Total Internal Reflection."
+        ]
+      }
+    ]
+  }
 }

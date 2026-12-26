@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "mathematics",
   "unitId": "algebra",
@@ -446,6 +446,549 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Matrices and determinants: transpose, properties, inverse\" is a quantitative concept topic. It builds on: Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx); Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series. It prepares the learner for: Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common; Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx) and Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0. · Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B| · 2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]] · A⁻¹ = adj A/|A|; AA⁻¹ = I; |A⁻¹| = 1/|A|; AX = B ⟹ X = A⁻¹B"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Rectangular Arrays With Algebra → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The determinant as a volume meter - |A| scales areas and volumes under x -> Ax; |A| = 0 collapses space, which is precisely why the inverse cannot exist. · Find det(A) and A⁻¹ for A = [[2, 1], [3, 4]]. · Verify (AB)ᵀ = BᵀAᵀ for 2×2 matrices A, B of your choice."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Always verify A A^-1 = I after computing an inverse - the check is quick and catches transpose/cofactor slips. · 2x2 inverse: swap diagonal, negate off-diagonal, divide by |A|. |AB| = |A||B|. Solve AX = B: find |A|, adj A, multiply. Transpose and inverse: reverse the order."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+      "Read the core definition: Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left.",
+      "Study 1. Topic Introduction — Rectangular Arrays With Algebra",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Rectangular Arrays With Algebra",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "2…",
+        "A⁻…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Ve…",
+        "Sol…"
+      ],
+      "commonErrors": [
+        "…",
+        "x…",
+        "x…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "If…"
+      ],
+      "examFocus": [
+        "…",
+        "2…"
+      ]
+    },
+    "summary": "Matrices bring algebra to arrays. **Transpose** swaps rows and columns and obeys (Aᵀ)ᵀ = A, (A+B)ᵀ = Aᵀ+Bᵀ and the **reversal law (AB)ᵀ = BᵀAᵀ**; **multiplication** (AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ is associative and distributive but **never commutative**, and AB = O tolerates non-zero factors. **Determinants** — ad − bc in 2×2, cofactor expansion in 3×3 — satisfy |Aᵀ| = |A| and **|AB| = |A||B|**, with zero/equal rows forcing zero. The **inverse theorem**: A⁻¹ exists ⟺ |A| ≠ 0, computed as **adj A/|A|** (adj = transposed cofactors — NEB 2023: A = [[2,1],[3,4]] gives |A| = 5 and A⁻¹ = (1/5)[[4,−1],[−3,2]], verified by AA⁻¹ = I). Inverses reverse order too: **(AB)⁻¹ = B⁻¹A⁻¹** — socks-before-shoes logic. Linear systems become **X = A⁻¹B**, unique exactly when the determinant stands guard ≠ 0 (x = 2, y = 3 for the sample system)."
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 93,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 10,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 10,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+      "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+      "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series"
+    ],
+    "leadsTo": [
+      "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common",
+      "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (verified PYQ): If A = [[2, 1], [3, 4]], find det(A) and A⁻¹. (3m)** — **Determinant:** |A| = (2)(4) − (1)(3) = 8 − 3 = **5 ≠ 0** ⟹ A is non-singular and invertible. **Cofactors:** C₁₁ = +4, C₁₂ = −3, C₂₁ = −1, C₂₂ = +2 ⟹ cofactor matrix [[4, −3], [−1, 2]]; **adj A = its transpose = [[4, −1], [−3, 2]]**. **Inverse:** A⁻¹ = adj A/|A| = **(1/5)[[4, −1], [−3, 2]]**. (2×2 shortcut: swap the diagonal entries, negate the off-diagonal ones, divide by |A| — same result.) **Verification:** AA⁻¹ = (1/5)[[2·4 + 1·(−3), 2·(−1) + 1·2], [3·4 + 4·(−3), 3·(−1) + 4·2]] = (1/5)[[5, 0], [0, 5]] = **I** ✓.",
+      "**NEB-style (2m): Verify the reversal law (AB)ᵀ = BᵀAᵀ for A = [[1, 2], [0, 1]] and B = [[1, 0], [3, 1]].** — **Left side:** AB = [[1·1 + 2·3, 1·0 + 2·1], [0·1 + 1·3, 0·0 + 1·1]] = [[7, 2], [3, 1]]; its transpose: **(AB)ᵀ = [[7, 3], [2, 1]]**. **Right side:** Bᵀ = [[1, 3], [0, 1]], Aᵀ = [[1, 0], [2, 1]]; BᵀAᵀ = [[1·1 + 3·2, 1·0 + 3·1], [0·1 + 1·2, 0·0 + 1·1]] = **[[7, 3], [2, 1]]**. Both sides agree ✓ — the reversal law holds: transposing a product reverses the order of the factors, never preserves it.",
+      "**NEB-style (3m): Solve the system x + y = 5, 2x − y = 1 by the matrix (inverse) method.** — **Matrix form:** A = [[1, 1], [2, −1]], X = [x, y]ᵀ, B = [5, 1]ᵀ, so **AX = B**. **Determinant:** |A| = (1)(−1) − (1)(2) = −3 ≠ 0 ⟹ unique solution exists. **Adjoint:** cofactor matrix [[−1, −2], [−1, 1]] ⟹ **adj A = [[−1, −1], [−2, 1]]**. **Solution:** X = A⁻¹B = (1/−3)[[−1, −1], [−2, 1]]·[5, 1]ᵀ = (1/−3)[(−5 − 1), (−10 + 1)]ᵀ = (1/−3)[−6, −9]ᵀ = **[2, 3]ᵀ**. **Answer: x = 2, y = 3.** **Check in both equations:** 2 + 3 = 5 ✓ and 2(2) − 3 = 1 ✓ — the inverse method's uniqueness guarantee means no other solution can exist.",
+      "***The determinant as a volume meter*** - |A| scales areas and volumes under x -> Ax; |A| = 0 collapses space, which is precisely why the inverse cannot exist.",
+      "Explain: Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Matrices and determinants: transpose, properties, inverse\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Matrices and determinants: transpose, properties, inverse — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj,…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]]",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "A⁻¹ = adj A/|A|; AA⁻¹ = I; |A⁻¹| = 1/|A|; AX = B ⟹ X = A⁻¹B",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "x (AB)^T = A^T B^T. x (AB)^T = B^T A^T (order reverses!)."
+        ],
+        [
+          "Common error",
+          "x Every matrix has an inverse. x Only square, non-singular matrices."
+        ],
+        [
+          "Common error",
+          "x AB = BA always. x Matrix multiplication is NOT commutative."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]]",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "A⁻¹ = adj A/|A|; AA⁻¹ = I; |A⁻¹| = 1/|A|; AX = B ⟹ X = A⁻¹B",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "2x2 inverse: swap diagonal, negate off-diagonal, divide by |A|. |AB| = |A||B|. Solve AX = B: find |A|, adj A, multiply. Transpose and inverse: reverse the order.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If A = [[2,3],[1,4]], then the determinant |A| is",
+          "A",
+          "|A| = ad - bc = 2(4) - 3(1) = 8 - 3 = 5. The value 11 comes from wrongly adding ad + bc."
+        ],
+        [
+          "Q2",
+          "(AB)^T is equal to",
+          "B",
+          "Transposition reverses the order of a product, because ((AB)^T)_ij = (AB)_ji = sum over k of B_jk A_ki, which is the ij entry of B^T A^T."
+        ],
+        [
+          "Q3",
+          "The inverse of the matrix A = [[1,2],[3,5]] is",
+          "B",
+          "|A| = 1(5) - 2(3) = -1 and adj A = [[5,-2],[-3,1]], so A^-1 = (1/-1) adj A = [[-5,2],[3,-1]]. Multiplying A by this gives the identity matrix."
+        ],
+        [
+          "Q4",
+          "If A is a 3x3 matrix with |A| = 5, then |adj A| equals",
+          "A",
+          "The general rule is |adj A| = |A|^(n-1) for an n x n matrix, so with n = 3 this is 5^2 = 25 and not 5 or 5^3."
+        ],
+        [
+          "Q5",
+          "A square matrix A has an inverse if and only if",
+          "B",
+          "A^-1 = (1/|A|) adj(A) requires a non-zero determinant. When |A| = 0 the matrix is singular and the division is impossible, while symmetry or diagonality says no…"
+        ]
+      ]
+    },
+    {
+      "title": "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Minor M_ij: determinant after deleting row i, column j. Cofactor C_ij = (-1)^(i+j) M_ij (checkerboard + - + / - + - / + - +). Laplace expansion: |A| = sum a_ij C_ij along any row or column - all agree; choose the zero-ri…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Cᵢⱼ = (−1)^(i+j)Mᵢⱼ; |A| = Σⱼ aᵢⱼCᵢⱼ (any row/column)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "adj A = Cᵀ; A·adj A = |A|·I; A⁻¹ = adj A/|A|",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "|AB| = |A||B|; |kA| = kⁿ|A|; Cramer: xᵢ = |Aᵢ|/|A|",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The adjoint identity A adj A = |A| I is the keystone: it is the inverse formula, the singularity obstruction, and a free check on adj computations all at once.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ transpose (ab)ᵀ = bᵀaᵀ. inverse",
+          "a⁻¹ = adj(a)/det(a) (2×2 — [d −b; −c a]/(ad−bc)).."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Cᵢⱼ = (−1)^(i+j)Mᵢⱼ; |A| = Σⱼ aᵢⱼCᵢⱼ (any row/column)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "adj A = Cᵀ; A·adj A = |A|·I; A⁻¹ = adj A/|A|",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "|AB| = |A||B|; |kA| = kⁿ|A|; Cramer: xᵢ = |Aᵢ|/|A|",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Sign checkerboard from + at (1,1). Expand along zeros. adj = transpose of cofactors. |kA| = k^n |A|. Cramer: replace one column at a time.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "AB is defined when:",
+          "B",
+          "Inner dimensions must match."
+        ],
+        [
+          "Q2",
+          "A square matrix with det = 0 is:",
+          "B",
+          "Zero determinant → no inverse."
+        ],
+        [
+          "Q3",
+          "(AB)ᵀ equals:",
+          "B",
+          "Transpose reverses the product order."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Matrices and determinants: transpose, properties, inverse — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Matrices and determinants: transpose, properties, inverse Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+        "Matrices and determinants: transpose, properties, inverse",
+        "1. Topic Introduction — Rectangular Arrays With Algebra",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Matrices and determinants: transpose, properties, inverse — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Matrices and determinants: transpose, properties, inverse labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0.",
+        "(AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|",
+        "2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]]"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof) Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+        "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+        "1. Topic Introduction — The Determinant's Inner Machinery",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Minor M_ij: determinant after deleting row i, column j. Cofactor C_ij = (-1)^(i+j) M_ij (checkerboard + - + / - + - / + - +). Laplace expansion: |A| = sum a_ij C_ij along any row or column - all agree; choose the zero-rich row. Adjoint: transpose of the cofactor matrix, (adj A)_ij = C_ji. Master identity: A adj A = adj A A = |A| I, giving A^-1 = adj A/|A| for |A| != 0. Determinant theorems: |A^T| = |A|; |AB| = |A||B|; |kA| = k^n |A|; row swap flips sign; row-addition changes nothing; zero/equal rows give 0. Cramer's rule: x_i = |A_i|/|A|. |A| = 0 iff rows dependent iff no inverse iff AX = 0 has non-trivial solutions.",
+        "Cᵢⱼ = (−1)^(i+j)Mᵢⱼ; |A| = Σⱼ aᵢⱼCᵢⱼ (any row/column)",
+        "adj A = Cᵀ; A·adj A = |A|·I; A⁻¹ = adj A/|A|"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Matrices and determinants: transpose, properties, inverse",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Matrices bring algebra to arrays. **Transpose** swaps rows and columns and obeys (Aᵀ)ᵀ = A, (A+B)ᵀ = Aᵀ+Bᵀ and the **reversal law (AB)ᵀ = BᵀAᵀ**; **multiplication** (AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ is associative and distributive but **never commutative**, and AB = O tolerates non-zero factors. **Determinants** — ad − bc in 2×2, cofactor expansion in 3×3 — satisfy |Aᵀ| = |A| and **|AB| = |A||B|**, with zero/equal rows forcing zero. The **inverse theorem**: A⁻¹ exists ⟺ |A| ≠ 0, computed as **adj A/|A|** (adj = transposed cofactors — NEB 2023: A = [[2,1],[3,4]] gives |A| = 5 and A⁻¹ = (1/5)[[4,−1],[−3,2]], verified by AA⁻¹ = I). Inverses reverse order too: **(AB)⁻¹ = B⁻¹A⁻¹** — socks-before-shoes logic. Linear systems become **X = A⁻¹B**, unique exactly when the determinant stands guard ≠ 0 (x = 2, y = 3 for the sample system).",
+          "Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left.",
+          "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Rectangular Arrays With Algebra",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"A is invertible iff |A| != 0; A^-1 = adj A/|A|; (AB)^-1 = B^-1 A^-1; (AB)^T = B^T A^T.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "(AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|",
+          "2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]]",
+          "A⁻¹ = adj A/|A|; AA⁻¹ = I; |A⁻¹| = 1/|A|; AX = B ⟹ X = A⁻¹B"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The determinant as a volume meter*** - |A| scales areas and volumes under x -> Ax; |A| = 0 collapses space, which is precisely why the inverse cannot exist."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "x (AB)^T = A^T B^T. x (AB)^T = B^T A^T (order reverses!).",
+          "x Every matrix has an inverse. x Only square, non-singular matrices.",
+          "x AB = BA always. x Matrix multiplication is NOT commutative."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "2x2 inverse: swap diagonal, negate off-diagonal, divide by |A|. |AB| = |A||B|. Solve AX = B: find |A|, adj A, multiply. Transpose and inverse: reverse the order.",
+          "Always verify A A^-1 = I after computing an inverse - the check is quick and catches transpose/cofactor slips."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2023 (verified PYQ): If A = [[2, 1], [3, 4]], find det(A) and A⁻¹. (3m)** — **Determinant:** |A| = (2)(4) − (1)(3) = 8 − 3 = **5 ≠ 0** ⟹ A is non-singular and invertible. **Cofactors:** C₁₁ = +4, C₁₂ = −3, C₂₁ = −1, C₂₂ = +2 ⟹ cofactor matrix [[4, −3], [−1, 2]]; **adj A = its transpose = [[4, −1], [−3, 2]]**. **Inverse:** A⁻¹ = adj A/|A| = **(1/5)[[4, −1], [−3, 2]]**. (2×2 shortcut: swap the diagonal entries, negate the off-diagonal ones, divide by |A| — same result.) **Verification:** AA⁻¹ = (1/5)[[2·4 + 1·(−3), 2·(−1) + 1·2], [3·4 + 4·(−3), 3·(−1) + 4·2]] = (1/5)[[5, 0], [0, 5]] = **I** ✓.",
+          "**NEB-style (2m): Verify the reversal law (AB)ᵀ = BᵀAᵀ for A = [[1, 2], [0, 1]] and B = [[1, 0], [3, 1]].** — **Left side:** AB = [[1·1 + 2·3, 1·0 + 2·1], [0·1 + 1·3, 0·0 + 1·1]] = [[7, 2], [3, 1]]; its transpose: **(AB)ᵀ = [[7, 3], [2, 1]]**. **Right side:** Bᵀ = [[1, 3], [0, 1]], Aᵀ = [[1, 0], [2, 1]]; BᵀAᵀ = [[1·1 + 3·2, 1·0 + 3·1], [0·1 + 1·2, 0·0 + 1·1]] = **[[7, 3], [2, 1]]**. Both sides agree ✓ — the reversal law holds: transposing a product reverses the order of the factors, never preserves it."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: If A = [[2,3],[1,4]], then the determinant |A| is",
     "saq": "5-mark SAQ: Matrices bring algebra to arrays. **Transpose** swaps rows and columns and obeys (Aᵀ)ᵀ = A, (A+B)ᵀ = Aᵀ+Bᵀ and the **reversal law (AB)ᵀ = BᵀAᵀ**; **multiplication** (AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ is associative and distributive but **never commutative**, and AB = O tolerates non-zero factors. **Determinants** — ad − bc in 2×2, cofactor expansion in 3×3 — satisfy |Aᵀ| = |A| and **|AB| = |A||B|**, with zero/equal rows forcing zero. The **inverse theorem**: A⁻¹ exists ⟺ |A| ≠ 0, computed as **adj A/|A|** (adj = transposed cofactors — NEB 2023: A = [[2,1],[3,4]] gives |A| = 5 and A⁻¹ = (1/5)[[4,−1],[−3,2]], verified by AA⁻¹ = I). Inverses reverse order too: **(AB)⁻¹ = B⁻¹A⁻¹** — socks-before-shoes logic. Linear systems become **X = A⁻¹B**, unique exactly when the determinant stands guard ≠ 0 (x = 2, y = 3 for the sample system). Use (AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|. Write five distinct 1-mark elements.",
@@ -463,6 +1006,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/mathematics/algebra/03-matrices-and-determinants-transpose-properties-inverse.json",
       "content/notes/concepts/class-11/mathematics/algebra/06-matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-.json"

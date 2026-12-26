@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "potential-potential-difference-and-potential-energy",
@@ -223,6 +223,341 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Potential, Potential Difference and Potential Energy), \"Potential gradient\" is a quantitative concept topic. It builds on: Potential difference, potential due to a point charge, potential energy, electron volt; Equipotential lines and surfaces. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Field is the negative potential gradient — the slope of the energy landscape per unit charge.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Potential difference, potential due to a point charge, potential energy, electron volt and Equipotential lines and surfaces before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Field is the negative potential gradient — the slope of the energy landscape per unit charge."
+      },
+      {
+        "stage": "Key principles",
+        "content": "E = −dV/dr; uniform field: E = V/d. · Field is the negative potential gradient — the slope of the energy landscape per unit charge."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- E = −dV/dr (V/m = N/C)\n- Uniform field: E = V/d\n- Shell interior: dV/dr = 0 ⇒ V = Q/4πε₀R"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — From Potential to Field → 2. Fundamental Concepts (NEB 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Charged shell interior — E = 0 ⇒ V constant ⇒ V inside = surface value. · Why does a spark jump between sharp points first?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote the minus sign's meaning — 'from high to low potential'. · \"E = V/d for plates; E = −dV/dr in general.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Equipotential lines and surfaces",
+      "Read the core definition: Field is the negative potential gradient — the slope of the energy landscape per unit charge.",
+      "Study 1. Topic Introduction — From Potential to Field",
+      "Study 2. Fundamental Concepts (NEB 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — From Potential to Field",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "T…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **potential gradient** links the two electric maps: $E = -\\frac{dV}{dr}$ (V/m ≡ N/C) — the field points in the direction of *decreasing* potential, with magnitude equal to the steepest slope. NEB 2024 asked for the definition of potential, its unit and this relation together (3m), and used it to show that inside a charged hollow sphere E = 0 ⇒ dV/dr = 0 ⇒ **V is constant at its surface value** Q/4πε₀R (3m). For uniform fields the relation reduces to E = V/d — 2.5×10⁴ V/m between plates 2 cm apart at 500 V. Field lines ⊥ equipotentials, sparks at sharp points, and shielding all follow from this one derivative."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Potential, Potential Difference and Potential Energy",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 88,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "potential-potential-difference-and-potential-energy",
+    "syllabusIndex": 88,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Potential difference, potential due to a point charge, potential energy, electron volt",
+      "Equipotential lines and surfaces"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (2m): Plates 5 mm apart at 200 V. Find E.** — E = V/d = 200/0.005 = 4×10⁴ V/m, from positive to negative plate.",
+      "***Charged shell interior*** — E = 0 ⇒ V constant ⇒ V inside = surface value.",
+      "Explain: E = −dV/dr; uniform field: E = V/d."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Potential gradient\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Potential gradient — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "E = −dV/dr; uniform field: E = V/d.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- E = −dV/dr (V/m = N/C)\n- Uniform field: E = V/d\n- Shell interior: dV/dr = 0 ⇒ V = Q/4πε₀R",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Field is the negative potential gradient — the slope of the energy landscape per unit charge.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "E points downhill in potential",
+          "the minus sign of E = −dV/dr is physical, not decorative."
+        ],
+        [
+          "V/m = N/C",
+          "the same unit in two disguises."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- E = −dV/dr (V/m = N/C)\n- Uniform field: E = V/d\n- Shell interior: dV/dr = 0 ⇒ V = Q/4πε₀R",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"E = V/d for plates; E = −dV/dr in general.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The field points toward",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "E equals",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "20 V over 5.0 cm is",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "1 V/m equals",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Potential gradient — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential gradient Potential, Potential Difference and Potential Energy diagram",
+      "schematic": true,
+      "nodes": [
+        "Equipotential lines and surfaces",
+        "Potential gradient",
+        "1. Topic Introduction — From Potential to Field",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential gradient — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential gradient labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "E = −dV/dr; uniform field: E = V/d.",
+        "- E = −dV/dr (V/m = N/C)\n- Uniform field: E = V/d\n- Shell interior: dV/dr = 0 ⇒ V = Q/4πε₀R"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Potential gradient",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **potential gradient** links the two electric maps: $E = -\\frac{dV}{dr}$ (V/m ≡ N/C) — the field points in the direction of *decreasing* potential, with magnitude equal to the steepest slope. NEB 2024 asked for the definition of potential, its unit and this relation together (3m), and used it to show that inside a charged hollow sphere E = 0 ⇒ dV/dr = 0 ⇒ **V is constant at its surface value** Q/4πε₀R (3m). For uniform fields the relation reduces to E = V/d — 2.5×10⁴ V/m between plates 2 cm apart at 500 V. Field lines ⊥ equipotentials, sparks at sharp points, and shielding all follow from this one derivative.",
+          "**Field is the negative potential gradient** — the slope of the energy landscape per unit charge.",
+          "E = −dV/dr; uniform field: E = V/d."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — From Potential to Field",
+          "2. Fundamental Concepts (NEB 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The electric field is equal to the negative gradient of the electric potential.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- E = −dV/dr (V/m = N/C)\n- Uniform field: E = V/d\n- Shell interior: dV/dr = 0 ⇒ V = Q/4πε₀R"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Charged shell interior*** — E = 0 ⇒ V constant ⇒ V inside = surface value."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**E points downhill in potential** — the minus sign of E = −dV/dr is physical, not decorative.",
+          "**V/m = N/C** — the same unit in two disguises."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"E = V/d for plates; E = −dV/dr in general.\"",
+          "Quote the minus sign's meaning — 'from high to low potential'."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (2m): Plates 5 mm apart at 200 V. Find E.** — E = V/d = 200/0.005 = 4×10⁴ V/m, from positive to negative plate."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The field points toward",
     "saq": "5-mark SAQ: The **potential gradient** links the two electric maps: $E = -\\frac{dV}{dr}$ (V/m ≡ N/C) — the field points in the direction of *decreasing* potential, with magnitude equal to the steepest slope. NEB 2024 asked for the definition of potential, its unit and this relation together (3m), and used it to show that inside a charged hollow sphere E = 0 ⇒ dV/dr = 0 ⇒ **V is constant at its surface value** Q/4πε₀R (3m). For uniform fields the relation reduces to E = V/d — 2.5×10⁴ V/m between plates 2 cm apart at 500 V. Field lines ⊥ equipotentials, sparks at sharp points, and shielding all follow from this one derivative. Use - E = −dV/dr (V/m = N/C)\n- Uniform field: E = V/d\n- Shell interior: dV/dr = 0 ⇒ V = Q/4πε₀R. Write five distinct 1-mark elements.",
@@ -240,6 +575,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/potential-potential-difference-and-potential-energy/03-potential-gradient.json"
     ]

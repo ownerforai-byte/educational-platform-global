@@ -160,5 +160,408 @@
   ],
   "importantStatements": [
     "\"A pure compound always contains the same elements combined in the same fixed proportion by mass\" — Proust."
-  ]
+  ],
+  "summary": "Stoichiometry is the study of the quantitative relations between the amounts of reactants and products in a chemical reaction, derived from the balance of atoms. The laws of chemical combination (laws of stoichiometry) are the experimental generalisations on which those calculations rest: conservation of mass, definite…",
+  "diagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "1. Meaning",
+        "2. Law of conservation of mass (Lavoisier, 1774)",
+        "Deep dive — the four laws as one ladder",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Five laws: conservation of mass (Lavoisier), definite proportions (Proust), multiple proportions (Dalton), reciprocal proportions (Richter), gaseous volumes (Gay-Lussac). Each needs a one-line statement plus one numeric illustration.",
+        "$$\\text{Conservation of mass: }\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}}$$",
+        "$$\\text{Gaseous volumes: }\\frac{V_{1}}{n_{1}}=\\frac{V_{2}}{n_{2}}\\ \\text{(same }T,P\\text{)},\\quad 2H_{2}+O_{2}\\rightarrow2H_{2}O\\ (2:1:2)$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 86,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates"
+    ],
+    "leadsTo": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 86,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Laws of stoichiometry\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates. It prepares the learner for: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Fixed-mass reference — in multiple and reciprocal proportions, always divide by the mass of the fixed element before comparing.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Fixed-mass reference — in multiple and reciprocal proportions, always divide by the mass of the fixed element before comparing."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Five laws: conservation of mass (Lavoisier), definite proportions (Proust), multiple proportions (Dalton), reciprocal proportions (Richter), gaseous volumes (Gay-Lussac). Each needs a one-line statement plus one numeric illustration. · Fixed-mass reference — in multiple and reciprocal proportions, always divide by the mass of the fixed element before comparing."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\text{Conservation of mass: }\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}}$$ · $$\\text{Gaseous volumes: }\\frac{V_{1}}{n_{1}}=\\frac{V_{2}}{n_{2}}\\ \\text{(same }T,P\\text{)},\\quad 2H_{2}+O_{2}\\rightarrow2H_{2}O\\ (2:1:2)$$ · $$\\%\\text{element}=\\frac{n\\times A_{\\text{element}}}{M_{\\text{compound}}}\\times100$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning → 2. Law of conservation of mass (Lavoisier, 1774) → Deep dive — the four laws as one ladder → 3. Law of definite (constant) proportions (Proust, 1799)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Two oxides of nitrogen contain 46.7% and 30.4% oxygen. Show that the data obey the law of multiple proportions. Solution: with a fixed mass of nitrogen (53.3 g and 69.6 g nitrogen per unit), the oxygen masses are 46.7 and 30.4 → ratio 46.7/30.4 ≈ 1.54 ≈ 3 : 2, a simple whole-number ratio (these correspond to NO₂ and NO type oxides). · Problem: 10 mL of a hydrocarbon burns in 50 mL of oxygen to give 30 mL CO₂ and 40 mL H₂O vapour (same conditions). Find its formula. Solution: volume ratio = mole ratio → C : H = 30 : 80 → 3 : 8, hence C₃H₈; the result is obtained purely from the law of gaseous volumes. · State the five laws of chemical combination and illustrate each with one example."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Each law needs a statement + a named example — the pair is the answer. · \"CDMR-G: Conservation, Definite, Multiple, Reciprocal, Gay-Lussac — five laws, five scientists.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dalton's atomic theory and its postulates",
+      "Read the core definition: Fixed-mass reference — in multiple and reciprocal proportions, always divide by the mass of the fixed element before comparing.",
+      "Study 1. Meaning",
+      "Study 2. Law of conservation of mass (Lavoisier, 1774)",
+      "Study Deep dive — the four laws as one ladder",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Meaning",
+        "2. Law of conservation of mass (Lavoisier, 1774)",
+        "Deep dive — the four laws as one ladder",
+        "3. Law of definite (constant) proportions (Proust, 1799)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "*…",
+        "St…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ G…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Stoichiometry is the study of the quantitative relations between the amounts of reactants and products in a chemical reaction, derived from the balance of atoms. The laws of chemical combination (laws of stoichiometry) are the experimental generalisations on which those calculations rest: conservation of mass, definite…"
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Question bank: four laws + examples.",
+      "**Problem:** Two oxides of nitrogen contain 46.7% and 30.4% oxygen. Show that the data obey the law of multiple proportions. **Solution:** with a fixed mass of nitrogen (53.3 g and 69.6 g nitrogen per unit), the oxygen masses are 46.7 and 30.4 → ratio 46.7/30.4 ≈ 1.54 ≈ 3 : 2, a simple whole-number ratio (these correspond to NO₂ and NO type oxides).",
+      "**Problem:** 10 mL of a hydrocarbon burns in 50 mL of oxygen to give 30 mL CO₂ and 40 mL H₂O vapour (same conditions). Find its formula. **Solution:** volume ratio = mole ratio → C : H = 30 : 80 → 3 : 8, hence C₃H₈; the result is obtained purely from the law of gaseous volumes.",
+      "Explain: Five laws: conservation of mass (Lavoisier), definite proportions (Proust), multiple proportions (Dalton), reciprocal proportions (Richter), gaseous volumes (Gay-Lussac). Each needs a one-line statement plus one numeric illustration."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of stoichiometry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of stoichiometry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Five laws: conservation of mass (Lavoisier), definite proportions (Proust), multiple proportions (Dalton), reciprocal proportions (Richter), gaseous volumes (Gay-Lussac). Each needs a one-line statement plus one numeric…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Conservation of mass: }\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Gaseous volumes: }\\frac{V_{1}}{n_{1}}=\\frac{V_{2}}{n_{2}}\\ \\text{(same }T,P\\text{)},\\quad 2H_{2}+O_{2}\\rightarrow2H_{2}O\\ (2:1:2)$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\%\\text{element}=\\frac{n\\times A_{\\text{element}}}{M_{\\text{compound}}}\\times100$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Fixed-mass reference — in multiple and reciprocal proportions, always divide by the mass of the fixed element before comparing.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ The laws of stoichiometry explain why reactions occur. ✅ They describe the quantitative relationships; the reason lies in atomic structure and bonding."
+        ],
+        [
+          "Common error",
+          "❌ Definite proportions holds for every compound. ✅ Non-stoichiometric compounds (Fe₀.₉₃O, FeS₁₊ₓ) violate it, and isotopic variants change the mass ratio."
+        ],
+        [
+          "Common error",
+          "❌ Multiple proportions and reciprocal proportions are the same law. ✅ Multiple proportions compares two compounds of the same two elements; reciprocal proportions compares two compounds sharing a third element."
+        ],
+        [
+          "Common error",
+          "❌ Gay-Lussac's volume law needs no conditions. ✅ Volumes must be measured at the same temperature and pressure, and the gases must behave ideally."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\text{Conservation of mass: }\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{Gaseous volumes: }\\frac{V_{1}}{n_{1}}=\\frac{V_{2}}{n_{2}}\\ \\text{(same }T,P\\text{)},\\quad 2H_{2}+O_{2}\\rightarrow2H_{2}O\\ (2:1:2)$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\%\\text{element}=\\frac{n\\times A_{\\text{element}}}{M_{\\text{compound}}}\\times100$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"CDMR-G: Conservation, Definite, Multiple, Reciprocal, Gay-Lussac — five laws, five scientists.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO and CO₂ demonstrate:",
+          "B",
+          "Fixed oxygen ratio 1:2."
+        ],
+        [
+          "Q2",
+          "The law of definite proportions was given by:",
+          "B",
+          "Constant composition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "1. Meaning",
+        "2. Law of conservation of mass (Lavoisier, 1774)",
+        "Deep dive — the four laws as one ladder",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Five laws: conservation of mass (Lavoisier), definite proportions (Proust), multiple proportions (Dalton), reciprocal proportions (Richter), gaseous volumes (Gay-Lussac). Each needs a one-line statement plus one numeric illustration.",
+        "$$\\text{Conservation of mass: }\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}}$$",
+        "$$\\text{Gaseous volumes: }\\frac{V_{1}}{n_{1}}=\\frac{V_{2}}{n_{2}}\\ \\text{(same }T,P\\text{)},\\quad 2H_{2}+O_{2}\\rightarrow2H_{2}O\\ (2:1:2)$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of stoichiometry",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Stoichiometry is the study of the quantitative relations between the amounts of reactants and products in a chemical reaction, derived from the balance of atoms. The laws of chemical combination (laws of stoichiometry) are the experimental generalisations on which those calculations rest: conservation of mass, definite…",
+          "**Fixed-mass reference** — in multiple and reciprocal proportions, always divide by the mass of the fixed element before comparing.",
+          "Five laws: conservation of mass (Lavoisier), definite proportions (Proust), multiple proportions (Dalton), reciprocal proportions (Richter), gaseous volumes (Gay-Lussac). Each needs a one-line statement plus one numeric illustration."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning",
+          "2. Law of conservation of mass (Lavoisier, 1774)",
+          "Deep dive — the four laws as one ladder",
+          "3. Law of definite (constant) proportions (Proust, 1799)",
+          "\"A pure compound always contains the same elements combined in the same fixed proportion by mass\" — Proust."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\text{Conservation of mass: }\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}}$$",
+          "$$\\text{Gaseous volumes: }\\frac{V_{1}}{n_{1}}=\\frac{V_{2}}{n_{2}}\\ \\text{(same }T,P\\text{)},\\quad 2H_{2}+O_{2}\\rightarrow2H_{2}O\\ (2:1:2)$$",
+          "$$\\%\\text{element}=\\frac{n\\times A_{\\text{element}}}{M_{\\text{compound}}}\\times100$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Two oxides of nitrogen contain 46.7% and 30.4% oxygen. Show that the data obey the law of multiple proportions. **Solution:** with a fixed mass of nitrogen (53.3 g and 69.6 g nitrogen per unit), the oxygen masses are 46.7 and 30.4 → ratio 46.7/30.4 ≈ 1.54 ≈ 3 : 2, a simple whole-number ratio (these correspond to NO₂ and NO type oxides).",
+          "**Problem:** 10 mL of a hydrocarbon burns in 50 mL of oxygen to give 30 mL CO₂ and 40 mL H₂O vapour (same conditions). Find its formula. **Solution:** volume ratio = mole ratio → C : H = 30 : 80 → 3 : 8, hence C₃H₈; the result is obtained purely from the law of gaseous volumes."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The laws of stoichiometry explain why reactions occur. ✅ They describe the quantitative relationships; the reason lies in atomic structure and bonding.",
+          "❌ Definite proportions holds for every compound. ✅ Non-stoichiometric compounds (Fe₀.₉₃O, FeS₁₊ₓ) violate it, and isotopic variants change the mass ratio.",
+          "❌ Multiple proportions and reciprocal proportions are the same law. ✅ Multiple proportions compares two compounds of the same two elements; reciprocal proportions compares two compounds sharing a third element.",
+          "❌ Gay-Lussac's volume law needs no conditions. ✅ Volumes must be measured at the same temperature and pressure, and the gases must behave ideally."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"CDMR-G: Conservation, Definite, Multiple, Reciprocal, Gay-Lussac — five laws, five scientists.\"",
+          "Each law needs a statement + a named example — the pair is the answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Question bank: four laws + examples."
+        ]
+      }
+    ]
+  }
 }

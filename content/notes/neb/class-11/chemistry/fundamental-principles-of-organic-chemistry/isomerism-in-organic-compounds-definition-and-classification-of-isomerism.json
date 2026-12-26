@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "fundamental-principles-of-organic-chemistry",
@@ -445,6 +445,503 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types\" is a classification & comparison topic. It builds on: IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms); Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test). It prepares the learner for: Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism; Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form). NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Structural isomerism taxonomy: chain (butane vs isobutane), position (butan-1-ol vs butan-2-ol), functional (ethanol vs dimethyl ether — C₂H₆O both), metamerism (C₂H₅–O–C₂H₅ vs CH₃–O–C₃H₇), tautomerism (keto–enol dynamic equilibrium).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms) and Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Structural isomerism taxonomy: chain (butane vs isobutane), position (butan-1-ol vs butan-2-ol), functional (ethanol vs dimethyl ether — C₂H₆O both), metamerism (C₂H₅–O–C₂H₅ vs CH₃–O–C₃H₇), tautomerism (keto–enol dynamic equilibrium)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types. · Structural isomerism taxonomy: chain (butane vs isobutane), position (butan-1-ol vs butan-2-ol), functional (ethanol vs dimethyl ether — C₂H₆O both), metamerism (C₂H₅–O–C₂H₅ vs CH₃–O–C₃H₇), tautomerism (keto–enol dynamic equilibrium). · Isomers share the molecular formula but differ in connectivity; they differ in physical properties almost always and in chemical properties when functional groups differ."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Principles of organic chemistry → Diagram: Isomerism in organic compounds definition and classification - figure 1 → Diagram: Isomerism in organic compounds definition and classification - figure 2 → Diagram: Isomerism in organic compounds definition and classification - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "C₄H₁₀: n-butane (straight chain) vs isobutane (branched) · Practice drawing Lewis structures for ionic and covalent compounds. · Practice using the mole concept to convert between mass, moles, and particles."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Structural (chain, position, functional, metamerism, tautomerism) vs stereo (geometrical, optical) — one example per type. · Count isomers systematically: vary the longest chain first, then move the substituent along it — a fixed order avoids missing any structure. · Identify type by asking 'what changed?': skeleton → chain; location → position; group → functional; chain length on both sides of a divalent group → metamerism."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+      "Read the core definition: Structural isomerism taxonomy: chain (butane vs isobutane), position (butan-1-ol vs butan-2-ol), functional (ethanol vs dimethyl ether — C₂H…",
+      "Study Principles of organic chemistry",
+      "Study Diagram: Isomerism in organic compounds definition and classification - figure 1",
+      "Study Diagram: Isomerism in organic compounds definition and classification - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…",
+        "Is…"
+      ],
+      "mechanism": [
+        "Principles of organic chemistry",
+        "Diagram: Isomerism in organic compounds definition and classification - figure 1",
+        "Diagram: Isomerism in organic compounds definition and classification - figure 2",
+        "Diagram: Isomerism in organic compounds definition and classification - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Dr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Id…"
+      ]
+    },
+    "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nCarbon forms 4 covalent bonds in all stable compounds.\n\nIsomerism increases molecular diversity enormously."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 69,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 69,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+      "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)"
+    ],
+    "leadsTo": [
+      "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+      "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+      "Preliminary idea of reaction mechanism: homolytic and heterolytic fission"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "Practice using the mole concept to convert between mass, moles, and particles.",
+      "Draw chain isomers of C₅H₁₂.",
+      "Practice calculating percent yield from experimental data.",
+      "Practice converting between molarity and molality."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Structural isomerism taxonomy: chain (butane vs isobutane), position (butan-1-ol vs butan-2-ol), functional (ethanol vs dimethyl ether — C₂H₆O both), metamerism (C₂H₅–O–C₂H₅ vs CH₃–O–C₃H₇), tautomerism (keto–enol dynamic…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Isomers share the molecular formula but differ in connectivity; they differ in physical properties almost always and in chemical properties when functional groups differ.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Count isomers systematically: vary the longest chain first, then move the substituent along it — a fixed order avoids missing any structure.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Identify type by asking 'what changed?': skeleton → chain; location → position; group → functional; chain length on both sides of a divalent group → metamerism.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Butan-1-ol and butan-2-ol show:",
+          "B",
+          "OH position differs."
+        ],
+        [
+          "Q2",
+          "cis-trans isomerism requires:",
+          "B",
+          "Spatial rigidity."
+        ]
+      ]
+    },
+    {
+      "title": "Isomerism in organic compounds: definition and classification of isomerism — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Isomerism: same molecular formula, different properties. Two branches: structural (different connectivity) — chain (C4H10: butane/2-methylpropane), position (propan-1-ol/propan-2-ol), functional (C2H6O: ethanol/dimethyl…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- C₄H₁₀: butane / 2-methylpropane (chain)\n- C₂H₆O: CH₃CH₂OH / CH₃OCH₃ (functional)\n- C₃H₈O: propan-1-ol / propan-2-ol (position)\n- C₄H₁₀O: C₂H₅OC₂H₅ / CH₃OC₃H₇ (metamerism)\n- C₄H₈: cis- / trans-but-2-ene (geometrical)\n-…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "A molecular formula is an inventory, not a blueprint: composition alone cannot identify a compound — arrangement, in wiring or in space, is what makes a molecule itself.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- C₄H₁₀: butane / 2-methylpropane (chain)\n- C₂H₆O: CH₃CH₂OH / CH₃OCH₃ (functional)\n- C₃H₈O: propan-1-ol / propan-2-ol (position)\n- C₄H₁₀O: C₂H₅OC₂H₅ / CH₃OC₃H₇ (metamerism)\n- C₄H₈: cis- / trans-but-2-ene (geometrical)\n-…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Map: structural = connectivity differs (chain/position/functional/metamerism/tautomerism); stereo = geometry differs (geometrical/optical). Signature pairs: C4H10 chain, C2H6O functional, but-2-ene geometrical, lactic ac…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Butan-1-ol and butan-2-ol show:",
+          "B",
+          "OH position differs."
+        ],
+        [
+          "Q2",
+          "cis-trans isomerism requires:",
+          "B",
+          "Spatial rigidity."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+        "Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types",
+        "Principles of organic chemistry",
+        "Diagram: Isomerism in organic compounds definition and classification - figure 1",
+        "Diagram: Isomerism in organic compounds definition and classification - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types.",
+        "$F = m \\cdot a$ (relevant formula for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Isomerism in organic compounds: definition and classification of isomerism — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Isomerism in organic compounds: definition and classification of isomerism Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Qualitative analysis of organic compounds (detection of N, S and halogens by Lassaigne's test)",
+        "Isomerism in organic compounds: definition and classification of isomerism",
+        "1. Topic Introduction — Same Formula, Different Molecule",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Isomerism in organic compounds: definition and classification of isomerism — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Isomerism in organic compounds: definition and classification of isomerism labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Isomerism: same molecular formula, different properties. Two branches: structural (different connectivity) — chain (C4H10: butane/2-methylpropane), position (propan-1-ol/propan-2-ol), functional (C2H6O: ethanol/dimethyl ether), metamerism (C4H10O: ethoxyethane/methoxypropane), tautomerism (keto-enol, dynamic); stereoisomerism (same connectivity, different 3-D) — geometrical cis/trans (but-2-ene), optical d/l (lactic acid, chiral carbon). Structural interconversion needs bond-breaking; stereoisomer interconversion needs rotation/inversion.",
+        "- C₄H₁₀: butane / 2-methylpropane (chain)\n- C₂H₆O: CH₃CH₂OH / CH₃OCH₃ (functional)\n- C₃H₈O: propan-1-ol / propan-2-ol (position)\n- C₄H₁₀O: C₂H₅OC₂H₅ / CH₃OC₃H₇ (metamerism)\n- C₄H₈: cis- / trans-but-2-ene (geometrical)\n- CH₃CH(OH)COOH: d / l (optical)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Isomerism in organic compounds: definition and classification of isomerism; structural isomerism and its types",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nCarbon forms 4 covalent bonds in all stable compounds.\n\nIsomerism increases molecular diversity enormously.",
+          "Structural isomerism taxonomy: chain (butane vs isobutane), position (butan-1-ol vs butan-2-ol), functional (ethanol vs dimethyl ether — C₂H₆O both), metamerism (C₂H₅–O–C₂H₅ vs CH₃–O–C₃H₇), tautomerism (keto–enol dynamic equilibrium).",
+          "Isomers share the molecular formula but differ in connectivity; they differ in physical properties almost always and in chemical properties when functional groups differ.",
+          "Core point for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Principles of organic chemistry",
+          "Diagram: Isomerism in organic compounds definition and classification - figure 1",
+          "Diagram: Isomerism in organic compounds definition and classification - figure 2",
+          "Diagram: Isomerism in organic compounds definition and classification - figure 3",
+          "Key statement for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "C₄H₁₀: n-butane (straight chain) vs isobutane (branched)"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Count isomers systematically: vary the longest chain first, then move the substituent along it — a fixed order avoids missing any structure.",
+          "Identify type by asking 'what changed?': skeleton → chain; location → position; group → functional; chain length on both sides of a divalent group → metamerism.",
+          "Structural (chain, position, functional, metamerism, tautomerism) vs stereo (geometrical, optical) — one example per type."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Practice drawing Lewis structures for ionic and covalent compounds.",
+          "Practice using the mole concept to convert between mass, moles, and particles."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Butan-1-ol and butan-2-ol show:",
     "saq": "5-mark SAQ: Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nCarbon forms 4 covalent bonds in all stable compounds.\n\nIsomerism increases molecular diversity enormously. Use $F = m \\cdot a$ (relevant formula for 03 isomerism in organic compounds definition and classification of isomerism structural isomerism and its types). Write five distinct 1-mark elements.",
@@ -462,6 +959,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/03-isomerism-in-organic-compounds-definition-and-classification-of-isomerism-structural-isomerism-and-its-types.json",
       "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/03-isomerism-in-organic-compounds-definition-and-classification-of-isomerism.json"

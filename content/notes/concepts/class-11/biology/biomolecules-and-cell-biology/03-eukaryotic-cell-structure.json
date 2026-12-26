@@ -546,69 +546,66 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Eukaryotic cell architecture",
+    "centralConcept": "Eukaryotic Cell Structure",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: the boundary system",
-        "subtopics": [
-          {
-            "name": "Plasma membrane",
-            "points": [
-              "Fluid mosaic model (Singer and Nicolson, 1972): phospholipid bilayer with embedded proteins",
-              "Selectively permeable; controls what enters and leaves",
-              "Cholesterol and unsaturated tails tune fluidity"
-            ]
-          },
-          {
-            "name": "Cell wall (plants, fungi)",
-            "points": [
-              "Plant cell wall is mainly cellulose; fungal walls are chitin",
-              "Provides rigidity, prevents bursting under osmotic pressure",
-              "Middle lamella, primary wall and secondary wall layers"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The internal architecture of a eukaryotic cell is defined by membrane-bound organelles. Each has a specialised role: the plasma membrane controls transport; mitochondria and chloroplasts convert energy; RER/SER synthesise proteins and lipids; the Golgi, lysosomes and vacuoles process and store material; the nucleus controls inheritance; cilia, flagella and inclusions complete the picture. The endosymbiotic origin of the two double-membrane organelles is a common exam application.",
+          "Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and glycolipids drifting laterally like tiles in a mosaic; fluidity depends on temperature and unsaturated fatty acids. Example: cold-tolerant fish insert more unsaturated fatty acids into their membranes so the bilayer stays fluid in freezing lakes — diet as membrane engineering.",
+          "Rough vs smooth ER — rough ER is studded with ribosomes and synthesises/folds secretory and membrane proteins; smooth ER lacks ribosomes and makes lipids and steroids, detoxifies drugs (liver) and stores Ca²⁺ (muscle sarcoplasmic reticulum). Example: liver cells respond to phenobarbital by massively proliferating smooth ER — the detox machinery builds on demand.",
+          "Protein-secretion pathway — a secretory protein is made on bound ribosomes, threaded into the rough ER lumen, folded, packaged into vesicles that travel to the Golgi, modified (glycosylation), sorted, and released by exocytosis at the plasma membrane. Example: insulin travels this exact route from beta-cell ribosome to bloodstream — which is why diabetics can measure the pathway's output in blood glucose.",
+          "Each organelle has a distinct, frequently-examined function (mitochondrion→ATP, chloroplast→photosynthesis).",
+          "RER makes protein; SER makes lipid; Golgi packages; lysosome digests."
         ]
       },
       {
-        "topic": "Level 2 — Core: the interior",
-        "subtopics": [
-          {
-            "name": "Nucleus",
-            "points": [
-              "Nuclear envelope with pores controls nucleocytoplasmic traffic",
-              "Nucleolus is the ribosome assembly site",
-              "Chromatin is DNA plus histone proteins"
-            ]
-          },
-          {
-            "name": "Cytoplasm and cytoskeleton",
-            "points": [
-              "Cytosol is the aqueous matrix for glycolysis and many reactions",
-              "Microtubules give tracks for vesicle transport; microfilaments drive shape change and cytokinesis",
-              "Cytoskeleton maintains polarity and organelle positioning"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "The plasma membrane is the selectively permeable boundary of every cell.",
+          "Mitochondria are the site of aerobic respiration; chloroplasts of photosynthesis."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: plant vs animal",
-        "subtopics": [
-          {
-            "name": "Diagnostic differences",
-            "points": [
-              "Plant cells: cellulose wall, large central vacuole, chloroplasts, no centrioles in most higher plants",
-              "Animal cells: no wall, no chloroplasts, centrioles present, small temporary vacuoles",
-              "Both share nucleus, mitochondria, ER, Golgi, ribosomes, cytoskeleton"
-            ]
-          },
-          {
-            "name": "Transport across membranes",
-            "points": [
-              "Passive: simple diffusion and facilitated diffusion (no ATP)",
-              "Active: pumps such as Na+/K+-ATPase move ions against gradients using ATP",
-              "Bulk transport: endocytosis and exocytosis via vesicles"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "Fluid-mosaic model: phospholipid bilayer + protein mosaic + cholesterol + glycocalyx",
+          "9+2 axonemal structure of cilia/flagella (9 doublets + central pair)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Oxidative phosphorylation in the mitochondrial cristae produces the bulk of ATP.",
+          "Secretory cells (e.g. pancreatic) have abundant RER and Golgi for protein export.",
+          "Central vacuole in a plant cell stores water, pigments and maintains turgor."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "The cell wall is fully permeable; the plasma membrane is selectively permeable.",
+          "RER is rough because of ribosomes; it makes PROTEINS. SER makes LIPIDS and detoxifies — it has no ribosomes.",
+          "The Golgi packages proteins and lipids; it does not synthesise them.",
+          "Lysosomes digest the cell's own material when damaged (autophagy); they are not plant cells' organelles (plants use vacuoles)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "POWER: P=power (mitochondrion), O=oil & lipid (SER), W=wall (plant), E=envelope, R=respiration, power house = mitochondrion.",
+          "MITOCHONDRIUM = MITOchondria make ENERGY (powerhouse).",
+          "Golgi is the post office: it glycosylates, packages and routes proteins from the RER into vesicles for secretion or lysosomes — insulin leaves the pancreatic β-cell through exactly this pathway.",
+          "Organelle label-and-function questions are very common.",
+          "Draw the fluid-mosaic model with a labelled membrane."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Why are the mitochondria and chloroplast called \"semi-autonomous\" organelles?",
+          "Differentiate rough and smooth endoplasmic reticulum."
         ]
       }
     ]
@@ -671,6 +668,355 @@
       "caption": "Endoplasmic reticulum structure",
       "imageUrl": null,
       "searchQuery": "endoplasmic reticulum rough smooth structure diagram"
+    },
+    {
+      "title": "Eukaryotic Cell Structure — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Eukaryotic Cell Structure  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Eukaryotic Cell Structure",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Eukaryotic Cell Structure — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Eukaryotic Cell Structure labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Each organelle has a distinct, frequently-examined function (mitochondrion→ATP, chloroplast→photosynthesis).",
+        "RER makes protein; SER makes lipid; Golgi packages; lysosome digests.",
+        "Plasma membrane is selectively permeable fluid mosaic.",
+        "Fluid-mosaic model: phospholipid bilayer + protein mosaic + cholesterol + glycocalyx",
+        "9+2 axonemal structure of cilia/flagella (9 doublets + central pair)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "biomolecules-and-cell-biology",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (), \"Eukaryotic Cell Structure\" is a structure & morphology topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and glycolipids drifting laterally like tiles in a mosaic; fluidity depends on temperature and unsaturated fatty acids. Example: cold-tolerant fish insert more unsaturated fatty acids into their membranes so the bilayer stays fluid in freezing lakes — diet as membrane engineering.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and glycolipids drifting laterally like tiles in a mosaic; fluidity depends on temperature and unsaturated fatty acids. Example: cold-tolerant fish insert more unsaturated fatty acids into their membranes so the bilayer stays fluid in freezing lakes — diet as membrane engineering."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Each organelle has a distinct, frequently-examined function (mitochondrion→ATP, chloroplast→photosynthesis). · RER makes protein; SER makes lipid; Golgi packages; lysosome digests. · Plasma membrane is selectively permeable fluid mosaic. · Nucleus + nucleolus + chromatin = genetic control; chromatin condenses into chromosomes."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Fluid-mosaic model: phospholipid bilayer + protein mosaic + cholesterol + glycocalyx · 9+2 axonemal structure of cilia/flagella (9 doublets + central pair)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Cell wall (plant: cellulose; bacteria: peptidoglycan; fungi: chitin) — rigid, fully permeable outer support; in plants it can secondarily thicken (lignin)."
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Oxidative phosphorylation in the mitochondrial cristae produces the bulk of ATP. · Secretory cells (e.g. pancreatic) have abundant RER and Golgi for protein export. · Central vacuole in a plant cell stores water, pigments and maintains turgor."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Organelle label-and-function questions are very common. · Draw the fluid-mosaic model with a labelled membrane. · Explain endosymbiotic theory with evidence (own DNA, 70S ribosomes, double membrane)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: Fluid-mosaic model — Singer and Nicolson (1972) proposed that the membrane is a fluid phospholipid bilayer with proteins, cholesterol and gl…",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…",
+        "Ro…"
+      ],
+      "mechanism": [],
+      "formulasOrStructure": [
+        "…",
+        "9…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Ce…",
+        "Lab…"
+      ],
+      "commonErrors": [
+        "…",
+        "R…",
+        "Th…",
+        "Lys…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "De…",
+        "Wha…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "Ex…",
+        "Com…"
+      ]
+    },
+    "summary": "The internal architecture of a eukaryotic cell is defined by membrane-bound organelles. Each has a specialised role: the plasma membrane controls transport; mitochondria and chloroplasts convert energy; RER/SER synthesise proteins and lipids; the Golgi, lysosomes and vacuoles process and store material; the nucleus controls inheritance; cilia, flagella and inclusions complete the picture. The endosymbiotic origin of the two double-membrane organelles is a common exam application."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Why are the mitochondria and chloroplast called \"semi-autonomous\" organelles?",
+      "Differentiate rough and smooth endoplasmic reticulum.",
+      "Describe the functions of the Golgi body in a plant cell.",
+      "What is the significance of cristae in mitochondria?",
+      "State the role of the nucleolus."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Eukaryotic Cell Structure\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Eukaryotic Cell Structure — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Each organelle has a distinct, frequently-examined function (mitochondrion→ATP, chloroplast→photosynthesis).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "RER makes protein; SER makes lipid; Golgi packages; lysosome digests.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Plasma membrane is selectively permeable fluid mosaic.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Nucleus + nucleolus + chromatin = genetic control; chromatin condenses into chromosomes.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Fluid-mosaic model: phospholipid bilayer + protein mosaic + cholesterol + glycocalyx",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "9+2 axonemal structure of cilia/flagella (9 doublets + central pair)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "The cell wall is fully permeable; the plasma membrane is selectively permeable."
+        ],
+        [
+          "RER is rough because of ribosomes; it makes PROTEINS. SER makes LIPIDS and detoxifies",
+          "it has no ribosomes."
+        ],
+        [
+          "Common error",
+          "The Golgi packages proteins and lipids; it does not synthesise them."
+        ],
+        [
+          "Common error",
+          "Lysosomes digest the cell's own material when damaged (autophagy); they are not plant cells' organelles (plants use vacuoles)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Fluid-mosaic model: phospholipid bilayer + protein mosaic + cholesterol + glycocalyx",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "9+2 axonemal structure of cilia/flagella (9 doublets + central pair)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "POWER: P=power (mitochondrion), O=oil & lipid (SER), W=wall (plant), E=envelope, R=respiration, power house = mitochondrion.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "MITOCHONDRIUM = MITOchondria make ENERGY (powerhouse).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Golgi is the post office: it glycosylates, packages and routes proteins from the RER into vesicles for secretion or lysosomes — insulin leaves the pancreatic β-cell through exactly this pathway.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The \"powerhouse of the cell\" is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The fluid-mosaic model of the membrane was proposed by:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Which organelle synthesises lipids?",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The internal 9+2 microtubule pattern is found in:",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Eukaryotic Cell Structure — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Eukaryotic Cell Structure  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Eukaryotic Cell Structure",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Eukaryotic Cell Structure — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Eukaryotic Cell Structure labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Each organelle has a distinct, frequently-examined function (mitochondrion→ATP, chloroplast→photosynthesis).",
+        "RER makes protein; SER makes lipid; Golgi packages; lysosome digests.",
+        "Plasma membrane is selectively permeable fluid mosaic.",
+        "Fluid-mosaic model: phospholipid bilayer + protein mosaic + cholesterol + glycocalyx",
+        "9+2 axonemal structure of cilia/flagella (9 doublets + central pair)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

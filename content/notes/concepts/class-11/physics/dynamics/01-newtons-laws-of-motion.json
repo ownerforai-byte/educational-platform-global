@@ -196,77 +196,72 @@
   "topicSlug": "01-newtons-laws-of-motion",
   "topicTitle": "Newton's Laws of Motion (Foundations of Dynamics)",
   "mindmap": {
-    "centralConcept": "Newton's three laws of motion",
+    "centralConcept": "Newton's Laws of Motion (Foundations of Dynamics)",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: the three laws",
-        "subtopics": [
-          {
-            "name": "First law — inertia",
-            "points": [
-              "A body remains at rest or in uniform motion unless acted on by a net external force",
-              "Defines force as the cause of change in motion",
-              "Inertia is the resistance to change in motion, measured by mass"
-            ]
-          },
-          {
-            "name": "Second law — F = ma",
-            "points": [
-              "Net force equals rate of change of momentum: F = dp/dt",
-              "For constant mass this reduces to F = ma",
-              "Force and acceleration are both vectors, in the same direction"
-            ]
-          },
-          {
-            "name": "Third law — action-reaction",
-            "points": [
-              "Every action has an equal and opposite reaction",
-              "The pair acts on DIFFERENT bodies, which is why they do not cancel",
-              "Explains walking, rocket propulsion and recoil"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Newton's Laws of Motion (Foundations of Dynamics) covers essential principles and applications.",
+          "Newton's first law (inertia) — a body stays at rest or in uniform motion unless a net force acts; it holds only in inertial frames. Example: passengers lurch forward when a bus brakes — their bodies obey inertia while the bus does not.",
+          "Newton's second law — F_net = ma, the net force of ALL forces on ONE body. Example: a 2 kg mass under 10 N forward and 4 N friction accelerates at (10 − 4)/2 = 3 m/s² — never 5 m/s², because F_net, not F, enters the law.",
+          "Newton's third law — action and reaction are equal, opposite and act on TWO DIFFERENT bodies, so they never cancel on one body. Example: the 700 N you exert on the floor is matched by 700 N up on you — the pair acts on different objects, which is why you can still accelerate.",
+          "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+          "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram."
         ]
       },
       {
-        "topic": "Level 2 — Core: applying the laws",
-        "subtopics": [
-          {
-            "name": "Free body diagrams",
-            "points": [
-              "Draw every force acting ON the body, never forces it exerts",
-              "Choose axes along the likely acceleration",
-              "Resolve forces and apply F = ma along each axis"
-            ]
-          },
-          {
-            "name": "Common force types",
-            "points": [
-              "Weight mg downward, normal reaction perpendicular to the surface",
-              "Tension along the string, friction opposing relative motion",
-              "Spring force proportional to extension"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Newton's laws and momentum",
+          "Diagrams",
+          "Diagram: Free-body diagram (Wikimedia Commons)",
+          "Diagram: Newtons laws of motion - figure 3",
+          "Newton's first law says a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. A frame in which this is true is an inertial frame.",
+          "The second law gives the size and direction of the effect. The net force equals the rate of change of momentum. When the mass is constant this is F_net = ma, and the acceleration points the same way as the net force."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: frames and limits",
-        "subtopics": [
-          {
-            "name": "Inertial and non-inertial frames",
-            "points": [
-              "Newton's laws hold only in inertial (non-accelerating) frames",
-              "In an accelerating frame a pseudo force -ma must be added",
-              "Centrifugal force is a pseudo force of this kind"
-            ]
-          },
-          {
-            "name": "Limits of validity",
-            "points": [
-              "Fails at speeds near c — special relativity is required",
-              "Fails at atomic scales — quantum mechanics is required",
-              "Within its domain it is exact, which is why engineering still uses it"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+          "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass.",
+          "a = F_net/m: acceleration is inversely proportional to mass for a fixed net force — double the load and the same engine gives half the acceleration."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Newton's first law says a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. A frame in which this is true is an inertial frame.",
+          "The second law gives the size and direction of the effect. The net force equals the rate of change of momentum. When the mass is constant this is F_net = ma, and the acceleration points the same way as the net force.",
+          "A 2.0 kg block on a smooth horizontal table is pulled horizontally by 10 N. Find the acceleration."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "The first law is not a special case you may skip. It tells you which frames the second law may use.",
+          "Action and reaction never cancel each other, because they are drawn on two different bodies.",
+          "A constant velocity does not need a forward force once friction is zero.",
+          "Mass stays the same when you go to the Moon. Weight does not."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Newton's Laws of Motion (Foundations of Dynamics).",
+          "F_net, not one force, equals ma: sum the free-body diagram first — 10 N forward minus 4 N friction is what accelerates, and forgetting the 4 N doubles the answer's error.",
+          "Third-law pairs act on two different bodies: they never appear together in one free-body diagram and can never cancel each other on a single object — the commonest conceptual trap in the chapter.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define Newton's Laws of Motion (Foundations of Dynamics).",
+          "Q3. Problem on Newton's Laws of Motion (Foundations of Dynamics)."
         ]
       }
     ]
@@ -330,6 +325,381 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Laws of Motion (Foundations of Dynamics) Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Conservation of linear momentum",
+        "Newton's Laws of Motion (Foundations of Dynamics)",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Laws of Motion (Foundations of Dynamics) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+        "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram.",
+        "Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied.",
+        "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+        "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 25,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear momentum, impulse",
+      "Conservation of linear momentum"
+    ],
+    "leadsTo": [
+      "Moment, torque and equilibrium",
+      "Solid friction: laws of solid friction and their verifications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 25,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Newton's Laws of Motion (Foundations of Dynamics)\" is a law & principle topic. It builds on: Linear momentum, impulse; Conservation of linear momentum. It prepares the learner for: Moment, torque and equilibrium; Solid friction: laws of solid friction and their verifications. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Newton's first law (inertia) — a body stays at rest or in uniform motion unless a net force acts; it holds only in inertial frames. Example: passengers lurch forward when a bus brakes — their bodies obey inertia while the bus does not.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear momentum, impulse and Conservation of linear momentum before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Newton's first law (inertia) — a body stays at rest or in uniform motion unless a net force acts; it holds only in inertial frames. Example: passengers lurch forward when a bus brakes — their bodies obey inertia while the bus does not."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does. · Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram. · Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied. · Quote the unit with the result: 'a = 3 m/s² up the incline' — the direction statement is part of a vector answer, the unit is part of any answer."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation. · W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass. · a = F_net/m: acceleration is inversely proportional to mass for a fixed net force — double the load and the same engine gives half the acceleration."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Newton's laws and momentum → Diagrams → Diagram: Free-body diagram (Wikimedia Commons) → Diagram: Newtons laws of motion - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Newton's first law says a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. A frame in which this is true is an inertial frame. · The second law gives the size and direction of the effect. The net force equals the rate of change of momentum. When the mass is constant this is F_net = ma, and the acceleration points the same way as the net force. · A 2.0 kg block on a smooth horizontal table is pulled horizontally by 10 N. Find the acceleration."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Newton's Laws of Motion (Foundations of Dynamics)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Conservation of linear momentum",
+      "Read the core definition: Newton's first law (inertia) — a body stays at rest or in uniform motion unless a net force acts; it holds only in inertial frames. Example:…",
+      "Study Newton's laws and momentum",
+      "Study Diagrams",
+      "Study Diagram: Free-body diagram (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "N…",
+        "Ne…"
+      ],
+      "mechanism": [
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "Diagram: Newtons laws of motion - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "W…",
+        "a…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "T…",
+        "A…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "A…",
+        "Mas…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "Why…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "F_n…"
+      ]
+    },
+    "summary": "Newton's Laws of Motion (Foundations of Dynamics) covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q1. Define Newton's Laws of Motion (Foundations of Dynamics).",
+      "Q3. Problem on Newton's Laws of Motion (Foundations of Dynamics).",
+      "Which law fixes the direction of the acceleration?",
+      "Why do the two forces of a third-law pair not cancel?",
+      "What is drawn on a free-body diagram?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Newton's Laws of Motion (Foundations of Dynamics)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'a = 3 m/s² up the incline' — the direction statement is part of a vector answer, the unit is part of any answer.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "The first law is not a special case you may skip. It tells you which frames the second law may use."
+        ],
+        [
+          "Common error",
+          "Action and reaction never cancel each other, because they are drawn on two different bodies."
+        ],
+        [
+          "Common error",
+          "A constant velocity does not need a forward force once friction is zero."
+        ],
+        [
+          "Common error",
+          "Mass stays the same when you go to the Moon. Weight does not."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "a = F_net/m: acceleration is inversely proportional to mass for a fixed net force — double the load and the same engine gives half the acceleration.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Newton's Laws of Motion (Foundations of Dynamics).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "F_net, not one force, equals ma: sum the free-body diagram first — 10 N forward minus 4 N friction is what accelerates, and forgetting the 4 N doubles the answer's error.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Third-law pairs act on two different bodies: they never appear together in one free-body diagram and can never cancel each other on a single object — the commonest conceptual trap in the chapter.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "When the mass is constant, the second law is",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "A third-law pair acts on",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "On a smooth horizontal table the vertical acceleration is",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "Inertia is measured by",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Laws of Motion (Foundations of Dynamics) Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Conservation of linear momentum",
+        "Newton's Laws of Motion (Foundations of Dynamics)",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Laws of Motion (Foundations of Dynamics) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+        "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram.",
+        "Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied.",
+        "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+        "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass."
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

@@ -592,6 +592,428 @@
       "caption": "Archaebacteria habitat types",
       "imageUrl": null,
       "searchQuery": "archaebacteria types thermophile halophile diagram"
+    },
+    {
+      "title": "Virus: General introduction, structure and importance of virus, bacteriophage — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Virus: General introduction, structure and importance of virus, bacteriophage Introductory Microbiology diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+        "Virus: General introduction, structure and importance of virus, bacteriophage",
+        "1. Topic Introduction — The Borderline of Life",
+        "2. General Characteristics of Viruses",
+        "3. Structure of T2/T4 Bacteriophage",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Virus: General introduction, structure and importance of virus, bacteriophage — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Virus: General introduction, structure and importance of virus, bacteriophage labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Viruses: 20–300 nm, DNA or RNA (never both), nucleocapsid, no metabolism/ribosomes, replicate only in living host cells, crystallisable — borderline of life.",
+        "T2 phage: head (dsDNA) + collar + contractile sheath + base plate + 6 tail fibres; host = E. coli.",
+        "Lytic cycle: adsorption → penetration (DNA injection) → biosynthesis → maturation → lysis (lysozyme, 100–200 phages). Lysogenic: prophage integration.",
+        "Virus = Nucleic acid (DNA or RNA) + Capsid (protein) [+ Envelope (lipid + glycoprotein)]",
+        "Lytic cycle: Adsorption → Penetration (injection) → Biosynthesis → Assembly → Release"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "introductory-microbiology",
+    "syllabusIndex": 45,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)"
+    ],
+    "leadsTo": [
+      "Impacts of biotechnology in the field of microbiology"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Introductory Microbiology",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 45,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Introductory Microbiology), \"Virus: General introduction, structure and importance of virus, bacteriophage\" is a structure & morphology topic. It builds on: Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae). It prepares the learner for: Impacts of biotechnology in the field of microbiology. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Obligate parasitism: a virus is a bundle of heredity without a metabolism — it borrows the host cell's ribosomes, enzymes and energy to copy itself.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Obligate parasitism: a virus is a bundle of heredity without a metabolism — it borrows the host cell's ribosomes, enzymes and energy to copy itself."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Viruses: 20–300 nm, DNA or RNA (never both), nucleocapsid, no metabolism/ribosomes, replicate only in living host cells, crystallisable — borderline of life. · T2 phage: head (dsDNA) + collar + contractile sheath + base plate + 6 tail fibres; host = E. coli. · Lytic cycle: adsorption → penetration (DNA injection) → biosynthesis → maturation → lysis (lysozyme, 100–200 phages). Lysogenic: prophage integration. · Importance: phage therapy, genetic-engineering vectors, Hershey–Chase DNA proof; but influenza, HIV, polio, TMV, foot-and-mouth."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Virus = Nucleic acid (DNA or RNA) + Capsid (protein) [+ Envelope (lipid + glycoprotein)] · Lytic cycle: Adsorption → Penetration (injection) → Biosynthesis → Assembly → Release · Lysogenic cycle: Prophage integration → Replication with host → Induction → Lytic cycle"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Borderline of Life → 2. General Characteristics of Viruses → 3. Structure of T2/T4 Bacteriophage → 4. Importance of Viruses"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: virus, structure, importance of virus, bacteriophage (within Introductory Microbiology). · Out of scope here: topics of neighbouring units in Biology — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "T4 phage — complex head-tail virus of E. coli; the lytic-cycle textbook specimen. · TMV — helical rod virus; first virus crystallised (Stanley, 1935). · HIV — enveloped RNA retrovirus using reverse transcriptase; causes AIDS."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: borderline-of-life reasoning (2024), T2 structure + reproduction (2022), lytic cycle (2024). · Diagram-worthy: T2 phage labelled, lytic vs lysogenic cycles side by side. · \"AP-B-M-L: Adsorb, Penetrate, Biosynthesise, Mature, Lyse.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+      "Read the core definition: Obligate parasitism: a virus is a bundle of heredity without a metabolism — it borrows the host cell's ribosomes, enzymes and energy to copy…",
+      "Study 1. Topic Introduction — The Borderline of Life",
+      "Study 2. General Characteristics of Viruses",
+      "Study 3. Structure of T2/T4 Bacteriophage",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Borderline of Life",
+        "2. General Characteristics of Viruses",
+        "3. Structure of T2/T4 Bacteriophage",
+        "4. Importance of Viruses"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "L…",
+        "Ly…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "**…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…"
+      ],
+      "examFocus": [
+        "…",
+        "D…",
+        "\"A…"
+      ]
+    },
+    "summary": "Viruses are the borderline of life: 20–300 nm particles of a single nucleic acid (DNA or RNA) wrapped in a capsid of capsomeres, sometimes within a host-derived envelope, with no metabolism, no ribosomes and no independent life — yet capable of replication, mutation and evolution inside a host. The T2 bacteriophage adds a contractile tail: head with dsDNA, collar, sheath, base plate and tail fibres that lock onto E. coli. Its lytic cycle — adsorption, penetration, biosynthesis, maturation, lysis — turns one cell into ~200 phages; its lysogenic cycle hides as a prophage. Viruses give medicine phage therapy and molecular biology its greatest tools, but also influenza, AIDS, polio and tobacco mosaic — heredity stripped to its barest form."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**Q.** What is a prophage?\n\n**Answer.** Phage DNA **integrated into the host bacterial chromosome** during the lysogenic cycle. It replicates passively with the host's DNA at every cell division and can later be induced (by stress) to excise and enter the lytic cycle.",
+      "***T4 phage*** — complex head-tail virus of E. coli; the lytic-cycle textbook specimen.",
+      "***TMV*** — helical rod virus; first virus crystallised (Stanley, 1935).",
+      "***HIV*** — enveloped RNA retrovirus using reverse transcriptase; causes AIDS.",
+      "Explain: Viruses: 20–300 nm, DNA or RNA (never both), nucleocapsid, no metabolism/ribosomes, replicate only in living host cells, crystallisable — borderline of life."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Virus: General introduction, structure and importance of virus, bacteriophage\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Virus: General introduction, structure and importance of virus, bacteriophage — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Viruses: 20–300 nm, DNA or RNA (never both), nucleocapsid, no metabolism/ribosomes, replicate only in living host cells, crystallisable — borderline of life.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "T2 phage: head (dsDNA) + collar + contractile sheath + base plate + 6 tail fibres; host = E. coli.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Lytic cycle: adsorption → penetration (DNA injection) → biosynthesis → maturation → lysis (lysozyme, 100–200 phages). Lysogenic: prophage integration.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Importance: phage therapy, genetic-engineering vectors, Hershey–Chase DNA proof; but influenza, HIV, polio, TMV, foot-and-mouth.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Virus = Nucleic acid (DNA or RNA) + Capsid (protein) [+ Envelope (lipid + glycoprotein)]",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Lytic cycle: Adsorption → Penetration (injection) → Biosynthesis → Assembly → Release",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Lytic vs lysogenic",
+          "lytic kills the host immediately; lysogenic integrates as prophage and replicates with the host until induced to lyse."
+        ],
+        [
+          "Capsid vs envelope",
+          "capsid = protein coat made of capsomeres; envelope = host-derived lipid membrane with spikes (present in influenza, HIV; absent in phage)."
+        ],
+        [
+          "Virion vs virus",
+          "virion = the complete infectious particle outside a cell; \"virus\" is the broader term."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Virus = Nucleic acid (DNA or RNA) + Capsid (protein) [+ Envelope (lipid + glycoprotein)]",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Lytic cycle: Adsorption → Penetration (injection) → Biosynthesis → Assembly → Release",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Lysogenic cycle: Prophage integration → Replication with host → Induction → Lytic cycle",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"AP-B-M-L: Adsorb, Penetrate, Biosynthesise, Mature, Lyse.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A virus contains:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The T4 bacteriophage infects:",
+          "C",
+          ""
+        ],
+        [
+          "Q3",
+          "The protein coat of a virus is called:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "In the lytic cycle, the host cell is:",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Virus: General introduction, structure and importance of virus, bacteriophage — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Virus: General introduction, structure and importance of virus, bacteriophage Introductory Microbiology diagram",
+      "schematic": true,
+      "nodes": [
+        "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+        "Virus: General introduction, structure and importance of virus, bacteriophage",
+        "1. Topic Introduction — The Borderline of Life",
+        "2. General Characteristics of Viruses",
+        "3. Structure of T2/T4 Bacteriophage",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Virus: General introduction, structure and importance of virus, bacteriophage — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Virus: General introduction, structure and importance of virus, bacteriophage labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Viruses: 20–300 nm, DNA or RNA (never both), nucleocapsid, no metabolism/ribosomes, replicate only in living host cells, crystallisable — borderline of life.",
+        "T2 phage: head (dsDNA) + collar + contractile sheath + base plate + 6 tail fibres; host = E. coli.",
+        "Lytic cycle: adsorption → penetration (DNA injection) → biosynthesis → maturation → lysis (lysozyme, 100–200 phages). Lysogenic: prophage integration.",
+        "Virus = Nucleic acid (DNA or RNA) + Capsid (protein) [+ Envelope (lipid + glycoprotein)]",
+        "Lytic cycle: Adsorption → Penetration (injection) → Biosynthesis → Assembly → Release"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Virus: General introduction, structure and importance of virus, bacteriophage",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Viruses are the borderline of life: 20–300 nm particles of a single nucleic acid (DNA or RNA) wrapped in a capsid of capsomeres, sometimes within a host-derived envelope, with no metabolism, no ribosomes and no independent life — yet capable of replication, mutation and evolution inside a host. The T2 bacteriophage adds a contractile tail: head with dsDNA, collar, sheath, base plate and tail fibres that lock onto E. coli. Its lytic cycle — adsorption, penetration, biosynthesis, maturation, lysis — turns one cell into ~200 phages; its lysogenic cycle hides as a prophage. Viruses give medicine phage therapy and molecular biology its greatest tools, but also influenza, AIDS, polio and tobacco mosaic — heredity stripped to its barest form.",
+          "**Obligate parasitism:** a virus is a bundle of heredity without a metabolism — it borrows the host cell's ribosomes, enzymes and energy to copy itself.",
+          "Viruses: 20–300 nm, DNA or RNA (never both), nucleocapsid, no metabolism/ribosomes, replicate only in living host cells, crystallisable — borderline of life.",
+          "T2 phage: head (dsDNA) + collar + contractile sheath + base plate + 6 tail fibres; host = E. coli."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Borderline of Life",
+          "2. General Characteristics of Viruses",
+          "3. Structure of T2/T4 Bacteriophage",
+          "4. Importance of Viruses",
+          "\"A virus is a piece of bad news wrapped in protein.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Virus = Nucleic acid (DNA or RNA) + Capsid (protein) [+ Envelope (lipid + glycoprotein)]",
+          "Lytic cycle: Adsorption → Penetration (injection) → Biosynthesis → Assembly → Release",
+          "Lysogenic cycle: Prophage integration → Replication with host → Induction → Lytic cycle"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***T4 phage*** — complex head-tail virus of E. coli; the lytic-cycle textbook specimen.",
+          "***TMV*** — helical rod virus; first virus crystallised (Stanley, 1935).",
+          "***HIV*** — enveloped RNA retrovirus using reverse transcriptase; causes AIDS."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Lytic vs lysogenic:** lytic kills the host immediately; lysogenic integrates as prophage and replicates with the host until induced to lyse.",
+          "**Capsid vs envelope:** capsid = protein coat made of capsomeres; envelope = host-derived lipid membrane with spikes (present in influenza, HIV; absent in phage).",
+          "**Virion vs virus:** virion = the complete infectious particle outside a cell; \"virus\" is the broader term."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"AP-B-M-L: Adsorb, Penetrate, Biosynthesise, Mature, Lyse.\"",
+          "Most-tested: borderline-of-life reasoning (2024), T2 structure + reproduction (2022), lytic cycle (2024).",
+          "Diagram-worthy: T2 phage labelled, lytic vs lysogenic cycles side by side."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Q.** What is a prophage?\n\n**Answer.** Phage DNA **integrated into the host bacterial chromosome** during the lysogenic cycle. It replicates passively with the host's DNA at every cell division and can later be induced (by stress) to excise and enter the lytic cycle."
+        ]
+      }
+    ]
+  }
 }

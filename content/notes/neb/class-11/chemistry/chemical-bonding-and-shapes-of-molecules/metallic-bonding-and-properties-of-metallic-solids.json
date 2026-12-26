@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemical-bonding-and-shapes-of-molecules",
@@ -242,6 +242,337 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Metallic bonding and properties of metallic solids\" is a quantitative concept topic. It builds on: Bond characteristics: bond length, ionic character, dipole moment; Vander Waal's force and molecular solids; hydrogen bonding and its application. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The sliding test is the master comparison: metal layers slide and stay bonded; ionic layers slide and repel apart. One geometric fact explains malleability vs brittleness across two entire bonding types.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Bond characteristics: bond length, ionic character, dipole moment and Vander Waal's force and molecular solids; hydrogen bonding and its application before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The sliding test is the master comparison: metal layers slide and stay bonded; ionic layers slide and repel apart. One geometric fact explains malleability vs brittleness across two entire bonding types."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Metallic bond = cation lattice + delocalised valence electrons; non-directional. Explains: conduction (mobile electrons), thermal conduction, lustre (re-emission), malleability/ductility (layers slide, sea re-adjusts — ionic crystals shatter instead), high mp trend Na < Mg < Al. Band theory: valence/conduction bands; conductors overlapping, semiconductors ≈1 eV gap (Si, Ge), insulators ≈5.5 eV (diamond); semiconductor conductivity rises with temperature. Alloys: substitutional (brass) or interstitial (steel); non-directional bonding tolerates them. · The sliding test is the master comparison: metal layers slide and stay bonded; ionic layers slide and repel apart. One geometric fact explains malleability vs brittleness across two entire bonding types."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- mp trend (period 3 metals): Na 98 < Mg 650 < Al 660 °C\n- Band gaps: conductor ≈ 0; Si ≈ 1 eV; diamond ≈ 5.5 eV\n- Conductivity ranking: Ag > Cu > Au > Al"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Bond That Bends Instead of Breaks → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Brass and steel — Zn substitutes for Cu; C squeezes between Fe atoms — both distort the lattice just enough to block slip planes, hardening the metal without destroying the bond. · Why does a piece of copper bend while a crystal of sodium chloride shatters under the same hammer blow? · Explain why the electrical conductivity of silicon increases with temperature while that of copper decreases."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For \"explain metallic bonding\", name both players (cations + delocalised electrons) before any property — definitions without the two-component structure lose the first mark. · Property → mechanism map: conducts → electron sea; malleable → non-directional bond; lustrous → re-emission; high mp → cation charge × electron count. Band gaps: metal 0, Si 1 eV, diamond 5.5 eV."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Vander Waal's force and molecular solids; hydrogen bonding and its application",
+      "Read the core definition: The sliding test is the master comparison: metal layers slide and stay bonded; ionic layers slide and repel apart. One geometric fact explai…",
+      "Study 1. Topic Introduction — The Bond That Bends Instead of Breaks",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Bond That Bends Instead of Breaks",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Acc…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Des…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "The metallic bond is the crystal-scale bargain: metal atoms, with low ionisation energies, surrender their valence electrons into a **delocalised sea** that electrostatically binds the fixed cation lattice — non-directional, collective, and forgiving. That forgiveness is the property engine: layers of cations slide under a hammer and the sea re-adjusts (**malleability**, where ionic crystals shatter); the same mobile electrons drift under a potential (**conductivity**, Ag > Cu > Au > Al) and carry heat; they absorb and re-emit all visible light (**lustre**); and their count and cation charge set the melting ladder Na 98 → Mg 650 → Al 660 °C. Band theory refines the picture: overlapping or partly filled bands conduct, a ≈1 eV gap makes silicon a semiconductor whose conductivity *rises* with temperature, and diamond's 5.5 eV gap insulates. Non-directionality also welcomes guests — substitutional brass, interstitial steel — turning soft metals into engineering alloys. One delocalised cloud, four properties and an industry."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 50,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 50,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Hybridization involving s and p orbitals only",
+      "Bond characteristics: bond length, ionic character, dipole moment",
+      "Vander Waal's force and molecular solids; hydrogen bonding and its application"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Define the metallic bond and use the electron sea model to explain malleability, electrical conductivity and lustre of metals.** — **Definition:** a metallic bond is the electrostatic attraction between a three-dimensional lattice of metal cations and a cloud of delocalised valence electrons (the \"electron sea\") that belongs to the whole crystal. **Malleability:** the bond is non-directional. When a hammer blow slides one layer of cations past another, the delocalised electrons instantly re-adjust and every cation remains surrounded by negative charge — the deformation is absorbed without breaking the bond, so metals bend and flatten. (In an ionic crystal the same slide brings like charges face to face; repulsion shatters it.) **Electrical conductivity:** the valence electrons are not bound to any atom; an applied potential difference sets them drifting through the lattice, constituting current — the cations themselves stay fixed. **Lustre:** the free electrons absorb incident light of all visible frequencies and re-emit it at the surface, producing the characteristic metallic sheen.",
+      "**NEB-style (2m): Explain the rise in melting point from sodium (98 °C) through magnesium (650 °C) to aluminium (660 °C).** — Across period 3 each element contributes more valence electrons to the sea (1, 2 and 3 respectively) and forms a cation of higher charge (Na⁺, Mg²⁺, Al³⁺) with a smaller radius. The strength of the metallic bond therefore grows — more electrons per atom attracting a more highly charged, more closely packed cation lattice — so progressively more energy is needed to disrupt the lattice, and melting point (with hardness) climbs from Na through Mg to Al.",
+      "**NEB-style (2m): Silicon's conductivity rises with temperature but copper's falls. Explain using band theory.** — **Silicon (semiconductor, gap ≈ 1 eV):** at low temperature the conduction band is nearly empty; heating promotes electrons across the small gap into the conduction band, so the number of charge carriers grows exponentially and conductivity **increases**. **Copper (conductor):** the conduction band is already partly filled with abundant free electrons; heating increases lattice vibrations, which scatter the electrons and impede their drift — carrier number is unchanged while mobility drops, so conductivity **decreases**. The sign of the temperature response separates semiconductors from metals.",
+      "***Brass and steel*** — Zn substitutes for Cu; C squeezes between Fe atoms — both distort the lattice just enough to block slip planes, hardening the metal without destroying the bond.",
+      "Explain: Metallic bond = cation lattice + delocalised valence electrons; non-directional. Explains: conduction (mobile electrons), thermal conduction, lustre (re-emission), malleability/ductility (layers slide, sea re-adjusts — ionic crystals shatter instead), high mp trend Na < Mg < Al. Band theory: valence/conduction bands; conductors overlapping, semiconductors ≈1 eV gap (Si, Ge), insulators ≈5.5 eV (diamond); semiconductor conductivity rises with temperature. Alloys: substitutional (brass) or interstitial (steel); non-directional bonding tolerates them."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Metallic bonding and properties of metallic solids\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Metallic bonding and properties of metallic solids — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Metallic bond = cation lattice + delocalised valence electrons; non-directional. Explains: conduction (mobile electrons), thermal conduction, lustre (re-emission), malleability/ductility (layers slide, sea re-adjusts — i…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- mp trend (period 3 metals): Na 98 < Mg 650 < Al 660 °C\n- Band gaps: conductor ≈ 0; Si ≈ 1 eV; diamond ≈ 5.5 eV\n- Conductivity ranking: Ag > Cu > Au > Al",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The sliding test is the master comparison: metal layers slide and stay bonded; ionic layers slide and repel apart. One geometric fact explains malleability vs brittleness across two entire bonding types.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Conduction is electron flow, not ion flow",
+          "in a copper wire the Cu²⁺-core lattice never migrates; in molten NaCl it is the ions that carry current — keep the two mechanisms separate."
+        ],
+        [
+          "\"Electron sea\" is a model, not a photograph",
+          "it is the elementary picture; band theory is its quantum refinement — cite both for full marks on \"explain metallic bonding\"."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- mp trend (period 3 metals): Na 98 < Mg 650 < Al 660 °C\n- Band gaps: conductor ≈ 0; Si ≈ 1 eV; diamond ≈ 5.5 eV\n- Conductivity ranking: Ag > Cu > Au > Al",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Property → mechanism map: conducts → electron sea; malleable → non-directional bond; lustrous → re-emission; high mp → cation charge × electron count. Band gaps: metal 0, Si 1 eV, diamond 5.5 eV.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Metallic bonding is best described as:",
+          "B",
+          "Electron-sea model."
+        ],
+        [
+          "Q2",
+          "Metals conduct electricity because:",
+          "B",
+          "Electron mobility."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Metallic bonding and properties of metallic solids — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Metallic bonding and properties of metallic solids Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Vander Waal's force and molecular solids; hydrogen bonding and its application",
+        "Metallic bonding and properties of metallic solids",
+        "1. Topic Introduction — The Bond That Bends Instead of Breaks",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Metallic bonding and properties of metallic solids — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Metallic bonding and properties of metallic solids labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Metallic bond = cation lattice + delocalised valence electrons; non-directional. Explains: conduction (mobile electrons), thermal conduction, lustre (re-emission), malleability/ductility (layers slide, sea re-adjusts — ionic crystals shatter instead), high mp trend Na < Mg < Al. Band theory: valence/conduction bands; conductors overlapping, semiconductors ≈1 eV gap (Si, Ge), insulators ≈5.5 eV (diamond); semiconductor conductivity rises with temperature. Alloys: substitutional (brass) or interstitial (steel); non-directional bonding tolerates them.",
+        "- mp trend (period 3 metals): Na 98 < Mg 650 < Al 660 °C\n- Band gaps: conductor ≈ 0; Si ≈ 1 eV; diamond ≈ 5.5 eV\n- Conductivity ranking: Ag > Cu > Au > Al"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Metallic bonding and properties of metallic solids",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The metallic bond is the crystal-scale bargain: metal atoms, with low ionisation energies, surrender their valence electrons into a **delocalised sea** that electrostatically binds the fixed cation lattice — non-directional, collective, and forgiving. That forgiveness is the property engine: layers of cations slide under a hammer and the sea re-adjusts (**malleability**, where ionic crystals shatter); the same mobile electrons drift under a potential (**conductivity**, Ag > Cu > Au > Al) and carry heat; they absorb and re-emit all visible light (**lustre**); and their count and cation charge set the melting ladder Na 98 → Mg 650 → Al 660 °C. Band theory refines the picture: overlapping or partly filled bands conduct, a ≈1 eV gap makes silicon a semiconductor whose conductivity *rises* with temperature, and diamond's 5.5 eV gap insulates. Non-directionality also welcomes guests — substitutional brass, interstitial steel — turning soft metals into engineering alloys. One delocalised cloud, four properties and an industry.",
+          "The sliding test is the master comparison: metal layers slide and stay bonded; ionic layers slide and repel apart. One geometric fact explains malleability vs brittleness across two entire bonding types.",
+          "Metallic bond = cation lattice + delocalised valence electrons; non-directional. Explains: conduction (mobile electrons), thermal conduction, lustre (re-emission), malleability/ductility (layers slide, sea re-adjusts — ionic crystals shatter instead), high mp trend Na < Mg < Al. Band theory: valence/conduction bands; conductors overlapping, semiconductors ≈1 eV gap (Si, Ge), insulators ≈5.5 eV (diamond); semiconductor conductivity rises with temperature. Alloys: substitutional (brass) or interstitial (steel); non-directional bonding tolerates them."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Bond That Bends Instead of Breaks",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"A metallic bond is the electrostatic force of attraction between the metal cations and the delocalised sea of valence electrons surrounding them.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- mp trend (period 3 metals): Na 98 < Mg 650 < Al 660 °C\n- Band gaps: conductor ≈ 0; Si ≈ 1 eV; diamond ≈ 5.5 eV\n- Conductivity ranking: Ag > Cu > Au > Al"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Brass and steel*** — Zn substitutes for Cu; C squeezes between Fe atoms — both distort the lattice just enough to block slip planes, hardening the metal without destroying the bond."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Conduction is electron flow, not ion flow:** in a copper wire the Cu²⁺-core lattice never migrates; in molten NaCl it is the ions that carry current — keep the two mechanisms separate.",
+          "**\"Electron sea\" is a model, not a photograph:** it is the elementary picture; band theory is its quantum refinement — cite both for full marks on \"explain metallic bonding\"."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Property → mechanism map: conducts → electron sea; malleable → non-directional bond; lustrous → re-emission; high mp → cation charge × electron count. Band gaps: metal 0, Si 1 eV, diamond 5.5 eV.",
+          "For \"explain metallic bonding\", name both players (cations + delocalised electrons) before any property — definitions without the two-component structure lose the first mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Define the metallic bond and use the electron sea model to explain malleability, electrical conductivity and lustre of metals.** — **Definition:** a metallic bond is the electrostatic attraction between a three-dimensional lattice of metal cations and a cloud of delocalised valence electrons (the \"electron sea\") that belongs to the whole crystal. **Malleability:** the bond is non-directional. When a hammer blow slides one layer of cations past another, the delocalised electrons instantly re-adjust and every cation remains surrounded by negative charge — the deformation is absorbed without breaking the bond, so metals bend and flatten. (In an ionic crystal the same slide brings like charges face to face; repulsion shatters it.) **Electrical conductivity:** the valence electrons are not bound to any atom; an applied potential difference sets them drifting through the lattice, constituting current — the cations themselves stay fixed. **Lustre:** the free electrons absorb incident light of all visible frequencies and re-emit it at the surface, producing the characteristic metallic sheen.",
+          "**NEB-style (2m): Explain the rise in melting point from sodium (98 °C) through magnesium (650 °C) to aluminium (660 °C).** — Across period 3 each element contributes more valence electrons to the sea (1, 2 and 3 respectively) and forms a cation of higher charge (Na⁺, Mg²⁺, Al³⁺) with a smaller radius. The strength of the metallic bond therefore grows — more electrons per atom attracting a more highly charged, more closely packed cation lattice — so progressively more energy is needed to disrupt the lattice, and melting point (with hardness) climbs from Na through Mg to Al."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Metallic bonding is best described as:",
     "saq": "5-mark SAQ: The metallic bond is the crystal-scale bargain: metal atoms, with low ionisation energies, surrender their valence electrons into a **delocalised sea** that electrostatically binds the fixed cation lattice — non-directional, collective, and forgiving. That forgiveness is the property engine: layers of cations slide under a hammer and the sea re-adjusts (**malleability**, where ionic crystals shatter); the same mobile electrons drift under a potential (**conductivity**, Ag > Cu > Au > Al) and carry heat; they absorb and re-emit all visible light (**lustre**); and their count and cation charge set the melting ladder Na 98 → Mg 650 → Al 660 °C. Band theory refines the picture: overlapping or partly filled bands conduct, a ≈1 eV gap makes silicon a semiconductor whose conductivity *rises* with temperature, and diamond's 5.5 eV gap insulates. Non-directionality also welcomes guests — substitutional brass, interstitial steel — turning soft metals into engineering alloys. One delocalised cloud, four properties and an industry. Use - mp trend (period 3 metals): Na 98 < Mg 650 < Al 660 °C\n- Band gaps: conductor ≈ 0; Si ≈ 1 eV; diamond ≈ 5.5 eV\n- Conductivity ranking: Ag > Cu > Au > Al. Write five distinct 1-mark elements.",
@@ -259,6 +590,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemical-bonding-and-shapes-of-molecules/11-metallic-bonding-and-properties-of-metallic-solids.json"
     ]

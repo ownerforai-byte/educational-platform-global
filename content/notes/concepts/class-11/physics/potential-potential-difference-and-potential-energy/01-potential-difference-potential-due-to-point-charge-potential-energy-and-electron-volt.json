@@ -189,5 +189,448 @@
   "numericals": [
     "Problem: Find the potential at 0.5 m from a 4 μC charge.",
     "Problem: An electron accelerated through 100 V gains what energy in joules and eV?"
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Potential difference, potential due to point charge, potential energy and electron volt — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential difference, potential due to point charge, potential energy and electron volt Potential, Potential Difference and Potential Energy diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential, Potential Difference and Potential Energy",
+        "Potential difference, potential due to point charge, potential energy and electron volt",
+        "Potential and potential energy",
+        "Diagram: Potential difference potential due to point charge - figure 2",
+        "Diagram: Potential difference potential due to point charge - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential difference, potential due to point charge, potential energy and electron volt — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential difference, potential due to point charge, potential energy and electron volt labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential V is work done per unit positive charge; SI unit is volt (1 V = 1 J/C).",
+        "Potential is a path-independent scalar; electric field is a vector with direction given by -∇V.",
+        "Potential due to a point charge falls as 1/r, while its electric field falls as 1/r².",
+        "Potential: $V = \\frac{W}{q_0} = -\\int_\\infty^P \\vec{E} \\cdot d\\vec{r}$",
+        "Potential difference: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{r}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "potential-potential-difference-and-potential-energy",
+    "syllabusIndex": 73,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Equipotential lines and surfaces",
+      "Potential gradient"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Classification & comparison",
+    "bloomLevel": "Analyze",
+    "difficulty": "Foundation",
+    "nebContentArea": "Potential, Potential Difference and Potential Energy",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 73,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Potential, Potential Difference and Potential Energy), \"Potential difference, potential due to point charge, potential energy and electron volt\" is a classification & comparison topic. It is an entry concept of this unit. It prepares the learner for: Equipotential lines and surfaces; Potential gradient. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Electrostatic potential: V = kq/r, work per unit charge from infinity; the electron-volt (1 eV = 1.6 × 10⁻¹⁹ J) is the energy unit that falls out when electrons cross such potentials. Example: an electron accelerated through 3,000 V gains 3,000 eV = 4.8 × 10⁻¹⁶ J — the eV definition doing real work.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Potential, Potential Difference and Potential Energy."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Electrostatic potential: V = kq/r, work per unit charge from infinity; the electron-volt (1 eV = 1.6 × 10⁻¹⁹ J) is the energy unit that falls out when electrons cross such potentials. Example: an electron accelerated through 3,000 V gains 3,000 eV = 4.8 × 10⁻¹⁶ J — the eV definition doing real work."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Potential V is work done per unit positive charge; SI unit is volt (1 V = 1 J/C). · Potential is a path-independent scalar; electric field is a vector with direction given by -∇V. · Potential due to a point charge falls as 1/r, while its electric field falls as 1/r². · Like charges give positive U (repulsive, unbound); unlike charges give negative U (attractive, bound)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Potential: $V = \\frac{W}{q_0} = -\\int_\\infty^P \\vec{E} \\cdot d\\vec{r}$ · Potential difference: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{r}$ · Potential due to point charge: $V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{r} = k\\frac{Q}{r}$ · Field–potential link: $\\vec{E} = -\\vec{\\nabla}V$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Potential and potential energy → Diagram: Potential difference potential due to point charge - figure 2 → Diagram: Potential difference potential due to point charge - figure 3 → Diagram: Potential difference potential due to point charge - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Electron gun in a cathode ray tube: Electrons accelerated through a potential difference V gain kinetic energy eV. For V = 10 kV, each electron gains 10 keV = 1.6 × 10⁻¹⁵ J, which determines the spot size on the fluorescent screen. · Photocell and photoelectric effect: Incoming photons with energies quoted in electron volts (visible light ≈ 1.5–3 eV, UV up to tens of eV) eject photoelectrons only if the photon energy exceeds the work function, the basis of all photoelectric devices. · Nucleosome-free grounding of tall buildings: Lightning-induced potential differences of 10⁸ V are bled harmlessly to earth through lightning rods and thick grounding strips, since $W = qV$ for a large charge at huge potential would otherwise be catastrophic."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Derivation of potential due to a point charge and of potential energy of a charge system, together with the eV-J conversion, forms a frequently asked 5-mark long question in NEB Class 11 Physics. · Field-to-potential conversion trick: whenever E ∝ 1/r², the corresponding potential is V ∝ 1/r; whenever E ∝ 1/r, the potential is V ∝ ln r. · Sign check: a positive charge always moves toward lower V, while a negative charge moves toward higher V, since force always acts to reduce potential energy."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential, Potential Difference and Potential Energy",
+      "Read the core definition: Electrostatic potential: V = kq/r, work per unit charge from infinity; the electron-volt (1 eV = 1.6 × 10⁻¹⁹ J) is the energy unit that fall…",
+      "Study Potential and potential energy",
+      "Study Diagram: Potential difference potential due to point charge - figure 2",
+      "Study Diagram: Potential difference potential due to point charge - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "De…"
+      ],
+      "mechanism": [
+        "Potential and potential energy",
+        "Diagram: Potential difference potential due to point charge - figure 2",
+        "Diagram: Potential difference potential due to point charge - figure 3",
+        "Diagram: Potential difference potential due to point charge - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "Po…",
+        "Fie…",
+        "Pote…",
+        "Syste…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Nu…",
+        "Two…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Be…",
+        "Com…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Si…",
+        "eV…"
+      ]
+    },
+    "summary": "Electrostatic potential V is the work done per unit positive charge in bringing a test charge from infinity, given by V = -∫E·dr, with SI unit the volt. A point charge Q produces V = kQ/r, falling as 1/r (compared with the field's 1/r²), and fields and potentials are linked by E = -∇V. The potential energy of a charge system is U = kΣqᵢqⱼ/rᵢⱼ, positive for like charges and negative for unlike charges, with ΔU = -W_electric. The electron volt is an energy unit where 1 eV = 1.602 × 10⁻¹⁹ J."
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "Q1. Define electrostatic potential at a point. State its SI unit and dimensional formula, and explain why electric potential is a scalar while electric field is a vector.",
+      "Q2. Derive an expression for the potential at a point due to a point charge Q, and compare its distance dependence with that of the electric field.",
+      "Q3. A charge q is brought from infinity to a point in the field of a dipole of moment p placed along the x-axis. Show that the potential energy is $U = -kq p \\cos\\theta / r^2$.",
+      "Q4. An electron is accelerated from rest through a potential difference of 500 V. Calculate the energy gained in joules and in electron volts, and the resulting speed. (e = 1.6 × 10⁻¹⁹ C, m = 9.1 × 10⁻³¹ kg)",
+      "Electron gun in a cathode ray tube: Electrons accelerated through a potential difference V gain kinetic energy eV. For V = 10 kV, each electron gains 10 keV = 1.6 × 10⁻¹⁵ J, which determines the spot size on the fluorescent screen."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Potential difference, potential due to point charge, potential energy and electron volt\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Potential difference, potential due to point charge, potential energy and electron volt — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Potential V is work done per unit positive charge; SI unit is volt (1 V = 1 J/C).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Potential is a path-independent scalar; electric field is a vector with direction given by -∇V.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Potential due to a point charge falls as 1/r, while its electric field falls as 1/r².",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Like charges give positive U (repulsive, unbound); unlike charges give negative U (attractive, bound).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Potential: $V = \\frac{W}{q_0} = -\\int_\\infty^P \\vec{E} \\cdot d\\vec{r}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Potential difference: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{r}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Treating potential as a vector and adding components",
+          "Potential V is a scalar. Only in a region with a clear directional symmetry (e.g. along the axis of a line charge) is it meaningful to write $V = -Ex$; you must never resolve V into vector components like x, y, z components."
+        ],
+        [
+          "Confusing potential difference with potential",
+          "Potential difference is a change $\\Delta V = V_B - V_A$ between two points and can be positive or negative. Potential V itself is defined relative to infinity ($V_\\infty = 0$), so a positive charge gives positive V while an electron gives n…"
+        ],
+        [
+          "Believing the electron volt is a unit of charge or potential",
+          "The electron volt (eV) is a unit of ENERGY, defined as the energy of a charge of magnitude e accelerated through 1 V. 1 eV = 1.602 × 10⁻¹⁹ J."
+        ],
+        [
+          "Computing total potential energy by summing over all ordered pairs (i, j) instead of distinct pairs (i < j)",
+          "Every interaction must be counted exactly once; summing both $q_i q_j$ and $q_j q_i$ double-counts each pair energy."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Potential: $V = \\frac{W}{q_0} = -\\int_\\infty^P \\vec{E} \\cdot d\\vec{r}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Potential difference: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{r}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Potential due to point charge: $V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{r} = k\\frac{Q}{r}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Field-to-potential conversion trick: whenever E ∝ 1/r², the corresponding potential is V ∝ 1/r; whenever E ∝ 1/r, the potential is V ∝ ln r.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Sign check: a positive charge always moves toward lower V, while a negative charge moves toward higher V, since force always acts to reduce potential energy.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "eV conversion: multiply eV by 1.602 × 10⁻¹⁹ to get joules, or divide joules by 1.602 × 10⁻¹⁹ to get eV.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "An electron is accelerated through a potential difference of 100 V. The energy gained in joules is:",
+          "B",
+          "Energy gained = qV = (1.602 × 10⁻¹⁹ C)(100 V) = 1.602 × 10⁻¹⁷ J, which is equivalent to 100 eV."
+        ],
+        [
+          "Q2",
+          "Two charges +2 μC and -2 μC are separated by 1 m. The potential energy of the system is:",
+          "B",
+          "U = kq₁q₂/r. Since q₁q₂ = (2 × 10⁻⁶)(−2 × 10⁻⁶) < 0, the product is negative, so U is negative, corresponding to an attractive and bound configuration."
+        ],
+        [
+          "Q3",
+          "The potential at a point where the electric field is zero must be:",
+          "B",
+          "E = 0 means the field has no local variation of potential, but the potential itself can take any value. At the midpoint between two equal positive charges, E =…"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Potential difference, potential due to point charge, potential energy and electron volt — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential difference, potential due to point charge, potential energy and electron volt Potential, Potential Difference and Potential Energy diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential, Potential Difference and Potential Energy",
+        "Potential difference, potential due to point charge, potential energy and electron volt",
+        "Potential and potential energy",
+        "Diagram: Potential difference potential due to point charge - figure 2",
+        "Diagram: Potential difference potential due to point charge - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential difference, potential due to point charge, potential energy and electron volt — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential difference, potential due to point charge, potential energy and electron volt labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential V is work done per unit positive charge; SI unit is volt (1 V = 1 J/C).",
+        "Potential is a path-independent scalar; electric field is a vector with direction given by -∇V.",
+        "Potential due to a point charge falls as 1/r, while its electric field falls as 1/r².",
+        "Potential: $V = \\frac{W}{q_0} = -\\int_\\infty^P \\vec{E} \\cdot d\\vec{r}$",
+        "Potential difference: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{r}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Potential difference, potential due to point charge, potential energy and electron volt",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Electrostatic potential V is the work done per unit positive charge in bringing a test charge from infinity, given by V = -∫E·dr, with SI unit the volt. A point charge Q produces V = kQ/r, falling as 1/r (compared with the field's 1/r²), and fields and potentials are linked by E = -∇V. The potential energy of a charge system is U = kΣqᵢqⱼ/rᵢⱼ, positive for like charges and negative for unlike charges, with ΔU = -W_electric. The electron volt is an energy unit where 1 eV = 1.602 × 10⁻¹⁹ J.",
+          "Electrostatic potential: V = kq/r, work per unit charge from infinity; the electron-volt (1 eV = 1.6 × 10⁻¹⁹ J) is the energy unit that falls out when electrons cross such potentials. Example: an electron accelerated through 3,000 V gains 3,000 eV = 4.8 × 10⁻¹⁶ J — the eV definition doing real work.",
+          "Derivation of potential due to a point charge and superposition of potentials.",
+          "Field–potential gradient relation E = -∇V.",
+          "Potential V is work done per unit positive charge; SI unit is volt (1 V = 1 J/C).",
+          "Potential is a path-independent scalar; electric field is a vector with direction given by -∇V."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Potential and potential energy",
+          "Diagram: Potential difference potential due to point charge - figure 2",
+          "Diagram: Potential difference potential due to point charge - figure 3",
+          "Diagram: Potential difference potential due to point charge - figure 4",
+          "Statement 1: Electric potential at a point is defined as the work done per unit positive charge in bringing a test charge from infinity to that point.",
+          "Statement 2: The potential due to a point charge varies inversely with distance (V ∝ 1/r), whereas the electric field varies inversely with distance squared (E ∝ 1/r²)."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Potential: $V = \\frac{W}{q_0} = -\\int_\\infty^P \\vec{E} \\cdot d\\vec{r}$",
+          "Potential difference: $\\Delta V = V_B - V_A = -\\int_A^B \\vec{E} \\cdot d\\vec{r}$",
+          "Potential due to point charge: $V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{Q}{r} = k\\frac{Q}{r}$",
+          "Field–potential link: $\\vec{E} = -\\vec{\\nabla}V$",
+          "Potential energy of two charges: $U = k\\frac{q_1 q_2}{r}$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Electron gun in a cathode ray tube: Electrons accelerated through a potential difference V gain kinetic energy eV. For V = 10 kV, each electron gains 10 keV = 1.6 × 10⁻¹⁵ J, which determines the spot size on the fluorescent screen.",
+          "Photocell and photoelectric effect: Incoming photons with energies quoted in electron volts (visible light ≈ 1.5–3 eV, UV up to tens of eV) eject photoelectrons only if the photon energy exceeds the work function, the basis of all photoelectric devices.",
+          "Nucleosome-free grounding of tall buildings: Lightning-induced potential differences of 10⁸ V are bled harmlessly to earth through lightning rods and thick grounding strips, since $W = qV$ for a large charge at huge potential would otherwise be catastrophic."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Treating potential as a vector and adding components: Potential V is a scalar. Only in a region with a clear directional symmetry (e.g. along the axis of a line charge) is it meaningful to write $V = -Ex$; you must never resolve V into vector components like x, y, z components.",
+          "Confusing potential difference with potential: Potential difference is a change $\\Delta V = V_B - V_A$ between two points and can be positive or negative. Potential V itself is defined relative to infinity ($V_\\infty = 0$), so a positive charge gives positive V while an electron gives negative V.",
+          "Believing the electron volt is a unit of charge or potential: The electron volt (eV) is a unit of ENERGY, defined as the energy of a charge of magnitude e accelerated through 1 V. 1 eV = 1.602 × 10⁻¹⁹ J.",
+          "Computing total potential energy by summing over all ordered pairs (i, j) instead of distinct pairs (i < j): Every interaction must be counted exactly once; summing both $q_i q_j$ and $q_j q_i$ double-counts each pair energy."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Field-to-potential conversion trick: whenever E ∝ 1/r², the corresponding potential is V ∝ 1/r; whenever E ∝ 1/r, the potential is V ∝ ln r.",
+          "Sign check: a positive charge always moves toward lower V, while a negative charge moves toward higher V, since force always acts to reduce potential energy.",
+          "eV conversion: multiply eV by 1.602 × 10⁻¹⁹ to get joules, or divide joules by 1.602 × 10⁻¹⁹ to get eV.",
+          "Derivation of potential due to a point charge and of potential energy of a charge system, together with the eV-J conversion, forms a frequently asked 5-mark long question in NEB Class 11 Physics."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Q1. Define electrostatic potential at a point. State its SI unit and dimensional formula, and explain why electric potential is a scalar while electric field is a vector.",
+          "Q2. Derive an expression for the potential at a point due to a point charge Q, and compare its distance dependence with that of the electric field."
+        ]
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "gravitation",
@@ -694,6 +694,631 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Motion of a Satellite\" is a quantitative concept topic. It builds on: Escape velocity; Potential and kinetic energy of the satellite. It prepares the learner for: GPS. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Orbital velocity $v_0 = \\sqrt{GM/r}$ follows from gravity = centripetal force.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Escape velocity and Potential and kinetic energy of the satellite before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Orbital velocity $v_0 = \\sqrt{GM/r}$ follows from gravity = centripetal force."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$v_0 = \\sqrt{GM/r}$ — orbital speed depends only on radius, not satellite mass. · $T = 2\\pi\\sqrt{r^3/GM}$ — Kepler's third law: $T^2 \\propto r^3$. · Higher orbit → slower speed, longer period. · $E_{total} = -\\frac{GMm}{2r}$: bound orbit, with $K = -U/2$."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Orbital velocity: $v_0 = \\sqrt{\\frac{GM}{r}}$ · Near-surface orbital speed: $v_0 = \\sqrt{gR}$ · Time period: $T = \\frac{2\\pi r}{v_0} = 2\\pi\\sqrt{\\frac{r^3}{GM}}$ · Kinetic energy: $K = \\frac{GMm}{2r}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Gravitation → Diagrams → Diagram: Satellite motion - figure 2 → Diagram: Satellite motion - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "LEO speed: $v = \\sqrt{gR} = \\sqrt{9.8 \\times 6.4\\times10^6} \\approx 7.9 \\text{ km/s}$. · ISS period ≈ 93 minutes at r = 6.8×10⁶ m. · Geostationary altitude ≈ 35,800 km; v ≈ 3.08 km/s."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Deriving v₀ and T from equating gravity to centripetal force is a year-on-year question. · Finding the altitude for a given period (e.g., 2 h, 24 h) is a standard numerical. · Energy numericals (K, U, E) for a given orbit are frequently asked."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential and kinetic energy of the satellite",
+      "Read the core definition: Orbital velocity $v_0 = \\sqrt{GM/r}$ follows from gravity = centripetal force.",
+      "Study Gravitation",
+      "Study Diagrams",
+      "Study Diagram: Satellite motion - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…",
+        "Pe…"
+      ],
+      "mechanism": [
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Satellite motion - figure 2",
+        "Diagram: Satellite motion - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "Ti…",
+        "Kin…",
+        "Tota…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "I…",
+        "Ge…",
+        "Moo…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "A…",
+        "Why…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "En…",
+        "Con…"
+      ]
+    },
+    "summary": "A satellite orbits when gravity supplies the centripetal force: $v_0 = \\sqrt{GM/r}$ and $T = 2\\pi\\sqrt{r^3/GM}$. Energy is $K = \\frac{GMm}{2r}$, $U = -\\frac{GMm}{r}$, $E = -\\frac{GMm}{2r}$. Orbital speed is mass-independent; higher orbits are slower but longer-period. Weightlessness arises from continuous free fall."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 82,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 18,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 18,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity",
+      "Potential and kinetic energy of the satellite"
+    ],
+    "leadsTo": [
+      "GPS"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A satellite orbits at 200 km above Earth. Find its orbital speed and period.",
+      "Find the height at which a satellite has an orbital period of 2 hours.",
+      "A satellite of mass 1000 kg orbits at r = 7×10⁶ m. Compute K, U and E.",
+      "Why is a satellite's orbital speed independent of its mass?",
+      "Show that $T^2 \\propto r^3$ (Kepler's third law) from the orbit equations."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Motion of a Satellite\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Motion of a Satellite — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$v_0 = \\sqrt{GM/r}$ — orbital speed depends only on radius, not satellite mass.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "$T = 2\\pi\\sqrt{r^3/GM}$ — Kepler's third law: $T^2 \\propto r^3$.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Higher orbit → slower speed, longer period.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "$E_{total} = -\\frac{GMm}{2r}$: bound orbit, with $K = -U/2$.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Orbital velocity: $v_0 = \\sqrt{\\frac{GM}{r}}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Near-surface orbital speed: $v_0 = \\sqrt{gR}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'A satellite must be above the atmosphere to feel no gravity.' ✅ A satellite feels gravity at every altitude",
+          "it is in continuous free fall. It never falls to Earth because its forward speed curves its fall into an orbit."
+        ],
+        [
+          "Common error",
+          "❌ 'Weightlessness means g = 0 on the ISS.' ✅ g at 400 km is ≈ 8.7 m/s² (89% of surface). Astronauts float because both they and the station accelerate toward Earth together (free fall)."
+        ],
+        [
+          "❌ 'Heavier satellites orbit slower.' ✅ Orbital speed is independent of the satellite's mass",
+          "$v_0 = \\sqrt{GM/r}$."
+        ],
+        [
+          "Common error",
+          "❌ 'Higher orbit → faster speed.' ✅ Higher orbit means SLOWER speed ($v_0 = \\sqrt{GM/r}$) but a LONGER period. To reach a higher orbit you must speed up at launch; once there, the circular speed is lower."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Orbital velocity: $v_0 = \\sqrt{\\frac{GM}{r}}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Near-surface orbital speed: $v_0 = \\sqrt{gR}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Time period: $T = \\frac{2\\pi r}{v_0} = 2\\pi\\sqrt{\\frac{r^3}{GM}}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Near surface: $v_0 = \\sqrt{gR} \\approx 7.9 \\text{ km/s}$ — remember this anchor value.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "T applet: for the ISS (≈ 90 min) confirm with $T = 2\\pi\\sqrt{r^3/GM}$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "To find height for a given T: first find $r = \\left(\\frac{GMT^2}{4\\pi^2}\\right)^{1/3}$, then subtract R.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The orbital velocity of a satellite is given by:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The period of a satellite in orbit is:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "As the orbital radius increases, the orbital speed:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The total energy of a satellite in circular orbit is:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "Astronauts float in the ISS because:",
+          "B",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Geostationary Satellite — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Applications: communication, broadcasting, weather satellites.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Any 24-hour satellite is geostationary.' ✅ A geostationary satellite must ALSO be equatorial, circular, and west-to-east. A geosynchronous one just matches the 24-h period."
+        ],
+        [
+          "❌ 'Geostationary orbit can be at any height above the equator.' ✅ There is exactly ONE geostationary altitude",
+          "≈ 35,800 km. It is set by Earth's rotation period."
+        ],
+        [
+          "Common error",
+          "❌ 'A geostationary satellite stays above one spot because it has no gravity.' ✅ It stays because its orbital period exactly equals Earth's rotation; gravity still holds it in orbit at v ≈ 3.07 km/s."
+        ],
+        [
+          "Common error",
+          "❌ 'The satellite is stationary in space.' ✅ It moves at 3.07 km/s; it is stationary only relative to the rotating Earth."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Orbital speed: v = 2πr/T ≈ 3.07 km/s",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Memorise: geostationary altitude ≈ 36,000 km (35,800 km more precisely).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "From T to r: r = (GMT²/4π²)^(1/3) — plug 86400 s directly.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Speed shortcut: v = 2πr/T or v = √(GM/r); both give ≈ 3 km/s.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A geostationary satellite has an orbital period of:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "The altitude of a geostationary satellite is approximately:",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "A geostationary satellite must orbit:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The orbital speed of a geostationary satellite is about:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "A satellite with a 24-h period but inclined orbit is called:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Motion of a Satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Motion of a Satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential and kinetic energy of the satellite",
+        "Motion of a Satellite",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Satellite motion - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Motion of a Satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Motion of a Satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$v_0 = \\sqrt{GM/r}$ — orbital speed depends only on radius, not satellite mass.",
+        "$T = 2\\pi\\sqrt{r^3/GM}$ — Kepler's third law: $T^2 \\propto r^3$.",
+        "Higher orbit → slower speed, longer period.",
+        "Orbital velocity: $v_0 = \\sqrt{\\frac{GM}{r}}$",
+        "Near-surface orbital speed: $v_0 = \\sqrt{gR}$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geostationary Satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Geostationary Satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential and kinetic energy of the satellite",
+        "Geostationary Satellite",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Geostationary satellite - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Geostationary Satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Geostationary Satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "A geostationary satellite orbits in the equatorial plane, west-to-east, with T = 24 h.",
+        "Its unique altitude is ≈ 35,800 km (r ≈ 4.22×10⁷ m).",
+        "v ≈ 3.07 km/s — matches Earth's rotation, so it appears fixed overhead.",
+        "Geostationary radius: r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m",
+        "Geostationary altitude: h = r − R ≈ 42,240 − 6,400 ≈ 35,800 km — the UNIQUE height where the orbital period equals Earth's rotation (23 h 56 min); any other altitude drifts relative to the ground."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Motion of a Satellite",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A satellite orbits when gravity supplies the centripetal force: $v_0 = \\sqrt{GM/r}$ and $T = 2\\pi\\sqrt{r^3/GM}$. Energy is $K = \\frac{GMm}{2r}$, $U = -\\frac{GMm}{r}$, $E = -\\frac{GMm}{2r}$. Orbital speed is mass-independent; higher orbits are slower but longer-period. Weightlessness arises from continuous free fall.",
+          "Orbital velocity $v_0 = \\sqrt{GM/r}$ follows from gravity = centripetal force.",
+          "Period $T = 2\\pi\\sqrt{r^3/GM}$ — Kepler's third law.",
+          "Orbital speed is independent of satellite mass.",
+          "$v_0 = \\sqrt{GM/r}$ — orbital speed depends only on radius, not satellite mass.",
+          "$T = 2\\pi\\sqrt{r^3/GM}$ — Kepler's third law: $T^2 \\propto r^3$."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Gravitation",
+          "Diagrams",
+          "Diagram: Satellite motion - figure 2",
+          "Diagram: Satellite motion - figure 3",
+          "The orbital velocity of a satellite is $v_0 = \\sqrt{\\frac{GM}{r}}$.",
+          "The period of revolution is $T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Orbital velocity: $v_0 = \\sqrt{\\frac{GM}{r}}$",
+          "Near-surface orbital speed: $v_0 = \\sqrt{gR}$",
+          "Time period: $T = \\frac{2\\pi r}{v_0} = 2\\pi\\sqrt{\\frac{r^3}{GM}}$",
+          "Kinetic energy: $K = \\frac{GMm}{2r}$",
+          "Total energy: $E = -\\frac{GMm}{2r}$ (E = U/2, K = −U/2)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "LEO speed: $v = \\sqrt{gR} = \\sqrt{9.8 \\times 6.4\\times10^6} \\approx 7.9 \\text{ km/s}$.",
+          "ISS period ≈ 93 minutes at r = 6.8×10⁶ m.",
+          "Geostationary altitude ≈ 35,800 km; v ≈ 3.08 km/s.",
+          "Moon period ≈ 27.3 days from $T = 2\\pi\\sqrt{r^3/GM}$."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'A satellite must be above the atmosphere to feel no gravity.' ✅ A satellite feels gravity at every altitude — it is in continuous free fall. It never falls to Earth because its forward speed curves its fall into an orbit.",
+          "❌ 'Weightlessness means g = 0 on the ISS.' ✅ g at 400 km is ≈ 8.7 m/s² (89% of surface). Astronauts float because both they and the station accelerate toward Earth together (free fall).",
+          "❌ 'Heavier satellites orbit slower.' ✅ Orbital speed is independent of the satellite's mass: $v_0 = \\sqrt{GM/r}$.",
+          "❌ 'Higher orbit → faster speed.' ✅ Higher orbit means SLOWER speed ($v_0 = \\sqrt{GM/r}$) but a LONGER period. To reach a higher orbit you must speed up at launch; once there, the circular speed is lower."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Near surface: $v_0 = \\sqrt{gR} \\approx 7.9 \\text{ km/s}$ — remember this anchor value.",
+          "T applet: for the ISS (≈ 90 min) confirm with $T = 2\\pi\\sqrt{r^3/GM}$.",
+          "To find height for a given T: first find $r = \\left(\\frac{GMT^2}{4\\pi^2}\\right)^{1/3}$, then subtract R.",
+          "Deriving v₀ and T from equating gravity to centripetal force is a year-on-year question.",
+          "Finding the altitude for a given period (e.g., 2 h, 24 h) is a standard numerical."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "A satellite orbits at 200 km above Earth. Find its orbital speed and period.",
+          "Find the height at which a satellite has an orbital period of 2 hours."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The orbital velocity of a satellite is given by:",
     "saq": "5-mark SAQ: A satellite orbits when gravity supplies the centripetal force: $v_0 = \\sqrt{GM/r}$ and $T = 2\\pi\\sqrt{r^3/GM}$. Energy is $K = \\frac{GMm}{2r}$, $U = -\\frac{GMm}{r}$, $E = -\\frac{GMm}{2r}$. Orbital speed is mass-independent; higher orbits are slower but longer-period. Weightlessness arises from continuous free fall. Use Orbital velocity: $v_0 = \\sqrt{\\frac{GM}{r}}$. Write five distinct 1-mark elements.",
@@ -711,6 +1336,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/gravitation/06-satellite-motion.json",
       "content/notes/concepts/class-11/physics/gravitation/08-geostationary-satellite.json",

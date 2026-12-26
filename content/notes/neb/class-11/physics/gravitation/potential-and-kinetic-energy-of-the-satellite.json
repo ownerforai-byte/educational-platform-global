@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "gravitation",
@@ -231,6 +231,359 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Potential and kinetic energy of the satellite\" is a quantitative concept topic. It builds on: Motion of a satellite: orbital velocity and time period of the satellite; Escape velocity. It prepares the learner for: Geostationary satellite; GPS. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The half-energy rule: in a circular orbit the total energy is exactly half the (negative) potential energy.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Motion of a satellite: orbital velocity and time period of the satellite and Escape velocity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The half-energy rule: in a circular orbit the total energy is exactly half the (negative) potential energy."
+      },
+      {
+        "stage": "Key principles",
+        "content": "KE = GMm/2r; PE = −GMm/r; E = −GMm/2r. · E < 0 bound; E = 0 escaping; E > 0 hyperbolic. · The half-energy rule: in a circular orbit the total energy is exactly half the (negative) potential energy."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- KE = GMm/2r; PE = −GMm/r; E = −GMm/2r\n- BE = GMm/2r"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Satellite's Energy Budget → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2021 — 200 kg at 400 km: PE = −1.18×10¹⁰ J; KE = +5.9×10⁹ J; E = −5.9×10⁹ J. · Why does a satellite speed up as atmospheric drag lowers its orbit?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Expect the PE numerical (2021 pattern) plus the E = −KE relation. · \"E = −KE = PE/2 — memorise the trio.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Escape velocity",
+      "Read the core definition: The half-energy rule: in a circular orbit the total energy is exactly half the (negative) potential energy.",
+      "Study 1. Topic Introduction — The Satellite's Energy Budget",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Satellite's Energy Budget",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A satellite in a circular orbit of radius r carries $KE = \\frac{GMm}{2r}$ (from the orbital-speed equation), $PE = -\\frac{GMm}{r}$, and a **total energy** $E = -\\frac{GMm}{2r}$ — exactly half the PE and the negative of the KE. Negative E means bound; E = 0 is the parabolic escape threshold; E > 0 leaves with surplus speed. The **binding energy** $\\frac{GMm}{2r}$ is what a launch must supply to free the satellite. For NEB 2021's 200 kg satellite at 400 km (r = 6.8×10⁶ m): PE = −1.18×10¹⁰ J, KE = +5.9×10⁹ J, E = −5.9×10⁹ J. Atmospheric drag makes E more negative — and the satellite paradoxically faster."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 6,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 6,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Centre of mass and centre of gravity",
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity"
+    ],
+    "leadsTo": [
+      "Geostationary satellite",
+      "GPS"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the total energy of a 500 kg satellite in a 1600 km orbit (R = 6.4×10⁶ m, M = 6×10²⁴ kg).** — r = 8×10⁶ m; E = −GMm/2r = −(4.00×10¹⁴ × 500)/(1.6×10⁷) = −1.25×10¹⁰ J.",
+      "***NEB 2021*** — 200 kg at 400 km: PE = −1.18×10¹⁰ J; KE = +5.9×10⁹ J; E = −5.9×10⁹ J.",
+      "Explain: KE = GMm/2r; PE = −GMm/r; E = −GMm/2r.",
+      "Explain: E < 0 bound; E = 0 escaping; E > 0 hyperbolic."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Potential and kinetic energy of the satellite\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Potential and kinetic energy of the satellite — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "KE = GMm/2r; PE = −GMm/r; E = −GMm/2r.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "E < 0 bound; E = 0 escaping; E > 0 hyperbolic.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- KE = GMm/2r; PE = −GMm/r; E = −GMm/2r\n- BE = GMm/2r",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The half-energy rule: in a circular orbit the total energy is exactly half the (negative) potential energy.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Total energy is negative for any bound orbit",
+          "E = −KE = PE/2, never zero."
+        ],
+        [
+          "Binding energy = −E",
+          "what you must supply to free the satellite."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- KE = GMm/2r; PE = −GMm/r; E = −GMm/2r\n- BE = GMm/2r",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"E = −KE = PE/2 — memorise the trio.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The gravitational potential at a point at distance r from mass M is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Gravitational potential energy of two masses m and M at distance r is:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "As a satellite moves from a higher orbit to a lower one, its potential energy:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The total energy of a satellite in a circular orbit is:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "U = mgh is valid when:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Potential and kinetic energy of the satellite — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Potential and kinetic energy of the satellite Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Escape velocity",
+        "Potential and kinetic energy of the satellite",
+        "1. Topic Introduction — The Satellite's Energy Budget",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Potential and kinetic energy of the satellite — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Potential and kinetic energy of the satellite labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "KE = GMm/2r; PE = −GMm/r; E = −GMm/2r.",
+        "E < 0 bound; E = 0 escaping; E > 0 hyperbolic.",
+        "- KE = GMm/2r; PE = −GMm/r; E = −GMm/2r\n- BE = GMm/2r"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Potential and kinetic energy of the satellite",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A satellite in a circular orbit of radius r carries $KE = \\frac{GMm}{2r}$ (from the orbital-speed equation), $PE = -\\frac{GMm}{r}$, and a **total energy** $E = -\\frac{GMm}{2r}$ — exactly half the PE and the negative of the KE. Negative E means bound; E = 0 is the parabolic escape threshold; E > 0 leaves with surplus speed. The **binding energy** $\\frac{GMm}{2r}$ is what a launch must supply to free the satellite. For NEB 2021's 200 kg satellite at 400 km (r = 6.8×10⁶ m): PE = −1.18×10¹⁰ J, KE = +5.9×10⁹ J, E = −5.9×10⁹ J. Atmospheric drag makes E more negative — and the satellite paradoxically faster.",
+          "**The half-energy rule:** in a circular orbit the total energy is exactly half the (negative) potential energy.",
+          "KE = GMm/2r; PE = −GMm/r; E = −GMm/2r.",
+          "E < 0 bound; E = 0 escaping; E > 0 hyperbolic."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Satellite's Energy Budget",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The total energy of a satellite in a circular orbit is negative, showing it is bound to the Earth.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- KE = GMm/2r; PE = −GMm/r; E = −GMm/2r\n- BE = GMm/2r"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2021*** — 200 kg at 400 km: PE = −1.18×10¹⁰ J; KE = +5.9×10⁹ J; E = −5.9×10⁹ J."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Total energy is negative** for any bound orbit — E = −KE = PE/2, never zero.",
+          "**Binding energy = −E:** what you must supply to free the satellite."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"E = −KE = PE/2 — memorise the trio.\"",
+          "Expect the PE numerical (2021 pattern) plus the E = −KE relation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): Find the total energy of a 500 kg satellite in a 1600 km orbit (R = 6.4×10⁶ m, M = 6×10²⁴ kg).** — r = 8×10⁶ m; E = −GMm/2r = −(4.00×10¹⁴ × 500)/(1.6×10⁷) = −1.25×10¹⁰ J."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The gravitational potential at a point at distance r from mass M is:",
     "saq": "5-mark SAQ: A satellite in a circular orbit of radius r carries $KE = \\frac{GMm}{2r}$ (from the orbital-speed equation), $PE = -\\frac{GMm}{r}$, and a **total energy** $E = -\\frac{GMm}{2r}$ — exactly half the PE and the negative of the KE. Negative E means bound; E = 0 is the parabolic escape threshold; E > 0 leaves with surplus speed. The **binding energy** $\\frac{GMm}{2r}$ is what a launch must supply to free the satellite. For NEB 2021's 200 kg satellite at 400 km (r = 6.8×10⁶ m): PE = −1.18×10¹⁰ J, KE = +5.9×10⁹ J, E = −5.9×10⁹ J. Atmospheric drag makes E more negative — and the satellite paradoxically faster. Use - KE = GMm/2r; PE = −GMm/r; E = −GMm/2r\n- BE = GMm/2r. Write five distinct 1-mark elements.",
@@ -248,6 +601,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/gravitation/08-potential-and-kinetic-energy-of-the-satellite.json"
     ]

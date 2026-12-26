@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "hydrocarbons",
@@ -241,6 +241,349 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Hydrocarbons), \"Comparative studies of physical properties of alkane, alkene and alkyne\" is a quantitative concept topic. It builds on: Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2); Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test. It prepares the learner for: Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Physical properties are contact accounting: more surface and more polarisable electrons mean stronger dispersion forces — chain length raises them, branching and small size lower them.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2) and Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Physical properties are contact accounting: more surface and more polarisable electrons mean stronger dispersion forces — chain length raises them, branching and small size lower them."
+      },
+      {
+        "stage": "Key principles",
+        "content": "C1-C4 gases, C5-C17 liquids, C18+ solids; all odourless when pure. B.p./m.p. rise with carbon number; at same n (C3+): alkyne > alkene > alkane (pi polarisability); branching lowers b.p. (n-butane -0.5C > isobutane -11.7C); C2 anomaly: ethene -104C < ethane -89C. All < 1 g/cm3 (float on water), density rises slowly with n. Insoluble in water (non-polar), soluble in organic solvents (like dissolves like). Combustion: all to CO2 + H2O; alkynes smoky luminous flame (highest C%). Alkynes less reactive than alkenes toward electrophilic addition (vinyl cation instability). · Physical properties are contact accounting: more surface and more polarisable electrons mean stronger dispersion forces — chain length raises them, branching and small size lower them."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Alkane CₙH₂ₙ₊₂ · alkene CₙH₂ₙ · alkyne CₙH₂ₙ₋₂\n- B.p. (same n, C₃+): alkyne > alkene > alkane\n- n-butane −0.5 °C > isobutane −11.7 °C (branching)\n- All densities < 1 g/cm³; water-insoluble"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Three Families, One Table → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: comparative studies of physical properties of alkane, alkene, alkyne (within Hydrocarbons). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Two butanes, two boiling points — same formula C4H10, five kelvin apart in boiling: the branched isomer simply offers less skin for its neighbours to grip. · Compare b.p., density and solubility of the three hydrocarbon families. · Explain the branching effect on boiling point with the butane example."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote at least one number (ethane −89 °C vs ethene −104 °C, or the two butanes) — concrete values earn the comparison mark. · Gases C1-4, liquids C5-17, solids C18+. B.p. ladder at same n: alkyne > alkene > alkane (C3+). Branching lowers b.p. Float on water; dissolve in benzene/ether. Smoky flame = high C% = alkyne."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test",
+      "Read the core definition: Physical properties are contact accounting: more surface and more polarisable electrons mean stronger dispersion forces — chain length raise…",
+      "Study 1. Topic Introduction — Three Families, One Table",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "P…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Three Families, One Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Ex…",
+        "Acc…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Com…"
+      ],
+      "examFocus": [
+        "…",
+        "G…"
+      ]
+    },
+    "summary": "One table settles the three families. **Formulas** CₙH₂ₙ₊₂ / CₙH₂ₙ / CₙH₂ₙ₋₂; **states** gas (C₁–C₄), liquid (C₅–C₁₇), solid (C₁₈+). **Boiling/melting** climb with chain length as dispersion forces accumulate; at equal carbon (C₃+) the polarisable π clouds lift the order to **alkyne > alkene > alkane**, while **branching drops** it (n-butane −0.5 °C vs isobutane −11.7 °C; C₂ shows the famous anomaly). All three are **less dense than water**, **water-insoluble** (non-polar vs hydrogen-bonded water) and **organic-solvent-soluble** — like dissolves like. In flame, the carbon-rich alkynes smoke and glow; in reactivity, despite two π bonds, alkynes add more slowly than alkenes because the vinyl cation intermediate is unstable. Physical behaviour is contact accounting — surface, polarisability, polarity — and nothing else."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Hydrocarbons",
+    "nebPriorityScore": 60,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 84,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "hydrocarbons",
+    "syllabusIndex": 84,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only",
+      "Chemical properties of alkynes: addition reaction with H2, HX, H2O; acidic nature (action with sodium, ammoniacal AgNO3 and ammoniacal Cu2Cl2)",
+      "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test"
+    ],
+    "leadsTo": [
+      "Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Compare the boiling points of alkanes, alkenes and alkynes of the same carbon number with reasons.** — For equal carbon numbers (reliably from C₃ upward) the order is **alkyne > alkene > alkane**. Boiling requires overcoming only **van der Waals (London dispersion) forces**, whose strength grows with **molecular surface area** and **polarisability**. The π-electron clouds of double and triple bonds are **more polarisable** than σ frameworks, so unsaturated molecules attract their neighbours more strongly: at the same carbon count the alkyne, with its two dense π clouds, boils highest and the σ-only alkane lowest. Two modifiers: within any family b.p. **rises with chain length** (C₁–C₄ gases → C₅–C₁₇ liquids → C₁₈+ solids), and **branching lowers** b.p. by shrinking the contact surface — **n-butane (−0.5 °C) vs isobutane (−11.7 °C)**. Note the small-member anomaly: **ethene (−104 °C) boils below ethane (−89 °C)**; the general ladder is trustworthy only from C₃ up.",
+      "**NEB-style (2m): Why are hydrocarbons insoluble in water but soluble in organic solvents?** — Hydrocarbons are **non-polar**: their only intermolecular glue is weak dispersion force. **Water** is polar and extensively hydrogen-bonded; dissolving a hydrocarbon would force water molecules to break H-bonds to make room, with **no compensating attraction** offered by the non-polar guest — the process costs energy, so hydrocarbons are **insoluble** (they float, being less dense than water). **Organic solvents** such as benzene, ether or CCl₄ are themselves non-polar: solute–solvent dispersion interactions simply replace solute–solute ones, so mixing is energetically neutral or favourable — **\"like dissolves like\"**. This is why hexane mixes with benzene but forms a separate layer over water.",
+      "**NEB-style (2m): Why does ethyne burn with a smoky flame?** — Ethyne's carbon percentage is the **highest of the three families** (C₂H₂ is ≈92% carbon by mass). In a normal luminous flame the local oxygen supply cannot fully oxidise so much carbon at once, so **free carbon particles** are generated in the flame; these particles are heated to incandescence and glow — giving the **luminous, smoky flame** characteristic of alkynes (and used deliberately in the oxy-acetylene torch, where excess oxygen raises the flame to ~3300 °C for cutting steel). Alkanes, being hydrogen-richer, burn with a cleaner, less luminous flame.",
+      "***Two butanes, two boiling points*** — same formula C4H10, five kelvin apart in boiling: the branched isomer simply offers less skin for its neighbours to grip.",
+      "Explain: C1-C4 gases, C5-C17 liquids, C18+ solids; all odourless when pure. B.p./m.p. rise with carbon number; at same n (C3+): alkyne > alkene > alkane (pi polarisability); branching lowers b.p. (n-butane -0.5C > isobutane -11.7C); C2 anomaly: ethene -104C < ethane -89C. All < 1 g/cm3 (float on water), density rises slowly with n. Insoluble in water (non-polar), soluble in organic solvents (like dissolves like). Combustion: all to CO2 + H2O; alkynes smoky luminous flame (highest C%). Alkynes less reactive than alkenes toward electrophilic addition (vinyl cation instability)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Comparative studies of physical properties of alkane, alkene and alkyne\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Comparative studies of physical properties of alkane, alkene and alkyne — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "C1-C4 gases, C5-C17 liquids, C18+ solids; all odourless when pure. B.p./m.p. rise with carbon number; at same n (C3+): alkyne > alkene > alkane (pi polarisability); branching lowers b.p. (n-butane -0.5C > isobutane -11.7…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Alkane CₙH₂ₙ₊₂ · alkene CₙH₂ₙ · alkyne CₙH₂ₙ₋₂\n- B.p. (same n, C₃+): alkyne > alkene > alkane\n- n-butane −0.5 °C > isobutane −11.7 °C (branching)\n- All densities < 1 g/cm³; water-insoluble",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Physical properties are contact accounting: more surface and more polarisable electrons mean stronger dispersion forces — chain length raises them, branching and small size lower them.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ More unsaturation always means much higher boiling point. ✅ Alkane/alkene/alkyne of the same carbon number boil within ~10 °C of each other",
+          "the dispersion forces barely change."
+        ],
+        [
+          "Common error",
+          "❌ Alkynes are more reactive than alkenes in every reaction. ✅ Electrophilic addition is often slower for alkynes (vinyl cations are unstable); only their acidity exceeds alkenes."
+        ],
+        [
+          "❌ Physical state follows unsaturation. ✅ State follows carbon number",
+          "C₁–C₄ gases, C₅–C₁₆ liquids, higher — solids, in all three families."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Alkane CₙH₂ₙ₊₂ · alkene CₙH₂ₙ · alkyne CₙH₂ₙ₋₂\n- B.p. (same n, C₃+): alkyne > alkene > alkane\n- n-butane −0.5 °C > isobutane −11.7 °C (branching)\n- All densities < 1 g/cm³; water-insoluble",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Gases C1-4, liquids C5-17, solids C18+. B.p. ladder at same n: alkyne > alkene > alkane (C3+). Branching lowers b.p. Float on water; dissolve in benzene/ether. Smoky flame = high C% = alkyne.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which has the highest boiling point: butane, but-1-ene or but-1-yne?",
+          "C",
+          "Linear, better packing."
+        ],
+        [
+          "Q2",
+          "Alkanes are insoluble in water because they are:",
+          "B",
+          "Like dissolves like."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Comparative studies of physical properties of alkane, alkene and alkyne — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Comparative studies of physical properties of alkane, alkene and alkyne Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Test of unsaturation (ethene and ethyne): bromine water test and Baeyer's test",
+        "Comparative studies of physical properties of alkane, alkene and alkyne",
+        "1. Topic Introduction — Three Families, One Table",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Comparative studies of physical properties of alkane, alkene and alkyne — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Comparative studies of physical properties of alkane, alkene and alkyne labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "C1-C4 gases, C5-C17 liquids, C18+ solids; all odourless when pure. B.p./m.p. rise with carbon number; at same n (C3+): alkyne > alkene > alkane (pi polarisability); branching lowers b.p. (n-butane -0.5C > isobutane -11.7C); C2 anomaly: ethene -104C < ethane -89C. All < 1 g/cm3 (float on water), density rises slowly with n. Insoluble in water (non-polar), soluble in organic solvents (like dissolves like). Combustion: all to CO2 + H2O; alkynes smoky luminous flame (highest C%). Alkynes less reactive than alkenes toward electrophilic addition (vinyl cation instability).",
+        "- Alkane CₙH₂ₙ₊₂ · alkene CₙH₂ₙ · alkyne CₙH₂ₙ₋₂\n- B.p. (same n, C₃+): alkyne > alkene > alkane\n- n-butane −0.5 °C > isobutane −11.7 °C (branching)\n- All densities < 1 g/cm³; water-insoluble"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Comparative studies of physical properties of alkane, alkene and alkyne",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "One table settles the three families. **Formulas** CₙH₂ₙ₊₂ / CₙH₂ₙ / CₙH₂ₙ₋₂; **states** gas (C₁–C₄), liquid (C₅–C₁₇), solid (C₁₈+). **Boiling/melting** climb with chain length as dispersion forces accumulate; at equal carbon (C₃+) the polarisable π clouds lift the order to **alkyne > alkene > alkane**, while **branching drops** it (n-butane −0.5 °C vs isobutane −11.7 °C; C₂ shows the famous anomaly). All three are **less dense than water**, **water-insoluble** (non-polar vs hydrogen-bonded water) and **organic-solvent-soluble** — like dissolves like. In flame, the carbon-rich alkynes smoke and glow; in reactivity, despite two π bonds, alkynes add more slowly than alkenes because the vinyl cation intermediate is unstable. Physical behaviour is contact accounting — surface, polarisability, polarity — and nothing else.",
+          "Physical properties are contact accounting: more surface and more polarisable electrons mean stronger dispersion forces — chain length raises them, branching and small size lower them.",
+          "C1-C4 gases, C5-C17 liquids, C18+ solids; all odourless when pure. B.p./m.p. rise with carbon number; at same n (C3+): alkyne > alkene > alkane (pi polarisability); branching lowers b.p. (n-butane -0.5C > isobutane -11.7C); C2 anomaly: ethene -104C < ethane -89C. All < 1 g/cm3 (float on water), density rises slowly with n. Insoluble in water (non-polar), soluble in organic solvents (like dissolves like). Combustion: all to CO2 + H2O; alkynes smoky luminous flame (highest C%). Alkynes less reactive than alkenes toward electrophilic addition (vinyl cation instability)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Three Families, One Table",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Alkanes, alkenes and alkynes are non-polar, water-insoluble, less dense than water; boiling points rise with chain length and, at equal carbon number, with unsaturation.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Alkane CₙH₂ₙ₊₂ · alkene CₙH₂ₙ · alkyne CₙH₂ₙ₋₂\n- B.p. (same n, C₃+): alkyne > alkene > alkane\n- n-butane −0.5 °C > isobutane −11.7 °C (branching)\n- All densities < 1 g/cm³; water-insoluble"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Two butanes, two boiling points*** — same formula C4H10, five kelvin apart in boiling: the branched isomer simply offers less skin for its neighbours to grip."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ More unsaturation always means much higher boiling point. ✅ Alkane/alkene/alkyne of the same carbon number boil within ~10 °C of each other — the dispersion forces barely change.",
+          "❌ Alkynes are more reactive than alkenes in every reaction. ✅ Electrophilic addition is often slower for alkynes (vinyl cations are unstable); only their acidity exceeds alkenes.",
+          "❌ Physical state follows unsaturation. ✅ State follows carbon number: C₁–C₄ gases, C₅–C₁₆ liquids, higher — solids, in all three families."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Gases C1-4, liquids C5-17, solids C18+. B.p. ladder at same n: alkyne > alkene > alkane (C3+). Branching lowers b.p. Float on water; dissolve in benzene/ether. Smoky flame = high C% = alkyne.",
+          "Quote at least one number (ethane −89 °C vs ethene −104 °C, or the two butanes) — concrete values earn the comparison mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Compare the boiling points of alkanes, alkenes and alkynes of the same carbon number with reasons.** — For equal carbon numbers (reliably from C₃ upward) the order is **alkyne > alkene > alkane**. Boiling requires overcoming only **van der Waals (London dispersion) forces**, whose strength grows with **molecular surface area** and **polarisability**. The π-electron clouds of double and triple bonds are **more polarisable** than σ frameworks, so unsaturated molecules attract their neighbours more strongly: at the same carbon count the alkyne, with its two dense π clouds, boils highest and the σ-only alkane lowest. Two modifiers: within any family b.p. **rises with chain length** (C₁–C₄ gases → C₅–C₁₇ liquids → C₁₈+ solids), and **branching lowers** b.p. by shrinking the contact surface — **n-butane (−0.5 °C) vs isobutane (−11.7 °C)**. Note the small-member anomaly: **ethene (−104 °C) boils below ethane (−89 °C)**; the general ladder is trustworthy only from C₃ up.",
+          "**NEB-style (2m): Why are hydrocarbons insoluble in water but soluble in organic solvents?** — Hydrocarbons are **non-polar**: their only intermolecular glue is weak dispersion force. **Water** is polar and extensively hydrogen-bonded; dissolving a hydrocarbon would force water molecules to break H-bonds to make room, with **no compensating attraction** offered by the non-polar guest — the process costs energy, so hydrocarbons are **insoluble** (they float, being less dense than water). **Organic solvents** such as benzene, ether or CCl₄ are themselves non-polar: solute–solvent dispersion interactions simply replace solute–solute ones, so mixing is energetically neutral or favourable — **\"like dissolves like\"**. This is why hexane mixes with benzene but forms a separate layer over water."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Which has the highest boiling point: butane, but-1-ene or but-1-yne?",
     "saq": "5-mark SAQ: One table settles the three families. **Formulas** CₙH₂ₙ₊₂ / CₙH₂ₙ / CₙH₂ₙ₋₂; **states** gas (C₁–C₄), liquid (C₅–C₁₇), solid (C₁₈+). **Boiling/melting** climb with chain length as dispersion forces accumulate; at equal carbon (C₃+) the polarisable π clouds lift the order to **alkyne > alkene > alkane**, while **branching drops** it (n-butane −0.5 °C vs isobutane −11.7 °C; C₂ shows the famous anomaly). All three are **less dense than water**, **water-insoluble** (non-polar vs hydrogen-bonded water) and **organic-solvent-soluble** — like dissolves like. In flame, the carbon-rich alkynes smoke and glow; in reactivity, despite two π bonds, alkynes add more slowly than alkenes because the vinyl cation intermediate is unstable. Physical behaviour is contact accounting — surface, polarisability, polarity — and nothing else. Use - Alkane CₙH₂ₙ₊₂ · alkene CₙH₂ₙ · alkyne CₙH₂ₙ₋₂\n- B.p. (same n, C₃+): alkyne > alkene > alkane\n- n-butane −0.5 °C > isobutane −11.7 °C (branching)\n- All densities < 1 g/cm³; water-insoluble. Write five distinct 1-mark elements.",
@@ -258,6 +601,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/hydrocarbons/08-comparative-studies-of-physical-properties-of-alkane-alkene-and-alkyne.json"
     ]

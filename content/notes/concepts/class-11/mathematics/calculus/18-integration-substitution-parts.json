@@ -278,6 +278,390 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Integration: substitution and by parts — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Integration: substitution and by parts  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Integration: substitution and by parts",
+        "1. Topic Introduction — The Companion Doorway to Substitution and By Parts",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Substitution Is a Change of Variables, Not a Trick",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Integration: substitution and by parts — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Integration: substitution and by parts labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Substitution = chain rule reversed: u = inner function, du = g'dx, the Jacobian is the price. Spot u as the composite's inner with its derivative visible (up to constant). Definite version: change the limits, never substitute back. By parts = product rule reversed: integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential). Cyclic parts solve as equations. Parts trades one integral for an easier one.",
+        "∫f(g(x))g′(x)dx = ∫f(u)du, u = g(x)",
+        "∫u dv = uv − ∫v du"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Integration: substitution and by parts\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The two methods are the chain rule and the product rule read backwards - nothing new, only reversed.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The two methods are the chain rule and the product rule read backwards - nothing new, only reversed."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Substitution = chain rule reversed: u = inner function, du = g'dx, the Jacobian is the price. Spot u as the composite's inner with its derivative visible (up to constant). Definite version: change the limits, never substitute back. By parts = product rule reversed: integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential). Cyclic parts solve as equations. Parts trades one integral for an easier one. · The two methods are the chain rule and the product rule read backwards - nothing new, only reversed."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "∫f(g(x))g′(x)dx = ∫f(u)du, u = g(x) · ∫u dv = uv − ∫v du"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Substitution and By Parts → 2. Theorem Mirror → 3. Deep Conceptual — Substitution Is a Change of Variables, Not a Trick → 4. Deep Conceptual — By Parts Trades One Integral for Another"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The cyclic close - I = integral e^x sin x dx returns after two parts passes; solve for I algebraically - some integrals close through their own reflection. · Evaluate ∫(3x + 2)⁴dx. · Evaluate ∫x·e^{3x}dx."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In definite substitution, write the new limits explicitly - the u-integral must be self-contained. · Try substitution before parts - the cheaper method wins."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: The two methods are the chain rule and the product rule read backwards - nothing new, only reversed.",
+      "Study 1. Topic Introduction — The Companion Doorway to Substitution and By Parts",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Substitution Is a Change of Variables, Not a Trick",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Substitution and By Parts",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Substitution Is a Change of Variables, Not a Trick",
+        "4. Deep Conceptual — By Parts Trades One Integral for Another"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "∫…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Le…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "T…"
+      ]
+    },
+    "summary": "The two workhorse methods are the chain rule and the product rule read backwards: substitution re-describes a composite in variables where the anti-derivative shows, with the Jacobian as the price; by parts trades an integral for uv plus an easier one, with LIATE choosing the factor that simplifies under differentiation. Cyclic pairs close through their own reflection and are solved as equations. Triage first — substitution when the inner derivative is visible, parts when it is not — and verify every answer by differentiating it back."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Evaluate ∫(3x + 2)⁴dx.** — **Substitution:** u = 3x + 2 ⟹ du = 3dx ⟹ dx = du/3. **Transform:** ∫u⁴·(du/3) = (1/3)·u⁵/5 = u⁵/15. **Back-substitute:** **(3x + 2)⁵/15 + C**. **Verification:** d/dx[(3x+2)⁵/15] = 5(3x+2)⁴·3/15 = (3x+2)⁴ ✓ — the chain rule's 3 cancelled the Jacobian's 3, as it must. **Deep point:** the linear substitution is the pattern's simplest face — the inner derivative (3) appears as the Jacobian and is repaid exactly by the chain rule on verification; every substitution is this transaction.",
+      "**NEB-style (6m): Evaluate ∫x·e^{3x}dx.** — **Method triage:** the product x·e^{3x} has no visible inner derivative of a composite (e^{3x}'s inner 3 is constant) ⟹ **parts**. **LIATE:** u = x (algebraic), dv = e^{3x}dx ⟹ v = e^{3x}/3, du = dx. **Parts:** ∫x e^{3x}dx = x·e^{3x}/3 − ∫(e^{3x}/3)dx = **x·e^{3x}/3 − e^{3x}/9 + C** = e^{3x}(3x − 1)/9 + C. **Verification:** d/dx[e^{3x}(3x−1)/9] = e^{3x}·3(3x−1)/9 + e^{3x}·3/9 = e^{3x}[(3x−1) + 1]/3 = x e^{3x} ✓. **Deep point:** LIATE's choice made the new integral (∫e^{3x}dx/3) trivially easy — the bargain logic: differentiate the factor that simplifies, integrate the one that does not.",
+      "**NEB-style (6m): Evaluate ∫ln x dx for x > 0.** — **The surprise:** ln x has no standard entry — but parts with **u = ln x** (LIATE: log first), dv = dx ⟹ v = x, du = dx/x. **Parts:** ∫ln x dx = x·ln x − ∫x·(dx/x) = x ln x − ∫dx = **x ln x − x + C**. **Verification:** d/dx[x ln x − x] = ln x + 1 − 1 = ln x ✓. **Deep point:** the trick is seeing 1·dx as dv — every \"no table entry\" integral of a single factor is a parts problem with dv = dx; the log's simplification under differentiation (to 1/x) is what makes the bargain profitable.",
+      "**NEB-style (6m): Evaluate ∫eˣ·sin x dx using cyclic parts, and verify.** — **Parts pass 1:** u = sin x, dv = eˣdx ⟹ I = eˣ sin x − ∫eˣ cos x dx. **Parts pass 2 (on the new integral):** u = cos x, dv = eˣdx ⟹ ∫eˣcos x dx = eˣcos x + ∫eˣ sin x dx = eˣcos x + I. **Substitute back:** I = eˣsin x − eˣcos x − I ⟹ **2I = eˣ(sin x − cos x)** ⟹ **I = eˣ(sin x − cos x)/2 + C**. **Verification:** d/dx[eˣ(sin−cos)/2] = eˣ(sin−cos)/2 + eˣ(cos+sin)/2 = eˣ sin x ✓. **Deep point:** the second pass returned the original integral with a sign — the self-reference became a linear equation solved for I; the ±1/2 factor that emerges is the signature of every cyclic pair (eˣ with sin or cos), and forgetting it is the classic incomplete answer.",
+      "***The cyclic close*** - I = integral e^x sin x dx returns after two parts passes; solve for I algebraically - some integrals close through their own reflection."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Integration: substitution and by parts\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Integration: substitution and by parts — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Substitution = chain rule reversed: u = inner function, du = g'dx, the Jacobian is the price. Spot u as the composite's inner with its derivative visible (up to constant). Definite version: change the limits, never subst…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "∫f(g(x))g′(x)dx = ∫f(u)du, u = g(x)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "∫u dv = uv − ∫v du",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The two methods are the chain rule and the product rule read backwards - nothing new, only reversed.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Applying substitution without using the new limits in a definite integral, or changing limits without substituting the integrand."
+        ],
+        [
+          "Common error",
+          "Choosing $u$ as the exponential or trigonometric factor in by parts, which makes the integral harder rather than easier."
+        ],
+        [
+          "Leaving a $+C$ on a definite integral",
+          "the bounds absorb it."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "∫f(g(x))g′(x)dx = ∫f(u)du, u = g(x)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "∫u dv = uv − ∫v du",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Try substitution before parts - the cheaper method wins.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "$\\int_0^1 2x e^{x^2}dx$ equals:",
+          "B",
+          "Substituting $u=x^2$ sends the limits to $0$ and $1$, giving $\\int_0^1 e^u du=e-1$."
+        ],
+        [
+          "Q2",
+          "$\\int xe^x dx$ simplifies to:",
+          "B",
+          "By parts with $u=x$, $dv=e^xdx$ gives $xe^x-\\int e^x dx=xe^x-e^x=e^x(x-1)$, to which $+C$ is then added."
+        ],
+        [
+          "Q3",
+          "A definite integral $:",
+          "B",
+          "The constant of integration cancels between the two boundary values, so the result is a definite number."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Integration: substitution and by parts — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Integration: substitution and by parts  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Integration: substitution and by parts",
+        "1. Topic Introduction — The Companion Doorway to Substitution and By Parts",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Substitution Is a Change of Variables, Not a Trick",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Integration: substitution and by parts — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Integration: substitution and by parts labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Substitution = chain rule reversed: u = inner function, du = g'dx, the Jacobian is the price. Spot u as the composite's inner with its derivative visible (up to constant). Definite version: change the limits, never substitute back. By parts = product rule reversed: integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential). Cyclic parts solve as equations. Parts trades one integral for an easier one.",
+        "∫f(g(x))g′(x)dx = ∫f(u)du, u = g(x)",
+        "∫u dv = uv − ∫v du"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Integration: substitution and by parts",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The two workhorse methods are the chain rule and the product rule read backwards: substitution re-describes a composite in variables where the anti-derivative shows, with the Jacobian as the price; by parts trades an integral for uv plus an easier one, with LIATE choosing the factor that simplifies under differentiation. Cyclic pairs close through their own reflection and are solved as equations. Triage first — substitution when the inner derivative is visible, parts when it is not — and verify every answer by differentiating it back.",
+          "The two methods are the chain rule and the product rule read backwards - nothing new, only reversed.",
+          "Substitution = chain rule reversed: u = inner function, du = g'dx, the Jacobian is the price. Spot u as the composite's inner with its derivative visible (up to constant). Definite version: change the limits, never substitute back. By parts = product rule reversed: integral u dv = uv - integral v du; LIATE picks u (Log, Inverse trig, Algebraic, Trig, Exponential). Cyclic parts solve as equations. Parts trades one integral for an easier one."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Substitution and By Parts",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Substitution Is a Change of Variables, Not a Trick",
+          "4. Deep Conceptual — By Parts Trades One Integral for Another",
+          "A product whose inner derivative is visible is a substitution problem, not a parts problem."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "∫f(g(x))g′(x)dx = ∫f(u)du, u = g(x)",
+          "∫u dv = uv − ∫v du"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The cyclic close*** - I = integral e^x sin x dx returns after two parts passes; solve for I algebraically - some integrals close through their own reflection."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Applying substitution without using the new limits in a definite integral, or changing limits without substituting the integrand.",
+          "Choosing $u$ as the exponential or trigonometric factor in by parts, which makes the integral harder rather than easier.",
+          "Leaving a $+C$ on a definite integral — the bounds absorb it."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Try substitution before parts - the cheaper method wins.",
+          "In definite substitution, write the new limits explicitly - the u-integral must be self-contained."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): Evaluate ∫(3x + 2)⁴dx.** — **Substitution:** u = 3x + 2 ⟹ du = 3dx ⟹ dx = du/3. **Transform:** ∫u⁴·(du/3) = (1/3)·u⁵/5 = u⁵/15. **Back-substitute:** **(3x + 2)⁵/15 + C**. **Verification:** d/dx[(3x+2)⁵/15] = 5(3x+2)⁴·3/15 = (3x+2)⁴ ✓ — the chain rule's 3 cancelled the Jacobian's 3, as it must. **Deep point:** the linear substitution is the pattern's simplest face — the inner derivative (3) appears as the Jacobian and is repaid exactly by the chain rule on verification; every substitution is this transaction.",
+          "**NEB-style (6m): Evaluate ∫x·e^{3x}dx.** — **Method triage:** the product x·e^{3x} has no visible inner derivative of a composite (e^{3x}'s inner 3 is constant) ⟹ **parts**. **LIATE:** u = x (algebraic), dv = e^{3x}dx ⟹ v = e^{3x}/3, du = dx. **Parts:** ∫x e^{3x}dx = x·e^{3x}/3 − ∫(e^{3x}/3)dx = **x·e^{3x}/3 − e^{3x}/9 + C** = e^{3x}(3x − 1)/9 + C. **Verification:** d/dx[e^{3x}(3x−1)/9] = e^{3x}·3(3x−1)/9 + e^{3x}·3/9 = e^{3x}[(3x−1) + 1]/3 = x e^{3x} ✓. **Deep point:** LIATE's choice made the new integral (∫e^{3x}dx/3) trivially easy — the bargain logic: differentiate the factor that simplifies, integrate the one that does not."
+        ]
+      }
+    ]
+  }
 }

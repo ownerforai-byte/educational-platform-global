@@ -202,5 +202,457 @@
   "numericals": [
     "Problem: Find the radius of an A = 125 nucleus (R₀ = 1.2 fm).",
     "Problem: A mass defect of 0.2 u — find the binding energy in MeV (1 u = 931.5 MeV)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Discovery of Nucleus — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Discovery of Nucleus Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear Physics",
+        "Discovery of Nucleus",
+        "Nuclear physics",
+        "Diagram: Nucleus discovery - figure 1",
+        "Diagram: Nucleus discovery - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Discovery of Nucleus — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Discovery of Nucleus labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Convert units before substituting: nuclear radii in fermi (1 fm = 10⁻¹⁵ m) and masses in u (1 u = 1.66 × 10⁻²⁷ kg) — atomic-scale units are the native currency here.",
+        "Quote the unit with the result: 'N = 146 neutrons' and 'R = 7.4 fm for A = 238' — the fermi and the count are the units of this topic; metres would be absurd.",
+        "Nucleus bookkeeping: N = A − Z neutrons and nuclear charge +Ze — ²³⁸₉₂U: N = 146, charge +92e; the two numbers label every nuclide on the chart.",
+        "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "nuclear-physics",
+    "syllabusIndex": 108,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Nuclear density; mass number; atomic number",
+      "Atomic mass; isotopes",
+      "Einstein's mass-energy relation"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Nuclear Physics",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 108,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Nuclear Physics), \"Discovery of Nucleus\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Nuclear density; mass number; atomic number; Atomic mass; isotopes. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Rutherford's nuclear discovery — alpha particles through gold foil: most passed straight, ~1 in 8,000 bounced back; the atom is mostly empty space with a tiny dense positive core. Example: the large-angle rebounds were 'as if you fired a shell at tissue paper and it came back' — the scattering that created the nuclear model.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Nuclear Physics."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Rutherford's nuclear discovery — alpha particles through gold foil: most passed straight, ~1 in 8,000 bounced back; the atom is mostly empty space with a tiny dense positive core. Example: the large-angle rebounds were 'as if you fired a shell at tissue paper and it came back' — the scattering that created the nuclear model."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Convert units before substituting: nuclear radii in fermi (1 fm = 10⁻¹⁵ m) and masses in u (1 u = 1.66 × 10⁻²⁷ kg) — atomic-scale units are the native currency here. · Quote the unit with the result: 'N = 146 neutrons' and 'R = 7.4 fm for A = 238' — the fermi and the count are the units of this topic; metres would be absurd. · Rutherford's nuclear discovery — alpha particles through gold foil: most passed straight, ~1 in 8,000 bounced back; the atom is mostly empty space with a tiny dense positive core. Example: the large-angle rebounds were 'as if you fired a shell at tissue paper and it came back' — the scattering that created the nuclear model. · Nuclear size and density — nucleus radius R = R₀A^(1/3) (R₀ = 1.2 fm), density constant ~2 × 10¹⁷ kg/m³. Example: nuclear density is ~10¹³× water's — a teaspoon of nuclear matter would mass a billion tonnes; the a^(1/3) law says density is independent of nucleus size."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Nucleus bookkeeping: N = A − Z neutrons and nuclear charge +Ze — ²³⁸₉₂U: N = 146, charge +92e; the two numbers label every nuclide on the chart. · Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle. · Rutherford Scattering Experiment: Alpha particles were fired at a thin gold foil. Most passed through with little deflection, but a few scattered at large angles (>90°). This disproved the Thomson plum-pudding model and established the nuclear model: a tiny, dense, positively charged nucleus containing most of the atom's mass. · Nuclear Size vs Atom Size: The nucleus is ~10⁻¹⁵ m (1-10 fm) while the atom is ~10⁻¹⁰ m (1 Å). The nucleus occupies ~10⁻¹⁵ of the atomic volume but contains >99.9% of the mass. The rest is empty space where electrons orbit."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Nuclear physics → Diagram: Nucleus discovery - figure 1 → Diagram: Nucleus discovery - figure 2 → Diagram: Nucleus discovery - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Rutherford Scattering Experiment: Alpha particles were fired at a thin gold foil. Most passed through with little deflection, but a few scattered at large angles (>90°). This disproved the Thomson plum-pudding model and established the nuclear model: a tiny, dense, positively charged nucleus containing most of the atom's mass. · Nuclear Size vs Atom Size: The nucleus is ~10⁻¹⁵ m (1-10 fm) while the atom is ~10⁻¹⁰ m (1 Å). The nucleus occupies ~10⁻¹⁵ of the atomic volume but contains >99.9% of the mass. The rest is empty space where electrons orbit. · Nuclear Density: Nearly constant for all nuclei: ρ = mass/volume ≈ A·1.67×10⁻²⁷ kg / (4/3 π (1.2×10⁻¹⁵ A¹ᐟ³)³) ≈ 2.3×10¹⁷ kg/m³. This constancy supports the liquid-drop model and the idea that nucleons are closely packed."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Neutron count worked: for ²³⁵₉₂U, N = 235 − 92 = 143 — the isotope that fissions with slow neutrons; its ²³⁸ sibling with N = 146 does not, and the difference runs the nuclear industry. · The nuclear radius scale is roughly 10⁵ times smaller than atomic radius. · Rutherford's foil experiment showed that the atom is mostly empty. Nearly every alpha particle went straight on, and a small number were turned through large angles. That is possible only if the positive charge and most of the mass sit in a nucleus far smaller than the atom."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Give two observations and corresponding inferences from Rutherford scattering. · Find neutron number for ²³⁸₉₂U: N = A − Z = 238 − 92 = 146 — and note the trend: heavy nuclei need N > Z (~1.5×) for stability, the neutron excess that makes fission fragments radioactive. · Why did a small fraction of alpha particles scatter through large angles?"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Nuclear Physics",
+      "Read the core definition: Rutherford's nuclear discovery — alpha particles through gold foil: most passed straight, ~1 in 8,000 bounced back; the atom is mostly empty…",
+      "Study Nuclear physics",
+      "Study Diagram: Nucleus discovery - figure 1",
+      "Study Diagram: Nucleus discovery - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "R…",
+        "Nu…"
+      ],
+      "mechanism": [
+        "Nuclear physics",
+        "Diagram: Nucleus discovery - figure 1",
+        "Diagram: Nucleus discovery - figure 2",
+        "Diagram: Nucleus discovery - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "H…",
+        "**…",
+        "**N…",
+        "**Nu…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "T…",
+        "Ru…",
+        "The…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "A…",
+        "A p…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "Wh…",
+        "An…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "Wh…",
+        "N =…"
+      ]
+    },
+    "summary": "Rutherford scattering revealed a compact, positively charged nucleus and mostly empty atomic volume. Nuclear notation records proton, neutron and nucleon counts."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Give two observations and corresponding inferences from Rutherford scattering.",
+      "Find neutron number for ²³⁸₉₂U.",
+      "Why did a small fraction of alpha particles scatter through large angles?",
+      "Neutron count worked: for ²³⁵₉₂U, N = 235 − 92 = 143 — the isotope that fissions with slow neutrons; its ²³⁸ sibling with N = 146 does not, and the difference runs the nuclear industry.",
+      "The nuclear radius scale is roughly 10⁵ times smaller than atomic radius."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Discovery of Nucleus\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Discovery of Nucleus — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Convert units before substituting: nuclear radii in fermi (1 fm = 10⁻¹⁵ m) and masses in u (1 u = 1.66 × 10⁻²⁷ kg) — atomic-scale units are the native currency here.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Quote the unit with the result: 'N = 146 neutrons' and 'R = 7.4 fm for A = 238' — the fermi and the count are the units of this topic; metres would be absurd.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Nucleus bookkeeping: N = A − Z neutrons and nuclear charge +Ze — ²³⁸₉₂U: N = 146, charge +92e; the two numbers label every nuclide on the chart.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Rutherford's nuclear discovery — alpha particles through gold foil: most passed straight, ~1 in 8,000 bounced back; the atom is mostly empty space with a tiny dense positive core. Example: the large-angle rebounds were '…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Nuclear size and density — nucleus radius R = R₀A^(1/3) (R₀ = 1.2 fm), density constant ~2 × 10¹⁷ kg/m³. Example: nuclear density is ~10¹³× water's — a teaspoon of nuclear matter would mass a billion tonnes; the a^(1/3)…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Do not claim the experiment established a modern planetary electron orbit."
+        ],
+        [
+          "Common error",
+          "Closest-approach estimates assume Coulomb interaction and head-on motion."
+        ],
+        [
+          "Common error",
+          "A symbol is not a number until the unit is named."
+        ],
+        [
+          "Common error",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Nucleus bookkeeping: N = A − Z neutrons and nuclear charge +Ze — ²³⁸₉₂U: N = 146, charge +92e; the two numbers label every nuclide on the chart.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle.",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Rutherford Scattering Experiment: Alpha particles were fired at a thin gold foil. Most passed through with little deflection, but a few scattered at large angles (>90°). This disproved the Thomson plum-pudding model and…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Nuclear Size vs Atom Size: The nucleus is ~10⁻¹⁵ m (1-10 fm) while the atom is ~10⁻¹⁰ m (1 Å). The nucleus occupies ~10⁻¹⁵ of the atomic volume but contains >99.9% of the mass. The rest is empty space where electrons orb…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Nuclear Density: Nearly constant for all nuclei: ρ = mass/volume ≈ A·1.67×10⁻²⁷ kg / (4/3 π (1.2×10⁻¹⁵ A¹ᐟ³)³) ≈ 2.3×10¹⁷ kg/m³. This constancy supports the liquid-drop model and the idea that nucleons are closely packed…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "N = A − Z and charge +Ze: for any nuclide ʸₓX, subtract to get neutrons and read Z for the charge — two subtractions that answer half the nuclear-structure questions.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Most alpha particles in the foil experiment",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Large-angle deflections imply",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "The nuclear volume is smaller than the atomic volume by about",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The experiment used",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Discovery of Nucleus — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Discovery of Nucleus Nuclear Physics diagram",
+      "schematic": true,
+      "nodes": [
+        "Nuclear Physics",
+        "Discovery of Nucleus",
+        "Nuclear physics",
+        "Diagram: Nucleus discovery - figure 1",
+        "Diagram: Nucleus discovery - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Discovery of Nucleus — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Discovery of Nucleus labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Convert units before substituting: nuclear radii in fermi (1 fm = 10⁻¹⁵ m) and masses in u (1 u = 1.66 × 10⁻²⁷ kg) — atomic-scale units are the native currency here.",
+        "Quote the unit with the result: 'N = 146 neutrons' and 'R = 7.4 fm for A = 238' — the fermi and the count are the units of this topic; metres would be absurd.",
+        "Nucleus bookkeeping: N = A − Z neutrons and nuclear charge +Ze — ²³⁸₉₂U: N = 146, charge +92e; the two numbers label every nuclide on the chart.",
+        "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Discovery of Nucleus",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Rutherford scattering revealed a compact, positively charged nucleus and mostly empty atomic volume. Nuclear notation records proton, neutron and nucleon counts.",
+          "Rutherford's nuclear discovery — alpha particles through gold foil: most passed straight, ~1 in 8,000 bounced back; the atom is mostly empty space with a tiny dense positive core. Example: the large-angle rebounds were 'as if you fired a shell at tissue paper and it came back' — the scattering that created the nuclear model.",
+          "Nuclear size and density — nucleus radius R = R₀A^(1/3) (R₀ = 1.2 fm), density constant ~2 × 10¹⁷ kg/m³. Example: nuclear density is ~10¹³× water's — a teaspoon of nuclear matter would mass a billion tonnes; the a^(1/3) law says density is independent of nucleus size.",
+          "Composition — Z protons and N = A − Z neutrons: nuclear charge +Ze, mass number A the nucleon count. Example: carbon-12 has Z = 6, N = 6; uranium-238 has Z = 92, N = 146 — the neutron count grows faster than the proton count, the stability story in numbers.",
+          "Convert units before substituting: nuclear radii in fermi (1 fm = 10⁻¹⁵ m) and masses in u (1 u = 1.66 × 10⁻²⁷ kg) — atomic-scale units are the native currency here.",
+          "Quote the unit with the result: 'N = 146 neutrons' and 'R = 7.4 fm for A = 238' — the fermi and the count are the units of this topic; metres would be absurd."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Nuclear physics",
+          "Diagram: Nucleus discovery - figure 1",
+          "Diagram: Nucleus discovery - figure 2",
+          "Diagram: Nucleus discovery - figure 3",
+          "Most particles passing through implies mostly empty atomic volume.",
+          "Rare large deflections imply concentrated positive charge."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Nucleus bookkeeping: N = A − Z neutrons and nuclear charge +Ze — ²³⁸₉₂U: N = 146, charge +92e; the two numbers label every nuclide on the chart.",
+          "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle.",
+          "**Rutherford Scattering Experiment:** Alpha particles were fired at a thin gold foil. Most passed through with little deflection, but a few scattered at large angles (>90°). This disproved the Thomson plum-pudding model and established the nuclear model: a tiny, dense, positively charged nucleus containing most of the atom's mass.",
+          "**Nuclear Size vs Atom Size:** The nucleus is ~10⁻¹⁵ m (1-10 fm) while the atom is ~10⁻¹⁰ m (1 Å). The nucleus occupies ~10⁻¹⁵ of the atomic volume but contains >99.9% of the mass. The rest is empty space where electrons orbit.",
+          "**Nuclear Density:** Nearly constant for all nuclei: ρ = mass/volume ≈ A·1.67×10⁻²⁷ kg / (4/3 π (1.2×10⁻¹⁵ A¹ᐟ³)³) ≈ 2.3×10¹⁷ kg/m³. This constancy supports the liquid-drop model and the idea that nucleons are closely packed."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Neutron count worked: for ²³⁵₉₂U, N = 235 − 92 = 143 — the isotope that fissions with slow neutrons; its ²³⁸ sibling with N = 146 does not, and the difference runs the nuclear industry.",
+          "The nuclear radius scale is roughly 10⁵ times smaller than atomic radius.",
+          "Rutherford's foil experiment showed that the atom is mostly empty. Nearly every alpha particle went straight on, and a small number were turned through large angles. That is possible only if the positive charge and most of the mass sit in a nucleus far smaller than the atom.",
+          "The working relations are Most alpha particles go almost straight through the foil and A few bounce back from a tiny positive nucleus. Name each symbol, convert the data into SI units, and only then substitute."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Do not claim the experiment established a modern planetary electron orbit.",
+          "Closest-approach estimates assume Coulomb interaction and head-on motion.",
+          "A symbol is not a number until the unit is named.",
+          "A proportional relation is not an equality until the constant is included."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "N = A − Z and charge +Ze: for any nuclide ʸₓX, subtract to get neutrons and read Z for the charge — two subtractions that answer half the nuclear-structure questions.",
+          "Head-on closest approach: rmin=(1/4πε₀)(2Ze²/Eα) for an alpha particle.",
+          "Give two observations and corresponding inferences from Rutherford scattering.",
+          "Find neutron number for ²³⁸₉₂U: N = A − Z = 238 − 92 = 146 — and note the trend: heavy nuclei need N > Z (~1.5×) for stability, the neutron excess that makes fission fragments radioactive."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Give two observations and corresponding inferences from Rutherford scattering.",
+          "Find neutron number for ²³⁸₉₂U."
+        ]
+      }
+    ]
+  }
 }

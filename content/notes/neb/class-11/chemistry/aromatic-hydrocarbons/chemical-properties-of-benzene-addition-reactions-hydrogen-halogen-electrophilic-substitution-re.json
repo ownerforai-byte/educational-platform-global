@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "aromatic-hydrocarbons",
@@ -241,6 +241,350 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Aromatic Hydrocarbons), \"Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation)\" is a derivation & proof topic. It builds on: Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; Physical properties of benzene. It prepares the learner for: Combustion of benzene (free combustion only) and uses. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Orientation is sigma-complex bookkeeping - the director's verdict is read in which resonance forms carry the positive charge.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only and Physical properties of benzene before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Orientation is sigma-complex bookkeeping - the director's verdict is read in which resonance forms carry the positive charge."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Addition (forcing): H2/Ni 475 K -> cyclohexane; 3Cl2/UV -> BHC C6H6Cl6; O3 -> triozonide -> 3 glyoxal. Substitution (ready): nitration (NO2+ from HNO3+2H2SO4), sulphonation (SO3), halogenation (X2/FeX3), Friedel-Crafts alkylation (R-Cl/AlCl3) and acylation (RCOCl/AlCl3). Mechanism: E+ attack -> sigma-complex (arenium) -> deprotonation restores aromaticity; slow step is the attack. Directors: donors activate and direct o/p; withdrawers deactivate and direct meta; halogens = deactivating o/p (inductive pull, resonance donation). FC limitations: polyalkylation, rearrangement, deactivated rings refuse. · Orientation is sigma-complex bookkeeping - the director's verdict is read in which resonance forms carry the positive charge."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- C₆H₆ + HNO₃ --(H₂SO₄, 50–60 °C)--> C₆H₅NO₂ + H₂O\n- C₆H₆ + Cl₂ --(FeCl₃)--> C₆H₅Cl + HCl\n- C₆H₆ + RCl --(AlCl₃)--> C₆H₅R + HCl; C₆H₆ + RCOCl --(AlCl₃)--> C₆H₅COR + HCl\n- C₆H₅CH₃ --(KMnO₄/H⁺)--> C₆H₅COOH"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Benzene's Chemistry: Two Doors, One Preference → 2. Theorem Mirror → 3. Deep Conceptual — The Substitution Mechanism as One Story → Deep dive — electrophilic aromatic substitution in three moves"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: chemical properties of benzene: addition reactions, hydrogen, halogen, electrophilic substitution reactions: orientation of benzene derivatives (within Aromatic Hydrocarbons). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The halogen paradox - deactivating inductively, o/p-directing by resonance: the one substituent that proves reactivity and regiochemistry are independent axes. · Write the equations for nitration, sulphonation, chlorination and both Friedel–Crafts reactions. · Draw the mechanism of nitration including NO₂⁺ generation and the σ-complex."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Always pair the equation with its catalyst/condition: H2SO4 for nitration, FeCl3 for chlorination, AlCl3 for Friedel-Crafts, UV for addition. · Mechanism marks: name the sigma-complex, draw its resonance forms, show H+ leaving - three pictures, full credit."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Physical properties of benzene",
+      "Read the core definition: Orientation is sigma-complex bookkeeping - the director's verdict is read in which resonance forms carry the positive charge.",
+      "Study 1. Topic Introduction — Benzene's Chemistry: Two Doors, One Preference",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Substitution Mechanism as One Story",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Benzene's Chemistry: Two Doors, One Preference",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Substitution Mechanism as One Story",
+        "Deep dive — electrophilic aromatic substitution in three moves"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Dr…",
+        "Pre…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "M…"
+      ]
+    },
+    "summary": "Benzene's chemistry is one mechanism worn by many electrophiles: NO₂⁺ (nitration), SO₃ (sulphonation), X⁺/FeX₃ (halogenation), R⁺/AlCl₃ and RCO⁺/AlCl₃ (Friedel–Crafts) — attack forms the σ-complex, deprotonation restores the sextet, and the regained resonance energy drives step three. Addition survives only under forcing conditions (Ni, UV) because it must repay 150 kJ/mol. Orientation is σ-complex bookkeeping: donors direct o/p, withdrawers direct meta, halogens split the axes — and the Friedel–Crafts limitations (polyalkylation, rearrangement, deactivated rings) are the director logic read in reverse."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Aromatic Hydrocarbons",
+    "nebPriorityScore": 61,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 82,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "aromatic-hydrocarbons",
+    "syllabusIndex": 82,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Resonance and isomerism in benzene",
+      "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only",
+      "Physical properties of benzene"
+    ],
+    "leadsTo": [
+      "Combustion of benzene (free combustion only) and uses"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2022 (3m): Give the reaction of benzene with (a) a mixture of concentrated nitric and sulphuric acids, (b) fuming sulphuric acid.** — **(a) Nitration:** C₆H₆ + HNO₃ --(conc H₂SO₄, 50–60 °C)--> **C₆H₅NO₂ (nitrobenzene)** + H₂O. The sulphuric acid generates the electrophile: HNO₃ + 2H₂SO₄ ⇌ NO₂⁺ + H₃O⁺ + 2HSO₄⁻. **(b) Sulphonation:** C₆H₆ + fuming H₂SO₄ (H₂SO₄ + SO₃) ⇌ **C₆H₅SO₃H (benzene sulphonic acid)** + H₂O; the electrophile is SO₃ (or protonated SO₃), attacking through its sulphur. **Both are electrophilic substitutions** — the ring's hydrogen is replaced, the aromatic sextet restored. **Deep point:** the two reactions share one mechanism but different electrophile-generation chemistry — nitration's acid pair manufactures NO₂⁺ in a measurable equilibrium (the ion is directly observed in spectra), while sulphonation's electrophile comes premade in the fuming acid; quoting the electrophile is the mark-earning step in both.",
+      "**NEB 2024 (4m): Describe the mechanism of nitration of benzene.** — **Step 1 — electrophile generation:** HNO₃ + 2H₂SO₄ ⇌ NO₂⁺ + H₃O⁺ + 2HSO₄⁻ — the sulphuric acid protonates nitric acid (H₂NO₃⁺), which loses water to give the nitronium ion NO₂⁺ (linear, O=N=O). **Step 2 — electrophilic attack (slow, rate-determining):** the π electrons of benzene attack N of NO₂⁺, forming the **σ-complex (arenium ion)** — a cyclohexadienyl cation in which the attacked carbon bears both the NO₂ group and the H, sp³-hybridised; the positive charge is delocalised over the ortho and para positions (three resonance forms). **Step 3 — deprotonation (fast):** HSO₄⁻ removes the proton from the sp³ carbon; the C–H bond electrons restore the aromatic π sextet ⟹ nitrobenzene + H₂SO₄ (catalyst regenerated). **Energy profile:** step 2's barrier is the highest — the ring pays temporary aromaticity; step 3 is downhill because aromaticity returns. **Deep point:** the mechanism is the aromaticity story in miniature — lose the sextet in step 2 (slow, costly), regain it in step 3 (fast, repaid); the resonance energy is the thermodynamic motor of the whole substitution class.",
+      "**NEB 2020 (3m): Explain why benzene undergoes electrophilic substitution rather than electrophilic addition. Compare with the behaviour of a simple alkene.** — **Benzene:** addition (e.g. of Br₂, HBr) would convert the aromatic ring into a cyclohexadiene — destroying the delocalised π system and forfeiting its ~150 kJ/mol resonance energy; substitution keeps the sextet intact (only one C–H bond trades for C–E) ⟹ substitution is thermodynamically favoured and observed under mild conditions; addition needs forcing conditions (Ni/475 K for H₂; UV for Cl₂). **Alkene:** cyclohexene has *no* aromatic stabilisation to lose — its π bond is localised and electron-rich, so electrophilic addition (decolourising bromine water instantly, no catalyst) is fast and characteristic. **Contrast in one line:** the alkene spends its π bond; benzene invests its π system and only lends it. **Deep point:** the comparison isolates the variable — same six-carbon ring, one with a delocalised sextet and one without; the opposite chemistries (addition vs substitution) are the resonance energy made visible in reactivity.",
+      "**NEB 2024 (3m): What is Friedel-Crafts alkylation? Write one of its limitations.** — **Definition:** electrophilic substitution of benzene by an alkyl group using an alkyl halide and a Lewis acid catalyst: C₆H₆ + R–Cl --(anhyd AlCl₃)--> C₆H₅–R + HCl. **Electrophile generation:** AlCl₃ coordinates the chlorine (R–Cl···AlCl₃), polarising the C–Cl bond to the point of ionisation ⟹ R⁺ (or a tight R⁺···AlCl₄⁻ pair) attacks the ring; the mechanism follows the standard three acts, with HCl leaving and AlCl₃ regenerated. **Limitation (any one):** (1) **polyalkylation** — the alkyl product (e.g. toluene) is *more* reactive than benzene (the methyl group activates), so it alkylates again ⟹ mixtures; (2) **carbocation rearrangement** — primary halides give rearranged products (n-propyl chloride delivers isopropylbenzene via the more stable secondary cation); (3) **deactivated rings refuse the reaction** — nitrobenzene, benzoic acid and other strongly deactivated aromatics do not undergo Friedel–Crafts. **Deep point:** limitation (1) is the mirror of the director logic — the product's activating substituent invites over-reaction; acylation avoids it because the acyl group *deactivates*, which is why acylation is the cleaner synthetic door.",
+      "**NEB 2024 (3m): What are ortho-para directors and meta directors? Give two examples of each.** — **Ortho–para directors:** substituents that direct an incoming electrophile to the 2, 4 and 6 positions (ortho/para to themselves) — they donate electron density into the ring, stabilising the σ-complex forms in which the positive charge lies adjacent to them. **Examples:** −OH (phenol), −NH₂ (aniline); also −OCH₃, −CH₃, and the special case halogens (−Cl, −Br). **Meta directors:** substituents that direct to the 3 and 5 positions — they withdraw electron density, destabilising σ-complex charge adjacent to them, so attack occurs meta (charge kept away). **Examples:** −NO₂ (nitro), −SO₃H (sulphonic acid); also −CHO, −COOH, −CN. **The split case:** halogens withdraw inductively (deactivating) but donate by resonance (o/p-directing) — the two effects act on different questions. **Deep point:** the classification is really a statement about σ-complex resonance structures — draw the arenium ion for ortho attack and see whether the substituent can share or must endure the positive charge; the verdict follows from one drawing."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Addition (forcing): H2/Ni 475 K -> cyclohexane; 3Cl2/UV -> BHC C6H6Cl6; O3 -> triozonide -> 3 glyoxal. Substitution (ready): nitration (NO2+ from HNO3+2H2SO4), sulphonation (SO3), halogenation (X2/FeX3), Friedel-Crafts a…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- C₆H₆ + HNO₃ --(H₂SO₄, 50–60 °C)--> C₆H₅NO₂ + H₂O\n- C₆H₆ + Cl₂ --(FeCl₃)--> C₆H₅Cl + HCl\n- C₆H₆ + RCl --(AlCl₃)--> C₆H₅R + HCl; C₆H₆ + RCOCl --(AlCl₃)--> C₆H₅COR + HCl\n- C₆H₅CH₃ --(KMnO₄/H⁺)--> C₆H₅COOH",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Orientation is sigma-complex bookkeeping - the director's verdict is read in which resonance forms carry the positive charge.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Benzene adds bromine instantly like an alkene. ✅ Addition destroys the aromatic π system; benzene needs FeBr₃ catalyst and substitutes instead."
+        ],
+        [
+          "Common error",
+          "❌ The nitration electrophile is NO₂⁻. ✅ It is the nitronium cation NO₂⁺ generated by conc. H₂SO₄ protonating HNO₃."
+        ],
+        [
+          "❌ Hydrogenation of benzene gives cyclohexene. ✅ Three H₂ add under Ni/200 °C to give cyclohexane",
+          "partial addition is not isolable under the conditions."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- C₆H₆ + HNO₃ --(H₂SO₄, 50–60 °C)--> C₆H₅NO₂ + H₂O\n- C₆H₆ + Cl₂ --(FeCl₃)--> C₆H₅Cl + HCl\n- C₆H₆ + RCl --(AlCl₃)--> C₆H₅R + HCl; C₆H₆ + RCOCl --(AlCl₃)--> C₆H₅COR + HCl\n- C₆H₅CH₃ --(KMnO₄/H⁺)--> C₆H₅COOH",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Mechanism marks: name the sigma-complex, draw its resonance forms, show H+ leaving - three pictures, full credit.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The electrophile in benzene nitration is:",
+          "B",
+          "Nitronium ion."
+        ],
+        [
+          "Q2",
+          "Friedel–Crafts uses ___ as catalyst.",
+          "B",
+          "Lewis acid."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation) Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Physical properties of benzene",
+        "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation)",
+        "1. Topic Introduction — Benzene's Chemistry: Two Doors, One Preference",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Substitution Mechanism as One Story",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Addition (forcing): H2/Ni 475 K -> cyclohexane; 3Cl2/UV -> BHC C6H6Cl6; O3 -> triozonide -> 3 glyoxal. Substitution (ready): nitration (NO2+ from HNO3+2H2SO4), sulphonation (SO3), halogenation (X2/FeX3), Friedel-Crafts alkylation (R-Cl/AlCl3) and acylation (RCOCl/AlCl3). Mechanism: E+ attack -> sigma-complex (arenium) -> deprotonation restores aromaticity; slow step is the attack. Directors: donors activate and direct o/p; withdrawers deactivate and direct meta; halogens = deactivating o/p (inductive pull, resonance donation). FC limitations: polyalkylation, rearrangement, deactivated rings refuse.",
+        "- C₆H₆ + HNO₃ --(H₂SO₄, 50–60 °C)--> C₆H₅NO₂ + H₂O\n- C₆H₆ + Cl₂ --(FeCl₃)--> C₆H₅Cl + HCl\n- C₆H₆ + RCl --(AlCl₃)--> C₆H₅R + HCl; C₆H₆ + RCOCl --(AlCl₃)--> C₆H₅COR + HCl\n- C₆H₅CH₃ --(KMnO₄/H⁺)--> C₆H₅COOH"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation)",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Benzene's chemistry is one mechanism worn by many electrophiles: NO₂⁺ (nitration), SO₃ (sulphonation), X⁺/FeX₃ (halogenation), R⁺/AlCl₃ and RCO⁺/AlCl₃ (Friedel–Crafts) — attack forms the σ-complex, deprotonation restores the sextet, and the regained resonance energy drives step three. Addition survives only under forcing conditions (Ni, UV) because it must repay 150 kJ/mol. Orientation is σ-complex bookkeeping: donors direct o/p, withdrawers direct meta, halogens split the axes — and the Friedel–Crafts limitations (polyalkylation, rearrangement, deactivated rings) are the director logic read in reverse.",
+          "Orientation is sigma-complex bookkeeping - the director's verdict is read in which resonance forms carry the positive charge.",
+          "Addition (forcing): H2/Ni 475 K -> cyclohexane; 3Cl2/UV -> BHC C6H6Cl6; O3 -> triozonide -> 3 glyoxal. Substitution (ready): nitration (NO2+ from HNO3+2H2SO4), sulphonation (SO3), halogenation (X2/FeX3), Friedel-Crafts alkylation (R-Cl/AlCl3) and acylation (RCOCl/AlCl3). Mechanism: E+ attack -> sigma-complex (arenium) -> deprotonation restores aromaticity; slow step is the attack. Directors: donors activate and direct o/p; withdrawers deactivate and direct meta; halogens = deactivating o/p (inductive pull, resonance donation). FC limitations: polyalkylation, rearrangement, deactivated rings refuse."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Benzene's Chemistry: Two Doors, One Preference",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Substitution Mechanism as One Story",
+          "Deep dive — electrophilic aromatic substitution in three moves",
+          "Step 3 of every substitution is driven by the regained resonance energy - aromaticity is the reaction's engine."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- C₆H₆ + HNO₃ --(H₂SO₄, 50–60 °C)--> C₆H₅NO₂ + H₂O\n- C₆H₆ + Cl₂ --(FeCl₃)--> C₆H₅Cl + HCl\n- C₆H₆ + RCl --(AlCl₃)--> C₆H₅R + HCl; C₆H₆ + RCOCl --(AlCl₃)--> C₆H₅COR + HCl\n- C₆H₅CH₃ --(KMnO₄/H⁺)--> C₆H₅COOH"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The halogen paradox*** - deactivating inductively, o/p-directing by resonance: the one substituent that proves reactivity and regiochemistry are independent axes."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Benzene adds bromine instantly like an alkene. ✅ Addition destroys the aromatic π system; benzene needs FeBr₃ catalyst and substitutes instead.",
+          "❌ The nitration electrophile is NO₂⁻. ✅ It is the nitronium cation NO₂⁺ generated by conc. H₂SO₄ protonating HNO₃.",
+          "❌ Hydrogenation of benzene gives cyclohexene. ✅ Three H₂ add under Ni/200 °C to give cyclohexane — partial addition is not isolable under the conditions."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Mechanism marks: name the sigma-complex, draw its resonance forms, show H+ leaving - three pictures, full credit.",
+          "Always pair the equation with its catalyst/condition: H2SO4 for nitration, FeCl3 for chlorination, AlCl3 for Friedel-Crafts, UV for addition."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2022 (3m): Give the reaction of benzene with (a) a mixture of concentrated nitric and sulphuric acids, (b) fuming sulphuric acid.** — **(a) Nitration:** C₆H₆ + HNO₃ --(conc H₂SO₄, 50–60 °C)--> **C₆H₅NO₂ (nitrobenzene)** + H₂O. The sulphuric acid generates the electrophile: HNO₃ + 2H₂SO₄ ⇌ NO₂⁺ + H₃O⁺ + 2HSO₄⁻. **(b) Sulphonation:** C₆H₆ + fuming H₂SO₄ (H₂SO₄ + SO₃) ⇌ **C₆H₅SO₃H (benzene sulphonic acid)** + H₂O; the electrophile is SO₃ (or protonated SO₃), attacking through its sulphur. **Both are electrophilic substitutions** — the ring's hydrogen is replaced, the aromatic sextet restored. **Deep point:** the two reactions share one mechanism but different electrophile-generation chemistry — nitration's acid pair manufactures NO₂⁺ in a measurable equilibrium (the ion is directly observed in spectra), while sulphonation's electrophile comes premade in the fuming acid; quoting the electrophile is the mark-earning step in both.",
+          "**NEB 2024 (4m): Describe the mechanism of nitration of benzene.** — **Step 1 — electrophile generation:** HNO₃ + 2H₂SO₄ ⇌ NO₂⁺ + H₃O⁺ + 2HSO₄⁻ — the sulphuric acid protonates nitric acid (H₂NO₃⁺), which loses water to give the nitronium ion NO₂⁺ (linear, O=N=O). **Step 2 — electrophilic attack (slow, rate-determining):** the π electrons of benzene attack N of NO₂⁺, forming the **σ-complex (arenium ion)** — a cyclohexadienyl cation in which the attacked carbon bears both the NO₂ group and the H, sp³-hybridised; the positive charge is delocalised over the ortho and para positions (three resonance forms). **Step 3 — deprotonation (fast):** HSO₄⁻ removes the proton from the sp³ carbon; the C–H bond electrons restore the aromatic π sextet ⟹ nitrobenzene + H₂SO₄ (catalyst regenerated). **Energy profile:** step 2's barrier is the highest — the ring pays temporary aromaticity; step 3 is downhill because aromaticity returns. **Deep point:** the mechanism is the aromaticity story in miniature — lose the sextet in step 2 (slow, costly), regain it in step 3 (fast, repaid); the resonance energy is the thermodynamic motor of the whole substitution class."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The electrophile in benzene nitration is:",
     "saq": "5-mark SAQ: Benzene's chemistry is one mechanism worn by many electrophiles: NO₂⁺ (nitration), SO₃ (sulphonation), X⁺/FeX₃ (halogenation), R⁺/AlCl₃ and RCO⁺/AlCl₃ (Friedel–Crafts) — attack forms the σ-complex, deprotonation restores the sextet, and the regained resonance energy drives step three. Addition survives only under forcing conditions (Ni, UV) because it must repay 150 kJ/mol. Orientation is σ-complex bookkeeping: donors direct o/p, withdrawers direct meta, halogens split the axes — and the Friedel–Crafts limitations (polyalkylation, rearrangement, deactivated rings) are the director logic read in reverse. Use - C₆H₆ + HNO₃ --(H₂SO₄, 50–60 °C)--> C₆H₅NO₂ + H₂O\n- C₆H₆ + Cl₂ --(FeCl₃)--> C₆H₅Cl + HCl\n- C₆H₆ + RCl --(AlCl₃)--> C₆H₅R + HCl; C₆H₆ + RCOCl --(AlCl₃)--> C₆H₅COR + HCl\n- C₆H₅CH₃ --(KMnO₄/H⁺)--> C₆H₅COOH. Write five distinct 1-mark elements.",
@@ -258,6 +602,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/aromatic-hydrocarbons/07-chemical-properties-of-benzene-addition-reactions-hydrogen-halogen-electrophilic-substitution-re.json"
     ]

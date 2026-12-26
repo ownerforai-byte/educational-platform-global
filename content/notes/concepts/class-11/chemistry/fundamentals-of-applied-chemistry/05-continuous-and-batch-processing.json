@@ -186,5 +186,382 @@
   ],
   "numericals": [
     "Problem: A batch reactor completes 4 cycles/day at 500 kg each; a continuous line runs 24 h at 120 kg/h — compare daily outputs."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Continuous and batch processing — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuous and batch processing Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Running a chemical plant; designing a chemical plant",
+        "Continuous and batch processing",
+        "1. Topic Introduction — Batch versus Continuous Processing",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Steady State Changes the Whole Control Problem",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuous and batch processing — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuous and batch processing labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Batch: charge -> process -> discharge -> clean -> repeat; recipe-controlled; flexible, labour-heavy, low capital; pharma/food/dyes/specialty. Continuous: unbroken feed and product at steady state; instrument-loop-controlled; capital-heavy, labour-light, consistent, scale-economical; petrochemicals/ammonia/acids. Steady state: composition is position-dependent, time-independent - control is holding points fixed, not following a recipe. Semi-batch (slow reagent addition) tames exotherms and improves selectivity. The choice is the fixed/variable cost structure wearing a flowsheet.",
+        "- Batch: output per year = lot size × lots per year (limited by cleaning/changeover time)\n- Continuous: output per year = rate × 8760 h × availability factor"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamentals-of-applied-chemistry",
+    "syllabusIndex": 121,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Stages in producing a new product",
+      "Economics of production; cash flow in the production cycle",
+      "Running a chemical plant; designing a chemical plant"
+    ],
+    "leadsTo": [
+      "Environmental impact of the chemical industry"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamentals of Applied Chemistry",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 121,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamentals of Applied Chemistry), \"Continuous and batch processing\" is a process & mechanism topic. It builds on: Economics of production; cash flow in the production cycle; Running a chemical plant; designing a chemical plant. It prepares the learner for: Environmental impact of the chemical industry. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Batch control is a recipe; continuous control is an equilibrium - the knowledge lives in documents vs instruments.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Economics of production; cash flow in the production cycle and Running a chemical plant; designing a chemical plant before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Batch control is a recipe; continuous control is an equilibrium - the knowledge lives in documents vs instruments."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Batch: charge -> process -> discharge -> clean -> repeat; recipe-controlled; flexible, labour-heavy, low capital; pharma/food/dyes/specialty. Continuous: unbroken feed and product at steady state; instrument-loop-controlled; capital-heavy, labour-light, consistent, scale-economical; petrochemicals/ammonia/acids. Steady state: composition is position-dependent, time-independent - control is holding points fixed, not following a recipe. Semi-batch (slow reagent addition) tames exotherms and improves selectivity. The choice is the fixed/variable cost structure wearing a flowsheet. · Batch control is a recipe; continuous control is an equilibrium - the knowledge lives in documents vs instruments."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Batch: output per year = lot size × lots per year (limited by cleaning/changeover time)\n- Continuous: output per year = rate × 8760 h × availability factor"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Batch versus Continuous Processing → 2. Theorem Mirror → 3. Deep Conceptual — Steady State Changes the Whole Control Problem → 4. Deep Conceptual — The Choice Is the Economics Wearing a Flowsheet"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: continuous, batch processing (within Fundamentals of Applied Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The same reaction, two architectures - esterification at kilo scale in a flavour house (batch) and at tonne scale in biodiesel (continuous) - chemistry identical, economics decides. · Compare batch and continuous processing in a five-row table. · Assign batch or continuous processing to pharmaceuticals and ammonia, with reasons."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Draw the comparison as a table (capital, labour, flexibility, consistency, scale) - the table is the complete answer. · Assign industry first, then justify with volume + flexibility - the assignment earns the framing mark."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Running a chemical plant; designing a chemical plant",
+      "Read the core definition: Batch control is a recipe; continuous control is an equilibrium - the knowledge lives in documents vs instruments.",
+      "Study 1. Topic Introduction — Batch versus Continuous Processing",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Steady State Changes the Whole Control Problem",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "B…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Batch versus Continuous Processing",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Steady State Changes the Whole Control Problem",
+        "4. Deep Conceptual — The Choice Is the Economics Wearing a Flowsheet"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "As…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "Batch and continuous are the two architectures of chemical production: a recipe followed in time versus an equilibrium held in space. Batch wins flexibility, low capital, and validation-friendly lots (pharma, food, dyes); continuous wins scale economics, consistency and low labour (ammonia, acids, petrochemicals) — because high fixed costs demand unbroken tonnage. Steady state is what makes continuous control instrument-dense, and semi-batch feeding is the hybrid that tames exotherms by turning heat generation into a valve setting. The chemistry is the same in both; the economics chooses."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Distinguish batch and continuous processing, and state the type of industry each suits with two examples each.** — **Batch:** the vessel is charged with reactants, processed for a set time under a written recipe, discharged, cleaned, and reused for the next lot; composition changes with time during each batch. **Suits:** small volumes, multiple products sharing equipment, strict quality documentation — **pharmaceuticals** (antibiotics, ointments), **food and dyes**; also specialty chemicals. **Continuous:** raw material flows in and product flows out without interruption; the plant holds a steady state in which every point has constant composition and temperature. **Suits:** single products at enormous volume where capital must be amortised over unbroken tonnage — **ammonia synthesis** (Haber), **sulphuric acid** (Contact); also petrochemicals, cement. **Deep point:** the two modes differ in what is constant — batch holds the *vessel* constant and varies composition with time; continuous holds *composition* constant and varies position; the rest of the comparison (labour, capital, flexibility) follows from that single difference.",
+      "**NEB-style (6m): Why does a continuous plant need hundreds of instruments while a batch plant relies largely on its written recipe? Relate your answer to the nature of steady state.** — **Batch:** the control variable is **time** — the recipe prescribes the path (charge, heat to 80 °C, hold 2 h, cool, discharge); each batch replays the same path, and the operator's records are the recipe and the log. **Continuous:** the control variables are the **set-points at every position** — flows, temperatures, pressures, compositions must each be held constant while material streams through; a steady state is a *condition at every point simultaneously*, and it cannot be prescribed in advance — it must be *measured and corrected continuously*. **Consequence:** hundreds of sensors and feedback loops (measurement → controller → valve) hold the plant at its design point; a drift is a fault to be diagnosed, not a phase to be waited out. **Deep point:** the two philosophies store their knowledge differently — batch knowledge lives in documents and human practice; continuous knowledge lives in the instrument network — which is also why continuous plants automate first and batch plants digitalise last.",
+      "**NEB-style (5m): A pharmaceutical company manufactures five different products in the same building, each in lots of 200 kg with strict cleaning validation between lots. Which processing mode suits it, and why would continuous processing fail here?** — **Mode: batch.** **Reasons:** (1) **flexibility** — one vessel train serves five products, reconfigured by recipe and cleaning, which continuous dedicated lines cannot do economically at this volume; (2) **validation and traceability** — each lot is a discrete, documented entity with a clean-out record, exactly the regulatory structure pharma requires; continuous manufacture would blur lot identity and complicate batch-release testing; (3) **volume** — 200 kg lots cannot amortise a continuous line's capital. **Why continuous fails:** a continuous plant is dedicated to one product at high rate — five products would need five lines; changeover between products in a continuous train is slow, wasteful, and hard to validate. **Deep point:** the assignment argument runs from the *demand profile* (multi-product, small lots, regulation) to the architecture — the reverse of the ammonia case, where single-product enormity dictates continuous; both directions are the same fixed/variable cost logic.",
+      "**NEB-style (6m): An exothermic nitration is unsafe when all reagents are charged at once. Explain how semi-batch operation solves the problem, and state one additional benefit.** — **Semi-batch operation:** charge the less reactive component (e.g. the substrate in acid) fully, then **feed the dangerous reagent (nitrating mixture) gradually** at a rate the cooling system can absorb. **Why it works:** the heat generation rate is now set by the *feed rate* — a valve the operator controls — rather than by the entire charge reacting at once; the inventory of unreacted hazardous reagent in the vessel is kept minimal, so even a cooling failure releases only the small resident amount (inherent safety by inventory minimisation). **Additional benefit:** concentration control improves **selectivity** — keeping one reagent dilute suppresses side reactions (over-nitration, oxidation), raising yield of the desired mono-product. **Deep point:** semi-batch is the standard engineered answer to the L³/L² heat problem from the scale-up lesson — it converts a thermodynamic risk into a flow-control decision, which is why exothermic industrial reactions are rarely run as true batch charges.",
+      "***The same reaction, two architectures*** - esterification at kilo scale in a flavour house (batch) and at tonne scale in biodiesel (continuous) - chemistry identical, economics decides."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Continuous and batch processing\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Continuous and batch processing — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Batch: charge -> process -> discharge -> clean -> repeat; recipe-controlled; flexible, labour-heavy, low capital; pharma/food/dyes/specialty. Continuous: unbroken feed and product at steady state; instrument-loop-control…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Batch: output per year = lot size × lots per year (limited by cleaning/changeover time)\n- Continuous: output per year = rate × 8760 h × availability factor",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Batch control is a recipe; continuous control is an equilibrium - the knowledge lives in documents vs instruments.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Continuous processing is always better. ✅ Continuous wins for huge single products (ammonia, cement); batch wins for flexible, small-volume, high-value products (pharmaceuticals, dyes)."
+        ],
+        [
+          "❌ Batch plants have no quality control. ✅ Every batch is sampled and released against specification",
+          "often more strictly than continuous lines."
+        ],
+        [
+          "Common error",
+          "❌ Batch means manual labour only. ✅ Modern batch plants are fully instrumented with recipe-controlled automation; 'batch' describes the production mode, not the manpower."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Batch: output per year = lot size × lots per year (limited by cleaning/changeover time)\n- Continuous: output per year = rate × 8760 h × availability factor",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Assign industry first, then justify with volume + flexibility - the assignment earns the framing mark.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Bulk chemicals like H₂SO₄ are produced by:",
+          "B",
+          "Steady demand and scale."
+        ],
+        [
+          "Q2",
+          "A batch process advantage is:",
+          "B",
+          "Changeover possible."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Continuous and batch processing — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Continuous and batch processing Fundamentals of Applied Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Running a chemical plant; designing a chemical plant",
+        "Continuous and batch processing",
+        "1. Topic Introduction — Batch versus Continuous Processing",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Steady State Changes the Whole Control Problem",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Continuous and batch processing — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Continuous and batch processing labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Batch: charge -> process -> discharge -> clean -> repeat; recipe-controlled; flexible, labour-heavy, low capital; pharma/food/dyes/specialty. Continuous: unbroken feed and product at steady state; instrument-loop-controlled; capital-heavy, labour-light, consistent, scale-economical; petrochemicals/ammonia/acids. Steady state: composition is position-dependent, time-independent - control is holding points fixed, not following a recipe. Semi-batch (slow reagent addition) tames exotherms and improves selectivity. The choice is the fixed/variable cost structure wearing a flowsheet.",
+        "- Batch: output per year = lot size × lots per year (limited by cleaning/changeover time)\n- Continuous: output per year = rate × 8760 h × availability factor"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Continuous and batch processing",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Batch and continuous are the two architectures of chemical production: a recipe followed in time versus an equilibrium held in space. Batch wins flexibility, low capital, and validation-friendly lots (pharma, food, dyes); continuous wins scale economics, consistency and low labour (ammonia, acids, petrochemicals) — because high fixed costs demand unbroken tonnage. Steady state is what makes continuous control instrument-dense, and semi-batch feeding is the hybrid that tames exotherms by turning heat generation into a valve setting. The chemistry is the same in both; the economics chooses.",
+          "Batch control is a recipe; continuous control is an equilibrium - the knowledge lives in documents vs instruments.",
+          "Batch: charge -> process -> discharge -> clean -> repeat; recipe-controlled; flexible, labour-heavy, low capital; pharma/food/dyes/specialty. Continuous: unbroken feed and product at steady state; instrument-loop-controlled; capital-heavy, labour-light, consistent, scale-economical; petrochemicals/ammonia/acids. Steady state: composition is position-dependent, time-independent - control is holding points fixed, not following a recipe. Semi-batch (slow reagent addition) tames exotherms and improves selectivity. The choice is the fixed/variable cost structure wearing a flowsheet."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Batch versus Continuous Processing",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Steady State Changes the Whole Control Problem",
+          "4. Deep Conceptual — The Choice Is the Economics Wearing a Flowsheet",
+          "Process choice is an economic variable - the volume and the customer, not the reaction, pick the architecture."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Batch: output per year = lot size × lots per year (limited by cleaning/changeover time)\n- Continuous: output per year = rate × 8760 h × availability factor"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The same reaction, two architectures*** - esterification at kilo scale in a flavour house (batch) and at tonne scale in biodiesel (continuous) - chemistry identical, economics decides."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Continuous processing is always better. ✅ Continuous wins for huge single products (ammonia, cement); batch wins for flexible, small-volume, high-value products (pharmaceuticals, dyes).",
+          "❌ Batch plants have no quality control. ✅ Every batch is sampled and released against specification — often more strictly than continuous lines.",
+          "❌ Batch means manual labour only. ✅ Modern batch plants are fully instrumented with recipe-controlled automation; 'batch' describes the production mode, not the manpower."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Assign industry first, then justify with volume + flexibility - the assignment earns the framing mark.",
+          "Draw the comparison as a table (capital, labour, flexibility, consistency, scale) - the table is the complete answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (6m): Distinguish batch and continuous processing, and state the type of industry each suits with two examples each.** — **Batch:** the vessel is charged with reactants, processed for a set time under a written recipe, discharged, cleaned, and reused for the next lot; composition changes with time during each batch. **Suits:** small volumes, multiple products sharing equipment, strict quality documentation — **pharmaceuticals** (antibiotics, ointments), **food and dyes**; also specialty chemicals. **Continuous:** raw material flows in and product flows out without interruption; the plant holds a steady state in which every point has constant composition and temperature. **Suits:** single products at enormous volume where capital must be amortised over unbroken tonnage — **ammonia synthesis** (Haber), **sulphuric acid** (Contact); also petrochemicals, cement. **Deep point:** the two modes differ in what is constant — batch holds the *vessel* constant and varies composition with time; continuous holds *composition* constant and varies position; the rest of the comparison (labour, capital, flexibility) follows from that single difference.",
+          "**NEB-style (6m): Why does a continuous plant need hundreds of instruments while a batch plant relies largely on its written recipe? Relate your answer to the nature of steady state.** — **Batch:** the control variable is **time** — the recipe prescribes the path (charge, heat to 80 °C, hold 2 h, cool, discharge); each batch replays the same path, and the operator's records are the recipe and the log. **Continuous:** the control variables are the **set-points at every position** — flows, temperatures, pressures, compositions must each be held constant while material streams through; a steady state is a *condition at every point simultaneously*, and it cannot be prescribed in advance — it must be *measured and corrected continuously*. **Consequence:** hundreds of sensors and feedback loops (measurement → controller → valve) hold the plant at its design point; a drift is a fault to be diagnosed, not a phase to be waited out. **Deep point:** the two philosophies store their knowledge differently — batch knowledge lives in documents and human practice; continuous knowledge lives in the instrument network — which is also why continuous plants automate first and batch plants digitalise last."
+        ]
+      }
+    ]
+  }
 }

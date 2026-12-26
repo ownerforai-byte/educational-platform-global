@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "dynamics",
@@ -631,6 +631,625 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Application of Newton's Laws\" is a law & principle topic. It builds on: Linear momentum, impulse; Conservation of linear momentum. It prepares the learner for: Moment, torque and equilibrium; Solid friction: laws of solid friction and their verifications. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Newton's second law (ΣF = ma) is the master equation connecting forces to motion in mechanics.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear momentum, impulse and Conservation of linear momentum before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Newton's second law (ΣF = ma) is the master equation connecting forces to motion in mechanics."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve. · The normal force adapts to the situation — it is NOT always mg. · Tension in an accelerating string differs from the weight of the attached mass. · Action-reaction pairs act on different bodies — never cancel in a single FBD."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y · Elevator apparent weight: N = m(g ± a) where + is upward acceleration, − is downward · Atwood's machine: a = (m₁ − m₂)g/(m₁ + m₂); T = 2m₁m₂g/(m₁ + m₂) · Smooth inclined plane: a = g sin θ down the slope; N = mg cos θ"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Newton's laws and momentum → Diagrams → Diagram: Free-body diagram (Wikimedia Commons) → Diagram: Newton laws application - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Elevator: A 70 kg person stands on a scale in an elevator accelerating upward at 2 m/s². Scale reading = m(g + a) = 70(9.8 + 2) = 826 N (apparent mass ≈ 84.3 kg). · Atwood: m₁ = 6 kg, m₂ = 4 kg. a = (6−4)×9.8/(6+4) = 1.96 m/s²; T = 2×6×4×9.8/10 = 47.04 N. · Incline: A 10 kg block on a 37° smooth slope — a = g sin 37° = 9.8 × 0.6 = 5.88 m/s² down the slope."
+      },
+      {
+        "stage": "Exam link",
+        "content": "The FBD carries marks — draw it clearly, label all forces, and show the coordinate axes. · Elevator and Atwood problems appear almost every year — master both. · Inclined plane problems (smooth and rough) are standard — know the mg sin θ and mg cos θ decomposition."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Conservation of linear momentum",
+      "Read the core definition: Newton's second law (ΣF = ma) is the master equation connecting forces to motion in mechanics.",
+      "Study Newton's laws and momentum",
+      "Study Diagrams",
+      "Study Diagram: Free-body diagram (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "N…",
+        "Th…"
+      ],
+      "mechanism": [
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "Diagram: Newton laws application - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "E…",
+        "At…",
+        "Smo…",
+        "Roug…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "In…",
+        "Con…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "T…",
+        "A…",
+        "A 4…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "In…",
+        "Con…"
+      ]
+    },
+    "summary": "Newton's second law (ΣF = ma) applied through free-body diagrams solves every mechanics problem: elevators (apparent weight), Atwood's machine, connected bodies, inclined planes (smooth and rough), and objects in fluids. The key is correct isolation of the body and accurate force identification."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 25,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 25,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear momentum, impulse",
+      "Conservation of linear momentum"
+    ],
+    "leadsTo": [
+      "Moment, torque and equilibrium",
+      "Solid friction: laws of solid friction and their verifications"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "A 60 kg woman stands on a scale in a lift moving upward at 3 m/s². What does the scale read? What if the lift cable breaks?",
+      "Two masses 5 kg and 3 kg hang over a frictionless pulley. Find the acceleration and tension.",
+      "A block slides down a smooth 45° incline. Find the time to travel 4 m from rest.",
+      "A 40 N force pushes two blocks (3 kg and 7 kg) on a smooth horizontal surface. Find the contact force between them.",
+      "A 2 kg block rests on a 30° rough slope (μ = 0.4). Does it slide? If so, find the acceleration."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Application of Newton's Laws\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Application of Newton's Laws — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The normal force adapts to the situation — it is NOT always mg.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Tension in an accelerating string differs from the weight of the attached mass.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Action-reaction pairs act on different bodies — never cancel in a single FBD.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Elevator apparent weight: N = m(g ± a) where + is upward acceleration, − is downward",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'The normal force is always mg.' ✅ N = mg only on a horizontal surface with no vertical acceleration. On a slope N = mg cos θ; in an accelerating elevator N = m(g ± a)."
+        ],
+        [
+          "❌ 'Friction always opposes motion.' ✅ Friction opposes RELATIVE motion (or its tendency). Static friction can act in the direction of motion",
+          "e.g., the static friction on your feet pushes you forward when walking."
+        ],
+        [
+          "❌ 'The tension in a string equals the weight of the hanging mass.' ✅ Only if the system is in equilibrium. In an accelerating Atwood's machine, T ≠ mg",
+          "use ΣF = ma on each mass to find T."
+        ],
+        [
+          "Common error",
+          "❌ 'Action and reaction forces cancel each other.' ✅ They act on DIFFERENT bodies, so they never cancel in a single FBD. Include only forces acting ON the body you are analyzing."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Elevator apparent weight: N = m(g ± a) where + is upward acceleration, − is downward",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Atwood's machine: a = (m₁ − m₂)g/(m₁ + m₂); T = 2m₁m₂g/(m₁ + m₂)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Elevator shortcut: apparent weight = m(g ± a) — just add or subtract ma from the real weight.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Atwood shortcut: a = (m₁ − m₂)g/(m₁ + m₂) — the net driving force is the weight difference; total inertia is the total mass.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Incline shortcut: a = g sin θ (smooth) — the acceleration depends only on g and θ, not on mass.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A block of mass 5 kg rests on a smooth inclined plane at 30°. Its acceleration down the plane is: (g = 10 m/s²)",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "A 60 kg person stands on a scale in an elevator moving downward at constant speed. The scale reads:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Two masses 4 kg and 6 kg are connected by a string over a frictionless pulley. The acceleration is: (g = 10 m/s²)",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "A 10 N force acts on a 2 kg body at rest on a smooth horizontal surface. After 3 s, the velocity is:",
+          "C",
+          ""
+        ],
+        [
+          "Q5",
+          "A body slides down a rough inclined plane at constant speed. Which statement is true?",
+          "B",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Quote the unit with the result: 'a = 3 m/s² up the incline' — the direction statement is part of a vector answer, the unit is part of any answer.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "The first law is not a special case you may skip. It tells you which frames the second law may use."
+        ],
+        [
+          "Common error",
+          "Action and reaction never cancel each other, because they are drawn on two different bodies."
+        ],
+        [
+          "Common error",
+          "A constant velocity does not need a forward force once friction is zero."
+        ],
+        [
+          "Common error",
+          "Mass stays the same when you go to the Moon. Weight does not."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "a = F_net/m: acceleration is inversely proportional to mass for a fixed net force — double the load and the same engine gives half the acceleration.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Newton's Laws of Motion (Foundations of Dynamics).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "F_net, not one force, equals ma: sum the free-body diagram first — 10 N forward minus 4 N friction is what accelerates, and forgetting the 4 N doubles the answer's error.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Third-law pairs act on two different bodies: they never appear together in one free-body diagram and can never cancel each other on a single object — the commonest conceptual trap in the chapter.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "When the mass is constant, the second law is",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "A third-law pair acts on",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "On a smooth horizontal table the vertical acceleration is",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "Inertia is measured by",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    },
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    },
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Application of Newton's Laws — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Application of Newton's Laws Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Conservation of linear momentum",
+        "Application of Newton's Laws",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Application of Newton's Laws — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Application of Newton's Laws labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve.",
+        "The normal force adapts to the situation — it is NOT always mg.",
+        "Tension in an accelerating string differs from the weight of the attached mass.",
+        "Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y",
+        "Elevator apparent weight: N = m(g ± a) where + is upward acceleration, − is downward"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Laws of Motion (Foundations of Dynamics) Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Conservation of linear momentum",
+        "Newton's Laws of Motion (Foundations of Dynamics)",
+        "Newton's laws and momentum",
+        "Diagrams",
+        "Diagram: Free-body diagram (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Laws of Motion (Foundations of Dynamics) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Laws of Motion (Foundations of Dynamics) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+        "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram.",
+        "Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied.",
+        "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation.",
+        "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Application of Newton's Laws",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Newton's second law (ΣF = ma) applied through free-body diagrams solves every mechanics problem: elevators (apparent weight), Atwood's machine, connected bodies, inclined planes (smooth and rough), and objects in fluids. The key is correct isolation of the body and accurate force identification.",
+          "Newton's second law (ΣF = ma) is the master equation connecting forces to motion in mechanics.",
+          "The free-body diagram (FBD) is the essential first step — it identifies all forces acting on a single body.",
+          "Apparent weight changes with acceleration: N = m(g ± a) — the basis of weightlessness.",
+          "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve.",
+          "The normal force adapts to the situation — it is NOT always mg."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Newton's laws and momentum",
+          "Diagrams",
+          "Diagram: Free-body diagram (Wikimedia Commons)",
+          "Diagram: Newton laws application - figure 3",
+          "Newton's second law: the net force on a body equals the rate of change of its momentum (ΣF = dp/dt); for constant mass, ΣF = ma.",
+          "Every force has an identifiable agent — if you cannot name the agent, the force does not exist (no 'force of motion')."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y",
+          "Elevator apparent weight: N = m(g ± a) where + is upward acceleration, − is downward",
+          "Atwood's machine: a = (m₁ − m₂)g/(m₁ + m₂); T = 2m₁m₂g/(m₁ + m₂)",
+          "Smooth inclined plane: a = g sin θ down the slope; N = mg cos θ",
+          "Rough inclined plane: a = g(sin θ − μ cos θ); slides when tan θ > μ"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Elevator: A 70 kg person stands on a scale in an elevator accelerating upward at 2 m/s². Scale reading = m(g + a) = 70(9.8 + 2) = 826 N (apparent mass ≈ 84.3 kg).",
+          "Atwood: m₁ = 6 kg, m₂ = 4 kg. a = (6−4)×9.8/(6+4) = 1.96 m/s²; T = 2×6×4×9.8/10 = 47.04 N.",
+          "Incline: A 10 kg block on a 37° smooth slope — a = g sin 37° = 9.8 × 0.6 = 5.88 m/s² down the slope.",
+          "Connected: F = 30 N pushes m₁ = 2 kg, m₂ = 3 kg, m₂ = 5 kg. a = 30/10 = 3 m/s²; contact force between m₁ and m₂ = (3+5)×3 = 24 N."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'The normal force is always mg.' ✅ N = mg only on a horizontal surface with no vertical acceleration. On a slope N = mg cos θ; in an accelerating elevator N = m(g ± a).",
+          "❌ 'Friction always opposes motion.' ✅ Friction opposes RELATIVE motion (or its tendency). Static friction can act in the direction of motion — e.g., the static friction on your feet pushes you forward when walking.",
+          "❌ 'The tension in a string equals the weight of the hanging mass.' ✅ Only if the system is in equilibrium. In an accelerating Atwood's machine, T ≠ mg — use ΣF = ma on each mass to find T.",
+          "❌ 'Action and reaction forces cancel each other.' ✅ They act on DIFFERENT bodies, so they never cancel in a single FBD. Include only forces acting ON the body you are analyzing."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Elevator shortcut: apparent weight = m(g ± a) — just add or subtract ma from the real weight.",
+          "Atwood shortcut: a = (m₁ − m₂)g/(m₁ + m₂) — the net driving force is the weight difference; total inertia is the total mass.",
+          "Incline shortcut: a = g sin θ (smooth) — the acceleration depends only on g and θ, not on mass.",
+          "The FBD carries marks — draw it clearly, label all forces, and show the coordinate axes.",
+          "Elevator and Atwood problems appear almost every year — master both."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A 60 kg woman stands on a scale in a lift moving upward at 3 m/s². What does the scale read? What if the lift cable breaks?",
+          "Two masses 5 kg and 3 kg hang over a frictionless pulley. Find the acceleration and tension."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: A block of mass 5 kg rests on a smooth inclined plane at 30°. Its acceleration down the plane is: (g = 10 m/s²)",
     "saq": "5-mark SAQ: Newton's second law (ΣF = ma) applied through free-body diagrams solves every mechanics problem: elevators (apparent weight), Atwood's machine, connected bodies, inclined planes (smooth and rough), and objects in fluids. The key is correct isolation of the body and accurate force identification. Use Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y. Write five distinct 1-mark elements.",
@@ -648,6 +1267,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/dynamics/03-newton-laws-application.json",
       "content/notes/concepts/class-11/physics/dynamics/01-newtons-laws-of-motion.json",

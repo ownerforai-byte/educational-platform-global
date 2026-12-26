@@ -191,5 +191,436 @@
   "keyPoints": [
     "Area and volume coefficients follow from α: β ≈ 2α (superficial), γ ≈ 3α (cubical) — steel's 1.2 × 10⁻⁵ becomes 2.4 × 10⁻⁵ per area and 3.6 × 10⁻⁵ per volume.",
     "Isotropic solids expand in proportion in all directions: the three coefficients hold only when expansion is equal along every axis — crystals with direction-dependent α break the rule."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical expansion, superficial expansion and their relation with linear expansion",
+        "Deep dive: one coefficient, three powers",
+        "Thermal expansion",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Area and volume coefficients follow from α: β ≈ 2α (superficial), γ ≈ 3α (cubical) — steel's 1.2 × 10⁻⁵ becomes 2.4 × 10⁻⁵ per area and 3.6 × 10⁻⁵ per volume.",
+        "Isotropic solids expand in proportion in all directions: the three coefficients hold only when expansion is equal along every axis — crystals with direction-dependent α break the rule.",
+        "Area: A = A₀(1 + 2αΔT); Volume: V = V₀(1 + 3αΔT)",
+        "Relations: β = 2α (superficial), γ = 3α (cubical) — same material"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 106,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Linear expansion and its measurement"
+    ],
+    "leadsTo": [
+      "Liquid expansion: absolute and apparent",
+      "Dulong and Petit method of determining expansivity of liquid"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 42,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 106,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Cubical expansion, superficial expansion and their relation with linear expansion\" is a quantitative concept topic. It builds on: Linear expansion and its measurement. It prepares the learner for: Liquid expansion: absolute and apparent; Dulong and Petit method of determining expansivity of liquid. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The factors 2α and 3α come from squaring/cubing (1 + αΔT) — the derivation is a binomial expansion to first order.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Linear expansion and its measurement before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The factors 2α and 3α come from squaring/cubing (1 + αΔT) — the derivation is a binomial expansion to first order."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Area and volume coefficients follow from α: β ≈ 2α (superficial), γ ≈ 3α (cubical) — steel's 1.2 × 10⁻⁵ becomes 2.4 × 10⁻⁵ per area and 3.6 × 10⁻⁵ per volume. · Isotropic solids expand in proportion in all directions: the three coefficients hold only when expansion is equal along every axis — crystals with direction-dependent α break the rule. · The factors 2α and 3α come from squaring/cubing (1 + αΔT) — the derivation is a binomial expansion to first order. · Liquids can only show APPARENT expansion (container expands too); the real γ needs the container's γ subtracted."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Area: A = A₀(1 + 2αΔT); Volume: V = V₀(1 + 3αΔT) · Relations: β = 2α (superficial), γ = 3α (cubical) — same material · Apparent expansion of liquid in container: γ_app = γ_liquid − γ_container"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: one coefficient, three powers → Thermal expansion → Diagrams → Diagram: Cubical and superficial expansion - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: steel α = 12×10⁻⁶: a 2 m² plate at ΔT = 50 K gains ΔA = 2 × 24×10⁻⁶ × 50 = 2.4×10⁻³ m². · Example: mercury in glass: γ_Hg = 180×10⁻⁶, γ_glass = 27×10⁻⁶ → apparent γ = 153×10⁻⁶ — what the thermometer actually measures. · A square copper plate has side 0.500 m at 20°C. Find the increase in area when heated to 100°C. $\\alpha_{Cu} = 17 \\times 10^{-6}$ K⁻¹. $\\beta = 2\\alpha = 34 \\times 10^{-6}$ K⁻¹. $\\Delta A = 0.250 \\times 34 \\times 10^{-6} \\times 80 = 6.8 \\times 10^{-4}$ m² = 6.8 cm²."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Cubical expansion, superficial expansion and their relation with linear expansion · Exam Tip 2: Practice previous year questions on Cubical expansion, superficial expansion and their relation with linear expansion · Exam Tip 4: Learn the derivations for Cubical expansion, superficial expansion and their relation with linear expansion thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Linear expansion and its measurement",
+      "Read the core definition: The factors 2α and 3α come from squaring/cubing (1 + αΔT) — the derivation is a binomial expansion to first order.",
+      "Study Deep dive: one coefficient, three powers",
+      "Study Thermal expansion",
+      "Study Diagrams",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Li…"
+      ],
+      "mechanism": [
+        "Deep dive: one coefficient, three powers",
+        "Thermal expansion",
+        "Diagrams",
+        "Diagram: Cubical and superficial expansion - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "R…",
+        "Ap…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "A g…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Cubical expansion, superficial expansion and their relation with linear expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define and explain Cubical expansion, superficial expansion and their relation with linear expansion with suitable example.",
+      "Q2. Solve problems related to Cubical expansion, superficial expansion and their relation with linear expansion.",
+      "Q3. Differentiate between various aspects of Cubical expansion, superficial expansion and their relation with linear expansion.",
+      "Q4. Derive the key formula related to Cubical expansion, superficial expansion and their relation with linear expansion.",
+      "Q5. What are the applications of Cubical expansion, superficial expansion and their relation with linear expansion?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Cubical expansion, superficial expansion and their relation with linear expansion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Area and volume coefficients follow from α: β ≈ 2α (superficial), γ ≈ 3α (cubical) — steel's 1.2 × 10⁻⁵ becomes 2.4 × 10⁻⁵ per area and 3.6 × 10⁻⁵ per volume.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Isotropic solids expand in proportion in all directions: the three coefficients hold only when expansion is equal along every axis — crystals with direction-dependent α break the rule.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Area: A = A₀(1 + 2αΔT); Volume: V = V₀(1 + 3αΔT)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Relations: β = 2α (superficial), γ = 3α (cubical) — same material",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Apparent expansion of liquid in container: γ_app = γ_liquid − γ_container",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The factors 2α and 3α come from squaring/cubing (1 + αΔT) — the derivation is a binomial expansion to first order.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ The relation $\\gamma = 3\\alpha$ holds for all materials including liquids. ✅ It holds only for ISOTROPIC SOLIDS. Liquids only have $\\gamma$",
+          "they have no $\\alpha$ or $\\beta$ because they have no fixed shape."
+        ],
+        [
+          "Common error",
+          "❌ A hole in a metal plate gets smaller when heated. ✅ The hole EXPANDS. The material around it moves outward equally in all directions, so the hole gets larger."
+        ],
+        [
+          "❌ $\\alpha$, $\\beta$, and $\\gamma$ have different units. ✅ All three have the same units",
+          "K⁻¹ or °C⁻¹. They differ only in numerical value for isotropic solids ($\\beta = 2\\alpha$, $\\gamma = 3\\alpha$)."
+        ],
+        [
+          "Common error",
+          "❌ The expansion ratios $\\beta = 2\\alpha$ and $\\gamma = 3\\alpha$ are exact for all temperature ranges. ✅ They are approximations valid when $\\alpha\\Delta T \\ll 1$. For large $\\Delta T$, higher-order terms become significant."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Area: A = A₀(1 + 2αΔT); Volume: V = V₀(1 + 3αΔT)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Relations: β = 2α (superficial), γ = 3α (cubical) — same material",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Apparent expansion of liquid in container: γ_app = γ_liquid − γ_container",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Coefficient ladder: γ = 3β... inverse — β = 2α, γ = 3α; give one and derive the other two mentally.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Liquid-in-vessel questions: subtract coefficients (γ_real = γ_app + γ_vessel) — apparent is what you see, real is the liquid's own.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If α = 2×10⁻⁵ K⁻¹, then γ =",
+          "C",
+          "γ = 3α."
+        ],
+        [
+          "Q2",
+          "A bimetallic strip bends because metals have different:",
+          "B",
+          "Differential expansion."
+        ],
+        [
+          "Q3",
+          "Which statement about Cubical expansion, superficial expansion and their relation with linear expansion is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion and its measurement",
+        "Cubical expansion, superficial expansion and their relation with linear expansion",
+        "Deep dive: one coefficient, three powers",
+        "Thermal expansion",
+        "Diagrams",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Cubical expansion, superficial expansion and their relation with linear expansion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Cubical expansion, superficial expansion and their relation with linear expansion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Area and volume coefficients follow from α: β ≈ 2α (superficial), γ ≈ 3α (cubical) — steel's 1.2 × 10⁻⁵ becomes 2.4 × 10⁻⁵ per area and 3.6 × 10⁻⁵ per volume.",
+        "Isotropic solids expand in proportion in all directions: the three coefficients hold only when expansion is equal along every axis — crystals with direction-dependent α break the rule.",
+        "Area: A = A₀(1 + 2αΔT); Volume: V = V₀(1 + 3αΔT)",
+        "Relations: β = 2α (superficial), γ = 3α (cubical) — same material"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Cubical expansion, superficial expansion and their relation with linear expansion",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Cubical expansion, superficial expansion and their relation with linear expansion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "The factors 2α and 3α come from squaring/cubing (1 + αΔT) — the derivation is a binomial expansion to first order.",
+          "Liquids can only show APPARENT expansion (container expands too); the real γ needs the container's γ subtracted.",
+          "Area and volume coefficients follow from α: β ≈ 2α (superficial), γ ≈ 3α (cubical) — steel's 1.2 × 10⁻⁵ becomes 2.4 × 10⁻⁵ per area and 3.6 × 10⁻⁵ per volume.",
+          "Isotropic solids expand in proportion in all directions: the three coefficients hold only when expansion is equal along every axis — crystals with direction-dependent α break the rule."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: one coefficient, three powers",
+          "Thermal expansion",
+          "Diagrams",
+          "Diagram: Cubical and superficial expansion - figure 3",
+          "The superficial and cubical expansivities of an isotropic solid are respectively twice and thrice its linear expansivity.",
+          "The apparent expansion of a liquid in a container equals the difference between the liquid's real cubical expansion and that of the container."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Area: A = A₀(1 + 2αΔT); Volume: V = V₀(1 + 3αΔT)",
+          "Relations: β = 2α (superficial), γ = 3α (cubical) — same material",
+          "Apparent expansion of liquid in container: γ_app = γ_liquid − γ_container"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: steel α = 12×10⁻⁶: a 2 m² plate at ΔT = 50 K gains ΔA = 2 × 24×10⁻⁶ × 50 = 2.4×10⁻³ m².",
+          "Example: mercury in glass: γ_Hg = 180×10⁻⁶, γ_glass = 27×10⁻⁶ → apparent γ = 153×10⁻⁶ — what the thermometer actually measures."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The relation $\\gamma = 3\\alpha$ holds for all materials including liquids. ✅ It holds only for ISOTROPIC SOLIDS. Liquids only have $\\gamma$ — they have no $\\alpha$ or $\\beta$ because they have no fixed shape.",
+          "❌ A hole in a metal plate gets smaller when heated. ✅ The hole EXPANDS. The material around it moves outward equally in all directions, so the hole gets larger.",
+          "❌ $\\alpha$, $\\beta$, and $\\gamma$ have different units. ✅ All three have the same units: K⁻¹ or °C⁻¹. They differ only in numerical value for isotropic solids ($\\beta = 2\\alpha$, $\\gamma = 3\\alpha$).",
+          "❌ The expansion ratios $\\beta = 2\\alpha$ and $\\gamma = 3\\alpha$ are exact for all temperature ranges. ✅ They are approximations valid when $\\alpha\\Delta T \\ll 1$. For large $\\Delta T$, higher-order terms become significant."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Coefficient ladder: γ = 3β... inverse — β = 2α, γ = 3α; give one and derive the other two mentally.",
+          "Liquid-in-vessel questions: subtract coefficients (γ_real = γ_app + γ_vessel) — apparent is what you see, real is the liquid's own.",
+          "Exam Tip 1: Focus on numerical problems from Cubical expansion, superficial expansion and their relation with linear expansion",
+          "Exam Tip 2: Practice previous year questions on Cubical expansion, superficial expansion and their relation with linear expansion"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define and explain Cubical expansion, superficial expansion and their relation with linear expansion with suitable example.",
+          "Q2. Solve problems related to Cubical expansion, superficial expansion and their relation with linear expansion."
+        ]
+      }
+    ]
+  }
 }

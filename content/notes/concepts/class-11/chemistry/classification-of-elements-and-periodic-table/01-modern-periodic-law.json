@@ -236,61 +236,64 @@
   },
   "visualType": "periodic-table",
   "mindmap": {
-    "centralConcept": "Modern periodic law — properties are periodic functions of atomic number",
+    "centralConcept": "01 modern periodic law",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: from Mendeleev to Moseley",
-        "subtopics": [
-          {
-            "name": "Mendeleev's law and its problem",
-            "points": [
-              "Mendeleev arranged elements by atomic mass and left gaps for undiscovered elements",
-              "Some pairs were out of order — tellurium and iodine — because mass order conflicts with chemical behaviour",
-              "The anomaly was resolved by atomic number"
-            ]
-          },
-          {
-            "name": "Moseley's contribution",
-            "points": [
-              "Moseley (1913) showed that the frequency of X-rays emitted depends on nuclear charge",
-              "This established atomic number as the fundamental ordering principle",
-              "Modern periodic law: properties are periodic functions of atomic number"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
+          "Moseley's correction (1913): X-ray frequencies gave √ν ∝ (Z − b), proving the atomic NUMBER (protons), not mass, is the true periodicity variable — this resolved the Te/I and Ar/K mass-order anomalies.",
+          "Block map: s-block (groups 1–2, ns¹⁻²), p-block (13–18, ns²np¹⁻⁶), d-block (3–12, filling (n−1)d), f-block (lanthanides/actinides, filling (n−2)f) — position predicts configuration and vice versa.",
+          "Core point for 01 modern periodic law."
         ]
       },
       {
-        "topic": "Level 2 — Core: structure of the table",
-        "subtopics": [
-          {
-            "name": "Periods and groups",
-            "points": [
-              "Seven periods; period number equals the outermost principal quantum number",
-              "Eighteen groups in the long form; group number relates to valence electrons",
-              "Elements in a group share valence configuration and therefore similar chemistry"
-            ]
-          },
-          {
-            "name": "Blocks",
-            "points": [
-              "s-block: groups 1 and 2, filling s orbitals",
-              "p-block: groups 13 to 18, filling p orbitals",
-              "d-block: transition metals; f-block: lanthanides and actinides"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Classification of elements",
+          "Diagram: Modern periodic law - figure 1",
+          "Diagram: Modern periodic law - figure 2",
+          "Diagram: Modern periodic law - figure 3",
+          "Key statement for 01 modern periodic law."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: why the table works",
-        "subtopics": [
-          {
-            "name": "Electronic basis",
-            "points": [
-              "Periodicity arises because valence configuration repeats after each noble gas",
-              "Chemical properties are determined almost entirely by valence electrons",
-              "The table is a map of electron configurations, not just a list"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 01 modern periodic law)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Periodic law in action: Group 1 (Li, Na, K) all lose one electron to form +1 ions with low IE, while Group 17 (F, Cl, Br) all gain one — same outer configuration, same chemistry, which IS the periodic law.",
+          "A property that runs across a period: Na (metal, basic oxide), Al (amphoteric oxide), Cl (non-metal, acidic oxide) — metallic character fades left to right as nuclear charge pulls electrons in."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "For 'predict the block/group of element X (Z = ...)', write the configuration, look at the last electron's subshell — s→group = ns electrons; p→group 10 + np electrons; d→(n−1)d + ns electrons.",
+          "Anomalous pairs (Te–I, Ar–K) are the standard evidence question for atomic-number ordering — quote both pairs.",
+          "Modern periodic law (properties are periodic functions of atomic number) + group/period/block classification."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Practice drawing Lewis structures for ionic and covalent compounds.",
+          "Practice using the mole concept to convert between mass, moles, and particles."
         ]
       }
     ]
@@ -305,5 +308,334 @@
   "examShortTricks": [
     "For 'predict the block/group of element X (Z = ...)', write the configuration, look at the last electron's subshell — s→group = ns electrons; p→group 10 + np electrons; d→(n−1)d + ns electrons.",
     "Anomalous pairs (Te–I, Ar–K) are the standard evidence question for atomic-number ordering — quote both pairs."
+  ],
+  "diagrams": [
+    {
+      "title": "01 modern periodic law — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "01 modern periodic law Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of Elements and Periodic Table",
+        "01 modern periodic law",
+        "Classification of elements",
+        "Diagram: Modern periodic law - figure 1",
+        "Diagram: Modern periodic law - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "01 modern periodic law — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "01 modern periodic law labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 01 modern periodic law.",
+        "$F = m \\cdot a$ (relevant formula for 01 modern periodic law)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "classification-of-elements-and-periodic-table",
+    "syllabusIndex": 87,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Classification of elements into different groups, periods and blocks",
+      "IUPAC classification of elements",
+      "Nuclear charge and effective nuclear charge"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Classification of Elements and Periodic Table",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 87,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Classification of Elements and Periodic Table), \"01 modern periodic law\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Classification of elements into different groups, periods and blocks; IUPAC classification of elements. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Moseley's correction (1913): X-ray frequencies gave √ν ∝ (Z − b), proving the atomic NUMBER (protons), not mass, is the true periodicity variable — this resolved the Te/I and Ar/K mass-order anomalies.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Classification of Elements and Periodic Table."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Moseley's correction (1913): X-ray frequencies gave √ν ∝ (Z − b), proving the atomic NUMBER (protons), not mass, is the true periodicity variable — this resolved the Te/I and Ar/K mass-order anomalies."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 01 modern periodic law. · Moseley's correction (1913): X-ray frequencies gave √ν ∝ (Z − b), proving the atomic NUMBER (protons), not mass, is the true periodicity variable — this resolved the Te/I and Ar/K mass-order anomalies. · Block map: s-block (groups 1–2, ns¹⁻²), p-block (13–18, ns²np¹⁻⁶), d-block (3–12, filling (n−1)d), f-block (lanthanides/actinides, filling (n−2)f) — position predicts configuration and vice versa."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 01 modern periodic law)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Classification of elements → Diagram: Modern periodic law - figure 1 → Diagram: Modern periodic law - figure 2 → Diagram: Modern periodic law - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Periodic law in action: Group 1 (Li, Na, K) all lose one electron to form +1 ions with low IE, while Group 17 (F, Cl, Br) all gain one — same outer configuration, same chemistry, which IS the periodic law. · A property that runs across a period: Na (metal, basic oxide), Al (amphoteric oxide), Cl (non-metal, acidic oxide) — metallic character fades left to right as nuclear charge pulls electrons in. · Practice drawing Lewis structures for ionic and covalent compounds."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Modern periodic law (properties are periodic functions of atomic number) + group/period/block classification. · For 'predict the block/group of element X (Z = ...)', write the configuration, look at the last electron's subshell — s→group = ns electrons; p→group 10 + np electrons; d→(n−1)d + ns electrons. · Anomalous pairs (Te–I, Ar–K) are the standard evidence question for atomic-number ordering — quote both pairs."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Classification of Elements and Periodic Table",
+      "Read the core definition: Moseley's correction (1913): X-ray frequencies gave √ν ∝ (Z − b), proving the atomic NUMBER (protons), not mass, is the true periodicity var…",
+      "Study Classification of elements",
+      "Study Diagram: Modern periodic law - figure 1",
+      "Study Diagram: Modern periodic law - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "M…",
+        "Bl…"
+      ],
+      "mechanism": [
+        "Classification of elements",
+        "Diagram: Modern periodic law - figure 1",
+        "Diagram: Modern periodic law - figure 2",
+        "Diagram: Modern periodic law - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "St…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "F…",
+        "An…"
+      ]
+    },
+    "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "Practice using the mole concept to convert between mass, moles, and particles.",
+      "State the modern periodic law and contrast with Mendeleev's.",
+      "Practice calculating percent yield from experimental data.",
+      "Practice converting between molarity and molality."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"01 modern periodic law\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "01 modern periodic law — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 01 modern periodic law.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 01 modern periodic law)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Moseley's correction (1913): X-ray frequencies gave √ν ∝ (Z − b), proving the atomic NUMBER (protons), not mass, is the true periodicity variable — this resolved the Te/I and Ar/K mass-order anomalies.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Block map: s-block (groups 1–2, ns¹⁻²), p-block (13–18, ns²np¹⁻⁶), d-block (3–12, filling (n−1)d), f-block (lanthanides/actinides, filling (n−2)f) — position predicts configuration and vice versa.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 01 modern periodic law)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "For 'predict the block/group of element X (Z = ...)', write the configuration, look at the last electron's subshell — s→group = ns electrons; p→group 10 + np electrons; d→(n−1)d + ns electrons.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Anomalous pairs (Te–I, Ar–K) are the standard evidence question for atomic-number ordering — quote both pairs.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The modern periodic table is based on:",
+          "B",
+          "Moseley's work."
+        ],
+        [
+          "Q2",
+          "Elements in a group have the same:",
+          "B",
+          "Similar configurations."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "01 modern periodic law — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "01 modern periodic law Classification of Elements and Periodic Table diagram",
+      "schematic": true,
+      "nodes": [
+        "Classification of Elements and Periodic Table",
+        "01 modern periodic law",
+        "Classification of elements",
+        "Diagram: Modern periodic law - figure 1",
+        "Diagram: Modern periodic law - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "01 modern periodic law — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "01 modern periodic law labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 01 modern periodic law.",
+        "$F = m \\cdot a$ (relevant formula for 01 modern periodic law)"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

@@ -293,6 +293,467 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Solid friction: laws of solid friction and their verifications",
+        "Solid friction: laws of solid friction and their verifications",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Friction is independent of apparent contact area.",
+        "Limiting friction ∝ normal reaction (f_max = μN).",
+        "μ depends only on material pair and surface condition.",
+        "Limiting static friction: $f_{s(max)} = \\mu_s N$",
+        "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 26,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Conservation of linear momentum",
+      "Application of Newton's laws",
+      "Moment, torque and equilibrium"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 26,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Solid friction: laws of solid friction and their verifications\" is a law & principle topic. It builds on: Application of Newton's laws; Moment, torque and equilibrium. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Application of Newton's laws and Moment, torque and equilibrium before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Friction is a contact force opposing relative motion (or its tendency) between two surfaces."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Friction is independent of apparent contact area. · Limiting friction ∝ normal reaction (f_max = μN). · μ depends only on material pair and surface condition. · Static friction > kinetic friction (μ_s > μ_k)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Limiting static friction: $f_{s(max)} = \\mu_s N$ · Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction. · Coefficient of friction: $\\mu = f/N$ · Angle of repose: $\\tan \\theta = \\mu$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Solid friction: laws of solid friction and their verifications → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Normal Reaction Must Be Constant: Laws hold only when comparing surfaces under the same normal load. Changing N changes f proportionally but μ remains constant for given materials. · Dry Surfaces Assumed: Standard laws apply to dry (Coulomb) friction. Wet or lubricated surfaces follow fluid friction rules where viscosity matters. · Low Speeds: Kinetic friction is approximately constant at low speeds. At very high speeds, heating and surface deformation change μ."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Block (5 kg) on horizontal table, μ = 0.4. Limiting friction = 0.4 × 5 × 9.8 = 19.6 N. Applied force of 15 N produces no motion (static friction adjusts to 15 N). Applied force of 25 N causes acceleration: a = (25 − 0.4×5×9.8)/5 = (25−19.6)/5 = 1.08 m/s². · Inclined plane: Block slides at θ = 30°. μ = tan 30° = 0.577. Independent of block mass. · Car braking: μ = 0.7 on dry road. Maximum deceleration = μg = 0.7 × 9.8 ≈ 6.86 m/s². Stopping distance from 20 m/s: v²/(2μg) = 400/(2×6.86) ≈ 29 m."
+      },
+      {
+        "stage": "Exam link",
+        "content": "NEB asks to describe verification of laws using either horizontal or inclined plane method with diagram. · Numerical problems typically give μ and ask for acceleration, stopping distance, or minimum force. · Distinguish clearly between static (self-adjusting ≤ μ_s N) and kinetic (constant = μ_k N) friction."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Moment, torque and equilibrium",
+      "Read the core definition: Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+      "Study Solid friction: laws of solid friction and their verifications",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "F…",
+        "St…"
+      ],
+      "mechanism": [
+        "Solid friction: laws of solid friction and their verifications",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "K…",
+        "Co…",
+        "Ang…",
+        "Fric…",
+        "Net f…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "D…",
+        "Lo…",
+        "Ang…"
+      ],
+      "applications": [
+        "…",
+        "I…",
+        "Ca…",
+        "Ver…"
+      ],
+      "commonErrors": [
+        "…",
+        "C…",
+        "Be…",
+        "Ass…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "N…",
+        "Di…",
+        "Alw…"
+      ]
+    },
+    "summary": "Solid friction opposes relative motion between surfaces in contact. The laws state that friction is independent of apparent area, proportional to normal reaction, and depends on surface nature. Static friction exceeds kinetic friction. Verified experimentally using inclined plane and horizontal surface methods."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q1. State and explain the laws of solid friction.",
+      "Q2. Describe an experiment to verify that limiting friction is proportional to normal reaction.",
+      "Q3. Why is it easier to keep a body moving than to start it? Explain in terms of μ_s and μ_k.",
+      "Q4. A block of mass 10 kg rests on a horizontal surface with μ = 0.3. Find the minimum horizontal force to move it.",
+      "Q5. Derive the relation tan θ = μ for a body just about to slide on an inclined plane."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Solid friction: laws of solid friction and their verifications\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Friction is independent of apparent contact area.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Limiting friction ∝ normal reaction (f_max = μN).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "μ depends only on material pair and surface condition.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Static friction > kinetic friction (μ_s > μ_k).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Limiting static friction: $f_{s(max)} = \\mu_s N$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking friction depends on contact area",
+          "It does NOT for dry friction — only normal reaction matters."
+        ],
+        [
+          "Confusing μ_s and μ_k",
+          "μ_s applies to stationary/impending motion; μ_k applies during sliding. μ_s ≥ μ_k always."
+        ],
+        [
+          "Believing friction always opposes motion",
+          "Static friction can act in the direction of motion (e.g., car tire pushing forward on road)."
+        ],
+        [
+          "Assuming μ > 1 is impossible",
+          "μ can exceed 1 for very sticky surfaces (e.g., silicone rubber)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Limiting static friction: $f_{s(max)} = \\mu_s N$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Coefficient of friction: $\\mu = f/N$",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Normal Reaction Must Be Constant: Laws hold only when comparing surfaces under the same normal load. Changing N changes f proportionally but μ remains constant for given materials.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Dry Surfaces Assumed: Standard laws apply to dry (Coulomb) friction. Wet or lubricated surfaces follow fluid friction rules where viscosity matters.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Low Speeds: Kinetic friction is approximately constant at low speeds. At very high speeds, heating and surface deformation change μ.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The force of limiting friction is:",
+          "C",
+          "Law 2 states f_max = μN — directly proportional to normal reaction."
+        ],
+        [
+          "Q2",
+          "Which is true about coefficients of friction?",
+          "C",
+          "Limiting static friction exceeds kinetic friction for the same surfaces."
+        ],
+        [
+          "Q3",
+          "Angle of repose θ is related to μ by:",
+          "C",
+          "At the point of sliding on an incline, tan θ = μ."
+        ],
+        [
+          "Q4",
+          "Friction on a horizontal surface depends on:",
+          "C",
+          "Laws state friction ∝ N and is independent of area and speed (at low speeds)."
+        ],
+        [
+          "Q5",
+          "To reduce friction between two surfaces, one should:",
+          "C",
+          "Lubricants separate surfaces and replace solid friction with much lower fluid friction."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Solid friction: laws of solid friction and their verifications",
+        "Solid friction: laws of solid friction and their verifications",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid friction: laws of solid friction and their verifications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid friction: laws of solid friction and their verifications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Friction is independent of apparent contact area.",
+        "Limiting friction ∝ normal reaction (f_max = μN).",
+        "μ depends only on material pair and surface condition.",
+        "Limiting static friction: $f_{s(max)} = \\mu_s N$",
+        "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Solid friction: laws of solid friction and their verifications",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Solid friction opposes relative motion between surfaces in contact. The laws state that friction is independent of apparent area, proportional to normal reaction, and depends on surface nature. Static friction exceeds kinetic friction. Verified experimentally using inclined plane and horizontal surface methods.",
+          "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+          "Static friction is variable (up to μ_sN); kinetic friction is approximately constant (μ_kN).",
+          "μ_k < μ_s — harder to start sliding than to keep sliding.",
+          "Friction is independent of apparent contact area.",
+          "Limiting friction ∝ normal reaction (f_max = μN)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Solid friction: laws of solid friction and their verifications",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Statement 1: Limiting friction is directly proportional to the normal reaction between surfaces.",
+          "Statement 2: Friction is independent of the apparent area of contact for a given normal load."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Limiting static friction: $f_{s(max)} = \\mu_s N$",
+          "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction.",
+          "Coefficient of friction: $\\mu = f/N$",
+          "Angle of repose: $\\tan \\theta = \\mu$",
+          "Friction on incline (just sliding): $mg \\sin \\theta = \\mu mg \\cos \\theta$",
+          "Normal Reaction Must Be Constant: Laws hold only when comparing surfaces under the same normal load. Changing N changes f proportionally but μ remains constant for given materials."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Block (5 kg) on horizontal table, μ = 0.4. Limiting friction = 0.4 × 5 × 9.8 = 19.6 N. Applied force of 15 N produces no motion (static friction adjusts to 15 N). Applied force of 25 N causes acceleration: a = (25 − 0.4×5×9.8)/5 = (25−19.6)/5 = 1.08 m/s².",
+          "Inclined plane: Block slides at θ = 30°. μ = tan 30° = 0.577. Independent of block mass.",
+          "Car braking: μ = 0.7 on dry road. Maximum deceleration = μg = 0.7 × 9.8 ≈ 6.86 m/s². Stopping distance from 20 m/s: v²/(2μg) = 400/(2×6.86) ≈ 29 m."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking friction depends on contact area: It does NOT for dry friction — only normal reaction matters.",
+          "Confusing μ_s and μ_k: μ_s applies to stationary/impending motion; μ_k applies during sliding. μ_s ≥ μ_k always.",
+          "Believing friction always opposes motion: Static friction can act in the direction of motion (e.g., car tire pushing forward on road).",
+          "Assuming μ > 1 is impossible: μ can exceed 1 for very sticky surfaces (e.g., silicone rubber)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "f ∝ N → plot f vs N → slope = μ: load the block with known weights, plot friction against normal force, and the straight line's gradient is μ_k — the verification experiment in one sentence.",
+          "tan(angle of repose) = μ — no force measurement needed.",
+          "Area doesn't matter — doubling area with same weight gives same friction.",
+          "NEB asks to describe verification of laws using either horizontal or inclined plane method with diagram.",
+          "Numerical problems typically give μ and ask for acceleration, stopping distance, or minimum force."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. State and explain the laws of solid friction.",
+          "Q2. Describe an experiment to verify that limiting friction is proportional to normal reaction."
+        ]
+      }
+    ]
+  }
 }

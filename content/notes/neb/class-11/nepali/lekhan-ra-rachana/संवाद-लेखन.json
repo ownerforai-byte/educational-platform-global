@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "nepali",
   "unitId": "lekhan-ra-rachana",
@@ -58,7 +58,9 @@
     "## अनुप्रयोग र अभ्यास प्रक्रिया\nसंवाद लेख्नुअघि विषय, पात्र, सम्बन्ध र परिस्थिति लेख्नुहोस्। प्रश्न, कारण, विकल्प र निष्कर्षको क्रम बनाउनुहोस्। प्रत्येक बोलीपछि पात्रको नाम र कोलन राख्नुहोस्। अन्तिममा दुई पात्रको भाषा फरक छ कि छैन र संवादले विषय पूरा गरेको छ कि छैन जाँच्नुहोस्।",
     "## लेखनको योजना\n- **उद्देश्य:** दुई वा धेरै पात्रबीचको कुराकानीमार्फत विषय वा समस्या स्पष्ट गर्नु।\n- **पाठक:** संवाद पढ्ने वा सुन्ने विद्यार्थी।\n- **ढाँचा:** पात्रको नाम, कोलन, प्राकृतिक प्रश्न-उत्तर र आवश्यक संकेत भएको संवाद।\n- **प्रक्रिया:** पात्र र परिस्थिति तय गर्नु, प्रश्न-उत्तरको क्रम बनाउनु, सहज बोली लेख्नु र अर्थपूर्ण अन्त्य दिनु।\n\n**नमुना:** माया: ‘कार्यक्रम कहिले हुन्छ?’ हरि: ‘मंगलबार बिहान दस बजे।’ माया: ‘के ल्याउनुपर्छ?’ हरि: ‘किताब र पेन।’ माया: ‘ठीक छ, त्यहीँ भेटौँला।’"
   ],
-  "summary": [],
+  "summary": [
+    "संवाद लेखन\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nसंवाद लेखन को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना।"
+  ],
   "specificConditions": [],
   "importantStatements": [
     "संवाद-लेखनमा पात्रहरूको भाषिक विशेषता र नयाँ सूचना-क्रम कायम राख्नुपर्छ।",
@@ -291,9 +293,380 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Nepali (लेखन र रचना), \"संवाद लेखन\" is a composition & writing topic. It builds on: निबन्ध लेखन — आत्मपरक र वस्तुपरक; चिठी लेखन — औपचारिक र अनौपचारिक. It prepares the learner for: दैनिकी लेखन; वक्तृता र रिपोर्ताजमूलक रचना. NEB asks it through Q13–Q16 (लेखन).",
+    "coreConcept": "पात्र-स्वरको भिन्नता: किसान, अधिकृत र पत्रकारको शब्द-छनोट फरक हुनुपर्छ — पात्र-भेद संवादको ज्यान हो।",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall निबन्ध लेखन — आत्मपरक र वस्तुपरक and चिठी लेखन — औपचारिक र अनौपचारिक before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "पात्र-स्वरको भिन्नता: किसान, अधिकृत र पत्रकारको शब्द-छनोट फरक हुनुपर्छ — पात्र-भेद संवादको ज्यान हो।"
+      },
+      {
+        "stage": "Key principles",
+        "content": "क्रम: विषय परिचय → प्रश्नोत्तर → निष्कर्ष। · एउटै शैली सबै पात्रमा घुसारे अङ्क जान्छ। · पात्र र परिस्थिति — ‘किताब कहाँ छ?’ प्रश्नलाई साथीले ‘अहिले कक्षामा छ’ भनेर सहज उत्तर दिन्छन्। · प्रश्न र उत्तरको क्रम — एउटा पात्रले समस्या बताउँछ, अर्कोले कारण सोध्छ, त्यसपछि समाधान दिन्छन्।"
+      },
+      {
+        "stage": "Structure & form",
+        "content": "नमुना — संवाद-ढाँचा: पात्र-परिचय (एक पङ्क्ति) → प्रसङ्ग → आदान-प्रदान (प्रश्न-उत्तरमा) → निष्कर्ष-वाक्य — प्रत्येक पालो नयाँ सूचना थप्ने। · नमुना — प्रसङ्ग-वाक्य: '(विषय: कृषिक्षेत्रको आधुनिकीकरण)' — संवाद सुरु हुनुअघि एक पङ्क्तिमा प्रसङ्ग दिने।"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "संवाद लेखन → २. सारांश → ३. प्रारूप तथा नमुना → ४. चित्र"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Textual / writing application",
+        "content": "उदाहरण: 'कृषिक्षेत्रमा एक दिन' (पाठ १०) — किसान र अतिथिबीचको संवाद; पात्र-स्वर र सूचना-क्रमको नमुना। · उदाहरण: विद्यार्थी-प्रधानाध्यापकबीच शुद्धिकरण-सम्बन्धी संवाद — विनम्र प्रश्न, स्पष्ट उत्तरको ढाँचा। · परिवारका सदस्यसँगको वास्तविक कुराकानी संवाद-रूपमा लेख्नुहोस्।"
+      },
+      {
+        "stage": "Exam link",
+        "content": "संवादमा दुवै पक्षको स्वर फरक हुनै पर्छ — एकै शैलीका पात्र बोलाउँदा अंक कट्छ। · पहिले अन्तिम सिकाइ एक वाक्यमा टिप्नुहोस्, अनि त्यतै पुग्ने प्रश्नहरू लेख्नुहोस्। · छ पालो भन्दा कम नलेख्नुहोस्।"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: चिठी लेखन — औपचारिक र अनौपचारिक",
+      "Read the core definition: पात्र-स्वरको भिन्नता: किसान, अधिकृत र पत्रकारको शब्द-छनोट फरक हुनुपर्छ — पात्र-भेद संवादको ज्यान हो।",
+      "Study संवाद लेखन",
+      "Study २. सारांश",
+      "Study ३. प्रारूप तथा नमुना",
+      "Master structure and usage",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Q13–Q16 (लेखन) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "प…",
+        "सू…"
+      ],
+      "mechanism": [
+        "संवाद लेखन",
+        "२. सारांश",
+        "३. प्रारूप तथा नमुना",
+        "४. चित्र"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "न…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "उ…",
+        "पर…",
+        "दुई…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "‘…",
+        "सं…",
+        "पात…"
+      ],
+      "examFocus": [
+        "…",
+        "प…",
+        "छ…",
+        "प्र…"
+      ]
+    },
+    "summary": "संवाद लेखन\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nसंवाद लेखन को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना।"
+  },
+  "classification": {
+    "domain": "nepali",
+    "category": "Composition & writing",
+    "bloomLevel": "Create",
+    "difficulty": "Intermediate",
+    "nebContentArea": "लेखन र रचना",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 15,
+    "nebQuestionNumbers": "Q13–Q16 (लेखन)",
+    "askingPattern": "सिर्जनात्मक / व्यावहारिक लेखन"
+  },
+  "conceptualOrder": {
+    "subject": "nepali",
+    "unitId": "lekhan-ra-rachana",
+    "syllabusIndex": 15,
+    "conceptualStage": "format",
+    "prerequisites": [
+      "निबन्ध लेखन — आत्मपरक र वस्तुपरक",
+      "चिठी लेखन — औपचारिक र अनौपचारिक"
+    ],
+    "leadsTo": [
+      "दैनिकी लेखन",
+      "वक्तृता र रिपोर्ताजमूलक रचना"
+    ],
+    "learningStages": [
+      "format",
+      "purpose",
+      "structure",
+      "language",
+      "worked-model",
+      "common-errors",
+      "exam-answer"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Create",
+    "conceptualQuestions": [
+      "‘संवाद’ को सरल अर्थ के हो?",
+      "‘पात्र’ शब्दलाई एउटा वाक्यमा प्रयोग गर्नुहोस्।",
+      "संवाद लेखन को मुख्य विषय आफ्नै शब्दमा लेख्नुहोस्।",
+      "पात्र र परिस्थिति भन्ने विषय के हो?",
+      "संवाद लेखन विषयमा उद्देश्य, पाठक र ढाँचा तय गरी एउटा पूरा नमुना लेख्नुहोस्।"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"संवाद लेखन\" without looking?",
+      "Can I state the structure and purpose?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Q13–Q16 (लेखन) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "संवाद लेखन — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "क्रम: विषय परिचय → प्रश्नोत्तर → निष्कर्ष।",
+          "text/usage"
+        ],
+        [
+          "Key point 2",
+          "एउटै शैली सबै पात्रमा घुसारे अङ्क जान्छ।",
+          "text/usage"
+        ],
+        [
+          "Key point 3",
+          "पात्र र परिस्थिति — ‘किताब कहाँ छ?’ प्रश्नलाई साथीले ‘अहिले कक्षामा छ’ भनेर सहज उत्तर दिन्छन्।",
+          "text/usage"
+        ],
+        [
+          "Key point 4",
+          "प्रश्न र उत्तरको क्रम — एउटा पात्रले समस्या बताउँछ, अर्कोले कारण सोध्छ, त्यसपछि समाधान दिन्छन्।",
+          "text/usage"
+        ],
+        [
+          "Core relation",
+          "नमुना — संवाद-ढाँचा: पात्र-परिचय (एक पङ्क्ति) → प्रसङ्ग → आदान-प्रदान (प्रश्न-उत्तरमा) → निष्कर्ष-वाक्य — प्रत्येक पालो नयाँ सूचना थप्ने।",
+          "form"
+        ],
+        [
+          "Core relation",
+          "नमुना — प्रसङ्ग-वाक्य: '(विषय: कृषिक्षेत्रको आधुनिकीकरण)' — संवाद सुरु हुनुअघि एक पङ्क्तिमा प्रसङ्ग दिने।",
+          "form"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ संवादमा लामो भाषण राख्दा राम्रो देखिन्छ। ✅ संवाद कुराकानी हो",
+          "छोटा, चुस्त पंक्ति नै प्रभावकारी।"
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "नमुना — संवाद-ढाँचा: पात्र-परिचय (एक पङ्क्ति) → प्रसङ्ग → आदान-प्रदान (प्रश्न-उत्तरमा) → निष्कर्ष-वाक्य — प्रत्येक पालो नयाँ सूचना थप्ने।",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "नमुना — प्रसङ्ग-वाक्य: '(विषय: कृषिक्षेत्रको आधुनिकीकरण)' — संवाद सुरु हुनुअघि एक पङ्क्तिमा प्रसङ्ग दिने।",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "पहिले अन्तिम सिकाइ एक वाक्यमा टिप्नुहोस्, अनि त्यतै पुग्ने प्रश्नहरू लेख्नुहोस्।",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "छ पालो भन्दा कम नलेख्नुहोस्।",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "प्रत्येक उत्तर दुई वाक्यभन्दा लामो भए काट्नुहोस्।",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "संवादमा पात्र कसरी चिनाइन्छ?",
+          "A",
+          "नाम वा संकेतले बोल्ने व्यक्ति स्पष्ट बनाउँछ।"
+        ],
+        [
+          "Q2",
+          "प्राकृतिक संवादको आवश्यकता के हो?",
+          "A",
+          "तार्किक क्रमले कुराकानीलाई अघि बढाउँछ।"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual progression map",
+      "type": "schematic-map",
+      "xAxis": "Learning stage (context → form → analysis → answer)",
+      "yAxis": "Depth of comprehension",
+      "relation": "Each stage builds the answer expected in the NEB paper",
+      "shapeDescription": "Ascending stepped path from literal understanding to evaluation",
+      "examUse": "Plan a complete 5-mark or 10-mark written response",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "संवाद लेखन — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → structure/usage → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "संवाद लेखन लेखन र रचना diagram",
+      "schematic": true,
+      "nodes": [
+        "चिठी लेखन — औपचारिक र अनौपचारिक",
+        "संवाद लेखन",
+        "संवाद लेखन",
+        "२. सारांश",
+        "३. प्रारूप तथा नमुना",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "संवाद लेखन — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "संवाद लेखन labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "क्रम: विषय परिचय → प्रश्नोत्तर → निष्कर्ष।",
+        "एउटै शैली सबै पात्रमा घुसारे अङ्क जान्छ।",
+        "पात्र र परिस्थिति — ‘किताब कहाँ छ?’ प्रश्नलाई साथीले ‘अहिले कक्षामा छ’ भनेर सहज उत्तर दिन्छन्।",
+        "नमुना — संवाद-ढाँचा: पात्र-परिचय (एक पङ्क्ति) → प्रसङ्ग → आदान-प्रदान (प्रश्न-उत्तरमा) → निष्कर्ष-वाक्य — प्रत्येक पालो नयाँ सूचना थप्ने।",
+        "नमुना — प्रसङ्ग-वाक्य: '(विषय: कृषिक्षेत्रको आधुनिकीकरण)' — संवाद सुरु हुनुअघि एक पङ्क्तिमा प्रसङ्ग दिने।"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "संवाद लेखन",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "संवाद लेखन\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nसंवाद लेखन को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना।",
+          "पात्र-स्वरको भिन्नता: किसान, अधिकृत र पत्रकारको शब्द-छनोट फरक हुनुपर्छ — पात्र-भेद संवादको ज्यान हो।",
+          "सूचना-क्रम: संवादले थोरै थोरै गरी नयाँ सूचना थप्नुपर्छ — दोहोरिएका वाक्य संवादलाई मृत बनाउँछन्।",
+          "प्रकृति-संकेत: '(हाँस्दै)', '(गम्भीर भई)' — कोष्ठकभित्रका संकेतले संवादलाई नाटकीय बनाउँछन्, तर थोरै मात्र।",
+          "क्रम: विषय परिचय → प्रश्नोत्तर → निष्कर्ष।",
+          "एउटै शैली सबै पात्रमा घुसारे अङ्क जान्छ।"
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "संवाद लेखन",
+          "२. सारांश",
+          "३. प्रारूप तथा नमुना",
+          "४. चित्र",
+          "संवाद-लेखनमा पात्रहरूको भाषिक विशेषता र नयाँ सूचना-क्रम कायम राख्नुपर्छ।",
+          "प्रसङ्ग-वाक्यले पाठकलाई संवादको सन्दर्भ तुरुन्तै थाहा दिन्छ।"
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "नमुना — संवाद-ढाँचा: पात्र-परिचय (एक पङ्क्ति) → प्रसङ्ग → आदान-प्रदान (प्रश्न-उत्तरमा) → निष्कर्ष-वाक्य — प्रत्येक पालो नयाँ सूचना थप्ने।",
+          "नमुना — प्रसङ्ग-वाक्य: '(विषय: कृषिक्षेत्रको आधुनिकीकरण)' — संवाद सुरु हुनुअघि एक पङ्क्तिमा प्रसङ्ग दिने।"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "उदाहरण: 'कृषिक्षेत्रमा एक दिन' (पाठ १०) — किसान र अतिथिबीचको संवाद; पात्र-स्वर र सूचना-क्रमको नमुना।",
+          "उदाहरण: विद्यार्थी-प्रधानाध्यापकबीच शुद्धिकरण-सम्बन्धी संवाद — विनम्र प्रश्न, स्पष्ट उत्तरको ढाँचा।"
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ संवादमा लामो भाषण राख्दा राम्रो देखिन्छ। ✅ संवाद कुराकानी हो — छोटा, चुस्त पंक्ति नै प्रभावकारी।"
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "पहिले अन्तिम सिकाइ एक वाक्यमा टिप्नुहोस्, अनि त्यतै पुग्ने प्रश्नहरू लेख्नुहोस्।",
+          "छ पालो भन्दा कम नलेख्नुहोस्।",
+          "प्रत्येक उत्तर दुई वाक्यभन्दा लामो भए काट्नुहोस्।",
+          "संवादमा दुवै पक्षको स्वर फरक हुनै पर्छ — एकै शैलीका पात्र बोलाउँदा अंक कट्छ।"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Q13–Q16 (लेखन)",
+          "‘संवाद’ को सरल अर्थ के हो?",
+          "‘पात्र’ शब्दलाई एउटा वाक्यमा प्रयोग गर्नुहोस्।"
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: संवादमा पात्र कसरी चिनाइन्छ?",
-    "saq": "5-mark SAQ: # संवाद लेखन\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\n**संवाद लेखन** को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना। Use नमुना — संवाद-ढाँचा: पात्र-परिचय (एक पङ्क्ति) → प्रसङ्ग → आदान-प्रदान (प्रश्न-उत्तरमा) → निष्कर्ष-वाक्य — प्रत्येक पालो नयाँ सूचना थप्ने।. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: संवाद लेखन\n\n## १. लेखक परिचय तथा पृष्ठभूमि (प्रकार: lekhan)\nसंवाद लेखन को पठन-ढाँचा — पाठ के हो, लेखक तथ्याङ्क प्रमाणीकरण भर्ने चरणमा, र तलको नक्सा (nepali-plan.md §3a, खण्ड I)। एकाइ: लेखन र रचना। Use नमुना — संवाद-ढाँचा: पात्र-परिचय (एक पङ्क्ति) → प्रसङ्ग → आदान-प्रदान (प्रश्न-उत्तरमा) → निष्कर्ष-वाक्य — प्रत्येक पालो नयाँ सूचना थप्ने।. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"संवाद लेखन\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -308,6 +681,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/nepali/lekhan-ra-rachana/03-संवाद-लेखन.json"
     ]

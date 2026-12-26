@@ -363,61 +363,61 @@
   ],
   "source": "skeleton-v2",
   "mindmap": {
-    "centralConcept": "Escape velocity — the speed to break free",
+    "centralConcept": "Escape velocity",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Definition",
-            "points": [
-              "The minimum speed needed to escape a gravitational field without further propulsion",
-              "Derived by setting total mechanical energy to zero at infinity",
-              "Independent of the direction of projection and of the projectile's mass"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "**Escape velocity** is the minimum launch speed that lets a body leave a planet's gravitational field, reaching infinity with zero speed. Energy conservation between the surface and infinity, $\\frac{1}{2}mv_e^2 - \\frac{GMm}{R} = 0$, gives $v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$ — independent of the projectile's mass and direction (NEB 2023, 5m). For Earth, $\\sqrt{2 \\times 9.8 \\times 6.4\\times10^6} = 11.2$ km/s; for a planet with g = 5 m/s² and R = 6×10⁶ m, 7.75 km/s (NEB 2022). Escape speed is $\\sqrt{2}$ times orbital speed, and its ratio to molecular speeds decides whether a world keeps an atmosphere — the Moon's 2.4 km/s could not.",
+          "**Energy conservation is the whole derivation:** ½mv² = GMm/R — KE must pay the full binding energy.",
+          "$v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$; Earth: 11.2 km/s; Moon: 2.4 km/s.",
+          "$v_e = \\sqrt{2}\\,v_o$; direction-independent (no atmosphere)."
         ]
       },
       {
-        "topic": "Level 2 — Core: the formula",
-        "subtopics": [
-          {
-            "name": "Derivation and value",
-            "points": [
-              "Kinetic energy at surface equals magnitude of potential energy: 1/2 m v^2 = GMm/R",
-              "v_e = sqrt(2GM/R) = sqrt(2gR)",
-              "For Earth: about 11.2 km/s"
-            ]
-          },
-          {
-            "name": "Scaling",
-            "points": [
-              "v_e is proportional to sqrt(M/R)",
-              "Moon's escape velocity is about 2.4 km/s because of its small mass",
-              "Escape velocity from a black hole's event horizon exceeds the speed of light"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Speed That Leaves",
+          "2. Fundamental Concepts (NEB 2022, 2023)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Escape velocity is the minimum velocity needed to escape the gravitational field of a planet.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: related speeds",
-        "subtopics": [
-          {
-            "name": "Orbital versus escape",
-            "points": [
-              "Orbital velocity v_o = sqrt(GM/r) at radius r",
-              "v_e = sqrt(2) x v_o — escape is always 1.414 times orbital speed",
-              "This ratio holds for any body and any circular orbit"
-            ]
-          },
-          {
-            "name": "Atmospheric and practical limits",
-            "points": [
-              "Escape velocity is a lower bound; atmospheric drag and Earth's rotation modify the practical requirement",
-              "Launching eastward from the equator gains about 460 m/s from rotation",
-              "Gas molecules escape a planet's atmosphere when their thermal speed approaches v_e"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- ½mv_e² = GMm/R → v_e = √(2GM/R) = √(2gR)\n- Earth: v_e = 11.2 km/s\n- v_e = √2 · v_o",
+          "At altitude h, use r=R+h in v_e=√(2GM/r); do not reuse the surface radius in the general expression.",
+          "The derivation assumes no air resistance, spherical symmetry, negligible external bodies and no continuing thrust after launch."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2022 planet*** — g = 5 m/s², R = 6×10⁶ m → v_e = 7.75 km/s."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Orbital vs escape:** √(gR) = 7.9 km/s keeps you circling; √(2gR) = 11.2 km/s sets you free.",
+          "**Mass of the projectile is irrelevant** — a proton and a rocket share the same escape speed."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"v_e = √(2gR): two numbers, one square root.\"",
+          "2023 asked the full 5m derivation — practise writing it from the energy equation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): Find the escape velocity from Mars (M = 6.4×10²³ kg, R = 3.4×10⁶ m).** — v_e = √(2GM/R) = √(2×6.67×10⁻¹¹×6.4×10²³/3.4×10⁶) = √(2.51×10⁷) = 5.0 km/s."
         ]
       }
     ]
@@ -481,6 +481,344 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Escape velocity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Escape velocity Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion of a satellite: orbital velocity and time period of the satellite",
+        "Escape velocity",
+        "1. Topic Introduction — The Speed That Leaves",
+        "2. Fundamental Concepts (NEB 2022, 2023)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Escape velocity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Escape velocity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$; Earth: 11.2 km/s; Moon: 2.4 km/s.",
+        "$v_e = \\sqrt{2}\\,v_o$; direction-independent (no atmosphere).",
+        "- ½mv_e² = GMm/R → v_e = √(2GM/R) = √(2gR)\n- Earth: v_e = 11.2 km/s\n- v_e = √2 · v_o"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 5,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Variation in value of 'g' due to altitude and depth",
+      "Centre of mass and centre of gravity",
+      "Motion of a satellite: orbital velocity and time period of the satellite"
+    ],
+    "leadsTo": [
+      "Potential and kinetic energy of the satellite",
+      "Geostationary satellite",
+      "GPS"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 5,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Escape velocity\" is a quantitative concept topic. It builds on: Centre of mass and centre of gravity; Motion of a satellite: orbital velocity and time period of the satellite. It prepares the learner for: Potential and kinetic energy of the satellite; Geostationary satellite. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Energy conservation is the whole derivation: ½mv² = GMm/R — KE must pay the full binding energy.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Centre of mass and centre of gravity and Motion of a satellite: orbital velocity and time period of the satellite before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Energy conservation is the whole derivation: ½mv² = GMm/R — KE must pay the full binding energy."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$; Earth: 11.2 km/s; Moon: 2.4 km/s. · $v_e = \\sqrt{2}\\,v_o$; direction-independent (no atmosphere). · Energy conservation is the whole derivation: ½mv² = GMm/R — KE must pay the full binding energy."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- ½mv_e² = GMm/R → v_e = √(2GM/R) = √(2gR)\n- Earth: v_e = 11.2 km/s\n- v_e = √2 · v_o · At altitude h, use r=R+h in v_e=√(2GM/r); do not reuse the surface radius in the general expression. · The derivation assumes no air resistance, spherical symmetry, negligible external bodies and no continuing thrust after launch."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Speed That Leaves → 2. Fundamental Concepts (NEB 2022, 2023) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "At altitude h, use r=R+h in v_e=√(2GM/r); do not reuse the surface radius in the general expression. · The derivation assumes no air resistance, spherical symmetry, negligible external bodies and no continuing thrust after launch."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2022 planet — g = 5 m/s², R = 6×10⁶ m → v_e = 7.75 km/s. · Why do rockets not need 11.2 km/s at lift-off?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "2023 asked the full 5m derivation — practise writing it from the energy equation. · \"v_e = √(2gR): two numbers, one square root.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Motion of a satellite: orbital velocity and time period of the satellite",
+      "Read the core definition: Energy conservation is the whole derivation: ½mv² = GMm/R — KE must pay the full binding energy.",
+      "Study 1. Topic Introduction — The Speed That Leaves",
+      "Study 2. Fundamental Concepts (NEB 2022, 2023)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Speed That Leaves",
+        "2. Fundamental Concepts (NEB 2022, 2023)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "A…",
+        "Th…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "T…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "T…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "**Escape velocity** is the minimum launch speed that lets a body leave a planet's gravitational field, reaching infinity with zero speed. Energy conservation between the surface and infinity, $\\frac{1}{2}mv_e^2 - \\frac{GMm}{R} = 0$, gives $v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$ — independent of the projectile's mass and direction (NEB 2023, 5m). For Earth, $\\sqrt{2 \\times 9.8 \\times 6.4\\times10^6} = 11.2$ km/s; for a planet with g = 5 m/s² and R = 6×10⁶ m, 7.75 km/s (NEB 2022). Escape speed is $\\sqrt{2}$ times orbital speed, and its ratio to molecular speeds decides whether a world keeps an atmosphere — the Moon's 2.4 km/s could not."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the escape velocity from Mars (M = 6.4×10²³ kg, R = 3.4×10⁶ m).** — v_e = √(2GM/R) = √(2×6.67×10⁻¹¹×6.4×10²³/3.4×10⁶) = √(2.51×10⁷) = 5.0 km/s.",
+      "***NEB 2022 planet*** — g = 5 m/s², R = 6×10⁶ m → v_e = 7.75 km/s.",
+      "Explain: $v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$; Earth: 11.2 km/s; Moon: 2.4 km/s.",
+      "Explain: $v_e = \\sqrt{2}\\,v_o$; direction-independent (no atmosphere)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Escape velocity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Escape velocity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$; Earth: 11.2 km/s; Moon: 2.4 km/s.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "$v_e = \\sqrt{2}\\,v_o$; direction-independent (no atmosphere).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- ½mv_e² = GMm/R → v_e = √(2GM/R) = √(2gR)\n- Earth: v_e = 11.2 km/s\n- v_e = √2 · v_o",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Energy conservation is the whole derivation: ½mv² = GMm/R — KE must pay the full binding energy.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Orbital vs escape",
+          "√(gR) = 7.9 km/s keeps you circling; √(2gR) = 11.2 km/s sets you free."
+        ],
+        [
+          "Mass of the projectile is irrelevant",
+          "a proton and a rocket share the same escape speed."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- ½mv_e² = GMm/R → v_e = √(2GM/R) = √(2gR)\n- Earth: v_e = 11.2 km/s\n- v_e = √2 · v_o",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "At altitude h, use r=R+h in v_e=√(2GM/r); do not reuse the surface radius in the general expression.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "The derivation assumes no air resistance, spherical symmetry, negligible external bodies and no continuing thrust after launch.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"v_e = √(2gR): two numbers, one square root.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Escape speed depends on the projectile's mass",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "v_esc equals",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Compared with a low circular orbit, escape speed is",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "At infinity the potential is taken as",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Escape velocity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Escape velocity Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Motion of a satellite: orbital velocity and time period of the satellite",
+        "Escape velocity",
+        "1. Topic Introduction — The Speed That Leaves",
+        "2. Fundamental Concepts (NEB 2022, 2023)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Escape velocity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Escape velocity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$v_e = \\sqrt{2GM/R} = \\sqrt{2gR}$; Earth: 11.2 km/s; Moon: 2.4 km/s.",
+        "$v_e = \\sqrt{2}\\,v_o$; direction-independent (no atmosphere).",
+        "- ½mv_e² = GMm/R → v_e = √(2GM/R) = √(2gR)\n- Earth: v_e = 11.2 km/s\n- v_e = √2 · v_o"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

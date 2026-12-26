@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemistry-of-non-metals",
@@ -70,6 +70,7 @@
     "### Diagram: Nitrogen reason for inertness of nitrogen and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nitrogen reason for inertness of nitrogen and - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nitrogen reason for inertness of nitrogen and - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Ammonia — reactions classified by acting species\n\n| Reagent | Behaviour of NH3 | Product |\n|---|---|---|\n| Acid | Base (proton acceptor) | NH4Cl, (NH4)2SO4 |\n| O2 (Pt) | Catalytic oxidation | NO + H2O |\n| Cl2 (excess) | Oxidation | N2 + HCl |\n| Metal salt | Complex/precipitate former | Cu(NH3)4 2+, Ag2O |",
     "Nitrogen dominates the atmosphere and refuses to join it. Its inertness is a four-reason argument: the **N≡N triple bond at 941 kJ/mol** (bond length 110 pm), the molecule's **zero dipole moment** (weak grip on reagents), the **complete octets** inside N₂, and hence a purely **kinetic block** — N₂ + 3H₂ → 2NH₃ is thermodynamically downhill yet needs the Haber process's 450 °C, 200 atm and iron to run at all. The exceptions prove the accounting: **lithium** nitridises cold (6Li + N₂ → 2Li₃N) because its nitride's lattice energy repays the bond cost, and burning magnesium sneaks in Mg₃N₂. **Active nitrogen** shows the block is surmountable by energy storage: a low-pressure electric discharge excites N₂ into a yellow-glowing state that attacks H₂S, metals and hydrocarbons the ground-state molecule ignores. And biology runs the ultimate workaround: **nitrogenase** (Fe–Mo cofactor) in *Rhizobium* and *Azotobacter* reduces N₂ to NH₃ at ambient conditions using ATP — fixing 100+ kg/ha/year in legume fields where industry must burn fuel to match. Preparation routes — ammonium dichromate's volcano, NH₄Cl/NaNO₂, and liquid-air distillation (N₂ bp −196 °C) — supply the gas for all of it."
   ],
   "specificConditions": [],
@@ -524,9 +525,518 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Non-metals), \"Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia\" is a application & impact topic. It builds on: Ozone: occurrence, preparation of ozone from oxygen, structure of ozone, test for ozone, uses of ozone; Ozone layer depletion: causes, effects and control measures. It prepares the learner for: Chemical properties of ammonia (action with CuSO4 solution, water, FeCl3 solution, conc. HCl, mercurous nitrate paper, O2); applications and harmful effects of ammonia; Oxy-acids of nitrogen (name and formula). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Ammonia as base, ligand and reductant: NH₃ + HCl → NH₄Cl (white fumes — the test); CuSO₄ + 4NH₃ → [Cu(NH₃)₄]SO₄ (deep-blue complex); 8NH₃ + 3CuO → 3Cu + N₂ + 6H₂O (reduces CuO on heating).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Ozone: occurrence, preparation of ozone from oxygen, structure of ozone, test for ozone, uses of ozone and Ozone layer depletion: causes, effects and control measures before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Ammonia as base, ligand and reductant: NH₃ + HCl → NH₄Cl (white fumes — the test); CuSO₄ + 4NH₃ → [Cu(NH₃)₄]SO₄ (deep-blue complex); 8NH₃ + 3CuO → 3Cu + N₂ + 6H₂O (reduces CuO on heating)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications. · Ammonia as base, ligand and reductant: NH₃ + HCl → NH₄Cl (white fumes — the test); CuSO₄ + 4NH₃ → [Cu(NH₃)₄]SO₄ (deep-blue complex); 8NH₃ + 3CuO → 3Cu + N₂ + 6H₂O (reduces CuO on heating). · Fountain experiment: NH₃'s extreme solubility (700 volumes in 1 volume of water) creates a partial vacuum that pulls water up as a fountain with litmus turning blue — the classic demonstration of basicity plus solubility. · Haber connection: NH₃ synthesis N₂ + 3H₂ ⇌ 2NH₃ (Fe catalyst, 450 °C, 200 atm) is the industrial anchor of the whole ammonia chapter."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemistry of non-metals → Diagram: Nitrogen reason for inertness of nitrogen and - figure 1 → Diagram: Nitrogen reason for inertness of nitrogen and - figure 2 → Diagram: Nitrogen reason for inertness of nitrogen and - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Ammonia as a base: NH₃ + HCl → NH₄Cl forms the white smoke ring in the classic demo; its lone pair accepts H⁺, the defining act of a Brønsted base. · Ammonia in the fountain experiment: its extreme solubility (700 volumes in 1 volume of water) drops the pressure so fast that water fountains up the tube, turning red with phenolphthalein as NH₄OH forms. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Ammonia questions: always include the CuSO₄ deep-blue complex and the HCl white fumes — both are classic NEB observations. · Nitric acid: dilute with active metals gives N₂O/NH₄NO₃, concentrated gives NO₂ — pair the acid strength with the product. · Recall the formula for Nitrogen — Inertness, Active Nitrogen and Ammonia."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ozone layer depletion: causes, effects and control measures",
+      "Read the core definition: Ammonia as base, ligand and reductant: NH₃ + HCl → NH₄Cl (white fumes — the test); CuSO₄ + 4NH₃ → [Cu(NH₃)₄]SO₄ (deep-blue complex); 8NH₃ +…",
+      "Study Chemistry of non-metals",
+      "Study Diagram: Nitrogen reason for inertness of nitrogen and - figure 1",
+      "Study Diagram: Nitrogen reason for inertness of nitrogen and - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…",
+        "Fo…"
+      ],
+      "mechanism": [
+        "Chemistry of non-metals",
+        "Diagram: Nitrogen reason for inertness of nitrogen and - figure 1",
+        "Diagram: Nitrogen reason for inertness of nitrogen and - figure 2",
+        "Diagram: Nitrogen reason for inertness of nitrogen and - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "N…",
+        "Re…"
+      ]
+    },
+    "summary": "Ammonia — reactions classified by acting species\n\n| Reagent | Behaviour of NH3 | Product |\n|---|---|---|\n| Acid | Base (proton acceptor) | NH4Cl, (NH4)2SO4 |\n| O2 (Pt) | Catalytic oxidation | NO + H2O |\n| Cl2 (excess) | Oxidation | N2 + HCl |\n| Metal salt | Complex/precipitate former | Cu(NH3)4 2+, Ag2O |"
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemistry of Non-metals",
+    "nebPriorityScore": 95,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 18,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-non-metals",
+    "syllabusIndex": 18,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Applications of hydrogen peroxide; medical and industrial application of oxygen",
+      "Ozone: occurrence, preparation of ozone from oxygen, structure of ozone, test for ozone, uses of ozone",
+      "Ozone layer depletion: causes, effects and control measures"
+    ],
+    "leadsTo": [
+      "Chemical properties of ammonia (action with CuSO4 solution, water, FeCl3 solution, conc. HCl, mercurous nitrate paper, O2); applications and harmful effects of ammonia",
+      "Oxy-acids of nitrogen (name and formula)",
+      "Chemical properties of nitric acid: HNO3 as an acid and oxidizing agent (action with zinc, magnesium, iron, copper, sulphur, carbon, SO2 and H2S); ring test for nitrate ion"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Give the oxidation states shown by nitrogen.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Ammonia as base, ligand and reductant: NH₃ + HCl → NH₄Cl (white fumes — the test); CuSO₄ + 4NH₃ → [Cu(NH₃)₄]SO₄ (deep-blue complex); 8NH₃ + 3CuO → 3Cu + N₂ + 6H₂O (reduces CuO on heating).",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Fountain experiment: NH₃'s extreme solubility (700 volumes in 1 volume of water) creates a partial vacuum that pulls water up as a fountain with litmus turning blue — the classic demonstration of basicity plus solubility…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Nitrogen — Inertness, Active Nitrogen and Ammonia.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The hydride with the highest boiling point in Group 15 is:",
+          "A",
+          "Hydrogen bonding."
+        ],
+        [
+          "Q2",
+          "Nitrogen is inert at room temperature due to:",
+          "B",
+          "Triple bond ~941 kJ."
+        ]
+      ]
+    },
+    {
+      "title": "Nitrogen: reason for inertness of nitrogen and active nitrogen — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Occurrence: 78.1% of air; combined as nitrates, ammonium salts, proteins. Lab prep: (NH4)2Cr2O7 -> N2 + Cr2O3 + 4H2O; NH4Cl + NaNO2 -> N2 + NaCl + 2H2O. Industrial: fractional distillation of liquid air (N2 bp -196 C). I…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- N≡N bond energy = 941 kJ/mol; bond length 110 pm\n- 6Li + N₂ → 2Li₃N (room temperature)\n- 3Mg + N₂ → Mg₃N₂ (burning Mg)\n- N₂ + 3H₂ ⇌ 2NH₃ (450 °C, 200 atm, Fe)\n- NH₄Cl + NaNO₂ → N₂ + NaCl + 2H₂O\n- (NH₄)₂Cr₂O₇ → N₂ + Cr₂…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Inertness is a rate problem, not a stability problem: N₂ + 3H₂ → 2NH₃ is downhill in free energy yet blocked for centuries by 941 kJ/mol of bond energy — catalysts and enzymes are the only ways through.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Nitrogen is unreactive because it is a 'noble-like' gas. ✅ N₂ is a reactive non-metal kinetically blocked by its 945 kJ/mol triple bond",
+          "thermodynamically it wants to react (ammonia forms exothermically)."
+        ],
+        [
+          "❌ Active nitrogen is a compound of nitrogen. ✅ Active nitrogen is atomic N produced in an electric discharge",
+          "the same element, stripped of the stabilising bond."
+        ],
+        [
+          "❌ Ammonia is neutral to litmus. ✅ NH₃ is the only common basic gas",
+          "it turns moist red litmus blue and fumes with HCl."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- N≡N bond energy = 941 kJ/mol; bond length 110 pm\n- 6Li + N₂ → 2Li₃N (room temperature)\n- 3Mg + N₂ → Mg₃N₂ (burning Mg)\n- N₂ + 3H₂ ⇌ 2NH₃ (450 °C, 200 atm, Fe)\n- NH₄Cl + NaNO₂ → N₂ + NaCl + 2H₂O\n- (NH₄)₂Cr₂O₇ → N₂ + Cr₂…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Inertness quartet: 941 kJ/mol, 110 pm, zero dipole, full octets. Li is the cold reactor (6Li + N2 -> 2Li3N). Active nitrogen = discharge + afterglow + H2S test. Nitrogenase vs Haber: ambient vs 450 C/200 atm.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The N=N triple bond energy is about:",
+          "C",
+          "Among the strongest bonds known."
+        ],
+        [
+          "Q2",
+          "Which metal reacts with N2 at room temperature?",
+          "C",
+          "6Li + N2 -> 2Li3N - lattice energy pays."
+        ],
+        [
+          "Q3",
+          "Nitrogen's inertness is mainly:",
+          "B",
+          "Downhill reactions still blocked by the bond."
+        ],
+        [
+          "Q4",
+          "Active nitrogen is produced by:",
+          "B",
+          "Excited states with yellow afterglow."
+        ],
+        [
+          "Q5",
+          "The nitrogenase enzyme contains:",
+          "A",
+          "Iron-molybdenum active site."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Ozone layer depletion: causes, effects and control measures",
+        "Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia",
+        "Chemistry of non-metals",
+        "Diagram: Nitrogen reason for inertness of nitrogen and - figure 1",
+        "Diagram: Nitrogen reason for inertness of nitrogen and - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications.",
+        "$F = m \\cdot a$ (relevant formula for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nitrogen: reason for inertness of nitrogen and active nitrogen — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Nitrogen: reason for inertness of nitrogen and active nitrogen Chemistry of Non-metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Ozone layer depletion: causes, effects and control measures",
+        "Nitrogen: reason for inertness of nitrogen and active nitrogen",
+        "1. Topic Introduction — The Triple Bond That Refuses to Break",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Nitrogen: reason for inertness of nitrogen and active nitrogen — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Nitrogen: reason for inertness of nitrogen and active nitrogen labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Occurrence: 78.1% of air; combined as nitrates, ammonium salts, proteins. Lab prep: (NH4)2Cr2O7 -> N2 + Cr2O3 + 4H2O; NH4Cl + NaNO2 -> N2 + NaCl + 2H2O. Industrial: fractional distillation of liquid air (N2 bp -196 C). Inertness: N=N triple bond 941 kJ/mol, bond length 110 pm, zero dipole (non-polar), complete octets - kinetic block; reacts only with Li (6Li + N2 -> 2Li3N, room T), Mg (Mg3N2 when burning), O2 (lightning/Haber), H2 (450 C, 200 atm, Fe). Active nitrogen: electric discharge at low pressure, yellow afterglow, excited atoms; reacts with H2S -> NH3 + S, metals -> nitrides. Fixation: Rhizobium/Azotobacter nitrogenase (Fe-Mo), ambient conditions vs Haber's forcing.",
+        "- N≡N bond energy = 941 kJ/mol; bond length 110 pm\n- 6Li + N₂ → 2Li₃N (room temperature)\n- 3Mg + N₂ → Mg₃N₂ (burning Mg)\n- N₂ + 3H₂ ⇌ 2NH₃ (450 °C, 200 atm, Fe)\n- NH₄Cl + NaNO₂ → N₂ + NaCl + 2H₂O\n- (NH₄)₂Cr₂O₇ → N₂ + Cr₂O₃ + 4H₂O"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Nitrogen: reason for inertness of nitrogen and active nitrogen; chemical properties of ammonia and applications and harmful effects of ammonia",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Ammonia — reactions classified by acting species\n\n| Reagent | Behaviour of NH3 | Product |\n|---|---|---|\n| Acid | Base (proton acceptor) | NH4Cl, (NH4)2SO4 |\n| O2 (Pt) | Catalytic oxidation | NO + H2O |\n| Cl2 (excess) | Oxidation | N2 + HCl |\n| Metal salt | Complex/precipitate former | Cu(NH3)4 2+, Ag2O |",
+          "Ammonia as base, ligand and reductant: NH₃ + HCl → NH₄Cl (white fumes — the test); CuSO₄ + 4NH₃ → [Cu(NH₃)₄]SO₄ (deep-blue complex); 8NH₃ + 3CuO → 3Cu + N₂ + 6H₂O (reduces CuO on heating).",
+          "Fountain experiment: NH₃'s extreme solubility (700 volumes in 1 volume of water) creates a partial vacuum that pulls water up as a fountain with litmus turning blue — the classic demonstration of basicity plus solubility.",
+          "Haber connection: NH₃ synthesis N₂ + 3H₂ ⇌ 2NH₃ (Fe catalyst, 450 °C, 200 atm) is the industrial anchor of the whole ammonia chapter.",
+          "Core point for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Chemistry of non-metals",
+          "Diagram: Nitrogen reason for inertness of nitrogen and - figure 1",
+          "Diagram: Nitrogen reason for inertness of nitrogen and - figure 2",
+          "Diagram: Nitrogen reason for inertness of nitrogen and - figure 3",
+          "Key statement for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Ammonia as a base: NH₃ + HCl → NH₄Cl forms the white smoke ring in the classic demo; its lone pair accepts H⁺, the defining act of a Brønsted base.",
+          "Ammonia in the fountain experiment: its extreme solubility (700 volumes in 1 volume of water) drops the pressure so fast that water fountains up the tube, turning red with phenolphthalein as NH₄OH forms."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Nitrogen — Inertness, Active Nitrogen and Ammonia.",
+          "Ammonia questions: always include the CuSO₄ deep-blue complex and the HCl white fumes — both are classic NEB observations.",
+          "Nitric acid: dilute with active metals gives N₂O/NH₄NO₃, concentrated gives NO₂ — pair the acid strength with the product."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Give the oxidation states shown by nitrogen.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The hydride with the highest boiling point in Group 15 is:",
-    "saq": "5-mark SAQ: Nitrogen dominates the atmosphere and refuses to join it. Its inertness is a four-reason argument: the **N≡N triple bond at 941 kJ/mol** (bond length 110 pm), the molecule's **zero dipole moment** (weak grip on reagents), the **complete octets** inside N₂, and hence a purely **kinetic block** — N₂ + 3H₂ → 2NH₃ is thermodynamically downhill yet needs the Haber process's 450 °C, 200 atm and iron to run at all. The exceptions prove the accounting: **lithium** nitridises cold (6Li + N₂ → 2Li₃N) because its nitride's lattice energy repays the bond cost, and burning magnesium sneaks in Mg₃N₂. **Active nitrogen** shows the block is surmountable by energy storage: a low-pressure electric discharge excites N₂ into a yellow-glowing state that attacks H₂S, metals and hydrocarbons the ground-state molecule ignores. And biology runs the ultimate workaround: **nitrogenase** (Fe–Mo cofactor) in *Rhizobium* and *Azotobacter* reduces N₂ to NH₃ at ambient conditions using ATP — fixing 100+ kg/ha/year in legume fields where industry must burn fuel to match. Preparation routes — ammonium dichromate's volcano, NH₄Cl/NaNO₂, and liquid-air distillation (N₂ bp −196 °C) — supply the gas for all of it. Use $F = m \\cdot a$ (relevant formula for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Ammonia — reactions classified by acting species\n\n| Reagent | Behaviour of NH3 | Product |\n|---|---|---|\n| Acid | Base (proton acceptor) | NH4Cl, (NH4)2SO4 |\n| O2 (Pt) | Catalytic oxidation | NO + H2O |\n| Cl2 (excess) | Oxidation | N2 + HCl |\n| Metal salt | Complex/precipitate former | Cu(NH3)4 2+, Ag2O | Use $F = m \\cdot a$ (relevant formula for 05 nitrogen reason for inertness of nitrogen and active nitrogen chemical properties of ammonia and its applications). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Nitrogen: reason for inertness of nitrogen and active nitrogen\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -541,6 +1051,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/05-nitrogen-reason-for-inertness-of-nitrogen-and-active-nitrogen-chemical-properties-of-ammonia-and-its-applications.json",
       "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/07-nitrogen-reason-for-inertness-of-nitrogen-and-active-nitrogen.json"

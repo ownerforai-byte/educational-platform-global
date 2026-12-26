@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemistry-of-metals",
@@ -78,6 +78,7 @@
     "### Diagram: Alkaline earth metals general characteristics of alkaline - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkaline earth metals general characteristics of alkaline - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkaline earth metals general characteristics of alkaline - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Activity series: K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au.",
     "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
     "Group IIA — Be, Mg, Ca, Sr, Ba, Ra — carries **ns²** and lives at +2 only: the second ionisation energy (~1800 kJ/mol) is repaid by +2 lattice energies, making these metals harder, denser and higher-melting than the alkalis (though their melting points follow no tidy trend). Down the group radius grows, IE falls (899 → 503 kJ/mol), and reactivity climbs: Be ignores even steam, Mg needs heat (Mg + H₂O → MgO + H₂), Ca fizzes briskly in cold water (Ca(OH)₂ + H₂), Sr and Ba surge. Flame colours — brick-red Ca, crimson Sr, apple-green Ba — skip Be and Mg, whose electrons flame energy cannot excite. All form nitrides M₃N₂ and hydrides MH₂ (CaH₂, \"hydrolith\"); hydroxides grow more soluble and basic downward (Be(OH)₂ amphoteric), carbonates grow less soluble, and the **sulphate ladder** — MgSO₄ soluble down to BaSO₄ insoluble — delivers both the BaCl₂ sulphate test and the safe barium meal."
   ],
@@ -499,9 +500,518 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemistry of Metals), \"Alkaline Earth Metals\" is a quantitative concept topic. It builds on: Sodium hydroxide: properties (precipitation reaction and action with carbon monoxide) and uses; Sodium carbonate: properties (action with CO2, SO2, water, precipitation reactions) and uses. It prepares the learner for: Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt; Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation). NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Group 2 vs Group 1: two-electron removal makes IE₁+IE₂ roughly double, so Group 2 is less reactive, harder, higher-melting, and forms 2+ ions with more covalent character (Be compounds largely covalent).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Sodium hydroxide: properties (precipitation reaction and action with carbon monoxide) and uses and Sodium carbonate: properties (action with CO2, SO2, water, precipitation reactions) and uses before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Group 2 vs Group 1: two-electron removal makes IE₁+IE₂ roughly double, so Group 2 is less reactive, harder, higher-melting, and forms 2+ ions with more covalent character (Be compounds largely covalent)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 03 alkaline earth metals. · Group 2 vs Group 1: two-electron removal makes IE₁+IE₂ roughly double, so Group 2 is less reactive, harder, higher-melting, and forms 2+ ions with more covalent character (Be compounds largely covalent). · Diagonal relationship Be–Mg and Mg–Li... correction: the classic diagonals are Li–Mg and Be–Al — similar charge/size ratio gives similar chemistry (Li₂CO₃ and MgCO₃ both decompose on heating; BeO and Al₂O₃ both amphoteric)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 alkaline earth metals)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Chemistry of metals → Diagram: Alkaline earth metals - figure 1 → Diagram: Alkaline earth metals - figure 2 → Diagram: Alkaline earth metals - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Iron from hematite: Fe₂O₃ + 3CO → 2Fe + 3CO₂ · Alkaline-earth chemistry: Mg burns in CO₂ continuing the reaction (2Mg + CO₂ → 2MgO + C), and CaCO₃ decomposes to quicklime on heating — both Group 2 behaviours, unlike Group 1. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Solubility trends run in opposite directions — sulphates fall, hydroxides/carbonates rise down group 2. Quote the hydration-vs-lattice energy argument for both. · Plaster of Paris sets by re-hydrating to gypsum: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O — write it in setting questions. · Recall the formula for Alkaline Earth Metals."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Sodium carbonate: properties (action with CO2, SO2, water, precipitation reactions) and uses",
+      "Read the core definition: Group 2 vs Group 1: two-electron removal makes IE₁+IE₂ roughly double, so Group 2 is less reactive, harder, higher-melting, and forms 2+ ion…",
+      "Study Chemistry of metals",
+      "Study Diagram: Alkaline earth metals - figure 1",
+      "Study Diagram: Alkaline earth metals - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "G…",
+        "Di…"
+      ],
+      "mechanism": [
+        "Chemistry of metals",
+        "Diagram: Alkaline earth metals - figure 1",
+        "Diagram: Alkaline earth metals - figure 2",
+        "Diagram: Alkaline earth metals - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Re…"
+      ]
+    },
+    "summary": "Activity series: K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemistry of Metals",
+    "nebPriorityScore": 68,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 39,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemistry-of-metals",
+    "syllabusIndex": 39,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Sodium: extraction from Down's process, properties (action with oxygen, water, acids, nonmetals and ammonia) and uses",
+      "Sodium hydroxide: properties (precipitation reaction and action with carbon monoxide) and uses",
+      "Sodium carbonate: properties (action with CO2, SO2, water, precipitation reactions) and uses"
+    ],
+    "leadsTo": [
+      "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of paris and epsom salt",
+      "Solubility of hydroxides, carbonates and sulphates of alkaline earth metals (general trend with explanation)",
+      "Stability of carbonate and nitrate of alkaline earth metals (general trend with explanation)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Give the flame colours of Ca, Sr and Ba.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Alkaline Earth Metals\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Alkaline Earth Metals — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 03 alkaline earth metals.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 03 alkaline earth metals)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Group 2 vs Group 1: two-electron removal makes IE₁+IE₂ roughly double, so Group 2 is less reactive, harder, higher-melting, and forms 2+ ions with more covalent character (Be compounds largely covalent).",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Diagonal relationship Be–Mg and Mg–Li... correction: the classic diagonals are Li–Mg and Be–Al — similar charge/size ratio gives similar chemistry (Li₂CO₃ and MgCO₃ both decompose on heating; BeO and Al₂O₃ both amphoteri…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 03 alkaline earth metals)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Alkaline Earth Metals.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Which Group 2 metal reacts with water at room temperature?",
+          "C",
+          "Be and Mg need heat/steam."
+        ],
+        [
+          "Q2",
+          "Group 2 oxides react with water to give:",
+          "B",
+          "MO + H₂O → M(OH)₂."
+        ]
+      ]
+    },
+    {
+      "title": "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of Paris and Epsom salt; solubility of hydroxides, carbonates and sulphates of alkaline earth metals; stability of carbonate and nitrate of alkaline earth metals — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 08 molecular formula and uses of quick lime bleaching powder magnesia plaster of paris and epsom salt solubility of hydroxides carbonates and sulphates of alkaline earth metals stability of carbonate and n…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 08 molecular formula and uses of quick lime bleaching powder magnesia plaster of paris and epsom salt solubility of hydroxides carbonates and sulphates of alkaline earth metals stabi…",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Quicklime chemistry: CaCO₃ →(900 °C) CaO + CO₂; CaO + H₂O → Ca(OH)₂ (slaking, exothermic); uses — cement, soil pH correction, drying agent, self-heating army ration cans.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Plaster of Paris: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O (gypsum) — sets by hydration, expands slightly (sharp casts), exothermic; above 200 °C it dehydrates to dead-burnt plaster which will not set.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 08 molecular formula and uses of quick lime bleaching powder magnesia plaster of paris and epsom salt solubility of hydroxides carbonates and sulphates of alkaline earth metals stabi…",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Compounds and Solubility Trends of Alkaline Earth Metals.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Plaster of Paris is:",
+          "B",
+          "Hemihydrate."
+        ],
+        [
+          "Q2",
+          "Bleaching powder is prepared by the action of Cl₂ on:",
+          "A",
+          "Ca(OCl)Cl formation."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    },
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    },
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Alkaline Earth Metals — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Alkaline Earth Metals Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Sodium carbonate: properties (action with CO2, SO2, water, precipitation reactions) and uses",
+        "Alkaline Earth Metals",
+        "Chemistry of metals",
+        "Diagram: Alkaline earth metals - figure 1",
+        "Diagram: Alkaline earth metals - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Alkaline Earth Metals — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Alkaline Earth Metals labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 03 alkaline earth metals.",
+        "$F = m \\cdot a$ (relevant formula for 03 alkaline earth metals)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of Paris and Epsom salt; solubility of hydroxides, carbonates and sulphates of alkaline earth metals; stability of carbonate and nitrate of alkaline earth metals — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of Paris and Epsom salt; solubility of hydroxides, carbonates and sulphates of alkaline earth metals; stability of carbonate and nitrate of alkaline earth metals Chemistry of Metals diagram",
+      "schematic": true,
+      "nodes": [
+        "Sodium carbonate: properties (action with CO2, SO2, water, precipitation reactions) and uses",
+        "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of Paris and Epsom salt; solubility of hydroxides, carbonates and sulphates of alkaline earth metals; stability of carbonate and nitrate of alkaline earth metals",
+        "Chemistry of metals",
+        "Diagram: Molecular formula and uses of quick lime - figure 1",
+        "Diagram: Molecular formula and uses of quick lime - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of Paris and Epsom salt; solubility of hydroxides, carbonates and sulphates of alkaline earth metals; stability of carbonate and nitrate of alkaline earth metals — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Molecular formula and uses of quick lime, bleaching powder, magnesia, plaster of Paris and Epsom salt; solubility of hydroxides, carbonates and sulphates of alkaline earth metals; stability of carbonate and nitrate of alkaline earth metals labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 08 molecular formula and uses of quick lime bleaching powder magnesia plaster of paris and epsom salt solubility of hydroxides carbonates and sulphates of alkaline earth metals stability of carbonate and nitrate of alkaline earth metals.",
+        "$F = m \\cdot a$ (relevant formula for 08 molecular formula and uses of quick lime bleaching powder magnesia plaster of paris and epsom salt solubility of hydroxides carbonates and sulphates of alkaline earth metals stability of carbonate and nitrate of alkaline earth metals)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Alkaline Earth Metals",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Activity series: K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au.",
+          "Group 2 vs Group 1: two-electron removal makes IE₁+IE₂ roughly double, so Group 2 is less reactive, harder, higher-melting, and forms 2+ ions with more covalent character (Be compounds largely covalent).",
+          "Diagonal relationship Be–Mg and Mg–Li... correction: the classic diagonals are Li–Mg and Be–Al — similar charge/size ratio gives similar chemistry (Li₂CO₃ and MgCO₃ both decompose on heating; BeO and Al₂O₃ both amphoteric).",
+          "Core point for 03 alkaline earth metals."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Chemistry of metals",
+          "Diagram: Alkaline earth metals - figure 1",
+          "Diagram: Alkaline earth metals - figure 2",
+          "Diagram: Alkaline earth metals - figure 3",
+          "Key statement for 03 alkaline earth metals."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 03 alkaline earth metals)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Iron from hematite: Fe₂O₃ + 3CO → 2Fe + 3CO₂",
+          "Alkaline-earth chemistry: Mg burns in CO₂ continuing the reaction (2Mg + CO₂ → 2MgO + C), and CaCO₃ decomposes to quicklime on heating — both Group 2 behaviours, unlike Group 1."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Alkaline Earth Metals.",
+          "Solubility trends run in opposite directions — sulphates fall, hydroxides/carbonates rise down group 2. Quote the hydration-vs-lattice energy argument for both.",
+          "Plaster of Paris sets by re-hydrating to gypsum: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O — write it in setting questions."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Give the flame colours of Ca, Sr and Ba.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Which Group 2 metal reacts with water at room temperature?",
-    "saq": "5-mark SAQ: Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection. Use $F = m \\cdot a$ (relevant formula for 03 alkaline earth metals). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Activity series: K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au. Use $F = m \\cdot a$ (relevant formula for 03 alkaline earth metals). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Alkaline earth metals: general characteristics of alkaline earth metals\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -516,6 +1026,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemistry-of-metals/03-alkaline-earth-metals.json",
       "content/notes/concepts/class-11/chemistry/chemistry-of-metals/08-alkaline-earth-compounds-detailed.json",

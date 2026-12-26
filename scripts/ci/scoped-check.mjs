@@ -17,6 +17,7 @@
  * Exit code is non-zero if any selected check fails.
  */
 import { execSync, spawnSync } from "node:child_process";
+import path from "node:path";
 
 // Vitest 4.1.x on Windows keys Node's ESM registry by URL string. `cd /d c:\…`
 // (lowercase drive) loads vitest as file:///c:/… while Vite externalizes
@@ -76,6 +77,7 @@ function areasFor(files) {
       "labManifest",
       "nativeParity",
       "nebAssets",
+      "conceptHd",
     ];
   const a = new Set();
   for (const f of files) {
@@ -102,6 +104,7 @@ function areasFor(files) {
     a.add("nebAssets");
   }
   // The gates always run when note content or mindmap data is in play.
+  if ([...files].some((f) => f.startsWith("content/notes/concepts/class-11/"))) a.add("conceptHd");
   if (a.has("content")) a.add("contentScopes");
   if (a.has("content") || a.has("frontend")) {
     a.add("mindmap");
@@ -274,6 +277,18 @@ const runners = {
       const r = spawnSync(process.execPath, ["content-tools/build-neb-native-assets.mjs", "--check"], {
         stdio: "inherit",
       });
+      return r.status ?? 1;
+    },
+  },
+  conceptHd: {
+    label: "Class 11 high-definition concept enrichment gate",
+    run() {
+      const cwd = process.cwd();
+      const r = spawnSync(
+        path.join(cwd, "node_modules", ".bin", "tsx"),
+        [path.join(cwd, "content-tools", "enrich-class11-concepts-hd.mjs"), "--check"],
+        { stdio: "inherit", cwd: path.join(cwd, "frontend") },
+      );
       return r.status ?? 1;
     },
   },

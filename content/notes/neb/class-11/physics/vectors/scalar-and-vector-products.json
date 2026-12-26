@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "vectors",
@@ -811,6 +811,602 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Vectors), \"Collinear and non-collinear vectors, coplanar and non-coplanar vectors\" is a quantitative concept topic. It builds on: Triangle, parallelogram and polygon laws of vectors; Resolution of vectors; unit vectors. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Triangle, parallelogram and polygon laws of vectors and Resolution of vectors; unit vectors before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity. · The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction. · Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences. · Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction) · Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction · Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Vectors → Diagrams → Diagram: Vector addition (Wikimedia Commons) → Diagram: Collinear and non collinear vectors coplanar and - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: a = 3i + 4j → |a| = 5, â = (3/5, 4/5) — components give the unit vector directly. · Example: displacement 5 m east then 5 m north → resultant 5√2 m at 45° — vector addition in action. · A car travels 3 km east then 4 km north. Find (a) the total distance traveled and (b) the magnitude and direction of displacement. [Solution: (a) Distance $= 3 + 4 = 7\\,\\text{km}$. (b) Displacement magnitude $= \\sqrt{3^2+4^2}=5\\,\\text{km}$, direction $= \\tan^{-1}(4/3) \\approx 53.1°$ north of east.]"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Exam Tip 1: Focus on numerical problems from Collinear and non-collinear vectors, coplanar and non-coplanar vectors · Exam Tip 2: Practice previous year questions on Collinear and non-collinear vectors, coplanar and non-coplanar vectors · Exam Tip 4: Learn the derivations for Collinear and non-collinear vectors, coplanar and non-coplanar vectors thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Resolution of vectors; unit vectors",
+      "Read the core definition: Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this dist…",
+      "Study Vectors",
+      "Study Diagrams",
+      "Study Diagram: Vector addition (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…",
+        "An…"
+      ],
+      "mechanism": [
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "Diagram: Collinear and non collinear vectors coplanar and - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "N…",
+        "Po…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "A…",
+        "Cla…"
+      ],
+      "commonErrors": [
+        "…",
+        "S…",
+        "Al…",
+        "A v…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "E…",
+        "Ex…",
+        "Exa…"
+      ]
+    },
+    "summary": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Vectors",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 99,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "vectors",
+    "syllabusIndex": 99,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Triangle, parallelogram and polygon laws of vectors",
+      "Resolution of vectors; unit vectors"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define and explain Collinear and non-collinear vectors, coplanar and non-coplanar vectors with suitable example.",
+      "Q2. Solve problems related to Collinear and non-collinear vectors, coplanar and non-coplanar vectors.",
+      "Q3. Differentiate between various aspects of Collinear and non-collinear vectors, coplanar and non-coplanar vectors.",
+      "Q4. Derive the key formula related to Collinear and non-collinear vectors, coplanar and non-coplanar vectors.",
+      "Q5. What are the applications of Collinear and non-collinear vectors, coplanar and non-coplanar vectors?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Collinear and non-collinear vectors, coplanar and non-coplanar vectors\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Distance is the same as displacement",
+          "Distance is the total path length (scalar, always positive). Displacement is the straight-line change in position (vector, can be zero even after traveling far). They are equal only for straight-line motion without reversal."
+        ],
+        [
+          "Speed and velocity are the same",
+          "Speed is the scalar rate of distance covered ($v = d/t$). Velocity is the vector rate of displacement ($\\vec{v} = \\Delta\\vec{r}/\\Delta t$). Speed is the magnitude of velocity — $v = |\\vec{v}|$."
+        ],
+        [
+          "All quantities with direction are vectors",
+          "A quantity must also obey vector addition (triangle law) to be a vector. Electric current has direction but adds algebraically, so it is a scalar. Stress has direction but is a tensor, not a vector."
+        ],
+        [
+          "A vector's position in space matters for equality",
+          "Two vectors are equal if they have the same magnitude and direction, regardless of where they are drawn. A free vector can be translated parallel to itself without changing its identity."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If |A + B| = |A − B|, then A and B are:",
+          "B",
+          "Cosθ = 0."
+        ],
+        [
+          "Q2",
+          "A unit vector has magnitude:",
+          "B",
+          "Pure direction."
+        ],
+        [
+          "Q3",
+          "Which statement about Collinear and non-collinear vectors, coplanar and non-coplanar vectors is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Scalar and Vector Products — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Lami's theorem works only for three concurrent forces in equilibrium.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT",
+          "the triangle is half the parallelogram, so the same diagonal/resultant appears in both."
+        ],
+        [
+          "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the vectors placed TAIL-TO-TAIL at the common origin",
+          "not the parallelogram's obtuse interior angle."
+        ],
+        [
+          "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily",
+          "vectors can partially or fully cancel; a closed polygon gives $\\vec{R} = \\vec{0}$, smaller than every individual magnitude."
+        ],
+        [
+          "❌ 'The equilibrant is another name for the resultant.' ✅ They are OPPOSITE",
+          "equilibrant $\\vec{E} = -\\vec{R}$. Same magnitude, opposite direction — the force that balances the system."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Perpendicular vectors ⇒ drop straight to Pythagoras; don't write the full formula.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Two equal vectors have a resultant equal to either vector. The angle between them is:",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "The magnitude of the resultant of two forces P and Q is ALWAYS:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "If a number of vectors are represented head-to-tail by the sides of a polygon, the resultant is represented by:",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "Three concurrent forces in equilibrium satisfy:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "The equilibrant of a force system has magnitude equal to the resultant and direction:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity.",
+        "The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction.",
+        "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+        "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Products — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products Vectors diagram",
+      "schematic": true,
+      "nodes": [
+        "Resolution of vectors; unit vectors",
+        "Scalar and Vector Products",
+        "Vectors",
+        "Diagrams",
+        "Diagram: Vector addition (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Scalar and Vector Products — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Scalar and Vector Products labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+        "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+        "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+        "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+        "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Collinear and non-collinear vectors, coplanar and non-coplanar vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+          "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+          "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers.",
+          "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity.",
+          "The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Vectors",
+          "Diagrams",
+          "Diagram: Vector addition (Wikimedia Commons)",
+          "Diagram: Collinear and non collinear vectors coplanar and - figure 3",
+          "Scalars are specified by magnitude alone while vectors require magnitude and direction and obey vector addition.",
+          "Two vectors are equal only when they have the same magnitude and the same direction regardless of their points of application."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+          "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+          "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: a = 3i + 4j → |a| = 5, â = (3/5, 4/5) — components give the unit vector directly.",
+          "Example: displacement 5 m east then 5 m north → resultant 5√2 m at 45° — vector addition in action."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Distance is the same as displacement — Distance is the total path length (scalar, always positive). Displacement is the straight-line change in position (vector, can be zero even after traveling far). They are equal only for straight-line motion without reversal.",
+          "Speed and velocity are the same — Speed is the scalar rate of distance covered ($v = d/t$). Velocity is the vector rate of displacement ($\\vec{v} = \\Delta\\vec{r}/\\Delta t$). Speed is the magnitude of velocity: $v = |\\vec{v}|$.",
+          "All quantities with direction are vectors — A quantity must also obey vector addition (triangle law) to be a vector. Electric current has direction but adds algebraically, so it is a scalar. Stress has direction but is a tensor, not a vector.",
+          "A vector's position in space matters for equality — Two vectors are equal if they have the same magnitude and direction, regardless of where they are drawn. A free vector can be translated parallel to itself without changing its identity."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+          "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine.",
+          "Exam Tip 1: Focus on numerical problems from Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+          "Exam Tip 2: Practice previous year questions on Collinear and non-collinear vectors, coplanar and non-coplanar vectors"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define and explain Collinear and non-collinear vectors, coplanar and non-coplanar vectors with suitable example.",
+          "Q2. Solve problems related to Collinear and non-collinear vectors, coplanar and non-coplanar vectors."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: If |A + B| = |A − B|, then A and B are:",
     "saq": "5-mark SAQ: Collinear and non-collinear vectors, coplanar and non-coplanar vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction). Write five distinct 1-mark elements.",
@@ -828,6 +1424,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 12,
+    "hdGraphs": 3,
+    "hdDiagrams": 6,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/vectors/01-scalars-and-vectors.json",
       "content/notes/concepts/class-11/physics/vectors/03-scalar-vector-products.json",

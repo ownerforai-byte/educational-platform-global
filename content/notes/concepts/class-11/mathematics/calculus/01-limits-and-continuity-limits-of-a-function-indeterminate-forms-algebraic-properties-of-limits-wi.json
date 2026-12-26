@@ -1,294 +1,700 @@
 {
-    "title":  "Limits and continuity: limits of a function, indeterminat…",
-    "unitSlug":  "calculus",
-    "topicSlug":  "limits-and-continuity-limits-of-a-function-indeterminate-forms-algebraic-properties-of-limits-wi",
-    "topicTitle":  "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
-    "relevance":  100,
-    "source":  "generated",
-    "generatedAt":  "2026-09-10T13:48:26.104Z",
-    "notes":  [
-                  "## 1. Topic Introduction — Limits as a System\n\nThis canonical consolidates the **limit of a function**, the **indeterminate forms**, and the **algebraic properties of limits** — the operating system every later technique runs on.",
-                  "## 2. Fundamental Concepts\n\n### 2.1 The definition, restated\n\n- **lim_{x→a} f(x) = L** ⟺ f(x) can be made arbitrarily close to L by taking x sufficiently close to a (x ≠ a). The limit is about the **neighbourhood**, not the point.\n\n### 2.2 The indeterminate forms\n\n- **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰** — seven forms where substitution fails and transformation is mandatory. Each is a *shape*, not a value: 0/0 candidates can converge to anything (x/x → 1; x²/x² → 1; x·0 forms vary).\n- **Determinate outcomes:** c/0⁺ → +∞, c/0⁻ → −∞ (c ≠ 0), 0/∞ → 0, ∞/c → ∞ — these need no transformation.\n\n### 2.3 The algebraic properties (theorems)\n\n- If lim f = L and lim g = M (both finite): **sum:** lim (f+g) = L + M; **product:** lim fg = LM; **quotient:** lim f/g = L/M (M ≠ 0); **constant multiple:** lim cf = cL; **power:** lim fⁿ = Lⁿ.\n- **Root property:** lim ⁿ√f = ⁿ√L (L ≥ 0 for even n).\n- **Sandwich (squeeze) theorem:** g ≤ f ≤ h with lim g = lim h = L ⟹ lim f = L.\n- **Composition:** lim_{x→a} f(g(x)) = f(lim_{x→a} g(x)) when f is continuous at the inner limit.\n\n### 2.4 The method ladder\n\n- Substitution → factor/conjugate (0/0) → degree comparison (∞/∞) → standard limits → squeeze. Properties justify every step: splitting a fraction into factors is the product theorem; steering through u is the composition theorem.",
-                  "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Limit** | Neighbourhood approach value | x → 2 behaviour |\n| **Indeterminate form** | Shape needing transformation | 0/0 |\n| **Limit theorems** | Sum/product/quotient rules | split and multiply |\n| **Squeeze theorem** | Bounded between convergent pair | sin x/x proof |",
-                  "## 4. Detailed Explanation\n\n### 4.1 Why indeterminate ≠ undefined\n\n- 0/0 is *undetermined*, not *nonexistent*: the neighbourhood values may conspire toward any number, ∞, or nothing. The form is a flag to investigate, not a verdict.\n\n### 4.2 The theorems as a licence system\n\n- Splitting (x²−4)/(x−2) into (x+2)·(x−2)/(x−2) uses the product theorem — but only after each factor\u0027s limit exists. The theorems have hypotheses; the licence metaphor keeps them visible.\n\n### 4.3 Squeeze as the endgame\n\n- When algebra cannot isolate the value (oscillating factors), bounding does. The squeeze theorem is the only property that works without an explicit formula for f.",
-                  "## 5. Comparison Tables\n\n**Forms triage**\n\n| Form | Meaning | First tool |\n|---|---|---|\n| 0/0 | shared zero | factor/conjugate |\n| ∞/∞ | race of growths | degree comparison |\n| ∞ − ∞ | difference of giants | conjugate/combine |\n| 1^∞ | power tug | bridge e^{lim uv} |\n| c/0 | determinate | ±∞ by sign |",
-                  "## 6. Common Confusions\n\n**lim f = L does not need f(a) = L:** the point is excluded — that is why 0/0 limits exist at all.",
-                  "**Splitting without existence:** the product theorem fails if a factor\u0027s limit DNE — regroup before splitting.",
-                  "**c/0 is not indeterminate:** it is determinately infinite (with sign from the side); only 0/0 needs work.",
-                  "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (4 − 4)/0 = **0/0** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2); cancel (x ≠ 2 licensed): x + 2. **Substitute:** 2 + 2 = **4**. (Cross-check via the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹: 2·2 = 4 ✓.)",
-                  "**NEB-style (2m): State the seven indeterminate forms and show that 0/0 has no fixed value.** — The forms: **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰**. **No fixed value:** (x² − 4)/(x − 2) → 4; (x³ − 8)/(x − 2) → 12; (x − 2)²/(x − 2) → 0; (x − 2)/(x − 2)² → ∞ — all are 0/0 at x = 2 yet converge differently ⟹ the form alone determines nothing; the specific functions decide.",
-                  "**NEB-style (3m): Prove the product rule for limits: if lim_{x→a} f = L and lim_{x→a} g = M (finite), then lim_{x→a} f·g = LM.** — Write f = L + α, g = M + β where α, β → 0 (this is what the limits mean). Then fg = LM + Lβ + Mα + αβ, so |fg − LM| ≤ |L||β| + |M||α| + |α||β|. Given ε \u003e 0, choose δ so that |α|, |β| \u003c min(1, ε/(3(|L|+1)), ε/(3(|M|+1))); then |fg − LM| \u003c ε. Hence lim fg = LM ∎ — the decomposition f = L + (f − L) is the standard trick that turns limit theorems into algebra.",
-                  "## 8. Deep Conceptual — The Theorems Do Not Reverse\n\n- **The converses fail:** lim (f + g) can exist while lim f and lim g do not — take f = |x|/x (sides ±1) and g = −|x|/x: the sum is 0 everywhere, yet neither piece has a limit at 0. Similarly lim fg can exist with neither factor converging (f = g = the Dirichlet-style oscillator: product of two wild functions can be tame).\n- **Why this matters:** the limit theorems are **one-way licences** — they certify the limit of a combination from the limits of the parts, never the reverse. Diagnosing \"why can\u0027t I split this limit?\" is precisely the skill of citing hypotheses.\n- **Squeeze is the only non-algebraic property:** it needs no formula for f, only bounds — which is why it is the tool of last resort for oscillating integrands.",
-                  "## 9. Deep Conceptual — Epsilon–Delta for the Working Student\n\n- **Proving lim_{x→a} f(x) = L by ε–δ** is a recipe: (1) simplify |f(x) − L| algebraically; (2) factor out |x − a|; (3) bound the leftover factor on a preliminary window (say |x − a| \u003c 1); (4) choose δ = min(1, ε/bound).\n- **The preliminary window is the whole trick:** it converts an unknown factor into a constant, making δ computable. This is the same \"restrict then divide\" move used in every first-principles derivative proof.\n- **Disproving a limit:** exhibit one ε \u003e 0 for which **no** δ works — typically by finding two sequences approaching a whose images converge to different values (the sequential test in ε-clothing).",
-                  "## 10. Deep Conceptual — Indeterminate Forms as Dimensional Analysis\n\n- Each form encodes a **race between two rates**: 0/0 is \"which vanishes faster\", ∞/∞ is \"which grows faster\", 0·∞ is \"collapse versus explosion\", 1^∞ is \"approach to 1 versus unbounded exponent\". The answer is always decided by the **relative rates**, never the individual behaviours.\n- This is why the same algebraic trick (factoring out the dominant term) resolves both 0/0 and ∞/∞: in both cases you isolate the race\u0027s deciding factor and let the rest collapse to 1 or 0.\n- **Exam instinct:** name the race, identify the two contestants, compare their orders (degree, exponent, logarithm) — the form\u0027s species tells you which comparison to run.",
-                  "```svg 0/0 is a question, not a number\n\u003csvg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"\u003e\u003crect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/\u003e\u003cg text-anchor=\"middle\"\u003e\u003crect x=\"110\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/\u003e\u003ctext x=\"200\" y=\"95\" fill=\"#991b1b\"\u003e0/0, \u0026#8734;/\u0026#8734;\u003c/text\u003e\u003ctext x=\"200\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003eundetermined: keep working\u003c/text\u003e\u003crect x=\"370\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/\u003e\u003ctext x=\"460\" y=\"95\" fill=\"#166534\"\u003efactor, rationalise, L\u003c/text\u003e\u003ctext x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003eresolved limit\u003c/text\u003e\u003c/g\u003e\u003c/svg\u003e\n```",
-                  "## Calculus",
-                  "The derivative measures instantaneous rate of change: slope of the tangent, f\u0027(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f\u0027 = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
-                  "### Diagram: Limits and continuity limits of a function - figure 2\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 2 graph sketch\"\u003e\n\n  \u003cline x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cline x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex\u003c/text\u003e\n  \u003ctext x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\"\u003ef(x)\u003c/text\u003e\n  \u003cpolyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/\u003e\n  \u003ctext x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003efunction shape\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits and continuity limits of a function - figure 2\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limits and continuity limits of a function - figure 3\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 3 reasoning steps\"\u003e\n\u003crect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003egiven\u003c/text\u003e\n  \u003crect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eformula\u003c/text\u003e\n  \u003crect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esimplify\u003c/text\u003e\n  \u003crect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/\u003e\n  \u003ctext x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eanswer\u003c/text\u003e\n  \u003cpolyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/\u003e\n  \u003cpolyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/\u003e\n  \u003cpolygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits and continuity limits of a function - figure 3\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limits and continuity limits of a function - figure 4\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 4 summary table\"\u003e\n\u003crect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eidea\u003c/text\u003e\n  \u003crect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003erule\u003c/text\u003e\n  \u003crect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eexample\u003c/text\u003e\n  \u003crect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003edefinition\u003c/text\u003e\n  \u003crect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003estate it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ea² − b²\u003c/text\u003e\n  \u003crect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eproperty\u003c/text\u003e\n  \u003crect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003eapply it\u003c/text\u003e\n  \u003crect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003e(a − b)(a + b)\u003c/text\u003e\n  \u003crect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003echeck\u003c/text\u003e\n  \u003crect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003esubstitute\u003c/text\u003e\n  \u003crect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/\u003e\n  \u003ctext x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ex = 1\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits and continuity limits of a function - figure 4\u003c/text\u003e\n\u003c/svg\u003e\n```",
-                  "### Diagram: Limits and continuity limits of a function - figure 5\n\n```svg\n\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 5 parts sketch\"\u003e\n\u003cpath d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e50%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e30%\u003c/text\u003e\n  \u003cpath d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\"\u003e20%\u003c/text\u003e\n  \u003crect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 1\u003c/text\u003e\n  \u003crect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 2\u003c/text\u003e\n  \u003crect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/\u003e\n  \u003ctext x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\"\u003ecase 3\u003c/text\u003e\n  \u003ctext x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\"\u003eLimits and continuity limits of a function - figure 5\u003c/text\u003e\n\u003c/svg\u003e\n```"
-              ],
-    "confusion":  [
-                      "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
-                      "❌ answer with no steps → ✅ show each step and box the result.",
-                      "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l\u0027hôpital: lim f/g = lim f\u0027/g\u0027 (when applicable).."
-                  ],
-    "bounds":  [
-                   "Covers only: limits, continuity: limits of a function, indeterminate forms, algebraic properties of limits (within Calculus).",
-                   "Out of scope here: topics of neighbouring units in Mathematics — don\u0027t mix them.",
-                   "State the limit / condition where a formula or rule stops being valid before applying it.",
-                   "Limit to remember: indeterminate forms 0/0, ∞/∞, 0·∞ → l\u0027hôpital: lim f/g = lim f\u0027/g\u0027 (when applicable)."
-               ],
-    "practice":  [
-                     "Find lim_{x→2} (x² − 4)/(x − 2).",
-                     "List the seven indeterminate forms and show 0/0 has no fixed value.",
-                     "Prove the product rule for limits."
-                 ],
-    "universalFacts":  [
-                           "Speedometer needles settle as wheels spin faster - the reading approaches a limit the needle never holds at any instant: neighbourhood, not point."
-                       ],
-    "examples":  [
-                     "***The no-fixed-value demo*** - four different 0/0 limits at x = 2 converge to 4, 12, 0, inf: the form flags the investigation, the functions decide the answer."
-                 ],
-    "practiceQuestions":  [
-                              "**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (2² − 4)/(2 − 2) = 0/0 — **indeterminate** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2) (difference of squares), so (x² − 4)/(x − 2) = **x + 2 for x ≠ 2** — the cancellation is licensed on the punctured neighbourhood. **Substitute:** 2 + 2 = **4**. **Cross-check:** the algebraic star lim_{x→a} (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 2, a = 2 gives 2·2¹ = 4 ✓. The two routes agree — the star *is* the factoring method compressed.",
-                              "**NEB-style (2m): State the seven indeterminate forms and demonstrate that the 0/0 form has no fixed value.** — **The seven forms:** 0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰ — each names a *shape* of failure, not a value. **Demonstration:** at x = 2, all four of these are 0/0: (x² − 4)/(x − 2) → **4**; (x³ − 8)/(x − 2) → **12**; (x − 2)²/(x − 2) → **0**; (x − 2)/(x − 2)² → **∞**. Same form, four different outcomes ⟹ the form is a *flag to transform*, never an answer. **Contrast:** c/0 (c ≠ 0) is **determinate** — the quotient grows without bound, sign depending on the side — and needs no transformation, only a sign analysis.",
-                              "**NEB-style (3m): Prove the product rule: if lim_{x→a} f(x) = L and lim_{x→a} g(x) = M (both finite), then lim_{x→a} f(x)g(x) = LM.** — **Decomposition:** write f = L + α and g = M + β, where α = f − L → 0 and β = g − M → 0 as x → a — this is precisely what the two limits assert. **Expand:** fg = (L + α)(M + β) = **LM + Lβ + Mα + αβ**, so |fg − LM| ≤ |L|·|β| + |M|·|α| + |α|·|β|. **Epsilon bookkeeping:** given ε \u003e 0, choose δ so that for |x − a| \u003c δ: |α| \u003c 1 and |α| \u003c ε/(3(|M|+1)), and |β| \u003c ε/(3(|L|+1)). Then |fg − LM| ≤ |L|·ε/(3(|L|+1)) + |M|·ε/(3(|M|+1)) + 1·ε/3 \u003c ε/3 + ε/3 + ε/3 = ε. **Conclusion:** lim fg = LM ∎. The decomposition f = L + (f − L) — \"the limit plus a vanishing error\" — is the master trick behind every limit theorem.",
-                              "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→3} (2x − 5) = 1.** — **Setup:** given ε \u003e 0, we must find δ \u003e 0 such that 0 \u003c |x − 3| \u003c δ ⟹ |(2x − 5) − 1| \u003c ε. **Simplify the target:** |(2x − 5) − 1| = |2x − 6| = **2|x − 3|** — the error is exactly twice the input distance. **Choose δ:** take **δ = ε/2**. Then |x − 3| \u003c δ ⟹ |2x − 6| = 2|x − 3| \u003c 2·(ε/2) = ε ✓. **Conclusion:** lim_{x→3} (2x − 5) = 1 ∎. **Conceptual reading:** for linear functions the error is a *constant multiple* of the input distance, so δ = ε/slope works exactly — no preliminary window needed. The slope 2 is, of course, the derivative — ε–δ for linear functions is the derivative wearing a formal costume.",
-                              "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→2} x² = 4.** — **Setup:** given ε \u003e 0, find δ \u003e 0 with |x − 2| \u003c δ ⟹ |x² − 4| \u003c ε. **Factor:** |x² − 4| = |x + 2|·|x − 2| — the unwanted factor |x + 2| must be tamed. **Preliminary window:** restrict |x − 2| \u003c 1, i.e. 1 \u003c x \u003c 3, so |x + 2| \u003c 5. Then |x² − 4| \u003c 5|x − 2|. **Choose δ = min(1, ε/5):** then |x − 2| \u003c δ forces both the window and |x² − 4| \u003c 5·(ε/5) = ε ✓. **Conclusion:** lim_{x→2} x² = 4 ∎. **Deep point:** the preliminary window converts the *unknown* factor |x + 2| into the *constant* 5 — the universal trick for every nonlinear ε–δ proof, and the reason δ is a min(), never a bare formula.",
-                              "**NEB-style (6m): For f(x) = x + 1 (x \u003c 2), f(2) = 5, f(x) = 8 − x (x \u003e 2): find LHL, RHL, decide whether lim_{x→2} f(x) exists, and discuss continuity.** — **Left-hand limit** (left branch): lim_{x→2⁻} (x + 1) = **3**. **Right-hand limit** (right branch): lim_{x→2⁺} (8 − x) = **6**. **Existence verdict:** the two sides are finite but **3 ≠ 6** ⟹ the two-sided limit **does not exist** — f has a **jump discontinuity** at x = 2 with jump size 6 − 3 = 3. **Continuity analysis:** f(2) = 5 equals neither side ⟹ f is continuous at 2 from neither side; changing f(2) cannot help (it can match at most one branch). **Deep conceptual point:** the assigned value f(2) = 5 is a *third independent claim* — here it disagrees with both sides, producing a graph with a **floating dot** at (2, 5) suspended between the two rays. The existence of a limit is a property of the **neighbourhoods**; the value of f(a) is a property of the **point** — continuity demands all three agree, and this example breaks all three pairwise agreements at once.",
-                              "**NEB-style (5m): Use the squeeze theorem to evaluate lim_{x→0} x² cos(1/x²), and explain why no algebraic method can resolve it.** — **The obstacle:** cos(1/x²) oscillates infinitely fast near 0 (its argument → ∞), so it has no limit and no standard-limit steering applies — algebra is powerless. **The bounds:** −1 ≤ cos(1/x²) ≤ 1 for every x ≠ 0; multiplying by the non-negative x²: **−x² ≤ x² cos(1/x²) ≤ x²**. **The squeeze:** both bounds → 0 as x → 0, so by the squeeze theorem the limit is **0**. **Deep conceptual point:** the squeeze theorem is the *only* property that works without an explicit formula for the limit — it replaces computation with **bounding**. The factor x² is a *damping coefficient*: wild oscillation squeezed between vanishing walls must itself vanish. The same pattern certifies continuity of x² sin(1/x) at 0 and underlies every \"bounded times vanishing\" argument in analysis."
-                          ],
-    "formulas":  [
-                     "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ",
-                     "squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L",
-                     "forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
-                 ],
-    "numericals":  [
-                       "lim(x→0) (1 − cos x)/x² = 1/2 — from 1 − cos x = 2sin²(x/2) and the standard sine limit.",
-                       "lim(x→∞) (1 + 2/n)ⁿ = e² — the compound-interest limit (1 + k/n)ⁿ → eᵏ."
-                   ],
-    "keyPoints":  [
-                      "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 =\u003e +-inf (sign by side), 0/inf =\u003e 0, inf/c =\u003e inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g \u003c= f \u003c= h with common limit L =\u003e lim f = L. Composition theorem: f continuous at inner limit =\u003e lim f(g(x)) = f(lim g(x)). Method ladder: substitute -\u003e factor/conjugate -\u003e degree comparison -\u003e standard limits -\u003e squeeze."
-                  ],
-    "summary":  "Limits form a **system**. The **definition** is neighbourhoodal — x approaches, never arrives — which is exactly why 0/0 limits can exist. The **seven indeterminate forms** (0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰) are flags for transformation, provably value-free: four 0/0 examples at x = 2 land on 4, 12, 0, ∞. The **algebraic properties** — sum, product, quotient, constant multiple, power, root — are theorems with hypotheses (finite limits, non-zero denominators), proved by the master decomposition f = L + (f − L); the **squeeze theorem** handles what algebra cannot (oscillation), and the **composition theorem** licenses u-substitution. The **method ladder** — substitute, factor/conjugate, degree comparison, standard limits, squeeze — turns every limit into a diagnosis: classify the form, cite the licence, transform, answer. NEB 2023\u0027s (x²−4)/(x−2) → 4 is the ladder\u0027s first rung in action.",
-    "mcqs":  [
-                 {
-                     "question":  "Which of the following is a distinct sub-topic under \"Limits and continuity: limits of a function, indeterminat…\"?",
-                     "options":  [
-                                     "Limits",
-                                     "Continuity: limits of a function",
-                                     "Unrelated topic",
-                                     "None of the above"
-                                 ],
-                     "answer":  "Limits",
-                     "explanation":  "Limits is listed among the official sub-ideas of Limits and continuity: limits of a function, indeterminat…; the others are not part of this topic."
-                 },
-                 {
-                     "question":  "A common examiner point on \"Limits and continuity: limits of a function, indeterminat…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
-                     "options":  [
-                                     "True",
-                                     "False"
-                                 ],
-                     "answer":  "True",
-                     "explanation":  "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
-                 }
-             ],
-    "examShortTricks":  [
-                            "Substitute first, classify the form, then act. 0/0: factor or conjugate. inf/inf: degrees. Cite the property you use. Squeeze for oscillation."
-                        ],
-    "enrichedContent":  {
-                            "notes":  [
-                                          "## 1. Topic Introduction — Limits as a System\n\nThis canonical consolidates the **limit of a function**, the **indeterminate forms**, and the **algebraic properties of limits** — the operating system every later technique runs on.",
-                                          "## 2. Fundamental Concepts\n\n### 2.1 The definition, restated\n\n- **lim_{x→a} f(x) = L** ⟺ f(x) can be made arbitrarily close to L by taking x sufficiently close to a (x ≠ a). The limit is about the **neighbourhood**, not the point.\n\n### 2.2 The indeterminate forms\n\n- **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰** — seven forms where substitution fails and transformation is mandatory. Each is a *shape*, not a value: 0/0 candidates can converge to anything (x/x → 1; x²/x² → 1; x·0 forms vary).\n- **Determinate outcomes:** c/0⁺ → +∞, c/0⁻ → −∞ (c ≠ 0), 0/∞ → 0, ∞/c → ∞ — these need no transformation.\n\n### 2.3 The algebraic properties (theorems)\n\n- If lim f = L and lim g = M (both finite): **sum:** lim (f+g) = L + M; **product:** lim fg = LM; **quotient:** lim f/g = L/M (M ≠ 0); **constant multiple:** lim cf = cL; **power:** lim fⁿ = Lⁿ.\n- **Root property:** lim ⁿ√f = ⁿ√L (L ≥ 0 for even n).\n- **Sandwich (squeeze) theorem:** g ≤ f ≤ h with lim g = lim h = L ⟹ lim f = L.\n- **Composition:** lim_{x→a} f(g(x)) = f(lim_{x→a} g(x)) when f is continuous at the inner limit.\n\n### 2.4 The method ladder\n\n- Substitution → factor/conjugate (0/0) → degree comparison (∞/∞) → standard limits → squeeze. Properties justify every step: splitting a fraction into factors is the product theorem; steering through u is the composition theorem.",
-                                          "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Limit** | Neighbourhood approach value | x → 2 behaviour |\n| **Indeterminate form** | Shape needing transformation | 0/0 |\n| **Limit theorems** | Sum/product/quotient rules | split and multiply |\n| **Squeeze theorem** | Bounded between convergent pair | sin x/x proof |",
-                                          "## 4. Detailed Explanation\n\n### 4.1 Why indeterminate ≠ undefined\n\n- 0/0 is *undetermined*, not *nonexistent*: the neighbourhood values may conspire toward any number, ∞, or nothing. The form is a flag to investigate, not a verdict.\n\n### 4.2 The theorems as a licence system\n\n- Splitting (x²−4)/(x−2) into (x+2)·(x−2)/(x−2) uses the product theorem — but only after each factor\u0027s limit exists. The theorems have hypotheses; the licence metaphor keeps them visible.\n\n### 4.3 Squeeze as the endgame\n\n- When algebra cannot isolate the value (oscillating factors), bounding does. The squeeze theorem is the only property that works without an explicit formula for f.",
-                                          "## 5. Comparison Tables\n\n**Forms triage**\n\n| Form | Meaning | First tool |\n|---|---|---|\n| 0/0 | shared zero | factor/conjugate |\n| ∞/∞ | race of growths | degree comparison |\n| ∞ − ∞ | difference of giants | conjugate/combine |\n| 1^∞ | power tug | bridge e^{lim uv} |\n| c/0 | determinate | ±∞ by sign |",
-                                          "## 6. Common Confusions\n\n**lim f = L does not need f(a) = L:** the point is excluded — that is why 0/0 limits exist at all.",
-                                          "**Splitting without existence:** the product theorem fails if a factor\u0027s limit DNE — regroup before splitting.",
-                                          "**c/0 is not indeterminate:** it is determinately infinite (with sign from the side); only 0/0 needs work.",
-                                          "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (4 − 4)/0 = **0/0** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2); cancel (x ≠ 2 licensed): x + 2. **Substitute:** 2 + 2 = **4**. (Cross-check via the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹: 2·2 = 4 ✓.)",
-                                          "**NEB-style (2m): State the seven indeterminate forms and show that 0/0 has no fixed value.** — The forms: **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰**. **No fixed value:** (x² − 4)/(x − 2) → 4; (x³ − 8)/(x − 2) → 12; (x − 2)²/(x − 2) → 0; (x − 2)/(x − 2)² → ∞ — all are 0/0 at x = 2 yet converge differently ⟹ the form alone determines nothing; the specific functions decide.",
-                                          "**NEB-style (3m): Prove the product rule for limits: if lim_{x→a} f = L and lim_{x→a} g = M (finite), then lim_{x→a} f·g = LM.** — Write f = L + α, g = M + β where α, β → 0 (this is what the limits mean). Then fg = LM + Lβ + Mα + αβ, so |fg − LM| ≤ |L||β| + |M||α| + |α||β|. Given ε \u003e 0, choose δ so that |α|, |β| \u003c min(1, ε/(3(|L|+1)), ε/(3(|M|+1))); then |fg − LM| \u003c ε. Hence lim fg = LM ∎ — the decomposition f = L + (f − L) is the standard trick that turns limit theorems into algebra.",
-                                          "## 8. Deep Conceptual — The Theorems Do Not Reverse\n\n- **The converses fail:** lim (f + g) can exist while lim f and lim g do not — take f = |x|/x (sides ±1) and g = −|x|/x: the sum is 0 everywhere, yet neither piece has a limit at 0. Similarly lim fg can exist with neither factor converging (f = g = the Dirichlet-style oscillator: product of two wild functions can be tame).\n- **Why this matters:** the limit theorems are **one-way licences** — they certify the limit of a combination from the limits of the parts, never the reverse. Diagnosing \"why can\u0027t I split this limit?\" is precisely the skill of citing hypotheses.\n- **Squeeze is the only non-algebraic property:** it needs no formula for f, only bounds — which is why it is the tool of last resort for oscillating integrands.",
-                                          "## 9. Deep Conceptual — Epsilon–Delta for the Working Student\n\n- **Proving lim_{x→a} f(x) = L by ε–δ** is a recipe: (1) simplify |f(x) − L| algebraically; (2) factor out |x − a|; (3) bound the leftover factor on a preliminary window (say |x − a| \u003c 1); (4) choose δ = min(1, ε/bound).\n- **The preliminary window is the whole trick:** it converts an unknown factor into a constant, making δ computable. This is the same \"restrict then divide\" move used in every first-principles derivative proof.\n- **Disproving a limit:** exhibit one ε \u003e 0 for which **no** δ works — typically by finding two sequences approaching a whose images converge to different values (the sequential test in ε-clothing).",
-                                          "## 10. Deep Conceptual — Indeterminate Forms as Dimensional Analysis\n\n- Each form encodes a **race between two rates**: 0/0 is \"which vanishes faster\", ∞/∞ is \"which grows faster\", 0·∞ is \"collapse versus explosion\", 1^∞ is \"approach to 1 versus unbounded exponent\". The answer is always decided by the **relative rates**, never the individual behaviours.\n- This is why the same algebraic trick (factoring out the dominant term) resolves both 0/0 and ∞/∞: in both cases you isolate the race\u0027s deciding factor and let the rest collapse to 1 or 0.\n- **Exam instinct:** name the race, identify the two contestants, compare their orders (degree, exponent, logarithm) — the form\u0027s species tells you which comparison to run.",
-                                          "```svg 0/0 is a question, not a number\n\u003csvg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"\u003e\u003crect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/\u003e\u003cg text-anchor=\"middle\"\u003e\u003crect x=\"110\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/\u003e\u003ctext x=\"200\" y=\"95\" fill=\"#991b1b\"\u003e0/0, \u0026#8734;/\u0026#8734;\u003c/text\u003e\u003ctext x=\"200\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003eundetermined: keep working\u003c/text\u003e\u003crect x=\"370\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/\u003e\u003ctext x=\"460\" y=\"95\" fill=\"#166534\"\u003efactor, rationalise, L\u003c/text\u003e\u003ctext x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\"\u003eresolved limit\u003c/text\u003e\u003c/g\u003e\u003c/svg\u003e\n```"
-                                      ],
-                            "keyPoints":  [
-                                              "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 =\u003e +-inf (sign by side), 0/inf =\u003e 0, inf/c =\u003e inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g \u003c= f \u003c= h with common limit L =\u003e lim f = L. Composition theorem: f continuous at inner limit =\u003e lim f(g(x)) = f(lim g(x)). Method ladder: substitute -\u003e factor/conjugate -\u003e degree comparison -\u003e standard limits -\u003e squeeze."
-                                          ],
-                            "importantConcepts":  [
-                                                      "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold."
-                                                  ],
-                            "examples":  [
-                                             "***The no-fixed-value demo*** - four different 0/0 limits at x = 2 converge to 4, 12, 0, inf: the form flags the investigation, the functions decide the answer."
-                                         ],
-                            "universalFacts":  [
-                                                   "Speedometer needles settle as wheels spin faster - the reading approaches a limit the needle never holds at any instant: neighbourhood, not point."
-                                               ],
-                            "importantStatements":  [
-                                                        "\"If lim f = L and lim g = M then lim(f+g) = L+M, lim(fg) = LM, lim(f/g) = L/M (M != 0); squeeze: bounded between equals shares their limit.\""
-                                                    ],
-                            "importantNotes":  [
-                                                   "Verified PYQ: NEB 2023 lim (x^2-4)/(x-2) = 4 - assigned to this row. Other items NEB-style practice."
-                                               ],
-                            "examShortTricks":  [
-                                                    "Substitute first, classify the form, then act. 0/0: factor or conjugate. inf/inf: degrees. Cite the property you use. Squeeze for oscillation."
-                                                ],
-                            "examNotes":  [
-                                              "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks."
-                                          ],
-                            "formulas":  [
-                                             "- lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ\n- squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L\n- forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
-                                         ],
-                            "practice":  [
-                                             "Find lim_{x→2} (x² − 4)/(x − 2).",
-                                             "List the seven indeterminate forms and show 0/0 has no fixed value.",
-                                             "Prove the product rule for limits."
-                                         ],
-                            "practiceQuestions":  [
-                                                      "**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (2² − 4)/(2 − 2) = 0/0 — **indeterminate** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2) (difference of squares), so (x² − 4)/(x − 2) = **x + 2 for x ≠ 2** — the cancellation is licensed on the punctured neighbourhood. **Substitute:** 2 + 2 = **4**. **Cross-check:** the algebraic star lim_{x→a} (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 2, a = 2 gives 2·2¹ = 4 ✓. The two routes agree — the star *is* the factoring method compressed.",
-                                                      "**NEB-style (2m): State the seven indeterminate forms and demonstrate that the 0/0 form has no fixed value.** — **The seven forms:** 0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰ — each names a *shape* of failure, not a value. **Demonstration:** at x = 2, all four of these are 0/0: (x² − 4)/(x − 2) → **4**; (x³ − 8)/(x − 2) → **12**; (x − 2)²/(x − 2) → **0**; (x − 2)/(x − 2)² → **∞**. Same form, four different outcomes ⟹ the form is a *flag to transform*, never an answer. **Contrast:** c/0 (c ≠ 0) is **determinate** — the quotient grows without bound, sign depending on the side — and needs no transformation, only a sign analysis.",
-                                                      "**NEB-style (3m): Prove the product rule: if lim_{x→a} f(x) = L and lim_{x→a} g(x) = M (both finite), then lim_{x→a} f(x)g(x) = LM.** — **Decomposition:** write f = L + α and g = M + β, where α = f − L → 0 and β = g − M → 0 as x → a — this is precisely what the two limits assert. **Expand:** fg = (L + α)(M + β) = **LM + Lβ + Mα + αβ**, so |fg − LM| ≤ |L|·|β| + |M|·|α| + |α|·|β|. **Epsilon bookkeeping:** given ε \u003e 0, choose δ so that for |x − a| \u003c δ: |α| \u003c 1 and |α| \u003c ε/(3(|M|+1)), and |β| \u003c ε/(3(|L|+1)). Then |fg − LM| ≤ |L|·ε/(3(|L|+1)) + |M|·ε/(3(|M|+1)) + 1·ε/3 \u003c ε/3 + ε/3 + ε/3 = ε. **Conclusion:** lim fg = LM ∎. The decomposition f = L + (f − L) — \"the limit plus a vanishing error\" — is the master trick behind every limit theorem.",
-                                                      "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→3} (2x − 5) = 1.** — **Setup:** given ε \u003e 0, we must find δ \u003e 0 such that 0 \u003c |x − 3| \u003c δ ⟹ |(2x − 5) − 1| \u003c ε. **Simplify the target:** |(2x − 5) − 1| = |2x − 6| = **2|x − 3|** — the error is exactly twice the input distance. **Choose δ:** take **δ = ε/2**. Then |x − 3| \u003c δ ⟹ |2x − 6| = 2|x − 3| \u003c 2·(ε/2) = ε ✓. **Conclusion:** lim_{x→3} (2x − 5) = 1 ∎. **Conceptual reading:** for linear functions the error is a *constant multiple* of the input distance, so δ = ε/slope works exactly — no preliminary window needed. The slope 2 is, of course, the derivative — ε–δ for linear functions is the derivative wearing a formal costume.",
-                                                      "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→2} x² = 4.** — **Setup:** given ε \u003e 0, find δ \u003e 0 with |x − 2| \u003c δ ⟹ |x² − 4| \u003c ε. **Factor:** |x² − 4| = |x + 2|·|x − 2| — the unwanted factor |x + 2| must be tamed. **Preliminary window:** restrict |x − 2| \u003c 1, i.e. 1 \u003c x \u003c 3, so |x + 2| \u003c 5. Then |x² − 4| \u003c 5|x − 2|. **Choose δ = min(1, ε/5):** then |x − 2| \u003c δ forces both the window and |x² − 4| \u003c 5·(ε/5) = ε ✓. **Conclusion:** lim_{x→2} x² = 4 ∎. **Deep point:** the preliminary window converts the *unknown* factor |x + 2| into the *constant* 5 — the universal trick for every nonlinear ε–δ proof, and the reason δ is a min(), never a bare formula.",
-                                                      "**NEB-style (6m): For f(x) = x + 1 (x \u003c 2), f(2) = 5, f(x) = 8 − x (x \u003e 2): find LHL, RHL, decide whether lim_{x→2} f(x) exists, and discuss continuity.** — **Left-hand limit** (left branch): lim_{x→2⁻} (x + 1) = **3**. **Right-hand limit** (right branch): lim_{x→2⁺} (8 − x) = **6**. **Existence verdict:** the two sides are finite but **3 ≠ 6** ⟹ the two-sided limit **does not exist** — f has a **jump discontinuity** at x = 2 with jump size 6 − 3 = 3. **Continuity analysis:** f(2) = 5 equals neither side ⟹ f is continuous at 2 from neither side; changing f(2) cannot help (it can match at most one branch). **Deep conceptual point:** the assigned value f(2) = 5 is a *third independent claim* — here it disagrees with both sides, producing a graph with a **floating dot** at (2, 5) suspended between the two rays. The existence of a limit is a property of the **neighbourhoods**; the value of f(a) is a property of the **point** — continuity demands all three agree, and this example breaks all three pairwise agreements at once.",
-                                                      "**NEB-style (5m): Use the squeeze theorem to evaluate lim_{x→0} x² cos(1/x²), and explain why no algebraic method can resolve it.** — **The obstacle:** cos(1/x²) oscillates infinitely fast near 0 (its argument → ∞), so it has no limit and no standard-limit steering applies — algebra is powerless. **The bounds:** −1 ≤ cos(1/x²) ≤ 1 for every x ≠ 0; multiplying by the non-negative x²: **−x² ≤ x² cos(1/x²) ≤ x²**. **The squeeze:** both bounds → 0 as x → 0, so by the squeeze theorem the limit is **0**. **Deep conceptual point:** the squeeze theorem is the *only* property that works without an explicit formula for the limit — it replaces computation with **bounding**. The factor x² is a *damping coefficient*: wild oscillation squeezed between vanishing walls must itself vanish. The same pattern certifies continuity of x² sin(1/x) at 0 and underlies every \"bounded times vanishing\" argument in analysis."
-                                                  ]
-                        },
-    "importantConcepts":  [
-                              "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold."
-                          ],
-    "importantStatements":  [
-                                "\"If lim f = L and lim g = M then lim(f+g) = L+M, lim(fg) = LM, lim(f/g) = L/M (M != 0); squeeze: bounded between equals shares their limit.\""
-                            ],
-    "importantNotes":  [
-                           "Verified PYQ: NEB 2023 lim (x^2-4)/(x-2) = 4 - assigned to this row. Other items NEB-style practice."
-                       ],
-    "examNotes":  [
-                      "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks."
-                  ],
-    "exercises":  [
-                      {
-                          "id":  "1",
-                          "question":  "Evaluate lim(x→2) (x² − 4)/(x − 2).",
-                          "steps":  [
-                                        "0/0 form — factor the numerator",
-                                        "(x−2)(x+2)/(x−2) → x+2",
-                                        "Substitute x = 2"
-                                    ],
-                          "answer":  "4."
-                      },
-                      {
-                          "id":  "2",
-                          "question":  "Evaluate lim(x→0) (sin 3x)/x.",
-                          "steps":  [
-                                        "Standard limit (sin u)/u → 1",
-                                        "Write as 3·(sin 3x)/(3x)",
-                                        "u = 3x → 0"
-                                    ],
-                          "answer":  "3."
-                      },
-                      {
-                          "id":  "3",
-                          "question":  "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
-                          "steps":  [
-                                        "Divide by x² (highest power)",
-                                        "(3 + 2/x)/(5 − 1/x²)",
-                                        "x → ∞ kills the 1/x terms"
-                                    ],
-                          "answer":  "3/5."
-                      }
-                  ],
-    "mcs":  [
-                {
-                    "question":  "lim(x→0) sin x / x equals:",
-                    "options":  [
-                                    "0",
-                                    "1",
-                                    "∞",
-                                    "Undefined"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "The foundational standard limit (x in radians)."
-                },
-                {
-                    "question":  "A 0/0 form means:",
-                    "options":  [
-                                    "The limit is 0",
-                                    "Simplify first, then substitute",
-                                    "Limit does not exist",
-                                    "Limit is infinite"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "Indeterminate — factor/cancel or use standard limits."
-                },
-                {
-                    "question":  "Left and right limits must ______ for the limit to exist.",
-                    "options":  [
-                                    "Differ",
-                                    "Agree",
-                                    "Be zero",
-                                    "Be infinite"
-                                ],
-                    "answer":  "B",
-                    "explanation":  "LHL = RHL is the existence condition."
-                }
-            ],
-    "specialNotes":  [
-                         "Always try direct substitution first; only 0/0, ∞/∞ etc. need factoring or standard limits.",
-                         "Radian measure is compulsory in (sin x)/x — degree inputs give a different value."
-                     ],
-    "importantTasks":  [
-                           "Evaluate five limits mixing factoring, standard forms and ∞ behaviour.",
-                           "Graph one function to see the jump where LHL ≠ RHL."
-                       ],
-    "diagrams":  [
-                     {
-                         "caption":  "Derivative as tangent slope",
-                         "searchQuery":  "derivative tangent slope secant line graph"
-                     },
-                     {
-                         "caption":  "Chain rule composite function",
-                         "searchQuery":  "chain rule composite function differentiation diagram"
-                     },
-                     {
-                         "caption":  "Increasing decreasing function",
-                         "searchQuery":  "increasing decreasing function f prime positive negative"
-                     },
-                     {
-                         "caption":  "Local maxima and minima",
-                         "searchQuery":  "local maxima minima critical points derivative zero graph"
-                     },
-                     {
-                         "caption":  "Concavity and inflection point",
-                         "searchQuery":  "concavity inflection point second derivative graph"
-                     },
-                     {
-                         "caption":  "Limit approaching from left and right",
-                         "searchQuery":  "limit left right approach graph function"
-                     },
-                     {
-                         "caption":  "Discontinuity types",
-                         "searchQuery":  "types discontinuity removable jump infinite graph"
-                     },
-                     {
-                         "caption":  "Rolle\u0027s theorem and MVT",
-                         "searchQuery":  "Rolle theorem mean value theorem graph diagram"
-                     },
-                     {
-                         "caption":  "L Hopital rule form",
-                         "searchQuery":  "L Hopital rule 0 over 0 indeterminate form graph"
-                     },
-                     {
-                         "caption":  "Tangent and normal to a curve",
-                         "searchQuery":  "tangent normal to curve perpendicular slope diagram"
-                     },
-                     {
-                         "caption":  "Fundamental theorem of calculus area",
-                         "searchQuery":  "fundamental theorem calculus area under curve integral"
-                     }
-                 ]
+  "title": "Limits and continuity: limits of a function, indeterminat…",
+  "unitSlug": "calculus",
+  "topicSlug": "limits-and-continuity-limits-of-a-function-indeterminate-forms-algebraic-properties-of-limits-wi",
+  "topicTitle": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+  "relevance": 100,
+  "source": "generated",
+  "generatedAt": "2026-09-10T13:48:26.104Z",
+  "notes": [
+    "## 1. Topic Introduction — Limits as a System\n\nThis canonical consolidates the **limit of a function**, the **indeterminate forms**, and the **algebraic properties of limits** — the operating system every later technique runs on.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The definition, restated\n\n- **lim_{x→a} f(x) = L** ⟺ f(x) can be made arbitrarily close to L by taking x sufficiently close to a (x ≠ a). The limit is about the **neighbourhood**, not the point.\n\n### 2.2 The indeterminate forms\n\n- **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰** — seven forms where substitution fails and transformation is mandatory. Each is a *shape*, not a value: 0/0 candidates can converge to anything (x/x → 1; x²/x² → 1; x·0 forms vary).\n- **Determinate outcomes:** c/0⁺ → +∞, c/0⁻ → −∞ (c ≠ 0), 0/∞ → 0, ∞/c → ∞ — these need no transformation.\n\n### 2.3 The algebraic properties (theorems)\n\n- If lim f = L and lim g = M (both finite): **sum:** lim (f+g) = L + M; **product:** lim fg = LM; **quotient:** lim f/g = L/M (M ≠ 0); **constant multiple:** lim cf = cL; **power:** lim fⁿ = Lⁿ.\n- **Root property:** lim ⁿ√f = ⁿ√L (L ≥ 0 for even n).\n- **Sandwich (squeeze) theorem:** g ≤ f ≤ h with lim g = lim h = L ⟹ lim f = L.\n- **Composition:** lim_{x→a} f(g(x)) = f(lim_{x→a} g(x)) when f is continuous at the inner limit.\n\n### 2.4 The method ladder\n\n- Substitution → factor/conjugate (0/0) → degree comparison (∞/∞) → standard limits → squeeze. Properties justify every step: splitting a fraction into factors is the product theorem; steering through u is the composition theorem.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Limit** | Neighbourhood approach value | x → 2 behaviour |\n| **Indeterminate form** | Shape needing transformation | 0/0 |\n| **Limit theorems** | Sum/product/quotient rules | split and multiply |\n| **Squeeze theorem** | Bounded between convergent pair | sin x/x proof |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why indeterminate ≠ undefined\n\n- 0/0 is *undetermined*, not *nonexistent*: the neighbourhood values may conspire toward any number, ∞, or nothing. The form is a flag to investigate, not a verdict.\n\n### 4.2 The theorems as a licence system\n\n- Splitting (x²−4)/(x−2) into (x+2)·(x−2)/(x−2) uses the product theorem — but only after each factor's limit exists. The theorems have hypotheses; the licence metaphor keeps them visible.\n\n### 4.3 Squeeze as the endgame\n\n- When algebra cannot isolate the value (oscillating factors), bounding does. The squeeze theorem is the only property that works without an explicit formula for f.",
+    "## 5. Comparison Tables\n\n**Forms triage**\n\n| Form | Meaning | First tool |\n|---|---|---|\n| 0/0 | shared zero | factor/conjugate |\n| ∞/∞ | race of growths | degree comparison |\n| ∞ − ∞ | difference of giants | conjugate/combine |\n| 1^∞ | power tug | bridge e^{lim uv} |\n| c/0 | determinate | ±∞ by sign |",
+    "## 6. Common Confusions\n\n**lim f = L does not need f(a) = L:** the point is excluded — that is why 0/0 limits exist at all.",
+    "**Splitting without existence:** the product theorem fails if a factor's limit DNE — regroup before splitting.",
+    "**c/0 is not indeterminate:** it is determinately infinite (with sign from the side); only 0/0 needs work.",
+    "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (4 − 4)/0 = **0/0** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2); cancel (x ≠ 2 licensed): x + 2. **Substitute:** 2 + 2 = **4**. (Cross-check via the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹: 2·2 = 4 ✓.)",
+    "**NEB-style (2m): State the seven indeterminate forms and show that 0/0 has no fixed value.** — The forms: **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰**. **No fixed value:** (x² − 4)/(x − 2) → 4; (x³ − 8)/(x − 2) → 12; (x − 2)²/(x − 2) → 0; (x − 2)/(x − 2)² → ∞ — all are 0/0 at x = 2 yet converge differently ⟹ the form alone determines nothing; the specific functions decide.",
+    "**NEB-style (3m): Prove the product rule for limits: if lim_{x→a} f = L and lim_{x→a} g = M (finite), then lim_{x→a} f·g = LM.** — Write f = L + α, g = M + β where α, β → 0 (this is what the limits mean). Then fg = LM + Lβ + Mα + αβ, so |fg − LM| ≤ |L||β| + |M||α| + |α||β|. Given ε > 0, choose δ so that |α|, |β| < min(1, ε/(3(|L|+1)), ε/(3(|M|+1))); then |fg − LM| < ε. Hence lim fg = LM ∎ — the decomposition f = L + (f − L) is the standard trick that turns limit theorems into algebra.",
+    "## 8. Deep Conceptual — The Theorems Do Not Reverse\n\n- **The converses fail:** lim (f + g) can exist while lim f and lim g do not — take f = |x|/x (sides ±1) and g = −|x|/x: the sum is 0 everywhere, yet neither piece has a limit at 0. Similarly lim fg can exist with neither factor converging (f = g = the Dirichlet-style oscillator: product of two wild functions can be tame).\n- **Why this matters:** the limit theorems are **one-way licences** — they certify the limit of a combination from the limits of the parts, never the reverse. Diagnosing \"why can't I split this limit?\" is precisely the skill of citing hypotheses.\n- **Squeeze is the only non-algebraic property:** it needs no formula for f, only bounds — which is why it is the tool of last resort for oscillating integrands.",
+    "## 9. Deep Conceptual — Epsilon–Delta for the Working Student\n\n- **Proving lim_{x→a} f(x) = L by ε–δ** is a recipe: (1) simplify |f(x) − L| algebraically; (2) factor out |x − a|; (3) bound the leftover factor on a preliminary window (say |x − a| < 1); (4) choose δ = min(1, ε/bound).\n- **The preliminary window is the whole trick:** it converts an unknown factor into a constant, making δ computable. This is the same \"restrict then divide\" move used in every first-principles derivative proof.\n- **Disproving a limit:** exhibit one ε > 0 for which **no** δ works — typically by finding two sequences approaching a whose images converge to different values (the sequential test in ε-clothing).",
+    "## 10. Deep Conceptual — Indeterminate Forms as Dimensional Analysis\n\n- Each form encodes a **race between two rates**: 0/0 is \"which vanishes faster\", ∞/∞ is \"which grows faster\", 0·∞ is \"collapse versus explosion\", 1^∞ is \"approach to 1 versus unbounded exponent\". The answer is always decided by the **relative rates**, never the individual behaviours.\n- This is why the same algebraic trick (factoring out the dominant term) resolves both 0/0 and ∞/∞: in both cases you isolate the race's deciding factor and let the rest collapse to 1 or 0.\n- **Exam instinct:** name the race, identify the two contestants, compare their orders (degree, exponent, logarithm) — the form's species tells you which comparison to run.",
+    "```svg 0/0 is a question, not a number\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"200\" y=\"95\" fill=\"#991b1b\">0/0, &#8734;/&#8734;</text><text x=\"200\" y=\"125\" fill=\"#374151\" font-size=\"12\">undetermined: keep working</text><rect x=\"370\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"95\" fill=\"#166534\">factor, rationalise, L</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">resolved limit</text></g></svg>\n```",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: Limits and continuity limits of a function - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits and continuity limits of a function - figure 2</text>\n</svg>\n```",
+    "### Diagram: Limits and continuity limits of a function - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits and continuity limits of a function - figure 3</text>\n</svg>\n```",
+    "### Diagram: Limits and continuity limits of a function - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits and continuity limits of a function - figure 4</text>\n</svg>\n```",
+    "### Diagram: Limits and continuity limits of a function - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limits and continuity limits of a function - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limits and continuity limits of a function - figure 5</text>\n</svg>\n```"
+  ],
+  "confusion": [
+    "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+    "❌ answer with no steps → ✅ show each step and box the result.",
+    "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable).."
+  ],
+  "bounds": [
+    "Covers only: limits, continuity: limits of a function, indeterminate forms, algebraic properties of limits (within Calculus).",
+    "Out of scope here: topics of neighbouring units in Mathematics — don't mix them.",
+    "State the limit / condition where a formula or rule stops being valid before applying it.",
+    "Limit to remember: indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable)."
+  ],
+  "practice": [
+    "Find lim_{x→2} (x² − 4)/(x − 2).",
+    "List the seven indeterminate forms and show 0/0 has no fixed value.",
+    "Prove the product rule for limits."
+  ],
+  "universalFacts": [
+    "Speedometer needles settle as wheels spin faster - the reading approaches a limit the needle never holds at any instant: neighbourhood, not point."
+  ],
+  "examples": [
+    "***The no-fixed-value demo*** - four different 0/0 limits at x = 2 converge to 4, 12, 0, inf: the form flags the investigation, the functions decide the answer."
+  ],
+  "practiceQuestions": [
+    "**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (2² − 4)/(2 − 2) = 0/0 — **indeterminate** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2) (difference of squares), so (x² − 4)/(x − 2) = **x + 2 for x ≠ 2** — the cancellation is licensed on the punctured neighbourhood. **Substitute:** 2 + 2 = **4**. **Cross-check:** the algebraic star lim_{x→a} (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 2, a = 2 gives 2·2¹ = 4 ✓. The two routes agree — the star *is* the factoring method compressed.",
+    "**NEB-style (2m): State the seven indeterminate forms and demonstrate that the 0/0 form has no fixed value.** — **The seven forms:** 0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰ — each names a *shape* of failure, not a value. **Demonstration:** at x = 2, all four of these are 0/0: (x² − 4)/(x − 2) → **4**; (x³ − 8)/(x − 2) → **12**; (x − 2)²/(x − 2) → **0**; (x − 2)/(x − 2)² → **∞**. Same form, four different outcomes ⟹ the form is a *flag to transform*, never an answer. **Contrast:** c/0 (c ≠ 0) is **determinate** — the quotient grows without bound, sign depending on the side — and needs no transformation, only a sign analysis.",
+    "**NEB-style (3m): Prove the product rule: if lim_{x→a} f(x) = L and lim_{x→a} g(x) = M (both finite), then lim_{x→a} f(x)g(x) = LM.** — **Decomposition:** write f = L + α and g = M + β, where α = f − L → 0 and β = g − M → 0 as x → a — this is precisely what the two limits assert. **Expand:** fg = (L + α)(M + β) = **LM + Lβ + Mα + αβ**, so |fg − LM| ≤ |L|·|β| + |M|·|α| + |α|·|β|. **Epsilon bookkeeping:** given ε > 0, choose δ so that for |x − a| < δ: |α| < 1 and |α| < ε/(3(|M|+1)), and |β| < ε/(3(|L|+1)). Then |fg − LM| ≤ |L|·ε/(3(|L|+1)) + |M|·ε/(3(|M|+1)) + 1·ε/3 < ε/3 + ε/3 + ε/3 = ε. **Conclusion:** lim fg = LM ∎. The decomposition f = L + (f − L) — \"the limit plus a vanishing error\" — is the master trick behind every limit theorem.",
+    "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→3} (2x − 5) = 1.** — **Setup:** given ε > 0, we must find δ > 0 such that 0 < |x − 3| < δ ⟹ |(2x − 5) − 1| < ε. **Simplify the target:** |(2x − 5) − 1| = |2x − 6| = **2|x − 3|** — the error is exactly twice the input distance. **Choose δ:** take **δ = ε/2**. Then |x − 3| < δ ⟹ |2x − 6| = 2|x − 3| < 2·(ε/2) = ε ✓. **Conclusion:** lim_{x→3} (2x − 5) = 1 ∎. **Conceptual reading:** for linear functions the error is a *constant multiple* of the input distance, so δ = ε/slope works exactly — no preliminary window needed. The slope 2 is, of course, the derivative — ε–δ for linear functions is the derivative wearing a formal costume.",
+    "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→2} x² = 4.** — **Setup:** given ε > 0, find δ > 0 with |x − 2| < δ ⟹ |x² − 4| < ε. **Factor:** |x² − 4| = |x + 2|·|x − 2| — the unwanted factor |x + 2| must be tamed. **Preliminary window:** restrict |x − 2| < 1, i.e. 1 < x < 3, so |x + 2| < 5. Then |x² − 4| < 5|x − 2|. **Choose δ = min(1, ε/5):** then |x − 2| < δ forces both the window and |x² − 4| < 5·(ε/5) = ε ✓. **Conclusion:** lim_{x→2} x² = 4 ∎. **Deep point:** the preliminary window converts the *unknown* factor |x + 2| into the *constant* 5 — the universal trick for every nonlinear ε–δ proof, and the reason δ is a min(), never a bare formula.",
+    "**NEB-style (6m): For f(x) = x + 1 (x < 2), f(2) = 5, f(x) = 8 − x (x > 2): find LHL, RHL, decide whether lim_{x→2} f(x) exists, and discuss continuity.** — **Left-hand limit** (left branch): lim_{x→2⁻} (x + 1) = **3**. **Right-hand limit** (right branch): lim_{x→2⁺} (8 − x) = **6**. **Existence verdict:** the two sides are finite but **3 ≠ 6** ⟹ the two-sided limit **does not exist** — f has a **jump discontinuity** at x = 2 with jump size 6 − 3 = 3. **Continuity analysis:** f(2) = 5 equals neither side ⟹ f is continuous at 2 from neither side; changing f(2) cannot help (it can match at most one branch). **Deep conceptual point:** the assigned value f(2) = 5 is a *third independent claim* — here it disagrees with both sides, producing a graph with a **floating dot** at (2, 5) suspended between the two rays. The existence of a limit is a property of the **neighbourhoods**; the value of f(a) is a property of the **point** — continuity demands all three agree, and this example breaks all three pairwise agreements at once.",
+    "**NEB-style (5m): Use the squeeze theorem to evaluate lim_{x→0} x² cos(1/x²), and explain why no algebraic method can resolve it.** — **The obstacle:** cos(1/x²) oscillates infinitely fast near 0 (its argument → ∞), so it has no limit and no standard-limit steering applies — algebra is powerless. **The bounds:** −1 ≤ cos(1/x²) ≤ 1 for every x ≠ 0; multiplying by the non-negative x²: **−x² ≤ x² cos(1/x²) ≤ x²**. **The squeeze:** both bounds → 0 as x → 0, so by the squeeze theorem the limit is **0**. **Deep conceptual point:** the squeeze theorem is the *only* property that works without an explicit formula for the limit — it replaces computation with **bounding**. The factor x² is a *damping coefficient*: wild oscillation squeezed between vanishing walls must itself vanish. The same pattern certifies continuity of x² sin(1/x) at 0 and underlies every \"bounded times vanishing\" argument in analysis."
+  ],
+  "formulas": [
+    "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ",
+    "squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L",
+    "forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
+  ],
+  "numericals": [
+    "lim(x→0) (1 − cos x)/x² = 1/2 — from 1 − cos x = 2sin²(x/2) and the standard sine limit.",
+    "lim(x→∞) (1 + 2/n)ⁿ = e² — the compound-interest limit (1 + k/n)ⁿ → eᵏ."
+  ],
+  "keyPoints": [
+    "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze."
+  ],
+  "summary": "Limits form a **system**. The **definition** is neighbourhoodal — x approaches, never arrives — which is exactly why 0/0 limits can exist. The **seven indeterminate forms** (0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰) are flags for transformation, provably value-free: four 0/0 examples at x = 2 land on 4, 12, 0, ∞. The **algebraic properties** — sum, product, quotient, constant multiple, power, root — are theorems with hypotheses (finite limits, non-zero denominators), proved by the master decomposition f = L + (f − L); the **squeeze theorem** handles what algebra cannot (oscillation), and the **composition theorem** licenses u-substitution. The **method ladder** — substitute, factor/conjugate, degree comparison, standard limits, squeeze — turns every limit into a diagnosis: classify the form, cite the licence, transform, answer. NEB 2023's (x²−4)/(x−2) → 4 is the ladder's first rung in action.",
+  "mcqs": [
+    {
+      "question": "Which of the following is a distinct sub-topic under \"Limits and continuity: limits of a function, indeterminat…\"?",
+      "options": [
+        "Limits",
+        "Continuity: limits of a function",
+        "Unrelated topic",
+        "None of the above"
+      ],
+      "answer": "Limits",
+      "explanation": "Limits is listed among the official sub-ideas of Limits and continuity: limits of a function, indeterminat…; the others are not part of this topic."
+    },
+    {
+      "question": "A common examiner point on \"Limits and continuity: limits of a function, indeterminat…\" is that a statement is only valid when its condition of applicability is met. Is that TRUE or FALSE?",
+      "options": [
+        "True",
+        "False"
+      ],
+      "answer": "True",
+      "explanation": "Every NEB rule has a scope (e.g. a specific range, temperature, or sign convention); stating the condition earns full marks."
+    }
+  ],
+  "examShortTricks": [
+    "Substitute first, classify the form, then act. 0/0: factor or conjugate. inf/inf: degrees. Cite the property you use. Squeeze for oscillation."
+  ],
+  "enrichedContent": {
+    "notes": [
+      "## 1. Topic Introduction — Limits as a System\n\nThis canonical consolidates the **limit of a function**, the **indeterminate forms**, and the **algebraic properties of limits** — the operating system every later technique runs on.",
+      "## 2. Fundamental Concepts\n\n### 2.1 The definition, restated\n\n- **lim_{x→a} f(x) = L** ⟺ f(x) can be made arbitrarily close to L by taking x sufficiently close to a (x ≠ a). The limit is about the **neighbourhood**, not the point.\n\n### 2.2 The indeterminate forms\n\n- **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰** — seven forms where substitution fails and transformation is mandatory. Each is a *shape*, not a value: 0/0 candidates can converge to anything (x/x → 1; x²/x² → 1; x·0 forms vary).\n- **Determinate outcomes:** c/0⁺ → +∞, c/0⁻ → −∞ (c ≠ 0), 0/∞ → 0, ∞/c → ∞ — these need no transformation.\n\n### 2.3 The algebraic properties (theorems)\n\n- If lim f = L and lim g = M (both finite): **sum:** lim (f+g) = L + M; **product:** lim fg = LM; **quotient:** lim f/g = L/M (M ≠ 0); **constant multiple:** lim cf = cL; **power:** lim fⁿ = Lⁿ.\n- **Root property:** lim ⁿ√f = ⁿ√L (L ≥ 0 for even n).\n- **Sandwich (squeeze) theorem:** g ≤ f ≤ h with lim g = lim h = L ⟹ lim f = L.\n- **Composition:** lim_{x→a} f(g(x)) = f(lim_{x→a} g(x)) when f is continuous at the inner limit.\n\n### 2.4 The method ladder\n\n- Substitution → factor/conjugate (0/0) → degree comparison (∞/∞) → standard limits → squeeze. Properties justify every step: splitting a fraction into factors is the product theorem; steering through u is the composition theorem.",
+      "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Limit** | Neighbourhood approach value | x → 2 behaviour |\n| **Indeterminate form** | Shape needing transformation | 0/0 |\n| **Limit theorems** | Sum/product/quotient rules | split and multiply |\n| **Squeeze theorem** | Bounded between convergent pair | sin x/x proof |",
+      "## 4. Detailed Explanation\n\n### 4.1 Why indeterminate ≠ undefined\n\n- 0/0 is *undetermined*, not *nonexistent*: the neighbourhood values may conspire toward any number, ∞, or nothing. The form is a flag to investigate, not a verdict.\n\n### 4.2 The theorems as a licence system\n\n- Splitting (x²−4)/(x−2) into (x+2)·(x−2)/(x−2) uses the product theorem — but only after each factor's limit exists. The theorems have hypotheses; the licence metaphor keeps them visible.\n\n### 4.3 Squeeze as the endgame\n\n- When algebra cannot isolate the value (oscillating factors), bounding does. The squeeze theorem is the only property that works without an explicit formula for f.",
+      "## 5. Comparison Tables\n\n**Forms triage**\n\n| Form | Meaning | First tool |\n|---|---|---|\n| 0/0 | shared zero | factor/conjugate |\n| ∞/∞ | race of growths | degree comparison |\n| ∞ − ∞ | difference of giants | conjugate/combine |\n| 1^∞ | power tug | bridge e^{lim uv} |\n| c/0 | determinate | ±∞ by sign |",
+      "## 6. Common Confusions\n\n**lim f = L does not need f(a) = L:** the point is excluded — that is why 0/0 limits exist at all.",
+      "**Splitting without existence:** the product theorem fails if a factor's limit DNE — regroup before splitting.",
+      "**c/0 is not indeterminate:** it is determinately infinite (with sign from the side); only 0/0 needs work.",
+      "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (4 − 4)/0 = **0/0** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2); cancel (x ≠ 2 licensed): x + 2. **Substitute:** 2 + 2 = **4**. (Cross-check via the star (xⁿ − aⁿ)/(x − a) → naⁿ⁻¹: 2·2 = 4 ✓.)",
+      "**NEB-style (2m): State the seven indeterminate forms and show that 0/0 has no fixed value.** — The forms: **0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰**. **No fixed value:** (x² − 4)/(x − 2) → 4; (x³ − 8)/(x − 2) → 12; (x − 2)²/(x − 2) → 0; (x − 2)/(x − 2)² → ∞ — all are 0/0 at x = 2 yet converge differently ⟹ the form alone determines nothing; the specific functions decide.",
+      "**NEB-style (3m): Prove the product rule for limits: if lim_{x→a} f = L and lim_{x→a} g = M (finite), then lim_{x→a} f·g = LM.** — Write f = L + α, g = M + β where α, β → 0 (this is what the limits mean). Then fg = LM + Lβ + Mα + αβ, so |fg − LM| ≤ |L||β| + |M||α| + |α||β|. Given ε > 0, choose δ so that |α|, |β| < min(1, ε/(3(|L|+1)), ε/(3(|M|+1))); then |fg − LM| < ε. Hence lim fg = LM ∎ — the decomposition f = L + (f − L) is the standard trick that turns limit theorems into algebra.",
+      "## 8. Deep Conceptual — The Theorems Do Not Reverse\n\n- **The converses fail:** lim (f + g) can exist while lim f and lim g do not — take f = |x|/x (sides ±1) and g = −|x|/x: the sum is 0 everywhere, yet neither piece has a limit at 0. Similarly lim fg can exist with neither factor converging (f = g = the Dirichlet-style oscillator: product of two wild functions can be tame).\n- **Why this matters:** the limit theorems are **one-way licences** — they certify the limit of a combination from the limits of the parts, never the reverse. Diagnosing \"why can't I split this limit?\" is precisely the skill of citing hypotheses.\n- **Squeeze is the only non-algebraic property:** it needs no formula for f, only bounds — which is why it is the tool of last resort for oscillating integrands.",
+      "## 9. Deep Conceptual — Epsilon–Delta for the Working Student\n\n- **Proving lim_{x→a} f(x) = L by ε–δ** is a recipe: (1) simplify |f(x) − L| algebraically; (2) factor out |x − a|; (3) bound the leftover factor on a preliminary window (say |x − a| < 1); (4) choose δ = min(1, ε/bound).\n- **The preliminary window is the whole trick:** it converts an unknown factor into a constant, making δ computable. This is the same \"restrict then divide\" move used in every first-principles derivative proof.\n- **Disproving a limit:** exhibit one ε > 0 for which **no** δ works — typically by finding two sequences approaching a whose images converge to different values (the sequential test in ε-clothing).",
+      "## 10. Deep Conceptual — Indeterminate Forms as Dimensional Analysis\n\n- Each form encodes a **race between two rates**: 0/0 is \"which vanishes faster\", ∞/∞ is \"which grows faster\", 0·∞ is \"collapse versus explosion\", 1^∞ is \"approach to 1 versus unbounded exponent\". The answer is always decided by the **relative rates**, never the individual behaviours.\n- This is why the same algebraic trick (factoring out the dominant term) resolves both 0/0 and ∞/∞: in both cases you isolate the race's deciding factor and let the rest collapse to 1 or 0.\n- **Exam instinct:** name the race, identify the two contestants, compare their orders (degree, exponent, logarithm) — the form's species tells you which comparison to run.",
+      "```svg 0/0 is a question, not a number\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"200\" y=\"95\" fill=\"#991b1b\">0/0, &#8734;/&#8734;</text><text x=\"200\" y=\"125\" fill=\"#374151\" font-size=\"12\">undetermined: keep working</text><rect x=\"370\" y=\"60\" width=\"180\" height=\"80\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"95\" fill=\"#166534\">factor, rationalise, L</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">resolved limit</text></g></svg>\n```"
+    ],
+    "keyPoints": [
+      "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze."
+    ],
+    "importantConcepts": [
+      "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold."
+    ],
+    "examples": [
+      "***The no-fixed-value demo*** - four different 0/0 limits at x = 2 converge to 4, 12, 0, inf: the form flags the investigation, the functions decide the answer."
+    ],
+    "universalFacts": [
+      "Speedometer needles settle as wheels spin faster - the reading approaches a limit the needle never holds at any instant: neighbourhood, not point."
+    ],
+    "importantStatements": [
+      "\"If lim f = L and lim g = M then lim(f+g) = L+M, lim(fg) = LM, lim(f/g) = L/M (M != 0); squeeze: bounded between equals shares their limit.\""
+    ],
+    "importantNotes": [
+      "Verified PYQ: NEB 2023 lim (x^2-4)/(x-2) = 4 - assigned to this row. Other items NEB-style practice."
+    ],
+    "examShortTricks": [
+      "Substitute first, classify the form, then act. 0/0: factor or conjugate. inf/inf: degrees. Cite the property you use. Squeeze for oscillation."
+    ],
+    "examNotes": [
+      "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks."
+    ],
+    "formulas": [
+      "- lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ\n- squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L\n- forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
+    ],
+    "practice": [
+      "Find lim_{x→2} (x² − 4)/(x − 2).",
+      "List the seven indeterminate forms and show 0/0 has no fixed value.",
+      "Prove the product rule for limits."
+    ],
+    "practiceQuestions": [
+      "**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (2² − 4)/(2 − 2) = 0/0 — **indeterminate** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2) (difference of squares), so (x² − 4)/(x − 2) = **x + 2 for x ≠ 2** — the cancellation is licensed on the punctured neighbourhood. **Substitute:** 2 + 2 = **4**. **Cross-check:** the algebraic star lim_{x→a} (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 2, a = 2 gives 2·2¹ = 4 ✓. The two routes agree — the star *is* the factoring method compressed.",
+      "**NEB-style (2m): State the seven indeterminate forms and demonstrate that the 0/0 form has no fixed value.** — **The seven forms:** 0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰ — each names a *shape* of failure, not a value. **Demonstration:** at x = 2, all four of these are 0/0: (x² − 4)/(x − 2) → **4**; (x³ − 8)/(x − 2) → **12**; (x − 2)²/(x − 2) → **0**; (x − 2)/(x − 2)² → **∞**. Same form, four different outcomes ⟹ the form is a *flag to transform*, never an answer. **Contrast:** c/0 (c ≠ 0) is **determinate** — the quotient grows without bound, sign depending on the side — and needs no transformation, only a sign analysis.",
+      "**NEB-style (3m): Prove the product rule: if lim_{x→a} f(x) = L and lim_{x→a} g(x) = M (both finite), then lim_{x→a} f(x)g(x) = LM.** — **Decomposition:** write f = L + α and g = M + β, where α = f − L → 0 and β = g − M → 0 as x → a — this is precisely what the two limits assert. **Expand:** fg = (L + α)(M + β) = **LM + Lβ + Mα + αβ**, so |fg − LM| ≤ |L|·|β| + |M|·|α| + |α|·|β|. **Epsilon bookkeeping:** given ε > 0, choose δ so that for |x − a| < δ: |α| < 1 and |α| < ε/(3(|M|+1)), and |β| < ε/(3(|L|+1)). Then |fg − LM| ≤ |L|·ε/(3(|L|+1)) + |M|·ε/(3(|M|+1)) + 1·ε/3 < ε/3 + ε/3 + ε/3 = ε. **Conclusion:** lim fg = LM ∎. The decomposition f = L + (f − L) — \"the limit plus a vanishing error\" — is the master trick behind every limit theorem.",
+      "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→3} (2x − 5) = 1.** — **Setup:** given ε > 0, we must find δ > 0 such that 0 < |x − 3| < δ ⟹ |(2x − 5) − 1| < ε. **Simplify the target:** |(2x − 5) − 1| = |2x − 6| = **2|x − 3|** — the error is exactly twice the input distance. **Choose δ:** take **δ = ε/2**. Then |x − 3| < δ ⟹ |2x − 6| = 2|x − 3| < 2·(ε/2) = ε ✓. **Conclusion:** lim_{x→3} (2x − 5) = 1 ∎. **Conceptual reading:** for linear functions the error is a *constant multiple* of the input distance, so δ = ε/slope works exactly — no preliminary window needed. The slope 2 is, of course, the derivative — ε–δ for linear functions is the derivative wearing a formal costume.",
+      "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→2} x² = 4.** — **Setup:** given ε > 0, find δ > 0 with |x − 2| < δ ⟹ |x² − 4| < ε. **Factor:** |x² − 4| = |x + 2|·|x − 2| — the unwanted factor |x + 2| must be tamed. **Preliminary window:** restrict |x − 2| < 1, i.e. 1 < x < 3, so |x + 2| < 5. Then |x² − 4| < 5|x − 2|. **Choose δ = min(1, ε/5):** then |x − 2| < δ forces both the window and |x² − 4| < 5·(ε/5) = ε ✓. **Conclusion:** lim_{x→2} x² = 4 ∎. **Deep point:** the preliminary window converts the *unknown* factor |x + 2| into the *constant* 5 — the universal trick for every nonlinear ε–δ proof, and the reason δ is a min(), never a bare formula.",
+      "**NEB-style (6m): For f(x) = x + 1 (x < 2), f(2) = 5, f(x) = 8 − x (x > 2): find LHL, RHL, decide whether lim_{x→2} f(x) exists, and discuss continuity.** — **Left-hand limit** (left branch): lim_{x→2⁻} (x + 1) = **3**. **Right-hand limit** (right branch): lim_{x→2⁺} (8 − x) = **6**. **Existence verdict:** the two sides are finite but **3 ≠ 6** ⟹ the two-sided limit **does not exist** — f has a **jump discontinuity** at x = 2 with jump size 6 − 3 = 3. **Continuity analysis:** f(2) = 5 equals neither side ⟹ f is continuous at 2 from neither side; changing f(2) cannot help (it can match at most one branch). **Deep conceptual point:** the assigned value f(2) = 5 is a *third independent claim* — here it disagrees with both sides, producing a graph with a **floating dot** at (2, 5) suspended between the two rays. The existence of a limit is a property of the **neighbourhoods**; the value of f(a) is a property of the **point** — continuity demands all three agree, and this example breaks all three pairwise agreements at once.",
+      "**NEB-style (5m): Use the squeeze theorem to evaluate lim_{x→0} x² cos(1/x²), and explain why no algebraic method can resolve it.** — **The obstacle:** cos(1/x²) oscillates infinitely fast near 0 (its argument → ∞), so it has no limit and no standard-limit steering applies — algebra is powerless. **The bounds:** −1 ≤ cos(1/x²) ≤ 1 for every x ≠ 0; multiplying by the non-negative x²: **−x² ≤ x² cos(1/x²) ≤ x²**. **The squeeze:** both bounds → 0 as x → 0, so by the squeeze theorem the limit is **0**. **Deep conceptual point:** the squeeze theorem is the *only* property that works without an explicit formula for the limit — it replaces computation with **bounding**. The factor x² is a *damping coefficient*: wild oscillation squeezed between vanishing walls must itself vanish. The same pattern certifies continuity of x² sin(1/x) at 0 and underlies every \"bounded times vanishing\" argument in analysis."
+    ]
+  },
+  "importantConcepts": [
+    "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold."
+  ],
+  "importantStatements": [
+    "\"If lim f = L and lim g = M then lim(f+g) = L+M, lim(fg) = LM, lim(f/g) = L/M (M != 0); squeeze: bounded between equals shares their limit.\""
+  ],
+  "importantNotes": [
+    "Verified PYQ: NEB 2023 lim (x^2-4)/(x-2) = 4 - assigned to this row. Other items NEB-style practice."
+  ],
+  "examNotes": [
+    "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks."
+  ],
+  "exercises": [
+    {
+      "id": "1",
+      "question": "Evaluate lim(x→2) (x² − 4)/(x − 2).",
+      "steps": [
+        "0/0 form — factor the numerator",
+        "(x−2)(x+2)/(x−2) → x+2",
+        "Substitute x = 2"
+      ],
+      "answer": "4."
+    },
+    {
+      "id": "2",
+      "question": "Evaluate lim(x→0) (sin 3x)/x.",
+      "steps": [
+        "Standard limit (sin u)/u → 1",
+        "Write as 3·(sin 3x)/(3x)",
+        "u = 3x → 0"
+      ],
+      "answer": "3."
+    },
+    {
+      "id": "3",
+      "question": "Evaluate lim(x→∞) (3x² + 2x)/(5x² − 1).",
+      "steps": [
+        "Divide by x² (highest power)",
+        "(3 + 2/x)/(5 − 1/x²)",
+        "x → ∞ kills the 1/x terms"
+      ],
+      "answer": "3/5."
+    }
+  ],
+  "mcs": [
+    {
+      "question": "lim(x→0) sin x / x equals:",
+      "options": [
+        "0",
+        "1",
+        "∞",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "The foundational standard limit (x in radians)."
+    },
+    {
+      "question": "A 0/0 form means:",
+      "options": [
+        "The limit is 0",
+        "Simplify first, then substitute",
+        "Limit does not exist",
+        "Limit is infinite"
+      ],
+      "answer": "B",
+      "explanation": "Indeterminate — factor/cancel or use standard limits."
+    },
+    {
+      "question": "Left and right limits must ______ for the limit to exist.",
+      "options": [
+        "Differ",
+        "Agree",
+        "Be zero",
+        "Be infinite"
+      ],
+      "answer": "B",
+      "explanation": "LHL = RHL is the existence condition."
+    }
+  ],
+  "specialNotes": [
+    "Always try direct substitution first; only 0/0, ∞/∞ etc. need factoring or standard limits.",
+    "Radian measure is compulsory in (sin x)/x — degree inputs give a different value."
+  ],
+  "importantTasks": [
+    "Evaluate five limits mixing factoring, standard forms and ∞ behaviour.",
+    "Graph one function to see the jump where LHL ≠ RHL."
+  ],
+  "diagrams": [
+    {
+      "caption": "Derivative as tangent slope",
+      "searchQuery": "derivative tangent slope secant line graph"
+    },
+    {
+      "caption": "Chain rule composite function",
+      "searchQuery": "chain rule composite function differentiation diagram"
+    },
+    {
+      "caption": "Increasing decreasing function",
+      "searchQuery": "increasing decreasing function f prime positive negative"
+    },
+    {
+      "caption": "Local maxima and minima",
+      "searchQuery": "local maxima minima critical points derivative zero graph"
+    },
+    {
+      "caption": "Concavity and inflection point",
+      "searchQuery": "concavity inflection point second derivative graph"
+    },
+    {
+      "caption": "Limit approaching from left and right",
+      "searchQuery": "limit left right approach graph function"
+    },
+    {
+      "caption": "Discontinuity types",
+      "searchQuery": "types discontinuity removable jump infinite graph"
+    },
+    {
+      "caption": "Rolle's theorem and MVT",
+      "searchQuery": "Rolle theorem mean value theorem graph diagram"
+    },
+    {
+      "caption": "L Hopital rule form",
+      "searchQuery": "L Hopital rule 0 over 0 indeterminate form graph"
+    },
+    {
+      "caption": "Tangent and normal to a curve",
+      "searchQuery": "tangent normal to curve perpendicular slope diagram"
+    },
+    {
+      "caption": "Fundamental theorem of calculus area",
+      "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Calculus",
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "1. Topic Introduction — Limits as a System",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze.",
+        "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ",
+        "squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 1,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+      "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Calculus",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 1,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Calculus), \"Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions\" is a derivation & proof topic. It is an entry concept of this unit. It prepares the learner for: Continuity of a function, types of discontinuity, graphs of discontinuous function; Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms). NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Calculus."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze. · The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ · squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L · forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Limits as a System → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: limits, continuity: limits of a function, indeterminate forms, algebraic properties of limits (within Calculus). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The no-fixed-value demo - four different 0/0 limits at x = 2 converge to 4, 12, 0, inf: the form flags the investigation, the functions decide the answer. · Find lim_{x→2} (x² − 4)/(x − 2). · List the seven indeterminate forms and show 0/0 has no fixed value."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks. · Substitute first, classify the form, then act. 0/0: factor or conjugate. inf/inf: degrees. Cite the property you use. Squeeze for oscillation."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Calculus",
+      "Read the core definition: The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses…",
+      "Study 1. Topic Introduction — Limits as a System",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Limits as a System",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "s…",
+        "fo…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "F…",
+        "Li…",
+        "Pro…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "S…"
+      ]
+    },
+    "summary": "Limits form a **system**. The **definition** is neighbourhoodal — x approaches, never arrives — which is exactly why 0/0 limits can exist. The **seven indeterminate forms** (0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰) are flags for transformation, provably value-free: four 0/0 examples at x = 2 land on 4, 12, 0, ∞. The **algebraic properties** — sum, product, quotient, constant multiple, power, root — are theorems with hypotheses (finite limits, non-zero denominators), proved by the master decomposition f = L + (f − L); the **squeeze theorem** handles what algebra cannot (oscillation), and the **composition theorem** licenses u-substitution. The **method ladder** — substitute, factor/conjugate, degree comparison, standard limits, squeeze — turns every limit into a diagnosis: classify the form, cite the licence, transform, answer. NEB 2023's (x²−4)/(x−2) → 4 is the ladder's first rung in action."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (2² − 4)/(2 − 2) = 0/0 — **indeterminate** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2) (difference of squares), so (x² − 4)/(x − 2) = **x + 2 for x ≠ 2** — the cancellation is licensed on the punctured neighbourhood. **Substitute:** 2 + 2 = **4**. **Cross-check:** the algebraic star lim_{x→a} (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 2, a = 2 gives 2·2¹ = 4 ✓. The two routes agree — the star *is* the factoring method compressed.",
+      "**NEB-style (2m): State the seven indeterminate forms and demonstrate that the 0/0 form has no fixed value.** — **The seven forms:** 0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰ — each names a *shape* of failure, not a value. **Demonstration:** at x = 2, all four of these are 0/0: (x² − 4)/(x − 2) → **4**; (x³ − 8)/(x − 2) → **12**; (x − 2)²/(x − 2) → **0**; (x − 2)/(x − 2)² → **∞**. Same form, four different outcomes ⟹ the form is a *flag to transform*, never an answer. **Contrast:** c/0 (c ≠ 0) is **determinate** — the quotient grows without bound, sign depending on the side — and needs no transformation, only a sign analysis.",
+      "**NEB-style (3m): Prove the product rule: if lim_{x→a} f(x) = L and lim_{x→a} g(x) = M (both finite), then lim_{x→a} f(x)g(x) = LM.** — **Decomposition:** write f = L + α and g = M + β, where α = f − L → 0 and β = g − M → 0 as x → a — this is precisely what the two limits assert. **Expand:** fg = (L + α)(M + β) = **LM + Lβ + Mα + αβ**, so |fg − LM| ≤ |L|·|β| + |M|·|α| + |α|·|β|. **Epsilon bookkeeping:** given ε > 0, choose δ so that for |x − a| < δ: |α| < 1 and |α| < ε/(3(|M|+1)), and |β| < ε/(3(|L|+1)). Then |fg − LM| ≤ |L|·ε/(3(|L|+1)) + |M|·ε/(3(|M|+1)) + 1·ε/3 < ε/3 + ε/3 + ε/3 = ε. **Conclusion:** lim fg = LM ∎. The decomposition f = L + (f − L) — \"the limit plus a vanishing error\" — is the master trick behind every limit theorem.",
+      "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→3} (2x − 5) = 1.** — **Setup:** given ε > 0, we must find δ > 0 such that 0 < |x − 3| < δ ⟹ |(2x − 5) − 1| < ε. **Simplify the target:** |(2x − 5) − 1| = |2x − 6| = **2|x − 3|** — the error is exactly twice the input distance. **Choose δ:** take **δ = ε/2**. Then |x − 3| < δ ⟹ |2x − 6| = 2|x − 3| < 2·(ε/2) = ε ✓. **Conclusion:** lim_{x→3} (2x − 5) = 1 ∎. **Conceptual reading:** for linear functions the error is a *constant multiple* of the input distance, so δ = ε/slope works exactly — no preliminary window needed. The slope 2 is, of course, the derivative — ε–δ for linear functions is the derivative wearing a formal costume.",
+      "**NEB-style (5m): Using the ε–δ definition, prove that lim_{x→2} x² = 4.** — **Setup:** given ε > 0, find δ > 0 with |x − 2| < δ ⟹ |x² − 4| < ε. **Factor:** |x² − 4| = |x + 2|·|x − 2| — the unwanted factor |x + 2| must be tamed. **Preliminary window:** restrict |x − 2| < 1, i.e. 1 < x < 3, so |x + 2| < 5. Then |x² − 4| < 5|x − 2|. **Choose δ = min(1, ε/5):** then |x − 2| < δ forces both the window and |x² − 4| < 5·(ε/5) = ε ✓. **Conclusion:** lim_{x→2} x² = 4 ∎. **Deep point:** the preliminary window converts the *unknown* factor |x + 2| into the *constant* 5 — the universal trick for every nonlinear ε–δ proof, and the reason δ is a min(), never a bare formula."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side),…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital",
+          "lim f/g = lim f'/g' (when applicable).."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Substitute first, classify the form, then act. 0/0: factor or conjugate. inf/inf: degrees. Cite the property you use. Squeeze for oscillation.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "lim(x→0) sin x / x equals:",
+          "B",
+          "The foundational standard limit (x in radians)."
+        ],
+        [
+          "Q2",
+          "A 0/0 form means:",
+          "B",
+          "Indeterminate — factor/cancel or use standard limits."
+        ],
+        [
+          "Q3",
+          "Left and right limits must ______ for the limit to exist.",
+          "B",
+          "LHL = RHL is the existence condition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions Calculus diagram",
+      "schematic": true,
+      "nodes": [
+        "Calculus",
+        "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+        "1. Topic Introduction — Limits as a System",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze.",
+        "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ",
+        "squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Limits form a **system**. The **definition** is neighbourhoodal — x approaches, never arrives — which is exactly why 0/0 limits can exist. The **seven indeterminate forms** (0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰) are flags for transformation, provably value-free: four 0/0 examples at x = 2 land on 4, 12, 0, ∞. The **algebraic properties** — sum, product, quotient, constant multiple, power, root — are theorems with hypotheses (finite limits, non-zero denominators), proved by the master decomposition f = L + (f − L); the **squeeze theorem** handles what algebra cannot (oscillation), and the **composition theorem** licenses u-substitution. The **method ladder** — substitute, factor/conjugate, degree comparison, standard limits, squeeze — turns every limit into a diagnosis: classify the form, cite the licence, transform, answer. NEB 2023's (x²−4)/(x−2) → 4 is the ladder's first rung in action.",
+          "The limit theorems are a licence system: every algebraic step on limits (splitting, steering, quoting) must cite a theorem whose hypotheses actually hold.",
+          "Limit definition: neighbourhood approach, point excluded. Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf - inf, 1^inf, 0^0, inf^0 - shapes needing transformation, not values. Determinate: c/0 => +-inf (sign by side), 0/inf => 0, inf/c => inf. Algebraic properties (both limits finite): sum L+M, product LM, quotient L/M (M != 0), constant multiple cL, power L^n, root n-th root of L. Squeeze theorem: g <= f <= h with common limit L => lim f = L. Composition theorem: f continuous at inner limit => lim f(g(x)) = f(lim g(x)). Method ladder: substitute -> factor/conjugate -> degree comparison -> standard limits -> squeeze."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Limits as a System",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"If lim f = L and lim g = M then lim(f+g) = L+M, lim(fg) = LM, lim(f/g) = L/M (M != 0); squeeze: bounded between equals shares their limit.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "lim(f ± g) = L ± M; lim fg = LM; lim f/g = L/M (M ≠ 0); lim cf = cL; lim fⁿ = Lⁿ",
+          "squeeze: g ≤ f ≤ h, lim g = lim h = L ⟹ lim f = L",
+          "forms: 0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The no-fixed-value demo*** - four different 0/0 limits at x = 2 converge to 4, 12, 0, inf: the form flags the investigation, the functions decide the answer."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ indeterminate forms 0/0, ∞/∞, 0·∞ → l'hôpital: lim f/g = lim f'/g' (when applicable).."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Substitute first, classify the form, then act. 0/0: factor or conjugate. inf/inf: degrees. Cite the property you use. Squeeze for oscillation.",
+          "Name the indeterminate form explicitly before transforming - the classification is the recognition mark the marker seeks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2023 (verified PYQ): Find lim_{x→2} (x² − 4)/(x − 2). (2m)** — **Substitute:** (2² − 4)/(2 − 2) = 0/0 — **indeterminate** ⟹ transform. **Factor:** x² − 4 = (x − 2)(x + 2) (difference of squares), so (x² − 4)/(x − 2) = **x + 2 for x ≠ 2** — the cancellation is licensed on the punctured neighbourhood. **Substitute:** 2 + 2 = **4**. **Cross-check:** the algebraic star lim_{x→a} (xⁿ − aⁿ)/(x − a) = naⁿ⁻¹ with n = 2, a = 2 gives 2·2¹ = 4 ✓. The two routes agree — the star *is* the factoring method compressed.",
+          "**NEB-style (2m): State the seven indeterminate forms and demonstrate that the 0/0 form has no fixed value.** — **The seven forms:** 0/0, ∞/∞, 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰ — each names a *shape* of failure, not a value. **Demonstration:** at x = 2, all four of these are 0/0: (x² − 4)/(x − 2) → **4**; (x³ − 8)/(x − 2) → **12**; (x − 2)²/(x − 2) → **0**; (x − 2)/(x − 2)² → **∞**. Same form, four different outcomes ⟹ the form is a *flag to transform*, never an answer. **Contrast:** c/0 (c ≠ 0) is **determinate** — the quotient grows without bound, sign depending on the side — and needs no transformation, only a sign analysis."
+        ]
+      }
+    ]
+  }
 }

@@ -218,6 +218,425 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Gaseous state: Kinetic theory of gas and its postulates",
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Boyle's law: V ∝ 1/P at constant T.",
+        "Charles' law: V ∝ T at constant P; −273 °C is the extrapolated zero volume.",
+        "Dalton's law of partial pressures: total pressure = sum of partial pressures.",
+        "Boyle: P₁V₁ = P₂V₂ (T fixed) — 2 L at 1 atm → 1 L at 2 atm; the piston's inverse trade.",
+        "Charles: V₁/T₁ = V₂/T₂ (P fixed) — 2 L at 300 K → 2.2 L at 330 K; volume grows as kelvin grows."
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "summary": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion\n\n## 1. Introduction\nChemical picture of Gas laws — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, an…",
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 134,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gaseous state: Kinetic theory of gas and its postulates"
+    ],
+    "leadsTo": [
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 43,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 134,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion\" is a law & principle topic. It builds on: Gaseous state: Kinetic theory of gas and its postulates. It prepares the learner for: Ideal gas and ideal gas equation; universal gas constant and its significance; Deviation of real gas from ideality (solving related numerical problems based on gas laws). NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Each law holds one variable fixed: Boyle freezes T, Charles freezes P, Avogadro freezes T and P — the fixed variable is the law's identity.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gaseous state: Kinetic theory of gas and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Each law holds one variable fixed: Boyle freezes T, Charles freezes P, Avogadro freezes T and P — the fixed variable is the law's identity."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Boyle's law: V ∝ 1/P at constant T. · Charles' law: V ∝ T at constant P; −273 °C is the extrapolated zero volume. · Dalton's law of partial pressures: total pressure = sum of partial pressures. · Graham's law: rate of diffusion ∝ 1/√M."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Boyle: P₁V₁ = P₂V₂ (T fixed) — 2 L at 1 atm → 1 L at 2 atm; the piston's inverse trade. · Charles: V₁/T₁ = V₂/T₂ (P fixed) — 2 L at 300 K → 2.2 L at 330 K; volume grows as kelvin grows. · Avogadro: equal volumes, equal molecules at same T, P — 22.4 L per mole at STP, the molar volume. · Combined: P₁V₁/T₁ = P₂V₂/T₂ — merge Boyle and Charles for any two-state comparison."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion → 3. Reaction and equation block → 4. Mechanism, IUPAC and structures → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: a 10 L balloon rises from 1 atm (300 K) to 0.5 atm (250 K): V₂ = 10 × (1/0.5) × (250/300) ≈ 16.7 L — combined-gas arithmetic. · Example: collecting H₂ over water: total 750 mmHg at 25 °C, water vapour 24 mmHg → dry H₂ = 726 mmHg — Dalton's correction in every gas-lab measurement. · State Boyle's, Charles' and Avogadro's laws and sketch their graphical representations."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Convert temperature to K before applying Charles's law — the top unit slip. · Trick 1: Boyle: P1V1 = P2V2 (T constant); Charles: V1/T1 = V2/T2 (P constant); combined: P1V1/T1 = P2V2/T2 — write the one matching the 'constant' word in the question. · Trick 2: Temperatures MUST be in kelvin — convert T °C + 273 before substituting; this is the most common numerical trap."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gaseous state: Kinetic theory of gas and its postulates",
+      "Read the core definition: Each law holds one variable fixed: Boyle freezes T, Charles freezes P, Avogadro freezes T and P — the fixed variable is the law's identity.",
+      "Study Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Study 3. Reaction and equation block",
+      "Study 4. Mechanism, IUPAC and structures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Ab…"
+      ],
+      "mechanism": [
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Av…",
+        "Com…",
+        "Dalt…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "St…",
+        "A g…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q.…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion\n\n## 1. Introduction\nChemical picture of Gas laws — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, an…"
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q. 600 mL gas at 27 °C and 700 mmHg — volume at STP? (3 marks) — P2 = 760, T2 = 273 K: V2 = (700 × 600 × 273)/(760 × 300) ≈ 502 mL.",
+      "Q. A vessel holds N2 (p = 0.5 atm) and O2 (p = 0.3 atm); total pressure? (1 mark) — 0.8 atm (Dalton).",
+      "Q. O2 diffuses 4 times faster than gas X; find M_X. (2 marks) — r_O2/r_X = √(M_X/32) = 4 → M_X = 512.",
+      "Example: a 10 L balloon rises from 1 atm (300 K) to 0.5 atm (250 K): V₂ = 10 × (1/0.5) × (250/300) ≈ 16.7 L — combined-gas arithmetic.",
+      "Example: collecting H₂ over water: total 750 mmHg at 25 °C, water vapour 24 mmHg → dry H₂ = 726 mmHg — Dalton's correction in every gas-lab measurement."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Boyle's law: V ∝ 1/P at constant T.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Charles' law: V ∝ T at constant P; −273 °C is the extrapolated zero volume.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Dalton's law of partial pressures: total pressure = sum of partial pressures.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Graham's law: rate of diffusion ∝ 1/√M.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Boyle: P₁V₁ = P₂V₂ (T fixed) — 2 L at 1 atm → 1 L at 2 atm; the piston's inverse trade.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Charles: V₁/T₁ = V₂/T₂ (P fixed) — 2 L at 300 K → 2.2 L at 330 K; volume grows as kelvin grows.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Boyle's law uses °C. ✅ All gas-law temperatures must be in kelvin."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Boyle: P₁V₁ = P₂V₂ (T fixed) — 2 L at 1 atm → 1 L at 2 atm; the piston's inverse trade.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Charles: V₁/T₁ = V₂/T₂ (P fixed) — 2 L at 300 K → 2.2 L at 330 K; volume grows as kelvin grows.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Avogadro: equal volumes, equal molecules at same T, P — 22.4 L per mole at STP, the molar volume.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Boyle: P1V1 = P2V2 (T constant); Charles: V1/T1 = V2/T2 (P constant); combined: P1V1/T1 = P2V2/T2 — write the one matching the 'constant' word in the question.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: Temperatures MUST be in kelvin — convert T °C + 273 before substituting; this is the most common numerical trap.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Dalton: P_total = p1 + p2 + …; partial pressure = mole fraction × total pressure (p_i = x_i P).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Boyle's law holds constant:",
+          "B",
+          "Isothermal fixed amount."
+        ],
+        [
+          "Q2",
+          "Charles's law requires temperature in:",
+          "B",
+          "Direct proportionality needs absolute zero origin."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Gaseous state: Kinetic theory of gas and its postulates",
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Boyle's law: V ∝ 1/P at constant T.",
+        "Charles' law: V ∝ T at constant P; −273 °C is the extrapolated zero volume.",
+        "Dalton's law of partial pressures: total pressure = sum of partial pressures.",
+        "Boyle: P₁V₁ = P₂V₂ (T fixed) — 2 L at 1 atm → 1 L at 2 atm; the piston's inverse trade.",
+        "Charles: V₁/T₁ = V₂/T₂ (P fixed) — 2 L at 300 K → 2.2 L at 330 K; volume grows as kelvin grows."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion\n\n## 1. Introduction\nChemical picture of Gas laws — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, an…",
+          "Each law holds one variable fixed: Boyle freezes T, Charles freezes P, Avogadro freezes T and P — the fixed variable is the law's identity.",
+          "Absolute zero is Charles's extrapolation: every gas's V–T line hits V = 0 at −273.15 °C — the temperature scale's empirical origin.",
+          "Dalton's law assumes no interaction between gases: each gas contributes as if alone — valid for ideal mixtures, violated at high pressure where molecules feel each other.",
+          "Boyle's law: V ∝ 1/P at constant T.",
+          "Charles' law: V ∝ T at constant P; −273 °C is the extrapolated zero volume."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+          "3. Reaction and equation block",
+          "4. Mechanism, IUPAC and structures",
+          "5. Diagrams and figures",
+          "At constant temperature the volume of a fixed mass of gas is inversely proportional to its pressure; at constant pressure, directly proportional to its kelvin temperature.",
+          "The total pressure of a mixture of non-reacting gases equals the sum of the partial pressures each gas would exert alone."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Boyle: P₁V₁ = P₂V₂ (T fixed) — 2 L at 1 atm → 1 L at 2 atm; the piston's inverse trade.",
+          "Charles: V₁/T₁ = V₂/T₂ (P fixed) — 2 L at 300 K → 2.2 L at 330 K; volume grows as kelvin grows.",
+          "Avogadro: equal volumes, equal molecules at same T, P — 22.4 L per mole at STP, the molar volume.",
+          "Combined: P₁V₁/T₁ = P₂V₂/T₂ — merge Boyle and Charles for any two-state comparison.",
+          "Dalton: P_total = P₁ + P₂ + … — air at 1 atm ≈ 0.78 (N₂) + 0.21 (O₂) + 0.01 (Ar + others)."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: a 10 L balloon rises from 1 atm (300 K) to 0.5 atm (250 K): V₂ = 10 × (1/0.5) × (250/300) ≈ 16.7 L — combined-gas arithmetic.",
+          "Example: collecting H₂ over water: total 750 mmHg at 25 °C, water vapour 24 mmHg → dry H₂ = 726 mmHg — Dalton's correction in every gas-lab measurement."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Boyle's law uses °C. ✅ All gas-law temperatures must be in kelvin."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Boyle: P1V1 = P2V2 (T constant); Charles: V1/T1 = V2/T2 (P constant); combined: P1V1/T1 = P2V2/T2 — write the one matching the 'constant' word in the question.",
+          "Trick 2: Temperatures MUST be in kelvin — convert T °C + 273 before substituting; this is the most common numerical trap.",
+          "Trick 3: Dalton: P_total = p1 + p2 + …; partial pressure = mole fraction × total pressure (p_i = x_i P).",
+          "Convert temperature to K before applying Charles's law — the top unit slip."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q. 600 mL gas at 27 °C and 700 mmHg — volume at STP? (3 marks) — P2 = 760, T2 = 273 K: V2 = (700 × 600 × 273)/(760 × 300) ≈ 502 mL.",
+          "Q. A vessel holds N2 (p = 0.5 atm) and O2 (p = 0.3 atm); total pressure? (1 mark) — 0.8 atm (Dalton)."
+        ]
+      }
+    ]
+  }
 }

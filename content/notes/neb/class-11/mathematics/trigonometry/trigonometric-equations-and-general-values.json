@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "mathematics",
   "unitId": "trigonometry",
@@ -268,6 +268,366 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Trigonometry), \"Trigonometric equations and general values\" is a quantitative concept topic. It builds on: Inverse circular functions. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The three families encode each function's symmetry: sine mirrors about pi/2 ((-1)^n), cosine is even (+-), tangent just repeats (npi).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Inverse circular functions before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The three families encode each function's symmetry: sine mirrors about pi/2 ((-1)^n), cosine is even (+-), tangent just repeats (npi)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "General value theorems: sin th = sin a => th = npi + (-1)^n a; cos th = cos a => th = 2npi +- a; tan th = tan a => th = npi + a (radians). Squared versions all give th = npi +- a. Standard families: sin th = 0 => npi; cos th = 0 => (2n+1)pi/2; sin th = 1 => 2npi + pi/2; cos th = 1 => 2npi. Method: reduce to one function of one angle, find principal value in the standard branch, attach the family, filter to the interval. Squaring can add extraneous roots - verify in the original equation. · The three families encode each function's symmetry: sine mirrors about pi/2 ((-1)^n), cosine is even (+-), tangent just repeats (npi)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "sin θ = sin α ⟹ θ = nπ + (−1)ⁿα; cos θ = cos α ⟹ θ = 2nπ ± α; tan θ = tan α ⟹ θ = nπ + α · sin²θ = sin²α ⟹ θ = nπ ± α (likewise cos², tan²) · sin θ = 0 ⟹ θ = nπ; cos θ = 0 ⟹ θ = (2n+1)π/2; sin θ = 1 ⟹ θ = 2nπ + π/2"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — From Solutions to Families → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Filter, don't forget — sin th = -1/2 has infinitely many solutions; the interval [0, 2pi] keeps exactly two of them (7pi/6 and 11pi/6) plus none from the sin = 1 branch. · Solve 2sin²θ − sinθ − 1 = 0 for 0 ≤ θ ≤ 2π. · Solve cos 2θ = cos θ and write the general solution."
+      },
+      {
+        "stage": "Exam link",
+        "content": "List every solution inside the interval explicitly - the filter step carries marks even when the family is right. · Factor first (2sin^2 - sin - 1 = (2sin+1)(sin-1)). Principal value in [-pi/2, pi/2] for sin/tan, [0, pi] for cos. Filter n = 0, 1, 2 into the interval. Squared equation: th = npi +- a for all three functions."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Inverse circular functions",
+      "Read the core definition: The three families encode each function's symmetry: sine mirrors about pi/2 ((-1)^n), cosine is even (+-), tangent just repeats (npi).",
+      "Study 1. Topic Introduction — From Solutions to Families",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — From Solutions to Families",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "s…",
+        "si…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "So…",
+        "Sta…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sol…"
+      ],
+      "examFocus": [
+        "…",
+        "F…"
+      ]
+    },
+    "summary": "A trigonometric equation is solved in two moves: **reduce, then generalise**. Reduce to one function of one angle (factor quadratics in sin/cos; use cos 2θ = 2cos²θ − 1, sin² + cos² = 1, sum→product). Then apply the **general value theorems**: sin θ = sin α ⟹ **θ = nπ + (−1)ⁿα** (sine mirrors about π/2), cos θ = cos α ⟹ **θ = 2nπ ± α** (cosine is even), tan θ = tan α ⟹ **θ = nπ + α** (tangent just repeats); squared equations all give θ = nπ ± α. NEB 2024's 2sin²θ − sinθ − 1 = 0 factors into sin θ = 1 and sin θ = −1/2, yielding **π/2, 7π/6, 11π/6** inside [0, 2π]; NEB 2022's cos 2θ = cos θ becomes the quadratic 2cos²θ − cosθ − 1 = 0 with solutions **2nπ and 2nπ ± 2π/3**. Always filter the family to the requested interval, and verify candidates when squaring was involved."
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Trigonometry",
+    "nebPriorityScore": 43,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 20,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "trigonometry",
+    "syllabusIndex": 20,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Inverse circular functions"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): Solve: 2sin²θ − sin θ − 1 = 0 for 0 ≤ θ ≤ 2π. (4m)** — **Factorise:** treat as a quadratic in sin θ: 2sin²θ − sinθ − 1 = **(2sinθ + 1)(sinθ − 1) = 0**, so sin θ = 1 or sin θ = −1/2. **Case sin θ = 1:** principal value α = π/2, so θ = 2nπ + π/2; inside [0, 2π] this gives **θ = π/2** only. **Case sin θ = −1/2:** principal value α = −π/6 (in [−π/2, π/2]), so θ = nπ + (−1)ⁿ(−π/6). Testing n: n = 0 gives −π/6 (outside); n = 1 gives π + π/6 = **7π/6**; n = 2 gives 2π − π/6 = **11π/6**; n = 3 gives outside. **Answer: θ = π/2, 7π/6, 11π/6.** All three verify in the original equation (no squaring was used, so no extraneous roots).",
+      "**NEB 2022 (verified PYQ): Solve: cos 2θ = cos θ. (4m)** — **Reduce to one function:** cos 2θ = 2cos²θ − 1, so the equation becomes 2cos²θ − 1 = cos θ, i.e. **2cos²θ − cosθ − 1 = 0**. **Factorise:** (2cosθ + 1)(cosθ − 1) = 0, giving cos θ = 1 or cos θ = −1/2. **Case cos θ = 1:** principal value α = 0, so θ = **2nπ**. **Case cos θ = −1/2:** principal value α = 2π/3 (in [0, π]), so θ = **2nπ ± 2π/3**. **General solution: θ = 2nπ or 2nπ ± 2π/3, n ∈ ℤ.** If restricted to [0, 2π]: θ = 0, 2π/3, 4π/3, 2π. (Writing cos 2θ = cos θ directly as 2θ = 2nπ ± θ would give only the cos θ = 1 branch and miss cos θ = −1/2 — the quadratic reduction is the safe route.)",
+      "**NEB-style (3m): Solve for x, 0° < x < 90°: 3sin²x − 4cos²x + 1 = 0.** — Replace cos²x = 1 − sin²x: 3sin²x − 4(1 − sin²x) + 1 = 0 ⟹ **7sin²x − 3 = 0** ⟹ sin²x = 3/7 ⟹ **sin x = √(3/7)** (positive, since 0° < x < 90°). Hence **x = sin⁻¹√(3/7) ≈ 40.9°**. The squared-equation family θ = nπ ± α collapses to the single first-quadrant value because the interval excludes every other branch — one solution, exactly as the restricted window demands.",
+      "***Filter, don't forget*** — sin th = -1/2 has infinitely many solutions; the interval [0, 2pi] keeps exactly two of them (7pi/6 and 11pi/6) plus none from the sin = 1 branch.",
+      "Explain: General value theorems: sin th = sin a => th = npi + (-1)^n a; cos th = cos a => th = 2npi +- a; tan th = tan a => th = npi + a (radians). Squared versions all give th = npi +- a. Standard families: sin th = 0 => npi; cos th = 0 => (2n+1)pi/2; sin th = 1 => 2npi + pi/2; cos th = 1 => 2npi. Method: reduce to one function of one angle, find principal value in the standard branch, attach the family, filter to the interval. Squaring can add extraneous roots - verify in the original equation."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Trigonometric equations and general values\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Trigonometric equations and general values — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "General value theorems: sin th = sin a => th = npi + (-1)^n a; cos th = cos a => th = 2npi +- a; tan th = tan a => th = npi + a (radians). Squared versions all give th = npi +- a. Standard families: sin th = 0 => npi; co…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "sin θ = sin α ⟹ θ = nπ + (−1)ⁿα; cos θ = cos α ⟹ θ = 2nπ ± α; tan θ = tan α ⟹ θ = nπ + α",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "sin²θ = sin²α ⟹ θ = nπ ± α (likewise cos², tan²)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "sin θ = 0 ⟹ θ = nπ; cos θ = 0 ⟹ θ = (2n+1)π/2; sin θ = 1 ⟹ θ = 2nπ + π/2",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The three families encode each function's symmetry: sine mirrors about pi/2 ((-1)^n), cosine is even (+-), tangent just repeats (npi).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Solving sin θ = 1/2 gives only θ = 30°. ✅ That is the principal value; the general solution nπ + (−1)ⁿ(π/6) captures infinitely many."
+        ],
+        [
+          "❌ Squaring both sides of a trig equation is always safe. ✅ Squaring can introduce extraneous roots",
+          "check candidates in the original equation."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "sin θ = sin α ⟹ θ = nπ + (−1)ⁿα; cos θ = cos α ⟹ θ = 2nπ ± α; tan θ = tan α ⟹ θ = nπ + α",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "sin²θ = sin²α ⟹ θ = nπ ± α (likewise cos², tan²)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "sin θ = 0 ⟹ θ = nπ; cos θ = 0 ⟹ θ = (2n+1)π/2; sin θ = 1 ⟹ θ = 2nπ + π/2",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Factor first (2sin^2 - sin - 1 = (2sin+1)(sin-1)). Principal value in [-pi/2, pi/2] for sin/tan, [0, pi] for cos. Filter n = 0, 1, 2 into the interval. Squared equation: th = npi +- a for all three functions.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The general solution of sin θ = 0 is:",
+          "A",
+          "Sine vanishes at every integer multiple of π."
+        ],
+        [
+          "Q2",
+          "The general solution of tan θ = tan α is:",
+          "A",
+          "Tangent's period is π."
+        ],
+        [
+          "Q3",
+          "cos θ = cos α gives:",
+          "B",
+          "Cosine's even symmetry — ± with period 2π."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Trigonometric equations and general values — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Trigonometric equations and general values Trigonometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Inverse circular functions",
+        "Trigonometric equations and general values",
+        "1. Topic Introduction — From Solutions to Families",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Trigonometric equations and general values — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Trigonometric equations and general values labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "General value theorems: sin th = sin a => th = npi + (-1)^n a; cos th = cos a => th = 2npi +- a; tan th = tan a => th = npi + a (radians). Squared versions all give th = npi +- a. Standard families: sin th = 0 => npi; cos th = 0 => (2n+1)pi/2; sin th = 1 => 2npi + pi/2; cos th = 1 => 2npi. Method: reduce to one function of one angle, find principal value in the standard branch, attach the family, filter to the interval. Squaring can add extraneous roots - verify in the original equation.",
+        "sin θ = sin α ⟹ θ = nπ + (−1)ⁿα; cos θ = cos α ⟹ θ = 2nπ ± α; tan θ = tan α ⟹ θ = nπ + α",
+        "sin²θ = sin²α ⟹ θ = nπ ± α (likewise cos², tan²)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Trigonometric equations and general values",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A trigonometric equation is solved in two moves: **reduce, then generalise**. Reduce to one function of one angle (factor quadratics in sin/cos; use cos 2θ = 2cos²θ − 1, sin² + cos² = 1, sum→product). Then apply the **general value theorems**: sin θ = sin α ⟹ **θ = nπ + (−1)ⁿα** (sine mirrors about π/2), cos θ = cos α ⟹ **θ = 2nπ ± α** (cosine is even), tan θ = tan α ⟹ **θ = nπ + α** (tangent just repeats); squared equations all give θ = nπ ± α. NEB 2024's 2sin²θ − sinθ − 1 = 0 factors into sin θ = 1 and sin θ = −1/2, yielding **π/2, 7π/6, 11π/6** inside [0, 2π]; NEB 2022's cos 2θ = cos θ becomes the quadratic 2cos²θ − cosθ − 1 = 0 with solutions **2nπ and 2nπ ± 2π/3**. Always filter the family to the requested interval, and verify candidates when squaring was involved.",
+          "The three families encode each function's symmetry: sine mirrors about pi/2 ((-1)^n), cosine is even (+-), tangent just repeats (n*pi).",
+          "General value theorems: sin th = sin a => th = n*pi + (-1)^n a; cos th = cos a => th = 2n*pi +- a; tan th = tan a => th = n*pi + a (radians). Squared versions all give th = n*pi +- a. Standard families: sin th = 0 => n*pi; cos th = 0 => (2n+1)pi/2; sin th = 1 => 2n*pi + pi/2; cos th = 1 => 2n*pi. Method: reduce to one function of one angle, find principal value in the standard branch, attach the family, filter to the interval. Squaring can add extraneous roots - verify in the original equation."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — From Solutions to Families",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"sin th = sin a iff th = n*pi + (-1)^n a; cos th = cos a iff th = 2n*pi +- a; tan th = tan a iff th = n*pi + a.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "sin θ = sin α ⟹ θ = nπ + (−1)ⁿα; cos θ = cos α ⟹ θ = 2nπ ± α; tan θ = tan α ⟹ θ = nπ + α",
+          "sin²θ = sin²α ⟹ θ = nπ ± α (likewise cos², tan²)",
+          "sin θ = 0 ⟹ θ = nπ; cos θ = 0 ⟹ θ = (2n+1)π/2; sin θ = 1 ⟹ θ = 2nπ + π/2"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Filter, don't forget*** — sin th = -1/2 has infinitely many solutions; the interval [0, 2pi] keeps exactly two of them (7pi/6 and 11pi/6) plus none from the sin = 1 branch."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Solving sin θ = 1/2 gives only θ = 30°. ✅ That is the principal value; the general solution nπ + (−1)ⁿ(π/6) captures infinitely many.",
+          "❌ Squaring both sides of a trig equation is always safe. ✅ Squaring can introduce extraneous roots — check candidates in the original equation."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Factor first (2sin^2 - sin - 1 = (2sin+1)(sin-1)). Principal value in [-pi/2, pi/2] for sin/tan, [0, pi] for cos. Filter n = 0, 1, 2 into the interval. Squared equation: th = n*pi +- a for all three functions.",
+          "List every solution inside the interval explicitly - the filter step carries marks even when the family is right."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): Solve: 2sin²θ − sin θ − 1 = 0 for 0 ≤ θ ≤ 2π. (4m)** — **Factorise:** treat as a quadratic in sin θ: 2sin²θ − sinθ − 1 = **(2sinθ + 1)(sinθ − 1) = 0**, so sin θ = 1 or sin θ = −1/2. **Case sin θ = 1:** principal value α = π/2, so θ = 2nπ + π/2; inside [0, 2π] this gives **θ = π/2** only. **Case sin θ = −1/2:** principal value α = −π/6 (in [−π/2, π/2]), so θ = nπ + (−1)ⁿ(−π/6). Testing n: n = 0 gives −π/6 (outside); n = 1 gives π + π/6 = **7π/6**; n = 2 gives 2π − π/6 = **11π/6**; n = 3 gives outside. **Answer: θ = π/2, 7π/6, 11π/6.** All three verify in the original equation (no squaring was used, so no extraneous roots).",
+          "**NEB 2022 (verified PYQ): Solve: cos 2θ = cos θ. (4m)** — **Reduce to one function:** cos 2θ = 2cos²θ − 1, so the equation becomes 2cos²θ − 1 = cos θ, i.e. **2cos²θ − cosθ − 1 = 0**. **Factorise:** (2cosθ + 1)(cosθ − 1) = 0, giving cos θ = 1 or cos θ = −1/2. **Case cos θ = 1:** principal value α = 0, so θ = **2nπ**. **Case cos θ = −1/2:** principal value α = 2π/3 (in [0, π]), so θ = **2nπ ± 2π/3**. **General solution: θ = 2nπ or 2nπ ± 2π/3, n ∈ ℤ.** If restricted to [0, 2π]: θ = 0, 2π/3, 4π/3, 2π. (Writing cos 2θ = cos θ directly as 2θ = 2nπ ± θ would give only the cos θ = 1 branch and miss cos θ = −1/2 — the quadratic reduction is the safe route.)"
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The general solution of sin θ = 0 is:",
     "saq": "5-mark SAQ: A trigonometric equation is solved in two moves: **reduce, then generalise**. Reduce to one function of one angle (factor quadratics in sin/cos; use cos 2θ = 2cos²θ − 1, sin² + cos² = 1, sum→product). Then apply the **general value theorems**: sin θ = sin α ⟹ **θ = nπ + (−1)ⁿα** (sine mirrors about π/2), cos θ = cos α ⟹ **θ = 2nπ ± α** (cosine is even), tan θ = tan α ⟹ **θ = nπ + α** (tangent just repeats); squared equations all give θ = nπ ± α. NEB 2024's 2sin²θ − sinθ − 1 = 0 factors into sin θ = 1 and sin θ = −1/2, yielding **π/2, 7π/6, 11π/6** inside [0, 2π]; NEB 2022's cos 2θ = cos θ becomes the quadratic 2cos²θ − cosθ − 1 = 0 with solutions **2nπ and 2nπ ± 2π/3**. Always filter the family to the requested interval, and verify candidates when squaring was involved. Use sin θ = sin α ⟹ θ = nπ + (−1)ⁿα; cos θ = cos α ⟹ θ = 2nπ ± α; tan θ = tan α ⟹ θ = nπ + α. Write five distinct 1-mark elements.",
@@ -285,6 +645,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/mathematics/trigonometry/02-trigonometric-equations-and-general-values.json"
     ]

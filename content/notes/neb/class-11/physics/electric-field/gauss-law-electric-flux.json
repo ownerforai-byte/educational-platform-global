@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "electric-field",
@@ -702,6 +702,593 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Electric Field), \"Gauss's law and electric flux\" is a law & principle topic. It builds on: Electric field due to point charges; field lines. It prepares the learner for: Application of Gauss law: field of a charge sphere, line charge, charged plane conductor. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Definition and orientation of area vector and elemental flux dΦ = E · dA.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Electric field due to point charges; field lines before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Definition and orientation of area vector and elemental flux dΦ = E · dA."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Electric flux is the surface integral of normal electric field: $\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A}$. · Total electric flux through any closed Gaussian surface equals $Q_{enc} / \\varepsilon_0$, independent of surface shape. · External charges contribute zero net flux to a closed Gaussian surface. · Gauss's law is valid only because Coulomb's law is an exact inverse-square law ($E \\propto 1/r^2$)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$ · Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$ · Gauss's Law (differential form): $\\vec{\\nabla} \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}$ · Flux through one face of cube (charge at center): $\\Phi = \\frac{q}{6\\varepsilon_0}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Electric field → Diagram: Gauss law and electric flux - figure 2 → Diagram: Gauss law and electric flux - figure 3 → Diagram: Gauss law and electric flux - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Faraday Cage: A closed conducting mesh or metal box shields its interior completely from external electric fields because any enclosed charge is zero and mobile charges redistribute along exterior surfaces, making $\\vec{E} = 0$ inside. · Airplane lightning safety: Commercial aircraft bodies made of aluminum act as hollow Gaussian surfaces. When struck by lightning, immense electrostatic current flows across the outer skin without penetrating the passenger cabin. · Microwave oven shielding: The wire mesh on a microwave door has holes much smaller than the 12 cm wavelength of 2.45 GHz radiation, acting as a conducting Gaussian barrier that keeps radiation safely inside."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State Gauss's theorem in electrostatics and prove it for a point charge enclosed by a spherical surface (frequent 3-4 mark question in NEB Class 11 Physics). · Charge at center of cube: Flux through each of the 6 faces = q / (6ε₀). · Charge at corner of cube: Enclosing it requires 8 identical cubes; total flux through 1 cube = q / (8ε₀); flux through each of the 3 opposite faces = q / (24ε₀)."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Electric field due to point charges; field lines",
+      "Read the core definition: Definition and orientation of area vector and elemental flux dΦ = E · dA.",
+      "Study Electric field",
+      "Study Diagram: Gauss law and electric flux - figure 2",
+      "Study Diagram: Gauss law and electric flux - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "D…",
+        "St…"
+      ],
+      "mechanism": [
+        "Electric field",
+        "Diagram: Gauss law and electric flux - figure 2",
+        "Diagram: Gauss law and electric flux - figure 3",
+        "Diagram: Gauss law and electric flux - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "G…",
+        "Ga…",
+        "Flu…",
+        "Flux…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "Mi…",
+        "A p…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "Co…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Ch…",
+        "Cha…"
+      ]
+    },
+    "summary": "Electric flux Φ_E quantifies the perpendicular penetration of electric field lines across a surface (Φ_E = ∬ E · dA). Gauss's Law states that total net outward electric flux through any arbitrary closed Gaussian surface equals the total enclosed charge divided by vacuum permittivity (∮ E · dA = Q_enc / ε₀). While flux depends exclusively on enclosed charges, local surface field E reflects all charges. In differential form, ∇ · E = ρ / ε₀, serving as Maxwell's first equation."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Electric Field",
+    "nebPriorityScore": 54,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 86,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "electric-field",
+    "syllabusIndex": 86,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Electric field due to point charges; field lines"
+    ],
+    "leadsTo": [
+      "Application of Gauss law: field of a charge sphere, line charge, charged plane conductor"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q1. Define electric flux and write its SI unit and dimensional formula. Under what condition is electric flux zero through a surface placed in an electric field?",
+      "Q2. State and prove Gauss's theorem in electrostatics for a point charge enclosed by an arbitrary closed surface.",
+      "Q3. A point charge q is placed at one corner of a cube of edge length a. Calculate the electric flux passing through each face of the cube.",
+      "Q4. State Gauss's law in differential form and explain how it relates to Maxwell's first equation of electromagnetism.",
+      "Faraday Cage: A closed conducting mesh or metal box shields its interior completely from external electric fields because any enclosed charge is zero and mobile charges redistribute along exterior surfaces, making $\\vec{E} = 0$ inside."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Gauss's law and electric flux\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Gauss's law and electric flux — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electric flux is the surface integral of normal electric field: $\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A}$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Total electric flux through any closed Gaussian surface equals $Q_{enc} / \\varepsilon_0$, independent of surface shape.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "External charges contribute zero net flux to a closed Gaussian surface.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Gauss's law is valid only because Coulomb's law is an exact inverse-square law ($E \\propto 1/r^2$).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking electric flux requires an actual physical fluid to flow",
+          "Electric flux is purely a geometric measure of field line penetration across a surface, not a transfer of physical mass or fluid."
+        ],
+        [
+          "Believing that zero net flux implies zero electric field everywhere",
+          "If a Gaussian surface encloses zero net charge, $\\oint \\vec{E} \\cdot d\\vec{A} = 0$, but the electric field $\\vec{E}$ at points on the surface need not be zero (e.g., an uncharged sphere placed in a uniform external field has entering flux e…"
+        ],
+        [
+          "Confusing the field $\\vec{E}$ in Gauss's law with the field produced only by enclosed charges",
+          "$\\vec{E}$ in the integral $\\oint \\vec{E} \\cdot d\\vec{A}$ is the total resultant electric field produced by ALL charges in the universe, whereas the right-hand side $Q_{enc}$ counts strictly enclosed charges."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Gauss's Law (differential form): $\\vec{\\nabla} \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Charge at center of cube: Flux through each of the 6 faces = q / (6ε₀).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Charge at corner of cube: Enclosing it requires 8 identical cubes; total flux through 1 cube = q / (8ε₀); flux through each of the 3 opposite faces = q / (24ε₀).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Charge at center of face of cube: Enclosing requires 2 cubes; flux through cube = q / (2ε₀).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If an electric dipole of moment p is enclosed within a closed spherical surface of radius R, the total electric flux emerging from the surface is:",
+          "C",
+          "An electric dipole consists of equal and opposite charges (+q and -q). The net enclosed charge is Q_enc = +q - q = 0. By Gauss's Law, total flux Φ = Q_enc / ε₀…"
+        ],
+        [
+          "Q2",
+          "A point charge q is placed at the center of an imaginary sphere of radius R. If the radius of the sphere is doubled, the total electric flux passing through the sphere will:",
+          "D",
+          "According to Gauss's Law, Φ = Q_enc / ε₀, which depends only on the enclosed charge, not on the surface radius or geometry."
+        ],
+        [
+          "Q3",
+          "The SI unit of electric flux is:",
+          "B",
+          "Flux is E · A, so units are (N/C) · m² = N·m²/C, which is also equivalent to Volt-meters (V·m)."
+        ]
+      ]
+    },
+    {
+      "title": "Gauss's law and electric flux — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Electric flux is the surface integral of normal electric field: $\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A}$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Total electric flux through any closed Gaussian surface equals $Q_{enc} / \\varepsilon_0$, independent of surface shape.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "External charges contribute zero net flux to a closed Gaussian surface.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Gauss's law is valid only because Coulomb's law is an exact inverse-square law ($E \\propto 1/r^2$).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Thinking electric flux requires an actual physical fluid to flow",
+          "Electric flux is purely a geometric measure of field line penetration across a surface, not a transfer of physical mass or fluid."
+        ],
+        [
+          "Believing that zero net flux implies zero electric field everywhere",
+          "If a Gaussian surface encloses zero net charge, $\\oint \\vec{E} \\cdot d\\vec{A} = 0$, but the electric field $\\vec{E}$ at points on the surface need not be zero (e.g., an uncharged sphere placed in a uniform external field has entering flux e…"
+        ],
+        [
+          "Confusing the field $\\vec{E}$ in Gauss's law with the field produced only by enclosed charges",
+          "$\\vec{E}$ in the integral $\\oint \\vec{E} \\cdot d\\vec{A}$ is the total resultant electric field produced by ALL charges in the universe, whereas the right-hand side $Q_{enc}$ counts strictly enclosed charges."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Gauss's Law (differential form): $\\vec{\\nabla} \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Charge at center of cube: Flux through each of the 6 faces = q / (6ε₀).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Charge at corner of cube: Enclosing it requires 8 identical cubes; total flux through 1 cube = q / (8ε₀); flux through each of the 3 opposite faces = q / (24ε₀).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Charge at center of face of cube: Enclosing requires 2 cubes; flux through cube = q / (2ε₀).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If an electric dipole of moment p is enclosed within a closed spherical surface of radius R, the total electric flux emerging from the surface is:",
+          "C",
+          "An electric dipole consists of equal and opposite charges (+q and -q). The net enclosed charge is Q_enc = +q - q = 0. By Gauss's Law, total flux Φ = Q_enc / ε₀…"
+        ],
+        [
+          "Q2",
+          "A point charge q is placed at the center of an imaginary sphere of radius R. If the radius of the sphere is doubled, the total electric flux passing through the sphere will:",
+          "D",
+          "According to Gauss's Law, Φ = Q_enc / ε₀, which depends only on the enclosed charge, not on the surface radius or geometry."
+        ],
+        [
+          "Q3",
+          "The SI unit of electric flux is:",
+          "B",
+          "Flux is E · A, so units are (N/C) · m² = N·m²/C, which is also equivalent to Volt-meters (V·m)."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    },
+    {
+      "title": "Definite integral as area",
+      "type": "area-graph",
+      "xAxis": "x",
+      "yAxis": "f(x)",
+      "relation": "∫f(x)dx over [a,b] equals signed area under the curve",
+      "shapeDescription": "Shaded region between curve, x-axis and vertical lines x=a, x=b",
+      "examUse": "Compute area between curves",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Gauss's law and electric flux — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gauss's law and electric flux Electric Field diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric field due to point charges; field lines",
+        "Gauss's law and electric flux",
+        "Electric field",
+        "Diagram: Gauss law and electric flux - figure 2",
+        "Diagram: Gauss law and electric flux - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gauss's law and electric flux — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gauss's law and electric flux labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric flux is the surface integral of normal electric field: $\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A}$.",
+        "Total electric flux through any closed Gaussian surface equals $Q_{enc} / \\varepsilon_0$, independent of surface shape.",
+        "External charges contribute zero net flux to a closed Gaussian surface.",
+        "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$",
+        "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gauss's law and electric flux — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Gauss's law and electric flux Electric Field diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric field due to point charges; field lines",
+        "Gauss's law and electric flux",
+        "Electric field",
+        "Diagram: Gauss law - figure 2",
+        "Diagram: Gauss law - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Gauss's law and electric flux — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Gauss's law and electric flux labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Electric flux is the surface integral of normal electric field: $\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A}$.",
+        "Total electric flux through any closed Gaussian surface equals $Q_{enc} / \\varepsilon_0$, independent of surface shape.",
+        "External charges contribute zero net flux to a closed Gaussian surface.",
+        "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$",
+        "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Gauss's law and electric flux",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Electric flux Φ_E quantifies the perpendicular penetration of electric field lines across a surface (Φ_E = ∬ E · dA). Gauss's Law states that total net outward electric flux through any arbitrary closed Gaussian surface equals the total enclosed charge divided by vacuum permittivity (∮ E · dA = Q_enc / ε₀). While flux depends exclusively on enclosed charges, local surface field E reflects all charges. In differential form, ∇ · E = ρ / ε₀, serving as Maxwell's first equation.",
+          "Definition and orientation of area vector and elemental flux dΦ = E · dA.",
+          "Statement, mathematical formulation, and proof of Gauss's Law.",
+          "Independence of Gaussian surface shape and size from net enclosed flux.",
+          "Electric flux is the surface integral of normal electric field: $\\Phi_E = \\int \\vec{E} \\cdot d\\vec{A}$.",
+          "Total electric flux through any closed Gaussian surface equals $Q_{enc} / \\varepsilon_0$, independent of surface shape."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Electric field",
+          "Diagram: Gauss law and electric flux - figure 2",
+          "Diagram: Gauss law and electric flux - figure 3",
+          "Diagram: Gauss law and electric flux - figure 4",
+          "Statement 1: Electric flux through a surface is defined as the surface integral of the electric field vector over that surface.",
+          "Statement 2: The total electric flux through any closed Gaussian surface depends solely on the net charge enclosed within it and is independent of the size or shape of the surface."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$",
+          "Gauss's Law (integral form): $\\oint_S \\vec{E} \\cdot d\\vec{A} = \\frac{Q_{enc}}{\\varepsilon_0}$",
+          "Gauss's Law (differential form): $\\vec{\\nabla} \\cdot \\vec{E} = \\frac{\\rho}{\\varepsilon_0}$",
+          "Flux through one face of cube (charge at center): $\\Phi = \\frac{q}{6\\varepsilon_0}$",
+          "Flux through cube (charge at corner): $\\Phi_{total} = \\frac{q}{8\\varepsilon_0}$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Faraday Cage: A closed conducting mesh or metal box shields its interior completely from external electric fields because any enclosed charge is zero and mobile charges redistribute along exterior surfaces, making $\\vec{E} = 0$ inside.",
+          "Airplane lightning safety: Commercial aircraft bodies made of aluminum act as hollow Gaussian surfaces. When struck by lightning, immense electrostatic current flows across the outer skin without penetrating the passenger cabin.",
+          "Microwave oven shielding: The wire mesh on a microwave door has holes much smaller than the 12 cm wavelength of 2.45 GHz radiation, acting as a conducting Gaussian barrier that keeps radiation safely inside."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Thinking electric flux requires an actual physical fluid to flow: Electric flux is purely a geometric measure of field line penetration across a surface, not a transfer of physical mass or fluid.",
+          "Believing that zero net flux implies zero electric field everywhere: If a Gaussian surface encloses zero net charge, $\\oint \\vec{E} \\cdot d\\vec{A} = 0$, but the electric field $\\vec{E}$ at points on the surface need not be zero (e.g., an uncharged sphere placed in a uniform external field has entering flux equal to exiting flux).",
+          "Confusing the field $\\vec{E}$ in Gauss's law with the field produced only by enclosed charges: $\\vec{E}$ in the integral $\\oint \\vec{E} \\cdot d\\vec{A}$ is the total resultant electric field produced by ALL charges in the universe, whereas the right-hand side $Q_{enc}$ counts strictly enclosed charges."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Charge at center of cube: Flux through each of the 6 faces = q / (6ε₀).",
+          "Charge at corner of cube: Enclosing it requires 8 identical cubes; total flux through 1 cube = q / (8ε₀); flux through each of the 3 opposite faces = q / (24ε₀).",
+          "Charge at center of face of cube: Enclosing requires 2 cubes; flux through cube = q / (2ε₀).",
+          "State Gauss's theorem in electrostatics and prove it for a point charge enclosed by a spherical surface (frequent 3-4 mark question in NEB Class 11 Physics)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define electric flux and write its SI unit and dimensional formula. Under what condition is electric flux zero through a surface placed in an electric field?",
+          "Q2. State and prove Gauss's theorem in electrostatics for a point charge enclosed by an arbitrary closed surface."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: If an electric dipole of moment p is enclosed within a closed spherical surface of radius R, the total electric flux emerging from the surface is:",
     "saq": "5-mark SAQ: Electric flux Φ_E quantifies the perpendicular penetration of electric field lines across a surface (Φ_E = ∬ E · dA). Gauss's Law states that total net outward electric flux through any arbitrary closed Gaussian surface equals the total enclosed charge divided by vacuum permittivity (∮ E · dA = Q_enc / ε₀). While flux depends exclusively on enclosed charges, local surface field E reflects all charges. In differential form, ∇ · E = ρ / ε₀, serving as Maxwell's first equation. Use Electric flux definition: $\\Phi_E = \\iint_S \\vec{E} \\cdot d\\vec{A} = \\iint_S E\\cos\\theta\\,dA$. Write five distinct 1-mark elements.",
@@ -719,6 +1306,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 20,
+    "hdGraphs": 5,
+    "hdDiagrams": 10,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/electric-field/02-gauss-law-and-electric-flux.json",
       "content/notes/concepts/class-11/physics/electric-field/02-gauss-law.json",

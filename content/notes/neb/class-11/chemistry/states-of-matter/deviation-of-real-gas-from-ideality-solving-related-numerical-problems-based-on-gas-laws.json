@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "states-of-matter",
@@ -54,7 +54,9 @@
     "### Diagram: Deviation of real gas from ideality solving - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Deviation of real gas from ideality solving - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Deviation of real gas from ideality solving - figure 4</text>\n</svg>\n```",
     "### Diagram: Deviation of real gas from ideality solving - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Deviation of real gas from ideality solving - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Deviation of real gas from ideality solving - figure 5</text>\n</svg>\n```"
   ],
-  "summary": [],
+  "summary": [
+    "Deviation of real gas from ideality (solving related numerical problems based on gas laws)\n\n## 1. Introduction\nChemical picture of Deviation of real gas from ideality (solving related numerical problems based on gas laws) — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where…"
+  ],
   "specificConditions": [],
   "importantStatements": [
     "Real gases deviate from ideal behaviour because molecules have finite volume and attract one another.",
@@ -226,9 +228,382 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Deviation of real gas from ideality (solving related numerical problems based on gas laws)\" is a law & principle topic. It builds on: Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion; Ideal gas and ideal gas equation; universal gas constant and its significance. It prepares the learner for: Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only); Liquid crystals and their applications. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Two rival causes: at moderate pressure attraction pulls molecules inward (observed P < ideal P, Z < 1); at high pressure molecular volume dominates (Z > 1). Example: CO₂ at 250 K crosses from Z < 1 to Z > 1 as pressure climbs — the Boyle-temperature boundary.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion and Ideal gas and ideal gas equation; universal gas constant and its significance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Two rival causes: at moderate pressure attraction pulls molecules inward (observed P < ideal P, Z < 1); at high pressure molecular volume dominates (Z > 1). Example: CO₂ at 250 K crosses from Z < 1 to Z > 1 as pressure climbs — the Boyle-temperature boundary."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Real gases deviate from PV = nRT at high pressure and low temperature. · Positive deviation: repulsive forces dominate; negative: attractive forces dominate. · Compressibility factor Z = PV/nRT measures ideality. · van der Waals equation adds attraction (a) and volume (b) corrections."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space). · Compressibility factor: Z = PV/nRT; Z = 1 ideal, Z < 1 attraction-dominated, Z > 1 repulsion-dominated — the deviation meter."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) → 3. Reaction and equation block → 4. Mechanism, IUPAC and structures → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: N₂ in a 1 L flask at 273 K, 100 atm — ideal law predicts 4.4 mol; van der Waals gives ~3.9 mol — the 11 % error is the deviation's scale. · Example: CO₂ cylinder gauge at 60 bar on a hot day (35 °C > T_c): the content is supercritical fluid, not liquid — why cylinder mass, not pressure, tracks remaining CO₂. · What is meant by deviation of a real gas from ideality? Explain with a graph of Z versus P."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Inversion of the Z curve (attraction → repulsion as P rises) is the analytical highlight. · Trick 1: Two causes, two directions — high pressure: molecular volume matters (V_observed > V_ideal); low temperature: attraction matters (P_observed < P_ideal). · Trick 2: Compressibility Z = PV/nRT: Z = 1 ideal, Z > 1 repulsion-dominated, Z < 1 attraction-dominated — quote Z to classify any deviation."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Read the core definition: Two rival causes: at moderate pressure attraction pulls molecules inward (observed P < ideal P, Z < 1); at high pressure molecular volume do…",
+      "Study Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Study 3. Reaction and equation block",
+      "Study 4. Mechanism, IUPAC and structures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Bo…"
+      ],
+      "mechanism": [
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Wh…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Deviation of real gas from ideality (solving related numerical problems based on gas laws)\n\n## 1. Introduction\nChemical picture of Deviation of real gas from ideality (solving related numerical problems based on gas laws) — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where…"
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 138,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 138,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Gaseous state: Kinetic theory of gas and its postulates",
+      "Gas laws: Boyle's law, Charles' law, Avogadro's law, combined gas equation, Dalton's law of partial pressure, Graham's law of diffusion",
+      "Ideal gas and ideal gas equation; universal gas constant and its significance"
+    ],
+    "leadsTo": [
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Liquid crystals and their applications",
+      "Solid state: types of solids, amorphous and crystalline solids"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q. Why do real gases deviate at high pressure? (2 marks) — molecules occupy a finite volume; the free volume is less than V, so PV/nRT > 1.",
+      "Q. What is the compressibility factor for an ideal gas? (1 mark) — Z = 1.",
+      "Example: N₂ in a 1 L flask at 273 K, 100 atm — ideal law predicts 4.4 mol; van der Waals gives ~3.9 mol — the 11 % error is the deviation's scale.",
+      "Example: CO₂ cylinder gauge at 60 bar on a hot day (35 °C > T_c): the content is supercritical fluid, not liquid — why cylinder mass, not pressure, tracks remaining CO₂.",
+      "Explain: Real gases deviate from PV = nRT at high pressure and low temperature."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Deviation of real gas from ideality (solving related numerical problems based on gas laws)\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Real gases deviate from PV = nRT at high pressure and low temperature.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Positive deviation: repulsive forces dominate; negative: attractive forces dominate.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Compressibility factor Z = PV/nRT measures ideality.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "van der Waals equation adds attraction (a) and volume (b) corrections.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space).",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Compressibility factor: Z = PV/nRT; Z = 1 ideal, Z < 1 attraction-dominated, Z > 1 repulsion-dominated — the deviation meter.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Real gases are ideal at high pressure. ✅ They behave most ideally at LOW pressure and HIGH temperature."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space).",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Compressibility factor: Z = PV/nRT; Z = 1 ideal, Z < 1 attraction-dominated, Z > 1 repulsion-dominated — the deviation meter.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Two causes, two directions — high pressure: molecular volume matters (V_observed > V_ideal); low temperature: attraction matters (P_observed < P_ideal).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: Compressibility Z = PV/nRT: Z = 1 ideal, Z > 1 repulsion-dominated, Z < 1 attraction-dominated — quote Z to classify any deviation.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: Boyle temperature: the one temperature where a real gas behaves ideally over a pressure range (Z = 1).",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At high pressure, real gases show Z:",
+          "B",
+          "Volume term dominates."
+        ],
+        [
+          "Q2",
+          "Easily liquefied gases deviate:",
+          "B",
+          "Stronger attractions."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Ideal gas and ideal gas equation; universal gas constant and its significance",
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+        "3. Reaction and equation block",
+        "4. Mechanism, IUPAC and structures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Deviation of real gas from ideality (solving related numerical problems based on gas laws) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Real gases deviate from PV = nRT at high pressure and low temperature.",
+        "Positive deviation: repulsive forces dominate; negative: attractive forces dominate.",
+        "Compressibility factor Z = PV/nRT measures ideality.",
+        "van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space).",
+        "Compressibility factor: Z = PV/nRT; Z = 1 ideal, Z < 1 attraction-dominated, Z > 1 repulsion-dominated — the deviation meter."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Deviation of real gas from ideality (solving related numerical problems based on gas laws)\n\n## 1. Introduction\nChemical picture of Deviation of real gas from ideality (solving related numerical problems based on gas laws) — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where…",
+          "Two rival causes: at moderate pressure attraction pulls molecules inward (observed P < ideal P, Z < 1); at high pressure molecular volume dominates (Z > 1). Example: CO₂ at 250 K crosses from Z < 1 to Z > 1 as pressure climbs — the Boyle-temperature boundary.",
+          "Boyle temperature: the temperature where a = correction cancels b = correction and the gas behaves ideally longest — each gas has its own (CO₂ ≈ 705 K).",
+          "Liquefaction logic: cooling below T_c plus pressure squeezes gas into liquid — above the critical temperature no pressure liquefies (CO₂'s T_c = 31 °C, hence liquid-CO₂ fire extinguishers work only below it).",
+          "Real gases deviate from PV = nRT at high pressure and low temperature.",
+          "Positive deviation: repulsive forces dominate; negative: attractive forces dominate."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+          "3. Reaction and equation block",
+          "4. Mechanism, IUPAC and structures",
+          "5. Diagrams and figures",
+          "Real gases deviate from ideal behaviour because molecules have finite volume and attract one another.",
+          "The van der Waals equation corrects the ideal gas equation for these two effects and describes real-gas behaviour over wide ranges."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space).",
+          "Compressibility factor: Z = PV/nRT; Z = 1 ideal, Z < 1 attraction-dominated, Z > 1 repulsion-dominated — the deviation meter."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: N₂ in a 1 L flask at 273 K, 100 atm — ideal law predicts 4.4 mol; van der Waals gives ~3.9 mol — the 11 % error is the deviation's scale.",
+          "Example: CO₂ cylinder gauge at 60 bar on a hot day (35 °C > T_c): the content is supercritical fluid, not liquid — why cylinder mass, not pressure, tracks remaining CO₂."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Real gases are ideal at high pressure. ✅ They behave most ideally at LOW pressure and HIGH temperature."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Two causes, two directions — high pressure: molecular volume matters (V_observed > V_ideal); low temperature: attraction matters (P_observed < P_ideal).",
+          "Trick 2: Compressibility Z = PV/nRT: Z = 1 ideal, Z > 1 repulsion-dominated, Z < 1 attraction-dominated — quote Z to classify any deviation.",
+          "Trick 3: Boyle temperature: the one temperature where a real gas behaves ideally over a pressure range (Z = 1).",
+          "Inversion of the Z curve (attraction → repulsion as P rises) is the analytical highlight."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q. Why do real gases deviate at high pressure? (2 marks) — molecules occupy a finite volume; the free volume is less than V, so PV/nRT > 1.",
+          "Q. What is the compressibility factor for an ideal gas? (1 mark) — Z = 1."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: At high pressure, real gases show Z:",
-    "saq": "5-mark SAQ: # Deviation of real gas from ideality (solving related numerical problems based on gas laws)\n\n## 1. Introduction\nChemical picture of **Deviation of real gas from ideality (solving related numerical problems based on gas laws)** — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth is written in the States of Matter fill pass.\n\n## 2. Concepts and definitions\n### Deviation of real gas from ideality (solving related numerical problems based on gas laws)\n\nEach definition exam-safe; each formula with its validity condition (§3, block II). Use van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space).. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Deviation of real gas from ideality (solving related numerical problems based on gas laws)\n\n## 1. Introduction\nChemical picture of Deviation of real gas from ideality (solving related numerical problems based on gas laws) — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where… Use van der Waals: (P + a n²/V²)(V − nb) = nRT — 'a' corrects attraction (lowers observed P), 'b' corrects volume (molecules occupy space).. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Deviation of real gas from ideality (solving related numerical problems based on gas laws)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -243,6 +618,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/states-of-matter/04-deviation-of-real-gas-from-ideality-solving-related-numerical-problems-based-on-gas-laws.json"
     ]

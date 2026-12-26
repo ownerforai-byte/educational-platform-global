@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "gravitation",
@@ -572,6 +572,586 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Newton's Law of Gravitation\" is a law & principle topic. It is an entry concept of this unit. It prepares the learner for: Gravitational field strength; Gravitational potential; gravitational potential energy. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$ with $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Gravitation."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$ with $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$F = \\frac{Gm_1m_2}{r^2}$ — force is always attractive, proportional to both masses, inverse-square in distance. · $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ is universal and independent of environment. · $g = \\frac{GM}{r^2}$ is the force per unit mass; on Earth's surface it is 9.8 m/s². · The law explains orbital motion, tides, and planetary orbits."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$ · Gravitational field strength: $g = \\frac{GM}{r^2}$ · Orbital velocity: $v = \\sqrt{\\frac{GM}{r}}$ · Orbital period: $T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Gravitation → Diagrams → Diagram: Newton law gravitation - figure 2 → Diagram: Newton law gravitation - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Two 1 kg masses 1 m apart: $F = 6.67\\times 10^{-11} \\text{ N}$ — a trillion times weaker than a single paperweight's weight. · Earth–Moon force $\\approx 2\\times 10^{20} \\text{ N}$, enough to lift a mass of $\\approx 2\\times 10^{19} \\text{ kg}$. · g at 6400 km altitude ($h = R$): $g' = g\\left(\\frac{R}{R+h}\\right)^2 = 9.8/4 = 2.45 \\text{ m/s}^2$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Numericals on $F = \\frac{Gm_1m_2}{r^2}$ are a certainty — drill at least five. · g at a height or depth is a recurring short question. · Comparing gravitational and electric forces between protons is a popular conceptual MCQ."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gravitation",
+      "Read the core definition: Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$ with $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$.",
+      "Study Gravitation",
+      "Study Diagrams",
+      "Study Diagram: Newton law gravitation - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "N…",
+        "Gr…"
+      ],
+      "mechanism": [
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Newton law gravitation - figure 2",
+        "Diagram: Newton law gravitation - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "G…",
+        "Or…",
+        "Orb…",
+        "g at…",
+        "Newto…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "g…",
+        "Mar…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "Ca…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "g…",
+        "Co…",
+        "Kep…"
+      ]
+    },
+    "summary": "Newton's law of gravitation states that every mass attracts every other mass with $F = \\frac{Gm_1m_2}{r^2}$. The universal constant $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ couples mass and distance to force. The law gives the gravitational field $g = \\frac{GM}{r^2}$, explains orbital motion ($v = \\sqrt{\\frac{GM}{r}}$, $T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$), and underpins all celestial mechanics. Newton's law of gravitation states that every mass attracts every other mass with F = Gm₁m₂/r². The universal constant G = 6.67×10⁻¹¹ N·m²/kg² couples mass and distance to force. The law gives the gravitational field g = GM/r², explains orbital motion (v = √(GM/r), T = 2π√(r³/GM)), and underpins all celestial mechanics."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 1,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 1,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Gravitational field strength",
+      "Gravitational potential; gravitational potential energy",
+      "Variation in value of 'g' due to altitude and depth"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Two bodies of masses 80 kg and 200 kg are 0.5 m apart. Find the gravitational force between them.",
+      "At what distance from the centre of Earth is the gravitational field reduced to one quarter of its surface value?",
+      "Calculate g on the surface of the Moon given $M = 7.4\\times 10^{22} \\text{ kg}$ and $R = 1.74\\times 10^6 \\text{ m}$.",
+      "Find the force between Earth ($6\\times 10^{24} \\text{ kg}$) and a 70 kg person standing on its surface ($R = 6.4\\times 10^6 \\text{ m}$).",
+      "Three 5 kg masses form an equilateral triangle of side 1 m; find the net force on any one mass."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Newton's Law of Gravitation\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Newton's Law of Gravitation — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$F = \\frac{Gm_1m_2}{r^2}$ — force is always attractive, proportional to both masses, inverse-square in distance.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "$G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ is universal and independent of environment.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "$g = \\frac{GM}{r^2}$ is the force per unit mass; on Earth's surface it is 9.8 m/s².",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "The law explains orbital motion, tides, and planetary orbits.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Gravitational field strength: $g = \\frac{GM}{r^2}$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ 'There is a force of gravity only near Earth.' ✅ Gravity acts between ANY two masses anywhere in the universe",
+          "it never switches off, it only weakens with the square of distance."
+        ],
+        [
+          "❌ 'G can change with temperature or medium.' ✅ G is a universal constant",
+          "independent of temperature, pressure, medium, or the objects involved."
+        ],
+        [
+          "❌ 'The force depends on the square of the distance",
+          "it dies quickly.' ✅ It dies as 1/r² but never reaches zero; at double distance the force is a quarter, at ten times it is one-hundredth."
+        ],
+        [
+          "❌ 'Heavier objects fall faster because gravity pulls them harder.' ✅ Gravity pulls harder on heavier objects ($F = mg$), but their acceleration is the same",
+          "$a = F/m = g$, hence all bodies in free fall accelerate equally (ignoring air resistance)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Gravitational field strength: $g = \\frac{GM}{r^2}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Orbital velocity: $v = \\sqrt{\\frac{GM}{r}}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Doubling the distance quarters the force; halving it quadruples the force (inverse-square).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For g at height: $g' = g\\left(\\frac{R}{R+h}\\right)^2$; at $h = R$, $g' = g/4$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Memorise $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ — it will not be provided in exams.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The gravitational force between two masses depends on:",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "If the distance between two masses is doubled, the force becomes:",
+          "C",
+          ""
+        ],
+        [
+          "Q3",
+          "The value of G was first measured by:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The gravitational force between two protons is about how many times the electric force?",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "At height equal to Earth's radius, the value of g is:",
+          "B",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Newton's law of gravitation — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$F = Gm_1m_2/r^2$; G = 6.67×10⁻¹¹ N m² kg⁻² (universal, Cavendish).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Always attractive, central, inverse-square, medium-independent, unshieldable.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "It obeys Newton's third law — equal and opposite pair forces.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- F = Gm₁m₂/r²\n- G = 6.67×10⁻¹¹ N m² kg⁻²\n- g = GM/R² (link to weight)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One law, two worlds: the same F = Gm₁m₂/r² governs falling apples and orbiting moons.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "G vs g",
+          "G = 6.67×10⁻¹¹ N m² kg⁻² is universal; g = 9.8 m/s² is Earth-local and varies with location."
+        ],
+        [
+          "Equal forces, unequal effects",
+          "Earth and you attract each other equally — Earth barely notices because of its huge mass."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- F = Gm₁m₂/r²\n- G = 6.67×10⁻¹¹ N m² kg⁻²\n- g = GM/R² (link to weight)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"2m definition: statement + formula + G's value and meaning.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The gravitational force between two masses depends on:",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "If the distance between two masses is doubled, the force becomes:",
+          "C",
+          ""
+        ],
+        [
+          "Q3",
+          "The value of G was first measured by:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The gravitational force between two protons is about how many times the electric force?",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "At height equal to Earth's radius, the value of g is:",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    },
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Newton's Law of Gravitation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Gravitation Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitation",
+        "Newton's Law of Gravitation",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Newton law gravitation - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Law of Gravitation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Gravitation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$F = \\frac{Gm_1m_2}{r^2}$ — force is always attractive, proportional to both masses, inverse-square in distance.",
+        "$G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ is universal and independent of environment.",
+        "$g = \\frac{GM}{r^2}$ is the force per unit mass; on Earth's surface it is 9.8 m/s².",
+        "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$",
+        "Gravitational field strength: $g = \\frac{GM}{r^2}$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's law of gravitation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's law of gravitation Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitation",
+        "Newton's law of gravitation",
+        "1. Topic Introduction — One Law for the Universe",
+        "2. Fundamental Concepts (NEB 2019, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's law of gravitation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's law of gravitation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$F = Gm_1m_2/r^2$; G = 6.67×10⁻¹¹ N m² kg⁻² (universal, Cavendish).",
+        "Always attractive, central, inverse-square, medium-independent, unshieldable.",
+        "It obeys Newton's third law — equal and opposite pair forces.",
+        "- F = Gm₁m₂/r²\n- G = 6.67×10⁻¹¹ N m² kg⁻²\n- g = GM/R² (link to weight)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Newton's Law of Gravitation",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Newton's law of gravitation states that every mass attracts every other mass with $F = \\frac{Gm_1m_2}{r^2}$. The universal constant $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ couples mass and distance to force. The law gives the gravitational field $g = \\frac{GM}{r^2}$, explains orbital motion ($v = \\sqrt{\\frac{GM}{r}}$, $T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$), and underpins all celestial mechanics. Newton's law of gravitation states that every mass attracts every other mass with F = Gm₁m₂/r². The universal constant G = 6.67×10⁻¹¹ N·m²/kg² couples mass and distance to force. The law gives the gravitational field g = GM/r², explains orbital motion (v = √(GM/r), T = 2π√(r³/GM)), and underpins all celestial mechanics.",
+          "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$ with $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$.",
+          "Gravitational force is always attractive and obeys the inverse-square law.",
+          "$g = \\frac{GM}{r^2}$ gives the gravitational field strength.",
+          "$F = \\frac{Gm_1m_2}{r^2}$ — force is always attractive, proportional to both masses, inverse-square in distance.",
+          "$G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ is universal and independent of environment."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Gravitation",
+          "Diagrams",
+          "Diagram: Newton law gravitation - figure 2",
+          "Diagram: Newton law gravitation - figure 3",
+          "Every particle attracts every other particle with a force directly proportional to the product of the masses and inversely proportional to the square of the distance between them.",
+          "The gravitational constant $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ is a universal constant of nature."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$",
+          "Gravitational field strength: $g = \\frac{GM}{r^2}$",
+          "Orbital velocity: $v = \\sqrt{\\frac{GM}{r}}$",
+          "Orbital period: $T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$",
+          "g at height h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Two 1 kg masses 1 m apart: $F = 6.67\\times 10^{-11} \\text{ N}$ — a trillion times weaker than a single paperweight's weight.",
+          "Earth–Moon force $\\approx 2\\times 10^{20} \\text{ N}$, enough to lift a mass of $\\approx 2\\times 10^{19} \\text{ kg}$.",
+          "g at 6400 km altitude ($h = R$): $g' = g\\left(\\frac{R}{R+h}\\right)^2 = 9.8/4 = 2.45 \\text{ m/s}^2$.",
+          "Mars: $M = 6.4\\times 10^{23} \\text{ kg}$, $R = 3.4\\times 10^6 \\text{ m}$ → $g_{\\text{mars}} = \\frac{GM}{R^2} \\approx 3.7 \\text{ m/s}^2$."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'There is a force of gravity only near Earth.' ✅ Gravity acts between ANY two masses anywhere in the universe — it never switches off, it only weakens with the square of distance.",
+          "❌ 'G can change with temperature or medium.' ✅ G is a universal constant — independent of temperature, pressure, medium, or the objects involved.",
+          "❌ 'The force depends on the square of the distance — it dies quickly.' ✅ It dies as 1/r² but never reaches zero; at double distance the force is a quarter, at ten times it is one-hundredth.",
+          "❌ 'Heavier objects fall faster because gravity pulls them harder.' ✅ Gravity pulls harder on heavier objects ($F = mg$), but their acceleration is the same: $a = F/m = g$, hence all bodies in free fall accelerate equally (ignoring air resistance)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Doubling the distance quarters the force; halving it quadruples the force (inverse-square).",
+          "For g at height: $g' = g\\left(\\frac{R}{R+h}\\right)^2$; at $h = R$, $g' = g/4$.",
+          "Memorise $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ — it will not be provided in exams.",
+          "Numericals on $F = \\frac{Gm_1m_2}{r^2}$ are a certainty — drill at least five.",
+          "g at a height or depth is a recurring short question."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Two bodies of masses 80 kg and 200 kg are 0.5 m apart. Find the gravitational force between them.",
+          "At what distance from the centre of Earth is the gravitational field reduced to one quarter of its surface value?"
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The gravitational force between two masses depends on:",
     "saq": "5-mark SAQ: Newton's law of gravitation states that every mass attracts every other mass with $F = \\frac{Gm_1m_2}{r^2}$. The universal constant $G = 6.67\\times 10^{-11} \\text{ N·m}^2/\\text{kg}^2$ couples mass and distance to force. The law gives the gravitational field $g = \\frac{GM}{r^2}$, explains orbital motion ($v = \\sqrt{\\frac{GM}{r}}$, $T = 2\\pi\\sqrt{\\frac{r^3}{GM}}$), and underpins all celestial mechanics. Newton's law of gravitation states that every mass attracts every other mass with F = Gm₁m₂/r². The universal constant G = 6.67×10⁻¹¹ N·m²/kg² couples mass and distance to force. The law gives the gravitational field g = GM/r², explains orbital motion (v = √(GM/r), T = 2π√(r³/GM)), and underpins all celestial mechanics. Use Newton's law of gravitation: $F = \\frac{Gm_1m_2}{r^2}$. Write five distinct 1-mark elements.",
@@ -589,6 +1169,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/gravitation/01-newton-law-gravitation.json",
       "content/notes/concepts/class-11/physics/gravitation/01-newton-s-law-of-gravitation.json"

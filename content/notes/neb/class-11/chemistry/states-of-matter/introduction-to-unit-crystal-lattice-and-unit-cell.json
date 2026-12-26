@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "states-of-matter",
@@ -536,6 +536,529 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Introduction to unit crystal lattice and unit cell\" is a structure & morphology topic. It builds on: Solid state: types of solids, amorphous and crystalline solids; Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Solid state: types of solids, amorphous and crystalline solids and Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal. · Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order. · The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$ · $$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$ · $$\\rho=\\frac{ZM}{a^{3}N_{A}},\\qquad n\\lambda=2d\\sin\\theta\\ (\\text{Bragg})$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning → 2. Lattice parameters and crystal systems → 3. Types of unit cell → Deep dive — counting particles per cell: the shared-corner arithmetic"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: introduction to unit crystal lattice, unit cell (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Copper (FCC, a = 361 pm, M = 63.5 g mol⁻¹) — find the density. Solution: Z = 4; ρ = ZM/(a³N_A) = (4 × 63.5)/((3.61×10⁻⁸ cm)³ × 6.022×10²³) ≈ 8.97 g cm⁻³, matching the known value for copper. · Problem: Show that the radius of an atom in a BCC lattice is r = √3a/4. Solution: along the body diagonal of length √3a, the atoms touch: √3a = 4r, hence r = √3a/4 ≈ 0.433a. · List the seven crystal systems and state the relationship between the number of Bravais lattices and them."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Lattice vs unit cell distinction + six parameters is the complete answer. · Count particles: corners 1/8, faces 1/2, body 1 — simple 1, bcc 2, fcc 4. Radius drill: edge a/2, body diagonal root3a/4, face diagonal a/(2root2). Seven systems mnemonic: \"Cubic Tetra Ortho Mono Hexa Rhombo Tri\". Sharp melting point = crystalline; softening range = amorphous."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+      "Read the core definition: The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallo…",
+      "Study 1. Meaning",
+      "Study 2. Lattice parameters and crystal systems",
+      "Study 3. Types of unit cell",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Meaning",
+        "2. Lattice parameters and crystal systems",
+        "3. Types of unit cell",
+        "Deep dive — counting particles per cell: the shared-corner arithmetic"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "Li…",
+        "Cal…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ T…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Sk…",
+        "Def…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Structure & morphology",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 58,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 58,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Liquid crystals and their applications",
+      "Solid state: types of solids, amorphous and crystalline solids",
+      "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Define the unit cell and explain how it generates the whole crystal lattice.",
+      "State the difference between crystal lattice and unit cell with the NaCl example.",
+      "Sketch (describe) a simple cubic unit cell and count the atoms belonging to it.",
+      "**Problem:** Copper (FCC, a = 361 pm, M = 63.5 g mol⁻¹) — find the density. **Solution:** Z = 4; ρ = ZM/(a³N_A) = (4 × 63.5)/((3.61×10⁻⁸ cm)³ × 6.022×10²³) ≈ 8.97 g cm⁻³, matching the known value for copper.",
+      "**Problem:** Show that the radius of an atom in a BCC lattice is r = √3a/4. **Solution:** along the body diagonal of length √3a, the atoms touch: √3a = 4r, hence r = √3a/4 ≈ 0.433a."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Introduction to unit crystal lattice and unit cell\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Introduction to unit crystal lattice and unit cell — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\rho=\\frac{ZM}{a^{3}N_{A}},\\qquad n\\lambda=2d\\sin\\theta\\ (\\text{Bragg})$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ A unit cell is the same as a crystal lattice. ✅ The lattice is the array of points; the unit cell is the smallest repeating block of that lattice with its contents."
+        ],
+        [
+          "Common error",
+          "❌ A corner atom belongs entirely to one unit cell. ✅ It is shared by eight cells, so it contributes only 1/8."
+        ],
+        [
+          "Common error",
+          "❌ BCC and FCC have the same number of atoms per cell. ✅ BCC has Z = 2, FCC has Z = 4 and simple cubic Z = 1."
+        ],
+        [
+          "Common error",
+          "❌ The closest packing of equal spheres reaches 100%. ✅ The maximum (FCC/HCP) is 74%; simple cubic reaches only 52.4%."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\rho=\\frac{ZM}{a^{3}N_{A}},\\qquad n\\lambda=2d\\sin\\theta\\ (\\text{Bragg})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Count particles: corners 1/8, faces 1/2, body 1 — simple 1, bcc 2, fcc 4. Radius drill: edge a/2, body diagonal root3a/4, face diagonal a/(2root2). Seven systems mnemonic: \"Cubic Tetra Ortho Mono Hexa Rhombo Tri\". Sharp…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The number of crystal systems is:",
+          "B",
+          "Seven systems."
+        ],
+        [
+          "Q2",
+          "A primitive unit cell has lattice points:",
+          "B",
+          "Corners only."
+        ]
+      ]
+    },
+    {
+      "title": "Introduction to unit crystal lattice and unit cell — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Crystal lattice: regular 3-D array of points, identical surroundings at every point. Unit cell: smallest repeating volume; crystal = cell translated along a, b, c. Lattice parameters: a, b, c, alpha, beta, gamma. Primiti…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Particles per cell: simple cubic = 8 × 1/8 = 1\n- bcc = 8 × 1/8 + 1 = 2\n- fcc = 8 × 1/8 + 6 × 1/2 = 4\n- simple cubic: r = a/2\n- bcc: r = √3a/4\n- fcc: r = a/(2√2)\n- Bragg's law: nλ = 2d sinθ",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Unit cell = crystal. ✅ The unit cell is the smallest REPEATING unit; the crystal is its 3D multiplication."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Particles per cell: simple cubic = 8 × 1/8 = 1\n- bcc = 8 × 1/8 + 1 = 2\n- fcc = 8 × 1/8 + 6 × 1/2 = 4\n- simple cubic: r = a/2\n- bcc: r = √3a/4\n- fcc: r = a/(2√2)\n- Bragg's law: nλ = 2d sinθ",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Count particles: corners 1/8, faces 1/2, body 1 — simple 1, bcc 2, fcc 4. Radius drill: edge a/2, body diagonal root3a/4, face diagonal a/(2root2). Seven systems mnemonic: \"Cubic Tetra Ortho Mono Hexa Rhombo Tri\". Sharp…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The smallest repeating unit of a crystal lattice is called:",
+          "B",
+          "One box, translated, builds the whole crystal."
+        ],
+        [
+          "Q2",
+          "Each corner particle of a cubic unit cell is shared by:",
+          "C",
+          "Contribution 1/8 per corner."
+        ],
+        [
+          "Q3",
+          "Number of particles per unit cell in fcc is:",
+          "C",
+          "8 x 1/8 + 6 x 1/2 = 4."
+        ],
+        [
+          "Q4",
+          "The relation between edge length a and radius r in bcc is:",
+          "C",
+          "Atoms touch along the body diagonal."
+        ],
+        [
+          "Q5",
+          "A crystalline solid is characterised by:",
+          "A",
+          "The lattice breaks at one temperature."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Introduction to unit crystal lattice and unit cell — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Introduction to unit crystal lattice and unit cell States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+        "Introduction to unit crystal lattice and unit cell",
+        "1. Meaning",
+        "2. Lattice parameters and crystal systems",
+        "3. Types of unit cell",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Introduction to unit crystal lattice and unit cell — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Introduction to unit crystal lattice and unit cell labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+        "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order.",
+        "$$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+        "$$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Introduction to unit crystal lattice and unit cell — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Introduction to unit crystal lattice and unit cell States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+        "Introduction to unit crystal lattice and unit cell",
+        "1. Topic Introduction — The Address System of Solids",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Introduction to unit crystal lattice and unit cell — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Introduction to unit crystal lattice and unit cell labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Crystal lattice: regular 3-D array of points, identical surroundings at every point. Unit cell: smallest repeating volume; crystal = cell translated along a, b, c. Lattice parameters: a, b, c, alpha, beta, gamma. Primitive cell = corners only; bcc adds body centre; fcc adds 6 face centres. Particles per cell: simple 1 (8 x 1/8), bcc 2 (+1), fcc 4 (+6 x 1/2). Corner shared by 8 cells (1/8), face centre by 2 (1/2), body centre whole (1). r-a relations: simple r = a/2, bcc r = root3 a/4, fcc r = a/(2 root2). Coordination number 6 in simple cubic. Seven crystal systems: cubic, tetragonal, orthorhombic, monoclinic, hexagonal, rhombohedral, triclinic. Crystalline: sharp mp, anisotropic; amorphous: softening range, isotropic. Cell dimensions measured by X-ray diffraction (Bragg n lambda = 2d sin theta).",
+        "- Particles per cell: simple cubic = 8 × 1/8 = 1\n- bcc = 8 × 1/8 + 1 = 2\n- fcc = 8 × 1/8 + 6 × 1/2 = 4\n- simple cubic: r = a/2\n- bcc: r = √3a/4\n- fcc: r = a/(2√2)\n- Bragg's law: nλ = 2d sinθ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Introduction to unit crystal lattice and unit cell",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+          "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain.",
+          "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+          "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning",
+          "2. Lattice parameters and crystal systems",
+          "3. Types of unit cell",
+          "Deep dive — counting particles per cell: the shared-corner arithmetic",
+          "\"A unit cell is the smallest portion of the crystal lattice which, when repeated in three dimensions, generates the entire lattice.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+          "$$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$",
+          "$$\\rho=\\frac{ZM}{a^{3}N_{A}},\\qquad n\\lambda=2d\\sin\\theta\\ (\\text{Bragg})$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Copper (FCC, a = 361 pm, M = 63.5 g mol⁻¹) — find the density. **Solution:** Z = 4; ρ = ZM/(a³N_A) = (4 × 63.5)/((3.61×10⁻⁸ cm)³ × 6.022×10²³) ≈ 8.97 g cm⁻³, matching the known value for copper.",
+          "**Problem:** Show that the radius of an atom in a BCC lattice is r = √3a/4. **Solution:** along the body diagonal of length √3a, the atoms touch: √3a = 4r, hence r = √3a/4 ≈ 0.433a."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ A unit cell is the same as a crystal lattice. ✅ The lattice is the array of points; the unit cell is the smallest repeating block of that lattice with its contents.",
+          "❌ A corner atom belongs entirely to one unit cell. ✅ It is shared by eight cells, so it contributes only 1/8.",
+          "❌ BCC and FCC have the same number of atoms per cell. ✅ BCC has Z = 2, FCC has Z = 4 and simple cubic Z = 1.",
+          "❌ The closest packing of equal spheres reaches 100%. ✅ The maximum (FCC/HCP) is 74%; simple cubic reaches only 52.4%."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Count particles: corners 1/8, faces 1/2, body 1 — simple 1, bcc 2, fcc 4. Radius drill: edge a/2, body diagonal root3a/4, face diagonal a/(2root2). Seven systems mnemonic: \"Cubic Tetra Ortho Mono Hexa Rhombo Tri\". Sharp melting point = crystalline; softening range = amorphous.",
+          "Lattice vs unit cell distinction + six parameters is the complete answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Define the unit cell and explain how it generates the whole crystal lattice.",
+          "State the difference between crystal lattice and unit cell with the NaCl example."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The number of crystal systems is:",
     "saq": "5-mark SAQ: Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Use $$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$. Write five distinct 1-mark elements.",
@@ -553,6 +1076,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/states-of-matter/09-unit-crystal-lattice-and-unit-cell.json",
       "content/notes/concepts/class-11/chemistry/states-of-matter/09-introduction-to-unit-crystal-lattice-and-unit-cell.json"

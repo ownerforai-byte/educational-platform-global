@@ -264,5 +264,378 @@
   "numericals": [
     "Problem: A prism of A = 60° shows minimum deviation of 40°. Find n.",
     "Problem: A crown glass prism of 4° is combined with flint glass — find the flint angle for achromatism (given dispersive powers)."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Minimum Deviation Condition — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Minimum Deviation Condition Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Refraction through Prisms",
+        "Minimum Deviation Condition",
+        "1. Topic Introduction — The Prism's Sweet Spot",
+        "2. Fundamental Concepts (NEB 2020, 2021, 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Minimum Deviation Condition — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Minimum Deviation Condition labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "At δm: i = e, r₁ = r₂ = A/2, ray parallel to base.",
+        "Single minimum: δ(i) symmetric about the symmetric path.",
+        "- δ = i + e − A\n- At δm: i = e, r₁ = r₂ = A/2"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "refraction-through-prisms",
+    "syllabusIndex": 71,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Relation between the angle of prism, minimum deviation and refractive index",
+      "Deviation in small-angle prism"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Refraction through Prisms",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 71,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Refraction through Prisms), \"Minimum Deviation Condition\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Relation between the angle of prism, minimum deviation and refractive index; Deviation in small-angle prism. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Reversibility proves symmetry: retracing the emergent ray must retrace the incident one, forcing i = e at the minimum.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Refraction through Prisms."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Reversibility proves symmetry: retracing the emergent ray must retrace the incident one, forcing i = e at the minimum."
+      },
+      {
+        "stage": "Key principles",
+        "content": "At δm: i = e, r₁ = r₂ = A/2, ray parallel to base. · Single minimum: δ(i) symmetric about the symmetric path. · Reversibility proves symmetry: retracing the emergent ray must retrace the incident one, forcing i = e at the minimum."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- δ = i + e − A\n- At δm: i = e, r₁ = r₂ = A/2"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Prism's Sweet Spot → 2. Fundamental Concepts (NEB 2020, 2021, 2023, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Spectrometer — measuring δm gives n via the prism formula. · Why does a spectrometer measure n at minimum deviation?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2020 4m derivation is the classic — reversibility + symmetry + r₁ + r₂ = A. · At δm: i = e and r₁ = r₂ = A/2 — the ray inside runs parallel to the base; for A = 60°, r = 30° each, and μ = sin((A + δm)/2)/sin(A/2) follows from one measured δm."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Refraction through Prisms",
+      "Read the core definition: Reversibility proves symmetry: retracing the emergent ray must retrace the incident one, forcing i = e at the minimum.",
+      "Study 1. Topic Introduction — The Prism's Sweet Spot",
+      "Study 2. Fundamental Concepts (NEB 2020, 2021, 2023, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Prism's Sweet Spot",
+        "2. Fundamental Concepts (NEB 2020, 2021, 2023, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "D…",
+        "Ex…"
+      ],
+      "examFocus": [
+        "…",
+        "A…"
+      ]
+    },
+    "summary": "A **prism** is a transparent element with two non-parallel refracting faces (triangular or right-angled types), whose **angle A** is the angle between them (NEB 2021). The deviation it produces, δ = i + e − A, traces a **U-shaped curve** with the angle of incidence, dipping to a single **minimum deviation δm** (NEB 2024, 2m). The minimum occurs when the ray passes **symmetrically**: i = e and r₁ = r₂ = A/2, so the internal ray runs parallel to the base of an isosceles prism — proved by reversibility of the light path (NEB 2020, 4m). δm grows with A and with n, and is smaller for red than violet (NEB 2024, 2m) — the gateway to the prism formula and dispersion."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Reasoning (2m): Why is the deviation at minimum independent of small errors in i?** — Near the minimum the δ(i) curve is flat (slope zero), so small changes in i hardly change δ — measurements are most accurate there.",
+      "***Spectrometer*** — measuring δm gives n via the prism formula.",
+      "Explain: At δm: i = e, r₁ = r₂ = A/2, ray parallel to base.",
+      "Explain: Single minimum: δ(i) symmetric about the symmetric path."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Minimum Deviation Condition\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Minimum Deviation Condition — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "At δm: i = e, r₁ = r₂ = A/2, ray parallel to base.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Single minimum: δ(i) symmetric about the symmetric path.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- δ = i + e − A\n- At δm: i = e, r₁ = r₂ = A/2",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Reversibility proves symmetry: retracing the emergent ray must retrace the incident one, forcing i = e at the minimum.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Symmetry = minimum",
+          "i = e is the condition at δm, not a general identity."
+        ],
+        [
+          "The i–δ curve is U-shaped",
+          "every other angle of incidence gives a larger deviation."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- δ = i + e − A\n- At δm: i = e, r₁ = r₂ = A/2",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "At δm: i = e and r₁ = r₂ = A/2 — the ray inside runs parallel to the base; for A = 60°, r = 30° each, and μ = sin((A + δm)/2)/sin(A/2) follows from one measured δm.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Violet light deviates more than red because violet's n is:",
+          "B",
+          "Stronger refraction."
+        ],
+        [
+          "Q2",
+          "At minimum deviation, the ray inside the prism is:",
+          "B",
+          "Symmetric passage."
+        ],
+        [
+          "Q3",
+          "Which statement about Minimum Deviation Condition is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Minimum Deviation Condition — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Minimum Deviation Condition Refraction through Prisms diagram",
+      "schematic": true,
+      "nodes": [
+        "Refraction through Prisms",
+        "Minimum Deviation Condition",
+        "1. Topic Introduction — The Prism's Sweet Spot",
+        "2. Fundamental Concepts (NEB 2020, 2021, 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Minimum Deviation Condition — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Minimum Deviation Condition labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "At δm: i = e, r₁ = r₂ = A/2, ray parallel to base.",
+        "Single minimum: δ(i) symmetric about the symmetric path.",
+        "- δ = i + e − A\n- At δm: i = e, r₁ = r₂ = A/2"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Minimum Deviation Condition",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "A **prism** is a transparent element with two non-parallel refracting faces (triangular or right-angled types), whose **angle A** is the angle between them (NEB 2021). The deviation it produces, δ = i + e − A, traces a **U-shaped curve** with the angle of incidence, dipping to a single **minimum deviation δm** (NEB 2024, 2m). The minimum occurs when the ray passes **symmetrically**: i = e and r₁ = r₂ = A/2, so the internal ray runs parallel to the base of an isosceles prism — proved by reversibility of the light path (NEB 2020, 4m). δm grows with A and with n, and is smaller for red than violet (NEB 2024, 2m) — the gateway to the prism formula and dispersion.",
+          "**Reversibility proves symmetry:** retracing the emergent ray must retrace the incident one, forcing i = e at the minimum.",
+          "At δm: i = e, r₁ = r₂ = A/2, ray parallel to base.",
+          "Single minimum: δ(i) symmetric about the symmetric path."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Prism's Sweet Spot",
+          "2. Fundamental Concepts (NEB 2020, 2021, 2023, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Minimum deviation is the smallest angle of deviation produced by a prism, obtained when the ray passes symmetrically (i = e).\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- δ = i + e − A\n- At δm: i = e, r₁ = r₂ = A/2"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Spectrometer*** — measuring δm gives n via the prism formula."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Symmetry = minimum:** i = e is the condition at δm, not a general identity.",
+          "**The i–δ curve is U-shaped** — every other angle of incidence gives a larger deviation."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "At δm: i = e and r₁ = r₂ = A/2 — the ray inside runs parallel to the base; for A = 60°, r = 30° each, and μ = sin((A + δm)/2)/sin(A/2) follows from one measured δm.",
+          "The 2020 4m derivation is the classic — reversibility + symmetry + r₁ + r₂ = A."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Reasoning (2m): Why is the deviation at minimum independent of small errors in i?** — Near the minimum the δ(i) curve is flat (slope zero), so small changes in i hardly change δ — measurements are most accurate there."
+        ]
+      }
+    ]
+  }
 }

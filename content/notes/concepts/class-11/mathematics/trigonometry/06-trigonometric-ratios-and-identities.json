@@ -339,6 +339,413 @@
       "caption": "Polar coordinates and trigonometry",
       "imageUrl": null,
       "searchQuery": "polar coordinates r theta conversion diagram"
+    },
+    {
+      "title": "Trigonometric ratios and identities — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Trigonometric ratios and identities  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Trigonometric ratios and identities",
+        "1. Topic Introduction — Identities Are the Grammar of Trigonometry",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Trigonometric ratios and identities — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Trigonometric ratios and identities labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fundamental identity: sin^2 th + cos^2 th = 1; dividing gives 1 + tan^2 th = sec^2 th and 1 + cot^2 th = cosec^2 th. Addition formulas: sin(A+B) = sinA cosB + cosA sinB; cos(A-B) = cosA cosB + sinA sinB; tan(A+B) = (tanA+tanB)/(1 - tanA tanB). Double angle: sin2th = 2 sin th cos th; cos2th = cos^2 - sin^2 = 1 - 2sin^2 = 2cos^2 - 1; tan2th = 2tan/(1-tan^2). Half angle: sin^2(th/2) = (1-cos th)/2, cos^2(th/2) = (1+cos th)/2 - sign follows quadrant of th/2. Transformations: sinC + sinD = 2 sin((C+D)/2) cos((C-D)/2); cosC - cosD = -2 sin((C+D)/2) sin((C-D)/2); 2 sinA cosB = sin(A+B) + sin(A-B). Conditional identity: a sin th + b cos th = r sin(th + ph), r = sqrt(a^2+b^2), tan ph = b/a; range [-r, r].",
+        "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ",
+        "sin(A±B) = sin A cos B ± cos A sin B; cos(A±B) = cos A cos B ∓ sin A sin B"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "trigonometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Trigonometric ratios and identities\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "An identity is used, not solved: the proof walks one side into the other with known identities — no value of theta is ever substituted.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "An identity is used, not solved: the proof walks one side into the other with known identities — no value of theta is ever substituted."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Fundamental identity: sin^2 th + cos^2 th = 1; dividing gives 1 + tan^2 th = sec^2 th and 1 + cot^2 th = cosec^2 th. Addition formulas: sin(A+B) = sinA cosB + cosA sinB; cos(A-B) = cosA cosB + sinA sinB; tan(A+B) = (tanA+tanB)/(1 - tanA tanB). Double angle: sin2th = 2 sin th cos th; cos2th = cos^2 - sin^2 = 1 - 2sin^2 = 2cos^2 - 1; tan2th = 2tan/(1-tan^2). Half angle: sin^2(th/2) = (1-cos th)/2, cos^2(th/2) = (1+cos th)/2 - sign follows quadrant of th/2. Transformations: sinC + sinD = 2 sin((C+D)/2) cos((C-D)/2); cosC - cosD = -2 sin((C+D)/2) sin((C-D)/2); 2 sinA cosB = sin(A+B) + sin(A-B). Conditional identity: a sin th + b cos th = r sin(th + ph), r = sqrt(a^2+b^2), tan ph = b/a; range [-r, r]. · An identity is used, not solved: the proof walks one side into the other with known identities — no value of theta is ever substituted."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ · sin(A±B) = sin A cos B ± cos A sin B; cos(A±B) = cos A cos B ∓ sin A sin B · tan(A±B) = (tan A ± tan B)/(1 ∓ tan A tan B) · sin 2θ = 2 sin θ cos θ; cos 2θ = 1 − 2sin²θ = 2cos²θ − 1; tan 2θ = 2tanθ/(1 − tan²θ)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Identities Are the Grammar of Trigonometry → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The telescoping trick — multiply cos th + cos 3th + ... + cos(2n-1)th by 2 sin th: each product becomes a difference of sines and the middle terms cancel, leaving sin 2nth (NEB 2020's proof in one move). · Prove that cos(A − B) = cos A cos B + sin A sin B using the unit circle. · Express 3 sin θ + 4 cos θ as r sin(θ + φ) and find its range."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For the NEB 2020 series proof, name the two formulas you use (product-to-sum and telescoping) — method marks live in the naming. · Prove identities: start from the complicated side, convert to sines and cosines, hunt sin^2 + cos^2 = 1. cos(A-B) keeps a PLUS sign. tan(A+B) has minus in the denominator. r-formula: r = sqrt(a^2+b^2), max = r, min = -r."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: An identity is used, not solved: the proof walks one side into the other with known identities — no value of theta is ever substituted.",
+      "Study 1. Topic Introduction — Identities Are the Grammar of Trigonometry",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Identities Are the Grammar of Trigonometry",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "s…",
+        "ta…",
+        "sin…",
+        "sin…",
+        "a sin…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "P…",
+        "Ex…",
+        "Pro…"
+      ],
+      "commonErrors": [
+        "…",
+        "x…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sol…"
+      ],
+      "examFocus": [
+        "…",
+        "P…"
+      ]
+    },
+    "summary": "Trigonometric identities are the working grammar: true for **every** admissible angle, proved by transformation, never solved. Everything descends from the **unit circle**: sin²θ + cos²θ = 1, and by division 1 + tan²θ = sec²θ, 1 + cot²θ = cosec²θ. The **addition formulas** (cos(A − B) = cos A cos B + sin A sin B from equal chords) generate **double angles** (sin 2θ = 2 sinθ cosθ; cos 2θ in three forms) and **half angles** (sin²(θ/2) = (1 − cosθ)/2, sign by quadrant of θ/2). **Transformation formulas** trade sums for products and products for sums — the tool behind NEB 2020's telescoping proof of cos θ + cos 3θ + ⋯ = sin 2nθ/(2 sin θ). Finally the **conditional identity** a sinθ + b cosθ = r sin(θ + φ), r = √(a² + b²), tan φ = b/a, compresses any sine–cosine pair into one sine of amplitude r — maximum r, minimum −r."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2021 (verified PYQ): Evaluate sin²30° + cos²60° − tan²45°. (1m)** — From the standard table: **sin 30° = 1/2**, **cos 60° = 1/2**, **tan 45° = 1**. Therefore sin²30° = 1/4, cos²60° = 1/4, tan²45° = 1, and the expression equals **1/4 + 1/4 − 1 = −1/2** — **option (d)**. (The evaluation is a direct application of exact standard values; note that sin²30° = cos²60° because 30° and 60° are complementary.)",
+      "**NEB 2020 (verified PYQ): Prove that cos θ + cos 3θ + cos 5θ + ⋯ + cos(2n−1)θ = sin 2nθ / (2 sin θ). (3m)** — **Setup:** let S = cos θ + cos 3θ + ⋯ + cos(2n−1)θ and multiply both sides by **2 sin θ**. **Product-to-sum:** for each term, 2 sin θ·cos(2k−1)θ = sin(θ + (2k−1)θ) + sin(θ − (2k−1)θ) = **sin 2kθ − sin(2k−2)θ**, using 2 sin A cos B = sin(A+B) + sin(A−B) with A = θ, B = (2k−1)θ (the second sine is negative since sin(−x) = −sin x). **Telescoping:** 2 sin θ·S = [sin 2θ − sin 0] + [sin 4θ − sin 2θ] + ⋯ + [sin 2nθ − sin(2n−2)θ]. Every intermediate term cancels, leaving **2 sin θ·S = sin 2nθ − sin 0 = sin 2nθ**. **Conclusion:** S = **sin 2nθ/(2 sin θ)**, valid whenever sin θ ≠ 0 (otherwise the original series is 0·S and the formula is read by limit). ∎",
+      "**NEB-style (3m): Express 3 sin θ + 4 cos θ in the form r sin(θ + φ) and state its maximum and minimum values.** — Match **3 sin θ + 4 cos θ = r sin(θ + φ) = r sin θ cos φ + r cos θ sin φ**. Comparing coefficients: **r cos φ = 3** and **r sin φ = 4**. Squaring and adding: **r² = 9 + 16 = 25 ⇒ r = 5**. Dividing: **tan φ = 4/3 ⇒ φ ≈ 53.13°** (first quadrant, both coefficients positive). Hence **3 sin θ + 4 cos θ = 5 sin(θ + 53.13°)**. Since −1 ≤ sin ≤ 1, the expression lies in **[−5, 5]**: **maximum 5** when θ + 53.13° = 90°, **minimum −5** when θ + 53.13° = 270°. The r-formula turns any linear sine–cosine pair into a single sine of amplitude √(a² + b²).",
+      "***The telescoping trick*** — multiply cos th + cos 3th + ... + cos(2n-1)th by 2 sin th: each product becomes a difference of sines and the middle terms cancel, leaving sin 2nth (NEB 2020's proof in one move).",
+      "Explain: Fundamental identity: sin^2 th + cos^2 th = 1; dividing gives 1 + tan^2 th = sec^2 th and 1 + cot^2 th = cosec^2 th. Addition formulas: sin(A+B) = sinA cosB + cosA sinB; cos(A-B) = cosA cosB + sinA sinB; tan(A+B) = (tanA+tanB)/(1 - tanA tanB). Double angle: sin2th = 2 sin th cos th; cos2th = cos^2 - sin^2 = 1 - 2sin^2 = 2cos^2 - 1; tan2th = 2tan/(1-tan^2). Half angle: sin^2(th/2) = (1-cos th)/2, cos^2(th/2) = (1+cos th)/2 - sign follows quadrant of th/2. Transformations: sinC + sinD = 2 sin((C+D)/2) cos((C-D)/2); cosC - cosD = -2 sin((C+D)/2) sin((C-D)/2); 2 sinA cosB = sin(A+B) + sin(A-B). Conditional identity: a sin th + b cos th = r sin(th + ph), r = sqrt(a^2+b^2), tan ph = b/a; range [-r, r]."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Trigonometric ratios and identities\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Trigonometric ratios and identities — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Fundamental identity: sin^2 th + cos^2 th = 1; dividing gives 1 + tan^2 th = sec^2 th and 1 + cot^2 th = cosec^2 th. Addition formulas: sin(A+B) = sinA cosB + cosA sinB; cos(A-B) = cosA cosB + sinA sinB; tan(A+B) = (tanA…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "sin(A±B) = sin A cos B ± cos A sin B; cos(A±B) = cos A cos B ∓ sin A sin B",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "tan(A±B) = (tan A ± tan B)/(1 ∓ tan A tan B)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "An identity is used, not solved: the proof walks one side into the other with known identities — no value of theta is ever substituted.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "x sin(A+B) = sin A + sin B. x Must use compound angle formula."
+        ],
+        [
+          "Common error",
+          "x tan 2A = 2 tan A. x tan 2A = 2tan A/(1-tan^2 A)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "sin(A±B) = sin A cos B ± cos A sin B; cos(A±B) = cos A cos B ∓ sin A sin B",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "tan(A±B) = (tan A ± tan B)/(1 ∓ tan A tan B)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Prove identities: start from the complicated side, convert to sines and cosines, hunt sin^2 + cos^2 = 1. cos(A-B) keeps a PLUS sign. tan(A+B) has minus in the denominator. r-formula: r = sqrt(a^2+b^2), max = r, min = -r.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If sin theta = 3/5 for an acute angle theta, then cos theta is",
+          "B",
+          "The identity sin^2 theta + cos^2 theta = 1 gives cos^2 theta = 1 - 9/25 = 16/25, and cosine is positive in the first quadrant, so cos theta = 4/5. The 3/4 optio…"
+        ],
+        [
+          "Q2",
+          "The solutions of 2sin^2 x - sin x - 1 = 0 for 0 <= x <= 360 degrees are",
+          "C",
+          "Factorising gives (2 sin x + 1)(sin x - 1) = 0, so sin x = -1/2 or sin x = 1. In the given interval sin x = 1 gives x = 90° and sin x = -1/2 gives x = 210° and…"
+        ],
+        [
+          "Q3",
+          "If sin A = 3/5 and sin B = 4/5, then sin(A + B) sin(A - B) equals",
+          "B",
+          "The identity gives sin(A + B) sin(A - B) = sin^2 A - sin^2 B = 9/25 - 16/25 = -7/25. The value 24/25 comes from wrongly adding the two squares."
+        ],
+        [
+          "Q4",
+          "If cos A = 4/5, then cos 2A equals",
+          "A",
+          "Use cos 2A = 2cos^2 A - 1 = 2(16/25) - 1 = 32/25 - 25/25 = 7/25. Using cos 2A = 1 - 2sin^2 A with sin A = 3/5 gives the same result."
+        ],
+        [
+          "Q5",
+          "tan 2A is equal to",
+          "B",
+          "The double angle formula is tan 2A = 2 tan A/(1 - tan^2 A), which comes from the compound angle formula. It is undefined when tan A = ±1, and the first option i…"
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Periodic wave relation",
+      "type": "sine-wave",
+      "xAxis": "Angle or time",
+      "yAxis": "Displacement or trigonometric ratio",
+      "relation": "Periodic oscillation with amplitude A and period T = 2π/ω",
+      "shapeDescription": "Smooth sinusoidal curve repeating every 2π radians",
+      "examUse": "Read amplitude, period and phase",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Trigonometric ratios and identities — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Trigonometric ratios and identities  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Trigonometric ratios and identities",
+        "1. Topic Introduction — Identities Are the Grammar of Trigonometry",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Trigonometric ratios and identities — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Trigonometric ratios and identities labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Fundamental identity: sin^2 th + cos^2 th = 1; dividing gives 1 + tan^2 th = sec^2 th and 1 + cot^2 th = cosec^2 th. Addition formulas: sin(A+B) = sinA cosB + cosA sinB; cos(A-B) = cosA cosB + sinA sinB; tan(A+B) = (tanA+tanB)/(1 - tanA tanB). Double angle: sin2th = 2 sin th cos th; cos2th = cos^2 - sin^2 = 1 - 2sin^2 = 2cos^2 - 1; tan2th = 2tan/(1-tan^2). Half angle: sin^2(th/2) = (1-cos th)/2, cos^2(th/2) = (1+cos th)/2 - sign follows quadrant of th/2. Transformations: sinC + sinD = 2 sin((C+D)/2) cos((C-D)/2); cosC - cosD = -2 sin((C+D)/2) sin((C-D)/2); 2 sinA cosB = sin(A+B) + sin(A-B). Conditional identity: a sin th + b cos th = r sin(th + ph), r = sqrt(a^2+b^2), tan ph = b/a; range [-r, r].",
+        "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ",
+        "sin(A±B) = sin A cos B ± cos A sin B; cos(A±B) = cos A cos B ∓ sin A sin B"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Trigonometric ratios and identities",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Trigonometric identities are the working grammar: true for **every** admissible angle, proved by transformation, never solved. Everything descends from the **unit circle**: sin²θ + cos²θ = 1, and by division 1 + tan²θ = sec²θ, 1 + cot²θ = cosec²θ. The **addition formulas** (cos(A − B) = cos A cos B + sin A sin B from equal chords) generate **double angles** (sin 2θ = 2 sinθ cosθ; cos 2θ in three forms) and **half angles** (sin²(θ/2) = (1 − cosθ)/2, sign by quadrant of θ/2). **Transformation formulas** trade sums for products and products for sums — the tool behind NEB 2020's telescoping proof of cos θ + cos 3θ + ⋯ = sin 2nθ/(2 sin θ). Finally the **conditional identity** a sinθ + b cosθ = r sin(θ + φ), r = √(a² + b²), tan φ = b/a, compresses any sine–cosine pair into one sine of amplitude r — maximum r, minimum −r.",
+          "An identity is used, not solved: the proof walks one side into the other with known identities — no value of theta is ever substituted.",
+          "Fundamental identity: sin^2 th + cos^2 th = 1; dividing gives 1 + tan^2 th = sec^2 th and 1 + cot^2 th = cosec^2 th. Addition formulas: sin(A+B) = sinA cosB + cosA sinB; cos(A-B) = cosA cosB + sinA sinB; tan(A+B) = (tanA+tanB)/(1 - tanA tanB). Double angle: sin2th = 2 sin th cos th; cos2th = cos^2 - sin^2 = 1 - 2sin^2 = 2cos^2 - 1; tan2th = 2tan/(1-tan^2). Half angle: sin^2(th/2) = (1-cos th)/2, cos^2(th/2) = (1+cos th)/2 - sign follows quadrant of th/2. Transformations: sinC + sinD = 2 sin((C+D)/2) cos((C-D)/2); cosC - cosD = -2 sin((C+D)/2) sin((C-D)/2); 2 sinA cosB = sin(A+B) + sin(A-B). Conditional identity: a sin th + b cos th = r sin(th + ph), r = sqrt(a^2+b^2), tan ph = b/a; range [-r, r]."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Identities Are the Grammar of Trigonometry",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"a sin th + b cos th = r sin(th + ph) with r = sqrt(a^2 + b^2), tan ph = b/a; hence the expression ranges over [-r, r].\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ",
+          "sin(A±B) = sin A cos B ± cos A sin B; cos(A±B) = cos A cos B ∓ sin A sin B",
+          "tan(A±B) = (tan A ± tan B)/(1 ∓ tan A tan B)",
+          "sin 2θ = 2 sin θ cos θ; cos 2θ = 1 − 2sin²θ = 2cos²θ − 1; tan 2θ = 2tanθ/(1 − tan²θ)",
+          "sin C ± sin D = 2 sin((C±D)/2) cos((C∓D)/2); cos C + cos D = 2cos((C+D)/2)cos((C−D)/2); cos C − cos D = −2sin((C+D)/2)sin((C−D)/2)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The telescoping trick*** — multiply cos th + cos 3th + ... + cos(2n-1)th by 2 sin th: each product becomes a difference of sines and the middle terms cancel, leaving sin 2nth (NEB 2020's proof in one move)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "x sin(A+B) = sin A + sin B. x Must use compound angle formula.",
+          "x tan 2A = 2 tan A. x tan 2A = 2tan A/(1-tan^2 A)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Prove identities: start from the complicated side, convert to sines and cosines, hunt sin^2 + cos^2 = 1. cos(A-B) keeps a PLUS sign. tan(A+B) has minus in the denominator. r-formula: r = sqrt(a^2+b^2), max = r, min = -r.",
+          "For the NEB 2020 series proof, name the two formulas you use (product-to-sum and telescoping) — method marks live in the naming."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB 2021 (verified PYQ): Evaluate sin²30° + cos²60° − tan²45°. (1m)** — From the standard table: **sin 30° = 1/2**, **cos 60° = 1/2**, **tan 45° = 1**. Therefore sin²30° = 1/4, cos²60° = 1/4, tan²45° = 1, and the expression equals **1/4 + 1/4 − 1 = −1/2** — **option (d)**. (The evaluation is a direct application of exact standard values; note that sin²30° = cos²60° because 30° and 60° are complementary.)",
+          "**NEB 2020 (verified PYQ): Prove that cos θ + cos 3θ + cos 5θ + ⋯ + cos(2n−1)θ = sin 2nθ / (2 sin θ). (3m)** — **Setup:** let S = cos θ + cos 3θ + ⋯ + cos(2n−1)θ and multiply both sides by **2 sin θ**. **Product-to-sum:** for each term, 2 sin θ·cos(2k−1)θ = sin(θ + (2k−1)θ) + sin(θ − (2k−1)θ) = **sin 2kθ − sin(2k−2)θ**, using 2 sin A cos B = sin(A+B) + sin(A−B) with A = θ, B = (2k−1)θ (the second sine is negative since sin(−x) = −sin x). **Telescoping:** 2 sin θ·S = [sin 2θ − sin 0] + [sin 4θ − sin 2θ] + ⋯ + [sin 2nθ − sin(2n−2)θ]. Every intermediate term cancels, leaving **2 sin θ·S = sin 2nθ − sin 0 = sin 2nθ**. **Conclusion:** S = **sin 2nθ/(2 sin θ)**, valid whenever sin θ ≠ 0 (otherwise the original series is 0·S and the formula is read by limit). ∎"
+        ]
+      }
+    ]
+  }
 }

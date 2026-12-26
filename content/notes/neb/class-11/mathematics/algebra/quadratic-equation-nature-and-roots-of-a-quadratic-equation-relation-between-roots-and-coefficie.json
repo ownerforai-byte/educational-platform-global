@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "mathematics",
   "unitId": "algebra",
@@ -273,6 +273,381 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common\" is a derivation & proof topic. It builds on: Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series; Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof). It prepares the learner for: Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Viete is a translation device: symmetric expressions in the roots convert to coefficients without ever solving the equation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series and Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Viete is a translation device: symmetric expressions in the roots convert to coefficients without ever solving the equation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Quadratic formula x = (-b +- sqrt(D))/2a with D = b^2 - 4ac. Nature theorem: D > 0 two distinct real roots (rational if D is a perfect square); D = 0 repeated root -b/2a (tangency); D < 0 conjugate complex roots. Viete relations: alpha + beta = -b/a, alpha beta = c/a, proved by comparing a(x - alpha)(x - beta) with ax^2 + bx + c. Consequences: alpha^2 + beta^2 = (alpha+beta)^2 - 2 alpha beta; 1/alpha + 1/beta = (alpha+beta)/alpha beta; |alpha - beta| = sqrt(D)/|a|. Reconstruction: monic equation with roots alpha, beta is x^2 - (alpha+beta)x + alpha beta = 0. Transformation questions: compute new sum and product, rebuild. · Viete is a translation device: symmetric expressions in the roots convert to coefficients without ever solving the equation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "x = (−b ± √D)/2a; D = b² − 4ac · α + β = −b/a; αβ = c/a; α² + β² = (α+β)² − 2αβ; |α − β| = √D/|a| · reconstruction: x² − (α+β)x + αβ = 0"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Quadratics Fully Decoded → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: quadratic equation, nature, roots of a quadratic equation, relation between roots (within Algebra). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Tangency as D = 0 - a repeated root means the parabola just touches the x-axis: the discriminant's zero case is a geometry statement. · Solve x² − 5x + 6 = 0 and verify with Viète's relations. · For α, β roots of 2x² − 5x + 3 = 0, find α² + β² and 1/α + 1/β."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For \"find k\" questions, state the condition (D = 0, or a Viete relation) as a separate line - the condition is the theorem being tested. · Nature of roots: compute D first. Symmetric root expressions: Viete, never solve. Equal roots: set D = 0. New roots: new sum, new product, rebuild x^2 - Sx + P."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+      "Read the core definition: Viete is a translation device: symmetric expressions in the roots convert to coefficients without ever solving the equation.",
+      "Study 1. Topic Introduction — Quadratics Fully Decoded",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "V…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Quadratics Fully Decoded",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "α…",
+        "re…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "S…",
+        "Fo…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "The **discriminant** D = b² − 4ac is the complete root classifier: **D > 0** two distinct real roots (rational when D is a perfect square — NEB 2024's x² − 5x + 6 = 0 has D = 1, roots 2 and 3), **D = 0** a repeated root at −b/2a (tangency — k² − 36 = 0 gives k = ±6), **D < 0** conjugate complex roots. **Viète's relations** α + β = −b/a and αβ = c/a — proved by matching a(x−α)(x−β) with the original — translate any **symmetric** root expression into coefficients without solving: α² + β² = (α+β)² − 2αβ = 13/4 and 1/α + 1/β = (α+β)/αβ = 5/3 for 2x² − 5x + 3. Reconstruction runs the other way: **x² − (α+β)x + αβ = 0** builds the equation from its roots (2 ± √3 ⟹ x² − 4x + 1). Sum minus, product as-is, D first: the topic's three standing orders."
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 93,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 11,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 11,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+      "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+      "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)"
+    ],
+    "leadsTo": [
+      "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): Solve x² − 5x + 6 = 0. (2m)** — **Factoring:** two numbers with product 6 and sum −5 are −2 and −3: x² − 5x + 6 = (x − 2)(x − 3) = 0 ⟹ **x = 2 or x = 3**. **Viète verification:** the roots' sum is 2 + 3 = 5, matching −b/a = −(−5)/1 = 5 ✓; their product is 6, matching c/a = 6/1 ✓ — the root–coefficient relations independently confirm the factorisation. **Discriminant reading:** D = 25 − 24 = 1 > 0 (a perfect square ⟹ rational roots, exactly what factoring found).",
+      "**NEB-style (3m): If α and β are the roots of 2x² − 5x + 3 = 0, find α² + β² and 1/α + 1/β without solving the equation.** — **Viète relations:** α + β = −b/a = 5/2 and αβ = c/a = 3/2. **Sum of squares:** α² + β² = (α + β)² − 2αβ = (5/2)² − 2(3/2) = 25/4 − 3 = **13/4**. **Sum of reciprocals:** 1/α + 1/β = (α + β)/(αβ) = (5/2)/(3/2) = **5/3**. **Method note:** both target expressions are **symmetric** in α, β — expressible through the sum and product alone — so the roots themselves never need to be found; Viète's relations are exactly the translation dictionary from root-symmetric language to coefficient language.",
+      "**NEB-style (3m): For what values of k does the equation x² + kx + 9 = 0 have (i) equal roots, (ii) real roots?** — **(i) Equal roots ⟺ D = 0:** D = k² − 4(1)(9) = k² − 36 = 0 ⟹ **k = ±6**. For k = 6 the repeated root is −b/2a = −3; for k = −6 it is +3 — the parabola is tangent to the x-axis in either case. **(ii) Real roots ⟺ D ≥ 0:** k² − 36 ≥ 0 ⟹ **k ≤ −6 or k ≥ 6**, i.e. |k| ≥ 6 — outside the open interval (−6, 6) the parabola meets the axis (twice for |k| > 6, once at |k| = 6), and inside it the roots retreat into a conjugate complex pair.",
+      "***Tangency as D = 0*** - a repeated root means the parabola just touches the x-axis: the discriminant's zero case is a geometry statement.",
+      "Explain: Quadratic formula x = (-b +- sqrt(D))/2a with D = b^2 - 4ac. Nature theorem: D > 0 two distinct real roots (rational if D is a perfect square); D = 0 repeated root -b/2a (tangency); D < 0 conjugate complex roots. Viete relations: alpha + beta = -b/a, alpha beta = c/a, proved by comparing a(x - alpha)(x - beta) with ax^2 + bx + c. Consequences: alpha^2 + beta^2 = (alpha+beta)^2 - 2 alpha beta; 1/alpha + 1/beta = (alpha+beta)/alpha beta; |alpha - beta| = sqrt(D)/|a|. Reconstruction: monic equation with roots alpha, beta is x^2 - (alpha+beta)x + alpha beta = 0. Transformation questions: compute new sum and product, rebuild."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Quadratic formula x = (-b +- sqrt(D))/2a with D = b^2 - 4ac. Nature theorem: D > 0 two distinct real roots (rational if D is a perfect square); D = 0 repeated root -b/2a (tangency); D < 0 conjugate complex roots. Viete r…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "x = (−b ± √D)/2a; D = b² − 4ac",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "α + β = −b/a; αβ = c/a; α² + β² = (α+β)² − 2αβ; |α − β| = √D/|a|",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "reconstruction: x² − (α+β)x + αβ = 0",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Viete is a translation device: symmetric expressions in the roots convert to coefficients without ever solving the equation.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ],
+        [
+          "❌ skip the key fact → ✅ ax² + bx + c = 0; discriminant d = b² − 4ac",
+          "d>0 two distinct real, d=0 equal, d<0 complex conjugate.."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "x = (−b ± √D)/2a; D = b² − 4ac",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "α + β = −b/a; αβ = c/a; α² + β² = (α+β)² − 2αβ; |α − β| = √D/|a|",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "reconstruction: x² − (α+β)x + αβ = 0",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Nature of roots: compute D first. Symmetric root expressions: Viete, never solve. Equal roots: set D = 0. New roots: new sum, new product, rebuild x^2 - Sx + P.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The discriminant of ax² + bx + c is:",
+          "B",
+          "D decides the nature of the roots."
+        ],
+        [
+          "Q2",
+          "If D = 0, the roots are:",
+          "B",
+          "The parabola touches the x-axis."
+        ],
+        [
+          "Q3",
+          "α³ + β³ equals:",
+          "B",
+          "Standard symmetric-function identity."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+        "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common",
+        "1. Topic Introduction — Quadratics Fully Decoded",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Quadratic formula x = (-b +- sqrt(D))/2a with D = b^2 - 4ac. Nature theorem: D > 0 two distinct real roots (rational if D is a perfect square); D = 0 repeated root -b/2a (tangency); D < 0 conjugate complex roots. Viete relations: alpha + beta = -b/a, alpha beta = c/a, proved by comparing a(x - alpha)(x - beta) with ax^2 + bx + c. Consequences: alpha^2 + beta^2 = (alpha+beta)^2 - 2 alpha beta; 1/alpha + 1/beta = (alpha+beta)/alpha beta; |alpha - beta| = sqrt(D)/|a|. Reconstruction: monic equation with roots alpha, beta is x^2 - (alpha+beta)x + alpha beta = 0. Transformation questions: compute new sum and product, rebuild.",
+        "x = (−b ± √D)/2a; D = b² − 4ac",
+        "α + β = −b/a; αβ = c/a; α² + β² = (α+β)² − 2αβ; |α − β| = √D/|a|"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **discriminant** D = b² − 4ac is the complete root classifier: **D > 0** two distinct real roots (rational when D is a perfect square — NEB 2024's x² − 5x + 6 = 0 has D = 1, roots 2 and 3), **D = 0** a repeated root at −b/2a (tangency — k² − 36 = 0 gives k = ±6), **D < 0** conjugate complex roots. **Viète's relations** α + β = −b/a and αβ = c/a — proved by matching a(x−α)(x−β) with the original — translate any **symmetric** root expression into coefficients without solving: α² + β² = (α+β)² − 2αβ = 13/4 and 1/α + 1/β = (α+β)/αβ = 5/3 for 2x² − 5x + 3. Reconstruction runs the other way: **x² − (α+β)x + αβ = 0** builds the equation from its roots (2 ± √3 ⟹ x² − 4x + 1). Sum minus, product as-is, D first: the topic's three standing orders.",
+          "Viete is a translation device: symmetric expressions in the roots convert to coefficients without ever solving the equation.",
+          "Quadratic formula x = (-b +- sqrt(D))/2a with D = b^2 - 4ac. Nature theorem: D > 0 two distinct real roots (rational if D is a perfect square); D = 0 repeated root -b/2a (tangency); D < 0 conjugate complex roots. Viete relations: alpha + beta = -b/a, alpha beta = c/a, proved by comparing a(x - alpha)(x - beta) with ax^2 + bx + c. Consequences: alpha^2 + beta^2 = (alpha+beta)^2 - 2 alpha beta; 1/alpha + 1/beta = (alpha+beta)/alpha beta; |alpha - beta| = sqrt(D)/|a|. Reconstruction: monic equation with roots alpha, beta is x^2 - (alpha+beta)x + alpha beta = 0. Transformation questions: compute new sum and product, rebuild."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Quadratics Fully Decoded",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"D > 0: two real roots; D = 0: repeated; D < 0: complex conjugates. alpha + beta = -b/a; alpha beta = c/a.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "x = (−b ± √D)/2a; D = b² − 4ac",
+          "α + β = −b/a; αβ = c/a; α² + β² = (α+β)² − 2αβ; |α − β| = √D/|a|",
+          "reconstruction: x² − (α+β)x + αβ = 0"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Tangency as D = 0*** - a repeated root means the parabola just touches the x-axis: the discriminant's zero case is a geometry statement."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+          "❌ answer with no steps → ✅ show each step and box the result.",
+          "❌ skip the key fact → ✅ ax² + bx + c = 0; discriminant d = b² − 4ac: d>0 two distinct real, d=0 equal, d<0 complex conjugate.."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Nature of roots: compute D first. Symmetric root expressions: Viete, never solve. Equal roots: set D = 0. New roots: new sum, new product, rebuild x^2 - Sx + P.",
+          "For \"find k\" questions, state the condition (D = 0, or a Viete relation) as a separate line - the condition is the theorem being tested."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): Solve x² − 5x + 6 = 0. (2m)** — **Factoring:** two numbers with product 6 and sum −5 are −2 and −3: x² − 5x + 6 = (x − 2)(x − 3) = 0 ⟹ **x = 2 or x = 3**. **Viète verification:** the roots' sum is 2 + 3 = 5, matching −b/a = −(−5)/1 = 5 ✓; their product is 6, matching c/a = 6/1 ✓ — the root–coefficient relations independently confirm the factorisation. **Discriminant reading:** D = 25 − 24 = 1 > 0 (a perfect square ⟹ rational roots, exactly what factoring found).",
+          "**NEB-style (3m): If α and β are the roots of 2x² − 5x + 3 = 0, find α² + β² and 1/α + 1/β without solving the equation.** — **Viète relations:** α + β = −b/a = 5/2 and αβ = c/a = 3/2. **Sum of squares:** α² + β² = (α + β)² − 2αβ = (5/2)² − 2(3/2) = 25/4 − 3 = **13/4**. **Sum of reciprocals:** 1/α + 1/β = (α + β)/(αβ) = (5/2)/(3/2) = **5/3**. **Method note:** both target expressions are **symmetric** in α, β — expressible through the sum and product alone — so the roots themselves never need to be found; Viète's relations are exactly the translation dictionary from root-symmetric language to coefficient language."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The discriminant of ax² + bx + c is:",
     "saq": "5-mark SAQ: The **discriminant** D = b² − 4ac is the complete root classifier: **D > 0** two distinct real roots (rational when D is a perfect square — NEB 2024's x² − 5x + 6 = 0 has D = 1, roots 2 and 3), **D = 0** a repeated root at −b/2a (tangency — k² − 36 = 0 gives k = ±6), **D < 0** conjugate complex roots. **Viète's relations** α + β = −b/a and αβ = c/a — proved by matching a(x−α)(x−β) with the original — translate any **symmetric** root expression into coefficients without solving: α² + β² = (α+β)² − 2αβ = 13/4 and 1/α + 1/β = (α+β)/αβ = 5/3 for 2x² − 5x + 3. Reconstruction runs the other way: **x² − (α+β)x + αβ = 0** builds the equation from its roots (2 ± √3 ⟹ x² − 4x + 1). Sum minus, product as-is, D first: the topic's three standing orders. Use x = (−b ± √D)/2a; D = b² − 4ac. Write five distinct 1-mark elements.",
@@ -290,6 +665,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/mathematics/algebra/07-quadratic-equation-nature-and-roots-of-a-quadratic-equation-relation-between-roots-and-coefficie.json"
     ]

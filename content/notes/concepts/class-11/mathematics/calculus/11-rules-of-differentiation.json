@@ -120,77 +120,60 @@
     "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x>0$.\n\n**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\n\n**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\n\nSo $g'(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\n\n**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g' = g\\ln x$ changes from negative ($x<1$) to positive ($x>1$), confirming a minimum."
   ],
   "mindmap": {
-    "centralConcept": "Rules for differentiating combinations of functions",
+    "centralConcept": "Rules of differentiation",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: the basic rules",
-        "subtopics": [
-          {
-            "name": "Power and constant rules",
-            "points": [
-              "d/dx (x^n) = n x^(n-1) for any real n",
-              "Derivative of a constant is zero",
-              "Derivative of a constant multiple is the constant times the derivative"
-            ]
-          },
-          {
-            "name": "Sum and difference",
-            "points": [
-              "The derivative of a sum is the sum of derivatives",
-              "Same for difference",
-              "Differentiation is linear"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "The differentiation rules are rate algebra: products add two contributions, quotients subtract and divide, chains multiply outer-at-u by inner, and logarithms linearise the variable-power forms that defeat every other rule. Triage names the outermost structure, one rule applies per layer, and labels in the working make the algebra auditable. The chain rule is the master — product, quotient and inverse rules all follow from it — and log differentiation is its bridge to u^v.",
+          "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything.",
+          "Product rule (fg)' = f'g + fg'; quotient rule (f'g - fg')/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u => y' = y(v' ln u + v u'/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -> term by term; product -> product rule; quotient -> quotient rule; composite -> chain; variable base and exponent -> logs first."
         ]
       },
       {
-        "topic": "Level 2 — Core: product, quotient, chain",
-        "subtopics": [
-          {
-            "name": "Product rule",
-            "points": [
-              "d/dx (uv) = u dv/dx + v du/dx",
-              "First times derivative of second plus second times derivative of first",
-              "Extends to three factors by repeated application"
-            ]
-          },
-          {
-            "name": "Quotient rule",
-            "points": [
-              "d/dx (u/v) = (v du/dx - u dv/dx) / v^2",
-              "Order matters — reversing the numerator sign is the classic error",
-              "Memory aid: low d-high minus high d-low over low squared"
-            ]
-          },
-          {
-            "name": "Chain rule",
-            "points": [
-              "d/dx f(g(x)) = f'(g(x)) x g'(x)",
-              "Differentiate the outside, keep the inside, multiply by the inside's derivative",
-              "The most used rule in the whole course"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to the Rules of Differentiation",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Rules as Rate Algebra",
+          "4. Deep Conceptual — Choosing the Rule Is the Decision Procedure",
+          "Differentiate outside-in, one rule per layer, and label each rule in the working."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Standard derivatives to memorise",
-            "points": [
-              "d/dx (tan x) = sec^2 x, d/dx (cot x) = -cosec^2 x",
-              "d/dx (sec x) = sec x tan x, d/dx (cosec x) = -cosec x cot x",
-              "d/dx (sin^-1 x) = 1/sqrt(1-x^2), d/dx (tan^-1 x) = 1/(1+x^2)"
-            ]
-          },
-          {
-            "name": "Logarithmic differentiation",
-            "points": [
-              "Take log of both sides before differentiating when the function is a variable power",
-              "Essential for f(x)^g(x) forms",
-              "Also simplifies long products and quotients"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+          "y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The variable-power trigger*** - x^x defeats both the power rule (x is not constant) and the exponential rule (x is not constant as exponent) - ln y = x ln x is the only bridge."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Differentiating only the outer function of a composite and forgetting the inner derivative.",
+          "In implicit differentiation, treating $y$ as a constant instead of a function of $x$.",
+          "Writing $\\frac{d}{dx}(u^n)=nu^{n-1}$ for a general $u(x)$, which silently assumes $u$ is constant — the power rule only applies directly to $x^n$."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Triage first: name the outermost structure, apply its rule, recurse inward.",
+          "For u^v forms, write y' = y (d/dx ln y) - the universal shape saves the final line."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): Differentiate y = x²·sin x and simplify the answer.** — **Product rule:** y′ = (x²)′·sin x + x²·(sin x)′ = 2x·sin x + x²·cos x = **x(2 sin x + x cos x)**. **Structure check:** the answer is a sum of two products — each term differentiated one factor while the other stood, exactly the rule's anatomy. **Deep point:** the factored form is the exam-friendly presentation; the rule's two-term shape is the content, and factoring common pieces (x) is presentation, not new mathematics.",
+          "**NEB-style (6m): Differentiate y = (x² + 1)/(x − 1) and find the stationary points.** — **Quotient rule:** y′ = [(2x)(x − 1) − (x² + 1)(1)]/(x − 1)² = [2x² − 2x − x² − 1]/(x − 1)² = **(x² − 2x − 1)/(x − 1)²**. **Stationary points:** y′ = 0 ⟹ x² − 2x − 1 = 0 ⟹ x = 1 ± √2 (both ≠ 1, so both legal). **Audit:** the minus sign placed the −2x correctly — the classic quotient-rule error is flipping it; the cross-check is that y′(0) = −1/1 = −1, and indeed y is decreasing at 0 (from y(−1) = −1 to y(0.5) = −5). **Deep point:** the stationary-point hunt is the quotient rule's natural sequel — differentiate, set to zero, solve; the rule's minus sign is where every error in the chain lives."
         ]
       }
     ]
@@ -362,6 +345,331 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Rules of differentiation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Rules of differentiation",
+        "1. Topic Introduction — The Companion Doorway to the Rules of Differentiation",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Rules as Rate Algebra",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rules of differentiation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Product rule (fg)' = f'g + fg'; quotient rule (f'g - fg')/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u => y' = y(v' ln u + v u'/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -> term by term; product -> product rule; quotient -> quotient rule; composite -> chain; variable base and exponent -> logs first.",
+        "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+        "y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Rules of differentiation\" is a law & principle topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Product rule (fg)' = f'g + fg'; quotient rule (f'g - fg')/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u => y' = y(v' ln u + v u'/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -> term by term; product -> product rule; quotient -> quotient rule; composite -> chain; variable base and exponent -> logs first. · The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g² · y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to the Rules of Differentiation → 2. Theorem Mirror → 3. Deep Conceptual — The Rules as Rate Algebra → 4. Deep Conceptual — Choosing the Rule Is the Decision Procedure"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The variable-power trigger - x^x defeats both the power rule (x is not constant) and the exponential rule (x is not constant as exponent) - ln y = x ln x is the only bridge. · Differentiate y = x²·sin x. · Differentiate y = (x² + 1)/(x − 1)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For u^v forms, write y' = y (d/dx ln y) - the universal shape saves the final line. · Triage first: name the outermost structure, apply its rule, recurse inward."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything.",
+      "Study 1. Topic Introduction — The Companion Doorway to the Rules of Differentiation",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Rules as Rate Algebra",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to the Rules of Differentiation",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Rules as Rate Algebra",
+        "4. Deep Conceptual — Choosing the Rule Is the Decision Procedure"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "y…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "D…",
+        "Di…",
+        "Dif…"
+      ],
+      "commonErrors": [
+        "…",
+        "I…",
+        "Wr…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "T…"
+      ]
+    },
+    "summary": "The differentiation rules are rate algebra: products add two contributions, quotients subtract and divide, chains multiply outer-at-u by inner, and logarithms linearise the variable-power forms that defeat every other rule. Triage names the outermost structure, one rule applies per layer, and labels in the working make the algebra auditable. The chain rule is the master — product, quotient and inverse rules all follow from it — and log differentiation is its bridge to u^v."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Differentiate y = x²·sin x and simplify the answer.** — **Product rule:** y′ = (x²)′·sin x + x²·(sin x)′ = 2x·sin x + x²·cos x = **x(2 sin x + x cos x)**. **Structure check:** the answer is a sum of two products — each term differentiated one factor while the other stood, exactly the rule's anatomy. **Deep point:** the factored form is the exam-friendly presentation; the rule's two-term shape is the content, and factoring common pieces (x) is presentation, not new mathematics.",
+      "**NEB-style (6m): Differentiate y = (x² + 1)/(x − 1) and find the stationary points.** — **Quotient rule:** y′ = [(2x)(x − 1) − (x² + 1)(1)]/(x − 1)² = [2x² − 2x − x² − 1]/(x − 1)² = **(x² − 2x − 1)/(x − 1)²**. **Stationary points:** y′ = 0 ⟹ x² − 2x − 1 = 0 ⟹ x = 1 ± √2 (both ≠ 1, so both legal). **Audit:** the minus sign placed the −2x correctly — the classic quotient-rule error is flipping it; the cross-check is that y′(0) = −1/1 = −1, and indeed y is decreasing at 0 (from y(−1) = −1 to y(0.5) = −5). **Deep point:** the stationary-point hunt is the quotient rule's natural sequel — differentiate, set to zero, solve; the rule's minus sign is where every error in the chain lives.",
+      "**NEB-style (6m): Differentiate y = √(1 + sin 2x) and show the answer simplifies elegantly.** — **Outer (chain):** (1 + sin 2x)^{1/2} ⟹ (1/2)(1 + sin 2x)^{−1/2}·(inner). **Inner (chain again):** (sin 2x)′ = cos 2x·2 = 2cos 2x. **Assemble:** y′ = cos 2x/√(1 + sin 2x). **Simplify:** cos 2x = cos²x − sin²x; 1 + sin 2x = (sin x + cos x)² ⟹ y′ = (cos x − sin x)(cos x + sin x)/|sin x + cos x| — on intervals where sin x + cos x > 0: y′ = **cos x − sin x**. **Deep point:** two chain rules stacked, then an algebraic miracle — recognising 1 + sin 2x as a perfect square collapsed the radical; differentiation finds the rate, algebra makes it readable.",
+      "**NEB-style (6m): Differentiate y = (sin x)^{cos x} for 0 < x < π/2 using logarithmic differentiation.** — **Log bridge:** ln y = cos x·ln(sin x). **Differentiate both sides:** y′/y = (−sin x)·ln(sin x) + cos x·(cos x/sin x). **Solve:** y′ = y[sin x·(cot²x − ln(sin x))] = **(sin x)^{cos x}·[cos²x/sin x − sin x·ln(sin x)]**. **Verification at x = π/4:** sin = cos = 1/√2 ⟹ bracket = (1/2)/(1/√2) − (1/√2)·ln(1/√2) = √2/2 + (ln 2)/(2√2) > 0 ⟹ y increasing at π/4 — plausible since the base is near 1 and shrinking the exponent toward 0 raises the value. **Deep point:** the log bridge converted a variable-power into a product rule problem; the answer's shape y·(stuff) is universal for u^v — the function itself times the log-derivative, exactly as xˣ yields xˣ(1 + ln x).",
+      "***The variable-power trigger*** - x^x defeats both the power rule (x is not constant) and the exponential rule (x is not constant as exponent) - ln y = x ln x is the only bridge."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Rules of differentiation\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Rules of differentiation — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Product rule (fg)' = f'g + fg'; quotient rule (f'g - fg')/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u => y' = y(v' ln u + v u'/u). Leibniz: (fg)^(n) = sum C(…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The rules are rate algebra: products add contributions, chains multiply them, logs linearise everything.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "Differentiating only the outer function of a composite and forgetting the inner derivative."
+        ],
+        [
+          "Common error",
+          "In implicit differentiation, treating $y$ as a constant instead of a function of $x$."
+        ],
+        [
+          "Writing $\\frac{d}{dx}(u^n)=nu^{n-1}$ for a general $u(x)$, which silently assumes $u$ is constant",
+          "the power rule only applies directly to $x^n$."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Triage first: name the outermost structure, apply its rule, recurse inward.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "$\\frac{d}{dx}(2x+1)^4$ is:",
+          "B",
+          "Chain rule: $4(2x+1)^3\\cdot 2 = 8(2x+1)^3$. The inner derivative 2 must be included."
+        ],
+        [
+          "Q2",
+          "For $x^2+y^2=25$, $\\frac{dy}{dx}$ is:",
+          "B",
+          "$2x+2y\\frac{dy}{dx}=0$ gives $\\frac{dy}{dx}=-\\frac{x}{y}$."
+        ],
+        [
+          "Q3",
+          "To differentiate $y=x^x$, first:",
+          "B",
+          "A variable exponent is outside the power rule. Logarithms give $\\ln y = x\\ln x$, which is differentiable by ordinary rules."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Rules of differentiation — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Rules of differentiation",
+        "1. Topic Introduction — The Companion Doorway to the Rules of Differentiation",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Rules as Rate Algebra",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Rules of differentiation — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Rules of differentiation labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Product rule (fg)' = f'g + fg'; quotient rule (f'g - fg')/g^2; chain rule dy/dx = dy/du . du/dx - outer at u times inner. Log differentiation for u^v: ln y = v ln u => y' = y(v' ln u + v u'/u). Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k). Triage: sum -> term by term; product -> product rule; quotient -> quotient rule; composite -> chain; variable base and exponent -> logs first.",
+        "(fg)′ = f′g + fg′; (f/g)′ = (f′g − fg′)/g²",
+        "y = uᵛ ⟹ y′ = y(v′ ln u + v·u′/u)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

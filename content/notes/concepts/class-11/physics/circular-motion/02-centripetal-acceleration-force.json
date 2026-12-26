@@ -225,59 +225,76 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Centripetal Acceleration & Force",
+    "centralConcept": "Centripetal Acceleration and Force",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Centripetal Acceleration (a_c)",
+        "topic": "Core definition",
         "details": [
-          "a_c = v²/r = rω²",
-          "Always directed toward center",
-          "Changes direction of v, not magnitude",
-          "Present in ALL circular motion"
+          "Centripetal acceleration (a_c = v²/r = rω²) is directed toward the centre of a circular path. The centripetal force (F_c = mv²/r) is the resultant of real forces (tension, gravity, friction) — not a new force. Maximum-speed problems (string breaking, car skidding) and identifying which real force provides F_c are the key NEB topics.",
+          "Centripetal acceleration (a_c = v²/r = rω²) is directed toward the centre of the circular path.",
+          "Centripetal force is the resultant of real forces pointing toward the centre — it is not a new force.",
+          "Centrifugal force is a pseudo-force that appears only in rotating reference frames.",
+          "Centripetal force is NOT a new force — it is the resultant of real forces (tension, gravity, friction).",
+          "Centripetal acceleration changes only the direction of velocity, not its magnitude."
         ]
       },
       {
-        "topic": "Centripetal Force (F_c)",
+        "topic": "Principles & structure",
         "details": [
-          "F_c = mv²/r = mrω²",
-          "NOT a new force — it is a ROLE",
-          "Provided by: tension, gravity, friction, normal",
-          "Always points toward center"
+          "Circular motion",
+          "Diagrams",
+          "Diagram: Circular motion (Wikimedia Commons)",
+          "Diagram: Centripetal acceleration force - figure 3",
+          "Centripetal acceleration is directed toward the centre of the circular path: a_c = v²/r = rω².",
+          "Centripetal force is the resultant of real forces pointing toward the centre — it is not a new force."
         ]
       },
       {
-        "topic": "Real Force Sources",
+        "topic": "Formulas & rules",
         "details": [
-          "String: tension provides F_c",
-          "Planet: gravity provides F_c",
-          "Car on road: friction provides F_c",
-          "Banked road: normal force component provides F_c"
+          "Centripetal acceleration: $a_c = v^2/r = r\\omega^2$ (directed toward the centre)",
+          "Centripetal force: $F_c = mv^2/r = mr\\omega^2$ (resultant of real forces toward centre)",
+          "Maximum speed (string): $v_{max} = \\sqrt{T_{max} \\times r/m}$ — when tension reaches breaking point",
+          "Maximum speed (flat curve): $v_{max} = \\sqrt{\\mu_s rg}$ — when friction reaches its maximum",
+          "Cyclist lean angle: $\\tan \\theta = v^2/(rg)$ — the angle needed to balance torque",
+          "**Inertial/Non-Inertial Distinction:** Centripetal force is a real resultant force in an inertial frame; it is not a 'fictitious' force. Fictitious centrifugal force only appears in the rotating reference frame to maintain Newton's laws."
         ]
       },
       {
-        "topic": "Max Speed Problems",
+        "topic": "Worked examples",
         "details": [
-          "String breaking: v_max = √(T_max·r/m)",
-          "Car skidding: v_max = √(μ_s·r·g)",
-          "Set F_c equal to maximum available force"
+          "Car turning: A 1200 kg car turns a flat curve of radius 60 m at 15 m/s. F_c = 1200 × 225/60 = 4500 N (provided by friction).",
+          "Ball on string: A 0.3 kg ball on a 2 m string rotates at 6 m/s. Tension = 0.3 × 36/2 = 5.4 N.",
+          "Planet orbit: A satellite orbits Earth at 8 km/s at a radius of 7000 km. a_c = (8000)²/(7×10⁶) = 9.14 m/s².",
+          "Maximum speed: A 0.4 kg ball on a 1.5 m string (max tension 15 N). v_max = √(15 × 1.5/0.4) = 7.5 m/s."
         ]
       },
       {
-        "topic": "Common Misconceptions",
+        "topic": "Common confusions",
         "details": [
-          "Centrifugal force is a pseudo-force",
-          "Centripetal force is not added to FBD",
-          "If F_c removed → body moves tangent",
-          "a_c ≠ 0 even at constant speed"
+          "❌ 'Centrifugal force pulls the body outward.' ✅ Centrifugal force is a pseudo-force that appears only in a rotating reference frame. In an inertial frame, there is only centripetal force toward the centre.",
+          "❌ 'Centripetal force is a new type of force.' ✅ Centripetal force is the RESULTANT of real forces (tension, gravity, friction). It is not a separate force you add to the FBD.",
+          "❌ 'The body in circular motion is in equilibrium.' ✅ The body accelerates toward the centre (a_c = v²/r). It is NOT in equilibrium — the net force is mv²/r toward the centre.",
+          "❌ 'Centripetal acceleration changes the speed.' ✅ Centripetal acceleration changes only the DIRECTION of velocity. Tangential acceleration (if present) changes the speed."
         ]
       },
       {
-        "topic": "Applications",
+        "topic": "Exam shortcuts",
         "details": [
-          "Satellite orbits (gravity = F_c)",
-          "Car on curved road (friction = F_c)",
-          "Banked curves (normal = F_c)",
-          "Amusement park rides (normal = F_c)"
+          "Force identification trick: always ask 'which real force points toward the centre?' — that's your F_c.",
+          "Maximum speed shortcut: v_max = √(μ_s rg) for flat curves, v_max = √(T_max r/m) for strings.",
+          "Cyclist lean shortcut: tan θ = v²/(rg) — the lean angle depends on v²/r, not on mass.",
+          "Maximum-speed problems (string breaking, car skidding) are the most common type.",
+          "Always identify which real force provides the centripetal force — never add it as a separate force."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A 1500 kg car turns a flat curve of radius 80 m at 25 m/s. Find the minimum coefficient of friction needed to prevent skidding.",
+          "A 0.6 kg ball on a 2 m string rotates at 5 m/s. Find the tension. If the string breaks at 12 N, find the maximum speed."
         ]
       }
     ]
@@ -328,5 +345,396 @@
   "numericals": [
     "Problem: A conical pendulum has a 1 m string with the bob in a circle of radius 0.5 m. Find the period (g = 10).",
     "Problem: Find the maximum speed of a car rounding a 50 m radius flat curve with μ = 0.6."
+  ],
+  "diagrams": [
+    {
+      "title": "Centripetal Acceleration and Force — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centripetal Acceleration and Force Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between angular and linear velocity and acceleration",
+        "Centripetal Acceleration and Force",
+        "Circular motion",
+        "Diagrams",
+        "Diagram: Circular motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centripetal Acceleration and Force — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centripetal Acceleration and Force labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Centripetal force is NOT a new force — it is the resultant of real forces (tension, gravity, friction).",
+        "Centripetal acceleration changes only the direction of velocity, not its magnitude.",
+        "Centrifugal force is a pseudo-force that appears only in rotating reference frames.",
+        "Centripetal acceleration: $a_c = v^2/r = r\\omega^2$ (directed toward the centre)",
+        "Centripetal force: $F_c = mv^2/r = mr\\omega^2$ (resultant of real forces toward centre)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 34,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Angular displacement, velocity and acceleration",
+      "Relation between angular and linear velocity and acceleration"
+    ],
+    "leadsTo": [
+      "Conical pendulum",
+      "Motion in a vertical circle",
+      "Applications of banking"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 34,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Centripetal Acceleration and Force\" is a quantitative concept topic. It builds on: Angular displacement, velocity and acceleration; Relation between angular and linear velocity and acceleration. It prepares the learner for: Conical pendulum; Motion in a vertical circle. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Centripetal acceleration (a_c = v²/r = rω²) is directed toward the centre of the circular path.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Angular displacement, velocity and acceleration and Relation between angular and linear velocity and acceleration before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Centripetal acceleration (a_c = v²/r = rω²) is directed toward the centre of the circular path."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Centripetal force is NOT a new force — it is the resultant of real forces (tension, gravity, friction). · Centripetal acceleration changes only the direction of velocity, not its magnitude. · Centrifugal force is a pseudo-force that appears only in rotating reference frames. · If the centripetal force is removed, the body moves tangent to the circle."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Centripetal acceleration: $a_c = v^2/r = r\\omega^2$ (directed toward the centre) · Centripetal force: $F_c = mv^2/r = mr\\omega^2$ (resultant of real forces toward centre) · Maximum speed (string): $v_{max} = \\sqrt{T_{max} \\times r/m}$ — when tension reaches breaking point · Maximum speed (flat curve): $v_{max} = \\sqrt{\\mu_s rg}$ — when friction reaches its maximum"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Circular motion → Diagrams → Diagram: Circular motion (Wikimedia Commons) → Diagram: Centripetal acceleration force - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Inertial/Non-Inertial Distinction: Centripetal force is a real resultant force in an inertial frame; it is not a 'fictitious' force. Fictitious centrifugal force only appears in the rotating reference frame to maintain Newton's laws. · Directional Constraint: Centripetal force must act strictly perpendicular to the instantaneous velocity for the speed to remain constant. If the net force has a tangential component, the speed changes (non-uniform circular motion). · Radius Variation: If the path radius $r$ changes during the motion, the centripetal force requirement $F_c = mv^2/r$ must adjust instantaneously based on the new radius and speed at that instant."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Car turning: A 1200 kg car turns a flat curve of radius 60 m at 15 m/s. F_c = 1200 × 225/60 = 4500 N (provided by friction). · Ball on string: A 0.3 kg ball on a 2 m string rotates at 6 m/s. Tension = 0.3 × 36/2 = 5.4 N. · Planet orbit: A satellite orbits Earth at 8 km/s at a radius of 7000 km. a_c = (8000)²/(7×10⁶) = 9.14 m/s²."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Maximum-speed problems (string breaking, car skidding) are the most common type. · Always identify which real force provides the centripetal force — never add it as a separate force. · Centrifugal force is a pseudo-force — use it only in rotating reference frames."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relation between angular and linear velocity and acceleration",
+      "Read the core definition: Centripetal acceleration (a_c = v²/r = rω²) is directed toward the centre of the circular path.",
+      "Study Circular motion",
+      "Study Diagrams",
+      "Study Diagram: Circular motion (Wikimedia Commons)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Ce…"
+      ],
+      "mechanism": [
+        "Circular motion",
+        "Diagrams",
+        "Diagram: Circular motion (Wikimedia Commons)",
+        "Diagram: Centripetal acceleration force - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…",
+        "Ma…",
+        "Max…",
+        "Cycl…",
+        "**Ine…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "B…",
+        "Pl…",
+        "Max…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "A…",
+        "A c…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Ce…",
+        "Cyc…"
+      ]
+    },
+    "summary": "Centripetal acceleration (a_c = v²/r = rω²) is directed toward the centre of a circular path. The centripetal force (F_c = mv²/r) is the resultant of real forces (tension, gravity, friction) — not a new force. Maximum-speed problems (string breaking, car skidding) and identifying which real force provides F_c are the key NEB topics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A 1500 kg car turns a flat curve of radius 80 m at 25 m/s. Find the minimum coefficient of friction needed to prevent skidding.",
+      "A 0.6 kg ball on a 2 m string rotates at 5 m/s. Find the tension. If the string breaks at 12 N, find the maximum speed.",
+      "A satellite orbits Earth at 7 km/s at a radius of 6800 km. Find the centripetal acceleration.",
+      "A cyclist turns a curve of radius 30 m at 12 m/s. At what angle must the cyclist lean to avoid falling?",
+      "Explain why passengers feel pushed outward when a car takes a sharp turn, and identify the real forces involved."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Centripetal Acceleration and Force\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Centripetal Acceleration and Force — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Centripetal force is NOT a new force — it is the resultant of real forces (tension, gravity, friction).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Centripetal acceleration changes only the direction of velocity, not its magnitude.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Centrifugal force is a pseudo-force that appears only in rotating reference frames.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "If the centripetal force is removed, the body moves tangent to the circle.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Centripetal acceleration: $a_c = v^2/r = r\\omega^2$ (directed toward the centre)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Centripetal force: $F_c = mv^2/r = mr\\omega^2$ (resultant of real forces toward centre)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Centrifugal force pulls the body outward.' ✅ Centrifugal force is a pseudo-force that appears only in a rotating reference frame. In an inertial frame, there is only centripetal force toward the centre."
+        ],
+        [
+          "Common error",
+          "❌ 'Centripetal force is a new type of force.' ✅ Centripetal force is the RESULTANT of real forces (tension, gravity, friction). It is not a separate force you add to the FBD."
+        ],
+        [
+          "❌ 'The body in circular motion is in equilibrium.' ✅ The body accelerates toward the centre (a_c = v²/r). It is NOT in equilibrium",
+          "the net force is mv²/r toward the centre."
+        ],
+        [
+          "Common error",
+          "❌ 'Centripetal acceleration changes the speed.' ✅ Centripetal acceleration changes only the DIRECTION of velocity. Tangential acceleration (if present) changes the speed."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Centripetal acceleration: $a_c = v^2/r = r\\omega^2$ (directed toward the centre)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Centripetal force: $F_c = mv^2/r = mr\\omega^2$ (resultant of real forces toward centre)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Maximum speed (string): $v_{max} = \\sqrt{T_{max} \\times r/m}$ — when tension reaches breaking point",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Inertial/Non-Inertial Distinction: Centripetal force is a real resultant force in an inertial frame; it is not a 'fictitious' force. Fictitious centrifugal force only appears in the rotating reference frame to maintain N…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Directional Constraint: Centripetal force must act strictly perpendicular to the instantaneous velocity for the speed to remain constant. If the net force has a tangential component, the speed changes (non-uniform circul…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Radius Variation: If the path radius $r$ changes during the motion, the centripetal force requirement $F_c = mv^2/r$ must adjust instantaneously based on the new radius and speed at that instant.",
+          "Check before applying"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A 1000 kg car turns a flat curve of radius 50 m at 20 m/s. The minimum coefficient of friction to prevent skidding is: (g = 10 m/s²)",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "A 0.5 kg ball on a 1.5 m string rotates at 4 m/s. The tension is:",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "Which statement about centripetal force is correct?",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "A satellite orbits at 8 km/s at a radius of 7000 km. The centripetal acceleration is:",
+          "A",
+          ""
+        ],
+        [
+          "Q5",
+          "If the string breaking the ball suddenly breaks, the ball moves:",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Velocity–time relation",
+      "type": "line-graph",
+      "xAxis": "Time (s)",
+      "yAxis": "Velocity (m/s)",
+      "relation": "Slope gives acceleration; area under curve gives displacement",
+      "shapeDescription": "Straight line for uniform acceleration; curved for non-uniform acceleration",
+      "examUse": "Read slope and area in 5-mark SAQ / 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Centripetal Acceleration and Force — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centripetal Acceleration and Force Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between angular and linear velocity and acceleration",
+        "Centripetal Acceleration and Force",
+        "Circular motion",
+        "Diagrams",
+        "Diagram: Circular motion (Wikimedia Commons)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centripetal Acceleration and Force — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centripetal Acceleration and Force labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Centripetal force is NOT a new force — it is the resultant of real forces (tension, gravity, friction).",
+        "Centripetal acceleration changes only the direction of velocity, not its magnitude.",
+        "Centrifugal force is a pseudo-force that appears only in rotating reference frames.",
+        "Centripetal acceleration: $a_c = v^2/r = r\\omega^2$ (directed toward the centre)",
+        "Centripetal force: $F_c = mv^2/r = mr\\omega^2$ (resultant of real forces toward centre)"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

@@ -243,69 +243,64 @@
   },
   "visualType": "ionic-covalent-bond",
   "mindmap": {
-    "centralConcept": "Covalent bonding — sharing electrons to complete an octet",
+    "centralConcept": "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+    "classification": "NEB medium priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation: the shared pair",
-        "subtopics": [
-          {
-            "name": "Formation",
-            "points": [
-              "Two atoms each contribute one electron to a shared pair",
-              "The shared pair is attracted to both nuclei, lowering the energy",
-              "Bond order one is a single bond; two and three are double and triple"
-            ]
-          },
-          {
-            "name": "Bond length and strength",
-            "points": [
-              "Shorter bond generally means stronger bond",
-              "Triple shorter and stronger than double, which is shorter and stronger than single",
-              "C-C 154 pm, C=C 134 pm, C triple bond C 120 pm"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
+          "Coordinate (dative) bond: both electrons come from one atom — NH₄⁺ (N's lone pair → H⁺), H₃O⁺ (O's lone pair → H⁺), O₃ (central O donates to terminal O); once formed it is indistinguishable from any covalent bond.",
+          "Covalent property logic: low m.p. (weak van der Waals between molecules, though the bonds themselves are strong — diamond is the covalent-network exception at 3550 °C), non-conducting, soluble in non-polar solvents.",
+          "Core point for 03 covalent bond and coordinate covalent bond and properties of covalent compounds."
         ]
       },
       {
-        "topic": "Level 2 — Core: coordinate bonding and properties",
-        "subtopics": [
-          {
-            "name": "Coordinate (dative) covalent bond",
-            "points": [
-              "One atom donates both electrons of the shared pair; the other supplies none",
-              "The donor must have a lone pair; the acceptor an empty orbital",
-              "Examples: NH4+, H3O+, and the coordinate bonds in metal complexes"
-            ]
-          },
-          {
-            "name": "Properties of covalent compounds",
-            "points": [
-              "Low melting and boiling points for simple molecular substances — weak intermolecular forces",
-              "Generally poor conductors — no free ions or electrons",
-              "Usually soluble in non-polar solvents, insoluble in water unless they can hydrogen-bond"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive — covalent, coordinate, and the properties that follow",
+          "Chemical bonding and shape",
+          "Diagram: Covalent bond and coordinate covalent bond and - figure 2",
+          "Diagram: Covalent bond and coordinate covalent bond and - figure 3",
+          "Key statement for 03 covalent bond and coordinate covalent bond and properties of covalent compounds."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded: giant covalent structures",
-        "subtopics": [
-          {
-            "name": "Network solids are the exception",
-            "points": [
-              "Diamond, graphite, silicon dioxide and silicon carbide are giant covalent lattices",
-              "Very high melting points because covalent bonds must be broken, not just intermolecular forces",
-              "Graphite conducts because of delocalised electrons between layers; diamond does not"
-            ]
-          },
-          {
-            "name": "Bond polarity",
-            "points": [
-              "A bond between different elements is polar unless the electronegativity difference is zero",
-              "Electronegativity difference above roughly 1.7 gives predominantly ionic character",
-              "Polar bonds may or may not give a polar molecule — symmetry decides"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 03 covalent bond and coordinate covalent bond and properties of covalent compounds)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Water: the O is sp³ hybridised with two bond pairs and two lone pairs — the geometry is bent (104.5°), and the two lone pairs make it both a Lewis base and hydrogen-bond donor.",
+          "Carbon dioxide: carbon is sp hybridised with two double bonds and no lone pairs — linear (180°), non-polar overall because the two polar C=O bonds cancel."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Covalent Bond, Coordinate Covalent Bond and Properties.",
+          "For 'properties of covalent compounds' list four: low m.p., non-conducting, organic-solvent soluble, molecular reactions (slow) — with one-line reasons.",
+          "Coordinate bonds: always name the donor (lone-pair owner) and acceptor, e.g. N→H⁺ in NH₄⁺."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Practice drawing Lewis structures for ionic and covalent compounds.",
+          "Practice using the mole concept to convert between mass, moles, and particles."
         ]
       }
     ]
@@ -372,6 +367,331 @@
       "caption": "Resonance structures (benzene)",
       "imageUrl": null,
       "searchQuery": "benzene resonance structures delocalized electrons diagram"
+    },
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond and its properties",
+        "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+        "Deep dive — covalent, coordinate, and the properties that follow",
+        "Chemical bonding and shape",
+        "Diagram: Covalent bond and coordinate covalent bond and - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 03 covalent bond and coordinate covalent bond and properties of covalent compounds.",
+        "$F = m \\cdot a$ (relevant formula for 03 covalent bond and coordinate covalent bond and properties of covalent compounds)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 42,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Valence shell, valence electron and octet theory",
+      "Ionic bond and its properties"
+    ],
+    "leadsTo": [
+      "Lewis dot structure of some common compounds of s and p block elements",
+      "Resonance",
+      "VSEPR theory and shapes of simple molecules (BeF2, BF3, CH4, CH3Cl, PCl5, SF6, H2O, NH3, CO2, H2S, PH3)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 42,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Covalent bond and coordinate covalent bond; properties of covalent compounds\" is a quantitative concept topic. It builds on: Valence shell, valence electron and octet theory; Ionic bond and its properties. It prepares the learner for: Lewis dot structure of some common compounds of s and p block elements; Resonance. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Coordinate (dative) bond: both electrons come from one atom — NH₄⁺ (N's lone pair → H⁺), H₃O⁺ (O's lone pair → H⁺), O₃ (central O donates to terminal O); once formed it is indistinguishable from any covalent bond.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Valence shell, valence electron and octet theory and Ionic bond and its properties before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Coordinate (dative) bond: both electrons come from one atom — NH₄⁺ (N's lone pair → H⁺), H₃O⁺ (O's lone pair → H⁺), O₃ (central O donates to terminal O); once formed it is indistinguishable from any covalent bond."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 03 covalent bond and coordinate covalent bond and properties of covalent compounds. · Coordinate (dative) bond: both electrons come from one atom — NH₄⁺ (N's lone pair → H⁺), H₃O⁺ (O's lone pair → H⁺), O₃ (central O donates to terminal O); once formed it is indistinguishable from any covalent bond. · Covalent property logic: low m.p. (weak van der Waals between molecules, though the bonds themselves are strong — diamond is the covalent-network exception at 3550 °C), non-conducting, soluble in non-polar solvents."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 covalent bond and coordinate covalent bond and properties of covalent compounds)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive — covalent, coordinate, and the properties that follow → Chemical bonding and shape → Diagram: Covalent bond and coordinate covalent bond and - figure 2 → Diagram: Covalent bond and coordinate covalent bond and - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Water: the O is sp³ hybridised with two bond pairs and two lone pairs — the geometry is bent (104.5°), and the two lone pairs make it both a Lewis base and hydrogen-bond donor. · Carbon dioxide: carbon is sp hybridised with two double bonds and no lone pairs — linear (180°), non-polar overall because the two polar C=O bonds cancel. · Practice drawing Lewis structures for ionic and covalent compounds."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For 'properties of covalent compounds' list four: low m.p., non-conducting, organic-solvent soluble, molecular reactions (slow) — with one-line reasons. · Coordinate bonds: always name the donor (lone-pair owner) and acceptor, e.g. N→H⁺ in NH₄⁺. · Recall the formula for Covalent Bond, Coordinate Covalent Bond and Properties."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Ionic bond and its properties",
+      "Read the core definition: Coordinate (dative) bond: both electrons come from one atom — NH₄⁺ (N's lone pair → H⁺), H₃O⁺ (O's lone pair → H⁺), O₃ (central O donates to…",
+      "Study Deep dive — covalent, coordinate, and the properties that follow",
+      "Study Chemical bonding and shape",
+      "Study Diagram: Covalent bond and coordinate covalent bond and - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Co…"
+      ],
+      "mechanism": [
+        "Deep dive — covalent, coordinate, and the properties that follow",
+        "Chemical bonding and shape",
+        "Diagram: Covalent bond and coordinate covalent bond and - figure 2",
+        "Diagram: Covalent bond and coordinate covalent bond and - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Sh…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Re…"
+      ]
+    },
+    "summary": "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "Practice using the mole concept to convert between mass, moles, and particles.",
+      "Show the coordinate bond in NH₄⁺ and H₃O⁺.",
+      "Practice calculating percent yield from experimental data.",
+      "Practice converting between molarity and molality."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Covalent bond and coordinate covalent bond; properties of covalent compounds\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 03 covalent bond and coordinate covalent bond and properties of covalent compounds.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 03 covalent bond and coordinate covalent bond and properties of covalent compounds)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Coordinate (dative) bond: both electrons come from one atom — NH₄⁺ (N's lone pair → H⁺), H₃O⁺ (O's lone pair → H⁺), O₃ (central O donates to terminal O); once formed it is indistinguishable from any covalent bond.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Covalent property logic: low m.p. (weak van der Waals between molecules, though the bonds themselves are strong — diamond is the covalent-network exception at 3550 °C), non-conducting, soluble in non-polar solvents.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 03 covalent bond and coordinate covalent bond and properties of covalent compounds)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Covalent Bond, Coordinate Covalent Bond and Properties.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A coordinate covalent bond differs from a covalent bond in:",
+          "A",
+          "Both electrons from one atom."
+        ],
+        [
+          "Q2",
+          "Which molecule has a coordinate bond?",
+          "B",
+          "N donates lone pair to H⁺."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Ionic bond and its properties",
+        "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+        "Deep dive — covalent, coordinate, and the properties that follow",
+        "Chemical bonding and shape",
+        "Diagram: Covalent bond and coordinate covalent bond and - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Covalent bond and coordinate covalent bond; properties of covalent compounds — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Covalent bond and coordinate covalent bond; properties of covalent compounds labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 03 covalent bond and coordinate covalent bond and properties of covalent compounds.",
+        "$F = m \\cdot a$ (relevant formula for 03 covalent bond and coordinate covalent bond and properties of covalent compounds)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

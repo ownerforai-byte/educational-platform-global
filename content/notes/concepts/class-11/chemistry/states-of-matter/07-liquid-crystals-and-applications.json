@@ -215,6 +215,424 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Liquid crystals and their applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "Liquid crystals and their applications",
+        "1. Meaning",
+        "2. Characteristics",
+        "Deep dive — the in-between state and its three phases",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid crystals and their applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid crystals flow like liquids but order like crystals between a melting point T₁ and a clearing point T₂; the ordered phase responds to electric fields and temperature — nematic (rods aligned), smectic (layered), cholesteric (twisted planes).",
+        "Applications ride on the optical switch: LCDs twist polarised light ON/OFF under voltage (watches, screens), and cholesteric colour change makes thermometers and fever strips that read skin temperature.",
+        "$$\\text{Order parameter }S=\\tfrac{1}{2}\\left\\langle 3\\cos^{2}\\theta-1\\right\\rangle\\ (S=0\\ \\text{isotropic},\\ S=1\\ \\text{perfect crystal})$$",
+        "$$\\text{Birefringence: }n_{\\parallel}\\neq n_{\\perp},\\qquad \\varepsilon_{\\parallel}\\neq\\varepsilon_{\\perp}$$"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 95,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ideal gas and ideal gas equation; universal gas constant and its significance",
+      "Deviation of real gas from ideality (solving related numerical problems based on gas laws)",
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)"
+    ],
+    "leadsTo": [
+      "Solid state: types of solids, amorphous and crystalline solids",
+      "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+      "Introduction to unit crystal lattice and unit cell"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 95,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Liquid crystals and their applications\" is a application & impact topic. It builds on: Deviation of real gas from ideality (solving related numerical problems based on gas laws); Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only). It prepares the learner for: Solid state: types of solids, amorphous and crystalline solids; Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Deviation of real gas from ideality (solving related numerical problems based on gas laws) and Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Liquid crystals flow like liquids but order like crystals between a melting point T₁ and a clearing point T₂; the ordered phase responds to electric fields and temperature — nematic (rods aligned), smectic (layered), cholesteric (twisted planes). · Applications ride on the optical switch: LCDs twist polarised light ON/OFF under voltage (watches, screens), and cholesteric colour change makes thermometers and fever strips that read skin temperature. · The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\text{Order parameter }S=\\tfrac{1}{2}\\left\\langle 3\\cos^{2}\\theta-1\\right\\rangle\\ (S=0\\ \\text{isotropic},\\ S=1\\ \\text{perfect crystal})$$ · $$\\text{Birefringence: }n_{\\parallel}\\neq n_{\\perp},\\qquad \\varepsilon_{\\parallel}\\neq\\varepsilon_{\\perp}$$ · $$\\text{Cholesteric reflection: }\\lambda_{\\max}=n\\,p\\ (p=\\text{helical pitch, temperature dependent})$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Meaning → 2. Characteristics → Deep dive — the in-between state and its three phases → 3. Classified mesophases"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: liquid crystals, their applications (within States of Matter). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: Why does an LCD watch darken in a very hot car? Solution: heating pushes the material above its mesophase range, the ordered phase is lost, polarisation can no longer be controlled and the display becomes unreadable. · Problem: A thermochromic LC strip shows red at 30 °C and blue at 35 °C. Why? Solution: the helical pitch shortens with rising temperature, so the reflected (Bragg) wavelength moves from red towards blue — a visual thermometer. · Distinguish thermotropic from lyotropic liquid crystals and describe nematic, smectic and cholesteric mesophases."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition + two types + two applications is the complete answer frame. · Order ladder: \"smectic layers, nematic lines, cholesteric spiral\". Thermotropic = temperature; lyotropic = soap. LCD = nematic + voltage; thermometry = cholesteric."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Read the core definition: The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and…",
+      "Study 1. Meaning",
+      "Study 2. Characteristics",
+      "Study Deep dive — the in-between state and its three phases",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Meaning",
+        "2. Characteristics",
+        "Deep dive — the in-between state and its three phases",
+        "3. Classified mesophases"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "$…",
+        "$$…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "Di…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ L…"
+      ],
+      "workedPractice": [
+        "…",
+        "W…",
+        "St…",
+        "Exp…"
+      ],
+      "examFocus": [
+        "…",
+        "O…"
+      ]
+    },
+    "summary": "Liquid crystals and their applications (States of Matter, Chemistry, class-11-notes) covers Liquid crystals, their applications. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Define the mesophase and name the three liquid-crystal types (nematic, smectic, cholesteric).",
+      "Why do liquid crystals flow like liquids yet scatter light like crystals?",
+      "State two applications: LCD displays and thermographic (cholesteric) temperature sensing.",
+      "**Problem:** Why does an LCD watch darken in a very hot car? **Solution:** heating pushes the material above its mesophase range, the ordered phase is lost, polarisation can no longer be controlled and the display becomes unreadable.",
+      "**Problem:** A thermochromic LC strip shows red at 30 °C and blue at 35 °C. Why? **Solution:** the helical pitch shortens with rising temperature, so the reflected (Bragg) wavelength moves from red towards blue — a visual thermometer."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Liquid crystals and their applications\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Liquid crystals and their applications — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Liquid crystals flow like liquids but order like crystals between a melting point T₁ and a clearing point T₂; the ordered phase responds to electric fields and temperature — nematic (rods aligned), smectic (layered), cho…",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Applications ride on the optical switch: LCDs twist polarised light ON/OFF under voltage (watches, screens), and cholesteric colour change makes thermometers and fever strips that read skin temperature.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Order parameter }S=\\tfrac{1}{2}\\left\\langle 3\\cos^{2}\\theta-1\\right\\rangle\\ (S=0\\ \\text{isotropic},\\ S=1\\ \\text{perfect crystal})$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Birefringence: }n_{\\parallel}\\neq n_{\\perp},\\qquad \\varepsilon_{\\parallel}\\neq\\varepsilon_{\\perp}$$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "$$\\text{Cholesteric reflection: }\\lambda_{\\max}=n\\,p\\ (p=\\text{helical pitch, temperature dependent})$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Liquid crystals are crystals that have partly melted. ✅ They form a distinct mesophase",
+          "molecules flow yet keep orientational order."
+        ],
+        [
+          "❌ Liquid crystals emit light. ✅ LCDs modulate transmitted light from a backlight",
+          "they are non-emissive."
+        ],
+        [
+          "Common error",
+          "❌ They are liquids containing suspended crystal particles. ✅ The order is molecular and inherent to the phase."
+        ],
+        [
+          "Common error",
+          "❌ Liquid crystal displays work by melting. ✅ They work by electric-field reorientation of molecules within the same mesophase."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\text{Order parameter }S=\\tfrac{1}{2}\\left\\langle 3\\cos^{2}\\theta-1\\right\\rangle\\ (S=0\\ \\text{isotropic},\\ S=1\\ \\text{perfect crystal})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{Birefringence: }n_{\\parallel}\\neq n_{\\perp},\\qquad \\varepsilon_{\\parallel}\\neq\\varepsilon_{\\perp}$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "$$\\text{Cholesteric reflection: }\\lambda_{\\max}=n\\,p\\ (p=\\text{helical pitch, temperature dependent})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Order ladder: \"smectic layers, nematic lines, cholesteric spiral\". Thermotropic = temperature; lyotropic = soap. LCD = nematic + voltage; thermometry = cholesteric.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Liquid crystals are used in:",
+          "B",
+          "Field-responsive order."
+        ],
+        [
+          "Q2",
+          "The nematic phase has:",
+          "B",
+          "Alignment without layers."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Pressure–volume relation",
+      "type": "curve-graph",
+      "xAxis": "Volume (V)",
+      "yAxis": "Pressure (P)",
+      "relation": "PV = constant at fixed temperature (Boyle's law)",
+      "shapeDescription": "Rectangular hyperbola; shifts outward at higher temperature",
+      "examUse": "Explain gas-law numericals and graph-based MCQs",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Liquid crystals and their applications — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+        "Liquid crystals and their applications",
+        "1. Meaning",
+        "2. Characteristics",
+        "Deep dive — the in-between state and its three phases",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Liquid crystals and their applications — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Liquid crystals and their applications labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Liquid crystals flow like liquids but order like crystals between a melting point T₁ and a clearing point T₂; the ordered phase responds to electric fields and temperature — nematic (rods aligned), smectic (layered), cholesteric (twisted planes).",
+        "Applications ride on the optical switch: LCDs twist polarised light ON/OFF under voltage (watches, screens), and cholesteric colour change makes thermometers and fever strips that read skin temperature.",
+        "$$\\text{Order parameter }S=\\tfrac{1}{2}\\left\\langle 3\\cos^{2}\\theta-1\\right\\rangle\\ (S=0\\ \\text{isotropic},\\ S=1\\ \\text{perfect crystal})$$",
+        "$$\\text{Birefringence: }n_{\\parallel}\\neq n_{\\perp},\\qquad \\varepsilon_{\\parallel}\\neq\\varepsilon_{\\perp}$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Liquid crystals and their applications",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Liquid crystals and their applications (States of Matter, Chemistry, class-11-notes) covers Liquid crystals, their applications. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+          "The order ladder — crystal → smectic → nematic → liquid — is entropy's staircase: each step trades a little order for a little mobility, and applications pick the step they need.",
+          "Liquid crystals flow like liquids but order like crystals between a melting point T₁ and a clearing point T₂; the ordered phase responds to electric fields and temperature — nematic (rods aligned), smectic (layered), cholesteric (twisted planes).",
+          "Applications ride on the optical switch: LCDs twist polarised light ON/OFF under voltage (watches, screens), and cholesteric colour change makes thermometers and fever strips that read skin temperature."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Meaning",
+          "2. Characteristics",
+          "Deep dive — the in-between state and its three phases",
+          "3. Classified mesophases",
+          "\"Liquid crystals possess some of the order of a crystal and some of the mobility of a liquid — a state intermediate between the two.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\text{Order parameter }S=\\tfrac{1}{2}\\left\\langle 3\\cos^{2}\\theta-1\\right\\rangle\\ (S=0\\ \\text{isotropic},\\ S=1\\ \\text{perfect crystal})$$",
+          "$$\\text{Birefringence: }n_{\\parallel}\\neq n_{\\perp},\\qquad \\varepsilon_{\\parallel}\\neq\\varepsilon_{\\perp}$$",
+          "$$\\text{Cholesteric reflection: }\\lambda_{\\max}=n\\,p\\ (p=\\text{helical pitch, temperature dependent})$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** Why does an LCD watch darken in a very hot car? **Solution:** heating pushes the material above its mesophase range, the ordered phase is lost, polarisation can no longer be controlled and the display becomes unreadable.",
+          "**Problem:** A thermochromic LC strip shows red at 30 °C and blue at 35 °C. Why? **Solution:** the helical pitch shortens with rising temperature, so the reflected (Bragg) wavelength moves from red towards blue — a visual thermometer."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Liquid crystals are crystals that have partly melted. ✅ They form a distinct mesophase: molecules flow yet keep orientational order.",
+          "❌ Liquid crystals emit light. ✅ LCDs modulate transmitted light from a backlight — they are non-emissive.",
+          "❌ They are liquids containing suspended crystal particles. ✅ The order is molecular and inherent to the phase.",
+          "❌ Liquid crystal displays work by melting. ✅ They work by electric-field reorientation of molecules within the same mesophase."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Order ladder: \"smectic layers, nematic lines, cholesteric spiral\". Thermotropic = temperature; lyotropic = soap. LCD = nematic + voltage; thermometry = cholesteric.",
+          "Definition + two types + two applications is the complete answer frame."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Define the mesophase and name the three liquid-crystal types (nematic, smectic, cholesteric).",
+          "Why do liquid crystals flow like liquids yet scatter light like crystals?"
+        ]
+      }
+    ]
+  }
 }

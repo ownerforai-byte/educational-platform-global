@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemical-equilibrium",
@@ -392,6 +392,372 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Equilibrium), \"Physical and chemical equilibrium; dynamic nature of chemical equilibrium\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Law of mass action; Expression for equilibrium constant and its importance. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Equal rates, not equal amounts — the whole quantitative story of topics 53–55 flows from this one sentence: Kc measures the constant ratio the tied rates produce.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Chemical Equilibrium."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Equal rates, not equal amounts — the whole quantitative story of topics 53–55 flows from this one sentence: Kc measures the constant ratio the tied rates produce."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Reversible reaction: both directions at once (⇌); closed system required. Physical equilibrium: phase change, no new substances (H₂O(l) ⇌ H₂O(g)); chemical: recomposition (CaCO₃ ⇌ CaO + CO₂). Dynamic: equal opposing rates, constant composition, tracer-proven. Characteristics: constant (not equal) concentrations; dynamic; reached from either side; catalyst speeds both ways (position unchanged); conditions shift position. · Equal rates, not equal amounts — the whole quantitative story of topics 53–55 flows from this one sentence: Kc measures the constant ratio the tied rates produce."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- N₂ + 3H₂ ⇌ 2NH₃; CaCO₃(s) ⇌ CaO(s) + CO₂(g)\n- H₂O(l) ⇌ H₂O(g) (physical)\n- rate(forward) = rate(reverse) at equilibrium"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Reactions That Refuse to Finish → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: physical, chemical equilibrium, dynamic nature of chemical equilibrium (within Chemical Equilibrium). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The sealed soda bottle — CO₂ dissolves and escapes at equal rates; open the cap, the dissolved gas rushes out because the equilibrium that held it is destroyed. · Classify as physical or chemical equilibrium: (a) iodine subliming in a closed jar, (b) PCl₅ ⇌ PCl₃ + Cl₂, (c) sugar in saturated solution. · Explain how a tracer experiment demonstrates the dynamic nature of equilibrium."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For \"dynamic nature\" answers, always include the tracer evidence — it converts a assertion into a proof and examiners reserve a mark for it. · \"Rates equal, concentrations constant, not equal\". Catalyst = faster arrival, same destination. Tracer test = dynamism proof. Physical = phase; chemical = new substances."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Chemical Equilibrium",
+      "Read the core definition: Equal rates, not equal amounts — the whole quantitative story of topics 53–55 flows from this one sentence: Kc measures the constant ratio t…",
+      "Study 1. Topic Introduction — Reactions That Refuse to Finish",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Reactions That Refuse to Finish",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "C…",
+        "Ex…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ H…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Cal…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Equilibrium is chemistry's steady state: opposing processes running **at equal rates** so that nothing observable changes while everything molecular continues. A **reversible reaction** in a closed vessel marches toward that tie automatically — forward rate falling, reverse rate climbing, crossing at equilibrium. **Physical equilibrium** trades only states (water and its vapour; sugar and its saturated solution); **chemical equilibrium** trades identity (CaCO₃ with CaO and CO₂; N₂O₄ with NO₂). The state is **dynamic** — proven by radioactive tracers that flow from reactant to product at unchanged concentrations — and it is reached **from either side**, sits at **constant but unequal concentrations**, is **sped but not shifted by catalysts**, and moves only when conditions (temperature, pressure, concentration) change. Equal rates, not equal amounts: that sentence is the hinge on which the next three topics — mass action, Kc, Kp, and Le Chatelier — all turn."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Equilibrium",
+    "nebPriorityScore": 52,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 109,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-equilibrium",
+    "syllabusIndex": 109,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Law of mass action",
+      "Expression for equilibrium constant and its importance",
+      "Relationship between Kp and Kc"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Distinguish physical and chemical equilibrium with one example each, and explain why chemical equilibrium is called dynamic.** — **Physical equilibrium** is established between two states of the same substance, with no new substances formed: in a closed flask at constant temperature, water evaporates at the same rate as vapour condenses (H₂O(l) ⇌ H₂O(g)), giving a constant vapour pressure. **Chemical equilibrium** is established between different substances that interconvert: in CaCO₃(s) ⇌ CaO(s) + CO₂(g), decomposition and recombination run at equal rates, so the masses of all three stay constant. **Dynamic nature:** at equilibrium neither opposing reaction stops — both continue at exactly equal rates, so the composition is constant while individual molecules endlessly interconvert between reactant and product. The experimental proof is the **radioactive tracer experiment**: a trace of labelled reactant injected at equilibrium appears in the products even though the measured concentrations do not change — proof that the forward reaction continues at equilibrium.",
+      "**NEB-style (2m): State four characteristics of chemical equilibrium.** — **(1) Constancy of composition:** the concentrations of all reactants and products become and remain constant (though not necessarily equal to each other). **(2) Dynamic activity:** the forward and reverse reactions continue indefinitely at equal rates. **(3) Approach from either side:** starting from pure reactants or from pure products at the same temperature leads to the same equilibrium state. **(4) Catalyst and conditions:** a catalyst speeds both directions equally and changes only the time needed to reach equilibrium, never its position; temperature, pressure and concentration changes can shift the equilibrium position (Le Chatelier's principle).",
+      "**NEB-style (2m): Why can a reversible reaction never go to completion in a closed vessel?** — In a closed vessel the products cannot escape, so as the forward reaction runs, products accumulate and begin to react backwards. The reverse rate rises while the forward rate falls (reactants depleting), until the two rates become equal — the equilibrium state. From that moment there is no net change in either direction, so the reaction stops short of completion by built-in design. Completion is possible only in an open system where a product is continuously removed (escape of a gas, precipitation), because then the reverse reaction never gets material to work with.",
+      "***The sealed soda bottle*** — CO₂ dissolves and escapes at equal rates; open the cap, the dissolved gas rushes out because the equilibrium that held it is destroyed.",
+      "Explain: Reversible reaction: both directions at once (⇌); closed system required. Physical equilibrium: phase change, no new substances (H₂O(l) ⇌ H₂O(g)); chemical: recomposition (CaCO₃ ⇌ CaO + CO₂). Dynamic: equal opposing rates, constant composition, tracer-proven. Characteristics: constant (not equal) concentrations; dynamic; reached from either side; catalyst speeds both ways (position unchanged); conditions shift position."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Physical and chemical equilibrium; dynamic nature of chemical equilibrium\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Physical and chemical equilibrium; dynamic nature of chemical equilibrium — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Reversible reaction: both directions at once (⇌); closed system required. Physical equilibrium: phase change, no new substances (H₂O(l) ⇌ H₂O(g)); chemical: recomposition (CaCO₃ ⇌ CaO + CO₂). Dynamic: equal opposing rate…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- N₂ + 3H₂ ⇌ 2NH₃; CaCO₃(s) ⇌ CaO(s) + CO₂(g)\n- H₂O(l) ⇌ H₂O(g) (physical)\n- rate(forward) = rate(reverse) at equilibrium",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Equal rates, not equal amounts — the whole quantitative story of topics 53–55 flows from this one sentence: Kc measures the constant ratio the tied rates produce.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+        ],
+        [
+          "Common error",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+        ],
+        [
+          "Common error",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+        ],
+        [
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+          "not that we lack good instruments."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- N₂ + 3H₂ ⇌ 2NH₃; CaCO₃(s) ⇌ CaO(s) + CO₂(g)\n- H₂O(l) ⇌ H₂O(g) (physical)\n- rate(forward) = rate(reverse) at equilibrium",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Rates equal, concentrations constant, not equal\". Catalyst = faster arrival, same destination. Tracer test = dynamism proof. Physical = phase; chemical = new substances.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At chemical equilibrium:",
+          "B",
+          "Dynamic tie - composition constant, activity continues."
+        ],
+        [
+          "Q2",
+          "A catalyst at equilibrium:",
+          "C",
+          "Speeds both directions equally."
+        ],
+        [
+          "Q3",
+          "Which is a physical equilibrium?",
+          "B",
+          "Phase change only - no new substances."
+        ],
+        [
+          "Q4",
+          "Evidence for dynamic equilibrium comes from:",
+          "B",
+          "Labelled reactants appear in products at constant concentrations."
+        ],
+        [
+          "Q5",
+          "A reversible reaction in a closed vessel:",
+          "C",
+          "Accumulated products push back."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Equilibrium / rate progression",
+      "type": "curve-graph",
+      "xAxis": "Time or concentration",
+      "yAxis": "Rate or concentration of product",
+      "relation": "Forward and reverse rates become equal at dynamic equilibrium",
+      "shapeDescription": "Rising product curve meeting falling reactant curve at a plateau",
+      "examUse": "Explain effect of pressure, temperature and catalyst",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Physical and chemical equilibrium; dynamic nature of chemical equilibrium — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Physical and chemical equilibrium; dynamic nature of chemical equilibrium Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Chemical Equilibrium",
+        "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+        "1. Topic Introduction — Reactions That Refuse to Finish",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Physical and chemical equilibrium; dynamic nature of chemical equilibrium — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Physical and chemical equilibrium; dynamic nature of chemical equilibrium labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Reversible reaction: both directions at once (⇌); closed system required. Physical equilibrium: phase change, no new substances (H₂O(l) ⇌ H₂O(g)); chemical: recomposition (CaCO₃ ⇌ CaO + CO₂). Dynamic: equal opposing rates, constant composition, tracer-proven. Characteristics: constant (not equal) concentrations; dynamic; reached from either side; catalyst speeds both ways (position unchanged); conditions shift position.",
+        "- N₂ + 3H₂ ⇌ 2NH₃; CaCO₃(s) ⇌ CaO(s) + CO₂(g)\n- H₂O(l) ⇌ H₂O(g) (physical)\n- rate(forward) = rate(reverse) at equilibrium"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Equilibrium is chemistry's steady state: opposing processes running **at equal rates** so that nothing observable changes while everything molecular continues. A **reversible reaction** in a closed vessel marches toward that tie automatically — forward rate falling, reverse rate climbing, crossing at equilibrium. **Physical equilibrium** trades only states (water and its vapour; sugar and its saturated solution); **chemical equilibrium** trades identity (CaCO₃ with CaO and CO₂; N₂O₄ with NO₂). The state is **dynamic** — proven by radioactive tracers that flow from reactant to product at unchanged concentrations — and it is reached **from either side**, sits at **constant but unequal concentrations**, is **sped but not shifted by catalysts**, and moves only when conditions (temperature, pressure, concentration) change. Equal rates, not equal amounts: that sentence is the hinge on which the next three topics — mass action, Kc, Kp, and Le Chatelier — all turn.",
+          "Equal rates, not equal amounts — the whole quantitative story of topics 53–55 flows from this one sentence: Kc measures the constant ratio the tied rates produce.",
+          "Reversible reaction: both directions at once (⇌); closed system required. Physical equilibrium: phase change, no new substances (H₂O(l) ⇌ H₂O(g)); chemical: recomposition (CaCO₃ ⇌ CaO + CO₂). Dynamic: equal opposing rates, constant composition, tracer-proven. Characteristics: constant (not equal) concentrations; dynamic; reached from either side; catalyst speeds both ways (position unchanged); conditions shift position."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Reactions That Refuse to Finish",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"At equilibrium, the rate of the forward reaction equals the rate of the reverse reaction, and the concentrations of the reactants and products remain constant.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- N₂ + 3H₂ ⇌ 2NH₃; CaCO₃(s) ⇌ CaO(s) + CO₂(g)\n- H₂O(l) ⇌ H₂O(g) (physical)\n- rate(forward) = rate(reverse) at equilibrium"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The sealed soda bottle*** — CO₂ dissolves and escapes at equal rates; open the cap, the dissolved gas rushes out because the equilibrium that held it is destroyed."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons.",
+          "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons.",
+          "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals).",
+          "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously — not that we lack good instruments."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Rates equal, concentrations constant, not equal\". Catalyst = faster arrival, same destination. Tracer test = dynamism proof. Physical = phase; chemical = new substances.",
+          "For \"dynamic nature\" answers, always include the tracer evidence — it converts a assertion into a proof and examiners reserve a mark for it."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Distinguish physical and chemical equilibrium with one example each, and explain why chemical equilibrium is called dynamic.** — **Physical equilibrium** is established between two states of the same substance, with no new substances formed: in a closed flask at constant temperature, water evaporates at the same rate as vapour condenses (H₂O(l) ⇌ H₂O(g)), giving a constant vapour pressure. **Chemical equilibrium** is established between different substances that interconvert: in CaCO₃(s) ⇌ CaO(s) + CO₂(g), decomposition and recombination run at equal rates, so the masses of all three stay constant. **Dynamic nature:** at equilibrium neither opposing reaction stops — both continue at exactly equal rates, so the composition is constant while individual molecules endlessly interconvert between reactant and product. The experimental proof is the **radioactive tracer experiment**: a trace of labelled reactant injected at equilibrium appears in the products even though the measured concentrations do not change — proof that the forward reaction continues at equilibrium.",
+          "**NEB-style (2m): State four characteristics of chemical equilibrium.** — **(1) Constancy of composition:** the concentrations of all reactants and products become and remain constant (though not necessarily equal to each other). **(2) Dynamic activity:** the forward and reverse reactions continue indefinitely at equal rates. **(3) Approach from either side:** starting from pure reactants or from pure products at the same temperature leads to the same equilibrium state. **(4) Catalyst and conditions:** a catalyst speeds both directions equally and changes only the time needed to reach equilibrium, never its position; temperature, pressure and concentration changes can shift the equilibrium position (Le Chatelier's principle)."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: At chemical equilibrium:",
     "saq": "5-mark SAQ: Equilibrium is chemistry's steady state: opposing processes running **at equal rates** so that nothing observable changes while everything molecular continues. A **reversible reaction** in a closed vessel marches toward that tie automatically — forward rate falling, reverse rate climbing, crossing at equilibrium. **Physical equilibrium** trades only states (water and its vapour; sugar and its saturated solution); **chemical equilibrium** trades identity (CaCO₃ with CaO and CO₂; N₂O₄ with NO₂). The state is **dynamic** — proven by radioactive tracers that flow from reactant to product at unchanged concentrations — and it is reached **from either side**, sits at **constant but unequal concentrations**, is **sped but not shifted by catalysts**, and moves only when conditions (temperature, pressure, concentration) change. Equal rates, not equal amounts: that sentence is the hinge on which the next three topics — mass action, Kc, Kp, and Le Chatelier — all turn. Use - N₂ + 3H₂ ⇌ 2NH₃; CaCO₃(s) ⇌ CaO(s) + CO₂(g)\n- H₂O(l) ⇌ H₂O(g) (physical)\n- rate(forward) = rate(reverse) at equilibrium. Write five distinct 1-mark elements.",
@@ -409,6 +775,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemical-equilibrium/01-physical-and-chemical-equilibrium-dynamic-nature-of-chemical-equilibrium.json"
     ]

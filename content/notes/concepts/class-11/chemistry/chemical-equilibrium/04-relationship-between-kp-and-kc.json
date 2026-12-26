@@ -299,5 +299,384 @@
   "numericals": [
     "Problem: For N₂ + 3H₂ ⇌ 2NH₃ at 500 K, compute Kp/Kc (R = 0.0821 L atm/molK).",
     "Problem: Classify five reactions by whether Kp >, < or = Kc."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Relationship between Kp and Kc — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Relationship between Kp and Kc Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Expression for equilibrium constant and its importance",
+        "Relationship between Kp and Kc",
+        "1. Topic Introduction — Two Constants, One Reaction, One Bridge",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Relationship between Kp and Kc — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Relationship between Kp and Kc labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Partial pressure = CRT (ideal gas) - pressures are concentrations in disguise. Kp = (pC)^c(pD)^d/(pA)^a(pB)^b. Bridge: Kp = Kc(RT)^dn, dn = gas moles products - reactants; T in kelvin; R matches pressure unit. dn = 0: Kp = Kc (HI). dn = +1: Kp = Kc(RT) (N2O4, PCl5). dn = -2: Kp = Kc/(RT)2 (NH3). Units atm^dn. Worked: Kc = 0.16 at 300 K for N2O4 gives Kp = 3.94.",
+        "- p_i = [i]RT\n- Kp = (pC)^c(pD)^d / (pA)^a(pB)^b\n- Kp = Kc(RT)^Δn; Kc = Kp/(RT)^Δn\n- Δn = Σ gas moles (products) − Σ gas moles (reactants)\n- Worked: Kc = 0.16, T = 300 K, Δn = +1 → Kp = 3.94"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-equilibrium",
+    "syllabusIndex": 117,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Physical and chemical equilibrium; dynamic nature of chemical equilibrium",
+      "Law of mass action",
+      "Expression for equilibrium constant and its importance"
+    ],
+    "leadsTo": [
+      "Le Chatelier's Principle (numericals not required)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Equilibrium",
+    "nebPriorityScore": 51,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 117,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Equilibrium), \"Relationship between Kp and Kc\" is a quantitative concept topic. It builds on: Law of mass action; Expression for equilibrium constant and its importance. It prepares the learner for: Le Chatelier's Principle (numericals not required). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "One sign decides everything: Δn. Zero means the two constants are twins; positive makes Kp larger; negative makes Kc larger — read the balanced equation before touching the calculator.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Law of mass action and Expression for equilibrium constant and its importance before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One sign decides everything: Δn. Zero means the two constants are twins; positive makes Kp larger; negative makes Kc larger — read the balanced equation before touching the calculator."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Partial pressure = CRT (ideal gas) - pressures are concentrations in disguise. Kp = (pC)^c(pD)^d/(pA)^a(pB)^b. Bridge: Kp = Kc(RT)^dn, dn = gas moles products - reactants; T in kelvin; R matches pressure unit. dn = 0: Kp = Kc (HI). dn = +1: Kp = Kc(RT) (N2O4, PCl5). dn = -2: Kp = Kc/(RT)2 (NH3). Units atm^dn. Worked: Kc = 0.16 at 300 K for N2O4 gives Kp = 3.94. · One sign decides everything: Δn. Zero means the two constants are twins; positive makes Kp larger; negative makes Kc larger — read the balanced equation before touching the calculator."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- p_i = [i]RT\n- Kp = (pC)^c(pD)^d / (pA)^a(pB)^b\n- Kp = Kc(RT)^Δn; Kc = Kp/(RT)^Δn\n- Δn = Σ gas moles (products) − Σ gas moles (reactants)\n- Worked: Kc = 0.16, T = 300 K, Δn = +1 → Kp = 3.94"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Two Constants, One Reaction, One Bridge → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The ammonia check — Kc = 0.061 at 500 K for N₂ + 3H₂ ⇌ 2NH₃: dividing by (0.0821 × 500)² ≈ 1681 gives Kp ≈ 3.6 × 10⁻⁵ — four orders smaller, because four gas moles collapse into two. · Find Kp/Kc ratios (or equality) for: 2SO₂ + O₂ ⇌ 2SO₃; PCl₅ ⇌ PCl₃ + Cl₂; H₂ + Br₂ ⇌ 2HBr. · Kc = 4.0 for H₂ + I₂ ⇌ 2HI at 400 K. Find Kp for the reverse reaction at the same T."
+      },
+      {
+        "stage": "Exam link",
+        "content": "In derivations, state p = [i]RT explicitly — that single ideal-gas line is where the (RT)^Δn factor comes from, and examiners look for it. · Count gas moles first: Δn = 0 → answer \"Kp = Kc\" instantly. Bridge ladder: +1 → ×RT; −1 → ÷RT; −2 → ÷(RT)². Kelvin conversion: °C + 273."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Expression for equilibrium constant and its importance",
+      "Read the core definition: One sign decides everything: Δn. Zero means the two constants are twins; positive makes Kp larger; negative makes Kc larger — read the balan…",
+      "Study 1. Topic Introduction — Two Constants, One Reaction, One Bridge",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Two Constants, One Reaction, One Bridge",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Kc…",
+        "For…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Cal…"
+      ],
+      "examFocus": [
+        "…",
+        "C…"
+      ]
+    },
+    "summary": "Gas equilibria speak two dialects — concentrations and partial pressures — and **Kp = Kc(RT)^Δn** is the dictionary. The derivation is one ideal-gas line: p = [i]RT turns every pressure into a concentration, and collecting the leftover RT factors leaves (RT) raised to Δn, the change in **gaseous** moles between products and reactants. The sign of Δn then does all the talking: **Δn = 0** (H₂ + I₂ ⇌ 2HI) makes the constants identical; **Δn = +1** (N₂O₄ ⇌ 2NO₂, PCl₅ ⇌ PCl₃ + Cl₂) multiplies Kc by RT, so Kp exceeds Kc; **Δn = −2** (N₂ + 3H₂ ⇌ 2NH₃) divides by (RT)², so Kp collapses below Kc — 0.061 at 500 K becomes 3.6 × 10⁻⁵. Units follow Δn on each side ((mol/L)^Δn for Kc, atm^Δn for Kp), temperature must be kelvin, and R must match the pressure unit. Worked once — Kc = 0.16 at 300 K giving Kp = 3.94 for the N₂O₄/NO₂ pair — the conversion becomes a two-line exam answer."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Derive the relationship between Kp and Kc for a gaseous reaction.** — Consider aA(g) + bB(g) ⇌ cC(g) + dD(g). By the ideal gas law, the partial pressure of any gaseous component is p_i = n_iRT/V = [i]RT, where [i] is its molar concentration. The pressure-based equilibrium constant is Kp = (pC)^c(pD)^d / (pA)^a(pB)^b. Substituting p_i = [i]RT throughout: Kp = ([C]RT)^c([D]RT)^d / ([A]RT)^a([B]RT)^b = ([C]^c[D]^d / [A]^a[B]^b) × (RT)^(c+d−a−b). The ratio in brackets is the concentration-based constant Kc, and the exponent c + d − a − b is the change in the number of gaseous moles, Δn. Therefore **Kp = Kc(RT)^Δn**, with T in kelvin and R consistent with the pressure units. Special cases: Δn = 0 gives Kp = Kc; Δn > 0 gives Kp > Kc; Δn < 0 gives Kp < Kc.",
+      "**NEB-style (2m): For which reaction is Kp = Kc: (a) N₂(g) + 3H₂(g) ⇌ 2NH₃(g), (b) H₂(g) + I₂(g) ⇌ 2HI(g), (c) N₂O₄(g) ⇌ 2NO₂(g)? Compute Δn for each.** — **(a)** Δn = (2) − (1 + 3) = −2; Kp = Kc(RT)⁻² = Kc/(RT)², so Kp < Kc. **(b)** Δn = (2) − (1 + 1) = **0**; Kp = Kc(RT)⁰ = **Kc** — the constants are equal because the total gaseous moles are unchanged. **(c)** Δn = (2) − (1) = +1; Kp = Kc(RT), so Kp > Kc. Only reaction (b) has Kp = Kc.",
+      "**NEB-style (2m numerical): For N₂O₄(g) ⇌ 2NO₂(g), Kc = 0.16 at 300 K. Calculate Kp (R = 0.0821 L atm mol⁻¹ K⁻¹).** — Δn = 2 − 1 = +1, so Kp = Kc(RT)^1 = 0.16 × 0.0821 × 300. Multiplying: 0.0821 × 300 = 24.63; 0.16 × 24.63 ≈ **3.94**. Since Δn = +1, Kp carries the units of pressure (atm¹). (Cross-check: at 300 K, RT ≈ 24.6 > 1, so Kp must exceed Kc — 3.94 > 0.16, consistent.)",
+      "***The ammonia check*** — Kc = 0.061 at 500 K for N₂ + 3H₂ ⇌ 2NH₃: dividing by (0.0821 × 500)² ≈ 1681 gives Kp ≈ 3.6 × 10⁻⁵ — four orders smaller, because four gas moles collapse into two.",
+      "Explain: Partial pressure = CRT (ideal gas) - pressures are concentrations in disguise. Kp = (pC)^c(pD)^d/(pA)^a(pB)^b. Bridge: Kp = Kc(RT)^dn, dn = gas moles products - reactants; T in kelvin; R matches pressure unit. dn = 0: Kp = Kc (HI). dn = +1: Kp = Kc(RT) (N2O4, PCl5). dn = -2: Kp = Kc/(RT)2 (NH3). Units atm^dn. Worked: Kc = 0.16 at 300 K for N2O4 gives Kp = 3.94."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Relationship between Kp and Kc\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Relationship between Kp and Kc — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Partial pressure = CRT (ideal gas) - pressures are concentrations in disguise. Kp = (pC)^c(pD)^d/(pA)^a(pB)^b. Bridge: Kp = Kc(RT)^dn, dn = gas moles products - reactants; T in kelvin; R matches pressure unit. dn = 0: Kp…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- p_i = [i]RT\n- Kp = (pC)^c(pD)^d / (pA)^a(pB)^b\n- Kp = Kc(RT)^Δn; Kc = Kp/(RT)^Δn\n- Δn = Σ gas moles (products) − Σ gas moles (reactants)\n- Worked: Kc = 0.16, T = 300 K, Δn = +1 → Kp = 3.94",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One sign decides everything: Δn. Zero means the two constants are twins; positive makes Kp larger; negative makes Kc larger — read the balanced equation before touching the calculator.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- p_i = [i]RT\n- Kp = (pC)^c(pD)^d / (pA)^a(pB)^b\n- Kp = Kc(RT)^Δn; Kc = Kp/(RT)^Δn\n- Δn = Σ gas moles (products) − Σ gas moles (reactants)\n- Worked: Kc = 0.16, T = 300 K, Δn = +1 → Kp = 3.94",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Count gas moles first: Δn = 0 → answer \"Kp = Kc\" instantly. Bridge ladder: +1 → ×RT; −1 → ÷RT; −2 → ÷(RT)². Kelvin conversion: °C + 273.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Kp = Kc when:",
+          "B",
+          "Equal gas moles."
+        ],
+        [
+          "Q2",
+          "For N₂ + 3H₂ ⇌ 2NH₃, Kp is:",
+          "B",
+          "Δn = −2."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Relationship between Kp and Kc — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Relationship between Kp and Kc Chemical Equilibrium diagram",
+      "schematic": true,
+      "nodes": [
+        "Expression for equilibrium constant and its importance",
+        "Relationship between Kp and Kc",
+        "1. Topic Introduction — Two Constants, One Reaction, One Bridge",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Relationship between Kp and Kc — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Relationship between Kp and Kc labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Partial pressure = CRT (ideal gas) - pressures are concentrations in disguise. Kp = (pC)^c(pD)^d/(pA)^a(pB)^b. Bridge: Kp = Kc(RT)^dn, dn = gas moles products - reactants; T in kelvin; R matches pressure unit. dn = 0: Kp = Kc (HI). dn = +1: Kp = Kc(RT) (N2O4, PCl5). dn = -2: Kp = Kc/(RT)2 (NH3). Units atm^dn. Worked: Kc = 0.16 at 300 K for N2O4 gives Kp = 3.94.",
+        "- p_i = [i]RT\n- Kp = (pC)^c(pD)^d / (pA)^a(pB)^b\n- Kp = Kc(RT)^Δn; Kc = Kp/(RT)^Δn\n- Δn = Σ gas moles (products) − Σ gas moles (reactants)\n- Worked: Kc = 0.16, T = 300 K, Δn = +1 → Kp = 3.94"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Relationship between Kp and Kc",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Gas equilibria speak two dialects — concentrations and partial pressures — and **Kp = Kc(RT)^Δn** is the dictionary. The derivation is one ideal-gas line: p = [i]RT turns every pressure into a concentration, and collecting the leftover RT factors leaves (RT) raised to Δn, the change in **gaseous** moles between products and reactants. The sign of Δn then does all the talking: **Δn = 0** (H₂ + I₂ ⇌ 2HI) makes the constants identical; **Δn = +1** (N₂O₄ ⇌ 2NO₂, PCl₅ ⇌ PCl₃ + Cl₂) multiplies Kc by RT, so Kp exceeds Kc; **Δn = −2** (N₂ + 3H₂ ⇌ 2NH₃) divides by (RT)², so Kp collapses below Kc — 0.061 at 500 K becomes 3.6 × 10⁻⁵. Units follow Δn on each side ((mol/L)^Δn for Kc, atm^Δn for Kp), temperature must be kelvin, and R must match the pressure unit. Worked once — Kc = 0.16 at 300 K giving Kp = 3.94 for the N₂O₄/NO₂ pair — the conversion becomes a two-line exam answer.",
+          "One sign decides everything: Δn. Zero means the two constants are twins; positive makes Kp larger; negative makes Kc larger — read the balanced equation before touching the calculator.",
+          "Partial pressure = CRT (ideal gas) - pressures are concentrations in disguise. Kp = (pC)^c(pD)^d/(pA)^a(pB)^b. Bridge: Kp = Kc(RT)^dn, dn = gas moles products - reactants; T in kelvin; R matches pressure unit. dn = 0: Kp = Kc (HI). dn = +1: Kp = Kc(RT) (N2O4, PCl5). dn = -2: Kp = Kc/(RT)2 (NH3). Units atm^dn. Worked: Kc = 0.16 at 300 K for N2O4 gives Kp = 3.94."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Two Constants, One Reaction, One Bridge",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Kp = Kc(RT)^Δn, where Δn is the difference between the number of moles of gaseous products and gaseous reactants.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- p_i = [i]RT\n- Kp = (pC)^c(pD)^d / (pA)^a(pB)^b\n- Kp = Kc(RT)^Δn; Kc = Kp/(RT)^Δn\n- Δn = Σ gas moles (products) − Σ gas moles (reactants)\n- Worked: Kc = 0.16, T = 300 K, Δn = +1 → Kp = 3.94"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The ammonia check*** — Kc = 0.061 at 500 K for N₂ + 3H₂ ⇌ 2NH₃: dividing by (0.0821 × 500)² ≈ 1681 gives Kp ≈ 3.6 × 10⁻⁵ — four orders smaller, because four gas moles collapse into two."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Count gas moles first: Δn = 0 → answer \"Kp = Kc\" instantly. Bridge ladder: +1 → ×RT; −1 → ÷RT; −2 → ÷(RT)². Kelvin conversion: °C + 273.",
+          "In derivations, state p = [i]RT explicitly — that single ideal-gas line is where the (RT)^Δn factor comes from, and examiners look for it."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Derive the relationship between Kp and Kc for a gaseous reaction.** — Consider aA(g) + bB(g) ⇌ cC(g) + dD(g). By the ideal gas law, the partial pressure of any gaseous component is p_i = n_iRT/V = [i]RT, where [i] is its molar concentration. The pressure-based equilibrium constant is Kp = (pC)^c(pD)^d / (pA)^a(pB)^b. Substituting p_i = [i]RT throughout: Kp = ([C]RT)^c([D]RT)^d / ([A]RT)^a([B]RT)^b = ([C]^c[D]^d / [A]^a[B]^b) × (RT)^(c+d−a−b). The ratio in brackets is the concentration-based constant Kc, and the exponent c + d − a − b is the change in the number of gaseous moles, Δn. Therefore **Kp = Kc(RT)^Δn**, with T in kelvin and R consistent with the pressure units. Special cases: Δn = 0 gives Kp = Kc; Δn > 0 gives Kp > Kc; Δn < 0 gives Kp < Kc.",
+          "**NEB-style (2m): For which reaction is Kp = Kc: (a) N₂(g) + 3H₂(g) ⇌ 2NH₃(g), (b) H₂(g) + I₂(g) ⇌ 2HI(g), (c) N₂O₄(g) ⇌ 2NO₂(g)? Compute Δn for each.** — **(a)** Δn = (2) − (1 + 3) = −2; Kp = Kc(RT)⁻² = Kc/(RT)², so Kp < Kc. **(b)** Δn = (2) − (1 + 1) = **0**; Kp = Kc(RT)⁰ = **Kc** — the constants are equal because the total gaseous moles are unchanged. **(c)** Δn = (2) − (1) = +1; Kp = Kc(RT), so Kp > Kc. Only reaction (b) has Kp = Kc."
+        ]
+      }
+    ]
+  }
 }

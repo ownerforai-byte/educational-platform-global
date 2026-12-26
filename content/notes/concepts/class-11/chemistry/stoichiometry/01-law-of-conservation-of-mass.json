@@ -140,5 +140,397 @@
   "importantStatements": [
     "In every chemical reaction the total mass of the reactants equals the total mass of the products.",
     "The law of conservation of mass follows from the indestructibility of atoms in chemical change."
-  ]
+  ],
+  "summary": "The first law of chemical combination in depth — statement, historical verification, microscopic explanation and its one important limitation.",
+  "diagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "Experimental verification (Landolt, 1893)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mass is bookkeeping in chemistry: atoms rearrange but never vanish — 2 g H₂ + 16 g O₂ → 18 g H₂O, exactly; the balance's zero drift is experimental error, not created or lost mass.",
+        "The law's laboratory proof: sealed-flask precipitation reactions weigh identically before and after — Landolt's classic sealed-glass experiments closed the question to 10⁻⁶ g.",
+        "$$\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}};\\qquad E=\\Delta mc^{2}\\ (\\text{nuclear limit})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Dalton's atomic theory and its postulates"
+    ],
+    "leadsTo": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (), \"Laws of stoichiometry\" is a law & principle topic. It builds on: Dalton's atomic theory and its postulates. It prepares the learner for: Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles; Mole and its relation with mass, volume and number of particles.",
+    "coreConcept": "Conservation underpins every stoichiometric calculation: the balanced equation IS the mass ledger. Example: burning 12 g of charcoal in 32 g O₂ yields 44 g CO₂ — the ledger closes because atoms are conserved.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Dalton's atomic theory and its postulates before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Conservation underpins every stoichiometric calculation: the balanced equation IS the mass ledger. Example: burning 12 g of charcoal in 32 g O₂ yields 44 g CO₂ — the ledger closes because atoms are conserved."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Mass is bookkeeping in chemistry: atoms rearrange but never vanish — 2 g H₂ + 16 g O₂ → 18 g H₂O, exactly; the balance's zero drift is experimental error, not created or lost mass. · The law's laboratory proof: sealed-flask precipitation reactions weigh identically before and after — Landolt's classic sealed-glass experiments closed the question to 10⁻⁶ g. · Conservation underpins every stoichiometric calculation: the balanced equation IS the mass ledger. Example: burning 12 g of charcoal in 32 g O₂ yields 44 g CO₂ — the ledger closes because atoms are conserved. · Scope limits: the law holds for ordinary chemical reactions; nuclear reactions convert mass to energy (E = mc²) — chemistry's bookkeeping stops at the nucleus."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$$\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}};\\qquad E=\\Delta mc^{2}\\ (\\text{nuclear limit})$$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Focus of this tab → Statement and history → Experimental verification (Landolt, 1893) → Deep dive — weighing reactions in sealed glass"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Problem: 2.16 g of Ag₂O is completely decomposed; 2.00 g of silver remains. Find the mass of oxygen evolved. Solution: m(O₂) = 2.16 − 2.00 = 0.16 g — the mass balance of the law applied directly. · State the law of conservation of mass and describe Landolt's verification. · Explain the law using Dalton's atomic theory."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Each law needs a statement + a named example — the pair is the answer. · Balance the equation first, then argue — an unbalanced equation cannot support any conservation claim. · Gas-evolution questions: weigh in a closed system or the escaping gas breaks the ledger — the classic experimental-design trap."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Dalton's atomic theory and its postulates",
+      "Read the core definition: Conservation underpins every stoichiometric calculation: the balanced equation IS the mass ledger. Example: burning 12 g of charcoal in 32 g…",
+      "Study Focus of this tab",
+      "Study Statement and history",
+      "Study Experimental verification (Landolt, 1893)",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…",
+        "Sc…"
+      ],
+      "mechanism": [
+        "Focus of this tab",
+        "Statement and history",
+        "Experimental verification (Landolt, 1893)",
+        "Deep dive — weighing reactions in sealed glass"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Ex…",
+        "Why…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…"
+      ],
+      "examFocus": [
+        "…",
+        "B…",
+        "Ga…"
+      ]
+    },
+    "summary": "The first law of chemical combination in depth — statement, historical verification, microscopic explanation and its one important limitation."
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Question bank: four laws + examples.",
+      "**Problem:** 2.16 g of Ag₂O is completely decomposed; 2.00 g of silver remains. Find the mass of oxygen evolved. **Solution:** m(O₂) = 2.16 − 2.00 = 0.16 g — the mass balance of the law applied directly.",
+      "Explain: Mass is bookkeeping in chemistry: atoms rearrange but never vanish — 2 g H₂ + 16 g O₂ → 18 g H₂O, exactly; the balance's zero drift is experimental error, not created or lost mass.",
+      "Explain: The law's laboratory proof: sealed-flask precipitation reactions weigh identically before and after — Landolt's classic sealed-glass experiments closed the question to 10⁻⁶ g."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Laws of stoichiometry\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Laws of stoichiometry — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Mass is bookkeeping in chemistry: atoms rearrange but never vanish — 2 g H₂ + 16 g O₂ → 18 g H₂O, exactly; the balance's zero drift is experimental error, not created or lost mass.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "The law's laboratory proof: sealed-flask precipitation reactions weigh identically before and after — Landolt's classic sealed-glass experiments closed the question to 10⁻⁶ g.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$$\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}};\\qquad E=\\Delta mc^{2}\\ (\\text{nuclear limit})$$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Conservation underpins every stoichiometric calculation: the balanced equation IS the mass ledger. Example: burning 12 g of charcoal in 32 g O₂ yields 44 g CO₂ — the ledger closes because atoms are conserved.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Scope limits: the law holds for ordinary chemical reactions; nuclear reactions convert mass to energy (E = mc²) — chemistry's bookkeeping stops at the nucleus.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Magnesium burning in air contradicts the law because the ash is heavier. ✅ The extra mass is the oxygen that combined; in a closed system the total is constant."
+        ],
+        [
+          "Common error",
+          "❌ The law applies to nuclear reactions. ✅ It is limited to chemical reactions; nuclear processes show mass–energy equivalence."
+        ],
+        [
+          "❌ A balanced equation conserves molecules. ✅ It conserves atoms and mass; molecular counts may change (N₂ + 3H₂ → 2NH₃",
+          "4 molecules → 2)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$$\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}};\\qquad E=\\Delta mc^{2}\\ (\\text{nuclear limit})$$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Balance the equation first, then argue — an unbalanced equation cannot support any conservation claim.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Gas-evolution questions: weigh in a closed system or the escaping gas breaks the ledger — the classic experimental-design trap.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "CO and CO₂ demonstrate:",
+          "B",
+          "Fixed oxygen ratio 1:2."
+        ],
+        [
+          "Q2",
+          "The law of definite proportions was given by:",
+          "B",
+          "Constant composition."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Laws of stoichiometry — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry  diagram",
+      "schematic": true,
+      "nodes": [
+        "Dalton's atomic theory and its postulates",
+        "Laws of stoichiometry",
+        "Focus of this tab",
+        "Statement and history",
+        "Experimental verification (Landolt, 1893)",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Laws of stoichiometry — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Laws of stoichiometry labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mass is bookkeeping in chemistry: atoms rearrange but never vanish — 2 g H₂ + 16 g O₂ → 18 g H₂O, exactly; the balance's zero drift is experimental error, not created or lost mass.",
+        "The law's laboratory proof: sealed-flask precipitation reactions weigh identically before and after — Landolt's classic sealed-glass experiments closed the question to 10⁻⁶ g.",
+        "$$\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}};\\qquad E=\\Delta mc^{2}\\ (\\text{nuclear limit})$$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Laws of stoichiometry",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The first law of chemical combination in depth — statement, historical verification, microscopic explanation and its one important limitation.",
+          "Conservation underpins every stoichiometric calculation: the balanced equation IS the mass ledger. Example: burning 12 g of charcoal in 32 g O₂ yields 44 g CO₂ — the ledger closes because atoms are conserved.",
+          "Scope limits: the law holds for ordinary chemical reactions; nuclear reactions convert mass to energy (E = mc²) — chemistry's bookkeeping stops at the nucleus.",
+          "Mass is bookkeeping in chemistry: atoms rearrange but never vanish — 2 g H₂ + 16 g O₂ → 18 g H₂O, exactly; the balance's zero drift is experimental error, not created or lost mass.",
+          "The law's laboratory proof: sealed-flask precipitation reactions weigh identically before and after — Landolt's classic sealed-glass experiments closed the question to 10⁻⁶ g."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Focus of this tab",
+          "Statement and history",
+          "Experimental verification (Landolt, 1893)",
+          "Deep dive — weighing reactions in sealed glass",
+          "In every chemical reaction the total mass of the reactants equals the total mass of the products.",
+          "The law of conservation of mass follows from the indestructibility of atoms in chemical change."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$$\\sum m_{\\text{reactants}}=\\sum m_{\\text{products}};\\qquad E=\\Delta mc^{2}\\ (\\text{nuclear limit})$$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "**Problem:** 2.16 g of Ag₂O is completely decomposed; 2.00 g of silver remains. Find the mass of oxygen evolved. **Solution:** m(O₂) = 2.16 − 2.00 = 0.16 g — the mass balance of the law applied directly."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Magnesium burning in air contradicts the law because the ash is heavier. ✅ The extra mass is the oxygen that combined; in a closed system the total is constant.",
+          "❌ The law applies to nuclear reactions. ✅ It is limited to chemical reactions; nuclear processes show mass–energy equivalence.",
+          "❌ A balanced equation conserves molecules. ✅ It conserves atoms and mass; molecular counts may change (N₂ + 3H₂ → 2NH₃: 4 molecules → 2)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Balance the equation first, then argue — an unbalanced equation cannot support any conservation claim.",
+          "Gas-evolution questions: weigh in a closed system or the escaping gas breaks the ledger — the classic experimental-design trap.",
+          "Each law needs a statement + a named example — the pair is the answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Question bank: four laws + examples."
+        ]
+      }
+    ]
+  }
 }

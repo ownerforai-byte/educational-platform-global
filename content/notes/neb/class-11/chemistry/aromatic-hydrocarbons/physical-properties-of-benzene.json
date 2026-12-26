@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "aromatic-hydrocarbons",
@@ -67,6 +67,7 @@
     "### Diagram: Physical properties of benzene - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Physical properties of benzene - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Physical properties of benzene - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Electrophilic substitution: nitration, halogenation, sulfonation.",
     "Benzene's physical profile — colourless liquid, bp 80.5 °C, mp 5.5 °C, density 0.879, water-immiscible, non-polar solvent, sooty flame — is one structure read by five instruments: flat symmetric disks pack (high mp), present broad faces (bp), refuse the water network (immiscibility), dissolve the non-polar (solvent list), and burn carbon-rich (flame). The hexane comparison turns the melting point into proof of planarity, and every property question wants the number *with* its structural reason."
   ],
   "specificConditions": [],
@@ -439,9 +440,505 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Aromatic Hydrocarbons), \"Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses\" is a application & impact topic. It builds on: Resonance and isomerism in benzene; Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only. It prepares the learner for: Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation); Combustion of benzene (free combustion only) and uses. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Two laboratory preparations: (1) decarboxylation — C₆H₅COONa + NaOH (soda lime, heat) → C₆H₆ + Na₂CO₃; (2) trimerisation — 3 C₂H₂ through a red-hot copper tube (500 °C) → C₆H₆.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Resonance and isomerism in benzene and Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Two laboratory preparations: (1) decarboxylation — C₆H₅COONa + NaOH (soda lime, heat) → C₆H₆ + Na₂CO₃; (2) trimerisation — 3 C₂H₂ through a red-hot copper tube (500 °C) → C₆H₆."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Core point for 03 preparation properties and uses of benzene. · Two laboratory preparations: (1) decarboxylation — C₆H₅COONa + NaOH (soda lime, heat) → C₆H₆ + Na₂CO₃; (2) trimerisation — 3 C₂H₂ through a red-hot copper tube (500 °C) → C₆H₆. · Uses follow properties: high octane solvent for resins and fats, starting material for styrene (polystyrene), phenol (bakelite), aniline (dyes) and cyclohexane (nylon precursor)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "$F = m \\cdot a$ (relevant formula for 03 preparation properties and uses of benzene)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Aromatic hydrocarbons → Diagram: Preparation properties and uses of benzene - figure 1 → Diagram: Preparation properties and uses of benzene - figure 2 → Diagram: Preparation properties and uses of benzene - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Nitration of benzene: C₆H₆ + conc. HNO₃ —conc. H₂SO₄, 50 °C→ C₆H₅NO₂ + H₂O — the –NO₂ group enters by electrophilic substitution, never addition, because substitution preserves the aromatic ring's stability. · Toluene → TNT: exhaustive nitration of toluene gives 2,4,6-trinitrotoluene, the high explosive — ring activation by –CH₃ makes the third nitration still feasible. · Practice distinguishing prokaryotic from eukaryotic cells."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Nitration answer frame: HNO₃ + 2H₂SO₄ → NO₂⁺ + H₃O⁺ + 2HSO₄⁻; electrophile NO₂⁺ attacks → nitrobenzene at 50–60 °C. · Orientation: o/p-directors (–CH₃, –OH, –NH₂, halogens) vs m-directors (–NO₂, –SO₃H, –CHO, –COOH) — draw the σ-complex argument if asked why. · In preparation questions always state the condition with the equation — 'soda lime + heat' or 'red-hot Cu tube, 500 °C' carries a mark even if the equation is slightly off."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only",
+      "Read the core definition: Two laboratory preparations: (1) decarboxylation — C₆H₅COONa + NaOH (soda lime, heat) → C₆H₆ + Na₂CO₃; (2) trimerisation — 3 C₂H₂ through a…",
+      "Study Aromatic hydrocarbons",
+      "Study Diagram: Preparation properties and uses of benzene - figure 1",
+      "Study Diagram: Preparation properties and uses of benzene - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…",
+        "Us…"
+      ],
+      "mechanism": [
+        "Aromatic hydrocarbons",
+        "Diagram: Preparation properties and uses of benzene - figure 1",
+        "Diagram: Preparation properties and uses of benzene - figure 2",
+        "Diagram: Preparation properties and uses of benzene - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "T…",
+        "Pr…",
+        "Pra…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "P…",
+        "Pr…",
+        "Pra…"
+      ],
+      "examFocus": [
+        "…",
+        "O…",
+        "In…",
+        "For…"
+      ]
+    },
+    "summary": "Electrophilic substitution: nitration, halogenation, sulfonation."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Application & impact",
+    "bloomLevel": "Evaluate",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Aromatic Hydrocarbons",
+    "nebPriorityScore": 57,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 99,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "aromatic-hydrocarbons",
+    "syllabusIndex": 99,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Kekule structure of benzene",
+      "Resonance and isomerism in benzene",
+      "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only"
+    ],
+    "leadsTo": [
+      "Chemical properties of benzene: addition reactions (hydrogen, halogen); electrophilic substitution reactions: orientation of benzene derivatives (o, m and p), nitration, sulphonation, halogenation, Friedel-Crafts reaction (alkylation and acylation)",
+      "Combustion of benzene (free combustion only) and uses"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Evaluate",
+    "conceptualQuestions": [
+      "Write the EAS mechanism's first step for nitration.",
+      "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "Practice explaining the steps of mitosis with diagrams.",
+      "Practice explaining the stages of meiosis and comparing with mitosis."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Core point for 03 preparation properties and uses of benzene.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "$F = m \\cdot a$ (relevant formula for 03 preparation properties and uses of benzene)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Two laboratory preparations: (1) decarboxylation — C₆H₅COONa + NaOH (soda lime, heat) → C₆H₆ + Na₂CO₃; (2) trimerisation — 3 C₂H₂ through a red-hot copper tube (500 °C) → C₆H₆.",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Uses follow properties: high octane solvent for resins and fats, starting material for styrene (polystyrene), phenol (bakelite), aniline (dyes) and cyclohexane (nylon precursor).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "$F = m \\cdot a$ (relevant formula for 03 preparation properties and uses of benzene)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "In preparation questions always state the condition with the equation — 'soda lime + heat' or 'red-hot Cu tube, 500 °C' carries a mark even if the equation is slightly off.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For uses, connect each use to a property: solvent → non-polar; nylon precursor → hydrogenatable ring; dyes → nitratable ring.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Benzene on nitration gives:",
+          "B",
+          "NO₂⁺ electrophile."
+        ],
+        [
+          "Q2",
+          "Benzene does not decolourise bromine water because it:",
+          "B",
+          "Substitution preferred."
+        ]
+      ]
+    },
+    {
+      "title": "Physical properties of benzene — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Colourless liquid, characteristic odour; bp 80.5 C, mp 5.5 C, density 0.879 g/cm3 (floats on water), immiscible with water, excellent non-polar solvent, burns with sooty flame. mp argument: flat symmetric disks pack effi…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- bp 80.5 °C; mp 5.5 °C; density 0.879 g/cm³; C% = 92.3\n- 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O (sooty flame)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The property table is five instruments reading one structure - every constant cross-checks a structural claim.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Benzene is miscible with water. ✅ It is non-polar and immiscible with water",
+          "it floats as a separate layer, dissolving fats instead."
+        ],
+        [
+          "❌ Benzene burns with a clean blue flame. ✅ Its high C",
+          "H ratio gives a smoky, luminous flame — the classic observation for aromatic rings."
+        ],
+        [
+          "Common error",
+          "❌ Benzene is a safe laboratory solvent. ✅ Benzene is carcinogenic (leukaemia risk); toluene has replaced it in the laboratory."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- bp 80.5 °C; mp 5.5 °C; density 0.879 g/cm³; C% = 92.3\n- 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O (sooty flame)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Anchor the numbers: bp 80.5, mp 5.5, density 0.879 - three figures carry most property questions.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Benzene is immiscible with water because it is:",
+          "B",
+          "Like dissolves like."
+        ],
+        [
+          "Q2",
+          "The boiling point of benzene is about:",
+          "B",
+          "Standard value."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only",
+        "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses",
+        "Aromatic hydrocarbons",
+        "Diagram: Preparation properties and uses of benzene - figure 1",
+        "Diagram: Preparation properties and uses of benzene - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Core point for 03 preparation properties and uses of benzene.",
+        "$F = m \\cdot a$ (relevant formula for 03 preparation properties and uses of benzene)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Physical properties of benzene — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Physical properties of benzene Aromatic Hydrocarbons diagram",
+      "schematic": true,
+      "nodes": [
+        "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only",
+        "Physical properties of benzene",
+        "1. Topic Introduction — Benzene's Physical Profile",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Symmetry Packs, Shape Boils",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Physical properties of benzene — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Physical properties of benzene labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Colourless liquid, characteristic odour; bp 80.5 C, mp 5.5 C, density 0.879 g/cm3 (floats on water), immiscible with water, excellent non-polar solvent, burns with sooty flame. mp argument: flat symmetric disks pack efficiently (vs n-hexane mp -95 C at similar mass) - packing is the proof of planarity. bp argument: disk faces give strong dispersion contact. Immiscibility: no H-bond donors/acceptors for the water network.",
+        "- bp 80.5 °C; mp 5.5 °C; density 0.879 g/cm³; C% = 92.3\n- 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O (sooty flame)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Preparation of benzene from decarboxylation of sodium benzoate, phenol, and ethyne only; physical properties of benzene; chemical properties of benzene; combustion of benzene (free combustion only) and uses",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Electrophilic substitution: nitration, halogenation, sulfonation.",
+          "Two laboratory preparations: (1) decarboxylation — C₆H₅COONa + NaOH (soda lime, heat) → C₆H₆ + Na₂CO₃; (2) trimerisation — 3 C₂H₂ through a red-hot copper tube (500 °C) → C₆H₆.",
+          "Uses follow properties: high octane solvent for resins and fats, starting material for styrene (polystyrene), phenol (bakelite), aniline (dyes) and cyclohexane (nylon precursor).",
+          "Core point for 03 preparation properties and uses of benzene."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Aromatic hydrocarbons",
+          "Diagram: Preparation properties and uses of benzene - figure 1",
+          "Diagram: Preparation properties and uses of benzene - figure 2",
+          "Diagram: Preparation properties and uses of benzene - figure 3",
+          "Key statement for 03 preparation properties and uses of benzene."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "$F = m \\cdot a$ (relevant formula for 03 preparation properties and uses of benzene)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Nitration of benzene: C₆H₆ + conc. HNO₃ —conc. H₂SO₄, 50 °C→ C₆H₅NO₂ + H₂O — the –NO₂ group enters by electrophilic substitution, never addition, because substitution preserves the aromatic ring's stability.",
+          "Toluene → TNT: exhaustive nitration of toluene gives 2,4,6-trinitrotoluene, the high explosive — ring activation by –CH₃ makes the third nitration still feasible."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "In preparation questions always state the condition with the equation — 'soda lime + heat' or 'red-hot Cu tube, 500 °C' carries a mark even if the equation is slightly off.",
+          "For uses, connect each use to a property: solvent → non-polar; nylon precursor → hydrogenatable ring; dyes → nitratable ring.",
+          "Nitration answer frame: HNO₃ + 2H₂SO₄ → NO₂⁺ + H₃O⁺ + 2HSO₄⁻; electrophile NO₂⁺ attacks → nitrobenzene at 50–60 °C.",
+          "Orientation: o/p-directors (–CH₃, –OH, –NH₂, halogens) vs m-directors (–NO₂, –SO₃H, –CHO, –COOH) — draw the σ-complex argument if asked why."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "Write the EAS mechanism's first step for nitration.",
+          "Practice distinguishing prokaryotic from eukaryotic cells."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Benzene on nitration gives:",
-    "saq": "5-mark SAQ: Benzene's physical profile — colourless liquid, bp 80.5 °C, mp 5.5 °C, density 0.879, water-immiscible, non-polar solvent, sooty flame — is one structure read by five instruments: flat symmetric disks pack (high mp), present broad faces (bp), refuse the water network (immiscibility), dissolve the non-polar (solvent list), and burn carbon-rich (flame). The hexane comparison turns the melting point into proof of planarity, and every property question wants the number *with* its structural reason. Use $F = m \\cdot a$ (relevant formula for 03 preparation properties and uses of benzene). Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Electrophilic substitution: nitration, halogenation, sulfonation. Use $F = m \\cdot a$ (relevant formula for 03 preparation properties and uses of benzene). Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Physical properties of benzene\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -456,6 +953,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/aromatic-hydrocarbons/03-preparation-properties-and-uses-of-benzene.json",
       "content/notes/concepts/class-11/chemistry/aromatic-hydrocarbons/06-physical-properties-of-benzene.json"

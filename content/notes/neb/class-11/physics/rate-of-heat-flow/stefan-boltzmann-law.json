@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "rate-of-heat-flow",
@@ -66,6 +66,7 @@
     "### Diagram: Stefan boltzmann law - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Stefan boltzmann law - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Stefan boltzmann law - figure 5</text>\n</svg>\n```"
   ],
   "summary": [
+    "Stefan-Boltzmann law\n\n## 1. Introduction\nPhysical picture of Stefan-Boltzmann law — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Rate of Heat Flow fill pass.\n\n## 2. Concepts and laws\n###…",
     "**Stefan–Boltzmann's law**: a black body radiates $E = \\sigma T^4$ per unit area, with $\\sigma = 5.67 \\times 10^{-8}$ W m⁻²K⁻⁴; real bodies emit $e\\sigma T^4$ with emissivity e. In surroundings at T_s the net loss is $e\\sigma A(T^4 - T_s^4)$ — the difference of fourth powers, with T always absolute. Doubling the absolute temperature multiplies radiated power by **16** (NEB 2024, 3m); a 5 cm black sphere at 1000 K in a 300 K room sheds ≈1.77 kW. The law is the area under the black-body spectrum, and its small-excess limit reduces to Newton's law of cooling — the T⁴ rule that governs stars, planets and climate."
   ],
   "specificConditions": [],
@@ -321,9 +322,484 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Rate of Heat Flow), \"Stefan-Boltzmann law\" is a law & principle topic. It builds on: Radiation: ideal radiator; Black-body radiation. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The fourth power is why small temperature changes have huge radiative consequences.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Radiation: ideal radiator and Black-body radiation before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The fourth power is why small temperature changes have huge radiative consequences."
+      },
+      {
+        "stage": "Key principles",
+        "content": "T → 2T multiplies radiated power by 16 (2⁴ from the fourth power) — a filament at 3,000 K radiates 81× what it would at 1,000 K; the exponent is why white-hot is so much brighter than red-hot. · The fourth power is why small temperature changes have huge radiative consequences."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Stefan-Boltzmann law → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — doubling T: power ×16. · Solve at least 5 problems on stefan-boltzmann law from your textbook. · Try to derive the key formulas from first principles."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Convert °C to K BEFORE using T⁴ — the most common calculation slip. · Practice previous year questions on Stefan-Boltzmann Law · Learn the derivations for Stefan-Boltzmann Law thoroughly"
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Black-body radiation",
+      "Read the core definition: The fourth power is why small temperature changes have huge radiative consequences.",
+      "Study Stefan-Boltzmann law",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "Stefan-Boltzmann law",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Tr…",
+        "Cre…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q4…",
+        "Q5.…"
+      ],
+      "examFocus": [
+        "…",
+        "P…",
+        "Le…",
+        "Rev…"
+      ]
+    },
+    "summary": "Stefan-Boltzmann law\n\n## 1. Introduction\nPhysical picture of Stefan-Boltzmann law — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Rate of Heat Flow fill pass.\n\n## 2. Concepts and laws\n###…"
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Law & principle",
+    "bloomLevel": "Understand",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Rate of Heat Flow",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 53,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "rate-of-heat-flow",
+    "syllabusIndex": 53,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Convection",
+      "Radiation: ideal radiator",
+      "Black-body radiation"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Understand",
+    "conceptualQuestions": [
+      "Q2. Solve problems related to Stefan-Boltzmann Law.",
+      "Q3. Differentiate between various aspects of Stefan-Boltzmann Law.",
+      "Q4. Derive the key formula related to Stefan-Boltzmann Law.",
+      "Q5. What are the applications of Stefan-Boltzmann Law?",
+      "***NEB 2024*** — doubling T: power ×16."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Stefan-Boltzmann law\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Stefan-Boltzmann law — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "T → 2T multiplies radiated power by 16 (2⁴ from the fourth power) — a filament at 3,000 K radiates 81× what it would at 1,000 K; the exponent is why white-hot is so much brighter than red-hot.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The fourth power is why small temperature changes have huge radiative consequences.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ Radiated power depends on temperature in °C. ✅ It depends on absolute temperature raised to the fourth power."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Stefan–Boltzmann: P = eσAT⁴ (σ = 5.67×10⁻⁸) — net exchange P = eσA(T⁴ − T_s⁴); the T⁴ factor makes radiation brutal at high temperature.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Emissivity e: black body e = 1, polished metals e ≈ 0.05 — thermos flasks silver the surfaces to cut e, not just to reflect.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Doubling absolute temperature multiplies radiated power by:",
+          "D",
+          "T⁴ law."
+        ],
+        [
+          "Q2",
+          "A black body is:",
+          "B",
+          "Ideal reference."
+        ],
+        [
+          "Q3",
+          "Which statement about Stefan-Boltzmann Law is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Stefan-Boltzmann Law — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "T → 2T multiplies radiated power by 16 (2⁴ from the fourth power) — a filament at 3,000 K radiates 81× what it would at 1,000 K; the exponent is why white-hot is so much brighter than red-hot.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The fourth power is why small temperature changes have huge radiative consequences.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Absolute temperature only",
+          "Celsius values must be converted before raising to the fourth power."
+        ],
+        [
+          "Common error",
+          "Net exchange uses T⁴ − T_s⁴, not (T − T_s)⁴."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Factor = (ratio of T)⁴ — 2× → 16, 3× → 81.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Doubling absolute temperature multiplies radiated power by:",
+          "D",
+          "T⁴ law."
+        ],
+        [
+          "Q2",
+          "A black body is:",
+          "B",
+          "Ideal reference."
+        ],
+        [
+          "Q3",
+          "Which statement about Stefan-Boltzmann Law is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Stefan-Boltzmann law — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Stefan-Boltzmann law Rate of Heat Flow diagram",
+      "schematic": true,
+      "nodes": [
+        "Black-body radiation",
+        "Stefan-Boltzmann law",
+        "Stefan-Boltzmann law",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stefan-Boltzmann law — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Stefan-Boltzmann law labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "T → 2T multiplies radiated power by 16 (2⁴ from the fourth power) — a filament at 3,000 K radiates 81× what it would at 1,000 K; the exponent is why white-hot is so much brighter than red-hot.",
+        "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stefan-Boltzmann Law — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Stefan-Boltzmann Law Rate of Heat Flow diagram",
+      "schematic": true,
+      "nodes": [
+        "Black-body radiation",
+        "Stefan-Boltzmann Law",
+        "1. Topic Introduction — The T⁴ Rule",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stefan-Boltzmann Law — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Stefan-Boltzmann Law labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "T → 2T multiplies radiated power by 16 (2⁴ from the fourth power) — a filament at 3,000 K radiates 81× what it would at 1,000 K; the exponent is why white-hot is so much brighter than red-hot.",
+        "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Stefan-Boltzmann law",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Stefan-Boltzmann law\n\n## 1. Introduction\nPhysical picture of Stefan-Boltzmann law — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Rate of Heat Flow fill pass.\n\n## 2. Concepts and laws\n###…",
+          "**The fourth power is why small temperature changes have huge radiative consequences.**",
+          "T → 2T multiplies radiated power by 16 (2⁴ from the fourth power) — a filament at 3,000 K radiates 81× what it would at 1,000 K; the exponent is why white-hot is so much brighter than red-hot."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Stefan-Boltzmann law",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "\"The total radiant energy emitted per second per unit area of a black body is proportional to the fourth power of its absolute temperature.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***NEB 2024*** — doubling T: power ×16."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Radiated power depends on temperature in °C. ✅ It depends on absolute temperature raised to the fourth power."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Stefan–Boltzmann: P = eσAT⁴ (σ = 5.67×10⁻⁸) — net exchange P = eσA(T⁴ − T_s⁴); the T⁴ factor makes radiation brutal at high temperature.",
+          "Emissivity e: black body e = 1, polished metals e ≈ 0.05 — thermos flasks silver the surfaces to cut e, not just to reflect.",
+          "Convert °C to K BEFORE using T⁴ — the most common calculation slip.",
+          "Practice previous year questions on Stefan-Boltzmann Law"
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q2. Solve problems related to Stefan-Boltzmann Law.",
+          "Q3. Differentiate between various aspects of Stefan-Boltzmann Law."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Doubling absolute temperature multiplies radiated power by:",
-    "saq": "5-mark SAQ: **Stefan–Boltzmann's law**: a black body radiates $E = \\sigma T^4$ per unit area, with $\\sigma = 5.67 \\times 10^{-8}$ W m⁻²K⁻⁴; real bodies emit $e\\sigma T^4$ with emissivity e. In surroundings at T_s the net loss is $e\\sigma A(T^4 - T_s^4)$ — the difference of fourth powers, with T always absolute. Doubling the absolute temperature multiplies radiated power by **16** (NEB 2024, 3m); a 5 cm black sphere at 1000 K in a 300 K room sheds ≈1.77 kW. The law is the area under the black-body spectrum, and its small-excess limit reduces to Newton's law of cooling — the T⁴ rule that governs stars, planets and climate. Use - E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: Stefan-Boltzmann law\n\n## 1. Introduction\nPhysical picture of Stefan-Boltzmann law — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Rate of Heat Flow fill pass.\n\n## 2. Concepts and laws\n###… Use - E = σT⁴; dQ/dt = eσAT⁴\n- Net: dQ/dt = eσA(T⁴ − T_s⁴)\n- σ = 5.67×10⁻⁸ W m⁻²K⁻⁴. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"Stefan-Boltzmann law\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -338,6 +814,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/rate-of-heat-flow/05-stefan-boltzmann-law.json",
       "content/notes/concepts/class-11/physics/rate-of-heat-flow/04-stefan-boltzmann-law.json"

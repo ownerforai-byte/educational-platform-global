@@ -262,5 +262,384 @@
   "numericals": [
     "Problem: Convert 37 °C to Fahrenheit and Kelvin.",
     "Problem: At what temperature do the Celsius and Fahrenheit readings coincide?"
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Triple Point — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Triple Point Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Measurement of specific latent heat of fusion and vaporization",
+        "Triple Point",
+        "1. Topic Introduction — Where Three Phases Meet",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Triple Point — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Triple Point labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Water triple point: 273.16 K, 611.7 Pa — solid+liquid+gas in equilibrium.",
+        "It anchored the kelvin: T_tp ≡ 273.16 K exactly.",
+        "- T_tp(water) = 273.16 K; P_tp = 611.7 Pa\n- Kelvin (pre-2019): 1 K = T_tp/273.16"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 60,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Change of phases: latent heat",
+      "Specific latent heat of fusion and vaporization",
+      "Measurement of specific latent heat of fusion and vaporization"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 62,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 60,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Triple Point\" is a quantitative concept topic. It builds on: Specific latent heat of fusion and vaporization; Measurement of specific latent heat of fusion and vaporization. It completes the unit's conceptual chain. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "One point, three phases, one kelvin: the triple point is thermometry's reproducible foundation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Specific latent heat of fusion and vaporization and Measurement of specific latent heat of fusion and vaporization before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One point, three phases, one kelvin: the triple point is thermometry's reproducible foundation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Water triple point: 273.16 K, 611.7 Pa — solid+liquid+gas in equilibrium. · It anchored the kelvin: T_tp ≡ 273.16 K exactly. · One point, three phases, one kelvin: the triple point is thermometry's reproducible foundation."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- T_tp(water) = 273.16 K; P_tp = 611.7 Pa\n- Kelvin (pre-2019): 1 K = T_tp/273.16"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Where Three Phases Meet → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Dry ice — 1 atm < P_tp(CO₂) = 5.18×10⁵ Pa → sublimation at −78.5 °C. · Why does snow disappear (sublime) even below 0 °C on a dry sunny day?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Quote both values; the significance (kelvin definition) carries the marks. · \"273.16 K, 611.7 Pa, three phases — and 'defines the kelvin'.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Measurement of specific latent heat of fusion and vaporization",
+      "Read the core definition: One point, three phases, one kelvin: the triple point is thermometry's reproducible foundation.",
+      "Study 1. Topic Introduction — Where Three Phases Meet",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Where Three Phases Meet",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **triple point** of a substance is the unique temperature and pressure where solid, liquid and gas coexist in equilibrium — for water **273.16 K at 611.7 Pa**. On the P–T phase diagram the fusion, vaporization and sublimation curves meet there; below the triple pressure the liquid phase cannot exist, which is why dry ice sublimes (CO₂'s P_tp = 5.18×10⁵ Pa exceeds 1 atm) and why freeze-drying works. The water triple point anchored the kelvin ($T_{tp} \\equiv 273.16$ K exactly, pre-2019 SI) and remains the most reproducible calibration point for thermometers — a cell of pure water at its triple point reads the same temperature in every laboratory on Earth."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short (2m): Why can liquid CO₂ not exist at 1 atm?** — 1 atm lies below CO₂'s triple-point pressure (5.18×10⁵ Pa); the liquid phase is thermodynamically unstable there, so solid sublimes directly to gas.",
+      "***Dry ice*** — 1 atm < P_tp(CO₂) = 5.18×10⁵ Pa → sublimation at −78.5 °C.",
+      "Explain: Water triple point: 273.16 K, 611.7 Pa — solid+liquid+gas in equilibrium.",
+      "Explain: It anchored the kelvin: T_tp ≡ 273.16 K exactly."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Triple Point\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Triple Point — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Water triple point: 273.16 K, 611.7 Pa — solid+liquid+gas in equilibrium.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "It anchored the kelvin: T_tp ≡ 273.16 K exactly.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- T_tp(water) = 273.16 K; P_tp = 611.7 Pa\n- Kelvin (pre-2019): 1 K = T_tp/273.16",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One point, three phases, one kelvin: the triple point is thermometry's reproducible foundation.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Triple point ≠ ice point",
+          "273.16 K at 611.7 Pa vs 273.15 K at 1 atm — close in temperature, worlds apart in pressure."
+        ],
+        [
+          "Below the triple pressure, liquid cannot exist",
+          "solid sublimes straight to vapour."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- T_tp(water) = 273.16 K; P_tp = 611.7 Pa\n- Kelvin (pre-2019): 1 K = T_tp/273.16",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"273.16 K, 611.7 Pa, three phases — and 'defines the kelvin'.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At the triple point",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "Water's triple point is",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "The ice point is",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "A triple point is",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Triple Point — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Triple Point Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Measurement of specific latent heat of fusion and vaporization",
+        "Triple Point",
+        "1. Topic Introduction — Where Three Phases Meet",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Triple Point — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Triple Point labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Water triple point: 273.16 K, 611.7 Pa — solid+liquid+gas in equilibrium.",
+        "It anchored the kelvin: T_tp ≡ 273.16 K exactly.",
+        "- T_tp(water) = 273.16 K; P_tp = 611.7 Pa\n- Kelvin (pre-2019): 1 K = T_tp/273.16"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Triple Point",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **triple point** of a substance is the unique temperature and pressure where solid, liquid and gas coexist in equilibrium — for water **273.16 K at 611.7 Pa**. On the P–T phase diagram the fusion, vaporization and sublimation curves meet there; below the triple pressure the liquid phase cannot exist, which is why dry ice sublimes (CO₂'s P_tp = 5.18×10⁵ Pa exceeds 1 atm) and why freeze-drying works. The water triple point anchored the kelvin ($T_{tp} \\equiv 273.16$ K exactly, pre-2019 SI) and remains the most reproducible calibration point for thermometers — a cell of pure water at its triple point reads the same temperature in every laboratory on Earth.",
+          "**One point, three phases, one kelvin:** the triple point is thermometry's reproducible foundation.",
+          "Water triple point: 273.16 K, 611.7 Pa — solid+liquid+gas in equilibrium.",
+          "It anchored the kelvin: T_tp ≡ 273.16 K exactly."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Where Three Phases Meet",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The triple point of water is the temperature and pressure at which ice, liquid water and water vapour coexist in equilibrium.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- T_tp(water) = 273.16 K; P_tp = 611.7 Pa\n- Kelvin (pre-2019): 1 K = T_tp/273.16"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Dry ice*** — 1 atm < P_tp(CO₂) = 5.18×10⁵ Pa → sublimation at −78.5 °C."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Triple point ≠ ice point:** 273.16 K at 611.7 Pa vs 273.15 K at 1 atm — close in temperature, worlds apart in pressure.",
+          "**Below the triple pressure, liquid cannot exist** — solid sublimes straight to vapour."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"273.16 K, 611.7 Pa, three phases — and 'defines the kelvin'.\"",
+          "Quote both values; the significance (kelvin definition) carries the marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Short (2m): Why can liquid CO₂ not exist at 1 atm?** — 1 atm lies below CO₂'s triple-point pressure (5.18×10⁵ Pa); the liquid phase is thermodynamically unstable there, so solid sublimes directly to gas."
+        ]
+      }
+    ]
+  }
 }

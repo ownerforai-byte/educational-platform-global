@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "quantity-of-heat",
@@ -206,6 +206,348 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Change of Phases and Latent Heat\" is a quantitative concept topic. It builds on: Newton's law of cooling; Measurement of specific heat capacity of solids and liquids. It prepares the learner for: Specific latent heat of fusion and vaporization; Measurement of specific latent heat of fusion and vaporization. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Steam burns twice: condensation releases L_v before the hot water even touches you.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Newton's law of cooling and Measurement of specific heat capacity of solids and liquids before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Steam burns twice: condensation releases L_v before the hot water even touches you."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Q = mL; L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg. · Temperature constant during phase change — energy goes to potential energy. · Steam burns twice: condensation releases L_v before the hot water even touches you."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Q = mL\n- L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Heat That Changes State, Not Temperature → 2. Fundamental Concepts (NEB 2017, 2023) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "20 g steam — releases 4.52×10⁴ J on condensing alone. · Why does adding ice cool a drink more effectively than adding cold water?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Both the 2017 and 2023 questions are definition/difference types — no heavy calculation. · \"L_v ≈ 7 × L_f for water — remember which is bigger.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Measurement of specific heat capacity of solids and liquids",
+      "Read the core definition: Steam burns twice: condensation releases L_v before the hot water even touches you.",
+      "Study 1. Topic Introduction — Heat That Changes State, Not Temperature",
+      "Study 2. Fundamental Concepts (NEB 2017, 2023)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Heat That Changes State, Not Temperature",
+        "2. Fundamental Concepts (NEB 2017, 2023)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…",
+        "St…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "During a **change of phase** — melting, freezing, boiling, condensing — the temperature holds constant while heat flows: every joule raises the **potential energy** of molecules (loosening or breaking bonds), not their kinetic energy, which is what temperature measures (NEB 2017). That hidden heat is **latent heat**, quantified per kilogram as $Q = mL$. For water, the **latent heat of fusion** is 3.34×10⁵ J/kg (solid ↔ liquid) and the **latent heat of vaporization** is 2.26×10⁶ J/kg (liquid ↔ gas) — nearly seven times larger, because vaporization must fully separate molecules (NEB 2023). The reverse changes release the same heat: steam scalds, sweat cools, ice packs freeze injuries."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 39,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 39,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of cooling",
+      "Measurement of specific heat capacity of solids and liquids"
+    ],
+    "leadsTo": [
+      "Specific latent heat of fusion and vaporization",
+      "Measurement of specific latent heat of fusion and vaporization",
+      "Triple point"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): Find the heat needed to convert 200 g of ice at 0 °C to water at 0 °C.** — Q = mL_f = 0.2 × 3.34×10⁵ = 6.68×10⁴ J.",
+      "***20 g steam*** — releases 4.52×10⁴ J on condensing alone.",
+      "Explain: Q = mL; L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg.",
+      "Explain: Temperature constant during phase change — energy goes to potential energy."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Change of Phases and Latent Heat\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Change of Phases and Latent Heat — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Q = mL; L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Temperature constant during phase change — energy goes to potential energy.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Q = mL\n- L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Steam burns twice: condensation releases L_v before the hot water even touches you.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Latent ≠ lost",
+          "the energy is stored in molecular configuration and returned on freezing/condensing."
+        ],
+        [
+          "Temperature measures average KE",
+          "phase changes spend heat on PE, so the thermometer holds still."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Q = mL\n- L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"L_v ≈ 7 × L_f for water — remember which is bigger.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "During melting at 0 °C, water's temperature:",
+          "B",
+          "Latent heat absorbed."
+        ],
+        [
+          "Q2",
+          "Calorimetry assumes:",
+          "B",
+          "Isolated system."
+        ],
+        [
+          "Q3",
+          "Which statement about Change of Phases and Latent Heat is FALSE?",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Change of Phases and Latent Heat — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Change of Phases and Latent Heat Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Measurement of specific heat capacity of solids and liquids",
+        "Change of Phases and Latent Heat",
+        "1. Topic Introduction — Heat That Changes State, Not Temperature",
+        "2. Fundamental Concepts (NEB 2017, 2023)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Change of Phases and Latent Heat — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Change of Phases and Latent Heat labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Q = mL; L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg.",
+        "Temperature constant during phase change — energy goes to potential energy.",
+        "- Q = mL\n- L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Change of Phases and Latent Heat",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "During a **change of phase** — melting, freezing, boiling, condensing — the temperature holds constant while heat flows: every joule raises the **potential energy** of molecules (loosening or breaking bonds), not their kinetic energy, which is what temperature measures (NEB 2017). That hidden heat is **latent heat**, quantified per kilogram as $Q = mL$. For water, the **latent heat of fusion** is 3.34×10⁵ J/kg (solid ↔ liquid) and the **latent heat of vaporization** is 2.26×10⁶ J/kg (liquid ↔ gas) — nearly seven times larger, because vaporization must fully separate molecules (NEB 2023). The reverse changes release the same heat: steam scalds, sweat cools, ice packs freeze injuries.",
+          "**Steam burns twice:** condensation releases L_v *before* the hot water even touches you.",
+          "Q = mL; L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg.",
+          "Temperature constant during phase change — energy goes to potential energy."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Heat That Changes State, Not Temperature",
+          "2. Fundamental Concepts (NEB 2017, 2023)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Latent heat is the heat absorbed or released during a change of phase without change of temperature.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Q = mL\n- L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***20 g steam*** — releases 4.52×10⁴ J on condensing alone."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Latent ≠ lost:** the energy is stored in molecular configuration and returned on freezing/condensing.",
+          "**Temperature measures average KE** — phase changes spend heat on PE, so the thermometer holds still."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"L_v ≈ 7 × L_f for water — remember which is bigger.\"",
+          "Both the 2017 and 2023 questions are definition/difference types — no heavy calculation."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): Find the heat needed to convert 200 g of ice at 0 °C to water at 0 °C.** — Q = mL_f = 0.2 × 3.34×10⁵ = 6.68×10⁴ J."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: During melting at 0 °C, water's temperature:",
     "saq": "5-mark SAQ: During a **change of phase** — melting, freezing, boiling, condensing — the temperature holds constant while heat flows: every joule raises the **potential energy** of molecules (loosening or breaking bonds), not their kinetic energy, which is what temperature measures (NEB 2017). That hidden heat is **latent heat**, quantified per kilogram as $Q = mL$. For water, the **latent heat of fusion** is 3.34×10⁵ J/kg (solid ↔ liquid) and the **latent heat of vaporization** is 2.26×10⁶ J/kg (liquid ↔ gas) — nearly seven times larger, because vaporization must fully separate molecules (NEB 2023). The reverse changes release the same heat: steam scalds, sweat cools, ice packs freeze injuries. Use - Q = mL\n- L_f(water) = 3.34×10⁵ J/kg; L_v(water) = 2.26×10⁶ J/kg. Write five distinct 1-mark elements.",
@@ -223,6 +565,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/quantity-of-heat/03-change-of-phases-latent-heat.json"
     ]

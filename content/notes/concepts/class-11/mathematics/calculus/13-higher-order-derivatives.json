@@ -121,61 +121,60 @@
     "**6. [Idea: logarithmic differentiation for a variable exponent]** Differentiate $y = x^x$ and hence find the stationary point of $y=\\dfrac{x^x}{e^x}$ for $x>0$.\n\n**Solution:** Differentiate $y=x^x$ by taking logs:$^{\\bullet}$ $\\ln y = x\\ln x$, so $\\dfrac{1}{y}\\dfrac{dy}{dx} = \\ln x + 1$.$^{\\bullet}$ Hence $\\dfrac{dy}{dx} = x^x(\\ln x + 1)$.\n\n**Now** $g(x)=\\dfrac{x^x}{e^x} = x^x e^{-x}$, so $\\dfrac{d}{dx}\\ln g = (\\ln x + 1) - 1 = \\ln x$.\n\nSo $g'(x) = g(x)\\ln x$, which vanishes when $\\ln x = 0$, i.e. $x=1$.\n\n**Answer:** $\\frac{dy}{dx}=x^x(\\ln x+1)$; the stationary point of $g$ is $x=1$. **Verification:** $g(1)=1\\cdot e^{-1}=e^{-1}$, and $g' = g\\ln x$ changes from negative ($x<1$) to positive ($x>1$), confirming a minimum."
   ],
   "mindmap": {
-    "centralConcept": "Successive derivatives",
+    "centralConcept": "Higher order derivatives",
+    "classification": "Syllabus topic",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Notation",
-            "points": [
-              "Second derivative written f''(x) or d2y/dx2",
-              "nth derivative written f^(n)(x) or dny/dxn",
-              "Each differentiation is applied to the previous result"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Higher-order derivatives are repeated passes of the same operator: the second derivative reads concavity and acceleration, the notation is ordinal, and the parametric second derivative keeps its two-step recipe. Patterns rule the n-th derivative game — falling factorials for powers, phase-shifted sinusoids, the exponential's eternal self, alternating factorials over shifted powers — and Leibniz's binomial formula is the product rule grown up. The sinusoid's eigen-equation y″ = −m²y is the bridge where this calculus fact becomes every oscillation in physics.",
+          "The second derivative's personalities: concavity, acceleration, curvature sign - the slope's own behaviour as an object.",
+          "f'' = derivative of the derivative; d2y/dx2 is ordinal notation, not arithmetic. Parametric second derivative: two-step recipe. Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k) - the product rule's binomial generalisation. Patterns: (sin mx)^(n) = m^n sin(mx + n pi/2); (e^{mx})^(n) = m^n e^{mx}; (1/(x-a))^(n) = (-1)^n n!/(x-a)^(n+1). Sinusoids satisfy y'' = -m^2 y (the eigen-equation); polynomials die under repeated differentiation."
         ]
       },
       {
-        "topic": "Level 2 — Core: meaning",
-        "subtopics": [
-          {
-            "name": "Physical interpretation",
-            "points": [
-              "First derivative of displacement is velocity",
-              "Second derivative is acceleration",
-              "Third derivative is jerk"
-            ]
-          },
-          {
-            "name": "Geometric interpretation",
-            "points": [
-              "Second derivative gives concavity",
-              "Positive means concave up, negative means concave down",
-              "Zero with a sign change marks a point of inflection"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Higher-Order Derivatives",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — The Second Derivative's Personalities",
+          "4. Deep Conceptual — Repeated Differentiation as an Operator Game",
+          "D behaves like a number in operator algebra; Leibniz's formula is the binomial theorem for differentiation."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Standard nth derivatives",
-            "points": [
-              "d^n/dx^n (x^m) = m!/(m-n)! x^(m-n)",
-              "d^n/dx^n (e^ax) = a^n e^ax",
-              "d^n/dx^n (sin x) = sin(x + n pi/2)"
-            ]
-          },
-          {
-            "name": "Leibniz theorem",
-            "points": [
-              "Gives the nth derivative of a product as a binomial expansion of derivatives",
-              "Useful when one factor is a polynomial that eventually differentiates to zero",
-              "Reduces long repeated differentiation to one formula"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "(fg)⁽ⁿ⁾ = Σₖ C(n,k)·f⁽ⁿ⁻ᵏ⁾·g⁽ᵏ⁾",
+          "(sin mx)⁽ⁿ⁾ = mⁿ·sin(mx + nπ/2); (e^{mx})⁽ⁿ⁾ = mⁿ·e^{mx}"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The eigen-equation*** - y = 5 sin(3x): y'' = -45 sin(3x) = -9y - differentiating twice returns the function scaled by -m^2."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Believing $f''=0$ implies an inflection — $x^4$ at 0 disproves it; a sign CHANGE is required.",
+          "Omitting the inner derivative when differentiating a composite twice.",
+          "Reading $f''$ as 'the rate of speed' rather than the rate of change of slope."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Differentiate three times, spot the cycle, generalise to the n-th derivative.",
+          "For d2y/dx2 questions, show the intermediate y' explicitly - the ordinal notation hides two passes."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (5m): Find y″ for y = x⁴ − 3x² + 2x and state the factorial pattern for (xⁿ)⁽ⁿ⁾.** — **First pass:** y′ = 4x³ − 6x + 2. **Second pass:** y″ = 12x² − 6. **Pattern:** (xⁿ)′ = n xⁿ⁻¹, (xⁿ)″ = n(n−1)xⁿ⁻², …, (xⁿ)⁽ⁿ⁾ = **n!** — the falling factorial product exhausts the power exactly at pass n, then further passes give 0. **Check:** (x⁴)⁽⁴⁾ = 4·3·2·1 = 24 ✓. **Deep point:** repeated differentiation of a polynomial is a countdown — each pass multiplies by the current exponent and decrements it; the factorial is the countdown's completed product, which is why n! appears throughout combinatorics via this same differentiation game (the exponential generating function).",
+          "**NEB-style (6m): Verify that y = 4 sin(2x) satisfies y″ = −4y, and generalise to y = A sin(mx + φ).** — **First pass:** y′ = 8 cos 2x. **Second pass:** y″ = −16 sin 2x. **Compare:** −4y = −16 sin 2x ✓ — the eigen-equation holds with m² = 4. **General case:** y′ = Am cos(mx + φ); y″ = −Am² cos(mx + φ)·... carefully: d/dx[Am cos(mx+φ)] = Am·(−m sin(mx+φ)) = −Am² sin(mx+φ) = **−m²y** ∎. **Interpretation:** each sinusoid is an eigenfunction of D² with eigenvalue −m²; m is read off the eigenvalue — frequency is measurable from the second derivative alone. **Deep point:** y″ = −m²y is the differential equation of oscillation — every spring, pendulum (small-angle) and AC circuit satisfies it, and the sinusoid is its complete solution; the calculus fact and the physics fact are the same statement."
         ]
       }
     ]
@@ -350,6 +349,331 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Higher order derivatives — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Higher order derivatives  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Higher order derivatives",
+        "1. Topic Introduction — The Companion Doorway to Higher-Order Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Second Derivative's Personalities",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Higher order derivatives — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Higher order derivatives labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f'' = derivative of the derivative; d2y/dx2 is ordinal notation, not arithmetic. Parametric second derivative: two-step recipe. Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k) - the product rule's binomial generalisation. Patterns: (sin mx)^(n) = m^n sin(mx + n pi/2); (e^{mx})^(n) = m^n e^{mx}; (1/(x-a))^(n) = (-1)^n n!/(x-a)^(n+1). Sinusoids satisfy y'' = -m^2 y (the eigen-equation); polynomials die under repeated differentiation.",
+        "(fg)⁽ⁿ⁾ = Σₖ C(n,k)·f⁽ⁿ⁻ᵏ⁾·g⁽ᵏ⁾",
+        "(sin mx)⁽ⁿ⁾ = mⁿ·sin(mx + nπ/2); (e^{mx})⁽ⁿ⁾ = mⁿ·e^{mx}"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Higher order derivatives\" is a derivation & proof topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "The second derivative's personalities: concavity, acceleration, curvature sign - the slope's own behaviour as an object.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The second derivative's personalities: concavity, acceleration, curvature sign - the slope's own behaviour as an object."
+      },
+      {
+        "stage": "Key principles",
+        "content": "f'' = derivative of the derivative; d2y/dx2 is ordinal notation, not arithmetic. Parametric second derivative: two-step recipe. Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k) - the product rule's binomial generalisation. Patterns: (sin mx)^(n) = m^n sin(mx + n pi/2); (e^{mx})^(n) = m^n e^{mx}; (1/(x-a))^(n) = (-1)^n n!/(x-a)^(n+1). Sinusoids satisfy y'' = -m^2 y (the eigen-equation); polynomials die under repeated differentiation. · The second derivative's personalities: concavity, acceleration, curvature sign - the slope's own behaviour as an object."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "(fg)⁽ⁿ⁾ = Σₖ C(n,k)·f⁽ⁿ⁻ᵏ⁾·g⁽ᵏ⁾ · (sin mx)⁽ⁿ⁾ = mⁿ·sin(mx + nπ/2); (e^{mx})⁽ⁿ⁾ = mⁿ·e^{mx}"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Higher-Order Derivatives → 2. Theorem Mirror → 3. Deep Conceptual — The Second Derivative's Personalities → 4. Deep Conceptual — Repeated Differentiation as an Operator Game"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The eigen-equation - y = 5 sin(3x): y'' = -45 sin(3x) = -9y - differentiating twice returns the function scaled by -m^2. · Find y″ for y = x⁴ − 3x² + 2x. · Verify that y = 4 sin(2x) satisfies y″ = −4y."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For d2y/dx2 questions, show the intermediate y' explicitly - the ordinal notation hides two passes. · Differentiate three times, spot the cycle, generalise to the n-th derivative."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: The second derivative's personalities: concavity, acceleration, curvature sign - the slope's own behaviour as an object.",
+      "Study 1. Topic Introduction — The Companion Doorway to Higher-Order Derivatives",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — The Second Derivative's Personalities",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Higher-Order Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Second Derivative's Personalities",
+        "4. Deep Conceptual — Repeated Differentiation as an Operator Game"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "(…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "F…",
+        "Ve…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "O…",
+        "Re…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Higher-order derivatives are repeated passes of the same operator: the second derivative reads concavity and acceleration, the notation is ordinal, and the parametric second derivative keeps its two-step recipe. Patterns rule the n-th derivative game — falling factorials for powers, phase-shifted sinusoids, the exponential's eternal self, alternating factorials over shifted powers — and Leibniz's binomial formula is the product rule grown up. The sinusoid's eigen-equation y″ = −m²y is the bridge where this calculus fact becomes every oscillation in physics."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (5m): Find y″ for y = x⁴ − 3x² + 2x and state the factorial pattern for (xⁿ)⁽ⁿ⁾.** — **First pass:** y′ = 4x³ − 6x + 2. **Second pass:** y″ = 12x² − 6. **Pattern:** (xⁿ)′ = n xⁿ⁻¹, (xⁿ)″ = n(n−1)xⁿ⁻², …, (xⁿ)⁽ⁿ⁾ = **n!** — the falling factorial product exhausts the power exactly at pass n, then further passes give 0. **Check:** (x⁴)⁽⁴⁾ = 4·3·2·1 = 24 ✓. **Deep point:** repeated differentiation of a polynomial is a countdown — each pass multiplies by the current exponent and decrements it; the factorial is the countdown's completed product, which is why n! appears throughout combinatorics via this same differentiation game (the exponential generating function).",
+      "**NEB-style (6m): Verify that y = 4 sin(2x) satisfies y″ = −4y, and generalise to y = A sin(mx + φ).** — **First pass:** y′ = 8 cos 2x. **Second pass:** y″ = −16 sin 2x. **Compare:** −4y = −16 sin 2x ✓ — the eigen-equation holds with m² = 4. **General case:** y′ = Am cos(mx + φ); y″ = −Am² cos(mx + φ)·... carefully: d/dx[Am cos(mx+φ)] = Am·(−m sin(mx+φ)) = −Am² sin(mx+φ) = **−m²y** ∎. **Interpretation:** each sinusoid is an eigenfunction of D² with eigenvalue −m²; m is read off the eigenvalue — frequency is measurable from the second derivative alone. **Deep point:** y″ = −m²y is the differential equation of oscillation — every spring, pendulum (small-angle) and AC circuit satisfies it, and the sinusoid is its complete solution; the calculus fact and the physics fact are the same statement.",
+      "**NEB-style (6m): Find the n-th derivative of f(x) = 1/(x + 1) and evaluate f⁽ⁿ⁾(0).** — **Pattern hunt:** f′ = −(x+1)⁻²; f″ = 2(x+1)⁻³; f‴ = −6(x+1)⁻⁴; f⁽⁴⁾ = 24(x+1)⁻⁵. **Pattern:** f⁽ⁿ⁾ = **(−1)ⁿ·n!/(x + 1)ⁿ⁺¹** — sign alternates, factorial grows, power increments by one each pass. **At 0:** f⁽ⁿ⁾(0) = (−1)ⁿ·n! — the Taylor coefficients of 1/(1+x) up to sign, i.e. the geometric series 1 − x + x² − ⋯ read backwards. **Deep point:** the pattern's three ingredients (alternating sign, factorial, shifting power) are visible by the third pass — drill the pattern, then state it with n as a parameter; the connection to the geometric series shows differentiation and series expansion are two views of one object.",
+      "**NEB-style (6m): Use Leibniz's theorem to find the second derivative of y = x²·eˣ, and state the general n-th derivative.** — **Leibniz (n = 2):** (fg)″ = f″g + 2f′g′ + fg″ with f = x², g = eˣ: f′ = 2x, f″ = 2; g′ = g″ = eˣ ⟹ y″ = 2eˣ + 4x·eˣ + x²·eˣ = **eˣ(x² + 4x + 2)**. **General n:** all derivatives of eˣ are eˣ, and f⁽ᵏ⁾ of x² vanishes for k ≥ 3 ⟹ (x²eˣ)⁽ⁿ⁾ = eˣ[C(n,0)x² + C(n,1)·2x + C(n,2)·2] = **eˣ[x² + 2nx + n(n−1)]**. **Check n = 2:** eˣ[x² + 4x + 2] ✓. **Deep point:** Leibniz's binomial structure shines when one factor's derivatives die (polynomial) — the sum truncates, and the answer is a closed polynomial times the surviving factor; this is the standard engine for n-th derivatives of products.",
+      "***The eigen-equation*** - y = 5 sin(3x): y'' = -45 sin(3x) = -9y - differentiating twice returns the function scaled by -m^2."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Higher order derivatives\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Higher order derivatives — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "f'' = derivative of the derivative; d2y/dx2 is ordinal notation, not arithmetic. Parametric second derivative: two-step recipe. Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k) - the product rule's binomial generalisation. P…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "(fg)⁽ⁿ⁾ = Σₖ C(n,k)·f⁽ⁿ⁻ᵏ⁾·g⁽ᵏ⁾",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "(sin mx)⁽ⁿ⁾ = mⁿ·sin(mx + nπ/2); (e^{mx})⁽ⁿ⁾ = mⁿ·e^{mx}",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The second derivative's personalities: concavity, acceleration, curvature sign - the slope's own behaviour as an object.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Believing $f''=0$ implies an inflection",
+          "$x^4$ at 0 disproves it; a sign CHANGE is required."
+        ],
+        [
+          "Common error",
+          "Omitting the inner derivative when differentiating a composite twice."
+        ],
+        [
+          "Common error",
+          "Reading $f''$ as 'the rate of speed' rather than the rate of change of slope."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "(fg)⁽ⁿ⁾ = Σₖ C(n,k)·f⁽ⁿ⁻ᵏ⁾·g⁽ᵏ⁾",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "(sin mx)⁽ⁿ⁾ = mⁿ·sin(mx + nπ/2); (e^{mx})⁽ⁿ⁾ = mⁿ·e^{mx}",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Differentiate three times, spot the cycle, generalise to the n-th derivative.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "For $f(x)=x^4$, at $x=0$:",
+          "B",
+          "$f''=12x^2\\ge0$ on both sides, so no sign change and no inflection, even though $f''(0)=0$."
+        ],
+        [
+          "Q2",
+          "The second derivative of a degree-5 polynomial has degree:",
+          "B",
+          "Each differentiation lowers the degree by one, so two differentiations leave degree 3."
+        ],
+        [
+          "Q3",
+          "$f''>0$ on an interval means $f$ is:",
+          "C",
+          "A positive second derivative means the slope is increasing — concavity upwards — and says nothing about whether $f$ itself rises."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Higher order derivatives — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Higher order derivatives  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Higher order derivatives",
+        "1. Topic Introduction — The Companion Doorway to Higher-Order Derivatives",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — The Second Derivative's Personalities",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Higher order derivatives — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Higher order derivatives labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "f'' = derivative of the derivative; d2y/dx2 is ordinal notation, not arithmetic. Parametric second derivative: two-step recipe. Leibniz: (fg)^(n) = sum C(n,k) f^(n-k) g^(k) - the product rule's binomial generalisation. Patterns: (sin mx)^(n) = m^n sin(mx + n pi/2); (e^{mx})^(n) = m^n e^{mx}; (1/(x-a))^(n) = (-1)^n n!/(x-a)^(n+1). Sinusoids satisfy y'' = -m^2 y (the eigen-equation); polynomials die under repeated differentiation.",
+        "(fg)⁽ⁿ⁾ = Σₖ C(n,k)·f⁽ⁿ⁻ᵏ⁾·g⁽ᵏ⁾",
+        "(sin mx)⁽ⁿ⁾ = mⁿ·sin(mx + nπ/2); (e^{mx})⁽ⁿ⁾ = mⁿ·e^{mx}"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

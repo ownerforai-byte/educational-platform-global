@@ -607,45 +607,74 @@
     }
   ],
   "mindmap": {
-    "centralConcept": "Variation of g with altitude and depth",
+    "centralConcept": "Variation in g due to Altitude and Depth",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Base relation",
-            "points": [
-              "g = GM/R^2 at the surface",
-              "Any change in effective distance or enclosed mass changes g",
-              "Altitude changes distance; depth changes enclosed mass"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "g varies with altitude ($g' = g\\left(\\frac{R}{R+h}\\right)^2$), depth ($g' = g\\left(1 - \\frac{d}{R}\\right)$), and latitude. Above the surface g falls as the inverse square of distance; below the surface the shell theorem makes it fall linearly to zero at the centre. The $g$–$r$ graph is a straight rise then a $1/r^2$ fall. g varies with altitude (g' = g(R/(R+h))²), depth (g' = g(1 − d/R)), and latitude. Above the surface g falls as the inverse square of distance; below the surface the shell theorem makes it fall linearly to zero at the centre. The g–r graph is a straight rise then a 1/r² fall.",
+          "g is maximum at Earth's surface — altitude reduces it by the inverse-square factor, depth reduces it LINEARLY because only the mass below you still attracts. Example: g' = g at h = 0 AND at d = 0, and both formulas agree there — the surface is the peak of the g-profile.",
+          "Altitude formula — g' = g(R/(R+h))²: at the ISS (h ≈ 400 km ≈ R/16), g' ≈ 0.89 g — astronauts float not because g vanished but because they are in free fall. Example: at h = R, g' = g/4 = 2.45 m/s².",
+          "Depth formula — g' = g(1 − d/R): linear fall, reaching zero at the centre. Example: a mine 3,200 km deep (d = R/2) has g' = g/2 = 4.9 m/s²; at d = R (the centre), g' = 0 — you would be weightless, pulled equally in all directions.",
+          "g is maximum at the surface: it falls as (R/(R+h))² upward and linearly as (1 − d/R) downward — two different curves meeting at the same peak."
         ]
       },
       {
-        "topic": "Level 2 — Core",
-        "subtopics": [
-          {
-            "name": "Formulas",
-            "points": [
-              "g_h = g(1 - 2h/R) for small h",
-              "g_d = g(1 - d/R)",
-              "Equating them gives the classic result that the decrease at depth d equals the decrease at altitude 2d"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "Gravitation",
+          "Diagrams",
+          "Diagram: Variation g altitude depth - figure 2",
+          "Diagram: Variation g altitude depth - figure 3",
+          "At altitude h, $g' = g\\left(\\frac{R}{R+h}\\right)^2$.",
+          "At depth d, $g' = g\\left(1 - \\frac{d}{R}\\right)$."
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Exam application",
-            "points": [
-              "A common question asks at what depth g falls to half its surface value — answer d = R/2",
-              "Another asks where g is the same at altitude and depth — answer h = d/2",
-              "Always state whether the Earth is assumed uniform"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "g at altitude h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$",
+          "Small-h approximation: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$",
+          "g at depth d: $g' = g\\left(1 - \\frac{d}{R}\\right)$",
+          "g at latitude λ due to rotation: $g' = g - \\omega^2 R \\cos^2 \\lambda$",
+          "g inside a uniform sphere: $g' = \\frac{gr}{R}$ ($r \\le R$)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "$h = R$: $g' = g/4 = 2.45 \\text{ m/s}^2$.",
+          "$h = 200$ km: $g' \\approx g(1 - 2\\times 200/6400) = 9.8 \\times 0.9375 = 9.2 \\text{ m/s}^2$ (ISS altitude $\\approx 400$ km → $\\approx 8.7 \\text{ m/s}^2$).",
+          "$d = R/2$: $g' = g/2 = 4.9 \\text{ m/s}^2$.",
+          "At depth d = R (Earth's centre): g' = g(1 − R/R) = 0 — the shell theorem says all the mass pulls outward equally in every direction, cancelling exactly."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'g increases with altitude.' ✅ Above the surface g DEcreases as $\\frac{1}{(R+h)^2}$; below the surface it also decreases (linearly). g is max at the surface.",
+          "❌ 'From height h, g falls by $h/R$.' ✅ The small-h approximation is $2h/R$ (from the square), not $h/R$. At $h = 100$ km, that is ≈ 3%.",
+          "❌ 'Deep inside Earth, g keeps growing.' ✅ It decreases linearly: $g' = g\\left(1 - \\frac{d}{R}\\right)$, zero at the centre. The shell above you pulls equally in all directions (zero net).",
+          "❌ 'g is the same at poles and equator.' ✅ Rotation and the oblate shape make g slightly larger at the poles (~0.5% difference)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "$h = R \\rightarrow g/4$; $d = R/2 \\rightarrow g/2$ — memorise these anchor values.",
+          "Percentage change at small $h \\approx (2h/R)\\times 100\\%$.",
+          "For depth use linear term only — no square.",
+          "Deriving $g' = g\\left(1 - \\frac{2h}{R}\\right)$ from the binomial expansion is frequently asked.",
+          "Sketch-the-graph questions (inside + outside) appear in exams."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Find the value of g at a height of 3200 km above Earth's surface ($g = 9.8$, $R = 6400$ km).",
+          "Find g at a depth of 3200 km below Earth's surface."
         ]
       }
     ]
@@ -745,6 +774,388 @@
       "caption": "Tidal forces — Earth and Moon",
       "imageUrl": null,
       "searchQuery": "tidal forces moon earth bulge diagram"
+    },
+    {
+      "title": "Variation in g due to Altitude and Depth — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Variation in g due to Altitude and Depth Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitational potential; gravitational potential energy",
+        "Variation in g due to Altitude and Depth",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Variation g altitude depth - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Variation in g due to Altitude and Depth — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Variation in g due to Altitude and Depth labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "g is maximum at the surface: it falls as (R/(R+h))² upward and linearly as (1 − d/R) downward — two different curves meeting at the same peak.",
+        "g at altitude h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$",
+        "Small-h approximation: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "gravitation",
+    "syllabusIndex": 3,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Newton's law of gravitation",
+      "Gravitational field strength",
+      "Gravitational potential; gravitational potential energy"
+    ],
+    "leadsTo": [
+      "Centre of mass and centre of gravity",
+      "Motion of a satellite: orbital velocity and time period of the satellite",
+      "Escape velocity"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Gravitation",
+    "nebPriorityScore": 98,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 3,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Gravitation), \"Variation in g due to Altitude and Depth\" is a quantitative concept topic. It builds on: Gravitational field strength; Gravitational potential; gravitational potential energy. It prepares the learner for: Centre of mass and centre of gravity; Motion of a satellite: orbital velocity and time period of the satellite. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "g is maximum at Earth's surface — altitude reduces it by the inverse-square factor, depth reduces it LINEARLY because only the mass below you still attracts. Example: g' = g at h = 0 AND at d = 0, and both formulas agree there — the surface is the peak of the g-profile.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Gravitational field strength and Gravitational potential; gravitational potential energy before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "g is maximum at Earth's surface — altitude reduces it by the inverse-square factor, depth reduces it LINEARLY because only the mass below you still attracts. Example: g' = g at h = 0 AND at d = 0, and both formulas agree there — the surface is the peak of the g-profile."
+      },
+      {
+        "stage": "Key principles",
+        "content": "g is maximum at the surface: it falls as (R/(R+h))² upward and linearly as (1 − d/R) downward — two different curves meeting at the same peak. · g is maximum at Earth's surface — altitude reduces it by the inverse-square factor, depth reduces it LINEARLY because only the mass below you still attracts. Example: g' = g at h = 0 AND at d = 0, and both formulas agree there — the surface is the peak of the g-profile. · Altitude formula — g' = g(R/(R+h))²: at the ISS (h ≈ 400 km ≈ R/16), g' ≈ 0.89 g — astronauts float not because g vanished but because they are in free fall. Example: at h = R, g' = g/4 = 2.45 m/s². · Depth formula — g' = g(1 − d/R): linear fall, reaching zero at the centre. Example: a mine 3,200 km deep (d = R/2) has g' = g/2 = 4.9 m/s²; at d = R (the centre), g' = 0 — you would be weightless, pulled equally in all directions."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "g at altitude h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$ · Small-h approximation: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$ · g at depth d: $g' = g\\left(1 - \\frac{d}{R}\\right)$ · g at latitude λ due to rotation: $g' = g - \\omega^2 R \\cos^2 \\lambda$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Gravitation → Diagrams → Diagram: Variation g altitude depth - figure 2 → Diagram: Variation g altitude depth - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "$h = R$: $g' = g/4 = 2.45 \\text{ m/s}^2$. · $h = 200$ km: $g' \\approx g(1 - 2\\times 200/6400) = 9.8 \\times 0.9375 = 9.2 \\text{ m/s}^2$ (ISS altitude $\\approx 400$ km → $\\approx 8.7 \\text{ m/s}^2$). · $d = R/2$: $g' = g/2 = 4.9 \\text{ m/s}^2$."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Deriving $g' = g\\left(1 - \\frac{2h}{R}\\right)$ from the binomial expansion is frequently asked. · Sketch-the-graph questions (inside + outside) appear in exams. · Numericals mixing altitude and depth are standard."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Gravitational potential; gravitational potential energy",
+      "Read the core definition: g is maximum at Earth's surface — altitude reduces it by the inverse-square factor, depth reduces it LINEARLY because only the mass below yo…",
+      "Study Gravitation",
+      "Study Diagrams",
+      "Study Diagram: Variation g altitude depth - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "g…",
+        "Al…"
+      ],
+      "mechanism": [
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Variation g altitude depth - figure 2",
+        "Diagram: Variation g altitude depth - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "g…",
+        "g a…",
+        "g in…",
+        "Altit…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "$…",
+        "$d…",
+        "At…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "F…",
+        "At…",
+        "At…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Nu…",
+        "The…"
+      ]
+    },
+    "summary": "g varies with altitude ($g' = g\\left(\\frac{R}{R+h}\\right)^2$), depth ($g' = g\\left(1 - \\frac{d}{R}\\right)$), and latitude. Above the surface g falls as the inverse square of distance; below the surface the shell theorem makes it fall linearly to zero at the centre. The $g$–$r$ graph is a straight rise then a $1/r^2$ fall. g varies with altitude (g' = g(R/(R+h))²), depth (g' = g(1 − d/R)), and latitude. Above the surface g falls as the inverse square of distance; below the surface the shell theorem makes it fall linearly to zero at the centre. The g–r graph is a straight rise then a 1/r² fall."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Find the value of g at a height of 3200 km above Earth's surface ($g = 9.8$, $R = 6400$ km).",
+      "Find g at a depth of 3200 km below Earth's surface.",
+      "At what height will g reduce to 81% of its surface value?",
+      "At what depth will g reduce to 50% of its surface value?",
+      "Compute the percentage change in g at the top of Mount Everest ($h \\approx 8.8$ km)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Variation in g due to Altitude and Depth\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Variation in g due to Altitude and Depth — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "g is maximum at the surface: it falls as (R/(R+h))² upward and linearly as (1 − d/R) downward — two different curves meeting at the same peak.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "g at altitude h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Small-h approximation: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "g at depth d: $g' = g\\left(1 - \\frac{d}{R}\\right)$",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "g is maximum at Earth's surface — altitude reduces it by the inverse-square factor, depth reduces it LINEARLY because only the mass below you still attracts. Example: g' = g at h = 0 AND at d = 0, and both formulas agree…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Altitude formula — g' = g(R/(R+h))²: at the ISS (h ≈ 400 km ≈ R/16), g' ≈ 0.89 g — astronauts float not because g vanished but because they are in free fall. Example: at h = R, g' = g/4 = 2.45 m/s².",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'g increases with altitude.' ✅ Above the surface g DEcreases as $\\frac{1}{(R+h)^2}$; below the surface it also decreases (linearly). g is max at the surface."
+        ],
+        [
+          "Common error",
+          "❌ 'From height h, g falls by $h/R$.' ✅ The small-h approximation is $2h/R$ (from the square), not $h/R$. At $h = 100$ km, that is ≈ 3%."
+        ],
+        [
+          "❌ 'Deep inside Earth, g keeps growing.' ✅ It decreases linearly",
+          "$g' = g\\left(1 - \\frac{d}{R}\\right)$, zero at the centre. The shell above you pulls equally in all directions (zero net)."
+        ],
+        [
+          "Common error",
+          "❌ 'g is the same at poles and equator.' ✅ Rotation and the oblate shape make g slightly larger at the poles (~0.5% difference)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "g at altitude h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Small-h approximation: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "g at depth d: $g' = g\\left(1 - \\frac{d}{R}\\right)$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "$h = R \\rightarrow g/4$; $d = R/2 \\rightarrow g/2$ — memorise these anchor values.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Percentage change at small $h \\approx (2h/R)\\times 100\\%$.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "For depth use linear term only — no square.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "At a height equal to Earth's radius, the value of g is:",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "At the centre of Earth, the value of g is:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Inside a uniform sphere, g varies with distance r from the centre as:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The value of g is slightly larger at the:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "At depth d, g' is given by:",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Variation in g due to Altitude and Depth — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Variation in g due to Altitude and Depth Gravitation diagram",
+      "schematic": true,
+      "nodes": [
+        "Gravitational potential; gravitational potential energy",
+        "Variation in g due to Altitude and Depth",
+        "Gravitation",
+        "Diagrams",
+        "Diagram: Variation g altitude depth - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Variation in g due to Altitude and Depth — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Variation in g due to Altitude and Depth labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "g is maximum at the surface: it falls as (R/(R+h))² upward and linearly as (1 − d/R) downward — two different curves meeting at the same peak.",
+        "g at altitude h: $g' = g\\left(\\frac{R}{R+h}\\right)^2$",
+        "Small-h approximation: $g' \\approx g\\left(1 - \\frac{2h}{R}\\right)$"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

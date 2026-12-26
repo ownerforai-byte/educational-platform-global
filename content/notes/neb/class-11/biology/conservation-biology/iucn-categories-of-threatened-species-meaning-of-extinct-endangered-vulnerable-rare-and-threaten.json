@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "biology",
   "unitId": "conservation-biology",
@@ -328,6 +328,407 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Conservation Biology), \"IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened\" is a quantitative concept topic. It builds on: National parks, wildlife reserves, conservation areas, biodiversity hotspots, wetland and Ramsar sites; Wildlife: Importance, causes of extinction and conservation strategies. It prepares the learner for: Endangered species in Nepal. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "IUCN Red List categories in order — Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Near Threatened (NT), Least Concern (LC), plus Data Deficient (DD); the threat trio CR–EN–VU is what 'threatened' means operationally.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall National parks, wildlife reserves, conservation areas, biodiversity hotspots, wetland and Ramsar sites and Wildlife: Importance, causes of extinction and conservation strategies before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "IUCN Red List categories in order — Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Near Threatened (NT), Least Concern (LC), plus Data Deficient (DD); the threat trio CR–EN–VU is what 'threatened' means operationally."
+      },
+      {
+        "stage": "Key principles",
+        "content": "EX — no living individuals remain anywhere; confirmed only after exhaustive searches of known and likely habitat. · NT — close to qualifying for a threatened category; monitored because decline can accelerate without warning. · LC — lowest risk: widespread and abundant, yet still assessed with numbers, since 'common' species can decline fast (the vultures did). · IUCN Red List categories in order — Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Near Threatened (NT), Least Concern (LC), plus Data Deficient (DD); the threat trio CR–EN–VU is what 'threatened' means operationally."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Extinct means no reasonable doubt that the last individual has died. · Endangered means a very high risk of extinction in the wild in the near future."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened species → 3. Classified tables → 4. Diagrams and figures → 5. Worked examples and applications"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Stay inside this topic's contrast. · Do not add a class 12 mechanism that the note does not use."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Tiger (Panthera tigris) — Endangered: ~4,500 left in the wild; Nepal's population nearly tripled from 121 (2009) to 355 (2022), showing EN status is reversible with protection. · One-horned rhinoceros — Vulnerable (VU) · Red panda (Ailurus fulgens) — Endangered: fewer than 10,000 mature individuals across the Himalaya; bamboo habitat loss and poaching drive the decline."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Lead with the definition, then the classification or the table. · Close with one cost, one control, or one exception. · Extinct means no reasonable doubt that the last individual has died."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Wildlife: Importance, causes of extinction and conservation strategies",
+      "Read the core definition: IUCN Red List categories in order — Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Ne…",
+      "Study IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened species",
+      "Study 3. Classified tables",
+      "Study 4. Diagrams and figures",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "I…",
+        "Qu…"
+      ],
+      "mechanism": [
+        "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened species",
+        "3. Classified tables",
+        "4. Diagrams and figures",
+        "5. Worked examples and applications"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "E…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "D…"
+      ],
+      "applications": [
+        "…",
+        "O…",
+        "Re…",
+        "Sno…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ D…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**Q…"
+      ],
+      "examFocus": [
+        "…",
+        "C…",
+        "Ex…",
+        "End…"
+      ]
+    },
+    "summary": "The IUCN Red List uses standardized categories (EX, EW, CR, EN, VU, NT, LC, DD, NE) to assess extinction risk. Understanding these categories is essential for prioritizing conservation action and policy."
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Conservation Biology",
+    "nebPriorityScore": 41,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 54,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "conservation-biology",
+    "syllabusIndex": 54,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Conservation biology: Concept of biodiversity, biodiversity conservation",
+      "National parks, wildlife reserves, conservation areas, biodiversity hotspots, wetland and Ramsar sites",
+      "Wildlife: Importance, causes of extinction and conservation strategies"
+    ],
+    "leadsTo": [
+      "Endangered species in Nepal"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Q.** Define Extinct, Endangered, and Vulnerable per IUCN criteria.\n\n**Answer.** **Extinct (EX)** — no reasonable doubt that the last individual has died; exhaustive surveys in known and expected habitat, at appropriate times, have failed to record any.\n\n**Endangered (EN)** — facing a **very high risk of extinction in the wild** in the near future (e.g. ≥50% decline or a very restricted range).\n\n**Vulnerable (VU)** — facing a **high risk of extinction in the wild**, but less immediate than EN (e.g. ~30% decline).",
+      "**Q.** What is the difference between EW and EX?\n\n**Answer.** **EX (Extinct)** — the last individual has died anywhere; nothing survives in the wild **or** captivity.\n\n**EW (Extinct in the Wild)** — the species survives **only in captivity or cultivation**; its wild populations are gone. It is one notch less severe than EX, and the goal of captive breeding is to move an EW species back toward the wild.",
+      "**Q.** List the IUCN categories in order of decreasing extinction risk.\n\n**Answer.** **EX** (Extinct) → **EW** (Extinct in the Wild) → **CR** (Critically Endangered) → **EN** (Endangered) → **VU** (Vulnerable) → **NT** (Near Threatened) → **LC** (Least Concern).\n\nSide categories: **DD** (Data Deficient — risk unknown) and **NE** (Not Evaluated). CR+EN+VU together are the \"threatened\" block.",
+      "**Q.** Why is 'Data Deficient' not the same as 'Least Concern'?\n\n**Answer.** **DD** means we simply **lack the data** to assess risk — the species may be common or may be slipping to extinction unnoticed; its status is unknown, not safe. **LC** is a positive finding: the species **has been assessed** and its risk is low. Treating DD as LC would quietly abandon species we have never studied — a dangerous assumption, since many DD species are rare, remote or hard to survey.",
+      "**Q.** Name three threatened species of Nepal and their IUCN status.\n\n**Answer.** 1. **Gharial** — Critically Endangered (CR), riverine specialist.\n2. **Bengal florican** — Critically Endangered (CR), Terai grassland bird.\n3. **Tiger** — Endangered (EN) (also: red panda and wild buffalo/arna EN; one-horned rhino and snow leopard VU)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "EX — no living individuals remain anywhere; confirmed only after exhaustive searches of known and likely habitat.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "NT — close to qualifying for a threatened category; monitored because decline can accelerate without warning.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "LC — lowest risk: widespread and abundant, yet still assessed with numbers, since 'common' species can decline fast (the vultures did).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Extinct means no reasonable doubt that the last individual has died.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Endangered means a very high risk of extinction in the wild in the near future.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "IUCN Red List categories in order — Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Near Threatened (NT), Least Concern (LC), plus Data Deficient (DD); the threat tri…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Threatened' is a single category. ✅ 'Threatened' collectively refers to CR, EN, and VU."
+        ],
+        [
+          "Common error",
+          "❌ Rare species are always endangered. ✅ Rarity alone doesn't imply endangerment; population trend matters."
+        ],
+        [
+          "Common error",
+          "❌ Extinct in the wild means extinct. ✅ EW species still survive in captivity."
+        ],
+        [
+          "Common error",
+          "❌ Data deficient means safe. ✅ DD means unknown risk, not low risk."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Extinct means no reasonable doubt that the last individual has died.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Endangered means a very high risk of extinction in the wild in the near future.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Extinct means no reasonable doubt that the last individual has died.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Endangered means a very high risk of extinction in the wild in the near future.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A species with no living individual left is",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "Endangered means",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Threatened is best used as",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "Vulnerable compared with endangered is",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Frequency distribution",
+      "type": "bar-or-histogram",
+      "xAxis": "Class interval or outcome",
+      "yAxis": "Frequency or probability",
+      "relation": "Area under probability distribution sums to 1",
+      "shapeDescription": "Bars or bell-shaped density depending on discrete/continuous data",
+      "examUse": "Read mean, median, mode and spread",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened Conservation Biology diagram",
+      "schematic": true,
+      "nodes": [
+        "Wildlife: Importance, causes of extinction and conservation strategies",
+        "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened",
+        "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened species",
+        "3. Classified tables",
+        "4. Diagrams and figures",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "EX — no living individuals remain anywhere; confirmed only after exhaustive searches of known and likely habitat.",
+        "NT — close to qualifying for a threatened category; monitored because decline can accelerate without warning.",
+        "LC — lowest risk: widespread and abundant, yet still assessed with numbers, since 'common' species can decline fast (the vultures did).",
+        "Extinct means no reasonable doubt that the last individual has died.",
+        "Endangered means a very high risk of extinction in the wild in the near future."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The IUCN Red List uses standardized categories (EX, EW, CR, EN, VU, NT, LC, DD, NE) to assess extinction risk. Understanding these categories is essential for prioritizing conservation action and policy.",
+          "IUCN Red List categories in order — Extinct (EX), Extinct in the Wild (EW), Critically Endangered (CR), Endangered (EN), Vulnerable (VU), Near Threatened (NT), Least Concern (LC), plus Data Deficient (DD); the threat trio CR–EN–VU is what 'threatened' means operationally.",
+          "Quantitative criteria — categories are set by population size, geographic range, decline rate and probability of extinction (e.g. CR: >90% decline or <50 mature individuals); the numbers make the listing objective, not opinion-based. Example: a species losing 90% of its population in 10 years qualifies as CR regardless of how abundant it once was.",
+          "EX — no living individuals remain anywhere; confirmed only after exhaustive searches of known and likely habitat.",
+          "NT — close to qualifying for a threatened category; monitored because decline can accelerate without warning."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "IUCN categories of threatened species: meaning of extinct, endangered, vulnerable, rare and threatened species",
+          "3. Classified tables",
+          "4. Diagrams and figures",
+          "5. Worked examples and applications",
+          "Extinct means no reasonable doubt that the last individual has died.",
+          "Endangered means a very high risk of extinction in the wild in the near future."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Extinct means no reasonable doubt that the last individual has died.",
+          "Endangered means a very high risk of extinction in the wild in the near future."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Tiger (Panthera tigris) — Endangered: ~4,500 left in the wild; Nepal's population nearly tripled from 121 (2009) to 355 (2022), showing EN status is reversible with protection.",
+          "One-horned rhinoceros — Vulnerable (VU)",
+          "Red panda (Ailurus fulgens) — Endangered: fewer than 10,000 mature individuals across the Himalaya; bamboo habitat loss and poaching drive the decline.",
+          "Snow leopard (Panthera uncia) — Vulnerable: 2,700–3,300 estimated range-wide; Nepal's Sagarmatha and Shey-Phoksundo landscapes anchor the recovery programme."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Threatened' is a single category. ✅ 'Threatened' collectively refers to CR, EN, and VU.",
+          "❌ Rare species are always endangered. ✅ Rarity alone doesn't imply endangerment; population trend matters.",
+          "❌ Extinct in the wild means extinct. ✅ EW species still survive in captivity.",
+          "❌ Data deficient means safe. ✅ DD means unknown risk, not low risk."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Extinct means no reasonable doubt that the last individual has died.",
+          "Endangered means a very high risk of extinction in the wild in the near future.",
+          "Lead with the definition, then the classification or the table.",
+          "Close with one cost, one control, or one exception."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Q.** Define Extinct, Endangered, and Vulnerable per IUCN criteria.\n\n**Answer.** **Extinct (EX)** — no reasonable doubt that the last individual has died; exhaustive surveys in known and expected habitat, at appropriate times, have failed to record any.\n\n**Endangered (EN)** — facing a **very high risk of extinction in the wild** in the near future (e.g. ≥50% decline or a very restricted range).\n\n**Vulnerable (VU)** — facing a **high risk of extinction in the wild**, but less immediate than EN (e.g. ~30% decline).",
+          "**Q.** What is the difference between EW and EX?\n\n**Answer.** **EX (Extinct)** — the last individual has died anywhere; nothing survives in the wild **or** captivity.\n\n**EW (Extinct in the Wild)** — the species survives **only in captivity or cultivation**; its wild populations are gone. It is one notch less severe than EX, and the goal of captive breeding is to move an EW species back toward the wild."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: A species with no living individual left is",
     "saq": "5-mark SAQ: The IUCN Red List uses standardized categories (EX, EW, CR, EN, VU, NT, LC, DD, NE) to assess extinction risk. Understanding these categories is essential for prioritizing conservation action and policy. Use Extinct means no reasonable doubt that the last individual has died.. Write five distinct 1-mark elements.",
@@ -345,6 +746,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/biology/conservation-biology/04-iucn-categories-of-threatened-species-meaning-of-extinct-endangered-vulnerable-rare-and-threaten.json"
     ]

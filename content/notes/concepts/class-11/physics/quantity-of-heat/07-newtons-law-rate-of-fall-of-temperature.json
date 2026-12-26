@@ -192,5 +192,442 @@
   "numericals": [
     "Problem: A liquid cools from 70 °C to 60 °C in 5 min and from 60 °C to 50 °C in 8 min. Comment on the law's validity and estimate k behaviour.",
     "Problem: Outline how two liquids with equal masses compare specific heats via cooling rates."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantity of Heat",
+        "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature",
+        "Quantity of heat",
+        "Diagram: Newtons law rate of fall of temperature - figure 1",
+        "Diagram: Newtons law rate of fall of temperature - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The law is for a small excess: dθ/dt = −k(θ − θ₀) holds when convection dominates and θ − θ₀ is modest (~up to 30–40 K); large excesses need Stefan's T⁴ instead.",
+        "k depends on surface and on mc: k = K/(mc) — a larger surface area raises K (faster cooling); a larger thermal capacity mc lowers k (slower cooling).",
+        "Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law.",
+        "Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "quantity-of-heat",
+    "syllabusIndex": 67,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Measurement of specific heat capacity of solids and liquids",
+      "Change of phases: latent heat",
+      "Specific latent heat of fusion and vaporization"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Derivation & proof",
+    "bloomLevel": "Apply",
+    "difficulty": "Advanced",
+    "nebContentArea": "Quantity of Heat",
+    "nebPriorityScore": 58,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 67,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Quantity of Heat), \"Newton's Law of Cooling — Derivation of Rate of Fall of Temperature\" is a derivation & proof topic. It is an entry concept of this unit. It prepares the learner for: Measurement of specific heat capacity of solids and liquids; Change of phases: latent heat. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for small excesses (forced convection conditions). Example: tea at 80 °C in a 25 °C room cools at a rate proportional to its 55 K excess; as the excess halves, so does the cooling rate.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Quantity of Heat."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for small excesses (forced convection conditions). Example: tea at 80 °C in a 25 °C room cools at a rate proportional to its 55 K excess; as the excess halves, so does the cooling rate."
+      },
+      {
+        "stage": "Key principles",
+        "content": "The law is for a small excess: dθ/dt = −k(θ − θ₀) holds when convection dominates and θ − θ₀ is modest (~up to 30–40 K); large excesses need Stefan's T⁴ instead. · k depends on surface and on mc: k = K/(mc) — a larger surface area raises K (faster cooling); a larger thermal capacity mc lowers k (slower cooling). · Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for small excesses (forced convection conditions). Example: tea at 80 °C in a 25 °C room cools at a rate proportional to its 55 K excess; as the excess halves, so does the cooling rate. · Excess temperature — θ − θ₀ is the quantity that decays, not θ itself: the body approaches room temperature asymptotically, never reaching it. Example: the excess halves in equal time intervals (exponential), so the tea gets within 1 K of the room but never exactly there."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law. · Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Quantity of heat → Diagram: Newtons law rate of fall of temperature - figure 1 → Diagram: Newtons law rate of fall of temperature - figure 2 → Diagram: Newtons law rate of fall of temperature - figure 3"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Newton's law of cooling says that, when the excess temperature is not large, the rate of loss of heat is proportional to the excess of the body's temperature over the surroundings. · If the heat loss is dQ in time dt, then dQ/dt = K (θ − θ0), where K depends on the exposed area and the nature of the surface, and θ0 is the surrounding temperature. · Two bodies have the same surface constant K and the same excess temperature. Their heat capacities are mc and 2mc. Compare the initial rates of fall of temperature."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Definition, then formula, then substitution. · A vector answer is incomplete without its direction. · Recall the formula for Newton's Law of Cooling — Derivation of Rate of Fall of Temperature."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Quantity of Heat",
+      "Read the core definition: Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for sm…",
+      "Study Quantity of heat",
+      "Study Diagram: Newtons law rate of fall of temperature - figure 1",
+      "Study Diagram: Newtons law rate of fall of temperature - figure 2",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "N…",
+        "Ex…"
+      ],
+      "mechanism": [
+        "Quantity of heat",
+        "Diagram: Newtons law rate of fall of temperature - figure 1",
+        "Diagram: Newtons law rate of fall of temperature - figure 2",
+        "Diagram: Newtons law rate of fall of temperature - figure 3"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "C…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "I…",
+        "Tw…",
+        "Wri…"
+      ],
+      "commonErrors": [
+        "…",
+        "k…",
+        "Th…",
+        "θ0…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Wh…",
+        "How…"
+      ],
+      "examFocus": [
+        "…",
+        "A…",
+        "Re…",
+        "Rat…"
+      ]
+    },
+    "summary": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature covers essential principles and applications."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+      "Q3. Problem on Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+      "What is proportional to the excess temperature?",
+      "How does mc enter the rate?",
+      "When does the linear law fail?"
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Newton's Law of Cooling — Derivation of Rate of Fall of Temperature\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "The law is for a small excess: dθ/dt = −k(θ − θ₀) holds when convection dominates and θ − θ₀ is modest (~up to 30–40 K); large excesses need Stefan's T⁴ instead.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "k depends on surface and on mc: k = K/(mc) — a larger surface area raises K (faster cooling); a larger thermal capacity mc lowers k (slower cooling).",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for small excesses (forced convection conditions). Example: tea at 80 °C in a 25 °C ro…",
+          "definition"
+        ],
+        [
+          "Core concept",
+          "Excess temperature — θ − θ₀ is the quantity that decays, not θ itself: the body approaches room temperature asymptotically, never reaching it. Example: the excess halves in equal time intervals (exponential), so the tea…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "The rate of cooling is dθ/dt, not the heat itself."
+        ],
+        [
+          "Common error",
+          "k is not the same for two bodies just because they are in the same room."
+        ],
+        [
+          "Common error",
+          "The law does not say the temperature falls at a constant rate."
+        ],
+        [
+          "Common error",
+          "θ0 is the surroundings, not the initial temperature of the body."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Recall the formula for Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Rate of fall is largest at the start, when the excess is largest.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Same surface and same excess: the smaller mc cools faster.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Newton's law, in its linear form, says the heat-loss rate is proportional to",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "A smaller mc, with the same surface, makes the temperature",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "The law is a poor fit for",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "dθ/dt is negative when",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature Quantity of Heat diagram",
+      "schematic": true,
+      "nodes": [
+        "Quantity of Heat",
+        "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature",
+        "Quantity of heat",
+        "Diagram: Newtons law rate of fall of temperature - figure 1",
+        "Diagram: Newtons law rate of fall of temperature - figure 2",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "The law is for a small excess: dθ/dt = −k(θ − θ₀) holds when convection dominates and θ − θ₀ is modest (~up to 30–40 K); large excesses need Stefan's T⁴ instead.",
+        "k depends on surface and on mc: k = K/(mc) — a larger surface area raises K (faster cooling); a larger thermal capacity mc lowers k (slower cooling).",
+        "Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law.",
+        "Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature covers essential principles and applications.",
+          "Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for small excesses (forced convection conditions). Example: tea at 80 °C in a 25 °C room cools at a rate proportional to its 55 K excess; as the excess halves, so does the cooling rate.",
+          "Excess temperature — θ − θ₀ is the quantity that decays, not θ itself: the body approaches room temperature asymptotically, never reaching it. Example: the excess halves in equal time intervals (exponential), so the tea gets within 1 K of the room but never exactly there.",
+          "Rate of fall and its measure — dθ/dt read from the tangent of the θ–t curve, or measured between two close times. Example: falling 60→55 K in 100 s gives an average rate of 0.05 K/s at ~57.5 K excess — the ratio defines the cooling constant k ≈ 8.7 × 10⁻⁴ s⁻¹.",
+          "The law is for a small excess: dθ/dt = −k(θ − θ₀) holds when convection dominates and θ − θ₀ is modest (~up to 30–40 K); large excesses need Stefan's T⁴ instead.",
+          "k depends on surface and on mc: k = K/(mc) — a larger surface area raises K (faster cooling); a larger thermal capacity mc lowers k (slower cooling)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Quantity of heat",
+          "Diagram: Newtons law rate of fall of temperature - figure 1",
+          "Diagram: Newtons law rate of fall of temperature - figure 2",
+          "Diagram: Newtons law rate of fall of temperature - figure 3",
+          "Newton's law of cooling says that, when the excess temperature is not large, the rate of loss of heat is proportional to the excess of the body's temperature over the surroundings.",
+          "If the heat loss is dQ in time dt, then dQ/dt = K (θ − θ0), where K depends on the exposed area and the nature of the surface, and θ0 is the surrounding temperature."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law.",
+          "Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Newton's law of cooling says that, when the excess temperature is not large, the rate of loss of heat is proportional to the excess of the body's temperature over the surroundings.",
+          "If the heat loss is dQ in time dt, then dQ/dt = K (θ − θ0), where K depends on the exposed area and the nature of the surface, and θ0 is the surrounding temperature.",
+          "Two bodies have the same surface constant K and the same excess temperature. Their heat capacities are mc and 2mc. Compare the initial rates of fall of temperature."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "The rate of cooling is dθ/dt, not the heat itself.",
+          "k is not the same for two bodies just because they are in the same room.",
+          "The law does not say the temperature falls at a constant rate.",
+          "θ0 is the surroundings, not the initial temperature of the body."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Recall the formula for Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+          "Rate of fall is largest at the start, when the excess is largest.",
+          "Same surface and same excess: the smaller mc cools faster.",
+          "Definition, then formula, then substitution.",
+          "A vector answer is incomplete without its direction."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+          "Q3. Problem on Newton's Law of Cooling — Derivation of Rate of Fall of Temperature."
+        ]
+      }
+    ]
+  }
 }

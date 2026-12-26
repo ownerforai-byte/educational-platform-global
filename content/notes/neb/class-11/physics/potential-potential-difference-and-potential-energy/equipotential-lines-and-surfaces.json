@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "potential-potential-difference-and-potential-energy",
@@ -391,6 +391,534 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Potential, Potential Difference and Potential Energy), \"Equipotential lines and surfaces\" is a quantitative concept topic. It builds on: Potential difference, potential due to a point charge, potential energy, electron volt. It prepares the learner for: Potential gradient. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Equipotential surfaces — locus of constant V (concentric spheres around a point charge, parallel planes in a uniform field); moving a charge ALONG one costs zero work because ΔV = 0. Example: work = qΔV = q × 0 = 0 along the surface — which is why field lines cross equipotentials at right angles: any tangential field component would do work, contradicting the surface.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Potential difference, potential due to a point charge, potential energy, electron volt before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Equipotential surfaces — locus of constant V (concentric spheres around a point charge, parallel planes in a uniform field); moving a charge ALONG one costs zero work because ΔV = 0. Example: work = qΔV = q × 0 = 0 along the surface — which is why field lines cross equipotentials at right angles: any tangential field component would do work, contradicting the surface."
+      },
+      {
+        "stage": "Key principles",
+        "content": "No work is done by the electric field in moving a charge along an equipotential surface (W = qΔV = 0). · Equipotential surfaces are always perpendicular to electric field lines. · Two equipotential surfaces can never intersect one another. · Closely spaced equipotential surfaces indicate a strong electric field; widely spaced ones indicate a weak field."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Equipotential condition: $\\Delta V = 0$ · Perpendicularity condition: $\\vec{E} \\cdot d\\vec{l} = -dV = 0$ · Field from potential spacing: $E \\approx \\frac{\\Delta V}{\\Delta s}$ · Work to move charge between surfaces: $W = q\\Delta V$"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Deep dive: the geometry that encodes the field → Potential and potential energy → Diagram: Equipotential surfaces - figure 3 → Diagram: Equipotential surfaces - figure 4"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Cathode ray oscilloscope (CRO): The vertical deflection plates are connected to an amplifier so the electron beam passes through a controlled electric field, but the calibration relies on the beam travelling along a path of constant potential between the plates. · Electrostatic loudspeaker drivers: A charged cone suspended in a radial field moves along paths near-constant potential, so almost no additional energy is required for the cone's travel and the efficiency stays high. · Tectonic stress mapping in geophysics: Repeated surveys of Earth's surface potential (equipotential contours) show slow drift of surface charge, a possible precursor to earthquakes as stressed rock begins to release charge."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Proving perpendicularity of equipotential surfaces and field lines, along with sketching equipotentials for three standard configurations, is a standard 4-mark question in NEB Class 11 Physics. · Shape recall: point charge → concentric spheres; line charge → coaxial cylinders; plane sheet → parallel planes; conducting shell → sphere plus a constant interior region. · Quick check of perpendicularity: if E had a component along the equipotential surface, moving along it would change V, contradicting ΔV = 0."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Potential difference, potential due to a point charge, potential energy, electron volt",
+      "Read the core definition: Equipotential surfaces — locus of constant V (concentric spheres around a point charge, parallel planes in a uniform field); moving a charge…",
+      "Study Deep dive: the geometry that encodes the field",
+      "Study Potential and potential energy",
+      "Study Diagram: Equipotential surfaces - figure 3",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Pr…"
+      ],
+      "mechanism": [
+        "Deep dive: the geometry that encodes the field",
+        "Potential and potential energy",
+        "Diagram: Equipotential surfaces - figure 3",
+        "Diagram: Equipotential surfaces - figure 4"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…",
+        "Fi…",
+        "Wor…",
+        "Pote…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Te…",
+        "A p…"
+      ],
+      "commonErrors": [
+        "…",
+        "B…",
+        "As…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Q3…",
+        "Q4.…"
+      ],
+      "examFocus": [
+        "…",
+        "S…",
+        "Qu…"
+      ]
+    },
+    "summary": "An equipotential surface is a locus of points at identical potential V, so no work is done by the field along it (W = qΔV = 0). Equipotential surfaces can never intersect and are always perpendicular to electric field lines, since dV = -E·dl = 0 forces the displacement along the surface to be normal to E. Their spacing indicates field strength: close spacing means a strong field. For a point charge they are concentric spheres, for a line charge coaxial cylinders, and for an infinite plane sheet parallel planes."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Potential, Potential Difference and Potential Energy",
+    "nebPriorityScore": 50,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 97,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "potential-potential-difference-and-potential-energy",
+    "syllabusIndex": 97,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Potential difference, potential due to a point charge, potential energy, electron volt"
+    ],
+    "leadsTo": [
+      "Potential gradient"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q1. Define an equipotential surface. State and prove any three properties of equipotential surfaces.",
+      "Q2. Show that equipotential surfaces are always perpendicular to the lines of force. Deduce the shape of the equipotential surfaces for (a) a point charge, (b) a long straight wire, and (c) an infinite plane sheet of charge.",
+      "Q3. A conducting sphere of radius 10 cm carries a charge of 1 μC. Find the potential (a) on the surface, (b) at a point 15 cm from the centre, and (c) at a point 5 cm from the centre.",
+      "Q4. Two equipotential surfaces of an electric field are at 10 V and 40 V. How much work is required to move a charge of 2 μC from the first surface to the second, and what is the change in its potential energy?",
+      "Cathode ray oscilloscope (CRO): The vertical deflection plates are connected to an amplifier so the electron beam passes through a controlled electric field, but the calibration relies on the beam travelling along a path of constant potential between the plates."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Equipotential lines and surfaces\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Equipotential lines and surfaces — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "No work is done by the electric field in moving a charge along an equipotential surface (W = qΔV = 0).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Equipotential surfaces are always perpendicular to electric field lines.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Two equipotential surfaces can never intersect one another.",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "Closely spaced equipotential surfaces indicate a strong electric field; widely spaced ones indicate a weak field.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Equipotential condition: $\\Delta V = 0$",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Perpendicularity condition: $\\vec{E} \\cdot d\\vec{l} = -dV = 0$",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Mistaking equipotential surfaces for field lines",
+          "Field lines show the direction of the force on a positive test charge; equipotential surfaces join points of equal potential. The two families are always mutually perpendicular, never parallel."
+        ],
+        [
+          "Believing that equipotential surfaces are widely spaced where the field is weak",
+          "Spacing is inversely related to field strength. Close spacing means a large potential change over a short distance, i.e. a strong field (E = -ΔV/Δs)."
+        ],
+        [
+          "Assuming the potential on the surface of a charged conductor varies with position",
+          "In electrostatic equilibrium, free charges redistribute until the interior field is zero, making the entire conductor surface a single equipotential at V = kQ/R."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Equipotential condition: $\\Delta V = 0$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Perpendicularity condition: $\\vec{E} \\cdot d\\vec{l} = -dV = 0$",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Field from potential spacing: $E \\approx \\frac{\\Delta V}{\\Delta s}$",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Shape recall: point charge → concentric spheres; line charge → coaxial cylinders; plane sheet → parallel planes; conducting shell → sphere plus a constant interior region.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Quick check of perpendicularity: if E had a component along the equipotential surface, moving along it would change V, contradicting ΔV = 0.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The work done in moving a charge q from one equipotential surface to another surface at a higher potential is:",
+          "B",
+          "W = qΔV where ΔV is the potential difference between the two surfaces. This is non-zero because the surfaces are not equipotential with each other."
+        ],
+        [
+          "Q2",
+          "Equipotential surfaces of a point charge are:",
+          "B",
+          "Since V = kQ/r, V is constant for a fixed value of r, which is the equation of a sphere centred on the charge. Hence equipotentials are concentric spheres."
+        ],
+        [
+          "Q3",
+          "The spacing between two consecutive equipotential surfaces in a region is small. This indicates that the electric field in that region is:",
+          "B",
+          "A small separation for a fixed potential difference means a large gradient, E = -ΔV/Δs, so the field is very large in that region."
+        ]
+      ]
+    },
+    {
+      "title": "Equipotential lines and surfaces — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "No work along the surface; field ⊥ surface; surfaces never intersect.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Equipotentials are contour lines of the electric landscape — closer spacing means steeper potential, stronger field.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Equipotential ⊥ field lines, always",
+          "the geometry encodes E = −dV/dr."
+        ],
+        [
+          "Zero work along the surface, not small work",
+          "ΔV = 0 exactly."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"List: no work, ⊥ field lines, never intersect, crowded = strong.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The work done in moving a charge q from one equipotential surface to another surface at a higher potential is:",
+          "B",
+          "W = qΔV where ΔV is the potential difference between the two surfaces. This is non-zero because the surfaces are not equipotential with each other."
+        ],
+        [
+          "Q2",
+          "Equipotential surfaces of a point charge are:",
+          "B",
+          "Since V = kQ/r, V is constant for a fixed value of r, which is the equation of a sphere centred on the charge. Hence equipotentials are concentric spheres."
+        ],
+        [
+          "Q3",
+          "The spacing between two consecutive equipotential surfaces in a region is small. This indicates that the electric field in that region is:",
+          "B",
+          "A small separation for a fixed potential difference means a large gradient, E = -ΔV/Δs, so the field is very large in that region."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    },
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Equipotential lines and surfaces — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces Potential, Potential Difference and Potential Energy diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential difference, potential due to a point charge, potential energy, electron volt",
+        "Equipotential lines and surfaces",
+        "Deep dive: the geometry that encodes the field",
+        "Potential and potential energy",
+        "Diagram: Equipotential surfaces - figure 3",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equipotential lines and surfaces — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "No work is done by the electric field in moving a charge along an equipotential surface (W = qΔV = 0).",
+        "Equipotential surfaces are always perpendicular to electric field lines.",
+        "Two equipotential surfaces can never intersect one another.",
+        "Equipotential condition: $\\Delta V = 0$",
+        "Perpendicularity condition: $\\vec{E} \\cdot d\\vec{l} = -dV = 0$"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equipotential lines and surfaces — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces Potential, Potential Difference and Potential Energy diagram",
+      "schematic": true,
+      "nodes": [
+        "Potential difference, potential due to a point charge, potential energy, electron volt",
+        "Equipotential lines and surfaces",
+        "1. Topic Introduction — Walking Uphill Without Effort",
+        "2. Fundamental Concepts (NEB 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Equipotential lines and surfaces — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Equipotential lines and surfaces labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "No work along the surface; field ⊥ surface; surfaces never intersect.",
+        "- W = qΔV = 0 along an equipotential\n- E ⊥ equipotential surface\n- Point charge: spheres V = kq/r"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Equipotential lines and surfaces",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "An equipotential surface is a locus of points at identical potential V, so no work is done by the field along it (W = qΔV = 0). Equipotential surfaces can never intersect and are always perpendicular to electric field lines, since dV = -E·dl = 0 forces the displacement along the surface to be normal to E. Their spacing indicates field strength: close spacing means a strong field. For a point charge they are concentric spheres, for a line charge coaxial cylinders, and for an infinite plane sheet parallel planes.",
+          "Equipotential surfaces — locus of constant V (concentric spheres around a point charge, parallel planes in a uniform field); moving a charge ALONG one costs zero work because ΔV = 0. Example: work = qΔV = q × 0 = 0 along the surface — which is why field lines cross equipotentials at right angles: any tangential field component would do work, contradicting the surface.",
+          "Proof of perpendicularity between equipotential surfaces and field lines.",
+          "Shapes of equipotential surfaces for point charge, line charge, and plane sheet.",
+          "No work is done by the electric field in moving a charge along an equipotential surface (W = qΔV = 0).",
+          "Equipotential surfaces are always perpendicular to electric field lines."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Deep dive: the geometry that encodes the field",
+          "Potential and potential energy",
+          "Diagram: Equipotential surfaces - figure 3",
+          "Diagram: Equipotential surfaces - figure 4",
+          "Statement 1: No work is done by the electrostatic field in moving a charge along an equipotential surface, since W = qΔV = 0.",
+          "Statement 2: Equipotential surfaces are always perpendicular to the electric field lines at the points of intersection."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Equipotential condition: $\\Delta V = 0$",
+          "Perpendicularity condition: $\\vec{E} \\cdot d\\vec{l} = -dV = 0$",
+          "Field from potential spacing: $E \\approx \\frac{\\Delta V}{\\Delta s}$",
+          "Work to move charge between surfaces: $W = q\\Delta V$",
+          "Potential change: $\\Delta U = q\\Delta V$"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Cathode ray oscilloscope (CRO): The vertical deflection plates are connected to an amplifier so the electron beam passes through a controlled electric field, but the calibration relies on the beam travelling along a path of constant potential between the plates.",
+          "Electrostatic loudspeaker drivers: A charged cone suspended in a radial field moves along paths near-constant potential, so almost no additional energy is required for the cone's travel and the efficiency stays high.",
+          "Tectonic stress mapping in geophysics: Repeated surveys of Earth's surface potential (equipotential contours) show slow drift of surface charge, a possible precursor to earthquakes as stressed rock begins to release charge."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Mistaking equipotential surfaces for field lines: Field lines show the direction of the force on a positive test charge; equipotential surfaces join points of equal potential. The two families are always mutually perpendicular, never parallel.",
+          "Believing that equipotential surfaces are widely spaced where the field is weak: Spacing is inversely related to field strength. Close spacing means a large potential change over a short distance, i.e. a strong field (E = -ΔV/Δs).",
+          "Assuming the potential on the surface of a charged conductor varies with position: In electrostatic equilibrium, free charges redistribute until the interior field is zero, making the entire conductor surface a single equipotential at V = kQ/R."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Shape recall: point charge → concentric spheres; line charge → coaxial cylinders; plane sheet → parallel planes; conducting shell → sphere plus a constant interior region.",
+          "Quick check of perpendicularity: if E had a component along the equipotential surface, moving along it would change V, contradicting ΔV = 0.",
+          "Proving perpendicularity of equipotential surfaces and field lines, along with sketching equipotentials for three standard configurations, is a standard 4-mark question in NEB Class 11 Physics."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q1. Define an equipotential surface. State and prove any three properties of equipotential surfaces.",
+          "Q2. Show that equipotential surfaces are always perpendicular to the lines of force. Deduce the shape of the equipotential surfaces for (a) a point charge, (b) a long straight wire, and (c) an infinite plane sheet of charge."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The work done in moving a charge q from one equipotential surface to another surface at a higher potential is:",
     "saq": "5-mark SAQ: An equipotential surface is a locus of points at identical potential V, so no work is done by the field along it (W = qΔV = 0). Equipotential surfaces can never intersect and are always perpendicular to electric field lines, since dV = -E·dl = 0 forces the displacement along the surface to be normal to E. Their spacing indicates field strength: close spacing means a strong field. For a point charge they are concentric spheres, for a line charge coaxial cylinders, and for an infinite plane sheet parallel planes. Use Equipotential condition: $\\Delta V = 0$. Write five distinct 1-mark elements.",
@@ -408,6 +936,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/potential-potential-difference-and-potential-energy/02-equipotential-surfaces.json",
       "content/notes/concepts/class-11/physics/potential-potential-difference-and-potential-energy/02-equipotential-lines-and-surfaces.json"

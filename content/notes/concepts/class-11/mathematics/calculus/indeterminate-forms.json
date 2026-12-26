@@ -275,6 +275,390 @@
     {
       "caption": "Fundamental theorem of calculus area",
       "searchQuery": "fundamental theorem calculus area under curve integral"
+    },
+    {
+      "title": "Indeterminate forms — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Indeterminate forms  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Indeterminate forms",
+        "1. Topic Introduction — The Companion Doorway to Indeterminate Forms",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Forms as Races Between Rates",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Indeterminate forms — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Indeterminate forms labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Seven indeterminate forms: 0/0, inf/inf, 0inf, inf-inf, 1^inf, 0^0, inf^0. Cures: 0/0 factor/conjugate/steer/L'Hopital; inf/inf degrees or dominant division; 0inf flip a factor; inf-inf merge fractions; power forms via f^g = e^(g ln f). Forms are races between rates; orders of vanishing decide. Form checks are hypothesis tests - name the form before every technique.",
+        "f^g = e^{g·ln f} (the power-form bridge)",
+        "0·∞ ⟹ f/g = f/(1/g) — flip the factor that simplifies"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "calculus",
+    "syllabusIndex": 0,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "",
+    "nebPriorityScore": null,
+    "nebPriorityTier": null,
+    "nebPriorityRank": null,
+    "nebQuestionNumbers": "",
+    "askingPattern": ""
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (), \"Indeterminate forms\" is a quantitative concept topic. It is an entry concept of this unit. It completes the unit's conceptual chain.",
+    "coreConcept": "An indeterminate form describes a shape, never a value; the same 0/0 may hide any limit.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: ."
+      },
+      {
+        "stage": "Core concept",
+        "content": "An indeterminate form describes a shape, never a value; the same 0/0 may hide any limit."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Seven indeterminate forms: 0/0, inf/inf, 0inf, inf-inf, 1^inf, 0^0, inf^0. Cures: 0/0 factor/conjugate/steer/L'Hopital; inf/inf degrees or dominant division; 0inf flip a factor; inf-inf merge fractions; power forms via f^g = e^(g ln f). Forms are races between rates; orders of vanishing decide. Form checks are hypothesis tests - name the form before every technique. · An indeterminate form describes a shape, never a value; the same 0/0 may hide any limit."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "f^g = e^{g·ln f} (the power-form bridge) · 0·∞ ⟹ f/g = f/(1/g) — flip the factor that simplifies"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Companion Doorway to Indeterminate Forms → 2. Theorem Mirror → 3. Deep Conceptual — Forms as Races Between Rates → 4. Deep Conceptual — Form Checks Are Hypothesis Tests"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The flip choice - x ln x: flip ln x into the numerator (ln x/(1/x)) not x into the log - the derivative that simplifies wins. · Classify and evaluate lim_{x→0} (e^{4x} − 1)/(tan 2x). · Evaluate lim_{x→∞} x·e^{−x}."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Re-check the form after every transformation; forms can reappear mid-solution. · Name the form, name the cure, then compute - the diagnosis carries the method mark."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: ",
+      "Read the core definition: An indeterminate form describes a shape, never a value; the same 0/0 may hide any limit.",
+      "Study 1. Topic Introduction — The Companion Doorway to Indeterminate Forms",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Forms as Races Between Rates",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB MCQ / SAQ / LAQ response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "A…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Companion Doorway to Indeterminate Forms",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Forms as Races Between Rates",
+        "4. Deep Conceptual — Form Checks Are Hypothesis Tests"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "0…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Ev…",
+        "Eva…"
+      ],
+      "commonErrors": [
+        "…",
+        "A…",
+        "Di…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "N…"
+      ]
+    },
+    "summary": "The seven indeterminate forms are races between rates whose outcomes the tools must time: 0/0 and ∞/∞ by factoring, degrees, or L'Hôpital; 0·∞ by flipping a factor; ∞ − ∞ by merging; the power trio by the log bridge. Orders of vanishing are the race schedule, form checks are hypothesis tests, and the flip that simplifies the derivatives is the winning move. Name the form, name the cure, verify the verdict — the forms are the subject's work orders, never its answers."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (6m): Classify the form and evaluate lim_{x→0} (e^{4x} − 1)/(tan 2x).** — **Form check:** (1 − 1)/0 = **0/0** ✓. **Cure — coefficient ratio:** e^{4x} − 1 ~ 4x (order 1, coefficient 4); tan 2x ~ 2x (order 1, coefficient 2) ⟹ same order ⟹ limit = 4/2 = **2**. **Rigorous version:** [(e^{4x} − 1)/(4x)]·[(2x)/(tan 2x)]·2 → 1·1·2 = 2 ✓. **Deep point:** the form check selected the cure (same-order 0/0 ⟹ coefficient ratio); the stars certified it — diagnosis, cure, verification in three named moves.",
+      "**NEB-style (5m): Classify the form and evaluate lim_{x→∞} x·e^{−x}.** — **Form:** ∞ · 0 — the **0·∞ species** (x → ∞, e^{−x} → 0). **Flip:** x·e^{−x} = x/eˣ — now **∞/∞** ✓. **Ladder verdict:** exponential dominates any power ⟹ **0**. **L'Hôpital check:** x/eˣ → 1/eˣ → 0 ✓. **Deep point:** the flip converted a product race into a quotient race where the ladder's rungs decide; flipping the *polynomial* down (rather than the exponential up) keeps the derivatives friendly — flip toward simplicity.",
+      "**NEB-style (6m): Classify the form and evaluate lim_{x→∞} (√(x² + x) − x).** — **Form:** ∞ − ∞ — merge or rationalise. **Conjugate:** multiply by (√(x²+x) + x)/(same): numerator = (x² + x) − x² = x ⟹ expression = x/(√(x²+x) + x). **Divide by x:** = 1/(√(1 + 1/x) + 1) → 1/(1 + 1) = **1/2**. **Deep point:** the conjugate exposed the race's fine structure — √(x² + x) is x·√(1 + 1/x), which is x plus a half-unit correction; the limit is that correction's coefficient, exactly the \"hidden half-step\" the ∞ − ∞ form was hiding.",
+      "**NEB-style (6m): Classify the form and evaluate lim_{x→0⁺} (sin x)^{tan x}.** — **Form:** base → 0⁺, exponent → 0 ⟹ **0⁰**. **Log bridge:** the limit is e^L with L = lim tan x·ln(sin x) — a **0·(−∞)** form. **Flip:** L = lim ln(sin x)/(cot x) — now −∞/∞ ✓. **L'Hôpital:** d/dx ln(sin x) = cos x/sin x = cot x; d/dx cot x = −cosec²x ⟹ ratio = cot x/(−cosec²x) = −sin x·cos x → **0**. **Limit: e⁰ = 1.** **Deep point:** the flip choice mattered — flipping tan x into cot x in the denominator made both derivatives trigonometric and the product collapsed to −sin x cos x; power forms are log races, and the flip that simplifies the derivatives wins.",
+      "***The flip choice*** - x ln x: flip ln x into the numerator (ln x/(1/x)) not x into the log - the derivative that simplifies wins."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Indeterminate forms\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete NEB answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Indeterminate forms — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Seven indeterminate forms: 0/0, inf/inf, 0inf, inf-inf, 1^inf, 0^0, inf^0. Cures: 0/0 factor/conjugate/steer/L'Hopital; inf/inf degrees or dominant division; 0inf flip a factor; inf-inf merge fractions; power forms via f…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "f^g = e^{g·ln f} (the power-form bridge)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "0·∞ ⟹ f/g = f/(1/g) — flip the factor that simplifies",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "An indeterminate form describes a shape, never a value; the same 0/0 may hide any limit.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Reading $0/0$ as the answer",
+          "it means substitution failed, and the limit may be anything."
+        ],
+        [
+          "Common error",
+          "Applying L'Hôpital to $0\\cdot\\infty$ or $\\infty-\\infty$ without first rewriting as a quotient."
+        ],
+        [
+          "Common error",
+          "Differentiating only the numerator and forgetting the denominator."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "f^g = e^{g·ln f} (the power-form bridge)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "0·∞ ⟹ f/g = f/(1/g) — flip the factor that simplifies",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Name the form, name the cure, then compute - the diagnosis carries the method mark.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "$\\lim_{x\\to0}\\frac{\\sin x}{x^2}$ is $0/0$. After one L'Hôpital step the quotient:",
+          "B",
+          "Differentiating gives $\\frac{\\cos x}{2x}$, which diverges. L'Hôpital is uninformative and the squeeze theorem gives the true limit $0$."
+        ],
+        [
+          "Q2",
+          "Which of these is NOT an indeterminate form?",
+          "C",
+          "A non-zero number over zero gives $\\infty$ (or $-\\infty$), a determinate divergence."
+        ],
+        [
+          "Q3",
+          "$\\lim_{n\\to\\infty}(1+\\frac3n)^n$ equals:",
+          "C",
+          "The general form is $e^k$ with $k=3$."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Indeterminate forms — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Indeterminate forms  diagram",
+      "schematic": true,
+      "nodes": [
+        "",
+        "Indeterminate forms",
+        "1. Topic Introduction — The Companion Doorway to Indeterminate Forms",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Forms as Races Between Rates",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Indeterminate forms — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Indeterminate forms labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Seven indeterminate forms: 0/0, inf/inf, 0inf, inf-inf, 1^inf, 0^0, inf^0. Cures: 0/0 factor/conjugate/steer/L'Hopital; inf/inf degrees or dominant division; 0inf flip a factor; inf-inf merge fractions; power forms via f^g = e^(g ln f). Forms are races between rates; orders of vanishing decide. Form checks are hypothesis tests - name the form before every technique.",
+        "f^g = e^{g·ln f} (the power-form bridge)",
+        "0·∞ ⟹ f/g = f/(1/g) — flip the factor that simplifies"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Indeterminate forms",
+    "classification": "Syllabus topic",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The seven indeterminate forms are races between rates whose outcomes the tools must time: 0/0 and ∞/∞ by factoring, degrees, or L'Hôpital; 0·∞ by flipping a factor; ∞ − ∞ by merging; the power trio by the log bridge. Orders of vanishing are the race schedule, form checks are hypothesis tests, and the flip that simplifies the derivatives is the winning move. Name the form, name the cure, verify the verdict — the forms are the subject's work orders, never its answers.",
+          "An indeterminate form describes a shape, never a value; the same 0/0 may hide any limit.",
+          "Seven indeterminate forms: 0/0, inf/inf, 0*inf, inf-inf, 1^inf, 0^0, inf^0. Cures: 0/0 factor/conjugate/steer/L'Hopital; inf/inf degrees or dominant division; 0*inf flip a factor; inf-inf merge fractions; power forms via f^g = e^(g ln f). Forms are races between rates; orders of vanishing decide. Form checks are hypothesis tests - name the form before every technique."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Companion Doorway to Indeterminate Forms",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Forms as Races Between Rates",
+          "4. Deep Conceptual — Form Checks Are Hypothesis Tests",
+          "0/0 is a work order, not an answer."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "f^g = e^{g·ln f} (the power-form bridge)",
+          "0·∞ ⟹ f/g = f/(1/g) — flip the factor that simplifies"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The flip choice*** - x ln x: flip ln x into the numerator (ln x/(1/x)) not x into the log - the derivative that simplifies wins."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "Reading $0/0$ as the answer — it means substitution failed, and the limit may be anything.",
+          "Applying L'Hôpital to $0\\cdot\\infty$ or $\\infty-\\infty$ without first rewriting as a quotient.",
+          "Differentiating only the numerator and forgetting the denominator."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Name the form, name the cure, then compute - the diagnosis carries the method mark.",
+          "Re-check the form after every transformation; forms can reappear mid-solution."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "**NEB-style (6m): Classify the form and evaluate lim_{x→0} (e^{4x} − 1)/(tan 2x).** — **Form check:** (1 − 1)/0 = **0/0** ✓. **Cure — coefficient ratio:** e^{4x} − 1 ~ 4x (order 1, coefficient 4); tan 2x ~ 2x (order 1, coefficient 2) ⟹ same order ⟹ limit = 4/2 = **2**. **Rigorous version:** [(e^{4x} − 1)/(4x)]·[(2x)/(tan 2x)]·2 → 1·1·2 = 2 ✓. **Deep point:** the form check selected the cure (same-order 0/0 ⟹ coefficient ratio); the stars certified it — diagnosis, cure, verification in three named moves.",
+          "**NEB-style (5m): Classify the form and evaluate lim_{x→∞} x·e^{−x}.** — **Form:** ∞ · 0 — the **0·∞ species** (x → ∞, e^{−x} → 0). **Flip:** x·e^{−x} = x/eˣ — now **∞/∞** ✓. **Ladder verdict:** exponential dominates any power ⟹ **0**. **L'Hôpital check:** x/eˣ → 1/eˣ → 0 ✓. **Deep point:** the flip converted a product race into a quotient race where the ladder's rungs decide; flipping the *polynomial* down (rather than the exponential up) keeps the derivatives friendly — flip toward simplicity."
+        ]
+      }
+    ]
+  }
 }

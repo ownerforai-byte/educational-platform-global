@@ -392,6 +392,383 @@
       "caption": "Ionic crystal lattice structure (NaCl)",
       "imageUrl": null,
       "searchQuery": "sodium chloride ionic crystal lattice structure diagram"
+    },
+    {
+      "title": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+        "1. Topic Introduction — Solids That Fight the Air",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Efflorescent: hydrate loses lattice water (VP of hydrate > air moisture): Na₂CO₃·10H₂O, Na₂SO₄·10H₂O. Hygroscopic: absorbs moisture, stays solid: CaO, silica gel, P₂O₅, conc. H₂SO₄. Deliquescent: absorbs and dissolves (solution VP < air moisture): CaCl₂·6H₂O, MgCl₂·6H₂O, ZnCl₂, FeCl₃, KOH. Water of crystallisation: CuSO₄·5H₂O (blue→white test), FeSO₄·7H₂O, Na₂CO₃·10H₂O, gypsum 2H₂O. Crystallisation: nucleation + growth from saturated solution. Rule: water moves high VP → low VP.",
+        "- Na₂CO₃·10H₂O → Na₂CO₃·H₂O + 9H₂O (efflorescence)\n- CuSO₄·5H₂O → CuSO₄ + 5H₂O (heat); CuSO₄ + 5H₂O → blue (test)\n- CaCl₂·6H₂O → CaCl₂ solution (deliquescence)\n- CaO + H₂O → Ca(OH)₂ (hygroscopic reaction)"
+      ],
+      "source": "hd-enrichment"
     }
-  ]
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "states-of-matter",
+    "syllabusIndex": 83,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Liquid state: physical properties of liquids — evaporation and condensation, vapour pressure and boiling point, surface tension and viscosity (qualitative idea only)",
+      "Liquid crystals and their applications",
+      "Solid state: types of solids, amorphous and crystalline solids"
+    ],
+    "leadsTo": [
+      "Introduction to unit crystal lattice and unit cell"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "States of Matter",
+    "nebPriorityScore": 60,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 83,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (States of Matter), \"Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization\" is a quantitative concept topic. It builds on: Liquid crystals and their applications; Solid state: types of solids, amorphous and crystalline solids. It prepares the learner for: Introduction to unit crystal lattice and unit cell. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "One vapour-pressure gradient explains all three behaviours — the same rule that drives evaporation (topic 47) drives every drying agent and every crumbling hydrate.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Liquid crystals and their applications and Solid state: types of solids, amorphous and crystalline solids before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "One vapour-pressure gradient explains all three behaviours — the same rule that drives evaporation (topic 47) drives every drying agent and every crumbling hydrate."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Efflorescent: hydrate loses lattice water (VP of hydrate > air moisture): Na₂CO₃·10H₂O, Na₂SO₄·10H₂O. Hygroscopic: absorbs moisture, stays solid: CaO, silica gel, P₂O₅, conc. H₂SO₄. Deliquescent: absorbs and dissolves (solution VP < air moisture): CaCl₂·6H₂O, MgCl₂·6H₂O, ZnCl₂, FeCl₃, KOH. Water of crystallisation: CuSO₄·5H₂O (blue→white test), FeSO₄·7H₂O, Na₂CO₃·10H₂O, gypsum 2H₂O. Crystallisation: nucleation + growth from saturated solution. Rule: water moves high VP → low VP. · One vapour-pressure gradient explains all three behaviours — the same rule that drives evaporation (topic 47) drives every drying agent and every crumbling hydrate."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Na₂CO₃·10H₂O → Na₂CO₃·H₂O + 9H₂O (efflorescence)\n- CuSO₄·5H₂O → CuSO₄ + 5H₂O (heat); CuSO₄ + 5H₂O → blue (test)\n- CaCl₂·6H₂O → CaCl₂ solution (deliquescence)\n- CaO + H₂O → Ca(OH)₂ (hygroscopic reaction)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Solids That Fight the Air → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The desiccator — a glass vessel over silica gel or CaCl₂ keeps tongs-dry samples and cools red-hot crucibles without them gaining weight — humidity control by deliquescence. · Classify: anhydrous CaCl₂, washing soda, silica gel, FeCl₃, gypsum — with reasons. · Why does a bottle of KOH left open end up half-full of liquid?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "In definitions, include the observable outcome (powder / damp solid / solution) plus one example each — a definition without an example loses the second mark. · Direction mnemonic: \"efflorescent = exhalation (loses); deliquescent = drinks and dissolves; hygroscopic = humects (damp only)\". Waters: blue vitriol 5, green 7, washing soda 10, gypsum 2. Blue→white→blue = CuSO₄ water test."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Solid state: types of solids, amorphous and crystalline solids",
+      "Read the core definition: One vapour-pressure gradient explains all three behaviours — the same rule that drives evaporation (topic 47) drives every drying agent and…",
+      "Study 1. Topic Introduction — Solids That Fight the Air",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "O…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Solids That Fight the Air",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "C…",
+        "Wh…",
+        "Des…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Cla…"
+      ],
+      "examFocus": [
+        "…",
+        "D…"
+      ]
+    },
+    "summary": "Three solids, one gradient of water vapour. **Efflorescent** hydrates sit above the air's moisture pressure and bleed their lattice water out — washing soda and Glauber's salt powder themselves on the shelf. **Hygroscopic** solids sip moisture and stay whole — quicklime, silica gel, P₂O₅, the desiccator's residents. **Deliquescent** salts drink past the saturation point and dissolve into their own drink — CaCl₂·6H₂O, MgCl₂·6H₂O, KOH, FeCl₃, ending as puddles. The deciding rule is vapour pressure: water always flows high → low, so a hydrate with higher VP than the air dries out while a salt whose saturated solution has lower VP never stops absorbing. Inside the lattice, **water of crystallisation** is stoichiometric architecture — five waters in blue vitriol, ten in washing soda, two in gypsum — and the blue→white→blue copper cycle turns that hidden water into the standard test for moisture itself."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): Define efflorescent, hygroscopic and deliquescent substances, giving two examples of each.** — **Efflorescent substances** are hydrated salts that spontaneously **lose their water of crystallisation** to the atmosphere at ordinary temperature, crumbling into a lower hydrate or powder — e.g. **washing soda (Na₂CO₃·10H₂O)** and **Glauber's salt (Na₂SO₄·10H₂O)**. **Hygroscopic substances** absorb moisture from the air and remain **damp solids without dissolving** — e.g. **quicklime (CaO)** and **silica gel** (also anhydrous P₂O₅, concentrated H₂SO₄). **Deliquescent substances** absorb moisture so abundantly that they **dissolve in the absorbed water**, forming a concentrated solution — e.g. **calcium chloride (CaCl₂·6H₂O)** and **potassium hydroxide (KOH)** (also MgCl₂·6H₂O, FeCl₃, ZnCl₂).",
+      "**NEB-style (2m): Explain efflorescence and deliquescence on the basis of vapour pressure.** — Water vapour always migrates from a region of **higher vapour pressure to lower**. **Efflorescence:** the vapour pressure of the hydrated crystal is **higher** than the partial pressure of water vapour in the surrounding air, so the crystal loses its lattice water to the air and crumbles (Na₂CO₃·10H₂O). **Deliquescence:** the vapour pressure of the substance's saturated solution is **lower** than the moisture pressure of the air, so water vapour keeps condensing onto the solid, diluting the surface solution, which never reaches equilibrium until the whole solid has dissolved (CaCl₂·6H₂O). Hygroscopicity is the intermediate case — moisture is adsorbed but the solid never dissolves.",
+      "**NEB-style (2m): Why is anhydrous copper sulphate used to test for the presence of water?** — Anhydrous copper sulphate is **white**; when it contacts water it re-forms the hydrated salt **CuSO₄·5H₂O, which is blue**: CuSO₄ (white) + 5H₂O → CuSO₄·5H₂O (blue). The colour change is sharp, rapid and reversible, so a drop of any liquid that contains water turns the white powder blue — the standard laboratory test for water (used, for example, to check whether an organic distillate is dry).",
+      "***The desiccator*** — a glass vessel over silica gel or CaCl₂ keeps tongs-dry samples and cools red-hot crucibles without them gaining weight — humidity control by deliquescence.",
+      "Explain: Efflorescent: hydrate loses lattice water (VP of hydrate > air moisture): Na₂CO₃·10H₂O, Na₂SO₄·10H₂O. Hygroscopic: absorbs moisture, stays solid: CaO, silica gel, P₂O₅, conc. H₂SO₄. Deliquescent: absorbs and dissolves (solution VP < air moisture): CaCl₂·6H₂O, MgCl₂·6H₂O, ZnCl₂, FeCl₃, KOH. Water of crystallisation: CuSO₄·5H₂O (blue→white test), FeSO₄·7H₂O, Na₂CO₃·10H₂O, gypsum 2H₂O. Crystallisation: nucleation + growth from saturated solution. Rule: water moves high VP → low VP."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Efflorescent: hydrate loses lattice water (VP of hydrate > air moisture): Na₂CO₃·10H₂O, Na₂SO₄·10H₂O. Hygroscopic: absorbs moisture, stays solid: CaO, silica gel, P₂O₅, conc. H₂SO₄. Deliquescent: absorbs and dissolves (s…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Na₂CO₃·10H₂O → Na₂CO₃·H₂O + 9H₂O (efflorescence)\n- CuSO₄·5H₂O → CuSO₄ + 5H₂O (heat); CuSO₄ + 5H₂O → blue (test)\n- CaCl₂·6H₂O → CaCl₂ solution (deliquescence)\n- CaO + H₂O → Ca(OH)₂ (hygroscopic reaction)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "One vapour-pressure gradient explains all three behaviours — the same rule that drives evaporation (topic 47) drives every drying agent and every crumbling hydrate.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ All solids are crystalline. ✅ Glass, rubber and plastics are amorphous",
+          "no repeating lattice."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Na₂CO₃·10H₂O → Na₂CO₃·H₂O + 9H₂O (efflorescence)\n- CuSO₄·5H₂O → CuSO₄ + 5H₂O (heat); CuSO₄ + 5H₂O → blue (test)\n- CaCl₂·6H₂O → CaCl₂ solution (deliquescence)\n- CaO + H₂O → Ca(OH)₂ (hygroscopic reaction)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Direction mnemonic: \"efflorescent = exhalation (loses); deliquescent = drinks and dissolves; hygroscopic = humects (damp only)\". Waters: blue vitriol 5, green 7, washing soda 10, gypsum 2. Blue→white→blue = CuSO₄ water t…",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Washing soda left in air crumbles because it is:",
+          "C",
+          "It loses its 10 waters of crystallisation."
+        ],
+        [
+          "Q2",
+          "CaCl2.6H2O left in air forms a puddle because it is:",
+          "C",
+          "Absorbs moisture and dissolves in it."
+        ],
+        [
+          "Q3",
+          "Silica gel is:",
+          "B",
+          "Adsorbs moisture without dissolving - reusable desiccant."
+        ],
+        [
+          "Q4",
+          "Water of crystallisation in blue vitriol is:",
+          "B",
+          "CuSO4.5H2O."
+        ],
+        [
+          "Q5",
+          "Anhydrous CuSO4 detects water by turning:",
+          "A",
+          "White to blue on hydration."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Temperature–time heating curve",
+      "type": "line-graph",
+      "xAxis": "Time (with constant heat input)",
+      "yAxis": "Temperature (°C)",
+      "relation": "Flat plateaus occur during phase change (latent heat)",
+      "shapeDescription": "Rising line, horizontal plateau, rising line again",
+      "examUse": "Distinguish specific heat from latent heat",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization States of Matter diagram",
+      "schematic": true,
+      "nodes": [
+        "Solid state: types of solids, amorphous and crystalline solids",
+        "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+        "1. Topic Introduction — Solids That Fight the Air",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Efflorescent: hydrate loses lattice water (VP of hydrate > air moisture): Na₂CO₃·10H₂O, Na₂SO₄·10H₂O. Hygroscopic: absorbs moisture, stays solid: CaO, silica gel, P₂O₅, conc. H₂SO₄. Deliquescent: absorbs and dissolves (solution VP < air moisture): CaCl₂·6H₂O, MgCl₂·6H₂O, ZnCl₂, FeCl₃, KOH. Water of crystallisation: CuSO₄·5H₂O (blue→white test), FeSO₄·7H₂O, Na₂CO₃·10H₂O, gypsum 2H₂O. Crystallisation: nucleation + growth from saturated solution. Rule: water moves high VP → low VP.",
+        "- Na₂CO₃·10H₂O → Na₂CO₃·H₂O + 9H₂O (efflorescence)\n- CuSO₄·5H₂O → CuSO₄ + 5H₂O (heat); CuSO₄ + 5H₂O → blue (test)\n- CaCl₂·6H₂O → CaCl₂ solution (deliquescence)\n- CaO + H₂O → Ca(OH)₂ (hygroscopic reaction)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Efflorescent, deliquescent and hygroscopic solids; crystallization and crystal growth; water of crystallization",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Three solids, one gradient of water vapour. **Efflorescent** hydrates sit above the air's moisture pressure and bleed their lattice water out — washing soda and Glauber's salt powder themselves on the shelf. **Hygroscopic** solids sip moisture and stay whole — quicklime, silica gel, P₂O₅, the desiccator's residents. **Deliquescent** salts drink past the saturation point and dissolve into their own drink — CaCl₂·6H₂O, MgCl₂·6H₂O, KOH, FeCl₃, ending as puddles. The deciding rule is vapour pressure: water always flows high → low, so a hydrate with higher VP than the air dries out while a salt whose saturated solution has lower VP never stops absorbing. Inside the lattice, **water of crystallisation** is stoichiometric architecture — five waters in blue vitriol, ten in washing soda, two in gypsum — and the blue→white→blue copper cycle turns that hidden water into the standard test for moisture itself.",
+          "One vapour-pressure gradient explains all three behaviours — the same rule that drives evaporation (topic 47) drives every drying agent and every crumbling hydrate.",
+          "Efflorescent: hydrate loses lattice water (VP of hydrate > air moisture): Na₂CO₃·10H₂O, Na₂SO₄·10H₂O. Hygroscopic: absorbs moisture, stays solid: CaO, silica gel, P₂O₅, conc. H₂SO₄. Deliquescent: absorbs and dissolves (solution VP < air moisture): CaCl₂·6H₂O, MgCl₂·6H₂O, ZnCl₂, FeCl₃, KOH. Water of crystallisation: CuSO₄·5H₂O (blue→white test), FeSO₄·7H₂O, Na₂CO₃·10H₂O, gypsum 2H₂O. Crystallisation: nucleation + growth from saturated solution. Rule: water moves high VP → low VP."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Solids That Fight the Air",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Efflorescent substances lose their water of crystallisation to the atmosphere; deliquescent substances absorb moisture from the atmosphere and dissolve in it.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Na₂CO₃·10H₂O → Na₂CO₃·H₂O + 9H₂O (efflorescence)\n- CuSO₄·5H₂O → CuSO₄ + 5H₂O (heat); CuSO₄ + 5H₂O → blue (test)\n- CaCl₂·6H₂O → CaCl₂ solution (deliquescence)\n- CaO + H₂O → Ca(OH)₂ (hygroscopic reaction)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The desiccator*** — a glass vessel over silica gel or CaCl₂ keeps tongs-dry samples and cools red-hot crucibles without them gaining weight — humidity control by deliquescence."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All solids are crystalline. ✅ Glass, rubber and plastics are amorphous — no repeating lattice."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Direction mnemonic: \"efflorescent = exhalation (loses); deliquescent = drinks and dissolves; hygroscopic = humects (damp only)\". Waters: blue vitriol 5, green 7, washing soda 10, gypsum 2. Blue→white→blue = CuSO₄ water test.",
+          "In definitions, include the *observable outcome* (powder / damp solid / solution) plus one example each — a definition without an example loses the second mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): Define efflorescent, hygroscopic and deliquescent substances, giving two examples of each.** — **Efflorescent substances** are hydrated salts that spontaneously **lose their water of crystallisation** to the atmosphere at ordinary temperature, crumbling into a lower hydrate or powder — e.g. **washing soda (Na₂CO₃·10H₂O)** and **Glauber's salt (Na₂SO₄·10H₂O)**. **Hygroscopic substances** absorb moisture from the air and remain **damp solids without dissolving** — e.g. **quicklime (CaO)** and **silica gel** (also anhydrous P₂O₅, concentrated H₂SO₄). **Deliquescent substances** absorb moisture so abundantly that they **dissolve in the absorbed water**, forming a concentrated solution — e.g. **calcium chloride (CaCl₂·6H₂O)** and **potassium hydroxide (KOH)** (also MgCl₂·6H₂O, FeCl₃, ZnCl₂).",
+          "**NEB-style (2m): Explain efflorescence and deliquescence on the basis of vapour pressure.** — Water vapour always migrates from a region of **higher vapour pressure to lower**. **Efflorescence:** the vapour pressure of the hydrated crystal is **higher** than the partial pressure of water vapour in the surrounding air, so the crystal loses its lattice water to the air and crumbles (Na₂CO₃·10H₂O). **Deliquescence:** the vapour pressure of the substance's saturated solution is **lower** than the moisture pressure of the air, so water vapour keeps condensing onto the solid, diluting the surface solution, which never reaches equilibrium until the whole solid has dissolved (CaCl₂·6H₂O). Hygroscopicity is the intermediate case — moisture is adsorbed but the solid never dissolves."
+        ]
+      }
+    ]
+  }
 }

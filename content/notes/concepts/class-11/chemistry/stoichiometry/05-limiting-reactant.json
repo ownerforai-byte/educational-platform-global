@@ -316,5 +316,389 @@
   ],
   "importantTasks": [
     "Solve two limiting-reactant problems including leftover excess."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Limiting reactant and excess reactant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Calculations based on mole concept",
+        "Limiting reactant and excess reactant",
+        "1. Topic Introduction — The Reactant That Runs Out First",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limiting reactant and excess reactant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Identification: mol ÷ coefficient, smallest wins. Yield follows the limiting reactant. Mg/O₂ (2023): Mg limiting, 8 g MgO. H₂/O₂ (2024): O₂ limiting, 72 g H₂O.",
+        "- Quotient = n(reactant) ÷ coefficient\n- Product moles = limiting moles × (product coefficient ÷ limiting coefficient)\n- Excess left = n(initial) − n(consumed)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "stoichiometry",
+    "syllabusIndex": 52,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Avogadro's law and some deductions: molecular mass and vapour density, molecular mass and volume of gas, molecular mass and number of particles",
+      "Mole and its relation with mass, volume and number of particles",
+      "Calculations based on mole concept"
+    ],
+    "leadsTo": [
+      "Theoretical yield, experimental yield and % yield",
+      "Calculation of empirical and molecular formula from % composition (solving related numerical problems)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Stoichiometry",
+    "nebPriorityScore": 66,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 52,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Stoichiometry), \"Limiting reactant and excess reactant\" is a quantitative concept topic. It builds on: Mole and its relation with mass, volume and number of particles; Calculations based on mole concept. It prepares the learner for: Theoretical yield, experimental yield and % yield; Calculation of empirical and molecular formula from % composition (solving related numerical problems). NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "mol ÷ coefficient — the only valid comparison; raw mole counts mislead.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Mole and its relation with mass, volume and number of particles and Calculations based on mole concept before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "mol ÷ coefficient — the only valid comparison; raw mole counts mislead."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Identification: mol ÷ coefficient, smallest wins. Yield follows the limiting reactant. Mg/O₂ (2023): Mg limiting, 8 g MgO. H₂/O₂ (2024): O₂ limiting, 72 g H₂O. · mol ÷ coefficient — the only valid comparison; raw mole counts mislead."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Quotient = n(reactant) ÷ coefficient\n- Product moles = limiting moles × (product coefficient ÷ limiting coefficient)\n- Excess left = n(initial) − n(consumed)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Reactant That Runs Out First → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: limiting reactant, excess reactant (within Stoichiometry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "10 g H₂ + 64 g O₂ — O₂ limiting (quotient 2 vs 2.5): 72 g water maximum, 2 g H₂ unreacted (NEB 2024). · In 2H₂ + O₂ → 2H₂O with 3 mol H₂ and 1 mol O₂, which is limiting and how much H₂ remains?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "NEB gives method marks for the mole table — always show n, coefficient, quotient columns. · \"Divide each mole by its coefficient — smallest quotient = limiting.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Calculations based on mole concept",
+      "Read the core definition: mol ÷ coefficient — the only valid comparison; raw mole counts mislead.",
+      "Study 1. Topic Introduction — The Reactant That Runs Out First",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Reactant That Runs Out First",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "I…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "I…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "The **limiting reactant** — identified by dividing each reactant's moles by its equation coefficient and taking the smallest quotient — is completely consumed and caps the product yield; the excess reactant is partly left over. 4.8 g Mg + 6.4 g O₂: Mg limiting → 8.0 g MgO (NEB 2023). 10 g H₂ + 64 g O₂: O₂ limiting → 72 g H₂O with 2 g H₂ left (NEB 2024). Product calculations must always start from the limiting reactant, never the excess."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2023 (3m): 4.8 g of magnesium is burnt in 6.4 g of oxygen. Identify the limiting reactant and calculate the mass of MgO formed. (Mg = 24, O = 16)** — 2Mg + O₂ → 2MgO. n(Mg) = 0.20 mol (quotient 0.10); n(O₂) = 0.20 mol (quotient 0.20). **Mg is limiting.** n(MgO) = 0.20 mol → m = 0.20 × 40 = **8.0 g MgO**; O₂ left = 0.10 mol = 3.2 g.",
+      "***10 g H₂ + 64 g O₂*** — O₂ limiting (quotient 2 vs 2.5): 72 g water maximum, 2 g H₂ unreacted (NEB 2024).",
+      "Explain: Identification: mol ÷ coefficient, smallest wins. Yield follows the limiting reactant. Mg/O₂ (2023): Mg limiting, 8 g MgO. H₂/O₂ (2024): O₂ limiting, 72 g H₂O."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Limiting reactant and excess reactant\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Limiting reactant and excess reactant — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Identification: mol ÷ coefficient, smallest wins. Yield follows the limiting reactant. Mg/O₂ (2023): Mg limiting, 8 g MgO. H₂/O₂ (2024): O₂ limiting, 72 g H₂O.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Quotient = n(reactant) ÷ coefficient\n- Product moles = limiting moles × (product coefficient ÷ limiting coefficient)\n- Excess left = n(initial) − n(consumed)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "mol ÷ coefficient — the only valid comparison; raw mole counts mislead.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Limiting vs excess",
+          "limiting = runs out first, controls yield; excess = left over, irrelevant to yield."
+        ],
+        [
+          "\"Smallest quotient\" vs \"smallest moles\"",
+          "0.2 mol with coefficient 1 beats 0.2 mol with coefficient 2 — always divide by the coefficient first."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Quotient = n(reactant) ÷ coefficient\n- Product moles = limiting moles × (product coefficient ÷ limiting coefficient)\n- Excess left = n(initial) − n(consumed)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Divide each mole by its coefficient — smallest quotient = limiting.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The limiting reactant is the one that:",
+          "B",
+          "It caps the yield."
+        ],
+        [
+          "Q2",
+          "Compare reactants by:",
+          "C",
+          "The quotient rule."
+        ],
+        [
+          "Q3",
+          "4.8 g Mg + 6.4 g O₂: limiting reactant is:",
+          "A",
+          "Quotient 0.10 vs 0.20."
+        ],
+        [
+          "Q4",
+          "Mass of MgO formed in the above:",
+          "B",
+          "0.2 mol × 40."
+        ],
+        [
+          "Q5",
+          "10 g H₂ + 64 g O₂: limiting reagent is:",
+          "B",
+          "Quotient 2 vs 2.5."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Limiting reactant and excess reactant — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant Stoichiometry diagram",
+      "schematic": true,
+      "nodes": [
+        "Calculations based on mole concept",
+        "Limiting reactant and excess reactant",
+        "1. Topic Introduction — The Reactant That Runs Out First",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Limiting reactant and excess reactant — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Limiting reactant and excess reactant labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Identification: mol ÷ coefficient, smallest wins. Yield follows the limiting reactant. Mg/O₂ (2023): Mg limiting, 8 g MgO. H₂/O₂ (2024): O₂ limiting, 72 g H₂O.",
+        "- Quotient = n(reactant) ÷ coefficient\n- Product moles = limiting moles × (product coefficient ÷ limiting coefficient)\n- Excess left = n(initial) − n(consumed)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Limiting reactant and excess reactant",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The **limiting reactant** — identified by dividing each reactant's moles by its equation coefficient and taking the smallest quotient — is completely consumed and caps the product yield; the excess reactant is partly left over. 4.8 g Mg + 6.4 g O₂: Mg limiting → 8.0 g MgO (NEB 2023). 10 g H₂ + 64 g O₂: O₂ limiting → 72 g H₂O with 2 g H₂ left (NEB 2024). Product calculations must always start from the limiting reactant, never the excess.",
+          "**mol ÷ coefficient** — the only valid comparison; raw mole counts mislead.",
+          "Identification: mol ÷ coefficient, smallest wins. Yield follows the limiting reactant. Mg/O₂ (2023): Mg limiting, 8 g MgO. H₂/O₂ (2024): O₂ limiting, 72 g H₂O."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Reactant That Runs Out First",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The limiting reactant is completely consumed and determines the maximum amount of product.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Quotient = n(reactant) ÷ coefficient\n- Product moles = limiting moles × (product coefficient ÷ limiting coefficient)\n- Excess left = n(initial) − n(consumed)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***10 g H₂ + 64 g O₂*** — O₂ limiting (quotient 2 vs 2.5): 72 g water maximum, 2 g H₂ unreacted (NEB 2024)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Limiting vs excess:** limiting = runs out first, controls yield; excess = left over, irrelevant to yield.",
+          "**\"Smallest quotient\" vs \"smallest moles\":** 0.2 mol with coefficient 1 beats 0.2 mol with coefficient 2 — always divide by the coefficient first."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Divide each mole by its coefficient — smallest quotient = limiting.\"",
+          "NEB gives method marks for the mole table — always show n, coefficient, quotient columns."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2023 (3m): 4.8 g of magnesium is burnt in 6.4 g of oxygen. Identify the limiting reactant and calculate the mass of MgO formed. (Mg = 24, O = 16)** — 2Mg + O₂ → 2MgO. n(Mg) = 0.20 mol (quotient 0.10); n(O₂) = 0.20 mol (quotient 0.20). **Mg is limiting.** n(MgO) = 0.20 mol → m = 0.20 × 40 = **8.0 g MgO**; O₂ left = 0.10 mol = 3.2 g."
+        ]
+      }
+    ]
+  }
 }

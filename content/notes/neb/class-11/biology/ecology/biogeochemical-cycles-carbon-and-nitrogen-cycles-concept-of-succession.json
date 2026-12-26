@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "biology",
   "unitId": "ecology",
@@ -285,6 +285,404 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Biology (Ecology), \"Biogeochemical cycles: carbon and nitrogen cycles; concept of succession\" is a process & mechanism topic. It builds on: Concept of ecosystem, structural and functional aspects of pond and forest ecosystem; Food chain, food web, trophic level, ecological pyramids, productivity. It prepares the learner for: Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes; Ecological imbalances: Greenhouse effects and climate change, depletion of ozone layer, acid rain and biological invasion. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Facilitation: each seral stage modifies the environment so the next stage can establish — succession is ecosystem engineering by life itself.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Concept of ecosystem, structural and functional aspects of pond and forest ecosystem and Food chain, food web, trophic level, ecological pyramids, productivity before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Facilitation: each seral stage modifies the environment so the next stage can establish — succession is ecosystem engineering by life itself."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Carbon cycle: photosynthesis ↔ respiration; fossil-fuel combustion and deforestation raise CO₂ → greenhouse effect; ocean and limestone are sinks. · Nitrogen cycle: fixation (Rhizobium, Azotobacter, Anabaena, lightning, Haber) → nitrification (Nitrosomonas, Nitrobacter) → assimilation → ammonification → denitrification (Pseudomonas). · Succession: directional change → climax. Primary (xerosere: lichen → moss → herb → shrub → forest) vs secondary (faster, soil present). Sere, seral stages, pioneer, climax. · Facilitation: each seral stage modifies the environment so the next stage can establish — succession is ecosystem engineering by life itself."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Energy transfer (10% law, Lindeman): E(n+1) ≈ 0.1 × E(n) — 10,000 kJ of grass supports ~1,000 kJ of herbivores and ~100 kJ of carnivores. · Decomposition kinetics: litter mass decays exponentially, M(t) = M₀e^(−kt); warm, moist, oxygenated conditions raise k, waterlogged or cold ones lower it. · Population growth: exponential dN/dt = rN (J-curve) versus logistic dN/dt = rN(K − N)/K (S-curve) — the two models every ecology answer must contrast. · Succession: community change runs in predictable stages — pioneer → seral → climax — toward maximum biomass and nutrient cycling; the direction, not just the species list, is the answer."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Circles That Never End → 2. The Carbon Cycle → 3. The Nitrogen Cycle → 4. Ecological Succession (NEB 2022 & 2024)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: biogeochemical cycles, carbon, nitrogen cycles, concept of succession (within Ecology). · Out of scope here: topics of neighbouring units in Biology — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Lichen on bare rock — the pioneer of xerosere. · Rhizobium–legume — biological nitrogen fixation feeding crop rotation. · Why does a waterlogged soil lose fertility through denitrification?\n\nAnswer. Waterlogging fills soil pores with water, so oxygen disappears and the soil turns anaerobic. Anaerobic bacteria (Pseudomonas, Thiobacillus) then reduce nitrate (NO₃⁻) to gaseous N₂ and N₂O, which escape to the air — stripping the soil of the nitrate crops need. Nitrification is blocked at the same time. Remedies: drain and aerate the field, add compost and leguminous green manure (or Rhizobium/cyanobacteria inoculants) to restore fixed nitrogen."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: succession + xerosere (2022, 2024). Diagram-worthy: nitrogen cycle with bacteria labelled at each arrow; carbon cycle with fossil-fuel arrow. · \"Fix → Nitrify → Assimilate → Ammonify → Denitrify\" — the nitrogen cycle's five stations."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Food chain, food web, trophic level, ecological pyramids, productivity",
+      "Read the core definition: Facilitation: each seral stage modifies the environment so the next stage can establish — succession is ecosystem engineering by life itself…",
+      "Study 1. Topic Introduction — The Circles That Never End",
+      "Study 2. The Carbon Cycle",
+      "Study 3. The Nitrogen Cycle",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Circles That Never End",
+        "2. The Carbon Cycle",
+        "3. The Nitrogen Cycle",
+        "4. Ecological Succession (NEB 2022 & 2024)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "D…",
+        "Po…",
+        "Suc…",
+        "Carb…",
+        "Nitro…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "*…",
+        "Wh…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "workedPractice": [
+        "…",
+        "I…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Two great circles govern ecosystems: matter cycles while time marches. In the carbon cycle, photosynthesis and respiration trade CO₂ between air and life, with fossil fuels and limestone as deep sinks — until combustion and deforestation overload the balance. In the nitrogen cycle, N₂ must be fixed — by Rhizobium, Azotobacter, cyanobacteria heterocysts, lightning or the Haber process — then nitrified by Nitrosomonas and Nitrobacter, assimilated into proteins, ammonified from dead matter and finally returned to air by denitrifying Pseudomonas. Meanwhile the community itself evolves through succession: on bare rock, xerosere proceeds from lichen pioneers through mosses, herbs and shrubs to a climax forest, each stage preparing the soil for the next — the predictable arrow of ecological time."
+  },
+  "classification": {
+    "domain": "biology",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Ecology",
+    "nebPriorityScore": 59,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 31,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "biology",
+    "unitId": "ecology",
+    "syllabusIndex": 31,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Ecosystem ecology: Concept of ecology, biotic and abiotic factors, species interactions",
+      "Concept of ecosystem, structural and functional aspects of pond and forest ecosystem",
+      "Food chain, food web, trophic level, ecological pyramids, productivity"
+    ],
+    "leadsTo": [
+      "Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes",
+      "Ecological imbalances: Greenhouse effects and climate change, depletion of ozone layer, acid rain and biological invasion"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Short answer (2m):** What is a climax community?\n\n**Answer.** The **stable, self-perpetuating final community** of ecological succession, in equilibrium with the regional climate. It has maximum biomass and biodiversity and changes little unless the climate or substrate itself changes (e.g. the mixed forest that ends a xerosere).",
+      "***Lichen on bare rock*** — the pioneer of xerosere.",
+      "***Rhizobium–legume*** — biological nitrogen fixation feeding crop rotation.",
+      "Explain: Carbon cycle: photosynthesis ↔ respiration; fossil-fuel combustion and deforestation raise CO₂ → greenhouse effect; ocean and limestone are sinks.",
+      "Explain: Nitrogen cycle: fixation (Rhizobium, Azotobacter, Anabaena, lightning, Haber) → nitrification (Nitrosomonas, Nitrobacter) → assimilation → ammonification → denitrification (Pseudomonas)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Biogeochemical cycles: carbon and nitrogen cycles; concept of succession\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Carbon cycle: photosynthesis ↔ respiration; fossil-fuel combustion and deforestation raise CO₂ → greenhouse effect; ocean and limestone are sinks.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Nitrogen cycle: fixation (Rhizobium, Azotobacter, Anabaena, lightning, Haber) → nitrification (Nitrosomonas, Nitrobacter) → assimilation → ammonification → denitrification (Pseudomonas).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Succession: directional change → climax. Primary (xerosere: lichen → moss → herb → shrub → forest) vs secondary (faster, soil present). Sere, seral stages, pioneer, climax.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Energy transfer (10% law, Lindeman): E(n+1) ≈ 0.1 × E(n) — 10,000 kJ of grass supports ~1,000 kJ of herbivores and ~100 kJ of carnivores.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Decomposition kinetics: litter mass decays exponentially, M(t) = M₀e^(−kt); warm, moist, oxygenated conditions raise k, waterlogged or cold ones lower it.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Population growth: exponential dN/dt = rN (J-curve) versus logistic dN/dt = rN(K − N)/K (S-curve) — the two models every ecology answer must contrast.",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Nitrification vs nitrogen fixation",
+          "fixation = N₂ → NH₃ (Rhizobium, cyanobacteria); nitrification = NH₃ → NO₂⁻ → NO₃⁻ (Nitrosomonas, Nitrobacter)."
+        ],
+        [
+          "Denitrification vs ammonification",
+          "denitrification returns NO₃⁻ to N₂ gas (Pseudomonas); ammonification releases NH₃ from dead matter."
+        ],
+        [
+          "Primary vs secondary succession",
+          "primary starts lifeless (no soil); secondary restarts after disturbance with soil intact."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Energy transfer (10% law, Lindeman): E(n+1) ≈ 0.1 × E(n) — 10,000 kJ of grass supports ~1,000 kJ of herbivores and ~100 kJ of carnivores.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Decomposition kinetics: litter mass decays exponentially, M(t) = M₀e^(−kt); warm, moist, oxygenated conditions raise k, waterlogged or cold ones lower it.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Population growth: exponential dN/dt = rN (J-curve) versus logistic dN/dt = rN(K − N)/K (S-curve) — the two models every ecology answer must contrast.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Fix → Nitrify → Assimilate → Ammonify → Denitrify\" — the nitrogen cycle's five stations.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Nitrogen fixation converts N2 to:",
+          "B",
+          "NH3 first step."
+        ],
+        [
+          "Q2",
+          "The bacteria that fix atmospheric nitrogen in legume root nodules are:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Which biogeochemical cycle has NO gaseous phase?",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "Primary succession begins on:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "Denitrification converts nitrate to:",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession Ecology diagram",
+      "schematic": true,
+      "nodes": [
+        "Food chain, food web, trophic level, ecological pyramids, productivity",
+        "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession",
+        "1. Topic Introduction — The Circles That Never End",
+        "2. The Carbon Cycle",
+        "3. The Nitrogen Cycle",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Carbon cycle: photosynthesis ↔ respiration; fossil-fuel combustion and deforestation raise CO₂ → greenhouse effect; ocean and limestone are sinks.",
+        "Nitrogen cycle: fixation (Rhizobium, Azotobacter, Anabaena, lightning, Haber) → nitrification (Nitrosomonas, Nitrobacter) → assimilation → ammonification → denitrification (Pseudomonas).",
+        "Succession: directional change → climax. Primary (xerosere: lichen → moss → herb → shrub → forest) vs secondary (faster, soil present). Sere, seral stages, pioneer, climax.",
+        "Energy transfer (10% law, Lindeman): E(n+1) ≈ 0.1 × E(n) — 10,000 kJ of grass supports ~1,000 kJ of herbivores and ~100 kJ of carnivores.",
+        "Decomposition kinetics: litter mass decays exponentially, M(t) = M₀e^(−kt); warm, moist, oxygenated conditions raise k, waterlogged or cold ones lower it."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Biogeochemical cycles: carbon and nitrogen cycles; concept of succession",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Two great circles govern ecosystems: matter cycles while time marches. In the carbon cycle, photosynthesis and respiration trade CO₂ between air and life, with fossil fuels and limestone as deep sinks — until combustion and deforestation overload the balance. In the nitrogen cycle, N₂ must be fixed — by Rhizobium, Azotobacter, cyanobacteria heterocysts, lightning or the Haber process — then nitrified by Nitrosomonas and Nitrobacter, assimilated into proteins, ammonified from dead matter and finally returned to air by denitrifying Pseudomonas. Meanwhile the community itself evolves through succession: on bare rock, xerosere proceeds from lichen pioneers through mosses, herbs and shrubs to a climax forest, each stage preparing the soil for the next — the predictable arrow of ecological time.",
+          "**Facilitation:** each seral stage modifies the environment so the next stage can establish — succession is ecosystem engineering by life itself.",
+          "Carbon cycle: photosynthesis ↔ respiration; fossil-fuel combustion and deforestation raise CO₂ → greenhouse effect; ocean and limestone are sinks.",
+          "Nitrogen cycle: fixation (Rhizobium, Azotobacter, Anabaena, lightning, Haber) → nitrification (Nitrosomonas, Nitrobacter) → assimilation → ammonification → denitrification (Pseudomonas)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Circles That Never End",
+          "2. The Carbon Cycle",
+          "3. The Nitrogen Cycle",
+          "4. Ecological Succession (NEB 2022 & 2024)",
+          "Matter circles while energy marches: nutrients recycle within the ecosystem, but energy enters once as sunlight and leaves as heat — one-way flow through a cycling system."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Energy transfer (10% law, Lindeman): E(n+1) ≈ 0.1 × E(n) — 10,000 kJ of grass supports ~1,000 kJ of herbivores and ~100 kJ of carnivores.",
+          "Decomposition kinetics: litter mass decays exponentially, M(t) = M₀e^(−kt); warm, moist, oxygenated conditions raise k, waterlogged or cold ones lower it.",
+          "Population growth: exponential dN/dt = rN (J-curve) versus logistic dN/dt = rN(K − N)/K (S-curve) — the two models every ecology answer must contrast.",
+          "Succession: community change runs in predictable stages — pioneer → seral → climax — toward maximum biomass and nutrient cycling; the direction, not just the species list, is the answer.",
+          "Carbon cycle: CO2 ↔ organic C (photosynthesis/respiration/decomposition); fossil fuel combustion → CO2"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***Lichen on bare rock*** — the pioneer of xerosere.",
+          "***Rhizobium–legume*** — biological nitrogen fixation feeding crop rotation."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Nitrification vs nitrogen fixation:** fixation = N₂ → NH₃ (Rhizobium, cyanobacteria); nitrification = NH₃ → NO₂⁻ → NO₃⁻ (Nitrosomonas, Nitrobacter).",
+          "**Denitrification vs ammonification:** denitrification returns NO₃⁻ to N₂ gas (Pseudomonas); ammonification releases NH₃ from dead matter.",
+          "**Primary vs secondary succession:** primary starts lifeless (no soil); secondary restarts after disturbance with soil intact."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Fix → Nitrify → Assimilate → Ammonify → Denitrify\" — the nitrogen cycle's five stations.",
+          "Most-tested: succession + xerosere (2022, 2024). Diagram-worthy: nitrogen cycle with bacteria labelled at each arrow; carbon cycle with fossil-fuel arrow."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Short answer (2m):** What is a climax community?\n\n**Answer.** The **stable, self-perpetuating final community** of ecological succession, in equilibrium with the regional climate. It has maximum biomass and biodiversity and changes little unless the climate or substrate itself changes (e.g. the mixed forest that ends a xerosere)."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: Nitrogen fixation converts N2 to:",
     "saq": "5-mark SAQ: Two great circles govern ecosystems: matter cycles while time marches. In the carbon cycle, photosynthesis and respiration trade CO₂ between air and life, with fossil fuels and limestone as deep sinks — until combustion and deforestation overload the balance. In the nitrogen cycle, N₂ must be fixed — by Rhizobium, Azotobacter, cyanobacteria heterocysts, lightning or the Haber process — then nitrified by Nitrosomonas and Nitrobacter, assimilated into proteins, ammonified from dead matter and finally returned to air by denitrifying Pseudomonas. Meanwhile the community itself evolves through succession: on bare rock, xerosere proceeds from lichen pioneers through mosses, herbs and shrubs to a climax forest, each stage preparing the soil for the next — the predictable arrow of ecological time. Use Energy transfer (10% law, Lindeman): E(n+1) ≈ 0.1 × E(n) — 10,000 kJ of grass supports ~1,000 kJ of herbivores and ~100 kJ of carnivores.. Write five distinct 1-mark elements.",
@@ -302,6 +700,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/biology/ecology/04-biogeochemical-cycles-carbon-and-nitrogen-cycles-concept-of-succession.json"
     ]

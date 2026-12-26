@@ -263,5 +263,391 @@
       "**NEB-style (2m): Distinguish between a free radical, a carbocation and a carbanion.** — A **free radical** is a **neutral** species with an **unpaired electron** (seven electrons on carbon; paramagnetic), produced by **homolytic fission** — e.g. Cl· or CH₃·. A **carbocation** is a **positively charged carbon with only six valence electrons**, formed when carbon **loses** the shared pair during heterolysis — e.g. (CH₃)₃C⁺; it is electron-deficient and attacks as an **electrophile**. A **carbanion** is a **negatively charged carbon carrying an octet including the borrowed pair**, formed when carbon **retains** the bonding pair in heterolysis — e.g. CH₃⁻; it is electron-rich and behaves as a **nucleophile**. Charge, electron count and fission origin distinguish all three."
     ]
   },
-  "summary": "Every organic reaction starts with a bond breaking, and there are exactly two ways. **Homolytic fission** divides the shared pair **equally** — **A–B → A· + B·** — creating neutral **free radicals** with unpaired electrons; it favours non-polar bonds and needs **heat or light** (Cl₂ → 2Cl· in sunlight, starting the chain chlorination of methane). **Heterolytic fission** hands the **whole pair to the more electronegative atom** — **A–B → A⁺ + :B⁻** — creating ions; it favours polar bonds and polar solvents ((CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻; HCl → H⁺ + Cl⁻). The fission mode determines the intermediate — neutral 7-electron **radical**, positive 6-electron **carbocation** (electrophile), or electron-rich **carbanion** (nucleophile) — and thus selects the reagent class that drives the rest of the mechanism. Curly arrows (full head for pairs, fishhooks for single electrons) record every move."
+  "summary": "Every organic reaction starts with a bond breaking, and there are exactly two ways. **Homolytic fission** divides the shared pair **equally** — **A–B → A· + B·** — creating neutral **free radicals** with unpaired electrons; it favours non-polar bonds and needs **heat or light** (Cl₂ → 2Cl· in sunlight, starting the chain chlorination of methane). **Heterolytic fission** hands the **whole pair to the more electronegative atom** — **A–B → A⁺ + :B⁻** — creating ions; it favours polar bonds and polar solvents ((CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻; HCl → H⁺ + Cl⁻). The fission mode determines the intermediate — neutral 7-electron **radical**, positive 6-electron **carbocation** (electrophile), or electron-rich **carbanion** (nucleophile) — and thus selects the reagent class that drives the rest of the mechanism. Curly arrows (full head for pairs, fishhooks for single electrons) record every move.",
+  "diagrams": [
+    {
+      "title": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+        "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+        "1. Topic Introduction — How Bonds Break and Why It Matters",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mechanism: step-by-step bond breaking/making path; curly arrows — full head = electron pair, half head = single electron. Homolytic fission: pair splits equally -> free radicals (neutral, unpaired electron, 7e, paramagnetic); A-B -> A. + B.; favoured by non-polar bonds + heat/light; Cl2 -> 2Cl. (sunlight) initiates methane chlorination. Heterolytic fission: pair goes entirely to more electronegative atom -> cation + anion; A-B -> A+ + :B-; favoured by polar bonds + polar solvents; (CH3)3C-Cl -> (CH3)3C+ + Cl-; HCl -> H+ + Cl-. Intermediates: radical (neutral 7e), carbocation (positive 6e, electrophile), carbanion (negative, nucleophile).",
+        "- Homolysis: A–B → A· + B· (e.g. Cl₂ → 2Cl·)\n- Heterolysis: A–B → A⁺ + :B⁻ (e.g. (CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻)\n- Carbocation: 6 valence electrons, positive; carbanion: 8, negative; radical: 7, neutral"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "fundamental-principles-of-organic-chemistry",
+    "syllabusIndex": 72,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Isomerism in organic compounds: definition and classification of isomerism",
+      "Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism",
+      "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)"
+    ],
+    "leadsTo": [
+      "Electrophiles, nucleophiles and free-radicals",
+      "Inductive effect: +I and -I effect",
+      "Resonance effect: +R and -R effect"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Fundamental Principles of Organic Chemistry",
+    "nebPriorityScore": 65,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 72,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Fundamental Principles of Organic Chemistry), \"Preliminary idea of reaction mechanism: homolytic and heterolytic fission\" is a process & mechanism topic. It builds on: Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism; Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form). It prepares the learner for: Electrophiles, nucleophiles and free-radicals; Inductive effect: +I and -I effect. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The mode of fission selects the chemistry: split evenly and you get radicals running chain reactions; split unevenly and you get ions that attract or donate pairs — every mechanism is built from these two moves.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Structural isomerism and its types: chain isomerism, position isomerism, functional isomerism, metamerism and tautomerism and Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The mode of fission selects the chemistry: split evenly and you get radicals running chain reactions; split unevenly and you get ions that attract or donate pairs — every mechanism is built from these two moves."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Mechanism: step-by-step bond breaking/making path; curly arrows — full head = electron pair, half head = single electron. Homolytic fission: pair splits equally -> free radicals (neutral, unpaired electron, 7e, paramagnetic); A-B -> A. + B.; favoured by non-polar bonds + heat/light; Cl2 -> 2Cl. (sunlight) initiates methane chlorination. Heterolytic fission: pair goes entirely to more electronegative atom -> cation + anion; A-B -> A+ + :B-; favoured by polar bonds + polar solvents; (CH3)3C-Cl -> (CH3)3C+ + Cl-; HCl -> H+ + Cl-. Intermediates: radical (neutral 7e), carbocation (positive 6e, electrophile), carbanion (negative, nucleophile). · The mode of fission selects the chemistry: split evenly and you get radicals running chain reactions; split unevenly and you get ions that attract or donate pairs — every mechanism is built from these two moves."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Homolysis: A–B → A· + B· (e.g. Cl₂ → 2Cl·)\n- Heterolysis: A–B → A⁺ + :B⁻ (e.g. (CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻)\n- Carbocation: 6 valence electrons, positive; carbanion: 8, negative; radical: 7, neutral"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — How Bonds Break and Why It Matters → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: preliminary idea of reaction mechanism: homolytic, heterolytic fission (within Fundamental Principles of Organic Chemistry). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "One bond, two destinies — the C–Cl bond of tert-butyl chloride gives ions in water (heterolysis, substitution proceeds), while the Cl–Cl bond gives radicals in sunlight (homolysis, chlorination proceeds): the same chlorine, two different reaction worlds. · Define homolytic and heterolytic fission with one example and conditions of each. · Distinguish free radical, carbocation and carbanion in terms of charge, electrons and origin."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Write both fission equations with electron-half-arrows on the atoms — the notation itself is part of the expected answer. · Homo = equal = radicals (light/heat, non-polar); hetero = unequal = ions (polar bond, polar solvent). Radical neutral 7e; carbocation 6e positive; carbanion negative. Arrows: full head pair, fishhook single electron."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+      "Read the core definition: The mode of fission selects the chemistry: split evenly and you get radicals running chain reactions; split unevenly and you get ions that a…",
+      "Study 1. Topic Introduction — How Bonds Break and Why It Matters",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — How Bonds Break and Why It Matters",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…",
+        "Lim…"
+      ],
+      "applications": [
+        "…",
+        "D…",
+        "Di…",
+        "Exp…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ M…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Con…"
+      ],
+      "examFocus": [
+        "…",
+        "H…"
+      ]
+    },
+    "summary": "Every organic reaction starts with a bond breaking, and there are exactly two ways. **Homolytic fission** divides the shared pair **equally** — **A–B → A· + B·** — creating neutral **free radicals** with unpaired electrons; it favours non-polar bonds and needs **heat or light** (Cl₂ → 2Cl· in sunlight, starting the chain chlorination of methane). **Heterolytic fission** hands the **whole pair to the more electronegative atom** — **A–B → A⁺ + :B⁻** — creating ions; it favours polar bonds and polar solvents ((CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻; HCl → H⁺ + Cl⁻). The fission mode determines the intermediate — neutral 7-electron **radical**, positive 6-electron **carbocation** (electrophile), or electron-rich **carbanion** (nucleophile) — and thus selects the reagent class that drives the rest of the mechanism. Curly arrows (full head for pairs, fishhooks for single electrons) record every move."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): What is homolytic fission? Explain with an example.** — **Homolytic fission (homolysis)** is the breaking of a covalent bond in which the **shared electron pair is divided equally** between the two bonded atoms, each fragment receiving **one electron**. The products are **free radicals** — neutral species bearing an **unpaired electron**, denoted by a dot: **A–B → A· + B·**. Homolysis is favoured by **non-polar (symmetrical) bonds** and by **heat or ultraviolet light**. **Example:** in sunlight, **Cl₂ → 2Cl·** — each chlorine atom retains seven valence electrons, one of them unpaired. These chlorine radicals initiate the **free-radical chlorination of methane** (Cl· + CH₄ → CH₃· + HCl, then CH₃· + Cl₂ → CH₃Cl + Cl·), a classic chain reaction of initiation, propagation and termination steps.",
+      "**NEB-style (3m): What is heterolytic fission? Explain with an example.** — **Heterolytic fission (heterolysis)** is bond breaking in which the **entire bonding electron pair is transferred to the more electronegative atom**, producing **a cation and an anion**: **A–B → A⁺ + :B⁻**. It is favoured by **polar bonds** (large electronegativity difference) and **polar ionising solvents**. **Example:** tert-butyl chloride in water undergoes **(CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻** — chlorine departs with the electron pair, leaving a **carbocation**: a carbon with only **six valence electrons** and a positive charge, which is electron-deficient and behaves as an **electrophile**. Likewise **HCl → H⁺ + Cl⁻** in water. The anion formed (or the partner retaining the pair) is electron-rich and nucleophilic.",
+      "**NEB-style (2m): Distinguish between a free radical, a carbocation and a carbanion.** — A **free radical** is a **neutral** species with an **unpaired electron** (seven electrons on carbon; paramagnetic), produced by **homolytic fission** — e.g. Cl· or CH₃·. A **carbocation** is a **positively charged carbon with only six valence electrons**, formed when carbon **loses** the shared pair during heterolysis — e.g. (CH₃)₃C⁺; it is electron-deficient and attacks as an **electrophile**. A **carbanion** is a **negatively charged carbon carrying an octet including the borrowed pair**, formed when carbon **retains** the bonding pair in heterolysis — e.g. CH₃⁻; it is electron-rich and behaves as a **nucleophile**. Charge, electron count and fission origin distinguish all three.",
+      "***One bond, two destinies*** — the C–Cl bond of tert-butyl chloride gives ions in water (heterolysis, substitution proceeds), while the Cl–Cl bond gives radicals in sunlight (homolysis, chlorination proceeds): the same chlorine, two different reaction worlds.",
+      "Explain: Mechanism: step-by-step bond breaking/making path; curly arrows — full head = electron pair, half head = single electron. Homolytic fission: pair splits equally -> free radicals (neutral, unpaired electron, 7e, paramagnetic); A-B -> A. + B.; favoured by non-polar bonds + heat/light; Cl2 -> 2Cl. (sunlight) initiates methane chlorination. Heterolytic fission: pair goes entirely to more electronegative atom -> cation + anion; A-B -> A+ + :B-; favoured by polar bonds + polar solvents; (CH3)3C-Cl -> (CH3)3C+ + Cl-; HCl -> H+ + Cl-. Intermediates: radical (neutral 7e), carbocation (positive 6e, electrophile), carbanion (negative, nucleophile)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Preliminary idea of reaction mechanism: homolytic and heterolytic fission\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Mechanism: step-by-step bond breaking/making path; curly arrows — full head = electron pair, half head = single electron. Homolytic fission: pair splits equally -> free radicals (neutral, unpaired electron, 7e, paramagne…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Homolysis: A–B → A· + B· (e.g. Cl₂ → 2Cl·)\n- Heterolysis: A–B → A⁺ + :B⁻ (e.g. (CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻)\n- Carbocation: 6 valence electrons, positive; carbanion: 8, negative; radical: 7, neutral",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The mode of fission selects the chemistry: split evenly and you get radicals running chain reactions; split unevenly and you get ions that attract or donate pairs — every mechanism is built from these two moves.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+        ],
+        [
+          "Common error",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+        ],
+        [
+          "Common error",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+        ],
+        [
+          "Common error",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Homolysis: A–B → A· + B· (e.g. Cl₂ → 2Cl·)\n- Heterolysis: A–B → A⁺ + :B⁻ (e.g. (CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻)\n- Carbocation: 6 valence electrons, positive; carbanion: 8, negative; radical: 7, neutral",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Homo = equal = radicals (light/heat, non-polar); hetero = unequal = ions (polar bond, polar solvent). Radical neutral 7e; carbocation 6e positive; carbanion negative. Arrows: full head pair, fishhook single electron.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "Homolytic fission produces:",
+          "B",
+          "Equal electron split."
+        ],
+        [
+          "Q2",
+          "Heterolytic fission of A–B (A more electronegative) gives:",
+          "B",
+          "Electron goes to A."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission Fundamental Principles of Organic Chemistry diagram",
+      "schematic": true,
+      "nodes": [
+        "Concept of geometrical isomerism (cis and trans) and optical isomerism (d and l form)",
+        "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+        "1. Topic Introduction — How Bonds Break and Why It Matters",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Mechanism: step-by-step bond breaking/making path; curly arrows — full head = electron pair, half head = single electron. Homolytic fission: pair splits equally -> free radicals (neutral, unpaired electron, 7e, paramagnetic); A-B -> A. + B.; favoured by non-polar bonds + heat/light; Cl2 -> 2Cl. (sunlight) initiates methane chlorination. Heterolytic fission: pair goes entirely to more electronegative atom -> cation + anion; A-B -> A+ + :B-; favoured by polar bonds + polar solvents; (CH3)3C-Cl -> (CH3)3C+ + Cl-; HCl -> H+ + Cl-. Intermediates: radical (neutral 7e), carbocation (positive 6e, electrophile), carbanion (negative, nucleophile).",
+        "- Homolysis: A–B → A· + B· (e.g. Cl₂ → 2Cl·)\n- Heterolysis: A–B → A⁺ + :B⁻ (e.g. (CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻)\n- Carbocation: 6 valence electrons, positive; carbanion: 8, negative; radical: 7, neutral"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Preliminary idea of reaction mechanism: homolytic and heterolytic fission",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Every organic reaction starts with a bond breaking, and there are exactly two ways. **Homolytic fission** divides the shared pair **equally** — **A–B → A· + B·** — creating neutral **free radicals** with unpaired electrons; it favours non-polar bonds and needs **heat or light** (Cl₂ → 2Cl· in sunlight, starting the chain chlorination of methane). **Heterolytic fission** hands the **whole pair to the more electronegative atom** — **A–B → A⁺ + :B⁻** — creating ions; it favours polar bonds and polar solvents ((CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻; HCl → H⁺ + Cl⁻). The fission mode determines the intermediate — neutral 7-electron **radical**, positive 6-electron **carbocation** (electrophile), or electron-rich **carbanion** (nucleophile) — and thus selects the reagent class that drives the rest of the mechanism. Curly arrows (full head for pairs, fishhooks for single electrons) record every move.",
+          "The mode of fission selects the chemistry: split evenly and you get radicals running chain reactions; split unevenly and you get ions that attract or donate pairs — every mechanism is built from these two moves.",
+          "Mechanism: step-by-step bond breaking/making path; curly arrows — full head = electron pair, half head = single electron. Homolytic fission: pair splits equally -> free radicals (neutral, unpaired electron, 7e, paramagnetic); A-B -> A. + B.; favoured by non-polar bonds + heat/light; Cl2 -> 2Cl. (sunlight) initiates methane chlorination. Heterolytic fission: pair goes entirely to more electronegative atom -> cation + anion; A-B -> A+ + :B-; favoured by polar bonds + polar solvents; (CH3)3C-Cl -> (CH3)3C+ + Cl-; HCl -> H+ + Cl-. Intermediates: radical (neutral 7e), carbocation (positive 6e, electrophile), carbanion (negative, nucleophile)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — How Bonds Break and Why It Matters",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Homolytic fission divides the bonding pair equally to give free radicals; heterolytic fission transfers the pair to one atom, giving a cation and an anion.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Homolysis: A–B → A· + B· (e.g. Cl₂ → 2Cl·)\n- Heterolysis: A–B → A⁺ + :B⁻ (e.g. (CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻)\n- Carbocation: 6 valence electrons, positive; carbanion: 8, negative; radical: 7, neutral"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***One bond, two destinies*** — the C–Cl bond of tert-butyl chloride gives ions in water (heterolysis, substitution proceeds), while the Cl–Cl bond gives radicals in sunlight (homolysis, chlorination proceeds): the same chlorine, two different reaction worlds."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them.",
+          "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil.",
+          "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells.",
+          "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Homo = equal = radicals (light/heat, non-polar); hetero = unequal = ions (polar bond, polar solvent). Radical neutral 7e; carbocation 6e positive; carbanion negative. Arrows: full head pair, fishhook single electron.",
+          "Write both fission equations with electron-half-arrows on the atoms — the notation itself is part of the expected answer."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): What is homolytic fission? Explain with an example.** — **Homolytic fission (homolysis)** is the breaking of a covalent bond in which the **shared electron pair is divided equally** between the two bonded atoms, each fragment receiving **one electron**. The products are **free radicals** — neutral species bearing an **unpaired electron**, denoted by a dot: **A–B → A· + B·**. Homolysis is favoured by **non-polar (symmetrical) bonds** and by **heat or ultraviolet light**. **Example:** in sunlight, **Cl₂ → 2Cl·** — each chlorine atom retains seven valence electrons, one of them unpaired. These chlorine radicals initiate the **free-radical chlorination of methane** (Cl· + CH₄ → CH₃· + HCl, then CH₃· + Cl₂ → CH₃Cl + Cl·), a classic chain reaction of initiation, propagation and termination steps.",
+          "**NEB-style (3m): What is heterolytic fission? Explain with an example.** — **Heterolytic fission (heterolysis)** is bond breaking in which the **entire bonding electron pair is transferred to the more electronegative atom**, producing **a cation and an anion**: **A–B → A⁺ + :B⁻**. It is favoured by **polar bonds** (large electronegativity difference) and **polar ionising solvents**. **Example:** tert-butyl chloride in water undergoes **(CH₃)₃C–Cl → (CH₃)₃C⁺ + Cl⁻** — chlorine departs with the electron pair, leaving a **carbocation**: a carbon with only **six valence electrons** and a positive charge, which is electron-deficient and behaves as an **electrophile**. Likewise **HCl → H⁺ + Cl⁻** in water. The anion formed (or the partner retaining the pair) is electron-rich and nucleophilic."
+        ]
+      }
+    ]
+  }
 }

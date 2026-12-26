@@ -245,59 +245,60 @@
   },
   "mindmap": {
     "centralConcept": "Conical Pendulum",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Geometry",
+        "topic": "Core definition",
         "details": [
-          "String length: L",
-          "Cone angle: θ (from vertical)",
-          "Circle radius: r = L sin θ",
-          "Vertical height: h = L cos θ"
+          "A conical pendulum whirs its bob in a horizontal circle; tension splits into $T\\cos\\theta = mg$ (vertical balance) and $T\\sin\\theta = mv^2/r$ (centripetal force). Dividing and inserting $v = 2\\pi r/T_0$ gives the period $T_0 = 2\\pi\\sqrt{L\\cos\\theta/g} = 2\\pi\\sqrt{h/g}$ — set only by the vertical depth of the cone, independent of mass. A 1 m string at 30° has depth 0.866 m and period 1.87 s (NEB 2024). It differs from the simple pendulum, whose period $2\\pi\\sqrt{L/g}$ is always longer for the same length, and it mirrors the banked-road analysis where the normal force replaces tension.",
+          "**Depth decides the clock:** only the vertical component L cos θ of the string sets the period.",
+          "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass."
         ]
       },
       {
-        "topic": "Force Analysis",
+        "topic": "Principles & structure",
         "details": [
-          "Vertical: T cos θ = mg (equilibrium)",
-          "Horizontal: T sin θ = mω²r (centripetal)",
-          "Combine: T = mω²L",
-          "Result: cos θ = g/(ω²L)"
+          "1. Topic Introduction — Gravity and Tension in Balance",
+          "2. Fundamental Concepts",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"The horizontal component of tension supplies the centripetal force.\""
         ]
       },
       {
-        "topic": "Key Results",
+        "topic": "Formulas & rules",
         "details": [
-          "ω = √(g/L cos θ)",
-          "T_period = 2π√(L cos θ/g)",
-          "T = mg/cos θ (tension > mg)",
-          "Independent of mass m"
+          "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ",
+          "**Vertical Angle Limit:** For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simply hang at the bottom.",
+          "**String Tension Constraint:** The tension in the string is *always* greater than the weight of the bob ($T = mg/\\cos\\theta > mg$) because it must support the weight *and* provide the centripetal force.",
+          "**Small Angle Assumption:** The formulas rely on the string remaining taut. If the bob rotates too slowly, the string goes slack, and the motion ceases to be a horizontal circle (conical pendulum) and becomes a vertical oscillation."
         ]
       },
       {
-        "topic": "Comparison",
+        "topic": "Worked examples",
         "details": [
-          "Simple pendulum: T = 2π√(L/g)",
-          "Conical pendulum: T = 2π√(L cos θ/g)",
-          "Since cos θ < 1, conical period > simple period",
-          "Same vertical height h: T = 2π√(h/g) for both"
+          "***NEB 2024*** — L = 1 m, θ = 30°: h = 0.866 m → T₀ = 1.87 s."
         ]
       },
       {
-        "topic": "Applications",
+        "topic": "Common confusions",
         "details": [
-          "Watt's governor (steam engine speed control)",
-          "Banked road geometry (same force resolution)",
-          "Rotating space stations (artificial gravity)",
-          "Centrifugal separators"
+          "**Conical ≠ simple pendulum:** the conical bob moves in a horizontal circle; its period uses L cos θ, not L.",
+          "**θ is measured from the vertical**, not from the horizontal."
         ]
       },
       {
-        "topic": "NEB Focus",
+        "topic": "Exam shortcuts",
         "details": [
-          "Derive cos θ = g/(ω²L)",
-          "Show period is independent of mass",
-          "Find T, ω, r, θ from given data",
-          "Compare with simple pendulum period"
+          "\"T₀ = 2π√(h/g): find h = L cos θ first, then one substitution.\"",
+          "The 2024 numerical is the pattern to master: h = L cos θ → T₀ = 2π√(h/g)."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**Numerical (3m): A conical pendulum has L = 2 m and θ = 45°. Find the period (g = 9.8 m/s²).** — h = 2 cos 45° = 1.414 m; T₀ = 2π√(1.414/9.8) = 2π × 0.380 = 2.39 s."
         ]
       }
     ]
@@ -463,5 +464,349 @@
   "numericals": [
     "Problem: A conical pendulum has a 1 m string with the bob in a circle of radius 0.5 m. Find the period (g = 10).",
     "Problem: Find the maximum speed of a car rounding a 50 m radius flat curve with μ = 0.6."
+  ],
+  "diagrams": [
+    {
+      "title": "Conical Pendulum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Conical Pendulum Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Centripetal acceleration and centripetal force",
+        "Conical Pendulum",
+        "1. Topic Introduction — Gravity and Tension in Balance",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Conical Pendulum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Conical Pendulum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass.",
+        "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 35,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Angular displacement, velocity and acceleration",
+      "Relation between angular and linear velocity and acceleration",
+      "Centripetal acceleration and centripetal force"
+    ],
+    "leadsTo": [
+      "Motion in a vertical circle",
+      "Applications of banking"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 35,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Conical Pendulum\" is a quantitative concept topic. It builds on: Relation between angular and linear velocity and acceleration; Centripetal acceleration and centripetal force. It prepares the learner for: Motion in a vertical circle; Applications of banking. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "Depth decides the clock: only the vertical component L cos θ of the string sets the period.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Relation between angular and linear velocity and acceleration and Centripetal acceleration and centripetal force before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Depth decides the clock: only the vertical component L cos θ of the string sets the period."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass. · Depth decides the clock: only the vertical component L cos θ of the string sets the period."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ · Vertical Angle Limit: For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simply hang at the bottom. · String Tension Constraint: The tension in the string is always greater than the weight of the bob ($T = mg/\\cos\\theta > mg$) because it must support the weight and provide the centripetal force. · Small Angle Assumption: The formulas rely on the string remaining taut. If the bob rotates too slowly, the string goes slack, and the motion ceases to be a horizontal circle (conical pendulum) and becomes a vertical oscillation."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Gravity and Tension in Balance → 2. Fundamental Concepts → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Vertical Angle Limit: For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simply hang at the bottom. · String Tension Constraint: The tension in the string is always greater than the weight of the bob ($T = mg/\\cos\\theta > mg$) because it must support the weight and provide the centripetal force. · Small Angle Assumption: The formulas rely on the string remaining taut. If the bob rotates too slowly, the string goes slack, and the motion ceases to be a horizontal circle (conical pendulum) and becomes a vertical oscillation."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "NEB 2024 — L = 1 m, θ = 30°: h = 0.866 m → T₀ = 1.87 s. · If the bob spins faster, does the period increase or decrease? What happens to θ?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The 2024 numerical is the pattern to master: h = L cos θ → T₀ = 2π√(h/g). · \"T₀ = 2π√(h/g): find h = L cos θ first, then one substitution.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Centripetal acceleration and centripetal force",
+      "Read the core definition: Depth decides the clock: only the vertical component L cos θ of the string sets the period.",
+      "Study 1. Topic Introduction — Gravity and Tension in Balance",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Gravity and Tension in Balance",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**S…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "I…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "A conical pendulum whirs its bob in a horizontal circle; tension splits into $T\\cos\\theta = mg$ (vertical balance) and $T\\sin\\theta = mv^2/r$ (centripetal force). Dividing and inserting $v = 2\\pi r/T_0$ gives the period $T_0 = 2\\pi\\sqrt{L\\cos\\theta/g} = 2\\pi\\sqrt{h/g}$ — set only by the vertical depth of the cone, independent of mass. A 1 m string at 30° has depth 0.866 m and period 1.87 s (NEB 2024). It differs from the simple pendulum, whose period $2\\pi\\sqrt{L/g}$ is always longer for the same length, and it mirrors the banked-road analysis where the normal force replaces tension."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A conical pendulum has L = 2 m and θ = 45°. Find the period (g = 9.8 m/s²).** — h = 2 cos 45° = 1.414 m; T₀ = 2π√(1.414/9.8) = 2π × 0.380 = 2.39 s.",
+      "***NEB 2024*** — L = 1 m, θ = 30°: h = 0.866 m → T₀ = 1.87 s.",
+      "Explain: Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Conical Pendulum\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Conical Pendulum — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Depth decides the clock: only the vertical component L cos θ of the string sets the period.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Conical ≠ simple pendulum",
+          "the conical bob moves in a horizontal circle; its period uses L cos θ, not L."
+        ],
+        [
+          "Common error",
+          "θ is measured from the vertical, not from the horizontal."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Vertical Angle Limit: For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simpl…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "String Tension Constraint: The tension in the string is always greater than the weight of the bob ($T = mg/\\cos\\theta > mg$) because it must support the weight and provide the centripetal force.",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Small Angle Assumption: The formulas rely on the string remaining taut. If the bob rotates too slowly, the string goes slack, and the motion ceases to be a horizontal circle (conical pendulum) and becomes a vertical osci…",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"T₀ = 2π√(h/g): find h = L cos θ first, then one substitution.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A conical pendulum has L = 2 m and θ = 30°. The period is: (g = 10 m/s²)",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "A 0.3 kg bob on a 1.5 m string rotates as a conical pendulum. The tension is: (θ = 30°, g = 10 m/s²)",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "If the angular speed of a conical pendulum is increased, the angle θ:",
+          "B",
+          ""
+        ],
+        [
+          "Q4",
+          "The period of a conical pendulum is independent of:",
+          "C",
+          ""
+        ],
+        [
+          "Q5",
+          "A conical pendulum and a simple pendulum have the same string length. Which has the longer period?",
+          "B",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Conical Pendulum — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Conical Pendulum Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Centripetal acceleration and centripetal force",
+        "Conical Pendulum",
+        "1. Topic Introduction — Gravity and Tension in Balance",
+        "2. Fundamental Concepts",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Conical Pendulum — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Conical Pendulum labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass.",
+        "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

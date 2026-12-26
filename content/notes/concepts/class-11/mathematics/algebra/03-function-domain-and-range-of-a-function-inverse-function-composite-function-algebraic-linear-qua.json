@@ -239,5 +239,409 @@
   "importantTasks": [
     "Compute domain and range for one rational and one radical function.",
     "Verify one inverse function by composing both ways."
-  ]
+  ],
+  "diagrams": [
+    {
+      "title": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Real numbers: geometric representation of real numbers, interval, absolute value",
+        "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "1. Topic Introduction — The Function Zoo, Classified",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear f(x) = mx + c: slope = rate of change = (f(b)-f(a))/(b-a), constant; parallel = equal slopes; perpendicular slopes multiply to -1. Quadratic f(x) = ax^2 + bx + c: complete the square a(x - h)^2 + k with h = -b/2a; vertex (h, k); minimum if a > 0, maximum if a < 0; axis x = h. Polynomial degree n: at most n real roots, n - 1 turning points; end behaviour from leading term. Rational p/q: vertical asymptotes at zeros of q; horizontal y = leading ratio if degrees equal, y = 0 if deg p < deg q; slant if deg p = deg q + 1; common factors give holes not asymptotes. Radical equations: isolate, square, then filter roots by the sign condition (squaring trap).",
+        "slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m",
+        "ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "mathematics",
+    "unitId": "algebra",
+    "syllabusIndex": 9,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+      "Real numbers: geometric representation of real numbers, interval, absolute value"
+    ],
+    "leadsTo": [
+      "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+      "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+      "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "mathematics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Algebra",
+    "nebPriorityScore": 93,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 9,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Mathematics (Algebra), \"Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions\" is a quantitative concept topic. It builds on: Logic and set: statements, logical connectives, truth tables, theorems based on set operations; Real numbers: geometric representation of real numbers, interval, absolute value. It prepares the learner for: Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx); Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Completing the square is the quadratic's X-ray: one rewrite exposes vertex, axis, and extremum simultaneously.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Logic and set: statements, logical connectives, truth tables, theorems based on set operations and Real numbers: geometric representation of real numbers, interval, absolute value before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Completing the square is the quadratic's X-ray: one rewrite exposes vertex, axis, and extremum simultaneously."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Linear f(x) = mx + c: slope = rate of change = (f(b)-f(a))/(b-a), constant; parallel = equal slopes; perpendicular slopes multiply to -1. Quadratic f(x) = ax^2 + bx + c: complete the square a(x - h)^2 + k with h = -b/2a; vertex (h, k); minimum if a > 0, maximum if a < 0; axis x = h. Polynomial degree n: at most n real roots, n - 1 turning points; end behaviour from leading term. Rational p/q: vertical asymptotes at zeros of q; horizontal y = leading ratio if degrees equal, y = 0 if deg p < deg q; slant if deg p = deg q + 1; common factors give holes not asymptotes. Radical equations: isolate, square, then filter roots by the sign condition (squaring trap). · Completing the square is the quadratic's X-ray: one rewrite exposes vertex, axis, and extremum simultaneously."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m · ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a) · rational asymptotes: deg p < deg q ⟹ y = 0; equal ⟹ y = aₚ/b_q; deg p = deg q + 1 ⟹ slant"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Function Zoo, Classified → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: function, domain, range of a function, inverse function (within Algebra). · Out of scope here: topics of neighbouring units in Mathematics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The squaring trap — 2sqrt(x+1) = x - 3 demands x >= 3 before squaring; the negative candidate 5 - 2sqrt5 is extraneous, caught only by the sign filter. · Solve x² − 5x + 6 = 0 by factoring. · Solve 2√(x + 1) = x − 3, rejecting extraneous roots."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For radical equations, state the sign condition before squaring and test both candidates after - the filter is where the marks live. · Vertex: -b/2a then substitute. Factor quadratics: two numbers with product c and sum b. Rational asymptotes: compare degrees. Radical equations: square then filter by sign."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Real numbers: geometric representation of real numbers, interval, absolute value",
+      "Read the core definition: Completing the square is the quadratic's X-ray: one rewrite exposes vertex, axis, and extremum simultaneously.",
+      "Study 1. Topic Introduction — The Function Zoo, Classified",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "C…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Function Zoo, Classified",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "a…",
+        "ra…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "S…",
+        "So…",
+        "Fin…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Fin…"
+      ],
+      "examFocus": [
+        "…",
+        "V…"
+      ]
+    },
+    "summary": "The algebraic-function zoo sorts by rule. **Linear** f = mx + c: slope m is the constant rate (f(b)−f(a))/(b−a); perpendicular slopes multiply to −1. **Quadratic** ax² + bx + c: completing the square yields a(x − h)² + k with **vertex (h, k), h = −b/2a** — minimum for a > 0, maximum for a < 0 (2x² − 8x + 5 → vertex (2, −3), minimum −3). **Polynomials** of degree n: ≤ n roots, ≤ n − 1 turning points, end behaviour from the leading term. **Rationals** p/q: vertical asymptotes at zeros of q (holes where factors cancel), horizontal y = leading-ratio when degrees tie, y = 0 when deg p < deg q, slant when deg p = deg q + 1. Equation-solving theorems: factor-and-zero (NEB 2024: x = 2, 3) and the **squaring trap** — state the sign condition first, filter after (NEB 2023: 2√(x+1) = x−3 keeps only 5 + 2√5). Vertex, asymptote, trap: the three graph-reading habits this topic drills."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (verified PYQ): Solve x² − 5x + 6 = 0. (2m)** — **Factoring route:** seek two numbers with product 6 and sum −5: they are −2 and −3, so x² − 5x + 6 = **(x − 2)(x − 3)**. A product is zero iff a factor is zero: x − 2 = 0 or x − 3 = 0 ⟹ **x = 2 or x = 3**. **Verification:** x = 2: 4 − 10 + 6 = 0 ✓; x = 3: 9 − 15 + 6 = 0 ✓. (Formula cross-check: x = (5 ± √(25 − 24))/2 = (5 ± 1)/2 = 3 or 2 — the discriminant 1 > 0 confirms two distinct real roots.)",
+      "**NEB 2023 (verified PYQ): Solve for x: 2√(x + 1) = x − 3. (3m)** — **Step 1 — sign condition:** the left side 2√(x+1) is non-negative, so any solution must satisfy **x − 3 ≥ 0, i.e. x ≥ 3** — stated *before* squaring. **Step 2 — square:** 4(x + 1) = (x − 3)² = x² − 6x + 9 ⟹ x² − 10x + 5 = 0. **Quadratic formula:** x = (10 ± √(100 − 20))/2 = 5 ± 2√5. **Step 3 — filter:** 5 − 2√5 ≈ 0.53 < 3 **fails** the sign condition (substituting gives a negative right side against a positive left) — extraneous, born of squaring. **x = 5 + 2√5 ≈ 9.47 ✓** (check: 2√(10.47) ≈ 6.47 and 9.47 − 3 = 6.47 ✓). **Answer: x = 5 + 2√5.**",
+      "**NEB-style (2m): Find the vertex, axis of symmetry and extreme value of f(x) = 2x² − 8x + 5.** — **Vertex x-coordinate:** h = −b/2a = −(−8)/(2·2) = **2**. **Vertex y-coordinate:** k = f(2) = 2(4) − 16 + 5 = **−3**. **Vertex (2, −3); axis of symmetry x = 2.** **Extreme value:** since a = 2 > 0 the parabola opens upward, so the vertex is the global **minimum**: the least value of f is **−3**, attained at x = 2. (Completing the square confirms: 2x² − 8x + 5 = 2(x − 2)² − 3 — the squared term is never negative and vanishes exactly at x = 2.)",
+      "***The squaring trap*** — 2sqrt(x+1) = x - 3 demands x >= 3 before squaring; the negative candidate 5 - 2sqrt5 is extraneous, caught only by the sign filter.",
+      "Explain: Linear f(x) = mx + c: slope = rate of change = (f(b)-f(a))/(b-a), constant; parallel = equal slopes; perpendicular slopes multiply to -1. Quadratic f(x) = ax^2 + bx + c: complete the square a(x - h)^2 + k with h = -b/2a; vertex (h, k); minimum if a > 0, maximum if a < 0; axis x = h. Polynomial degree n: at most n real roots, n - 1 turning points; end behaviour from leading term. Rational p/q: vertical asymptotes at zeros of q; horizontal y = leading ratio if degrees equal, y = 0 if deg p < deg q; slant if deg p = deg q + 1; common factors give holes not asymptotes. Radical equations: isolate, square, then filter roots by the sign condition (squaring trap)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Linear f(x) = mx + c: slope = rate of change = (f(b)-f(a))/(b-a), constant; parallel = equal slopes; perpendicular slopes multiply to -1. Quadratic f(x) = ax^2 + bx + c: complete the square a(x - h)^2 + k with h = -b/2a;…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a)",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "rational asymptotes: deg p < deg q ⟹ y = 0; equal ⟹ y = aₚ/b_q; deg p = deg q + 1 ⟹ slant",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Completing the square is the quadratic's X-ray: one rewrite exposes vertex, axis, and extremum simultaneously.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+        ],
+        [
+          "Common error",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "rational asymptotes: deg p < deg q ⟹ y = 0; equal ⟹ y = aₚ/b_q; deg p = deg q + 1 ⟹ slant",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Vertex: -b/2a then substitute. Factor quadratics: two numbers with product c and sum b. Rational asymptotes: compare degrees. Radical equations: square then filter by sign.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The domain of √(x − 3) is:",
+          "B",
+          "Radical needs x − 3 ≥ 0; the endpoint is allowed."
+        ],
+        [
+          "Q2",
+          "f is one-one if:",
+          "A",
+          "Distinct inputs give distinct outputs."
+        ],
+        [
+          "Q3",
+          "(f∘g)(x) means:",
+          "B",
+          "Composition applies g first, then f."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Function and tangent slope",
+      "type": "line-graph",
+      "xAxis": "x",
+      "yAxis": "f(x) and f'(x)",
+      "relation": "Derivative at a point equals slope of tangent to f(x)",
+      "shapeDescription": "Tangent line touches curve at one point; slope changes with x",
+      "examUse": "Interpret max/min and monotonicity in 8-mark LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions Algebra diagram",
+      "schematic": true,
+      "nodes": [
+        "Real numbers: geometric representation of real numbers, interval, absolute value",
+        "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "1. Topic Introduction — The Function Zoo, Classified",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear f(x) = mx + c: slope = rate of change = (f(b)-f(a))/(b-a), constant; parallel = equal slopes; perpendicular slopes multiply to -1. Quadratic f(x) = ax^2 + bx + c: complete the square a(x - h)^2 + k with h = -b/2a; vertex (h, k); minimum if a > 0, maximum if a < 0; axis x = h. Polynomial degree n: at most n real roots, n - 1 turning points; end behaviour from leading term. Rational p/q: vertical asymptotes at zeros of q; horizontal y = leading ratio if degrees equal, y = 0 if deg p < deg q; slant if deg p = deg q + 1; common factors give holes not asymptotes. Radical equations: isolate, square, then filter roots by the sign condition (squaring trap).",
+        "slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m",
+        "ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The algebraic-function zoo sorts by rule. **Linear** f = mx + c: slope m is the constant rate (f(b)−f(a))/(b−a); perpendicular slopes multiply to −1. **Quadratic** ax² + bx + c: completing the square yields a(x − h)² + k with **vertex (h, k), h = −b/2a** — minimum for a > 0, maximum for a < 0 (2x² − 8x + 5 → vertex (2, −3), minimum −3). **Polynomials** of degree n: ≤ n roots, ≤ n − 1 turning points, end behaviour from the leading term. **Rationals** p/q: vertical asymptotes at zeros of q (holes where factors cancel), horizontal y = leading-ratio when degrees tie, y = 0 when deg p < deg q, slant when deg p = deg q + 1. Equation-solving theorems: factor-and-zero (NEB 2024: x = 2, 3) and the **squaring trap** — state the sign condition first, filter after (NEB 2023: 2√(x+1) = x−3 keeps only 5 + 2√5). Vertex, asymptote, trap: the three graph-reading habits this topic drills.",
+          "Completing the square is the quadratic's X-ray: one rewrite exposes vertex, axis, and extremum simultaneously.",
+          "Linear f(x) = mx + c: slope = rate of change = (f(b)-f(a))/(b-a), constant; parallel = equal slopes; perpendicular slopes multiply to -1. Quadratic f(x) = ax^2 + bx + c: complete the square a(x - h)^2 + k with h = -b/2a; vertex (h, k); minimum if a > 0, maximum if a < 0; axis x = h. Polynomial degree n: at most n real roots, n - 1 turning points; end behaviour from leading term. Rational p/q: vertical asymptotes at zeros of q; horizontal y = leading ratio if degrees equal, y = 0 if deg p < deg q; slant if deg p = deg q + 1; common factors give holes not asymptotes. Radical equations: isolate, square, then filter roots by the sign condition (squaring trap)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Function Zoo, Classified",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Vertex at (-b/2a, f(-b/2a)); minimum for a > 0, maximum for a < 0; vertical asymptotes at zeros of the denominator.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m",
+          "ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a)",
+          "rational asymptotes: deg p < deg q ⟹ y = 0; equal ⟹ y = aₚ/b_q; deg p = deg q + 1 ⟹ slant"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The squaring trap*** — 2sqrt(x+1) = x - 3 demands x >= 3 before squaring; the negative candidate 5 - 2sqrt5 is extraneous, caught only by the sign filter."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ state the rule without its limit → ✅ note when it applies / stops applying.",
+          "❌ answer with no steps → ✅ show each step and box the result."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Vertex: -b/2a then substitute. Factor quadratics: two numbers with product c and sum b. Rational asymptotes: compare degrees. Radical equations: square then filter by sign.",
+          "For radical equations, state the sign condition before squaring and test both candidates after - the filter is where the marks live."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB 2024 (verified PYQ): Solve x² − 5x + 6 = 0. (2m)** — **Factoring route:** seek two numbers with product 6 and sum −5: they are −2 and −3, so x² − 5x + 6 = **(x − 2)(x − 3)**. A product is zero iff a factor is zero: x − 2 = 0 or x − 3 = 0 ⟹ **x = 2 or x = 3**. **Verification:** x = 2: 4 − 10 + 6 = 0 ✓; x = 3: 9 − 15 + 6 = 0 ✓. (Formula cross-check: x = (5 ± √(25 − 24))/2 = (5 ± 1)/2 = 3 or 2 — the discriminant 1 > 0 confirms two distinct real roots.)",
+          "**NEB 2023 (verified PYQ): Solve for x: 2√(x + 1) = x − 3. (3m)** — **Step 1 — sign condition:** the left side 2√(x+1) is non-negative, so any solution must satisfy **x − 3 ≥ 0, i.e. x ≥ 3** — stated *before* squaring. **Step 2 — square:** 4(x + 1) = (x − 3)² = x² − 6x + 9 ⟹ x² − 10x + 5 = 0. **Quadratic formula:** x = (10 ± √(100 − 20))/2 = 5 ± 2√5. **Step 3 — filter:** 5 − 2√5 ≈ 0.53 < 3 **fails** the sign condition (substituting gives a negative right side against a positive left) — extraneous, born of squaring. **x = 5 + 2√5 ≈ 9.47 ✓** (check: 2√(10.47) ≈ 6.47 and 9.47 − 3 = 6.47 ✓). **Answer: x = 5 + 2√5.**"
+        ]
+      }
+    ]
+  }
 }

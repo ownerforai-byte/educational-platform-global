@@ -167,59 +167,62 @@
     ]
   },
   "mindmap": {
-    "centralConcept": "Centripetal Acceleration & Force",
+    "centralConcept": "Centripetal acceleration and centripetal force",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Centripetal Acceleration (a_c)",
+        "topic": "Core definition",
         "details": [
-          "a_c = v²/r = rω²",
-          "Always directed toward center",
-          "Changes direction of v, not magnitude",
-          "Present in ALL circular motion"
+          "In uniform circular motion the speed is constant but the velocity vector rotates, so an acceleration must act: **centripetal acceleration** $a_c = v^2/r = \\omega^2 r$, always directed to the centre. The derivation (NEB 2023, 2024, 5m) uses the similarity between the velocity triangle and the position triangle: $\\Delta v/v = v\\Delta t/r$, hence $a_c = v^2/r$. The net inward force $F_c = mv^2/r$ is not a new force — tension, gravity, friction or the normal force plays the role. A car on a 50 m turn at 10 m/s needs $a_c = 2$ m/s² supplied by road friction (NEB 2022, 2024); a stone on a 1 m string at 4 m/s needs 8 N of tension. \"Centrifugal force\" is only a rotating-frame bookkeeping device.",
+          "**The 5m derivation:** velocity triangle similar to position triangle → Δv/v = vΔt/r → a_c = v²/r (NEB 2023, 2024).",
+          "$a_c = v^2/r = \\omega^2 r$, directed to the centre; $F_c = mv^2/r = m\\omega^2 r$.",
+          "Uniform circular motion: speed constant, velocity direction changing, net force inward."
         ]
       },
       {
-        "topic": "Centripetal Force (F_c)",
+        "topic": "Principles & structure",
         "details": [
-          "F_c = mv²/r = mrω²",
-          "NOT a new force — it is a ROLE",
-          "Provided by: tension, gravity, friction, normal",
-          "Always points toward center"
+          "1. Topic Introduction — The Force That Bends Motion",
+          "2. Fundamental Concepts (NEB 2023, 2024)",
+          "3. Conceptual Relationships",
+          "4. Exam Orientation and Previous Year Questions (NEB)",
+          "\"Centripetal force always acts towards the centre along the radius.\""
         ]
       },
       {
-        "topic": "Real Force Sources",
+        "topic": "Formulas & rules",
         "details": [
-          "String: tension provides F_c",
-          "Planet: gravity provides F_c",
-          "Car on road: friction provides F_c",
-          "Banked road: normal force component provides F_c"
+          "- a_c = v²/r = ω²r = 4π²r/T²\n- F_c = mv²/r = mω²r",
+          "**Inertial/Non-Inertial Distinction:** Centripetal force is a real resultant force in an inertial frame; it is not a 'fictitious' force. Fictitious centrifugal force only appears in the rotating reference frame to maintain Newton's laws.",
+          "**Directional Constraint:** Centripetal force must act strictly perpendicular to the instantaneous velocity for the speed to remain constant. If the net force has a tangential component, the speed changes (non-uniform circular motion).",
+          "**Radius Variation:** If the path radius $r$ changes during the motion, the centripetal force requirement $F_c = mv^2/r$ must adjust instantaneously based on the new radius and speed at that instant."
         ]
       },
       {
-        "topic": "Max Speed Problems",
+        "topic": "Worked examples",
         "details": [
-          "String breaking: v_max = √(T_max·r/m)",
-          "Car skidding: v_max = √(μ_s·r·g)",
-          "Set F_c equal to maximum available force"
+          "***Stone on string*** — 0.5 kg at 4 m/s on 1 m: T = 8 N supplies F_c."
         ]
       },
       {
-        "topic": "Common Misconceptions",
+        "topic": "Common confusions",
         "details": [
-          "Centrifugal force is a pseudo-force",
-          "Centripetal force is not added to FBD",
-          "If F_c removed → body moves tangent",
-          "a_c ≠ 0 even at constant speed"
+          "**Centripetal vs centrifugal:** only the inward force is real; centrifugal is a rotating-frame illusion.",
+          "**$F_c$ is not a new force:** it is whichever real force (tension, gravity, friction) points inward."
         ]
       },
       {
-        "topic": "Applications",
+        "topic": "Exam shortcuts",
         "details": [
-          "Satellite orbits (gravity = F_c)",
-          "Car on curved road (friction = F_c)",
-          "Banked curves (normal = F_c)",
-          "Amusement park rides (normal = F_c)"
+          "\"Write the definition with direction — it carries marks.\"",
+          "The derivation appeared in two consecutive years (2023, 2024) — learn it with the diagram."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Derivation (5m): Derive a_c = v²/r for uniform circular motion.** — Particle moves A→B in time Δt sweeping Δθ; velocity rotates by the same Δθ. Chord AB = vΔt ≈ rΔθ. The velocity triangle (v, v, Δv) is similar to the position triangle (r, r, AB): Δv/v = AB/r = vΔt/r. So Δv/Δt = v²/r; as Δt→0, a_c = v²/r, directed towards the centre. With v = rω, a_c = ω²r and F_c = mv²/r."
         ]
       }
     ]
@@ -386,5 +389,357 @@
   "numericals": [
     "Problem: A conical pendulum has a 1 m string with the bob in a circle of radius 0.5 m. Find the period (g = 10).",
     "Problem: Find the maximum speed of a car rounding a 50 m radius flat curve with μ = 0.6."
+  ],
+  "diagrams": [
+    {
+      "title": "Centripetal acceleration and centripetal force — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centripetal acceleration and centripetal force Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between angular and linear velocity and acceleration",
+        "Centripetal acceleration and centripetal force",
+        "1. Topic Introduction — The Force That Bends Motion",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centripetal acceleration and centripetal force — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centripetal acceleration and centripetal force labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$a_c = v^2/r = \\omega^2 r$, directed to the centre; $F_c = mv^2/r = m\\omega^2 r$.",
+        "Uniform circular motion: speed constant, velocity direction changing, net force inward.",
+        "- a_c = v²/r = ω²r = 4π²r/T²\n- F_c = mv²/r = mω²r"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "circular-motion",
+    "syllabusIndex": 34,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Angular displacement, velocity and acceleration",
+      "Relation between angular and linear velocity and acceleration"
+    ],
+    "leadsTo": [
+      "Conical pendulum",
+      "Motion in a vertical circle",
+      "Applications of banking"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Circular Motion",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 34,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Circular Motion), \"Centripetal acceleration and centripetal force\" is a quantitative concept topic. It builds on: Angular displacement, velocity and acceleration; Relation between angular and linear velocity and acceleration. It prepares the learner for: Conical pendulum; Motion in a vertical circle. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The 5m derivation: velocity triangle similar to position triangle → Δv/v = vΔt/r → a_c = v²/r (NEB 2023, 2024).",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Angular displacement, velocity and acceleration and Relation between angular and linear velocity and acceleration before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The 5m derivation: velocity triangle similar to position triangle → Δv/v = vΔt/r → a_c = v²/r (NEB 2023, 2024)."
+      },
+      {
+        "stage": "Key principles",
+        "content": "$a_c = v^2/r = \\omega^2 r$, directed to the centre; $F_c = mv^2/r = m\\omega^2 r$. · Uniform circular motion: speed constant, velocity direction changing, net force inward. · The 5m derivation: velocity triangle similar to position triangle → Δv/v = vΔt/r → a_c = v²/r (NEB 2023, 2024)."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- a_c = v²/r = ω²r = 4π²r/T²\n- F_c = mv²/r = mω²r · Inertial/Non-Inertial Distinction: Centripetal force is a real resultant force in an inertial frame; it is not a 'fictitious' force. Fictitious centrifugal force only appears in the rotating reference frame to maintain Newton's laws. · Directional Constraint: Centripetal force must act strictly perpendicular to the instantaneous velocity for the speed to remain constant. If the net force has a tangential component, the speed changes (non-uniform circular motion). · Radius Variation: If the path radius $r$ changes during the motion, the centripetal force requirement $F_c = mv^2/r$ must adjust instantaneously based on the new radius and speed at that instant."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Force That Bends Motion → 2. Fundamental Concepts (NEB 2023, 2024) → 3. Conceptual Relationships → 4. Exam Orientation and Previous Year Questions (NEB)"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Inertial/Non-Inertial Distinction: Centripetal force is a real resultant force in an inertial frame; it is not a 'fictitious' force. Fictitious centrifugal force only appears in the rotating reference frame to maintain Newton's laws. · Directional Constraint: Centripetal force must act strictly perpendicular to the instantaneous velocity for the speed to remain constant. If the net force has a tangential component, the speed changes (non-uniform circular motion). · Radius Variation: If the path radius $r$ changes during the motion, the centripetal force requirement $F_c = mv^2/r$ must adjust instantaneously based on the new radius and speed at that instant."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Stone on string — 0.5 kg at 4 m/s on 1 m: T = 8 N supplies F_c. · What supplies the centripetal force for a car turning on a flat road?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "The derivation appeared in two consecutive years (2023, 2024) — learn it with the diagram. · \"Write the definition with direction — it carries marks.\""
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Relation between angular and linear velocity and acceleration",
+      "Read the core definition: The 5m derivation: velocity triangle similar to position triangle → Δv/v = vΔt/r → a_c = v²/r (NEB 2023, 2024).",
+      "Study 1. Topic Introduction — The Force That Bends Motion",
+      "Study 2. Fundamental Concepts (NEB 2023, 2024)",
+      "Study 3. Conceptual Relationships",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Force That Bends Motion",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "4. Exam Orientation and Previous Year Questions (NEB)"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "*…",
+        "**…",
+        "**R…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "*…",
+        "**…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "E…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "In uniform circular motion the speed is constant but the velocity vector rotates, so an acceleration must act: **centripetal acceleration** $a_c = v^2/r = \\omega^2 r$, always directed to the centre. The derivation (NEB 2023, 2024, 5m) uses the similarity between the velocity triangle and the position triangle: $\\Delta v/v = v\\Delta t/r$, hence $a_c = v^2/r$. The net inward force $F_c = mv^2/r$ is not a new force — tension, gravity, friction or the normal force plays the role. A car on a 50 m turn at 10 m/s needs $a_c = 2$ m/s² supplied by road friction (NEB 2022, 2024); a stone on a 1 m string at 4 m/s needs 8 N of tension. \"Centrifugal force\" is only a rotating-frame bookkeeping device."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Derivation (5m): Derive a_c = v²/r for uniform circular motion.** — Particle moves A→B in time Δt sweeping Δθ; velocity rotates by the same Δθ. Chord AB = vΔt ≈ rΔθ. The velocity triangle (v, v, Δv) is similar to the position triangle (r, r, AB): Δv/v = AB/r = vΔt/r. So Δv/Δt = v²/r; as Δt→0, a_c = v²/r, directed towards the centre. With v = rω, a_c = ω²r and F_c = mv²/r.",
+      "***Stone on string*** — 0.5 kg at 4 m/s on 1 m: T = 8 N supplies F_c.",
+      "Explain: $a_c = v^2/r = \\omega^2 r$, directed to the centre; $F_c = mv^2/r = m\\omega^2 r$.",
+      "Explain: Uniform circular motion: speed constant, velocity direction changing, net force inward."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Centripetal acceleration and centripetal force\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Centripetal acceleration and centripetal force — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "$a_c = v^2/r = \\omega^2 r$, directed to the centre; $F_c = mv^2/r = m\\omega^2 r$.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Uniform circular motion: speed constant, velocity direction changing, net force inward.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- a_c = v²/r = ω²r = 4π²r/T²\n- F_c = mv²/r = mω²r",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The 5m derivation: velocity triangle similar to position triangle → Δv/v = vΔt/r → a_c = v²/r (NEB 2023, 2024).",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Centripetal vs centrifugal",
+          "only the inward force is real; centrifugal is a rotating-frame illusion."
+        ],
+        [
+          "$F_c$ is not a new force",
+          "it is whichever real force (tension, gravity, friction) points inward."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- a_c = v²/r = ω²r = 4π²r/T²\n- F_c = mv²/r = mω²r",
+          "State symbols and conditions"
+        ],
+        [
+          "Condition / bound",
+          "Inertial/Non-Inertial Distinction: Centripetal force is a real resultant force in an inertial frame; it is not a 'fictitious' force. Fictitious centrifugal force only appears in the rotating reference frame to maintain N…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Directional Constraint: Centripetal force must act strictly perpendicular to the instantaneous velocity for the speed to remain constant. If the net force has a tangential component, the speed changes (non-uniform circul…",
+          "Check before applying"
+        ],
+        [
+          "Condition / bound",
+          "Radius Variation: If the path radius $r$ changes during the motion, the centripetal force requirement $F_c = mv^2/r$ must adjust instantaneously based on the new radius and speed at that instant.",
+          "Check before applying"
+        ],
+        [
+          "Exam shortcut",
+          "\"Write the definition with direction — it carries marks.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A 1000 kg car turns a flat curve of radius 50 m at 20 m/s. The minimum coefficient of friction to prevent skidding is: (g = 10 m/s²)",
+          "C",
+          ""
+        ],
+        [
+          "Q2",
+          "A 0.5 kg ball on a 1.5 m string rotates at 4 m/s. The tension is:",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "Which statement about centripetal force is correct?",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "A satellite orbits at 8 km/s at a radius of 7000 km. The centripetal acceleration is:",
+          "A",
+          ""
+        ],
+        [
+          "Q5",
+          "If the string breaking the ball suddenly breaks, the ball moves:",
+          "C",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Centripetal acceleration and centripetal force — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Centripetal acceleration and centripetal force Circular Motion diagram",
+      "schematic": true,
+      "nodes": [
+        "Relation between angular and linear velocity and acceleration",
+        "Centripetal acceleration and centripetal force",
+        "1. Topic Introduction — The Force That Bends Motion",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Centripetal acceleration and centripetal force — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Centripetal acceleration and centripetal force labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "$a_c = v^2/r = \\omega^2 r$, directed to the centre; $F_c = mv^2/r = m\\omega^2 r$.",
+        "Uniform circular motion: speed constant, velocity direction changing, net force inward.",
+        "- a_c = v²/r = ω²r = 4π²r/T²\n- F_c = mv²/r = mω²r"
+      ],
+      "source": "hd-enrichment"
+    }
   ]
 }

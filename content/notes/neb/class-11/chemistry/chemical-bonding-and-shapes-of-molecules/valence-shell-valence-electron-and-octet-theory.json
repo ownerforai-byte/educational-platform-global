@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "chemical-bonding-and-shapes-of-molecules",
@@ -247,6 +247,337 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Chemical Bonding and Shapes of Molecules), \"Valence shell, valence electron and octet theory\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Ionic bond and its properties; Covalent bond and coordinate covalent bond; properties of covalent compounds. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "The octet rule is a stability statement, not a shape theory — it decides how many electrons gather around an atom; VSEPR decides where they point. Electron-deficient species (BF₃) are Lewis acids precisely because their octets are short.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Chemical Bonding and Shapes of Molecules."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The octet rule is a stability statement, not a shape theory — it decides how many electrons gather around an atom; VSEPR decides where they point. Electron-deficient species (BF₃) are Lewis acids precisely because their octets are short."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Valence shell = outermost shell; its electrons do the bonding. Octet rule (Kossel–Lewis 1916): eight electrons in the outer shell via transfer (ionic) or sharing (covalent); duet for H/Li. Limitations: incomplete octet (BeCl₂, BF₃), expanded octet (PCl₅, SF₆ — third period onward), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and no shape prediction. · The octet rule is a stability statement, not a shape theory — it decides how many electrons gather around an atom; VSEPR decides where they point. Electron-deficient species (BF₃) are Lewis acids precisely because their octets are short."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- Valence electrons = group number (main-group elements)\n- Valency (non-metals) = 8 − valence electrons\n- Total valence e⁻ = Σ valence e⁻ (atoms) ± charge (anion +, cation −)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — Why Atoms Bother to Bond → 2. Fundamental Concepts → 3. Scientific Definitions → 4. Detailed Explanation"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "SF₆ holds 12 electrons around sulphur — an expanded octet possible only from period 3, where 3d orbitals are energetically accessible. · Why does beryllium in BeCl₂ not complete its octet, and what property does this give BeCl₂? · Explain why XeF₂ exists even though xenon has a complete octet."
+      },
+      {
+        "stage": "Exam link",
+        "content": "For \"limitations of octet rule\" write the category name, the example, and the electron count (e.g. SF₆ — 12 e⁻). Three columns, three marks. · \"Transfer = metal + non-metal (Kossel); share = non-metal + non-metal (Lewis).\" Deficiency: BeCl₂ (4), BF₃ (6). Expansion: PCl₅ (10), SF₆ (12). Odd: NO, NO₂."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Chemical Bonding and Shapes of Molecules",
+      "Read the core definition: The octet rule is a stability statement, not a shape theory — it decides how many electrons gather around an atom; VSEPR decides where they…",
+      "Study 1. Topic Introduction — Why Atoms Bother to Bond",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Scientific Definitions",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — Why Atoms Bother to Bond",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "4. Detailed Explanation"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Dra…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "Sta…"
+      ],
+      "examFocus": [
+        "…",
+        "\"…"
+      ]
+    },
+    "summary": "Bonding exists to copy noble-gas stability. The **valence shell** (outermost shell) supplies the electrons; the **octet rule** of Kossel and Lewis says atoms reach ns²np⁶ either by transferring electrons (Kossel — ionic bonds, NaCl, MgO) or sharing pairs (Lewis — covalent bonds, Cl₂, CH₄), while hydrogen and lithium settle for the helium duet. The rule explains formulae brilliantly but fails five ways: incomplete octets (BeCl₂ with 4, BF₃ with 6 — which make them Lewis acids), expanded octets (PCl₅ 10, SF₆ 12 — period 3 onward only), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and total silence on molecular shape. Octet decides how many electrons gather; VSEPR decides where they point."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Chemical Bonding and Shapes of Molecules",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 40,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "chemical-bonding-and-shapes-of-molecules",
+    "syllabusIndex": 40,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Ionic bond and its properties",
+      "Covalent bond and coordinate covalent bond; properties of covalent compounds",
+      "Lewis dot structure of some common compounds of s and p block elements"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB-style (3m): State the octet rule. Explain its application in the formation of NaCl and Cl₂.** — The octet rule states that atoms acquire eight electrons in the valence shell by transfer or sharing. **NaCl:** Na (2,8,1) transfers one electron to Cl (2,8,7) → Na⁺ (2,8) and Cl⁻ (2,8,8), both noble-gas configurations, bound electrostatically. **Cl₂:** each Cl needs one electron; the two atoms share one pair, giving each Cl seven own + one shared = 8 electrons.",
+      "**NEB-style (2m): Give two molecules in which the central atom has an incomplete octet, with electron counts.** — **BeCl₂:** Be holds 4 electrons (two Be–Cl bonds) — stable but electron-deficient, hence a strong Lewis acid. **BF₃:** B holds 6 electrons (three B–F bonds) — also electron-deficient; BF₃ is a widely used organic catalyst for this reason.",
+      "**NEB-style (3m): What is the expanded octet? Illustrate with PCl₅ and SF₆.** — An expanded octet has more than eight electrons around the central atom, possible only for period-3 elements and beyond where empty d orbitals can accept electron density. **PCl₅:** five P–Cl bonds = 10 electrons around P (trigonal bipyramidal). **SF₆:** six S–F bonds = 12 electrons around S (octahedral). Period-2 atoms (C, N, O, F) can never expand because they have no accessible valence d orbitals.",
+      "***SF₆ holds 12 electrons around sulphur*** — an expanded octet possible only from period 3, where 3d orbitals are energetically accessible.",
+      "Explain: Valence shell = outermost shell; its electrons do the bonding. Octet rule (Kossel–Lewis 1916): eight electrons in the outer shell via transfer (ionic) or sharing (covalent); duet for H/Li. Limitations: incomplete octet (BeCl₂, BF₃), expanded octet (PCl₅, SF₆ — third period onward), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and no shape prediction."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Valence shell, valence electron and octet theory\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Valence shell, valence electron and octet theory — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Valence shell = outermost shell; its electrons do the bonding. Octet rule (Kossel–Lewis 1916): eight electrons in the outer shell via transfer (ionic) or sharing (covalent); duet for H/Li. Limitations: incomplete octet (…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- Valence electrons = group number (main-group elements)\n- Valency (non-metals) = 8 − valence electrons\n- Total valence e⁻ = Σ valence e⁻ (atoms) ± charge (anion +, cation −)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The octet rule is a stability statement, not a shape theory — it decides how many electrons gather around an atom; VSEPR decides where they point. Electron-deficient species (BF₃) are Lewis acids precisely because their…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Octet counts electrons, not bonds",
+          "CO₂'s carbon has 8 electrons but only 2 bonds (double bonds count four electrons each)."
+        ],
+        [
+          "Valency vs valence electrons",
+          "for non-metals valency = 8 − valence electrons (Cl — 7 valence e⁻, valency 1)."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- Valence electrons = group number (main-group elements)\n- Valency (non-metals) = 8 − valence electrons\n- Total valence e⁻ = Σ valence e⁻ (atoms) ± charge (anion +, cation −)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"Transfer = metal + non-metal (Kossel); share = non-metal + non-metal (Lewis).\" Deficiency: BeCl₂ (4), BF₃ (6). Expansion: PCl₅ (10), SF₆ (12). Odd: NO, NO₂.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The octet rule states atoms seek ___ electrons in the valence shell.",
+          "C",
+          "Noble-gas configuration."
+        ],
+        [
+          "Q2",
+          "Which violates the octet rule as an exception?",
+          "B",
+          "6 electrons on B."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual relationship graph",
+      "type": "schematic-map",
+      "xAxis": "Conceptual progression (prerequisite → core → application)",
+      "yAxis": "Level of abstraction",
+      "relation": "Maps how the topic's ideas connect within the unit",
+      "shapeDescription": "Ascending nodes linked by prerequisite arrows; schematic study aid, not measured data",
+      "examUse": "Revise the topic's logical chain before an exam answer",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Valence shell, valence electron and octet theory — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Valence shell, valence electron and octet theory Chemical Bonding and Shapes of Molecules diagram",
+      "schematic": true,
+      "nodes": [
+        "Chemical Bonding and Shapes of Molecules",
+        "Valence shell, valence electron and octet theory",
+        "1. Topic Introduction — Why Atoms Bother to Bond",
+        "2. Fundamental Concepts",
+        "3. Scientific Definitions",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Valence shell, valence electron and octet theory — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Valence shell, valence electron and octet theory labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Valence shell = outermost shell; its electrons do the bonding. Octet rule (Kossel–Lewis 1916): eight electrons in the outer shell via transfer (ionic) or sharing (covalent); duet for H/Li. Limitations: incomplete octet (BeCl₂, BF₃), expanded octet (PCl₅, SF₆ — third period onward), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and no shape prediction.",
+        "- Valence electrons = group number (main-group elements)\n- Valency (non-metals) = 8 − valence electrons\n- Total valence e⁻ = Σ valence e⁻ (atoms) ± charge (anion +, cation −)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Valence shell, valence electron and octet theory",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Bonding exists to copy noble-gas stability. The **valence shell** (outermost shell) supplies the electrons; the **octet rule** of Kossel and Lewis says atoms reach ns²np⁶ either by transferring electrons (Kossel — ionic bonds, NaCl, MgO) or sharing pairs (Lewis — covalent bonds, Cl₂, CH₄), while hydrogen and lithium settle for the helium duet. The rule explains formulae brilliantly but fails five ways: incomplete octets (BeCl₂ with 4, BF₃ with 6 — which make them Lewis acids), expanded octets (PCl₅ 10, SF₆ 12 — period 3 onward only), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and total silence on molecular shape. Octet decides how many electrons gather; VSEPR decides where they point.",
+          "The octet rule is a stability statement, not a shape theory — it decides how many electrons gather around an atom; VSEPR decides where they point. Electron-deficient species (BF₃) are Lewis acids precisely because their octets are short.",
+          "Valence shell = outermost shell; its electrons do the bonding. Octet rule (Kossel–Lewis 1916): eight electrons in the outer shell via transfer (ionic) or sharing (covalent); duet for H/Li. Limitations: incomplete octet (BeCl₂, BF₃), expanded octet (PCl₅, SF₆ — third period onward), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and no shape prediction."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — Why Atoms Bother to Bond",
+          "2. Fundamental Concepts",
+          "3. Scientific Definitions",
+          "4. Detailed Explanation",
+          "\"Atoms tend to acquire eight electrons in their outermost shell by electron transfer or electron sharing, thereby attaining the nearest noble-gas configuration.\""
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- Valence electrons = group number (main-group elements)\n- Valency (non-metals) = 8 − valence electrons\n- Total valence e⁻ = Σ valence e⁻ (atoms) ± charge (anion +, cation −)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***SF₆ holds 12 electrons around sulphur*** — an expanded octet possible only from period 3, where 3d orbitals are energetically accessible."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Octet counts electrons, not bonds:** CO₂'s carbon has 8 electrons but only 2 bonds (double bonds count four electrons each).",
+          "**Valency vs valence electrons:** for non-metals valency = 8 − valence electrons (Cl: 7 valence e⁻, valency 1)."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "\"Transfer = metal + non-metal (Kossel); share = non-metal + non-metal (Lewis).\" Deficiency: BeCl₂ (4), BF₃ (6). Expansion: PCl₅ (10), SF₆ (12). Odd: NO, NO₂.",
+          "For \"limitations of octet rule\" write the category name, the example, and the electron count (e.g. SF₆ — 12 e⁻). Three columns, three marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**NEB-style (3m): State the octet rule. Explain its application in the formation of NaCl and Cl₂.** — The octet rule states that atoms acquire eight electrons in the valence shell by transfer or sharing. **NaCl:** Na (2,8,1) transfers one electron to Cl (2,8,7) → Na⁺ (2,8) and Cl⁻ (2,8,8), both noble-gas configurations, bound electrostatically. **Cl₂:** each Cl needs one electron; the two atoms share one pair, giving each Cl seven own + one shared = 8 electrons.",
+          "**NEB-style (2m): Give two molecules in which the central atom has an incomplete octet, with electron counts.** — **BeCl₂:** Be holds 4 electrons (two Be–Cl bonds) — stable but electron-deficient, hence a strong Lewis acid. **BF₃:** B holds 6 electrons (three B–F bonds) — also electron-deficient; BF₃ is a widely used organic catalyst for this reason."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The octet rule states atoms seek ___ electrons in the valence shell.",
     "saq": "5-mark SAQ: Bonding exists to copy noble-gas stability. The **valence shell** (outermost shell) supplies the electrons; the **octet rule** of Kossel and Lewis says atoms reach ns²np⁶ either by transferring electrons (Kossel — ionic bonds, NaCl, MgO) or sharing pairs (Lewis — covalent bonds, Cl₂, CH₄), while hydrogen and lithium settle for the helium duet. The rule explains formulae brilliantly but fails five ways: incomplete octets (BeCl₂ with 4, BF₃ with 6 — which make them Lewis acids), expanded octets (PCl₅ 10, SF₆ 12 — period 3 onward only), odd-electron molecules (NO, NO₂), noble-gas compounds (XeF₂), and total silence on molecular shape. Octet decides how many electrons gather; VSEPR decides where they point. Use - Valence electrons = group number (main-group elements)\n- Valency (non-metals) = 8 − valence electrons\n- Total valence e⁻ = Σ valence e⁻ (atoms) ± charge (anion +, cation −). Write five distinct 1-mark elements.",
@@ -264,6 +595,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/chemical-bonding-and-shapes-of-molecules/01-valence-shell-valence-electron-and-octet-theory.json"
     ]

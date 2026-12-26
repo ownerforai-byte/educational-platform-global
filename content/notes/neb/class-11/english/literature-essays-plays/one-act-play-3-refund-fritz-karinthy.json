@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "english",
   "unitId": "literature-essays-plays",
@@ -64,7 +64,9 @@
     "## ✍️ Writing workshop — models with diagrams\n\n**Model — Formal complaint letter (90 words).**\n\n> *Dear Principal, I write regarding the quality of instruction received during my six years at your academy, for which my guardians paid in full. I do not allege negligence — I allege absence. I can multiply neither reliably nor poetically; I cannot locate Rome on a map or a fact in a paragraph. I therefore request a refund of fees, per the terms your own tribunal will set. Should the masters demonstrate that I know anything at all, I will withdraw the claim with an apology and, at last, an education.*\n\n```svg The refund trap — a flowchart with two losing doors\n<svg viewBox=\"0 0 640 230\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"230\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"220\" y=\"25\" width=\"200\" height=\"36\" fill=\"#1a2a4a\"/><text x=\"320\" y=\"49\" fill=\"#fff\" font-size=\"13\">THE EXAM TRIBUNAL</text><rect x=\"60\" y=\"100\" width=\"240\" height=\"46\" fill=\"#fde68a\" stroke=\"#a16207\"/><text x=\"180\" y=\"120\" font-size=\"12\">DOOR 1 — masters prove he knows nothing</text><text x=\"180\" y=\"138\" font-size=\"11\">→ refund granted… school admits failure</text><rect x=\"340\" y=\"100\" width=\"240\" height=\"46\" fill=\"#e5e7eb\" stroke=\"#374151\"/><text x=\"460\" y=\"120\" font-size=\"12\">DOOR 2 — masters prove he knows something</text><text x=\"460\" y=\"138\" font-size=\"11\">→ no refund… but the teaching worked</text><path d=\"M280 61 L 180 100 M360 61 L 460 100\" stroke=\"#a41e2f\" stroke-width=\"2.5\"/><text x=\"320\" y=\"190\" font-size=\"12\">Manassé wins either way — the trap is built from the school&#8217;s own boast</text><text x=\"320\" y=\"215\" font-size=\"12\">wit = refusing to enter either door as framed</text></g></svg>\n```\n\n**Model — Satirical dialogue (5 exchanges, exam exercise).** Write the mathematics master's trap and Manassé's escape. Constraint: the master must set an unanswerable question; Manassé must answer it without knowing the answer — by redefining what is being asked.\n",
     "## 📐 Grammar lab — question tags and emphatic responses\n\nThe tribunal runs on cross-examination grammar:\n\n| Statement | Tag | Rule |\n|---|---|---|\n| You know nothing, | **do you?** | positive → negative tag |\n| You never studied, | **did you?** | never = negative → positive tag |\n| I am entitled to a refund, | **aren't I?** | the famous exception |\n| Let's proceed, | **shall we?** | let's → shall we |\n| Open the ledger, | **will you?** | imperative → will/won't you |\n\n**Emphatic answers:** \"Yes, I did.\" / \"No, I never did.\" (repeat the auxiliary — never \"Yes, I did know\" vs \"Yes, I knew.\")\n\n**Mini-exercise (answers below).** Add the tag:\n1. You failed every subject, ___?\n2. He paid the fees, ___?\n3. I am being reasonable, ___?\n4. Let us hear the mathematics master, ___?\n5. Don't laugh at the tribunal, ___?\n\n**Answers:** 1 didn't you / did you? (→ didn't you) 2 didn't he · 3 aren't I · 4 shall we · 5 will you.\n"
   ],
-  "summary": [],
+  "summary": [
+    "The play at a glance\n\n\"Refund\" by Fritz Karinthy is a Hungarian one-act satire with a simple, gleeful premise: a man returns to his old school eighteen years after graduating — without learning anything, he claims — and demands his tuition fees back. The school's masters, cornered by the threat of scandal, convene an o…"
+  ],
   "specificConditions": [],
   "importantStatements": [
     "The play satirises an education system that certifies knowledge it cannot demonstrate.",
@@ -295,9 +297,378 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 English (Section II — Literature · Essays & One-Act Plays), \"One-Act Play 3 — Refund (Fritz Karinthy)\" is a literary text & analysis topic. It builds on: One-Act Play 1 — Trifles (Susan Glaspell); One-Act Play 2 — A Sunny Morning (Serafín and Joaquín Álvarez Quintero). It completes the unit's conceptual chain. NEB asks it through Q2 / Q3.",
+    "coreConcept": "Education's worth questioned: the play asks what schooling actually installs if an adult cannot answer a child's syllabus question. Example: every master of subjects fails one primary-level geometry question.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall One-Act Play 1 — Trifles (Susan Glaspell) and One-Act Play 2 — A Sunny Morning (Serafín and Joaquín Álvarez Quintero) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Education's worth questioned: the play asks what schooling actually installs if an adult cannot answer a child's syllabus question. Example: every master of subjects fails one primary-level geometry question."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Satire on education: Wasserkopf demands his tuition back because he learned nothing. · The teachers 'win' by out-examining him — clever twist saves the money. · The staff pass Wasserkopf deliberately to prevent a refund and a scandal. · Their pseudo-explanations expose an examination system devoted to reputation rather than evidence."
+      },
+      {
+        "stage": "Structure & form",
+        "content": "Pattern — absurd premise played straight: characters treat a ridiculous claim (refund a maths lesson) with procedural gravity — the deadpan is the humour engine. · Pattern — escalating interrogation: each teacher's question raises the stakes, building to the final trap — the one-act's ratchet structure."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "The play at a glance → The action, scene by scene → The devices, with evidence → The characters worth an essay"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Textual / writing application",
+        "content": "Example: the climactic question — to draw a line exactly one inch long — cannot be verified by any instrument, so the 'refund' is refused by pedantry, not proof. · Example of character comedy: each subject master (mathematics, physics, history) defends his patch and crumbles when tested outside it. · Write the next exchange after the curtain falls."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Satire analysis: name the target (examinationism) and the technique (irony of the 'perfect failure') — both required. · Trick 1: Satire target: the education system that certifies without wisdom — Wasserkopf's absurd demand for a refund exposes what schooling failed to teach. · Trick 2: The teachers' counter-trick: they declare him a GENIUS, using his own logic against him — the reversal is the play's climax; explain the logic trap."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: One-Act Play 2 — A Sunny Morning (Serafín and Joaquín Álvarez Quintero)",
+      "Read the core definition: Education's worth questioned: the play asks what schooling actually installs if an adult cannot answer a child's syllabus question. Example:…",
+      "Study The play at a glance",
+      "Study The action, scene by scene",
+      "Study The devices, with evidence",
+      "Master structure and usage",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Q2 / Q3 response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "E…",
+        "Wi…"
+      ],
+      "mechanism": [
+        "The play at a glance",
+        "The action, scene by scene",
+        "The devices, with evidence",
+        "The characters worth an essay"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "P…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "E…",
+        "Wr…",
+        "Ide…"
+      ],
+      "commonErrors": [
+        "…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Ou…",
+        "Wha…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "The play at a glance\n\n\"Refund\" by Fritz Karinthy is a Hungarian one-act satire with a simple, gleeful premise: a man returns to his old school eighteen years after graduating — without learning anything, he claims — and demands his tuition fees back. The school's masters, cornered by the threat of scandal, convene an o…"
+  },
+  "classification": {
+    "domain": "english",
+    "category": "Literary text & analysis",
+    "bloomLevel": "Analyze",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Section II — Literature · Essays & One-Act Plays",
+    "nebPriorityScore": 46,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 46,
+    "nebQuestionNumbers": "Q2 / Q3",
+    "askingPattern": "Literature short (5×2) & long (2×5)"
+  },
+  "conceptualOrder": {
+    "subject": "english",
+    "unitId": "literature-essays-plays",
+    "syllabusIndex": 46,
+    "conceptualStage": "text",
+    "prerequisites": [
+      "Essay 5 — Scientific Research is a Token of Humankind's Survival (Vladimir Keilis-Borok)",
+      "One-Act Play 1 — Trifles (Susan Glaspell)",
+      "One-Act Play 2 — A Sunny Morning (Serafín and Joaquín Álvarez Quintero)"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "text",
+      "context",
+      "structure",
+      "literary-devices",
+      "themes",
+      "comprehension",
+      "exam-answer"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Analyze",
+    "conceptualQuestions": [
+      "Q. Why is the teachers' decision to pass Wasserkopf before the examination important to the comedy? (3 marks)\nA. It explains why obviously wrong and rude answers are praised. The audience knows that the examination is dishonest, so the teachers' increasingly elaborate justifications become evidence of institutional panic rather than genuine learning.",
+      "Q. What is the difference between cleverness and knowledge in the play? (3 marks)\nA. Wasserkopf can argue, insult and remember grievances, but he gives false answers in history, physics and geography. His accurate fee calculation shows a narrower but real mathematical skill. The play separates verbal confidence from reliable knowledge.",
+      "Example: the climactic question — to draw a line exactly one inch long — cannot be verified by any instrument, so the 'refund' is refused by pedantry, not proof.",
+      "Example of character comedy: each subject master (mathematics, physics, history) defends his patch and crumbles when tested outside it.",
+      "Explain: Satire on education: Wasserkopf demands his tuition back because he learned nothing."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"One-Act Play 3 — Refund (Fritz Karinthy)\" without looking?",
+      "Can I state the structure and purpose?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Q2 / Q3 answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "One-Act Play 3 — Refund (Fritz Karinthy) — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Satire on education: Wasserkopf demands his tuition back because he learned nothing.",
+          "text/usage"
+        ],
+        [
+          "Key point 2",
+          "The teachers 'win' by out-examining him — clever twist saves the money.",
+          "text/usage"
+        ],
+        [
+          "Key point 3",
+          "The staff pass Wasserkopf deliberately to prevent a refund and a scandal.",
+          "text/usage"
+        ],
+        [
+          "Key point 4",
+          "Their pseudo-explanations expose an examination system devoted to reputation rather than evidence.",
+          "text/usage"
+        ],
+        [
+          "Core relation",
+          "Pattern — absurd premise played straight: characters treat a ridiculous claim (refund a maths lesson) with procedural gravity — the deadpan is the humour engine.",
+          "form"
+        ],
+        [
+          "Core relation",
+          "Pattern — escalating interrogation: each teacher's question raises the stakes, building to the final trap — the one-act's ratchet structure.",
+          "form"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ The student is simply a cheat. ✅ His 'cheat' is the play's justice",
+          "exposing the school's own transactional logic."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Pattern — absurd premise played straight: characters treat a ridiculous claim (refund a maths lesson) with procedural gravity — the deadpan is the humour engine.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Pattern — escalating interrogation: each teacher's question raises the stakes, building to the final trap — the one-act's ratchet structure.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: Satire target: the education system that certifies without wisdom — Wasserkopf's absurd demand for a refund exposes what schooling failed to teach.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: The teachers' counter-trick: they declare him a GENIUS, using his own logic against him — the reversal is the play's climax; explain the logic trap.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: The mathematics master's final move (any answer can be 'wrong' or 'right') shows education's real lesson: thinking, not facts — quote the last exchange.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The playwright is:",
+          "A",
+          "Hungarian one-act master."
+        ],
+        [
+          "Q2",
+          "The tutor's claim to refund rests on:",
+          "B",
+          "Irony: failure as expertise."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Conceptual progression map",
+      "type": "schematic-map",
+      "xAxis": "Learning stage (context → form → analysis → answer)",
+      "yAxis": "Depth of comprehension",
+      "relation": "Each stage builds the answer expected in the NEB paper",
+      "shapeDescription": "Ascending stepped path from literal understanding to evaluation",
+      "examUse": "Plan a complete 5-mark or 10-mark written response",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "One-Act Play 3 — Refund (Fritz Karinthy) — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → structure/usage → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "One-Act Play 3 — Refund (Fritz Karinthy) Section II — Literature · Essays & One-Act Plays diagram",
+      "schematic": true,
+      "nodes": [
+        "One-Act Play 2 — A Sunny Morning (Serafín and Joaquín Álvarez Quintero)",
+        "One-Act Play 3 — Refund (Fritz Karinthy)",
+        "The play at a glance",
+        "The action, scene by scene",
+        "The devices, with evidence",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "One-Act Play 3 — Refund (Fritz Karinthy) — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "One-Act Play 3 — Refund (Fritz Karinthy) labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Satire on education: Wasserkopf demands his tuition back because he learned nothing.",
+        "The teachers 'win' by out-examining him — clever twist saves the money.",
+        "The staff pass Wasserkopf deliberately to prevent a refund and a scandal.",
+        "Pattern — absurd premise played straight: characters treat a ridiculous claim (refund a maths lesson) with procedural gravity — the deadpan is the humour engine.",
+        "Pattern — escalating interrogation: each teacher's question raises the stakes, building to the final trap — the one-act's ratchet structure."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "One-Act Play 3 — Refund (Fritz Karinthy)",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The play at a glance\n\n\"Refund\" by Fritz Karinthy is a Hungarian one-act satire with a simple, gleeful premise: a man returns to his old school eighteen years after graduating — without learning anything, he claims — and demands his tuition fees back. The school's masters, cornered by the threat of scandal, convene an o…",
+          "Education's worth questioned: the play asks what schooling actually installs if an adult cannot answer a child's syllabus question. Example: every master of subjects fails one primary-level geometry question.",
+          "Wit as the real curriculum: Wasserman wins not with mathematics but with an impossible-for-the-teacher question — practical cunning beats certified knowledge.",
+          "Satire of credentialism: the school's dignity rests on certificates; the play tests the certificates and finds them brittle.",
+          "Satire on education: Wasserkopf demands his tuition back because he learned nothing.",
+          "The teachers 'win' by out-examining him — clever twist saves the money."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "The play at a glance",
+          "The action, scene by scene",
+          "The devices, with evidence",
+          "The characters worth an essay",
+          "The play satirises an education system that certifies knowledge it cannot demonstrate.",
+          "Cleverness without honour is the play's final verdict on both the graduate and the school."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Pattern — absurd premise played straight: characters treat a ridiculous claim (refund a maths lesson) with procedural gravity — the deadpan is the humour engine.",
+          "Pattern — escalating interrogation: each teacher's question raises the stakes, building to the final trap — the one-act's ratchet structure."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: the climactic question — to draw a line exactly one inch long — cannot be verified by any instrument, so the 'refund' is refused by pedantry, not proof.",
+          "Example of character comedy: each subject master (mathematics, physics, history) defends his patch and crumbles when tested outside it."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ The student is simply a cheat. ✅ His 'cheat' is the play's justice — exposing the school's own transactional logic."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: Satire target: the education system that certifies without wisdom — Wasserkopf's absurd demand for a refund exposes what schooling failed to teach.",
+          "Trick 2: The teachers' counter-trick: they declare him a GENIUS, using his own logic against him — the reversal is the play's climax; explain the logic trap.",
+          "Trick 3: The mathematics master's final move (any answer can be 'wrong' or 'right') shows education's real lesson: thinking, not facts — quote the last exchange.",
+          "Satire analysis: name the target (examinationism) and the technique (irony of the 'perfect failure') — both required."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Q2 / Q3",
+          "Q. Why is the teachers' decision to pass Wasserkopf before the examination important to the comedy? (3 marks)\nA. It explains why obviously wrong and rude answers are praised. The audience knows that the examination is dishonest, so the teachers' increasingly elaborate justifications become evidence of institutional panic rather than genuine learning.",
+          "Q. What is the difference between cleverness and knowledge in the play? (3 marks)\nA. Wasserkopf can argue, insult and remember grievances, but he gives false answers in history, physics and geography. His accurate fee calculation shows a narrower but real mathematical skill. The play separates verbal confidence from reliable knowledge."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The playwright is:",
-    "saq": "5-mark SAQ: ## The play at a glance\n\n\"Refund\" by Fritz Karinthy is a Hungarian one-act satire with a simple, gleeful premise: a man returns to his old school eighteen years after graduating — without learning anything, he claims — and demands his tuition fees back. The school's masters, cornered by the threat of scandal, convene an oral examination to prove he was educated; the pupil defeats them one by one; and the mathematics master wins the day with a question that traps the claimant into proving the very education he came to refund. It is a comedy of wit with a serious target: what schooling actually gives, and who owes whom. Use Pattern — absurd premise played straight: characters treat a ridiculous claim (refund a maths lesson) with procedural gravity — the deadpan is the humour engine.. Write five distinct 1-mark elements.",
+    "saq": "5-mark SAQ: The play at a glance\n\n\"Refund\" by Fritz Karinthy is a Hungarian one-act satire with a simple, gleeful premise: a man returns to his old school eighteen years after graduating — without learning anything, he claims — and demands his tuition fees back. The school's masters, cornered by the threat of scandal, convene an o… Use Pattern — absurd premise played straight: characters treat a ridiculous claim (refund a maths lesson) with procedural gravity — the deadpan is the humour engine.. Write five distinct 1-mark elements.",
     "laq": "8-mark LAQ: develop \"One-Act Play 3 — Refund (Fritz Karinthy)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
   },
   "improvements": {
@@ -312,6 +683,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/english/literature-essays-plays/08-one-act-play-3-refund-fritz-karinthy.json"
     ]

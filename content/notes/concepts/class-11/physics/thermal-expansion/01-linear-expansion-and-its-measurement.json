@@ -180,5 +180,429 @@
   "importantStatements": [
     "The increase in length of a solid is proportional to its original length and to the rise in temperature: ΔL = αL₀ΔT.",
     "The coefficient of linear expansion α measures the fractional change in length per kelvin."
-  ]
+  ],
+  "summary": "Linear expansion definition: When a solid is heated, its length increases. The fractional increase in length per unit rise in temperature is called the coefficient of linear expansion, $\\alpha$.",
+  "diagrams": [
+    {
+      "title": "Linear expansion and its measurement — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear expansion and its measurement Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Thermal Expansion",
+        "Linear expansion and its measurement",
+        "Linear expansion and its measurement",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear expansion and its measurement — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear expansion and its measurement labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion: Δl = l0 α ΔT, α = coefficient of linear expansion.",
+        "Area expansion: ΔA = 2α A0 ΔT; volume: ΔV = 3α V0 ΔT (β = 3α).",
+        "Applications: bimetallic strips, expansion gaps in rails and bridges.",
+        "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise.",
+        "Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "thermal-expansion",
+    "syllabusIndex": 116,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [],
+    "leadsTo": [
+      "Cubical expansion, superficial expansion and their relation with linear expansion",
+      "Liquid expansion: absolute and apparent",
+      "Dulong and Petit method of determining expansivity of liquid"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Thermal Expansion",
+    "nebPriorityScore": 35,
+    "nebPriorityTier": "low",
+    "nebPriorityRank": 116,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Thermal Expansion), \"Linear expansion and its measurement\" is a quantitative concept topic. It is an entry concept of this unit. It prepares the learner for: Cubical expansion, superficial expansion and their relation with linear expansion; Liquid expansion: absolute and apparent. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Example: the 1.2 mm per 10 K on a 10 m rail becomes 120 mm on a kilometre of track.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Start from the unit's core idea: Thermal Expansion."
+      },
+      {
+        "stage": "Core concept",
+        "content": "α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Example: the 1.2 mm per 10 K on a 10 m rail becomes 120 mm on a kilometre of track."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Linear expansion: Δl = l0 α ΔT, α = coefficient of linear expansion. · Area expansion: ΔA = 2α A0 ΔT; volume: ΔV = 3α V0 ΔT (β = 3α). · Applications: bimetallic strips, expansion gaps in rails and bridges. · α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Example: the 1.2 mm per 10 K on a 10 m rail becomes 120 mm on a kilometre of track."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise. · Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod."
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Linear expansion and its measurement → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Example: a steel metre rule at 30 °C is longer than at 10 °C by ΔL = 1.2 × 10⁻⁵ × 1 × 20 = 0.24 mm — small, but precision measurements must correct for it. · A steel rail 10 m long at 20°C is heated to 60°C. Find the increase in length. $\\alpha_{steel} = 12 \\times 10^{-6}$ K⁻¹. $\\Delta L = 10 \\times 12 \\times 10^{-6} \\times 40 = 4.8 \\times 10^{-3}$ m = 4.8 mm. · An aluminum rod is 2.000 m long at 20°C. What is its length at 100°C? $\\alpha_{Al} = 24 \\times 10^{-6}$ K⁻¹. $L = 2.000(1 + 24 \\times 10^{-6} \\times 80) = 2.000(1 + 0.00192) = 2.00384$ m."
+      },
+      {
+        "stage": "Exam link",
+        "content": "State the small-expansion approximation when using β = 2α, γ = 3α. · Trick 1: One formula family: l = l0(1 + αΔT); Δl = l0αΔT. Given any three of l, l0, α, ΔT, substitute directly — always keep temperatures in the SAME scale (difference is same in °C and K). · Trick 2: α of the material decides the gap problem: a rod expands Δl = lαΔT; if a gap is smaller than Δl the rod buckles — classic 2-mark reasoning."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Thermal Expansion",
+      "Read the core definition: α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Ex…",
+      "Study Linear expansion and its measurement",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "α…",
+        "Ex…"
+      ],
+      "mechanism": [
+        "Linear expansion and its measurement",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "M…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "A…",
+        "An…",
+        "A b…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ A…"
+      ],
+      "workedPractice": [
+        "…",
+        "Q…",
+        "Ex…",
+        "Der…"
+      ],
+      "examFocus": [
+        "…",
+        "T…",
+        "Tr…",
+        "Tri…"
+      ]
+    },
+    "summary": "Linear expansion definition: When a solid is heated, its length increases. The fractional increase in length per unit rise in temperature is called the coefficient of linear expansion, $\\alpha$."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "Q. A steel rod is 1 m at 0 °C; α = 1.2 × 10^-5 K^-1. Find its length at 40 °C. (2 marks) — l = 1(1 + 1.2e-5 × 40) = 1.00048 m.",
+      "Q. Why are small gaps left between railway rails? (1 mark) — to allow thermal expansion in summer without buckling.",
+      "Example: a steel metre rule at 30 °C is longer than at 10 °C by ΔL = 1.2 × 10⁻⁵ × 1 × 20 = 0.24 mm — small, but precision measurements must correct for it.",
+      "Explain: Linear expansion: Δl = l0 α ΔT, α = coefficient of linear expansion.",
+      "Explain: Area expansion: ΔA = 2α A0 ΔT; volume: ΔV = 3α V0 ΔT (β = 3α)."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Linear expansion and its measurement\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Linear expansion and its measurement — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Linear expansion: Δl = l0 α ΔT, α = coefficient of linear expansion.",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Area expansion: ΔA = 2α A0 ΔT; volume: ΔV = 3α V0 ΔT (β = 3α).",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Applications: bimetallic strips, expansion gaps in rails and bridges.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod.",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Example: the 1.2 mm per 10 K on a 10 m rail becomes 120 mm on a kilometre of track…",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ $\\Delta L = L_0 \\alpha \\Delta T$ works for any temperature range. ✅ It is valid only for moderate $\\Delta T$ where $\\alpha$ is approximately constant. For very large temperature ranges, $\\alpha$ varies and the formula becomes approximate."
+        ],
+        [
+          "Common error",
+          "❌ All solids expand at the same rate. ✅ Different materials have very different $\\alpha$ values. Invar ($\\alpha \\approx 1.2 \\times 10^{-6}$) expands 24 times less than aluminum ($\\alpha \\approx 24 \\times 10^{-6}$)."
+        ],
+        [
+          "Common error",
+          "❌ The coefficient $\\alpha$ has units of temperature. ✅ $\\alpha$ has units of K⁻¹ (or °C⁻¹). It is a fractional change per degree, not an absolute change."
+        ],
+        [
+          "❌ A hole in a metal plate shrinks when heated. ✅ The hole EXPANDS",
+          "the material around it expands outward, making the hole larger. This is equivalent to a disk of the same material expanding."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod.",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 1: One formula family: l = l0(1 + αΔT); Δl = l0αΔT. Given any three of l, l0, α, ΔT, substitute directly — always keep temperatures in the SAME scale (difference is same in °C and K).",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 2: α of the material decides the gap problem: a rod expands Δl = lαΔT; if a gap is smaller than Δl the rod buckles — classic 2-mark reasoning.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Trick 3: For a pendulum, length increase slows the clock: T ∝ √l; quote 'pendulum clocks lose time in summer' as the application.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "If α = 2×10⁻⁵ K⁻¹, then γ =",
+          "C",
+          "γ = 3α."
+        ],
+        [
+          "Q2",
+          "A bimetallic strip bends because metals have different:",
+          "B",
+          "Differential expansion."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Population growth curve",
+      "type": "curve-graph",
+      "xAxis": "Time",
+      "yAxis": "Population size (N)",
+      "relation": "Exponential (J-shaped) vs logistic (S-shaped) growth",
+      "shapeDescription": "J-curve under unlimited resources; S-curve approaching carrying capacity K",
+      "examUse": "Compare exponential and logistic growth in Biology LAQ",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Linear expansion and its measurement — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Linear expansion and its measurement Thermal Expansion diagram",
+      "schematic": true,
+      "nodes": [
+        "Thermal Expansion",
+        "Linear expansion and its measurement",
+        "Linear expansion and its measurement",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Linear expansion and its measurement — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Linear expansion and its measurement labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Linear expansion: Δl = l0 α ΔT, α = coefficient of linear expansion.",
+        "Area expansion: ΔA = 2α A0 ΔT; volume: ΔV = 3α V0 ΔT (β = 3α).",
+        "Applications: bimetallic strips, expansion gaps in rails and bridges.",
+        "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise.",
+        "Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod."
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Linear expansion and its measurement",
+    "classification": "NEB low priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Linear expansion definition: When a solid is heated, its length increases. The fractional increase in length per unit rise in temperature is called the coefficient of linear expansion, $\\alpha$.",
+          "α is tiny but L multiplies it: bridges 100 m long grow centimetres — expansion joints exist because length amplifies a small coefficient. Example: the 1.2 mm per 10 K on a 10 m rail becomes 120 mm on a kilometre of track.",
+          "Expansion is symmetric in heating and cooling: the same α governs both — winter contraction tightens railway joints as much as summer heat loosens them.",
+          "Linear expansion: Δl = l0 α ΔT, α = coefficient of linear expansion.",
+          "Area expansion: ΔA = 2α A0 ΔT; volume: ΔV = 3α V0 ΔT (β = 3α)."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Linear expansion and its measurement",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "The increase in length of a solid is proportional to its original length and to the rise in temperature: ΔL = αL₀ΔT.",
+          "The coefficient of linear expansion α measures the fractional change in length per kelvin."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Linear expansion: ΔL = αL₀ΔT — a 10 m steel rail (α = 1.2 × 10⁻⁵/K) lengthens 1.2 mm per 10 K rise.",
+          "Measurement: α = ΔL/(L₀ΔT) — the dilatometer compares the specimen's growth against a reference rod."
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Example: a steel metre rule at 30 °C is longer than at 10 °C by ΔL = 1.2 × 10⁻⁵ × 1 × 20 = 0.24 mm — small, but precision measurements must correct for it."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ $\\Delta L = L_0 \\alpha \\Delta T$ works for any temperature range. ✅ It is valid only for moderate $\\Delta T$ where $\\alpha$ is approximately constant. For very large temperature ranges, $\\alpha$ varies and the formula becomes approximate.",
+          "❌ All solids expand at the same rate. ✅ Different materials have very different $\\alpha$ values. Invar ($\\alpha \\approx 1.2 \\times 10^{-6}$) expands 24 times less than aluminum ($\\alpha \\approx 24 \\times 10^{-6}$).",
+          "❌ The coefficient $\\alpha$ has units of temperature. ✅ $\\alpha$ has units of K⁻¹ (or °C⁻¹). It is a fractional change per degree, not an absolute change.",
+          "❌ A hole in a metal plate shrinks when heated. ✅ The hole EXPANDS — the material around it expands outward, making the hole larger. This is equivalent to a disk of the same material expanding."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Trick 1: One formula family: l = l0(1 + αΔT); Δl = l0αΔT. Given any three of l, l0, α, ΔT, substitute directly — always keep temperatures in the SAME scale (difference is same in °C and K).",
+          "Trick 2: α of the material decides the gap problem: a rod expands Δl = lαΔT; if a gap is smaller than Δl the rod buckles — classic 2-mark reasoning.",
+          "Trick 3: For a pendulum, length increase slows the clock: T ∝ √l; quote 'pendulum clocks lose time in summer' as the application.",
+          "State the small-expansion approximation when using β = 2α, γ = 3α."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "Q. A steel rod is 1 m at 0 °C; α = 1.2 × 10^-5 K^-1. Find its length at 40 °C. (2 marks) — l = 1(1 + 1.2e-5 × 40) = 1.00048 m.",
+          "Q. Why are small gaps left between railway rails? (1 mark) — to allow thermal expansion in summer without buckling."
+        ]
+      }
+    ]
+  }
 }

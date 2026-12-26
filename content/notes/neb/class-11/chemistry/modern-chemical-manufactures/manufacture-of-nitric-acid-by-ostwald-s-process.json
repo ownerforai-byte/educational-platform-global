@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "chemistry",
   "unitId": "modern-chemical-manufactures",
@@ -231,6 +231,349 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Chemistry (Modern Chemical Manufactures), \"Manufacture of nitric acid by Ostwald's process\" is a process & mechanism topic. It builds on: Manufacture of ammonia by Haber's process (principle and flow sheet diagram only). It prepares the learner for: Manufacture of sulphuric acid by contact process; Manufacture of sodium hydroxide by Diaphragm Cell. NEB asks it through Group B SAQ (5 marks).",
+    "coreConcept": "The three steps run at three different temperature regimes - hot, quenched, cool - and the quench is the design's signature.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Manufacture of ammonia by Haber's process (principle and flow sheet diagram only) before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "The three steps run at three different temperature regimes - hot, quenched, cool - and the quench is the design's signature."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Three steps: (1) 4NH3 + 5O2 -> 4NO + 6H2O, Pt-Rh gauze, 800-900 C, ~10% NH3 in air, millisecond contact; (2) 2NO + O2 -> 2NO2, exothermic, favoured by cold - hence rapid quench after the gauze; (3) 4NO2 + O2 + 2H2O -> 4HNO3 in absorption towers with excess air. Pt-Rh gauze: active + selective for NO + strong; gauze geometry = max surface, min pressure drop. Concentration by distillation to the 68% azeotrope. The chain: Haber NH3 -> Ostwald HNO3 -> ammonium nitrate fertiliser/explosive. · The three steps run at three different temperature regimes - hot, quenched, cool - and the quench is the design's signature."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800–900 °C)\n- 2NO + O₂ → 2NO₂ (cool); 4NO₂ + O₂ + 2H₂O → 4HNO₃"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Ostwald Process: Ammonia into Nitric Acid → 2. Theorem Mirror → 3. Deep Conceptual — Each Step Has Its Own Temperature Logic → 4. Deep Conceptual — Why Platinum–Rhodium, and Why a Gauze"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: manufacture of nitric acid by ostwald's process (within Modern Chemical Manufactures). · Out of scope here: topics of neighbouring units in Chemistry — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "The frozen oxide - NO is thermodynamically unstable at low temperature; the rapid quench freezes it long enough to be oxidised on demand in the towers. · Write the three steps of the Ostwald process with conditions. · Explain the rapid-cooling requirement between the converter and the oxidation towers."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Balance the absorption step with its O2 - omitting it is the classic lost mark. · Three equations, three conditions, one quench - the skeleton of every Ostwald answer."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)",
+      "Read the core definition: The three steps run at three different temperature regimes - hot, quenched, cool - and the quench is the design's signature.",
+      "Study 1. Topic Introduction — The Ostwald Process: Ammonia into Nitric Acid",
+      "Study 2. Theorem Mirror",
+      "Study 3. Deep Conceptual — Each Step Has Its Own Temperature Logic",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "T…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Ostwald Process: Ammonia into Nitric Acid",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Each Step Has Its Own Temperature Logic",
+        "4. Deep Conceptual — Why Platinum–Rhodium, and Why a Gauze"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…",
+        "Ex…",
+        "Jus…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…"
+      ],
+      "workedPractice": [
+        "…",
+        "*…",
+        "**…",
+        "**N…"
+      ],
+      "examFocus": [
+        "…",
+        "T…"
+      ]
+    },
+    "summary": "The Ostwald process is a three-temperature choreography: 800–900 °C on a Pt–Rh gauze to oxidise NH₃ to NO, a rapid quench to freeze the thermodynamically fragile NO, and cool absorption towers where 4NO₂ + O₂ + 2H₂O → 4HNO₃ with excess air circulating. The gauze's geometry maximises surface at minimum pressure drop; the quench is Le Chatelier applied in time; and the acid flows onward to ammonium nitrate — the Haber–Ostwald couple being the industrial sentence that turns air into fertiliser."
+  },
+  "classification": {
+    "domain": "chemistry",
+    "category": "Process & mechanism",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Modern Chemical Manufactures",
+    "nebPriorityScore": 72,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 24,
+    "nebQuestionNumbers": "Group B SAQ (5 marks)",
+    "askingPattern": "Group B SAQ (5 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "chemistry",
+    "unitId": "modern-chemical-manufactures",
+    "syllabusIndex": 24,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)"
+    ],
+    "leadsTo": [
+      "Manufacture of sulphuric acid by contact process",
+      "Manufacture of sodium hydroxide by Diaphragm Cell",
+      "Manufacture of sodium carbonate by ammonia soda or Solvay process"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**NEB 2024 (3m): Describe the Ostwald process for nitric acid manufacture.** — **Step 1 — catalytic oxidation:** ammonia (about 10% in air, below the explosive limit) is passed over a **platinum–rhodium gauze at 800–900 °C** for a fraction of a second: 4NH₃ + 5O₂ → 4NO + 6H₂O. **Step 2 — oxidation of NO:** the hot gas is **rapidly cooled** (waste-heat boilers) and treated with more air in cooling/oxidation towers: 2NO + O₂ → 2NO₂ (brown gas). **Step 3 — absorption:** NO₂ with excess air is absorbed in water in packed towers: 4NO₂ + O₂ + 2H₂O → 4HNO₃, giving nitric acid of ~50–60%, concentrated by distillation toward the 68% azeotrope. **Deep point:** the process's elegance is the temperature choreography — 900 °C to make NO, a quench to freeze it, cool towers to oxidise and absorb it; each step's condition is the previous step's equilibrium consequence, and the three balanced equations are the answer's skeleton.",
+      "**NEB-style (5m): The oxidation of NO to NO2 is exothermic. Explain why the Ostwald plant cools the gas rapidly after the catalytic converter, and what would happen if the gas were held hot.** — **The equilibrium:** 2NO + O₂ ⇌ 2NO₂ releases heat — low temperature favours NO₂; high temperature favours the decomposition back to NO. **The quench:** cooling the converter's 900 °C gas within seconds traps the NO in a temperature regime where oxidation to NO₂ is both thermodynamically favoured and kinetically achievable in the towers. **If held hot:** the NO would remain NO (the equilibrium sits on the NO side at high T), and worse — at high temperature NO slowly *decomposes* toward N₂ and O₂, destroying the oxidation work of step 1; the yield of acid would collapse. **Deep point:** the quench is the process's most examinable design detail because it is pure Le Chatelier applied in time — the gas is raced from a temperature where NO is the product to one where NO₂ is, and the towers finish the race.",
+      "**NEB-style (5m): Why is the ammonia oxidation catalyst a platinum-rhodium gauze rather than granules of platinum? Give two reasons for the rhodium and one for the gauze geometry.** — **Catalytic demands:** NH₃ → NO requires a catalyst that is active at 800–900 °C, highly *selective* for the 5-electron oxidation to NO (avoiding the competing decomposition to N₂), and stable against oxidation at temperature — platinum is essentially unique. **Rhodium's roles:** (1) mechanical strength — pure Pt gauze creeps and tears at 900 °C; (2) reduced platinum loss — Pt vaporises slowly at operating temperature, and Rh alloys suppress it. **Gauze geometry:** the reaction is mass-transfer limited; a fine woven mesh presents the maximum active surface with the minimum pressure drop, and the exothermic oxidation keeps the lit gauze at its own operating temperature. **Deep point:** catalyst selection is a materials problem as much as a chemistry one — activity, selectivity, strength and vapour pressure are four independent requirements, and the Pt–Rh gauze is the textbook case of one object answering all four.",
+      "**NEB-style (6m): Trace the industrial chain from natural gas to ammonium nitrate fertiliser, naming the two processes and writing the final neutralisation equation.** — **Link 1 — Haber:** natural gas → (steam reforming CH₄ + H₂O → CO + 3H₂; shift CO + H₂O → CO₂ + H₂) → H₂; N₂ from liquid air ⟹ N₂ + 3H₂ ⇌ 2NH₃ (Fe, 200–300 atm, 450–500 °C). **Link 2 — Ostwald:** NH₃ + air → (Pt–Rh, 800–900 °C) NO → NO₂ → 4NO₂ + O₂ + 2H₂O → 4HNO₃. **Final step — neutralisation:** NH₃ + HNO₃ → **NH₄NO₃ (ammonium nitrate)** — an exothermic salt-forming reaction run in solution, evaporated and prilled. **The chain's logic:** air's N₂ is inert; the two processes are the two keys that unlock it — Haber reduces it to NH₃, Ostwald oxidises that to the acid, and the acid neutralises the base back into the fertiliser salt. **Deep point:** the chain explains why ammonia plants and nitric acid plants are built adjacent — the intermediate NH₃ is both the first product and the second process's feedstock; integrated fertiliser complexes are the Haber–Ostwald couple poured in concrete.",
+      "***The frozen oxide*** - NO is thermodynamically unstable at low temperature; the rapid quench freezes it long enough to be oxidised on demand in the towers."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Manufacture of nitric acid by Ostwald's process\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Manufacture of nitric acid by Ostwald's process — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Three steps: (1) 4NH3 + 5O2 -> 4NO + 6H2O, Pt-Rh gauze, 800-900 C, ~10% NH3 in air, millisecond contact; (2) 2NO + O2 -> 2NO2, exothermic, favoured by cold - hence rapid quench after the gauze; (3) 4NO2 + O2 + 2H2O -> 4H…",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800–900 °C)\n- 2NO + O₂ → 2NO₂ (cool); 4NO₂ + O₂ + 2H₂O → 4HNO₃",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "The three steps run at three different temperature regimes - hot, quenched, cool - and the quench is the design's signature.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "❌ Ostwald's process makes nitric acid from nitrogen gas directly. ✅ It oxidises ammonia (from Haber) to NO, then NO₂, then absorbs in water",
+          "N₂ itself is too inert to start with."
+        ],
+        [
+          "Common error",
+          "❌ The platinum catalyst is consumed in the process. ✅ Pt/Rh gauze is a catalyst; it is poisoned by impurities but not consumed."
+        ],
+        [
+          "❌ NO₂ dissolves in water giving only HNO₃. ✅ 3NO₂ + H₂O → 2HNO₃ + NO",
+          "the NO must be re-oxidised and recycled."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800–900 °C)\n- 2NO + O₂ → 2NO₂ (cool); 4NO₂ + O₂ + 2H₂O → 4HNO₃",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Three equations, three conditions, one quench - the skeleton of every Ostwald answer.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The Ostwald process catalyst is:",
+          "B",
+          "Platinum-rhodium."
+        ],
+        [
+          "Q2",
+          "NO is recycled because:",
+          "B",
+          "3NO₂ + H₂O leaves NO."
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Titration pH curve",
+      "type": "sigmoid-curve",
+      "xAxis": "Volume of titrant added",
+      "yAxis": "pH",
+      "relation": "Sharp pH jump near the equivalence point",
+      "shapeDescription": "Flat buffer region followed by steep inflection at endpoint",
+      "examUse": "Select indicator and identify equivalence point",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Manufacture of nitric acid by Ostwald's process — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of nitric acid by Ostwald's process Modern Chemical Manufactures diagram",
+      "schematic": true,
+      "nodes": [
+        "Manufacture of ammonia by Haber's process (principle and flow sheet diagram only)",
+        "Manufacture of nitric acid by Ostwald's process",
+        "1. Topic Introduction — The Ostwald Process: Ammonia into Nitric Acid",
+        "2. Theorem Mirror",
+        "3. Deep Conceptual — Each Step Has Its Own Temperature Logic",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Manufacture of nitric acid by Ostwald's process — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Manufacture of nitric acid by Ostwald's process labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Three steps: (1) 4NH3 + 5O2 -> 4NO + 6H2O, Pt-Rh gauze, 800-900 C, ~10% NH3 in air, millisecond contact; (2) 2NO + O2 -> 2NO2, exothermic, favoured by cold - hence rapid quench after the gauze; (3) 4NO2 + O2 + 2H2O -> 4HNO3 in absorption towers with excess air. Pt-Rh gauze: active + selective for NO + strong; gauze geometry = max surface, min pressure drop. Concentration by distillation to the 68% azeotrope. The chain: Haber NH3 -> Ostwald HNO3 -> ammonium nitrate fertiliser/explosive.",
+        "- 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800–900 °C)\n- 2NO + O₂ → 2NO₂ (cool); 4NO₂ + O₂ + 2H₂O → 4HNO₃"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Manufacture of nitric acid by Ostwald's process",
+    "classification": "NEB high priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "The Ostwald process is a three-temperature choreography: 800–900 °C on a Pt–Rh gauze to oxidise NH₃ to NO, a rapid quench to freeze the thermodynamically fragile NO, and cool absorption towers where 4NO₂ + O₂ + 2H₂O → 4HNO₃ with excess air circulating. The gauze's geometry maximises surface at minimum pressure drop; the quench is Le Chatelier applied in time; and the acid flows onward to ammonium nitrate — the Haber–Ostwald couple being the industrial sentence that turns air into fertiliser.",
+          "The three steps run at three different temperature regimes - hot, quenched, cool - and the quench is the design's signature.",
+          "Three steps: (1) 4NH3 + 5O2 -> 4NO + 6H2O, Pt-Rh gauze, 800-900 C, ~10% NH3 in air, millisecond contact; (2) 2NO + O2 -> 2NO2, exothermic, favoured by cold - hence rapid quench after the gauze; (3) 4NO2 + O2 + 2H2O -> 4HNO3 in absorption towers with excess air. Pt-Rh gauze: active + selective for NO + strong; gauze geometry = max surface, min pressure drop. Concentration by distillation to the 68% azeotrope. The chain: Haber NH3 -> Ostwald HNO3 -> ammonium nitrate fertiliser/explosive."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Ostwald Process: Ammonia into Nitric Acid",
+          "2. Theorem Mirror",
+          "3. Deep Conceptual — Each Step Has Its Own Temperature Logic",
+          "4. Deep Conceptual — Why Platinum–Rhodium, and Why a Gauze",
+          "Step 2's equilibrium favours NO2 only at low temperature - the quench is chemistry, not safety."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "- 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800–900 °C)\n- 2NO + O₂ → 2NO₂ (cool); 4NO₂ + O₂ + 2H₂O → 4HNO₃"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***The frozen oxide*** - NO is thermodynamically unstable at low temperature; the rapid quench freezes it long enough to be oxidised on demand in the towers."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ Ostwald's process makes nitric acid from nitrogen gas directly. ✅ It oxidises ammonia (from Haber) to NO, then NO₂, then absorbs in water — N₂ itself is too inert to start with.",
+          "❌ The platinum catalyst is consumed in the process. ✅ Pt/Rh gauze is a catalyst; it is poisoned by impurities but not consumed.",
+          "❌ NO₂ dissolves in water giving only HNO₃. ✅ 3NO₂ + H₂O → 2HNO₃ + NO — the NO must be re-oxidised and recycled."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Three equations, three conditions, one quench - the skeleton of every Ostwald answer.",
+          "Balance the absorption step with its O2 - omitting it is the classic lost mark."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks)",
+          "**NEB 2024 (3m): Describe the Ostwald process for nitric acid manufacture.** — **Step 1 — catalytic oxidation:** ammonia (about 10% in air, below the explosive limit) is passed over a **platinum–rhodium gauze at 800–900 °C** for a fraction of a second: 4NH₃ + 5O₂ → 4NO + 6H₂O. **Step 2 — oxidation of NO:** the hot gas is **rapidly cooled** (waste-heat boilers) and treated with more air in cooling/oxidation towers: 2NO + O₂ → 2NO₂ (brown gas). **Step 3 — absorption:** NO₂ with excess air is absorbed in water in packed towers: 4NO₂ + O₂ + 2H₂O → 4HNO₃, giving nitric acid of ~50–60%, concentrated by distillation toward the 68% azeotrope. **Deep point:** the process's elegance is the temperature choreography — 900 °C to make NO, a quench to freeze it, cool towers to oxidise and absorb it; each step's condition is the previous step's equilibrium consequence, and the three balanced equations are the answer's skeleton.",
+          "**NEB-style (5m): The oxidation of NO to NO2 is exothermic. Explain why the Ostwald plant cools the gas rapidly after the catalytic converter, and what would happen if the gas were held hot.** — **The equilibrium:** 2NO + O₂ ⇌ 2NO₂ releases heat — low temperature favours NO₂; high temperature favours the decomposition back to NO. **The quench:** cooling the converter's 900 °C gas within seconds traps the NO in a temperature regime where oxidation to NO₂ is both thermodynamically favoured and kinetically achievable in the towers. **If held hot:** the NO would remain NO (the equilibrium sits on the NO side at high T), and worse — at high temperature NO slowly *decomposes* toward N₂ and O₂, destroying the oxidation work of step 1; the yield of acid would collapse. **Deep point:** the quench is the process's most examinable design detail because it is pure Le Chatelier applied in time — the gas is raced from a temperature where NO is the product to one where NO₂ is, and the towers finish the race."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The Ostwald process catalyst is:",
     "saq": "5-mark SAQ: The Ostwald process is a three-temperature choreography: 800–900 °C on a Pt–Rh gauze to oxidise NH₃ to NO, a rapid quench to freeze the thermodynamically fragile NO, and cool absorption towers where 4NO₂ + O₂ + 2H₂O → 4HNO₃ with excess air circulating. The gauze's geometry maximises surface at minimum pressure drop; the quench is Le Chatelier applied in time; and the acid flows onward to ammonium nitrate — the Haber–Ostwald couple being the industrial sentence that turns air into fertiliser. Use - 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt–Rh, 800–900 °C)\n- 2NO + O₂ → 2NO₂ (cool); 4NO₂ + O₂ + 2H₂O → 4HNO₃. Write five distinct 1-mark elements.",
@@ -248,6 +591,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 4,
+    "hdGraphs": 1,
+    "hdDiagrams": 2,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/chemistry/modern-chemical-manufactures/02-manufacture-of-nitric-acid-by-ostwald-s-process.json"
     ]

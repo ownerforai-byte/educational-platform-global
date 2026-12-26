@@ -556,69 +556,58 @@
     "State the limit / condition where a formula or rule stops being valid before applying it."
   ],
   "mindmap": {
-    "centralConcept": "Friction between solid surfaces",
+    "centralConcept": "Solid Friction",
+    "classification": "NEB high priority",
     "branches": [
       {
-        "topic": "Level 1 — Foundation",
-        "subtopics": [
-          {
-            "name": "Types",
-            "points": [
-              "Static friction acts before motion starts",
-              "Kinetic friction acts during sliding",
-              "Rolling friction is much smaller than sliding friction"
-            ]
-          },
-          {
-            "name": "The laws",
-            "points": [
-              "Friction is proportional to the normal reaction: f = mu N",
-              "Friction is independent of the apparent area of contact",
-              "Static friction exceeds kinetic friction for the same surfaces"
-            ]
-          }
+        "topic": "Core definition",
+        "details": [
+          "Friction opposes attempted or actual relative motion along surfaces. **Static friction self-adjusts** up to the limiting value μ_sN; kinetic friction runs at μ_kN, slightly smaller and nearly speed-independent. The laws: friction opposes relative motion, is proportional to normal reaction, and ignores contact area — verified by spring-balance pulls with added weights (straight-line f–N graph), face-swaps (same reading) and the **angle of repose**, where μ = tan θ_r. Incline numericals flow from $N = mg\\cos\\theta$: a 5 kg block with μ_s = 0.4 needs just over 20 N to start (NEB 2023); a 10 kg block on 30° with μ = 0.2 feels 17.3 N of friction and slides at 3.3 m/s² (NEB 2021); a block just sliding at 30° fixes μ = tan 30° ≈ 0.58 (NEB 2024).",
+          "**Friction is self-adjusting:** static friction matches your push exactly until the limiting value — then motion begins.",
+          "Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly."
         ]
       },
       {
-        "topic": "Level 2 — Core: angles and coefficients",
-        "subtopics": [
-          {
-            "name": "Angle of friction",
-            "points": [
-              "tan(lambda) = mu, where lambda is the angle of friction",
-              "The resultant of normal reaction and limiting friction makes this angle with the normal",
-              "Angle of repose equals the angle of friction"
-            ]
-          },
-          {
-            "name": "Angle of repose",
-            "points": [
-              "The steepest angle at which a body rests without sliding",
-              "tan(theta) = mu_s",
-              "Independent of the mass of the body"
-            ]
-          }
+        "topic": "Principles & structure",
+        "details": [
+          "1. Topic Introduction — The Force That Opposes Every Push",
+          "2. Fundamental Concepts",
+          "3. Worked Numericals",
+          "4. Conceptual Relationships",
+          "\"Friction always bills the motion.\""
         ]
       },
       {
-        "topic": "Level 3 — Upgraded",
-        "subtopics": [
-          {
-            "name": "Microscopic origin",
-            "points": [
-              "Friction arises from adhesion at real contact points and surface roughness",
-              "Real contact area is far smaller than apparent area, which is why area does not matter",
-              "Lubrication works by separating surfaces with a fluid film"
-            ]
-          },
-          {
-            "name": "Necessary friction",
-            "points": [
-              "Walking, braking, belt drives and nails all depend on friction",
-              "Friction is not simply a nuisance to be eliminated",
-              "Anti-lock brakes exploit static friction by preventing skidding"
-            ]
-          }
+        "topic": "Formulas & rules",
+        "details": [
+          "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "***5 kg block, μ_s = 0.4*** — needs just over 20 N to start (NEB 2023)."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "**Static vs kinetic friction:** static self-adjusts up to μ_s N (starting is harder); kinetic is roughly constant at μ_k N and slightly smaller.",
+          "**Friction vs normal reaction:** friction is proportional to N — press harder and it grows; lighten the load and it shrinks."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Just slides → μ = tan θ: at the sliding angle, mg sin θ = μmg cos θ, so the masses cancel — μ = tan θ independent of the block's weight; a heavier block slides at the SAME angle.",
+          "Most-tested: the three incline/starting numericals (2021, 2023, 2024). Learn the laws + verifications for theory marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "**Numerical (3m): A 20 kg block is pulled up a 30° incline (μ = 0.25) at constant speed. Find the required force (g = 10).** — F = mg(sin θ + μ cos θ) = 200(0.5 + 0.25×0.866) = 200 × 0.7165 = 143.3 N."
         ]
       }
     ]
@@ -702,6 +691,328 @@
       "caption": "Atwood machine (pulley system)",
       "imageUrl": null,
       "searchQuery": "Atwood machine pulley two masses diagram"
+    },
+    {
+      "title": "Solid Friction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid Friction Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Solid Friction",
+        "1. Topic Introduction — The Force That Opposes Every Push",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid Friction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid Friction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly.",
+        "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "hdVersion": 2,
+  "hdFormat": "concept-hd-v2",
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "dynamics",
+    "syllabusIndex": 26,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Conservation of linear momentum",
+      "Application of Newton's laws",
+      "Moment, torque and equilibrium"
+    ],
+    "leadsTo": [],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Dynamics",
+    "nebPriorityScore": 75,
+    "nebPriorityTier": "high",
+    "nebPriorityRank": 26,
+    "nebQuestionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Dynamics), \"Solid Friction\" is a quantitative concept topic. It builds on: Application of Newton's laws; Moment, torque and equilibrium. It completes the unit's conceptual chain. NEB asks it through Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Friction is self-adjusting: static friction matches your push exactly until the limiting value — then motion begins.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Application of Newton's laws and Moment, torque and equilibrium before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Friction is self-adjusting: static friction matches your push exactly until the limiting value — then motion begins."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly. · Friction is self-adjusting: static friction matches your push exactly until the limiting value — then motion begins."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "1. Topic Introduction — The Force That Opposes Every Push → 2. Fundamental Concepts → 3. Worked Numericals → 4. Conceptual Relationships"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Covers only: solid friction, laws of solid friction, their verifications (within Dynamics). · Out of scope here: topics of neighbouring units in Physics — don't mix them. · State the limit / condition where a formula or rule stops being valid before applying it."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "5 kg block, μ_s = 0.4 — needs just over 20 N to start (NEB 2023). · Why is it harder to start a crate moving than to keep it moving?"
+      },
+      {
+        "stage": "Exam link",
+        "content": "Most-tested: the three incline/starting numericals (2021, 2023, 2024). Learn the laws + verifications for theory marks. · Just slides → μ = tan θ: at the sliding angle, mg sin θ = μmg cos θ, so the masses cancel — μ = tan θ independent of the block's weight; a heavier block slides at the SAME angle."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Moment, torque and equilibrium",
+      "Read the core definition: Friction is self-adjusting: static friction matches your push exactly until the limiting value — then motion begins.",
+      "Study 1. Topic Introduction — The Force That Opposes Every Push",
+      "Study 2. Fundamental Concepts",
+      "Study 3. Worked Numericals",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "*…"
+      ],
+      "mechanism": [
+        "1. Topic Introduction — The Force That Opposes Every Push",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "4. Conceptual Relationships"
+      ],
+      "formulasOrStructure": [
+        "…"
+      ],
+      "conditionsAndBounds": [
+        "…",
+        "O…",
+        "St…"
+      ],
+      "applications": [
+        "…",
+        "W…"
+      ],
+      "commonErrors": [
+        "…",
+        "*…"
+      ],
+      "workedPractice": [
+        "…",
+        "S…",
+        "Ve…"
+      ],
+      "examFocus": [
+        "…",
+        "J…"
+      ]
+    },
+    "summary": "Friction opposes attempted or actual relative motion along surfaces. **Static friction self-adjusts** up to the limiting value μ_sN; kinetic friction runs at μ_kN, slightly smaller and nearly speed-independent. The laws: friction opposes relative motion, is proportional to normal reaction, and ignores contact area — verified by spring-balance pulls with added weights (straight-line f–N graph), face-swaps (same reading) and the **angle of repose**, where μ = tan θ_r. Incline numericals flow from $N = mg\\cos\\theta$: a 5 kg block with μ_s = 0.4 needs just over 20 N to start (NEB 2023); a 10 kg block on 30° with μ = 0.2 feels 17.3 N of friction and slides at 3.3 m/s² (NEB 2021); a block just sliding at 30° fixes μ = tan 30° ≈ 0.58 (NEB 2024)."
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "**Numerical (3m): A 20 kg block is pulled up a 30° incline (μ = 0.25) at constant speed. Find the required force (g = 10).** — F = mg(sin θ + μ cos θ) = 200(0.5 + 0.25×0.866) = 200 × 0.7165 = 143.3 N.",
+      "***5 kg block, μ_s = 0.4*** — needs just over 20 N to start (NEB 2023).",
+      "Explain: Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Solid Friction\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Solid Friction — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Friction is self-adjusting: static friction matches your push exactly until the limiting value — then motion begins.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Static vs kinetic friction",
+          "static self-adjusts up to μ_s N (starting is harder); kinetic is roughly constant at μ_k N and slightly smaller."
+        ],
+        [
+          "Friction vs normal reaction",
+          "friction is proportional to N — press harder and it grows; lighten the load and it shrinks."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Just slides → μ = tan θ: at the sliding angle, mg sin θ = μmg cos θ, so the masses cancel — μ = tan θ independent of the block's weight; a heavier block slides at the SAME angle.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "A 10 kg block rests on a horizontal surface (μ_s = 0.5). The maximum static friction is: (g = 10 m/s²)",
+          "A",
+          ""
+        ],
+        [
+          "Q2",
+          "A block slides down a 30° slope at constant speed. The coefficient of kinetic friction is:",
+          "A",
+          ""
+        ],
+        [
+          "Q3",
+          "A 5 kg block is pulled by a 20 N force at 30° above horizontal (μ_k = 0.2). The normal force is: (g = 10 m/s²)",
+          "A",
+          ""
+        ],
+        [
+          "Q4",
+          "Which statement about friction is correct?",
+          "D",
+          ""
+        ],
+        [
+          "Q5",
+          "The angle of repose for a surface with μ_s = 0.75 is:",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Solid Friction — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Solid Friction Dynamics diagram",
+      "schematic": true,
+      "nodes": [
+        "Moment, torque and equilibrium",
+        "Solid Friction",
+        "1. Topic Introduction — The Force That Opposes Every Push",
+        "2. Fundamental Concepts",
+        "3. Worked Numericals",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Solid Friction — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Solid Friction labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly.",
+        "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)"
+      ],
+      "source": "hd-enrichment"
     }
   ]
 }

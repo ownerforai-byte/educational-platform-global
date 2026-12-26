@@ -455,6 +455,87 @@ fun NebClass11TopicContentScreen(
                     }
                 }
             }
+            topic.highDefinition?.let { hd ->
+                item {
+                    Card(shape = RoundedCornerShape(14.dp)) {
+                        Column(Modifier.padding(14.dp)) {
+                            NebSectionTitle("High-definition concept & context")
+                            MathText(text = hd.context, style = MaterialTheme.typography.bodySmall)
+                            Spacer(Modifier.height(6.dp))
+                            Text("Core concept", fontWeight = FontWeight.SemiBold)
+                            MathText(text = hd.coreConcept, style = MaterialTheme.typography.bodySmall)
+                            if (hd.conceptualExplanation.isNotEmpty()) {
+                                NebSectionTitle("Conceptual explanation chain")
+                                NebNumberedList(hd.conceptualExplanation.map { "${it.stage}: ${it.content}" })
+                            }
+                        }
+                    }
+                }
+            }
+            topic.tables.forEach { table ->
+                item {
+                    Card(shape = RoundedCornerShape(14.dp)) {
+                        Column(Modifier.padding(14.dp)) {
+                            NebSectionTitle(table.title)
+                            val colCount = table.headers.size.coerceAtLeast(1)
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                table.headers.forEach { h ->
+                                    Text(h, fontWeight = FontWeight.SemiBold,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        modifier = Modifier.weight(1f))
+                                }
+                            }
+                            table.rows.forEach { row ->
+                                Spacer(Modifier.height(4.dp))
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    row.take(colCount).forEach { cell ->
+                                        MathText(
+                                            text = cell,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            modifier = Modifier.weight(1f),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            if (topic.graphs.isNotEmpty() || topic.hdDiagrams.isNotEmpty()) {
+                item {
+                    Card(shape = RoundedCornerShape(14.dp)) {
+                        Column(Modifier.padding(14.dp)) {
+                            NebSectionTitle("Graphs & diagrams (schematic study aids)")
+                            topic.graphs.forEach { g ->
+                                Text("Graph: ${g.title}", fontWeight = FontWeight.SemiBold)
+                                Text("${g.xAxis} (x) · ${g.yAxis} (y) · ${g.relation}",
+                                    style = MaterialTheme.typography.labelSmall)
+                                Text(g.shapeDescription, style = MaterialTheme.typography.labelSmall)
+                                Spacer(Modifier.height(6.dp))
+                            }
+                            topic.hdDiagrams.forEach { d ->
+                                Text("Diagram: ${d.title}", fontWeight = FontWeight.SemiBold)
+                                Text(d.nodes.joinToString(" → "), style = MaterialTheme.typography.labelSmall)
+                                Spacer(Modifier.height(6.dp))
+                            }
+                        }
+                    }
+                }
+            }
+            topic.mindmap?.let { mm ->
+                if (mm.branches.isNotEmpty()) item {
+                    Card(shape = RoundedCornerShape(14.dp)) {
+                        Column(Modifier.padding(14.dp)) {
+                            NebSectionTitle("Mindmap — ${mm.centralConcept}")
+                            mm.branches.forEach { b ->
+                                Text("• ${b.topic}", fontWeight = FontWeight.SemiBold,
+                                    style = MaterialTheme.typography.bodySmall)
+                                NebBulletList(b.details)
+                            }
+                        }
+                    }
+                }
+            }
             item {
                 Card(shape = RoundedCornerShape(14.dp)) {
                     Column(Modifier.padding(14.dp)) {

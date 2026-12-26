@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 2,
-  "format": "neb-class-11-topic-v2",
+  "schemaVersion": 3,
+  "format": "neb-class-11-topic-v3",
   "classSlug": "class-11-notes",
   "subject": "physics",
   "unitId": "elasticity",
@@ -516,6 +516,581 @@
     "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
     "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
   },
+  "highDefinition": {
+    "context": "In NEB Class 11 Physics (Elasticity), \"Stress; strain; elasticity and plasticity\" is a quantitative concept topic. It builds on: Hooke's law: force constant. It prepares the learner for: Elastic modulus: Young modulus, bulk modulus, shear modulus; Poisson's ratio. NEB asks it through Group B SAQ (5 marks) · Group C LAQ (8 marks).",
+    "coreConcept": "Stress σ = F/A is the internal force per unit area resisting deformation.",
+    "conceptualExplanation": [
+      {
+        "stage": "Prerequisite",
+        "content": "Recall Hooke's law: force constant before starting."
+      },
+      {
+        "stage": "Core concept",
+        "content": "Stress σ = F/A is the internal force per unit area resisting deformation."
+      },
+      {
+        "stage": "Key principles",
+        "content": "Stress is force per unit area; strain is fractional deformation (dimensionless). · Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation. · Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε). · The stress–strain curve has six regions: proportional, elastic, yield, plastic, ultimate, fracture."
+      },
+      {
+        "stage": "Mathematical / structural form",
+        "content": "Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first. · Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ) · Hooke's law in stress–strain form: σ = Eε · Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)"
+      },
+      {
+        "stage": "Mechanism / development",
+        "content": "Stress; strain; elasticity and plasticity → 3. Derivation block → 4. Formula and units table → 5. Diagrams and figures"
+      },
+      {
+        "stage": "Conditions & scope",
+        "content": "Apply within the syllabus boundaries stated in the notes."
+      },
+      {
+        "stage": "Applications & worked examples",
+        "content": "Stress: A 1000 N force on a 5 cm² bar gives σ = 1000/(5×10⁻⁴) = 2×10⁶ Pa. · Strain: A wire stretched from 2.00 m to 2.01 m has ε = 0.01/2 = 5×10⁻³. · Young's modulus: σ = 1.96×10⁸ Pa, ε = 9.8×10⁻⁴ → E = 2×10¹¹ N/m² (steel)."
+      },
+      {
+        "stage": "Exam link",
+        "content": "Stress and strain numericals are a guaranteed exam topic — practice unit conversions (mm² → m²). · Labeling the stress–strain curve and identifying regions carries direct marks. · Young's modulus problems (extension of a wire) appear almost every year."
+      }
+    ],
+    "learningSequence": [
+      "Review prerequisite: Hooke's law: force constant",
+      "Read the core definition: Stress σ = F/A is the internal force per unit area resisting deformation.",
+      "Study Stress; strain; elasticity and plasticity",
+      "Study 3. Derivation block",
+      "Study 4. Formula and units table",
+      "Master formulas and conditions",
+      "Work through the examples and exercises",
+      "Check the misconception table and traps",
+      "Practise the NEB Group B SAQ (5 marks) · Group C LAQ (8 marks) response"
+    ],
+    "coverageAreas": {
+      "definition": [
+        "…",
+        "S…",
+        "St…"
+      ],
+      "mechanism": [
+        "Stress; strain; elasticity and plasticity",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "5. Diagrams and figures"
+      ],
+      "formulasOrStructure": [
+        "…",
+        "S…",
+        "Ho…",
+        "You…",
+        "Bulk…"
+      ],
+      "conditionsAndBounds": [],
+      "applications": [
+        "…",
+        "S…",
+        "Yo…",
+        "She…"
+      ],
+      "commonErrors": [
+        "…",
+        "❌…",
+        "❌…",
+        "❌ '…"
+      ],
+      "workedPractice": [
+        "…",
+        "A…",
+        "A…",
+        "A m…"
+      ],
+      "examFocus": [
+        "…",
+        "L…",
+        "Yo…",
+        "Bul…"
+      ]
+    },
+    "summary": "Stress (σ = F/A) and strain (ε = Δl/l) describe how solids respond to deforming forces. Within the elastic limit, σ = Eε (Hooke's law). Elastic bodies recover their shape; plastic bodies deform permanently. The stress–strain curve shows the proportional limit, elastic limit, yield point, ultimate strength and fracture — ductile materials deform plastically first, brittle materials shatter suddenly."
+  },
+  "classification": {
+    "domain": "physics",
+    "category": "Quantitative concept",
+    "bloomLevel": "Apply",
+    "difficulty": "Intermediate",
+    "nebContentArea": "Elasticity",
+    "nebPriorityScore": 67,
+    "nebPriorityTier": "medium",
+    "nebPriorityRank": 49,
+    "nebQuestionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)"
+  },
+  "conceptualOrder": {
+    "subject": "physics",
+    "unitId": "elasticity",
+    "syllabusIndex": 49,
+    "conceptualStage": "prerequisite",
+    "prerequisites": [
+      "Hooke's law: force constant"
+    ],
+    "leadsTo": [
+      "Elastic modulus: Young modulus, bulk modulus, shear modulus",
+      "Poisson's ratio",
+      "Elastic potential energy"
+    ],
+    "learningStages": [
+      "prerequisite",
+      "definition",
+      "principle",
+      "form",
+      "mechanism",
+      "conditions",
+      "applications",
+      "exam-link"
+    ]
+  },
+  "comprehension": {
+    "bloomLevel": "Apply",
+    "conceptualQuestions": [
+      "A steel rod of length 3 m and area 2 cm² is stretched by a 6000 N force. Given E = 2×10¹¹ N/m², find stress, strain and extension.",
+      "A rubber band of original length 10 cm stretches to 12 cm. Find the strain and the percentage elongation.",
+      "A column of area 0.25 m² supports a weight of 2.5×10⁵ N. Find the compressive stress.",
+      "A mild steel wire of area 1 mm² breaks when the stress reaches 4×10⁸ Pa. Find the breaking (maximum) load.",
+      "A body under 10⁵ Pa pressure suffers a volume strain of 2×10⁻⁴. Find its bulk modulus."
+    ],
+    "selfCheckChecklist": [
+      "Can I define \"Stress; strain; elasticity and plasticity\" without looking?",
+      "Can I state the governing relation and conditions?",
+      "Can I solve one worked example step by step?",
+      "Can I avoid the listed misconceptions?",
+      "Can I write a complete Group B SAQ (5 marks) · Group C LAQ (8 marks) answer?"
+    ],
+    "masteryCriteria": "Defines accurately, applies the relation/structure correctly under stated conditions, explains at least one example, and writes a 1-mark-per-element exam answer."
+  },
+  "tables": [
+    {
+      "title": "Stress; strain; elasticity and plasticity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "Stress is force per unit area; strain is fractional deformation (dimensionless).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation.",
+          "concept"
+        ],
+        [
+          "Key point 3",
+          "Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε).",
+          "concept"
+        ],
+        [
+          "Key point 4",
+          "The stress–strain curve has six regions: proportional, elastic, yield, plastic, ultimate, fracture.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first.",
+          "formula"
+        ],
+        [
+          "Core relation",
+          "Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ)",
+          "formula"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Common error",
+          "❌ 'Stress and pressure are the same.' ✅ Both have units N/m², but stress is the INTERNAL resisting force per unit area produced in a body, while pressure is an EXTERNAL force per unit area applied by a fluid."
+        ],
+        [
+          "❌ 'Strain has units.' ✅ Strain is dimensionless",
+          "it is a ratio of lengths (or volumes/angles). This is essential for dimensional analysis."
+        ],
+        [
+          "Common error",
+          "❌ 'Elasticity means materials are always elastic.' ✅ Every material is elastic only up to its elastic limit; beyond it, plastic deformation occurs."
+        ],
+        [
+          "Common error",
+          "❌ 'Stress equals force.' ✅ Stress is force PER unit area (σ = F/A). Doubling the area halves the stress for the same force."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first.",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ)",
+          "State symbols and conditions"
+        ],
+        [
+          "Formula / rule",
+          "Hooke's law in stress–strain form: σ = Eε",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "Remember: strain has NO units — a quick sanity check for MCQs.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "To find E: rearrange to E = Fl/(AΔl) — compute σ then divide by ε.",
+          "Saves time in SAQ/LAQ"
+        ],
+        [
+          "Exam shortcut",
+          "Stress–strain curve order: proportional → elastic → yield → plastic → ultimate → fracture.",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The SI unit of stress is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Strain is:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Within the elastic limit, stress is proportional to:",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "A material that deforms permanently before breaking is called:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "A steel wire (E = 2×10¹¹ N/m², A = 10⁻⁶ m²) carries 200 N. Its strain is:",
+          "A",
+          ""
+        ]
+      ]
+    },
+    {
+      "title": "Stress, Strain, Elasticity and Plasticity — concept at a glance",
+      "kind": "reference",
+      "headers": [
+        "Element",
+        "Explanation / relation",
+        "Type"
+      ],
+      "rows": [
+        [
+          "Key point 1",
+          "σ = F/A (Pa); ε = ΔL/L (dimensionless); Y = σ/ε = FL/(AΔL).",
+          "concept"
+        ],
+        [
+          "Key point 2",
+          "Elasticity = regains shape; plasticity = keeps deformed shape.",
+          "concept"
+        ],
+        [
+          "Core relation",
+          "- σ = F/A; ε = ΔL/L\n- Y = FL/(AΔL)\n- Breaking force = breaking stress × A",
+          "formula"
+        ],
+        [
+          "Core concept",
+          "Stress and strain belong to the material; force and extension belong to the specimen — that is why engineers tabulate Y, not k.",
+          "definition"
+        ]
+      ]
+    },
+    {
+      "title": "Common misconceptions and correct understanding",
+      "kind": "comparison",
+      "headers": [
+        "Misconception / trap",
+        "Correct clarification"
+      ],
+      "rows": [
+        [
+          "Stress is not force",
+          "it is force divided by area — a thin wire breaks under the same force that a thick rod survives."
+        ],
+        [
+          "Strain is dimensionless",
+          "a ratio of like quantities."
+        ]
+      ]
+    },
+    {
+      "title": "Formulas, conditions and exam shortcuts",
+      "kind": "rule-matrix",
+      "headers": [
+        "Category",
+        "Statement",
+        "How to use"
+      ],
+      "rows": [
+        [
+          "Formula / rule",
+          "- σ = F/A; ε = ΔL/L\n- Y = FL/(AΔL)\n- Breaking force = breaking stress × A",
+          "State symbols and conditions"
+        ],
+        [
+          "Exam shortcut",
+          "\"1 mm² = 10⁻⁶ m² — the #1 conversion trap.\"",
+          "Saves time in SAQ/LAQ"
+        ]
+      ]
+    },
+    {
+      "title": "Objective check — answer key",
+      "kind": "assessment",
+      "headers": [
+        "No.",
+        "Question",
+        "Answer",
+        "Reason"
+      ],
+      "rows": [
+        [
+          "Q1",
+          "The SI unit of stress is:",
+          "B",
+          ""
+        ],
+        [
+          "Q2",
+          "Strain is:",
+          "B",
+          ""
+        ],
+        [
+          "Q3",
+          "Within the elastic limit, stress is proportional to:",
+          "C",
+          ""
+        ],
+        [
+          "Q4",
+          "A material that deforms permanently before breaking is called:",
+          "B",
+          ""
+        ],
+        [
+          "Q5",
+          "A steel wire (E = 2×10¹¹ N/m², A = 10⁻⁶ m²) carries 200 N. Its strain is:",
+          "A",
+          ""
+        ]
+      ]
+    }
+  ],
+  "graphs": [
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    },
+    {
+      "title": "Force–acceleration relation",
+      "type": "line-graph",
+      "xAxis": "Net force (N)",
+      "yAxis": "Acceleration (m/s²)",
+      "relation": "F = ma (linear through origin, slope = 1/m)",
+      "shapeDescription": "Straight line through origin; steeper for smaller mass",
+      "examUse": "Interpret slope and predict change when mass doubles",
+      "schematic": true
+    }
+  ],
+  "hdDiagrams": [
+    {
+      "title": "Stress; strain; elasticity and plasticity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Stress; strain; elasticity and plasticity Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Hooke's law: force constant",
+        "Stress; strain; elasticity and plasticity",
+        "Stress; strain; elasticity and plasticity",
+        "3. Derivation block",
+        "4. Formula and units table",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stress; strain; elasticity and plasticity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Stress; strain; elasticity and plasticity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "Stress is force per unit area; strain is fractional deformation (dimensionless).",
+        "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation.",
+        "Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε).",
+        "Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first.",
+        "Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ)"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stress, Strain, Elasticity and Plasticity — conceptual flow diagram",
+      "type": "schematic-flow",
+      "caption": "Prerequisite → definition → relation/mechanism → application → exam answer",
+      "imageUrl": null,
+      "searchQuery": "Stress, Strain, Elasticity and Plasticity Elasticity diagram",
+      "schematic": true,
+      "nodes": [
+        "Hooke's law: force constant",
+        "Stress, Strain, Elasticity and Plasticity",
+        "1. Topic Introduction — How Materials Respond to Load",
+        "2. Fundamental Concepts (NEB 2023, 2024)",
+        "3. Conceptual Relationships",
+        "NEB application"
+      ],
+      "source": "hd-enrichment"
+    },
+    {
+      "title": "Stress, Strain, Elasticity and Plasticity — key elements map",
+      "type": "schematic-structure",
+      "caption": "Labeled components drawn from the topic's own key points and formulas",
+      "imageUrl": null,
+      "searchQuery": "Stress, Strain, Elasticity and Plasticity labelled diagram",
+      "schematic": true,
+      "nodes": [
+        "σ = F/A (Pa); ε = ΔL/L (dimensionless); Y = σ/ε = FL/(AΔL).",
+        "Elasticity = regains shape; plasticity = keeps deformed shape.",
+        "- σ = F/A; ε = ΔL/L\n- Y = FL/(AΔL)\n- Breaking force = breaking stress × A"
+      ],
+      "source": "hd-enrichment"
+    }
+  ],
+  "mindmap": {
+    "centralConcept": "Stress; strain; elasticity and plasticity",
+    "classification": "NEB medium priority",
+    "branches": [
+      {
+        "topic": "Core definition",
+        "details": [
+          "Stress (σ = F/A) and strain (ε = Δl/l) describe how solids respond to deforming forces. Within the elastic limit, σ = Eε (Hooke's law). Elastic bodies recover their shape; plastic bodies deform permanently. The stress–strain curve shows the proportional limit, elastic limit, yield point, ultimate strength and fracture — ductile materials deform plastically first, brittle materials shatter suddenly.",
+          "Stress σ = F/A is the internal force per unit area resisting deformation.",
+          "Strain ε = Δl/l is the dimensionless fractional deformation.",
+          "Hooke's law: σ = Eε inside the elastic limit.",
+          "Stress is force per unit area; strain is fractional deformation (dimensionless).",
+          "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation."
+        ]
+      },
+      {
+        "topic": "Principles & structure",
+        "details": [
+          "Stress; strain; elasticity and plasticity",
+          "3. Derivation block",
+          "4. Formula and units table",
+          "5. Diagrams and figures",
+          "Stress is the internal force per unit area resisting deformation: σ = F/A.",
+          "Strain is the fractional change in dimension and is dimensionless: ε = Δl/l."
+        ]
+      },
+      {
+        "topic": "Formulas & rules",
+        "details": [
+          "Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first.",
+          "Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ)",
+          "Hooke's law in stress–strain form: σ = Eε",
+          "Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)",
+          "Bulk modulus: B = −P/(ΔV/V); Shear modulus: G = τ/θ"
+        ]
+      },
+      {
+        "topic": "Worked examples",
+        "details": [
+          "Stress: A 1000 N force on a 5 cm² bar gives σ = 1000/(5×10⁻⁴) = 2×10⁶ Pa.",
+          "Strain: A wire stretched from 2.00 m to 2.01 m has ε = 0.01/2 = 5×10⁻³.",
+          "Young's modulus: σ = 1.96×10⁸ Pa, ε = 9.8×10⁻⁴ → E = 2×10¹¹ N/m² (steel).",
+          "Shear: A force parallel to the top face of a cube displaces it — shear stress τ = F/A, shear strain θ."
+        ]
+      },
+      {
+        "topic": "Common confusions",
+        "details": [
+          "❌ 'Stress and pressure are the same.' ✅ Both have units N/m², but stress is the INTERNAL resisting force per unit area produced in a body, while pressure is an EXTERNAL force per unit area applied by a fluid.",
+          "❌ 'Strain has units.' ✅ Strain is dimensionless — it is a ratio of lengths (or volumes/angles). This is essential for dimensional analysis.",
+          "❌ 'Elasticity means materials are always elastic.' ✅ Every material is elastic only up to its elastic limit; beyond it, plastic deformation occurs.",
+          "❌ 'Stress equals force.' ✅ Stress is force PER unit area (σ = F/A). Doubling the area halves the stress for the same force."
+        ]
+      },
+      {
+        "topic": "Exam shortcuts",
+        "details": [
+          "Remember: strain has NO units — a quick sanity check for MCQs.",
+          "To find E: rearrange to E = Fl/(AΔl) — compute σ then divide by ε.",
+          "Stress–strain curve order: proportional → elastic → yield → plastic → ultimate → fracture.",
+          "Stress and strain numericals are a guaranteed exam topic — practice unit conversions (mm² → m²).",
+          "Labeling the stress–strain curve and identifying regions carries direct marks."
+        ]
+      },
+      {
+        "topic": "NEB exam focus",
+        "details": [
+          "Asked in: Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+          "A steel rod of length 3 m and area 2 cm² is stretched by a 6000 N force. Given E = 2×10¹¹ N/m², find stress, strain and extension.",
+          "A rubber band of original length 10 cm stretches to 12 cm. Find the strain and the percentage elongation."
+        ]
+      }
+    ]
+  },
   "nebStudyPrompt": {
     "mcq": "1-mark MCQ: The SI unit of stress is:",
     "saq": "5-mark SAQ: Stress (σ = F/A) and strain (ε = Δl/l) describe how solids respond to deforming forces. Within the elastic limit, σ = Eε (Hooke's law). Elastic bodies recover their shape; plastic bodies deform permanently. The stress–strain curve shows the proportional limit, elastic limit, yield point, ultimate strength and fracture — ductile materials deform plastically first, brittle materials shatter suddenly. Use Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first.. Write five distinct 1-mark elements.",
@@ -533,6 +1108,10 @@
       "timeSavers",
       "pyqSolutions"
     ],
+    "hdTables": 8,
+    "hdGraphs": 2,
+    "hdDiagrams": 4,
+    "hdMindmap": true,
     "replaces": [
       "content/notes/concepts/class-11/physics/elasticity/02-stress-strain-elasticity-and-plasticity.json",
       "content/notes/concepts/class-11/physics/elasticity/02-stress-strain-elasticity.json"
