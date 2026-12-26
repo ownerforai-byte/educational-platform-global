@@ -222,5 +222,60 @@
     "provider": "sybil",
     "model": "openai/gpt-oss-20b",
     "createdAt": "2026-12-26T05:04:54Z"
+  },
+  {
+    "question": "The general solution of the differential equation dy/dx = (1 + y²)/(1 + x²) is:",
+    "answer": "C) tan⁻¹y − tan⁻¹x = C",
+    "explanation": "First, separate the variables: dy/(1 + y²) = dx/(1 + x²). Second, integrate both sides: ∫dy/(1 + y²) = tan⁻¹y + C₁ and ∫dx/(1 + x²) = tan⁻¹x + C₂. Third, combining constants gives tan⁻¹y − tan⁻¹x = C, which is the required general solution.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:48:51Z"
+  },
+  {
+    "question": "The coefficient of x^3 in the expansion of (2 + x)^5 is: A) 10 B) 20 C) 40 D) 80",
+    "answer": "C) 40",
+    "explanation": "First, the general term in (2 + x)^5 is C(5, r) * 2^(5-r) * x^r. Second, for the x^3 term set r = 3, so the coefficient is C(5, 3) * 2^2. Third, C(5, 3) = 10 and 2^2 = 4, giving 10 * 4 = 40, which is option C.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T05:50:00Z"
+  },
+  {
+    "question": "If $y = \\ln(\\sin x)$, then $\\frac{dy}{dx}$ at \\(x = \\frac{\\pi}{6}\\) equals: A) \\(\\frac{1}{2}\\) B) \\(\\frac{\\sqrt{3}}{2}\\) C) \\(\\sqrt{3}\\) D) \\(\\frac{2}{\\sqrt{3}}\\)",
+    "answer": "C) \\(\\sqrt{3}\\)",
+    "explanation": "First, differentiate y with respect to x using the chain rule: dy/dx = (1/\\sin x)\\cdot\\cos x = \\cot x. Second, substitute x = \\pi/6: \\sin(\\pi/6) = 1/2 and \\cos(\\pi/6) = \\sqrt{3}/2, so \\cot(\\pi/6) = (\\sqrt{3}/2)/(1/2) = \\sqrt{3}. Third, compare the result with the given options; the value \\(\\sqrt{3}\\) corresponds to option C.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:51:30Z"
+  },
+  {
+    "question": "The angle between the lines $3x + y = 7$ and $x + 2y = 5$ is:",
+    "answer": "B) $45^\\circ$",
+    "explanation": "Step 1: Determine the slopes ($m_1$ and $m_2$) of the two lines by rewriting them in the form $y = mx + c$. For the line $3x + y = 7$, we get $y = -3x + 7$, so $m_1 = -3$. For the line $x + 2y = 5$, we get $2y = -x + 5$ or $y = -0.5x + 2.5$, so $m_2 = -0.5$. Step 2: Use the formula for the angle ($\\theta$) between two lines, $\\tan \\theta = \\left| \\frac{m_1 - m_2}{1 + m_1 m_2} \\right|$. Step 3: Substitute the slope values into the formula: $\\tan \\theta = \\left| \\frac{-3 - (-0.5)}{1 + (-3)(-0.5)} \\right| = \\left| \\frac{-2.5}{1 + 1.5} \\right| = \\left| \\frac{-2.5}{2.5} \\right| = |-1| = 1$. Step 4: Since $\\tan \\theta = 1$, the angle $\\theta = \\tan^{-1}(1)$, which is equal to $45^\\circ$.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T05:53:17Z"
+  },
+  {
+    "question": "The sum to infinity of the geometric series 1 + 1/3 + 1/9 + 1/27 + ... is:",
+    "answer": "A) 3/2",
+    "explanation": "First, identify that the series is geometric with first term a = 1 and common ratio r = 1/3. Second, recall the formula for the sum to infinity of an infinite geometric series, S = a / (1 - r), which applies because |r| < 1. Third, substitute a = 1 and r = 1/3 into the formula: S = 1 / (1 - 1/3) = 1 / (2/3) = 3/2. Hence the correct option is A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:54:05Z"
   }
 ]

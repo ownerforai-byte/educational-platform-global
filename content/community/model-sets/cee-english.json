@@ -240,5 +240,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T05:05:13Z"
+  },
+  {
+    "question": "If the committee __________ the proposal earlier, the project __________ delayed indefinitely.\nA) approved / wouldn't be\nB) had approved / wouldn't have been\nC) approves / won't be\nD) has approved / wouldn't have been",
+    "answer": "B) had approved / wouldn't have been",
+    "explanation": "First, analyze the temporal context and reality status: the word 'earlier' and the implication that the project actually was delayed indicate an unreal past situation. Second, identify the required grammatical framework, as hypothetical past conditions strictly follow the Third Conditional pattern. Third, apply the standard Third Conditional structure by pairing the past perfect tense ('had approved') in the if-clause with 'would have' plus the past participle ('wouldn't have been') in the main clause, confirming option B as the correct choice.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T05:48:59Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: The ground is completely wet this morning, although it stayed dry all day yesterday. It __________ heavily last night.\nA) must rain\nB) must have rained\nC) cannot have rained\nD) should have rained",
+    "answer": "B) must have rained",
+    "explanation": "First, the sentence draws a logical conclusion about a past event (last night) based on present evidence (the wet ground), which requires a perfect modal of deduction: must + have + past participle. Second, 'must have rained' correctly expresses strong certainty about a past action, whereas 'must rain' (A) refers to the present or future, 'cannot have rained' (C) contradicts the evidence, and 'should have rained' (D) expresses an unfulfilled expectation rather than a deduction. Third, since 'must' is the only modal that conveys near-certain inference from evidence in the past perfect form, option B is the single best answer.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:50:10Z"
+  },
+  {
+    "question": "Which sentence correctly uses a semicolon to join two independent clauses without a coordinating conjunction?",
+    "answer": "A) She finished her work; she went to the movies.",
+    "explanation": "First, a semicolon may join two independent clauses that are closely related and where no coordinating conjunction (and, but, or, nor, for, so, yet) is present. Second, examine each option: A contains two independent clauses \"She finished her work\" and \"she went to the movies\" linked by a semicolon with no conjunction, meeting the requirement. B uses a semicolon but the second clause includes the subordinating conjunction \"because,\" so the clauses are not both independent. C joins the clauses with a comma instead of a semicolon, which is incorrect punctuation for this purpose. D separates the clauses with a period, creating two sentences rather than joining them with a semicolon. Therefore, A is the only sentence that correctly uses a semicolon to join two independent clauses.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:52:05Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: 'She rarely submits her assignments on time, _______?' A) doesn't she B) does she C) isn't she D) didn't she",
+    "answer": "B) does she",
+    "explanation": "First, identify the verb in the statement clause: 'submits' is in the simple present tense with no auxiliary or modal, so the question tag must be built with the do-support auxiliary 'does' to match the tense and subject 'she'. Second, note the polarity rule: 'rarely' is a semi-negative adverb, so the statement 'She rarely submits her assignments on time' counts as negative in meaning, and a negative statement must take a positive (affirmative) tag. Third, apply both rules together: present tense auxiliary 'does' + affirmative tag gives 'does she?', making option B correct; option A reverses the polarity, option C wrongly uses the verb 'be' instead of 'does', and option D uses the wrong tense ('did') as well as the wrong polarity.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:53:29Z"
+  },
+  {
+    "question": "Which of the following sentences correctly uses the correlative conjunction pair 'Neither...nor'?",
+    "answer": "B: Neither the manager nor the employees were willing to accept the new policy.",
+    "explanation": "First, the correlative conjunction 'Neither...nor' requires the verb to agree with the noun closest to it. Second, option A uses 'was', a singular verb, which does not agree with the plural noun 'employees'. Third, option B uses 'were', a plural verb that correctly agrees with 'employees', making it the only sentence that follows the agreement rule.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:54:16Z"
   }
 ]

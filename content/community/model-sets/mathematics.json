@@ -170,5 +170,49 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T04:59:14Z"
+  },
+  {
+    "question": "Solve the differential equation: (dy/dx) + y cot x = 2 cos x, given y = 0 when x = π/2. Also find the particular solution.",
+    "answer": "Given DE: dy/dx + y cot x = 2 cos x. This is linear in y: dy/dx + P(x)y = Q(x) with P = cot x, Q = 2 cos x.\n\nIntegrating factor IF = e^{∫cot x dx} = e^{ln|sin x|} = sin x.\n\nMultiply: sin x dy/dx + y cos x = 2 sin x cos x.\n=> d/dx (y sin x) = 2 sin x cos x = sin 2x.\nIntegrate: y sin x = ∫ sin 2x dx = - (cos 2x)/2 + C.\n\nApply y = 0 at x = π/2: 0·sin(π/2) = -cos π /2 + C => 0 = -(-1)/2 + C = 1/2 + C => C = -1/2.\n\nThus y sin x = -cos 2x/2 - 1/2 = -(1 + cos 2x)/2 = -cos²x.\n=> y = -cos²x / sin x = -cos²x cosec x.\n\nSo the particular solution is y = -cos²x / sin x, equivalently y sin x + cos²x = 0.",
+    "explanation": "First, identify the equation as a first-order linear differential equation dy/dx + P(x)y = Q(x), here P = cot x and Q = 2 cos x. Second, compute the integrating factor IF = e^{∫cot x dx} = sin x and multiply through, which turns the left side into the exact derivative d/dx(y sin x). Third, integrate both sides: ∫sin 2x dx = -(cos 2x)/2 + C. Fourth, use the initial condition y = 0 at x = π/2 to get C = -1/2, then simplify -(cos 2x + 1)/2 = -cos²x, giving y = -cos²x/sin x, i.e. y sin x + cos²x = 0.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:39:31Z"
+  },
+  {
+    "question": "(6 marks) Using Cramer's rule, solve the following system of linear equations:\n\\(x + y + z = 6\\)\n\\(x - y + z = 2\\)\n\\(2x + y - z = 1\\)",
+    "answer": "Coefficient determinant:\n\\(\\Delta = \\begin{vmatrix} 1 & 1 & 1 \\\\ 1 & -1 & 1 \\\\ 2 & 1 & -1 \\end{vmatrix}\\)\nExpanding along the first row:\n\\(\\Delta = 1[(-1)(-1) - (1)(1)] - 1[(1)(-1) - (1)(2)] + 1[(1)(1) - (-1)(2)]\\)\n\\(\\Delta = 1(1-1) - 1(-1-2) + 1(1+2) = 0 + 3 + 3 = 6\\)\n\nSince \\(\\Delta = 6 \\neq 0\\), a unique solution exists.\n\n\\(\\Delta_x = \\begin{vmatrix} 6 & 1 & 1 \\\\ 2 & -1 & 1 \\\\ 1 & 1 & -1 \\end{vmatrix} = 6(1-1) - 1(-2-1) + 1(2+1) = 0 + 3 + 3 = 6\\)\n\n\\(\\Delta_y = \\begin{vmatrix} 1 & 6 & 1 \\\\ 1 & 2 & 1 \\\\ 2 & 1 & -1 \\end{vmatrix} = 1(-2-1) - 6(-1-2) + 1(1-4) = -3 + 18 - 3 = 12\\)\n\n\\(\\Delta_z = \\begin{vmatrix} 1 & 1 & 6 \\\\ 1 & -1 & 2 \\\\ 2 & 1 & 1 \\end{vmatrix} = 1(-1-2) - 1(1-4) + 6(1+2) = -3 + 3 + 18 = 18\\)\n\nBy Cramer's rule:\n\\(x = \\frac{\\Delta_x}{\\Delta} = \\frac{6}{6} = 1\\), \\(y = \\frac{\\Delta_y}{\\Delta} = \\frac{12}{6} = 2\\), \\(z = \\frac{\\Delta_z}{\\Delta} = \\frac{18}{6} = 3\\)\n\nVerification: \\(1+2+3 = 6\\) ✓; \\(1-2+3 = 2\\) ✓; \\(2(1)+2-3 = 1\\) ✓\n\n**Final answer: x = 1, y = 2, z = 3**",
+    "explanation": "First, Cramer's rule states that for a system \\(a_1x + b_1y + c_1z = d_1\\), etc., the unique solution is \\(x = \\frac{\\Delta_x}{\\Delta}, y = \\frac{\\Delta_y}{\\Delta}, z = \\frac{\\Delta_z}{\\Delta}\\), provided \\(\\Delta \\neq 0\\); here \\(\\Delta = 6 \\neq 0\\), so a unique solution is guaranteed. Second, each numerator determinant is formed by replacing the corresponding column of the coefficient matrix with the constant terms (6, 2, 1) and expanding along the first row using \\(a_{11}M_{11} - a_{12}M_{12} + a_{13}M_{13}\\); this gives \\(\\Delta_x = 6\\), \\(\\Delta_y = 12\\), \\(\\Delta_z = 18\\). Third, dividing each numerator by \\(\\Delta = 6\\) yields \\(x = 1\\), \\(y = 2\\), \\(z = 3\\), and substituting these values back satisfies all three original equations exactly, confirming the solution is correct.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:42:34Z"
+  },
+  {
+    "question": "Given the determinant D = \n| 1   2   3 |\n| 4   k   5 |\n| 6   7   8 |\n(a) Find the value of k for which D = 0. (2 marks)\n(b) Compute D when k = 2. (3 marks)",
+    "answer": "Step 1: Expand D along the first row:\nD = 1·(k·8 – 5·7) – 2·(4·8 – 5·6) + 3·(4·7 – k·6)\n   = 1·(8k – 35) – 2·(32 – 30) + 3·(28 – 6k)\n   = 8k – 35 – 2·2 + 84 – 18k\n   = 8k – 35 – 4 + 84 – 18k\n   = (8k – 18k) + (–35 – 4 + 84)\n   = –10k + 45.\n\nStep 2: Set D = 0 to find k:\n–10k + 45 = 0  ⇒  k = 45/10 = 4.5.\n\nStep 3: Substitute k = 2 into D = –10k + 45:\nD = –10·2 + 45 = –20 + 45 = 25.\n\nFinal results: k = 4.5 (2 marks); D = 25 when k = 2 (3 marks).",
+    "explanation": "First, we evaluated the determinant by expanding along the first row, which gave the linear expression –10k + 45. Next, we solved –10k + 45 = 0 to obtain the required value k = 4.5, fulfilling part (a). Finally, we substituted k = 2 into the same expression, yielding D = 25, which satisfies part (b). The steps follow the standard cofactor expansion method, ensuring correctness for a 3×3 determinant.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:44:28Z"
+  },
+  {
+    "question": "Solve the following linear programming problem graphically: Maximize Z = 3x + 2y subject to x + y ≤ 4, x + 2y ≤ 6, x ≥ 0, y ≥ 0. Also state whether the solution is bounded or unbounded and find the maximum value of Z.",
+    "answer": "Constraints: x + y ≤ 4, x + 2y ≤ 6, x ≥ 0, y ≥ 0.\n\nCorner points of the feasible region:\nO(0,0): Z = 0\nA(4,0): Z = 3(4)+2(0)=12\nB(2,2): intersection of x+y=4 and x+2y=6 gives x=2, y=2; Z=3(2)+2(2)=10\nC(0,3): Z=3(0)+2(3)=6\n\nMaximum Z = 12 at (4,0). The feasible region is bounded.",
+    "explanation": "First, plot the lines x+y=4 and x+2y=6 and shade the common region satisfying all constraints in the first quadrant. Second, find all corner points: (0,0), (4,0), (2,2), (0,3). Third, evaluate Z=3x+2y at each corner point; the largest value is 12 at (4,0), so the maximum is 12 and the region is bounded.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:46:01Z"
   }
 ]

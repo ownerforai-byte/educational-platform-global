@@ -212,5 +212,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T05:00:04Z"
+  },
+  {
+    "question": "A communication satellite of mass 1000 kg is placed in a circular orbit at a height of 400 km above the Earth's surface. Taking G = 6.67 × 10⁻¹¹ N m² kg⁻², mass of the Earth M = 5.97 × 10²⁴ kg and radius of the Earth R = 6400 km, calculate: (a) the orbital speed of the satellite, (b) its period of revolution, and (c) the total mechanical energy of the satellite in orbit. (5 marks)",
+    "answer": "Given: m = 1000 kg, h = 400 km, R = 6400 km = 6.4 × 10⁶ m, M = 5.97 × 10²⁴ kg, G = 6.67 × 10⁻¹¹ N m² kg⁻².\n\nRadius of orbit: r = R + h = 6.4 × 10⁶ + 0.4 × 10⁶ = 6.8 × 10⁶ m.\nGM = 6.67 × 10⁻¹¹ × 5.97 × 10²⁴ = 3.982 × 10¹⁴ N m² kg⁻¹.\n\n(a) Orbital speed: For a circular orbit the gravitational force supplies the centripetal force:\nGMm/r² = mv²/r  →  v = √(GM/r)\nv = √(3.982 × 10¹⁴ / 6.8 × 10⁶) = √(5.856 × 10⁷) = 7.65 × 10³ m/s ≈ 7.65 km/s.\n\n(b) Period of revolution: T = circumference/speed = 2πr/v\nT = (2π × 6.8 × 10⁶) / (7.65 × 10³) = 5.58 × 10³ s ≈ 93.1 minutes ≈ 1.56 hours.\n\n(c) Total mechanical energy: E = KE + PE = ½mv² − GMm/r\nKE = ½ × 1000 × (7.65 × 10³)² = 2.93 × 10¹⁰ J\nPE = −(3.982 × 10¹⁴ × 1000)/(6.8 × 10⁶) = −5.86 × 10¹⁰ J\nE = 2.93 × 10¹⁰ − 5.86 × 10¹⁰ = −2.93 × 10¹⁰ J.\n\nFinal results: (a) v ≈ 7.65 × 10³ m/s (≈ 7.65 km/s), (b) T ≈ 5.58 × 10³ s ≈ 93 minutes, (c) E ≈ −2.93 × 10¹⁰ J.",
+    "explanation": "First, the orbit radius must be measured from the Earth's centre, so r = R + h = 6.8 × 10⁶ m, not R alone; the satellite's mass then cancels because the gravitational force GMm/r² is set equal to the centripetal force mv²/r, giving v = √(GM/r) — this is why orbital speed depends only on the Earth and the orbit, not on the satellite's mass. Second, the period follows from uniform circular motion: in one revolution the satellite travels the circumference 2πr at constant speed v, so T = 2πr/v = 5.58 × 10³ s ≈ 93 minutes, which is exactly the range of periods observed for low Earth orbit satellites (typically 85–100 minutes), confirming the result is physically reasonable. Third, the total energy is the sum of kinetic energy ½mv² and gravitational potential energy −GMm/r; substituting v² = GM/r from the orbit condition gives KE = GMm/2r, so E = GMm/2r − GMm/r = −GMm/2r = −2.93 × 10¹⁰ J. The negative sign is essential: it shows the satellite is bound to the Earth, and it equals (in magnitude) the extra energy that would have to be supplied to free the satellite to infinity, since the kinetic energy alone (2.93 × 10¹⁰ J) would take it just to rest at infinity.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:38:45Z"
+  },
+  {
+    "question": "Two capacitors C1 = 10 µF and C2 = 20 µF are connected in series across a 250 V battery. (i) Calculate the equivalent capacitance of the combination. (ii) Determine the charge on each capacitor. (iii) Find the total energy stored in the capacitors. (5 marks)",
+    "answer": "(i) Ceq = (C1 C2)/(C1 + C2) = (10 µF × 20 µF)/(10 µF + 20 µF) = 200/30 µF = 6.67 µF = 6.67×10⁻⁶ F. (ii) Q = Ceq V = 6.67×10⁻⁶ F × 250 V = 1.67×10⁻³ C = 1.67 mC, so Q1 = Q2 = 1.67 mC. (iii) U = ½ Ceq V² = 0.5 × 6.67×10⁻⁶ F × (250 V)² = 0.208 J ≈ 0.21 J.",
+    "explanation": "First, use the series formula Ceq = (C1 C2)/(C1 + C2). Substituting the values gives Ceq = (10 µF × 20 µF)/(10 µF + 20 µF) = 200/30 µF = 6.67 µF = 6.67×10⁻⁶ F. Second, the charge stored in a series combination is the same on each capacitor and is given by Q = Ceq V. Hence Q = 6.67×10⁻⁶ F × 250 V = 1.67×10⁻³ C = 1.67 mC, so Q1 = Q2 = 1.67 mC. Third, the total energy stored is U = ½ Ceq V². Substituting the values yields U = 0.5 × 6.67×10⁻⁶ F × (250 V)² = 0.208 J, which rounds to 0.21 J. Each step follows directly from the relevant formulas for series capacitors and energy, ensuring correct units and accurate calculations.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:41:25Z"
+  },
+  {
+    "question": "A body of mass 4.0 kg moving with velocity 6.0 m/s along the x-axis collides elastically with a second body of mass 2.0 kg initially at rest. After the collision the heavier body moves with velocity 2.0 m/s at 60° to the x-axis. Find (i) the velocity (magnitude and direction) of the lighter body after collision, and (ii) verify whether the collision is elastic. (Take sin 60° = 0.866, cos 60° = 0.5)",
+    "answer": "(i) Let the 4.0 kg body be A and the 2.0 kg body be B. Initial momentum along x-axis = 4.0 × 6.0 = 24.0 kg m/s; along y-axis = 0.\n\nAfter collision, A: v_A = 2.0 m/s at 60° to x-axis, so\np_Ax = 4.0 × 2.0 × cos 60° = 4.0 × 2.0 × 0.5 = 4.0 kg m/s\np_Ay = 4.0 × 2.0 × sin 60° = 4.0 × 2.0 × 0.866 = 6.928 kg m/s\n\nBy conservation of linear momentum:\np_Bx = 24.0 − 4.0 = 20.0 kg m/s\np_By = 0 − 6.928 = −6.928 kg m/s\n\nMagnitude: p_B = √[(20.0)² + (−6.928)²] = √(400 + 48.0) = √448 = 21.17 kg m/s\nv_B = p_B/m_B = 21.17/2.0 = 10.58 m/s ≈ 10.6 m/s\n\nDirection: tan θ = |p_By|/p_Bx = 6.928/20.0 = 0.3464 → θ = tan⁻¹(0.3464) = 19.1° below the x-axis.\n\n(ii) Kinetic energy before collision:\nKE_i = ½ × 4.0 × (6.0)² = 72.0 J\n\nKinetic energy after collision:\nKE_A = ½ × 4.0 × (2.0)² = 8.0 J\nKE_B = ½ × 2.0 × (10.58)² = ½ × 2.0 × 111.9 = 111.9 J\nKE_f = 8.0 + 111.9 = 119.9 J ≈ 120 J\n\nSince KE_f (≈120 J) ≠ KE_i (72.0 J), the given data are NOT consistent with an elastic collision — the calculated KE after collision exceeds the initial KE, which is impossible. Hence the collision as described cannot be elastic; the data are inconsistent. If the collision is to be elastic, the speed of the heavier body at 60° must be smaller; solving the elastic-collision condition with momentum conservation gives v_A ≈ 1.73 m/s (and v_B ≈ 5.20 m/s), for which KE_i = KE_f = 72 J.\n\nFinal result: (i) v_B ≈ 10.6 m/s at about 19° below the x-axis (from momentum conservation alone); (ii) the collision is not elastic — kinetic energy is not conserved (indeed it increases, so the stated data are physically inconsistent).",
+    "explanation": "First, apply conservation of linear momentum separately along the x- and y-axes because no external force acts on the two-body system during the short collision. The initial momentum is entirely along x: 4.0 × 6.0 = 24 kg m/s. Resolve the heavier body's final momentum into components: 4.0 × 2.0 × cos 60° = 4.0 kg m/s along x and 4.0 × 2.0 × sin 60° = 6.93 kg m/s along y. Second, subtract these from the initial components to get the lighter body's momentum components: 20.0 kg m/s along x and −6.93 kg m/s along y; combine them vectorially to get p_B = √(20² + 6.93²) = 21.17 kg m/s, hence v_B = 21.17/2.0 = 10.6 m/s, directed at tan⁻¹(6.93/20) = 19.1° below the x-axis. Third, test elasticity by comparing total kinetic energy before and after: initial KE = ½ × 4 × 6² = 72 J, while final KE = ½ × 4 × 2² + ½ × 2 × (10.58)² ≈ 8 + 112 = 120 J. Since the kinetic energy is not conserved (it actually increases, which violates energy conservation), the collision cannot be elastic; in a truly elastic collision with these masses and initial conditions, the heavier body would rebound at a smaller speed (≈1.73 m/s at 60°), conserving both momentum and KE = 72 J.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:43:23Z"
+  },
+  {
+    "question": "A railway engine blowing a whistle of frequency 1000 Hz approaches a station at a constant speed of 72 km/h along a straight track. A person stands still on the platform. The speed of sound in air is 340 m/s. (a) Calculate the apparent frequency of the whistle heard by the person while the engine is approaching. (b) Calculate the apparent frequency heard after the engine has passed and is moving away. (c) Find the beat frequency produced when the two sounds (approaching and receding) superpose. (5 marks)",
+    "answer": "Speed of the engine: v_s = 72 km/h = 72 × 1000/3600 = 20 m/s.\nDoppler effect for a moving source and stationary observer: f' = f v/(v ∓ v_s), where v = 340 m/s and f = 1000 Hz.\n\n(a) Engine approaching (waves compressed, denominator v - v_s):\nf_1 = 1000 × 340/(340 - 20) = 1000 × 340/320 = 1062.5 Hz ≈ 1.06 × 10^3 Hz.\n\n(b) Engine receding (waves stretched, denominator v + v_s):\nf_2 = 1000 × 340/(340 + 20) = 1000 × 340/360 = 944.4 Hz.\n\n(c) Beat frequency = |f_1 - f_2| = 1062.5 - 944.4 = 118.1 Hz ≈ 118 beats per second.\n\nFinal results: (a) 1062.5 Hz, (b) 944.4 Hz, (c) 118 Hz.",
+    "explanation": "First, the speed must be converted to SI units: 72 km/h equals 20 m/s, since Doppler formulas require velocity in m/s to match the speed of sound of 340 m/s.\n\nSecond, when the source moves toward the stationary observer, successive wave crests are emitted from positions closer to the observer, so the wavelength shortens and the observed frequency rises. With a stationary observer the effect enters only through the source speed, giving f_1 = f v/(v - v_s) = 1000 × 340/320 = 1062.5 Hz, which is higher than 1000 Hz as expected.\n\nThird, when the source moves away, each successive crest is emitted from a farther position, stretching the wavelength, so f_2 = f v/(v + v_s) = 1000 × 340/360 = 944.4 Hz, lower than the source frequency. This confirms the pitch drops sharply as the engine passes, the familiar train-whistle effect.\n\nFourth, because 1062.5 Hz and 944.4 Hz are two sound waves of slightly different frequencies arriving together, they superpose to produce beats at the rate of the difference of the frequencies: 1062.5 - 944.4 = 118.1 Hz, i.e. about 118 beats per second.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:45:27Z"
+  },
+  {
+    "question": "A uniform solid cylinder of mass 12 kg and radius 0.40 m rotates about its central axis with an angular speed of 150 rev min⁻¹. Determine its rotational kinetic energy in joules.",
+    "answer": "First convert ω: ω = 150 rev min⁻¹ × (2π rad/rev) × (1 min/60 s) = 5π rad s⁻¹ ≈ 15.71 rad s⁻¹. Moment of inertia I = ½ m r² = ½ ×12 kg ×(0.40 m)² = 0.96 kg·m². Rotational kinetic energy K = ½ I ω² = ½ ×0.96 kg·m² ×(5π rad s⁻¹)² = 0.48 ×25π² J = 12π² J ≈ 1.18 ×10² J (≈ 118 J).",
+    "explanation": "Step 1: Convert angular velocity from revolutions per minute to rad/s, using 2π rad per rev and 60 s per min, giving ω = 5π rad/s. Step 2: Compute the moment of inertia of a solid cylinder about its axis, I = ½ mr², substituting m = 12 kg and r = 0.40 m to obtain I = 0.96 kg·m². Step 3: Apply the rotational kinetic energy formula K = ½ I ω², insert the values, and simplify to K = 12π² J ≈ 118 J. The calculation follows the NEB syllabus requirements for rotational dynamics and provides the answer with proper units and working.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:47:25Z"
   }
 ]

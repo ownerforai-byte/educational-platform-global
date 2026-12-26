@@ -222,5 +222,60 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T05:04:23Z"
+  },
+  {
+    "question": "Four separate 0.1 M aqueous solutions are prepared at the same temperature: glucose (C6H12O6), sodium chloride (NaCl), calcium chloride (CaCl2), and urea [CO(NH2)2]. Assuming complete dissociation of the electrolytes and ideal solution behavior, which solution has the LOWEST freezing point?\nA. Glucose solution\nB. Sodium chloride solution\nC. Calcium chloride solution\nD. Urea solution",
+    "answer": "C. Calcium chloride solution",
+    "explanation": "First, freezing point depression is a colligative property that depends on the total number of solute particles in solution, described by ΔTf = i × Kf × m, where i is the van't Hoff factor, Kf the cryoscopic constant of water, and m the molality. Second, all four solutions have the same molar concentration (0.1 M, effectively equal to 0.1 m for such dilute aqueous solutions), so the solution with the largest van't Hoff factor i produces the greatest depression in freezing point. Third, glucose and urea are non-electrolytes with i = 1; NaCl dissociates into Na+ and Cl− giving i = 2; and CaCl2 dissociates into Ca2+ + 2Cl− giving i = 3. Fourth, the CaCl2 solution therefore has the largest ΔTf, meaning its freezing point is depressed the most, so it has the lowest freezing point of the four solutions.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:48:31Z"
+  },
+  {
+    "question": "Which of the following statements is correct regarding the standard enthalpy change (ΔH°) of a reaction at 298 K?\nA) ΔH° equals the sum of bond enthalpies of reactants minus sum of bond enthalpies of products.\nB) ΔH° equals the sum of bond enthalpies of products minus sum of bond enthalpies of reactants.\nC) ΔH° is independent of the physical states of the reactants and products.\nD) ΔH° can be directly obtained from the standard entropy change (ΔS°) without using bond enthalpies.",
+    "answer": "A) ΔH° equals the sum of bond enthalpies of reactants minus sum of bond enthalpies of products.",
+    "explanation": "First, bond enthalpy represents the energy required to break a bond in the gaseous state; for a reaction, ΔH° is calculated as the total energy absorbed to break all bonds in the reactants minus the total energy released when forming bonds in the products. Second, option A correctly expresses this relationship (reactants' bond enthalpies summed and subtracted by products' bond enthalpies), whereas option B reverses the subtraction and would give the opposite sign. Third, option C is false because the physical states affect bond enthalpy values (they are given for gaseous species), and option D is incorrect since ΔH° cannot be derived directly from ΔS° without additional thermodynamic data.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:49:46Z"
+  },
+  {
+    "question": "A first-order reaction has a rate constant of 6.93 × 10⁻³ s⁻¹ at 300 K. The half-life (t½) of this reaction is: A) 100 s B) 50 s C) 200 s D) 693 s",
+    "answer": "A) 100 s",
+    "explanation": "First, for a first-order reaction, the integrated rate law gives the half-life as t½ = 0.693/k, where k is the rate constant. Second, substituting k = 6.93 × 10⁻³ s⁻¹ gives t½ = 0.693 ÷ (6.93 × 10⁻³) = 100 s, which matches option A. Third, because the half-life of a first-order reaction is independent of the initial concentration of the reactant, no concentration data are required; this distinguishes first-order kinetics from zero-order (t½ ∝ [A]₀) and second-order (t½ ∝ 1/[A]₀) reactions, where initial concentration would be needed.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:50:35Z"
+  },
+  {
+    "question": "Which of the following elements has the highest first ionization enthalpy?",
+    "answer": "D) Silicon (Si)",
+    "explanation": "First, first ionization enthalpy generally increases across a period because effective nuclear charge increases and decreases down a group. Second, all four elements (Na, Mg, Al, Si) belong to period 3, so the periodic trend across the period is relevant. Third, among these elements Si (group 14) has the greatest effective nuclear charge and the smallest atomic radius, requiring the most energy to remove its first electron, so it has the highest first ionization enthalpy.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:52:37Z"
+  },
+  {
+    "question": "The standard enthalpy of formation of gaseous water is −242 kJ mol⁻¹ and the standard enthalpy of combustion of hydrogen...",
+    "answer": "B",
+    "explanation": "...",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:53:43Z"
   }
 ]

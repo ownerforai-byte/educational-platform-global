@@ -222,5 +222,60 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T05:04:22Z"
+  },
+  {
+    "question": "A point object is placed 30 cm away from a convex spherical surface of radius of curvature 20 cm separating two media of refractive indices $\\mu_1 = 1$ (air) and $\\mu_2 = 2$ (glass). The image is formed at a distance of:",
+    "answer": "D) 120 cm in the glass",
+    "explanation": "1. Identify the given values: Object distance $u = -30$ cm, Radius of curvature $R = +20$ cm, Refractive indices $\\mu_1 = 1$, $\\mu_2 = 2$.\n2. Apply the formula for refraction at a spherical surface: $\\frac{\\mu_2}{v} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R}$.\n3. Substitute the values into the formula: $\\frac{2}{v} - \\frac{1}{-30} = \\frac{2 - 1}{20}$.\n4. Simplify the equation: $\\frac{2}{v} + \\frac{1}{30} = \\frac{1}{20}$.\n5. Rearrange to solve for $1/v$: $\\frac{2}{v} = \\frac{1}{20} - \\frac{1}{30}$.\n6. Find the common denominator (60): $\\frac{2}{v} = \\frac{3}{60} - \\frac{2}{60} = \\frac{1}{60}$.\n7. Solve for $v$: $v = 120$ cm.\n8. Interpret the result: Since $v$ is positive, the image is formed on the opposite side of the surface from the object. The object is in air, so the image is formed in glass.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T05:48:08Z"
+  },
+  {
+    "question": "For a long ideal solenoid carrying a steady current I, the magnetic field inside is B = μ0 n I. If the solenoid has 200 turns per meter and carries a current of 2 A (μ0 = 4π × 10^-7 T·m/A), what is the magnetic field inside the solenoid?\nA) 1.59 × 10^-4 T\nB) 5.03 × 10^-4 T\nC) 7.85 × 10^-4 T\nD) 2.51 × 10^-4 T",
+    "answer": "B) 5.03 × 10^-4 T",
+    "explanation": "First, recall the formula for the magnetic field inside a long solenoid with an air core: B = μ0 n I. Second, substitute the given values: n = 200 turns/m, I = 2 A, and μ0 = 4π × 10^-7 T·m/A, giving nI = 200 × 2 = 400, so B = (4π × 10^-7) × 400 = 1600π × 10^-7 = 5.03 × 10^-4 T. Third, compare this result with the answer choices; only option B matches the calculated value, making it the correct answer.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:49:25Z"
+  },
+  {
+    "question": "One mole of an ideal gas expands isothermally and reversibly at a constant temperature of 300 K from an initial volume of 2.0 L to a final volume of 4.0 L. The work done BY the gas during this expansion is approximately (R = 8.31 J mol⁻¹ K⁻¹):\nA) 1.73 kJ\nB) 0.69 kJ\nC) 2.49 kJ\nD) 4.99 kJ",
+    "answer": "A) 1.73 kJ",
+    "explanation": "First, for an isothermal process the temperature is constant, so the work done by an ideal gas is given by W = nRT ln(V₂/V₁); the logarithm of the volume ratio is essential, not just nRT. Second, substitute the given values: nRT = 1 × 8.31 × 300 = 2493 J, and the volume ratio is V₂/V₁ = 4.0/2.0 = 2, so ln(V₂/V₁) = ln 2 ≈ 0.693. Third, multiply: W = 2493 × 0.693 ≈ 1727 J ≈ 1.73 kJ, and since the gas expands, the work done by the gas is positive — hence option A is correct (option C, 2.49 kJ, is the common error of using nRT alone without the logarithmic factor).",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:50:27Z"
+  },
+  {
+    "question": "The photoelectric equation is given by Einstein's photoelectric equation: K_max = hν - φ. If the threshold frequency for a metal is 5.0×10^14 Hz and the incident light has a frequency of 8.0×10^14 Hz, what is the maximum kinetic energy of the emitted electrons? (Take h = 6.63×10⁻³⁴ J·s).",
+    "answer": "A) 1.99×10⁻¹⁹ J",
+    "explanation": "First, calculate the frequency difference Δν = ν_incident – ν_threshold = (8.0×10^14 Hz) – (5.0×10^14 Hz) = 3.0×10^14 Hz. Second, use Einstein's equation K_max = hΔν = (6.63×10⁻³⁴ J·s)(3.0×10^14 Hz) = 1.989×10⁻¹⁹ J, which rounds to 1.99×10⁻¹⁹ J. Third, compare this value with the given options; only option A matches the computed kinetic energy, so A is the correct answer.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:52:17Z"
+  },
+  {
+    "question": "A particle executes simple harmonic motion along a straight line with amplitude A. Measured from the mean position, at what displacement is its kinetic energy exactly equal to its potential energy?\n\nA. A/2\nB. A/√2\nC. A√(2/3)\nD. A/3",
+    "answer": "B. A/√2 (i.e., about 0.707 A from the mean position)",
+    "explanation": "First, in SHM the total mechanical energy is constant and equals the maximum potential energy: E = (1/2)kA². At any displacement x, the potential energy is PE = (1/2)kx² and, by energy conservation, the kinetic energy is KE = (1/2)k(A² − x²).\n\nSecond, set KE = PE as required: (1/2)k(A² − x²) = (1/2)kx². Cancelling the common factor (1/2)k gives A² − x² = x², so A² = 2x².\n\nThird, solving for x gives x² = A²/2, hence x = A/√2 ≈ 0.707A. This is the displacement at which the energy is shared equally between kinetic and potential forms, which matches option B. (Note: at x = A/2 the particle still has more kinetic than potential energy, and at x = A√2 the displacement would exceed the amplitude, which is impossible — confirming B as the single best response.)",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:53:43Z"
   }
 ]
