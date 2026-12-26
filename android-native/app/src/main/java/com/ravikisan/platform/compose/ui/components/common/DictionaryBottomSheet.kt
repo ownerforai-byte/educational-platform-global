@@ -43,10 +43,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
@@ -59,10 +63,18 @@ import java.net.URLEncoder
 
 private val DictTeal = Color(0xFF0D9488)
 private val DictTealSoft = Color(0xFFCCFBF1)
-private val DictExampleLight = Color(0xFF94A3B8)
+private val DictContextBg = Color(0xFFF0FDFA)
+private val DictExampleLight = Color(0xFF64748B)
+private val DictInk = Color(0xFF0F172A)
+private val DictBody = Color(0xFF1E293B)
+private val DictMuted = Color(0xFF64748B)
+private val DictError = Color(0xFFB91C1C)
+
+private val SUGGESTED_WORDS = listOf("detection", "observation", "conclusion", "scattering", "evidence")
 
 data class DictionaryDefinition(
     val definition: String,
+    /** A real corpus example from the dictionary API, or null when unavailable. */
     val example: String?,
 )
 
@@ -81,7 +93,7 @@ private suspend fun fetchDictionaryEntry(rawWord: String): Result<DictionaryEntr
     val clean = rawWord.trim().lowercase()
     if (clean.isEmpty()) return@withContext Result.failure(IllegalArgumentException("Enter a word"))
     runCatching {
-        val encoded = URLEncoder.encode(clean, "UTF-8")
+        val encoded = URLEncoder.encode(clean, "UTF-8").replace("+", "%20")
         val conn = (URL("https://api.dictionaryapi.dev/api/v2/entries/en/$encoded").openConnection() as HttpURLConnection).apply {
             connectTimeout = 8000
             readTimeout = 8000
@@ -123,9 +135,8 @@ private suspend fun fetchDictionaryEntry(rawWord: String): Result<DictionaryEntr
                         val dObj = defsArr.optJSONObject(j) ?: continue
                         val def = dObj.optString("definition").trim()
                         if (def.isEmpty()) continue
-                        val ex = dObj.optString("example").trim()
-                            .takeIf { it.isNotEmpty() }
-                            ?: buildMeaningExample(word, pos, def)
+                        // Only genuine dictionary examples; never paste the word into a template.
+                        val ex = dObj.optString("example").trim().takeIf { it.isNotEmpty() }
                         add(DictionaryDefinition(definition = def, example = ex))
                     }
                 }
@@ -139,22 +150,45 @@ private suspend fun fetchDictionaryEntry(rawWord: String): Result<DictionaryEntr
     }
 }
 
-private fun buildMeaningExample(word: String, partOfSpeech: String, definition: String): String {
-    val cleanDef = definition
-        .replace(Regex("^to\\s+", RegexOption.IGNORE_CASE), "")
-        .trimEnd('.', ';')
-        .replace(Regex("\\s*\\([^)]*\\)"), "")
-        .split(';')
-        .first()
-        .trim()
-        .lowercase()
-    return when (partOfSpeech.lowercase()) {
-        "noun" -> "We talked about the $word ($cleanDef) in class today."
-        "verb" -> "Remember to $word carefully when you $cleanDef."
-        "adjective" -> "The result looked quite $word, meaning $cleanDef."
-        "adverb" -> "She solved the problem $word, showing it clearly."
-        "preposition" -> "Place the notebook $word the desk before starting."
-        else -> "Here, \"$word\" means $cleanDef."
+/** Highlights the looked-up word inside a real example sentence. */
+private fun highlightedSentence(sentence: String, word: String): AnnotatedString {
+    val clean = word.trim()
+    if (clean.isEmpty()) return AnnotatedString(sentence)
+    val regex = Regex("\\b${Regex.escape(clean)}\\b", RegexOption.IGNORE_CASE)
+    return buildAnnotatedString {
+        var cursor = 0
+        for (match in regex.findAll(sentence)) {
+            append(sentence.substring(cursor, match.range.first))
+            withStyle(SpanStyle(color = DictTeal, fontWeight = FontWeight.SemiBold)) {
+                append(match.value)
+            }
+            cursor = match.range.last + 1
+        }
+        append(sentence.substring(cursor))
+    }
+}
+
+@Composable
+private fun ContextExampleCard(example: ContextExample, word: String) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(DictContextBg, RoundedCornerShape(12.dp))
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
+    ) {
+        Text(
+            text = highlightedSentence(example.sentence, word),
+            fontSize = 13.5.sp,
+            lineHeight = 19.sp,
+            color = DictBody,
+        )
+        Text(
+            text = example.source,
+            fontSize = 11.sp,
+            fontStyle = FontStyle.Italic,
+            color = DictTeal,
+        )
     }
 }
 
@@ -171,20 +205,33 @@ fun DictionaryBottomSheet(
     var loading by remember { mutableStateOf(false) }
     var entry by remember { mutableStateOf<DictionaryEntry?>(null) }
     var errorMsg by remember { mutableStateOf<String?>(null) }
+    var curated by remember { mutableStateOf<List<ContextExample>>(emptyList()) }
+    var fromNotes by remember { mutableStateOf<List<ContextExample>>(emptyList()) }
 
-    fun lookup() {
+    fun lookup(forcedWord: String? = null) {
+        forcedWord?.let { query = it }
         val clean = query.trim()
         if (clean.isEmpty() || loading) return
         loading = true
+        entry = null
         errorMsg = null
+        curated = emptyList()
+        fromNotes = emptyList()
         scope.launch {
+            // Real usage examples load from the bundled bank first — instant and offline-safe.
+            val key = clean.lowercase()
+            val localCurated = DictionaryContextBank.forWord(key)
+            val localNotes = withContext(Dispatchers.IO) {
+                NotesExampleStore.forWord(context, key)
+            }
+            curated = localCurated
+            fromNotes = localNotes
             fetchDictionaryEntry(clean).fold(
                 onSuccess = {
                     entry = it
                     loading = false
                 },
                 onFailure = {
-                    entry = null
                     errorMsg = it.message ?: "Word not found."
                     loading = false
                 },
@@ -237,7 +284,7 @@ fun DictionaryBottomSheet(
                             value = query,
                             onValueChange = { query = it },
                             singleLine = true,
-                            textStyle = TextStyle(fontSize = 15.sp, color = Color(0xFF0F172A)),
+                            textStyle = TextStyle(fontSize = 15.sp, color = DictInk),
                             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                             keyboardActions = KeyboardActions(onSearch = { lookup() }),
                             modifier = Modifier.fillMaxWidth(),
@@ -259,29 +306,28 @@ fun DictionaryBottomSheet(
 
             if (loading) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CircularProgressIndicator(color = DictTeal, strokeWidth = 2.dp, modifier = Modifier.size(20.dp))
+                    CircularProgressIndicator(color = DictTeal, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(10.dp))
-                    Text("Looking up \"$query\"…", fontSize = 13.sp, color = Color(0xFF64748B))
+                    Text("Looking up \"$query\"…", fontSize = 13.sp, color = DictMuted)
                 }
             }
 
-            errorMsg?.let { err ->
-                Text(err, fontSize = 13.sp, color = Color(0xFFB91C1C))
-            }
+            val hasContext = curated.isNotEmpty() || fromNotes.isNotEmpty()
+            val displayWord = entry?.word ?: query.trim()
 
-            entry?.let { data ->
+            if (entry != null || hasContext) {
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(max = 420.dp),
+                        .heightIn(max = 440.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     item {
-                        val bookmarkId = "meaning_${data.word.lowercase()}"
+                        val bookmarkId = "meaning_${displayWord.lowercase()}"
                         var bookmarked by remember(bookmarkId) {
                             mutableStateOf(
                                 com.ravikisan.platform.compose.data.local.BookmarkStore.isSaved(context, bookmarkId),
@@ -297,14 +343,15 @@ fun DictionaryBottomSheet(
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 Text(
-                                    text = data.word,
+                                    text = displayWord,
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Bold,
-                                    color = Color(0xFF0F172A),
+                                    color = DictInk,
                                 )
-                                if (data.phonetic.isNotBlank()) {
+                                val phonetic = entry?.phonetic.orEmpty()
+                                if (phonetic.isNotBlank()) {
                                     Text(
-                                        text = data.phonetic,
+                                        text = phonetic,
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Medium,
                                         color = DictTeal,
@@ -313,17 +360,21 @@ fun DictionaryBottomSheet(
                             }
                             IconButton(
                                 onClick = {
-                                    val firstDef = data.meanings.firstOrNull()?.definitions?.firstOrNull()?.definition.orEmpty()
-                                    val pos = data.meanings.firstOrNull()?.partOfSpeech.orEmpty()
+                                    val firstExample = (curated + fromNotes).firstOrNull()?.sentence
+                                        ?: entry?.meanings?.firstOrNull()?.definitions?.firstOrNull()?.example
+                                        .orEmpty()
+                                    val firstDef = entry?.meanings?.firstOrNull()?.definitions?.firstOrNull()?.definition.orEmpty()
+                                    val pos = entry?.meanings?.firstOrNull()?.partOfSpeech.orEmpty()
                                     val summary = listOfNotNull(
-                                        data.phonetic.takeIf { it.isNotBlank() },
+                                        entry?.phonetic?.takeIf { it.isNotBlank() },
                                         pos.takeIf { it.isNotBlank() },
+                                        firstExample.takeIf { it.isNotBlank() },
                                         firstDef.takeIf { it.isNotBlank() },
                                     ).joinToString(" · ")
                                     bookmarked = com.ravikisan.platform.compose.data.local.BookmarkStore.toggle(
                                         context = context,
                                         id = bookmarkId,
-                                        title = data.word,
+                                        title = displayWord,
                                         subtitle = summary.take(140),
                                         href = "",
                                         kind = "meaning",
@@ -333,46 +384,86 @@ fun DictionaryBottomSheet(
                                 Icon(
                                     imageVector = if (bookmarked) Icons.Filled.Bookmark else Icons.Filled.BookmarkBorder,
                                     contentDescription = if (bookmarked) "Remove meaning bookmark" else "Bookmark meaning",
-                                    tint = if (bookmarked) DictTeal else Color(0xFF64748B),
+                                    tint = if (bookmarked) DictTeal else DictMuted,
                                 )
                             }
                         }
                     }
 
-                    data.meanings.forEach { meaning ->
+                    if (curated.isNotEmpty()) {
                         item {
-                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                // Word class pill
-                                Surface(
-                                    shape = RoundedCornerShape(8.dp),
-                                    color = DictTealSoft,
-                                ) {
-                                    Text(
-                                        text = meaning.partOfSpeech,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
-                                        fontSize = 12.sp,
-                                        fontStyle = FontStyle.Italic,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = DictTeal,
-                                    )
-                                }
+                            Text(
+                                "REAL CONTEXT",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = DictTeal,
+                                letterSpacing = 0.6.sp,
+                            )
+                        }
+                        curated.forEach { ex ->
+                            item { ContextExampleCard(ex, displayWord) }
+                        }
+                    }
 
-                                meaning.definitions.forEachIndexed { idx, def ->
-                                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    if (fromNotes.isNotEmpty()) {
+                        item {
+                            Text(
+                                "FROM YOUR NOTES",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = DictTeal,
+                                letterSpacing = 0.6.sp,
+                            )
+                        }
+                        fromNotes.forEach { ex ->
+                            item { ContextExampleCard(ex, displayWord) }
+                        }
+                    }
+
+                    entry?.let { data ->
+                        item {
+                            Text(
+                                "MEANINGS",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = DictMuted,
+                                letterSpacing = 0.6.sp,
+                            )
+                        }
+                        data.meanings.forEach { meaning ->
+                            item {
+                                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Surface(
+                                        shape = RoundedCornerShape(8.dp),
+                                        color = DictTealSoft,
+                                    ) {
                                         Text(
-                                            text = "${idx + 1}. ${def.definition}",
-                                            fontSize = 13.5.sp,
-                                            lineHeight = 19.sp,
-                                            color = Color(0xFF1E293B),
+                                            text = meaning.partOfSpeech,
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp),
+                                            fontSize = 12.sp,
+                                            fontStyle = FontStyle.Italic,
+                                            fontWeight = FontWeight.SemiBold,
+                                            color = DictTeal,
                                         )
-                                        def.example?.let { ex ->
+                                    }
+
+                                    meaning.definitions.forEachIndexed { idx, def ->
+                                        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
                                             Text(
-                                                text = "\"$ex\"",
-                                                modifier = Modifier.padding(start = 16.dp),
-                                                fontSize = 12.sp,
-                                                fontStyle = FontStyle.Italic,
-                                                color = DictExampleLight,
+                                                text = "${idx + 1}. ${def.definition}",
+                                                fontSize = 13.5.sp,
+                                                lineHeight = 19.sp,
+                                                color = DictBody,
                                             )
+                                            def.example?.let { ex ->
+                                                Text(
+                                                    text = "\"$ex\"",
+                                                    modifier = Modifier.padding(start = 16.dp),
+                                                    fontSize = 12.sp,
+                                                    fontStyle = FontStyle.Italic,
+                                                    color = DictExampleLight,
+                                                )
+                                            }
                                         }
                                     }
                                 }
@@ -384,13 +475,45 @@ fun DictionaryBottomSheet(
                 }
             }
 
-            if (!loading && entry == null && errorMsg == null) {
+            errorMsg?.let { err ->
                 Text(
-                    "Type any word and tap Search to view its meaning.",
+                    if (hasContext) "Definitions need internet — showing real usage from your notes."
+                    else err,
                     fontSize = 12.5.sp,
-                    color = Color(0xFF64748B),
-                    modifier = Modifier.padding(bottom = 16.dp),
+                    color = if (hasContext) DictMuted else DictError,
                 )
+            }
+
+            if (!loading && entry == null && !hasContext && errorMsg == null) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "Type any word and tap Search to see its meaning and real examples.",
+                        fontSize = 12.5.sp,
+                        color = DictMuted,
+                    )
+                    Text("TRY A WORD", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = DictTeal)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        SUGGESTED_WORDS.take(4).forEach { word ->
+                            Surface(
+                                onClick = { lookup(word) },
+                                shape = RoundedCornerShape(999.dp),
+                                color = DictContextBg,
+                                border = BorderStroke(1.dp, DictTealSoft),
+                            ) {
+                                Text(
+                                    text = word,
+                                    fontSize = 12.sp,
+                                    color = DictTeal,
+                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                }
             }
         }
     }
