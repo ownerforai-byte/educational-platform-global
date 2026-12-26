@@ -321,5 +321,50 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T09:20:27Z"
+  },
+  {
+    "question": "Write a formal notice of about 50 words to inform all students about the upcoming 'Clean Campus Campaign' organized by the Student Union. Include the date, time, venue, and what students should bring. (4 Marks)",
+    "answer": "Format/Working: Place NOTICE at the top center, add a short title, write the body with all required details, and left-align the sender's name and title.\nUnits: Approximately 50 words.\nFinal Result: NOTICE\n\nCLEAN CAMPUS CAMPAIGN\nThe Student Union is organizing a 'Clean Campus Campaign' on 15th November 2024 at 10:00 AM in the school playground. All students are requested to participate willingly. Please bring your own dustbins and gloves. The event aims to promote cleanliness and environmental awareness. Your active involvement is highly appreciated.\n\nRajesh Thapa\nPresident, Student Union",
+    "explanation": "First, start with the word NOTICE centered at the top to identify the document type. Second, write a clear heading followed by the body that includes all required details like date, time, venue, and instructions, while keeping the language formal and concise. Third, close with the sender's name and title aligned to the left, ensuring the total length stays around 50 words to match the marking scheme.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T10:57:13Z"
+  },
+  {
+    "question": "You are Sarita Sharma of Budhanilkantha, Kathmandu. You have read a vacancy announcement in 'The Rising Nepal' dated 15 March 2025 for the post of Lower Secondary Level English Teacher at Sunrise Secondary School, Pokhara. Write a job application letter of about 150 words to the Principal of the school, and prepare a short CV to attach with it. [6 marks]",
+    "answer": "APPLICATION LETTER\n\nBudhanilkantha, Kathmandu\n20 March 2025\n\nThe Principal\nSunrise Secondary School\nPokhara\n\nSubject: Application for the post of Lower Secondary Level English Teacher\n\nDear Sir or Madam,\n\nI have read your advertisement in 'The Rising Nepal' dated 15 March 2025 for the post of Lower Secondary Level English Teacher at your school. I would like to apply for this post.\n\nI have completed my Bachelor's degree in English and have two years of teaching experience at the lower secondary level. I can speak English fluently and I enjoy working with young learners. I am hardworking, punctual and ready to take part in all school activities.\n\nI have enclosed my CV, copies of my certificates and two passport-size photographs with this letter. I would be grateful if you gave me a chance to attend the interview.\n\nThank you.\n\nYours faithfully,\nSarita Sharma\n\nCV\n\nCURRICULUM VITAE\n\nName: Sarita Sharma\nDate of birth: 14 August 2002\nAddress: Budhanilkantha, Kathmandu\nNationality: Nepali\nMarital status: Single\nContact: 98XXXXXXXX, saritasharma@email.com\n\nAcademic Qualification:\n- SEE, Sunrise Secondary School, Kathmandu (2019) - GPA 3.6\n- +2 (Humanities), Green Valley College, Kathmandu (2021) - GPA 3.4\n- Bachelor of Arts in English, Tribhuvan University (2024) - First Division\n\nExperience:\n- English Teacher, Shanti Lower Secondary School, Kathmandu (2023-2025)\n\nSkills: Good command of English, basic computer skills, lesson planning\n\nInterests: Reading, debating, social service\n\nReferences: Mr. Ramesh Karki, Principal, Shanti Lower Secondary School, Kathmandu, 98YYYYYYYY",
+    "explanation": "First, the letter follows the correct formal format: the sender's address and date at the top, the receiver's address, a clear subject line, a polite salutation, a short body and the closing 'Yours faithfully', which is used when the receiver's name is not known. Second, the body directly answers the advertisement: it names the post, the school and the newspaper with the date, and then shows the candidate's qualification, experience and personal qualities, which is exactly what the examiner looks for. Third, the CV contains all the required parts - personal details, academic qualification, experience, skills, interests and a reference - arranged in a clear order. Fourth, the language is simple, formal and polite, and the mention of enclosed documents shows correct application-letter practice, so the answer can score the full 6 marks.",
+    "extraSolution": "Extra model for practice:\n\nYou are Binod Thapa of Lalitpur. Write an application for the post of Librarian advertised by Modern College, Kathmandu.\n\nLalitpur\n20 March 2025\n\nThe Principal\nModern College\nKathmandu\n\nSubject: Application for the post of Librarian\n\nDear Sir or Madam,\n\nI have seen your advertisement for the post of Librarian in 'The Kathmandu Post' dated 15 March 2025. I wish to apply for this post.\n\nI have completed my +2 in Management and hold a certificate in library management. I have worked for one year as an assistant in a school library. I know how to arrange books, keep records and help students politely.\n\nI have enclosed my CV and copies of my documents. I would be happy to attend an interview at your convenience.\n\nThank you.\n\nYours faithfully,\nBinod Thapa\n\nTip: In every application question, match the post, the school or office name and the newspaper date from the question paper, and always add a CV when asked.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T10:59:59Z"
+  },
+  {
+    "question": "Write a speech (250-300 words) on the importance of preserving cultural heritage, addressing the audience of students.",
+    "answer": "Good morning respected teachers and dear fellow students,\n\nToday I want to talk about why preserving our cultural heritage is vital for our society. Our traditions, languages, festivals, and arts are the threads that bind our community together. When we lose them, we lose a part of our identity and the wisdom of our ancestors. Preserving cultural heritage helps us understand history, fosters pride, and encourages unity among diverse groups. For example, the Newari festivals in our valley teach values of cooperation and respect, while the folk songs convey stories of bravery and love. Moreover, cultural heritage attracts tourism, which can boost the local economy. When visitors experience our authentic music, dance, and cuisine, they appreciate our uniqueness and support local artisans. However, rapid urbanization and digital distractions threaten these traditions. To safeguard our heritage, we must involve schools in cultural programs, encourage elders to teach youth, and protect historic sites through legal measures. Let us pledge to respect and promote our customs, celebrate our festivals, and learn our native languages. By doing so, we ensure that future generations inherit a rich and vibrant cultural legacy.\n\nThank you.",
+    "explanation": "First, the speech opens with a formal greeting to the audience of teachers and students, establishing respect and setting the context. Second, the body presents three main points: cultural heritage preserves identity and history, it promotes pride and unity, and it supports tourism and the local economy, each illustrated with concrete examples. Third, the conclusion calls for collective action by involving schools, elders, and legal protection, and ends with a pledge and a thank‑you, giving the speech a clear structure and persuasive finish.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:02:35Z"
+  },
+  {
+    "question": "You are Rohan Shrestha, Secretary of the Youth Club, Pulchowk, Lalitpur. Write an email to the Director of 'LearnTech Nepal', Kathmandu, requesting them to conduct a free online workshop on 'Digital Literacy and Cyber Safety' for your members. (4 marks)",
+    "answer": "Subject: Request for a Free Online Workshop on Digital Literacy and Cyber Safety\n\nDear Director,\n\nI am writing to you on behalf of the Youth Club, Pulchowk, Lalitpur, to request your support in conducting a free online workshop for our members. Our club consists of about fifty young adults who are eager to learn about safe and effective use of digital tools.\n\nWe believe that your organization’s expertise in digital literacy would greatly benefit our members. The workshop can cover topics like internet safety, password protection, and avoiding online scams. We are flexible with dates and would be happy to accommodate your schedule.\n\nWe hope you will consider our request positively. Thank you for your time and valuable work in the community.\n\nSincerely,\nRohan Shrestha\nSecretary, Youth Club\nPulchowk, Lalitpur",
+    "explanation": "First, the answer follows the exact NEB email format with a clear subject line, formal greeting, and complete signature. Second, the body directly addresses the prompt by stating the purpose, listing specific workshop topics, and offering scheduling flexibility, which matches the 4-mark scoring rubric. Third, the tone is polite and professional, the vocabulary is simple and everyday, and the length is appropriate for a Class 11 board exam.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T11:04:21Z"
   }
 ]

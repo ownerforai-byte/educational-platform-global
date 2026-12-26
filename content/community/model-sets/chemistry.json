@@ -313,5 +313,50 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T09:19:55Z"
+  },
+  {
+    "question": "21. (a) What is a standard solution? Give one example. [1]\n(b) 2.1 g of hydrated oxalic acid crystals (H₂C₂O₄·2H₂O) are dissolved in water and the solution is made up to 500 mL. In a titration, 20 mL of this oxalic acid solution exactly neutralizes 25 mL of a given sodium hydroxide solution. Calculate the normality of the NaOH solution and its strength in grams per litre. (Equivalent mass of NaOH = 40) [4]",
+    "answer": "(a) A standard solution is a solution whose exact concentration is known. Example: a 0.1 N oxalic acid solution made by dissolving a known weight of pure oxalic acid in a known volume of water.\n\n(b) Step 1: Molecular mass of H₂C₂O₄·2H₂O = 126 g/mol. Since oxalic acid is a dibasic acid, its equivalent mass = 126/2 = 63.\n\nStep 2: Normality of oxalic acid = (2.1/63) × (1000/500) = 0.0667 N\n\nStep 3: At the end point, N₁V₁ = N₂V₂ (acid = base)\n0.0667 × 20 = N₂ × 25\nN₂ = (0.0667 × 20)/25 = 0.0533 N\n\nStep 4: Strength of NaOH = Normality × equivalent mass\n= 0.0533 × 40 = 2.13 g/L\n\nFinal result: Normality of NaOH = 0.0533 N; Strength of NaOH = 2.13 g/L",
+    "explanation": "First, oxalic acid gives two H⁺ ions per molecule, so its equivalent mass is the molecular mass 126 divided by 2, which is 63. Dissolving 2.1 g in 500 mL gives normality = (2.1 ÷ 63) × (1000 ÷ 500) = 0.0667 N.\nSecond, at the end point of a complete neutralization, the gram equivalents of acid and base are equal, so N₁V₁ = N₂V₂ is applied: N₂ = (0.0667 × 20) ÷ 25 = 0.0533 N.\nThird, strength in grams per litre equals normality multiplied by equivalent mass. For NaOH, equivalent mass = 40, so strength = 0.0533 × 40 = 2.13 g/L.",
+    "extraSolution": "Check by the molarity method: molarity of oxalic acid = (2.1 ÷ 126) × (1000 ÷ 500) = 0.0333 M. The balanced reaction is H₂C₂O₄ + 2NaOH → Na₂C₂O₄ + 2H₂O, so 1 mole of acid needs 2 moles of NaOH. Molarity of NaOH = 2 × (0.0333 × 20) ÷ 25 = 0.0533 M. Strength = 0.0533 × 40 = 2.13 g/L, which matches the normality method.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T10:56:19Z"
+  },
+  {
+    "question": "A 50.0 mL of 1.0 M NaOH solution reacts completely with 50.0 mL of 1.0 M HCl solution in a calorimeter. The temperature of the mixture rises from 25.0°C to 31.0°C. The total heat capacity of the calorimeter (including the solution) is 100 J/°C. Calculate the enthalpy change (ΔH) for the neutralization reaction in kJ mol⁻¹.",
+    "answer": "Step 1: Determine the temperature change ΔT = 31.0°C – 25.0°C = 6.0°C.\nStep 2: Calculate the heat released q = C·ΔT = 100 J/°C × 6.0°C = 600 J = 0.600 kJ.\nStep 3: Find the number of moles that reacted. Both solutions contain 0.050 L × 1.0 mol L⁻¹ = 0.050 mol, and the reaction is 1:1, so n = 0.050 mol.\nStep 4: ΔH = –q / n = –0.600 kJ / 0.050 mol = –12.0 kJ mol⁻¹.\nFinal result: ΔH = –12.0 kJ mol⁻¹.",
+    "explanation": "First, the temperature increase of 6.0°C is found. Then the heat absorbed by the calorimeter is calculated as 100 J/°C × 6.0°C = 600 J, which equals 0.600 kJ. Next, the moles of NaOH (or HCl) that actually reacted are 0.050 mol, because each solution provides 0.050 mol and the reaction is 1:1. Finally, the enthalpy change per mole is obtained by dividing the heat by the number of moles, giving –12.0 kJ mol⁻¹, indicating an exothermic reaction.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T10:59:13Z"
+  },
+  {
+    "question": "A 0.5 mol sample of reactant A undergoes a first‑order reaction. Its concentration falls from 0.50 M to 0.125 M in 30 minutes at a constant temperature. Calculate the rate constant k (in s⁻¹) and the half‑life t½ (in minutes) of the reaction.",
+    "answer": "Step 1: For a first‑order reaction, ln([A]₀/[A]) = k t. [A]₀ = 0.50 M, [A] = 0.125 M, t = 30 min = 30 × 60 s = 1800 s.  ln(0.50/0.125) = ln(4) = 1.3863.  k = 1.3863 / 1800 s = 7.70 × 10⁻⁴ s⁻¹.  Step 2: The half‑life for a first‑order reaction is t½ = 0.693 / k.  t½ = 0.693 / (7.70 × 10⁻⁴ s⁻¹) = 8.99 × 10² s = 899 s.  Convert to minutes: 899 s ÷ 60 = 15.0 min.  Final result: k = 7.70 × 10⁻⁴ s⁻¹, t½ = 15.0 min.",
+    "explanation": "First, write the integrated rate law for a first‑order reaction (step 1). Then insert the given concentrations and time, evaluate the logarithm, and solve for k (step 2). Finally, use the half‑life formula t½ = 0.693/k and convert seconds to minutes (step 3).",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:01:39Z"
+  },
+  {
+    "question": "A 0.025 M solution of a weak monoprotic acid HA has a dissociation constant Ka = 1.8 × 10⁻⁵ at 25°C. Calculate the pH of the solution.",
+    "answer": "Step 1: Given concentration C = 0.025 mol L⁻¹ and Ka = 1.8 × 10⁻⁵. Step 2: Write the equilibrium HA ⇌ H⁺ + A⁻ and Ka = [H⁺][A⁻]/[HA]. Step 3: Let x = [H⁺] = [A⁻] at equilibrium, then [HA] = C – x ≈ C because x is small. Step 4: Substitute into Ka: Ka = x² / C → x = √(Ka × C) = √(1.8 × 10⁻⁵ × 0.025). Step 5: Multiply inside the root: 1.8 × 10⁻⁵ × 0.025 = 4.5 × 10⁻⁷. Step 6: Take the square root: x = √(4.5 × 10⁻⁷) ≈ 6.7 × 10⁻⁴ mol L⁻¹. Step 7: pH = –log₁₀[H⁺] = –log₁₀(6.7 × 10⁻⁴) ≈ 3.17. Final result: pH = 3.17 (unitless).",
+    "explanation": "First, identify the initial concentration of the weak acid and the value of Ka. Second, write the equilibrium expression for the dissociation of the weak acid. Third, assume that the change in concentration x is small compared to the initial concentration, so the remaining [HA] is approximately the initial concentration. Fourth, rearrange the Ka equation to solve for x, the hydrogen ion concentration. Fifth, calculate x by taking the square root of Ka multiplied by the initial concentration. Sixth, use the definition of pH (negative logarithm of [H⁺]) to find the pH value. Seventh, report the final pH with appropriate precision.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:03:43Z"
   }
 ]

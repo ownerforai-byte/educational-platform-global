@@ -389,5 +389,63 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T09:28:57Z"
+  },
+  {
+    "question": "A ball is thrown from level ground with a speed of 20 m/s at an angle of 45° above the horizontal. Taking g = 10 m/s², what is the maximum height reached by the ball?\nA) 5 m\nB) 10 m\nC) 20 m\nD) 40 m",
+    "answer": "B) 10 m",
+    "explanation": "First, the maximum height of a projectile depends only on the vertical part of the launch velocity and is given by H = u² sin²θ / 2g. Second, put in the values: u = 20 m/s, θ = 45°, so sin²45° = (1/√2)² = 1/2, and g = 10 m/s². Third, H = (20² × 1/2) / (2 × 10) = 200 / 20 = 10 m. So the ball rises 10 m above the ground. Option A (5 m) is half the correct value, option C (20 m) is just the launch speed itself, and option D (40 m) is the horizontal range for a 45° launch, not the height.",
+    "extraSolution": "Extra check: For the same throw, the horizontal range is R = u² sin(2θ)/g = (20² × sin90°)/10 = 400/10 = 40 m, and the time of flight is T = 2u sinθ/g = (2 × 20 × 0.707)/10 ≈ 2.8 s. Notice a neat fact: for a 45° launch, the range (40 m) is exactly 4 times the maximum height (10 m).",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:05:39Z"
+  },
+  {
+    "question": "A circular coil of 10 turns carries a current of 2 A. If the radius of the coil is 5 cm, what is the magnetic field at its centre? (μ0 = 4π × 10^-7 T·m/A).\nA) 2.5 × 10^-4 T\nB) 5.0 × 10^-4 T\nC) 1.0 × 10^-3 T\nD) 2.0 × 10^-3 T",
+    "answer": "A) 2.5 × 10^-4 T",
+    "explanation": "First, the magnetic field at the centre of a circular coil is given by B = μ0 N I / (2R). Second, substitute μ0 = 4π × 10^-7 T·m/A, N = 10, I = 2 A, and R = 0.05 m. Third, calculate B = (4π × 10^-7 × 10 × 2) / (2 × 0.05) = 2.5 × 10^-4 T, which matches option A.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:06:52Z"
+  },
+  {
+    "question": "A car sounding a horn of frequency 500 Hz moves towards a stationary observer with a speed of 20 m/s. If the speed of sound in air is 340 m/s, the frequency of sound heard by the observer is: A) 470.6 Hz  B) 500 Hz  C) 529.4 Hz  D) 531.25 Hz",
+    "answer": "D) 531.25 Hz",
+    "explanation": "First, the source of sound is moving towards a stationary listener, so the apparent frequency is f' = f × v / (v − vs), where f = 500 Hz, v = 340 m/s and vs = 20 m/s. Second, put in the values: f' = 500 × 340 / (340 − 20) = 500 × 340 / 320. Third, 340 / 320 = 1.0625, so f' = 500 × 1.0625 = 531.25 Hz. The frequency rises because the moving source keeps catching up on its own sound waves, so the wavefronts crowd together in front of it. Option C (529.4 Hz) would be correct only if the listener moved towards a stationary source, which is not the case here.",
+    "extraSolution": "Extra check (after the car passes): once the source moves away, the formula becomes f' = f × v / (v + vs) = 500 × 340 / (340 + 20) = 500 × 340 / 360 ≈ 472.2 Hz. So the observer hears the pitch drop from about 531 Hz to about 472 Hz as the car passes by — this is the same effect you hear with a passing siren.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:08:03Z"
+  },
+  {
+    "question": "In a series RC circuit, the time constant τ is given by τ = R C. If R = 100 Ω and C = 10 μF, what is the value of τ? A) 1 ms B) 10 ms C) 100 ms D) 1 s",
+    "answer": "A) 1 ms",
+    "explanation": "First, recall the formula τ = R C. Second, substitute R = 100 Ω and C = 10 μF = 10 × 10⁻⁶ F. Third, multiply: 100 × 10 × 10⁻⁶ = 1 × 10⁻³ s = 1 ms, which matches option A.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:08:57Z"
+  },
+  {
+    "question": "A small spherical ball of radius r falls through a viscous liquid with terminal velocity v. A second ball, made of the same material but of radius 2r, falls through the same liquid. Its terminal velocity will be:\nA) v\nB) 2v\nC) 4v\nD) 8v",
+    "answer": "C) 4v",
+    "explanation": "First, at terminal velocity the net force on the ball is zero, so the downward force (weight minus upthrust) exactly balances the viscous drag. The downward force is (4/3)πr³(ρ − σ)g, which depends on r³. Doubling the radius makes this force 2³ = 8 times larger.\nSecond, by Stokes' law the drag force is F = 6πηrv, so the terminal velocity is v = F / (6πηr). For the same liquid, π, η stay the same.\nThird, the new velocity is (8 × F) / (2r) compared with F / r, so it becomes 8/2 = 4 times the original: v_new = 4v. Hence option C is correct.",
+    "extraSolution": "Full formula check: v_t = 2r²(ρ − σ)g / (9η). This shows v_t ∝ r² directly, so radius 2r gives (2)² = 4 times the terminal velocity.\nNumerical example: a steel ball (ρ = 8000 kg/m³) falling through oil (σ = 900 kg/m³, η = 0.8 Pa·s, g = 10 m/s²).\nFor r = 1 mm: v_t = 2 × (10⁻³)² × (8000 − 900) × 10 / (9 × 0.8) = 0.142 / 7.2 ≈ 0.02 m/s = 2 cm/s.\nFor r = 2 mm: v_t = 2 × (2 × 10⁻³)² × 7100 × 10 / 7.2 = 0.568 / 7.2 ≈ 0.079 m/s ≈ 8 cm/s, which is 4 times larger, confirming the answer.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:10:06Z"
   }
 ]

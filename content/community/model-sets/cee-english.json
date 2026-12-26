@@ -406,5 +406,62 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T09:29:50Z"
+  },
+  {
+    "question": "Which of the following sentences shows the correct conversion from direct to indirect speech?\nA) He said, \"I will finish the work today.\" -> He said that he will finish the work that day.\nB) She said, \"I am reading a book.\" -> She said that she is reading a book.\nC) He said, \"I have completed the task.\" -> He said that he had completed the task.\nD) They said, \"We go to school daily.\" -> They said that we go to school daily.",
+    "answer": "C) He said that he had completed the task.",
+    "explanation": "First, check the reporting verb in the original sentence. It uses \"said,\" which is in the past tense, so the verb in the reported part must shift back. Second, examine the original tense \"have completed,\" which is present perfect. In indirect speech, present perfect changes to past perfect. Third, confirm the pronoun change. The word \"I\" changes to \"he\" to match the subject. Option C follows all these rules correctly, while the others keep the original tense or change pronouns incorrectly.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T11:06:32Z"
+  },
+  {
+    "question": "Identify the sentence which correctly converts the active voice sentence: 'She has been painting the wall since morning.' to the passive voice.",
+    "answer": "C) The wall has been being painted by her since morning.",
+    "explanation": "Step 1. Identify the tense: The active verb 'has been painting' indicates the Present Perfect Continuous tense. Step 2. Change the object 'the wall' to the subject in the passive sentence. Step 3. Use the auxiliary verb structure 'has been' + 'being' + the past participle 'painted'. Step 4. Combine these parts to form 'has been being painted'. Step 5. Add the agent 'by her' at the end. Step 6. Check the options; option C matches this structure perfectly.",
+    "extraSolution": "Tip for continuous tenses in passive voice: When converting any continuous tense to passive voice, you always need two 'be' helper verbs. For example: Present Continuous becomes 'is being', Past Continuous becomes 'was being', and Present Perfect Continuous becomes 'has been being'.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T11:07:45Z"
+  },
+  {
+    "question": "Which sentence uses a relative clause correctly?",
+    "answer": "A) The book that I read was interesting.",
+    "explanation": "First, read each option carefully. Second, check that the clause after the noun modifies it properly; only option A has the relative clause \"that I read\" attached to \"book\" correctly. Third, the other options either add a comma that breaks the clause or miss the relative pronoun, so they are wrong. Therefore A is the correct answer.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:08:41Z"
+  },
+  {
+    "question": "Which of the following sentences is a grammatically correct third conditional sentence? A) If she had studied harder, she would have passed the exam. B) If she studied harder, she would pass the exam. C) If she would have studied harder, she passed the exam. D) If she has studied harder, she will pass the exam.",
+    "answer": "A) If she had studied harder, she would have passed the exam.",
+    "explanation": "First, a third conditional sentence talks about an unreal past situation — something that did not happen and cannot be changed now. Second, its correct structure is: If + subject + had + past participle, subject + would have + past participle. Third, option A follows this exactly: 'If she had studied harder' (had + past participle) and 'she would have passed' (would have + past participle), so it correctly imagines a different past result. The other options use the second conditional (B), an incorrect 'would have' in the if-clause (C), or a first conditional form (D).",
+    "extraSolution": "Quick comparison: First conditional — If + present simple, will + base verb (real future possibility). Second conditional — If + past simple, would + base verb (unreal present/future). Third conditional — If + past perfect, would have + past participle (unreal past). A common mistake is putting 'would have' inside the if-clause; remember 'would' only appears in the result part, never after 'if'.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:09:47Z"
+  },
+  {
+    "question": "Which sentence correctly uses a gerund?",
+    "answer": "B) I enjoy swimming in the pool.",
+    "explanation": "First, a gerund is the –ing form used as a noun. Second, sentence B uses swimming (gerund) correctly. Third, the other options use infinitive or base verb, which is not a gerund.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:10:33Z"
   }
 ]

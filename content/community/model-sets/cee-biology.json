@@ -388,5 +388,61 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T09:29:08Z"
+  },
+  {
+    "question": "A plant cell has a diploid number of 2n = 12. During anaphase II of meiosis, how many chromosomes will be present at each pole of the dividing cell?\nA) 3\nB) 6\nC) 12\nD) 24",
+    "answer": "B) 6",
+    "explanation": "First, the diploid (2n) number of this plant cell is 12, meaning it has 12 chromosomes in its normal body state. Second, meiosis I is the reduction division: it halves the chromosome number, so after meiosis I each new cell contains the haploid number, n = 6, with each chromosome still made of two sister chromatids. Third, in anaphase II of meiosis II, the sister chromatids of each chromosome separate and move to opposite poles. Separating chromatids does not change the chromosome count at the poles, so each pole receives 6 chromosomes. Therefore, option B is correct.",
+    "extraSolution": "Extra note: Be careful to compare anaphase I and anaphase II. In anaphase I, whole chromosomes (each still with two sister chromatids) move to the poles, so the number is halved there. In anaphase II, only chromatids separate, so the number of chromosomes at each pole stays the same as the haploid number. A quick check: if 2n is even, n = 2n/2 gives the per-pole count in anaphase II.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:06:17Z"
+  },
+  {
+    "question": "During DNA replication, which enzyme adds new nucleotides to the growing DNA strand?",
+    "answer": "B) DNA polymerase",
+    "explanation": "First, DNA replication needs an enzyme that catalyzes the addition of nucleotides to the new strand. Second, DNA polymerase is the enzyme that performs this function. Third, other listed enzymes have different roles: helicase unwinds the DNA, ligase joins fragments, and RNA polymerase makes RNA, so they are not responsible for adding nucleotides. Fourth, therefore the correct choice is B.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:07:16Z"
+  },
+  {
+    "question": "Which of the following statements correctly describes the role of the enzyme RuBisCO in the Calvin cycle? A) It fixes CO₂ to ribulose-1,5-bisphosphate, forming two molecules of 3-phosphoglycerate B) It fixes CO₂ to phosphoenolpyruvate, forming oxaloacetate C) It converts 3-phosphoglycerate into glyceraldehyde-3-phosphate using ATP and NADPH D) It regenerates ribulose-1,5-bisphosphate from glyceraldehyde-3-phosphate",
+    "answer": "A) It fixes CO₂ to ribulose-1,5-bisphosphate, forming two molecules of 3-phosphoglycerate",
+    "explanation": "First, RuBisCO is the enzyme of the carboxylation step of the Calvin cycle. Second, it joins CO₂ with the 5-carbon acceptor ribulose-1,5-bisphosphate (RuBP), and the unstable 6-carbon product splits into two molecules of the 3-carbon compound 3-phosphoglycerate. Third, the other options describe different steps: PEP carboxylase forms oxaloacetate in C4 plants, reduction of 3-phosphoglycerate uses ATP and NADPH, and regeneration of RuBP is a separate step of the cycle.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T11:08:17Z"
+  },
+  {
+    "question": "Which part of the nephron is mainly responsible for the reabsorption of glucose and amino acids from the filtrate?\nA. Bowman's capsule\nB. Proximal convoluted tubule\nC. Descending limb of the loop of Henle\nD. Distal convoluted tubule",
+    "answer": "B. Proximal convoluted tubule",
+    "explanation": "First, blood is filtered in the glomerulus and the filtrate (which still contains glucose and amino acids) is collected in Bowman's capsule. Second, this filtrate enters the proximal convoluted tubule, whose cells have many microvilli and mitochondria; here almost all the glucose and amino acids are taken back into the blood by active transport. Third, the loop of Henle mainly reabsorbs water and salts, and the distal convoluted tubule does only fine adjustment under hormone control, so glucose is not normally left to be reabsorbed there. This is why glucose should not appear in normal urine.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T11:09:14Z"
+  },
+  {
+    "question": "Which plant hormone is primarily responsible for breaking seed dormancy and promoting stem elongation?\nA) Abscisic acid\nB) Cytokinin\nC) Gibberellin\nD) Ethylene",
+    "answer": "C) Gibberellin",
+    "explanation": "First, recall the primary role of each hormone in the options. Abscisic acid inhibits growth and maintains seed dormancy. Cytokinin mainly promotes cell division and delays aging. Ethylene is responsible for fruit ripening and leaf fall. Second, understand that gibberellins are produced in young leaves and seeds, and they stimulate the production of digestive enzymes that mobilize stored food during germination while also triggering stem elongation. Third, match the described functions to the correct hormone, confirming that gibberellin is the only option that fits both seed germination and stem elongation.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T11:10:14Z"
   }
 ]
