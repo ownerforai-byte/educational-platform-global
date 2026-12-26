@@ -278,6 +278,9 @@ fun MockExamScreen(
                                 viewModel.choose(item.id, index)
                             }
                         },
+                        onRevealExplanation = { onReveal ->
+                            adSession.onExplanationClicked(appContext, number, onReveal)
+                        },
                     )
                 }
             }
@@ -380,7 +383,9 @@ private fun OmrRow(
     chosen: Int?,
     submitted: Boolean,
     onChoose: (Int) -> Unit,
+    onRevealExplanation: (onReveal: () -> Unit) -> Unit = { it() },
 ) {
+    var explanationOpen by remember(itemId, submitted) { mutableStateOf(false) }
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -443,8 +448,22 @@ private fun OmrRow(
                     }
                 }
             }
-            if (submitted) {
-                Text(why, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (submitted && why.isNotBlank()) {
+                TextButton(
+                    onClick = {
+                        if (explanationOpen) {
+                            explanationOpen = false
+                        } else {
+                            onRevealExplanation { explanationOpen = true }
+                        }
+                    },
+                    contentPadding = PaddingValues(0.dp),
+                ) {
+                    Text(if (explanationOpen) "Hide Explanation" else "Show Explanation")
+                }
+                if (explanationOpen) {
+                    Text(why, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
         }
     }

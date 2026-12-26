@@ -291,7 +291,11 @@ fun PracticeQuizScreen(
                     onPrimary = {
                         when {
                             finished -> onExit()
-                            !checked -> viewModel.check()
+                            !checked -> {
+                                adSession.onExplanationClicked(context, index + 1) {
+                                    viewModel.check()
+                                }
+                            }
                             isLast -> {
                                 adSession.onComplete(context) {
                                     reviewMode = false

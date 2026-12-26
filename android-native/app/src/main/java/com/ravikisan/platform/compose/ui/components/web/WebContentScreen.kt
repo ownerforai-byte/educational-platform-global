@@ -342,6 +342,89 @@ private class NativeAuthBridge(
 }
 
 /**
+ * JS bridge (`window.RnCeeAds`) that fires the CEE set AdMob schedule inside
+ * WebView CEE Model Questions pages (`/exams/cee/<subject>/model-questions`):
+ *  - Milestones on 1-based questions: 11, 21, 31, 41, 51, 61, 71, 81, 91, 99
+ *  - Explanation clicks on 1-based questions: 16, 25, 33, 44, 57, 62, 75, 82, 87, 95
+ *  - Once when reaching the end of the set
+ */
+private class NativeCeeAdBridge(
+    private val activityContext: android.content.Context,
+    private val scope: CoroutineScope,
+) {
+    private val adSession = com.ravikisan.platform.compose.ui.components.ads.CeeSetAdGate.CeeSetAdSession()
+
+    @JavascriptInterface
+    fun resetSession() {
+        scope.launch(Dispatchers.Main) { adSession.reset() }
+    }
+
+    @JavascriptInterface
+    fun onExplanationClick(questionNumber: Int) {
+        scope.launch(Dispatchers.Main) {
+            adSession.onExplanationClicked(activityContext, questionNumber) {}
+        }
+    }
+
+    @JavascriptInterface
+    fun onQuestionMilestone(questionNumber: Int, totalQuestions: Int) {
+        scope.launch(Dispatchers.Main) {
+            adSession.onQuestionReached(activityContext, questionNumber, totalQuestions) {}
+        }
+    }
+
+    @JavascriptInterface
+    fun onSetComplete() {
+        scope.launch(Dispatchers.Main) {
+            adSession.onComplete(activityContext) {}
+        }
+    }
+}
+
+private const val CEE_MODEL_QUESTIONS_AD_JS = """
+(function(){
+  if (!window.RnCeeAds || !location.pathname.includes('/exams/cee/')) return;
+  if (window.__rnCeeAdsBoundPath === location.pathname) return;
+  window.__rnCeeAdsBoundPath = location.pathname;
+  try { window.RnCeeAds.resetSession(); } catch (e) {}
+  var items = Array.prototype.slice.call(document.querySelectorAll('ol > li'));
+  var total = items.length;
+  if (!total) return;
+  items.forEach(function(li, idx) {
+    var qNum = idx + 1;
+    var details = li.querySelector('details');
+    var summary = details ? details.querySelector('summary') : null;
+    if (details && summary && !summary.__rnCeeBound) {
+      summary.__rnCeeBound = true;
+      summary.addEventListener('click', function() {
+        if (!details.open) {
+          try { window.RnCeeAds.onExplanationClick(qNum); } catch (e) {}
+        }
+      });
+    }
+  });
+  if (typeof IntersectionObserver !== 'undefined') {
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (!entry.isIntersecting) return;
+        var qNum = Number(entry.target.getAttribute('data-rn-qnum') || '0');
+        if (qNum > 0) {
+          try { window.RnCeeAds.onQuestionMilestone(qNum, total); } catch (e) {}
+          if (qNum === total) {
+            try { window.RnCeeAds.onSetComplete(); } catch (e) {}
+          }
+        }
+      });
+    }, { threshold: 0.4 });
+    items.forEach(function(li, idx) {
+      li.setAttribute('data-rn-qnum', String(idx + 1));
+      io.observe(li);
+    });
+  }
+})();
+"""
+
+/**
  * Native screen that embeds the live website page in a WebView.
  *
  * The persistent native [com.ravikisan.platform.compose.ui.components.shell.AppHeader]
@@ -716,6 +799,10 @@ private fun WebsiteWebView(
                     NativeAuthBridge(ctx.applicationContext, scope) { webViewHolder[0] },
                     "RnNativeAuth",
                 )
+                addJavascriptInterface(
+                    NativeCeeAdBridge(ctx, scope),
+                    "RnCeeAds",
+                )
                 setBackgroundColor(surfaceBgColor)
                 setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
                 isVerticalScrollBarEnabled = true
@@ -811,6 +898,9 @@ private fun WebsiteWebView(
 
                     override fun onPageFinished(view: WebView?, url: String?) {
                         safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid, currentUserJson))
+                        if (url.orEmpty().contains("/exams/cee/")) {
+                            safeEvalJs(view, CEE_MODEL_QUESTIONS_AD_JS)
+                        }
                         if (view != null && !destroyed[0]) onPageFinished(view)
                     }
 
@@ -818,6 +908,9 @@ private fun WebsiteWebView(
                         // Client-side (Next.js) navigations keep the same document;
                         // re-assert the bridge so newly mounted chrome stays hidden.
                         safeEvalJs(view, buildNativeBridgeJs(currentIsDark, currentUid, currentUserJson))
+                        if (url.orEmpty().contains("/exams/cee/")) {
+                            safeEvalJs(view, CEE_MODEL_QUESTIONS_AD_JS)
+                        }
                     }
 
                     override fun onReceivedError(

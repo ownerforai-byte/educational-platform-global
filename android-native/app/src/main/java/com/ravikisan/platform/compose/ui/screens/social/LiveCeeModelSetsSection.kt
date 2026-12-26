@@ -106,12 +106,12 @@ fun LiveModelSetsSection(
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
     var selectedSubject by remember(fixedSubject) { mutableStateOf(fixedSubject ?: "all") }
-    var showAllExplanations by remember { mutableStateOf(true) }
-    var hiddenExplanationIds by remember { mutableStateOf(setOf<String>()) }
+    var showAllExplanations by remember { mutableStateOf(false) }
+    var toggledExplanationIds by remember { mutableStateOf(setOf<String>()) }
     var activeSetOpen by remember(kind, selectedSubject) { mutableStateOf(false) }
     var currentIndex by remember(kind, selectedSubject) { mutableIntStateOf(0) }
     var setCompleted by remember(kind, selectedSubject) { mutableStateOf(false) }
-    var showCourseExplanation by remember(kind, selectedSubject) { mutableStateOf(true) }
+    var showCourseExplanation by remember(kind, selectedSubject) { mutableStateOf(false) }
     val adSession = remember(kind, selectedSubject) { CeeSetAdGate.CeeSetAdSession() }
 
     LaunchedEffect(kind, selectedSubject, limit) {
@@ -123,7 +123,7 @@ fun LiveModelSetsSection(
         adSession.onOpen(context) {
             currentIndex = startIdx.coerceIn(0, (state.items.size - 1).coerceAtLeast(0))
             setCompleted = false
-            showCourseExplanation = true
+            showCourseExplanation = false
             activeSetOpen = true
         }
     }
@@ -250,6 +250,7 @@ fun LiveModelSetsSection(
                             onClick = {
                                 adSession.onQuestionReached(context, targetIdx + 1, total) {
                                     currentIndex = targetIdx
+                                    showCourseExplanation = false
                                 }
                             },
                             label = { Text("${targetIdx + 1}") },
@@ -271,7 +272,17 @@ fun LiveModelSetsSection(
                             text = item.question,
                             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
                         )
-                        OutlinedButton(onClick = { showCourseExplanation = !showCourseExplanation }) {
+                        OutlinedButton(
+                            onClick = {
+                                if (showCourseExplanation) {
+                                    showCourseExplanation = false
+                                } else {
+                                    adSession.onExplanationClicked(context, safeIndex + 1) {
+                                        showCourseExplanation = true
+                                    }
+                                }
+                            },
+                        ) {
                             Text(if (showCourseExplanation) "Hide Explanation" else "Show Answer & Explanation")
                         }
                         if (showCourseExplanation) {
@@ -285,7 +296,10 @@ fun LiveModelSetsSection(
                 ) {
                     OutlinedButton(
                         onClick = {
-                            if (safeIndex > 0) currentIndex = safeIndex - 1
+                            if (safeIndex > 0) {
+                                currentIndex = safeIndex - 1
+                                showCourseExplanation = false
+                            }
                         },
                         enabled = safeIndex > 0,
                         modifier = Modifier.weight(1f),
@@ -302,6 +316,7 @@ fun LiveModelSetsSection(
                                 val nextIdx = safeIndex + 1
                                 adSession.onQuestionReached(context, nextIdx + 1, total) {
                                     currentIndex = nextIdx
+                                    showCourseExplanation = false
                                 }
                             }
                         },
@@ -348,7 +363,7 @@ fun LiveModelSetsSection(
                                 selected = showAllExplanations,
                                 onClick = {
                                     showAllExplanations = !showAllExplanations
-                                    hiddenExplanationIds = emptySet()
+                                    toggledExplanationIds = emptySet()
                                 },
                                 label = { Text(if (showAllExplanations) "Explanations On" else "Show Explanations") },
                             )
@@ -358,9 +373,9 @@ fun LiveModelSetsSection(
 
                 state.items.forEachIndexed { index, item ->
                     val expanded = if (showAllExplanations) {
-                        item.id !in hiddenExplanationIds
+                        item.id !in toggledExplanationIds
                     } else {
-                        item.id in hiddenExplanationIds
+                        item.id in toggledExplanationIds
                     }
                     Card(
                         modifier = Modifier
@@ -389,10 +404,20 @@ fun LiveModelSetsSection(
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 OutlinedButton(
                                     onClick = {
-                                        hiddenExplanationIds = if (item.id in hiddenExplanationIds) {
-                                            hiddenExplanationIds - item.id
+                                        if (expanded) {
+                                            toggledExplanationIds = if (showAllExplanations) {
+                                                toggledExplanationIds + item.id
+                                            } else {
+                                                toggledExplanationIds - item.id
+                                            }
                                         } else {
-                                            hiddenExplanationIds + item.id
+                                            adSession.onExplanationClicked(context, index + 1) {
+                                                toggledExplanationIds = if (showAllExplanations) {
+                                                    toggledExplanationIds - item.id
+                                                } else {
+                                                    toggledExplanationIds + item.id
+                                                }
+                                            }
                                         }
                                     },
                                 ) {

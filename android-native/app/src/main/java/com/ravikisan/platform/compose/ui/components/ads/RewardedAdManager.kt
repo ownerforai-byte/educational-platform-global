@@ -228,12 +228,17 @@ object TieredAdGate {
  */
 object CeeSetAdGate {
     val MILESTONE_QUESTIONS: Set<Int> = setOf(11, 21, 31, 41, 51, 61, 71, 81, 91, 99)
+    val EXPLANATION_AD_QUESTIONS: Set<Int> = setOf(16, 25, 33, 44, 57, 62, 75, 82, 87, 95)
     val PRELOAD_BEFORE_QUESTIONS: Set<Int> = setOf(9, 19, 29, 39, 49, 59, 69, 79, 89, 97)
+    val PRELOAD_BEFORE_EXPLANATION_QUESTIONS: Set<Int> = setOf(14, 23, 31, 42, 55, 60, 73, 80, 85, 93)
     private const val OPENING_COOLDOWN_MS = 3_000L
     private val lastAdShownAtMs = AtomicLong(0L)
 
     fun shouldTriggerMilestone(oneBasedQuestion: Int): Boolean =
         oneBasedQuestion in MILESTONE_QUESTIONS
+
+    fun shouldTriggerExplanationAd(oneBasedQuestion: Int): Boolean =
+        oneBasedQuestion in EXPLANATION_AD_QUESTIONS
 
     fun showAdNow(context: Context, onProceed: () -> Unit) {
         val proceeded = AtomicBoolean(false)
@@ -263,6 +268,7 @@ object CeeSetAdGate {
 
     class CeeSetAdSession {
         private val shownMilestones = mutableSetOf<Int>()
+        private val shownExplanationAds = mutableSetOf<Int>()
         private var openShown = false
         private var finishShown = false
 
@@ -283,11 +289,24 @@ object CeeSetAdGate {
         ) {
             if (
                 oneBasedQuestion in PRELOAD_BEFORE_QUESTIONS ||
+                oneBasedQuestion in PRELOAD_BEFORE_EXPLANATION_QUESTIONS ||
                 (totalQuestions > 1 && oneBasedQuestion == totalQuestions - 1)
             ) {
                 RewardedAdManager.preloadAll(context)
             }
             if (shouldTriggerMilestone(oneBasedQuestion) && shownMilestones.add(oneBasedQuestion)) {
+                showAdNow(context, onProceed)
+            } else {
+                onProceed()
+            }
+        }
+
+        fun onExplanationClicked(
+            context: Context,
+            oneBasedQuestion: Int,
+            onProceed: () -> Unit,
+        ) {
+            if (shouldTriggerExplanationAd(oneBasedQuestion) && shownExplanationAds.add(oneBasedQuestion)) {
                 showAdNow(context, onProceed)
             } else {
                 onProceed()
@@ -306,8 +325,12 @@ object CeeSetAdGate {
         fun consumeMilestoneForTest(oneBasedQuestion: Int): Boolean =
             shouldTriggerMilestone(oneBasedQuestion) && shownMilestones.add(oneBasedQuestion)
 
+        fun consumeExplanationForTest(oneBasedQuestion: Int): Boolean =
+            shouldTriggerExplanationAd(oneBasedQuestion) && shownExplanationAds.add(oneBasedQuestion)
+
         fun reset() {
             shownMilestones.clear()
+            shownExplanationAds.clear()
             openShown = false
             finishShown = false
         }

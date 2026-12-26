@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -27,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -158,8 +160,10 @@ private fun SetPreview(
     onBack: () -> Unit,
     onStartQuiz: () -> Unit,
 ) {
-    var showExplanations by remember(set.id) { mutableStateOf(true) }
+    var showExplanations by remember(set.id) { mutableStateOf(false) }
     var toggledIds by remember(set.id) { mutableStateOf(setOf<String>()) }
+    val context = LocalContext.current
+    val adSession = remember(set.id) { CeeSetAdGate.CeeSetAdSession() }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -200,16 +204,18 @@ private fun SetPreview(
                 )
             }
         }
-        items(questions, key = { it.id }) { question ->
+        itemsIndexed(questions, key = { _, question -> question.id }) { idx, question ->
             val reveal = if (showExplanations) question.id !in toggledIds else question.id in toggledIds
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable {
-                        toggledIds = if (question.id in toggledIds) {
-                            toggledIds - question.id
+                        if (reveal) {
+                            toggledIds = if (showExplanations) toggledIds + question.id else toggledIds - question.id
                         } else {
-                            toggledIds + question.id
+                            adSession.onExplanationClicked(context, idx + 1) {
+                                toggledIds = if (showExplanations) toggledIds - question.id else toggledIds + question.id
+                            }
                         }
                     },
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -229,6 +235,20 @@ private fun SetPreview(
                                 color = if (isCorrect) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                             ),
                         )
+                    }
+                    TextButton(
+                        onClick = {
+                            if (reveal) {
+                                toggledIds = if (showExplanations) toggledIds + question.id else toggledIds - question.id
+                            } else {
+                                adSession.onExplanationClicked(context, idx + 1) {
+                                    toggledIds = if (showExplanations) toggledIds - question.id else toggledIds + question.id
+                                }
+                            }
+                        },
+                        contentPadding = PaddingValues(0.dp),
+                    ) {
+                        Text(if (reveal) "Hide Explanation" else "Show Answer & Explanation")
                     }
                     if (reveal) {
                         val answerLetter = ('A' + question.answerIndex)
