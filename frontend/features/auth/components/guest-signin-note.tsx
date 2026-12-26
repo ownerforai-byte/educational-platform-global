@@ -134,7 +134,7 @@ export function GuestSignInNote({ variant = "page" }: GuestSignInNoteProps) {
               isPage ? "" : "text-center"
             }`}
           >
-            Syllabus-ordered notes, interactive labs, past papers, and Veer — ready
+            Syllabus-ordered notes, interactive labs, past papers, and Verner — ready
             when you are. Create an account or sign in to open your study space.
           </p>
         </div>

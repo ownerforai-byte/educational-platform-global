@@ -221,6 +221,7 @@ private fun AssistantCard(
                             }
                             SvgFigure(segment.svg)
                         }
+                        is AiReplySegment.PendingFigure -> DiagramPendingNote(segment.label)
                     }
                 }
                 if (message.isStreaming) {

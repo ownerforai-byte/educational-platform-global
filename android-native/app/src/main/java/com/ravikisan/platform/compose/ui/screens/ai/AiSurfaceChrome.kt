@@ -547,6 +547,8 @@ fun AiBriefingCard(
                             }
                             SvgFigure(segment.svg)
                         }
+                        is AiReplySegment.PendingFigure -> com.ravikisan.platform.compose.ui.components.chat
+                            .DiagramPendingNote(segment.label)
                     }
                 }
             }

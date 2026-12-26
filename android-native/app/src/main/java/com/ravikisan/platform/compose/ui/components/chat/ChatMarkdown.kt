@@ -58,6 +58,7 @@ import com.ravikisan.platform.compose.ui.components.reader.MathRun
 import com.ravikisan.platform.compose.ui.components.reader.groupMathBlocks
 import com.ravikisan.platform.compose.ui.components.reader.rememberMathDrawables
 import com.ravikisan.platform.compose.ui.components.reader.splitMathRuns
+import com.ravikisan.platform.compose.ui.screens.ai.sanitizeSvgForDisplay
 
 /**
  * Markdown + KaTeX/LaTeX renderer for Veer replies — the native twin of the
@@ -74,7 +75,7 @@ internal sealed class MdBlock {
     data class Bullets(val items: List<String>, val indents: List<Int> = emptyList()) : MdBlock()
     data class Numbers(val items: List<String>, val indents: List<Int> = emptyList()) : MdBlock()
     data class Quote(val text: String) : MdBlock()
-    data class Code(val code: String) : MdBlock()
+    data class Code(val code: String, val lang: String = "") : MdBlock()
     data class Image(val caption: String, val url: String) : MdBlock()
     data class Table(val headers: List<String>, val rows: List<List<String>>) : MdBlock()
 
@@ -185,17 +186,43 @@ internal fun parseBlocks(content: String): List<MdBlock> {
         val line = lines[i]
         val trimmed = line.trim()
 
-        // 1. Fenced code blocks (` ``` `) stay verbatim.
+        // 1. Fenced code blocks (` ``` `) stay verbatim, tagged with their
+        // language so svg/xml/html/mermaid fences render as diagrams instead
+        // of raw code.
         if (trimmed.startsWith("```")) {
             flushAll()
+            val lang = trimmed.removePrefix("```").trim().substringBefore(' ').substringBefore('\t').lowercase()
             val code = mutableListOf<String>()
             i += 1
-            while (i < lines.size && !lines[i].trim().startsWith("```")) {
+            var closed = false
+            while (i < lines.size) {
+                if (lines[i].trim().startsWith("```")) {
+                    closed = true
+                    break
+                }
                 code.add(lines[i])
                 i += 1
             }
-            if (code.isNotEmpty()) blocks.add(MdBlock.Code(code.joinToString("\n")))
-            i += 1
+            if (code.isNotEmpty()) blocks.add(MdBlock.Code(code.joinToString("\n"), lang))
+            i = if (closed) i + 1 else lines.size
+            continue
+        }
+
+        // 1a. Raw unfenced `<svg …>…</svg>` blocks: draw the figure, never text.
+        if (trimmed.startsWith("<svg", ignoreCase = true)) {
+            flushAll()
+            val svgLines = mutableListOf<String>()
+            var j = i
+            while (j < lines.size) {
+                svgLines.add(lines[j])
+                if (lines[j].contains("</svg>", ignoreCase = true)) {
+                    j += 1
+                    break
+                }
+                j += 1
+            }
+            blocks.add(MdBlock.Code(svgLines.joinToString("\n"), "svg"))
+            i = j
             continue
         }
 
@@ -745,7 +772,7 @@ fun ChatMarkdown(
                 is MdBlock.Bullets -> ChatList(block.items, ordered = false, highlightKeyTerms = highlightKeyTerms)
                 is MdBlock.Numbers -> ChatList(block.items, ordered = true, highlightKeyTerms = highlightKeyTerms)
                 is MdBlock.Quote -> ChatQuote(block.text, highlightKeyTerms = highlightKeyTerms)
-                is MdBlock.Code -> ChatCodeBlock(block.code)
+                is MdBlock.Code -> ChatCodeOrDiagram(block)
                 is MdBlock.Image -> ChatImage(block)
                 is MdBlock.Table -> ChatTable(block.headers, block.rows)
                 is MdBlock.Flows -> com.ravikisan.platform.compose.ui.components.common
@@ -936,6 +963,45 @@ fun inlineCodeColor(): Color = MaterialTheme.colorScheme.surfaceVariant.copy(alp
 
 @Composable
 fun linkColor(): Color = MaterialTheme.colorScheme.primary
+
+/**
+ * Fenced block renderer with diagram awareness:
+ * - `svg` / `xml` / `html` fences (or any fence whose body is `<svg …>`) draw
+ *   as a sanitised vector figure — never raw markup;
+ * - `mermaid` fences draw as a native flowchart (or readable arrow lines);
+ * - everything else stays a monospace code block.
+ */
+@Composable
+private fun ChatCodeOrDiagram(block: MdBlock.Code) {
+    val lang = block.lang.lowercase()
+    val trimmed = block.code.trim()
+    val isSvgLang = lang in setOf("svg", "xml", "html", "xhtml")
+    val startsWithSvg = trimmed.startsWith("<svg", ignoreCase = true)
+    if (isSvgLang || startsWithSvg) {
+        val safe = remember(block.code) { sanitizeSvgForDisplay(trimmed) }
+        if (safe != null) {
+            com.ravikisan.platform.compose.ui.screens.ai.SvgFigure(safe)
+        } else if (isSvgLang || trimmed.contains("<svg", ignoreCase = true)) {
+            // Mid-stream or stripped-to-empty drawing: placeholder, not raw code.
+            DiagramPendingNote(if (lang == "svg") "Drawing diagram…" else "Rendering diagram…")
+        } else {
+            ChatCodeBlock(block.code)
+        }
+        return
+    }
+    if (lang == "mermaid" || looksLikeMermaid(trimmed)) {
+        MermaidDiagram(trimmed)
+        return
+    }
+    ChatCodeBlock(block.code)
+}
+
+private fun looksLikeMermaid(text: String): Boolean {
+    val first = text.lineSequence().firstOrNull()?.trim()?.lowercase() ?: return false
+    return first.startsWith("graph ") || first.startsWith("flowchart ") ||
+        first.startsWith("sequencediagram") || first.startsWith("classdiagram") ||
+        first.startsWith("statediagram") || first.startsWith("mindmap")
+}
 
 /** Fenced code — muted rounded-xl monospace block. */
 @Composable

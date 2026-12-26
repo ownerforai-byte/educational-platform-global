@@ -12,6 +12,7 @@ data class CommunityModelSetDto(
     val question: String = "",
     val answer: String = "",
     val explanation: String = "",
+    val extraSolution: String = "",
     val provider: String = "",
     val model: String = "",
     val createdAt: String = "",

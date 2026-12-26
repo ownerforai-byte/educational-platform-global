@@ -13,11 +13,12 @@ import {
 } from "vitest";
 
 /**
- * Veer Chat tier access control (middleware/aiSparkGate.ts requireVeerChatTier).
+ * Verner Chat access control — POST /api/ai.
  *
- * Owner policy 2026-10-13: Veer Chat (private study) is restricted to Plus tier
- * and above. Members get 403 Forbidden with an informative error. Plus/Pro/Owner
- * get 200 OK with AI spark quota information returned in response or headers.
+ * Owner policy 2026-12-26: Verner chat is ad-funded on the client (a rewarded
+ * ad plays on every send), so signed-in Member/Plus/Pro/Owner accounts all
+ * reach the chat pipeline. The old Plus-tier 403 gate and the daily AI-spark
+ * 402 block on chat are gone; guests still get 401/403.
  */
 
 /**
@@ -263,7 +264,7 @@ describe("Veer Chat tier access — POST /api/ai", () => {
     expect(body).toHaveProperty("error");
   });
 
-  it("blocks Member tier with 403 and informative message", async () => {
+  it("allows Member tier (ad-funded — no Plus gate, never 403)", async () => {
     mocked.auth.getUser.mockResolvedValue({
       data: {
         user: { id: "member-user", email: "member@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
@@ -275,12 +276,13 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       null,
       { plan: "member", premium_status: false },
     );
+    mockGuestQuotaReads(0, 0);
 
     const res = await chatRequest();
-    expect(res.status).toBe(403);
-    const body = (await res.json()) as { error: string; message?: string };
-    expect(body.error).toBe("Veer chat opens at Plus");
-    expect(body.message).toMatch(/Plus.*plan/i);
+    // Owner policy 2026-12-26: every send is funded by a client-side rewarded
+    // ad, so Member reaches the chat pipeline (no 403 tier gate).
+    expect(res.status).not.toBe(403);
+    expect([200, 500]).toContain(res.status);
     // The Firebase-then-Supabase token path can take ~6s under suite load.
   }, 30_000);
 
@@ -408,7 +410,7 @@ describe("Veer Chat tier access — POST /api/ai", () => {
     expect([200, 402, 500]).toContain(res.status);
   });
 
-  it("rejected Member stays rejected across multiple requests", async () => {
+  it("Member stays allowed across multiple requests (ad-funded chat)", async () => {
     mocked.auth.getUser.mockResolvedValue({
       data: {
         user: { id: "member-user-2", email: "member2@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
@@ -420,14 +422,16 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       null,
       { plan: "member", premium_status: false },
     );
+    mockGuestQuotaReads(0, 0);
 
     for (let i = 0; i < 3; i++) {
       const res = await chatRequest();
-      expect(res.status).toBe(403);
+      expect(res.status).not.toBe(403);
+      expect([200, 500]).toContain(res.status);
     }
   });
 
-  it("Plus tier gets informative error when daily AI sparks exhausted", async () => {
+  it("Plus tier with exhausted daily sparks still reaches the chat pipeline (ads fund chat)", async () => {
     mocked.auth.getUser.mockResolvedValue({
       data: {
         user: { id: "plus-user-3", email: "plus3@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
@@ -439,15 +443,13 @@ describe("Veer Chat tier access — POST /api/ai", () => {
       null,
       { plan: "plus", premium_status: false },
     );
-    // Set used equal to limit (25/25) — next chat should be blocked
+    // Daily pool fully used — ad-funded chat must not answer 402 any more.
     mockGuestQuotaReads(25, 25);
 
     const res = await chatRequest();
-    expect(res.status).toBe(402);
-    const body = (await res.json()) as { error: string; remaining?: number; limit?: number };
-    expect(body.error).toMatch(/spark/i);
-    expect(body.limit).toBe(25);
-    expect(body.remaining).toBe(0);
+    expect(res.status).not.toBe(402);
+    expect(res.status).not.toBe(403);
+    expect([200, 500]).toContain(res.status);
   });
 });
 
@@ -605,7 +607,7 @@ describe("Veer Chat tier — middleware security contract", () => {
     expect([200, 402, 500]).toContain(res.status);
   });
 
-  it("rejected Member gets a 403, not a 400 or 500", async () => {
+  it("Member is never rejected with a 403 tier gate", async () => {
     mocked.auth.getUser.mockResolvedValue({
       data: {
         user: { id: "member-contract", email: "member@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
@@ -617,12 +619,14 @@ describe("Veer Chat tier — middleware security contract", () => {
       null,
       { plan: "member", premium_status: false },
     );
+    mockGuestQuotaReads(0, 0);
 
     const res = await chatRequest();
-    expect(res.status).toEqual(403);
+    expect(res.status).not.toBe(403);
+    expect([200, 500]).toContain(res.status);
   });
 
-  it("Plus tier with zero sparks left is 402, not 403", async () => {
+  it("Plus tier with a used daily spark pool is not blocked with 402 (ads fund chat)", async () => {
     mocked.auth.getUser.mockResolvedValue({
       data: {
         user: { id: "plus-nospark", email: "plus@example.com", email_confirmed_at: "2026-01-01T00:00:00Z" },
@@ -634,11 +638,13 @@ describe("Veer Chat tier — middleware security contract", () => {
       null,
       { plan: "plus", premium_status: false },
     );
-    // All 40 sparks used
+    // Daily pool fully used
     mockGuestQuotaReads(25, 25);
 
     const res = await chatRequest();
-    expect(res.status).toBe(402); // 402 Payment Required, not 403 Forbidden
+    expect(res.status).not.toBe(402);
+    expect(res.status).not.toBe(403);
+    expect([200, 500]).toContain(res.status);
   });
 });
 

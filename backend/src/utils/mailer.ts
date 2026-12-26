@@ -363,8 +363,8 @@ function approvalHtml(displayName: string | null): string {
           <p style="margin:0 0 14px;line-height:1.6;">
             Your account is approved. You can now sign in
             and use everything the platform offers: syllabus notes, 3D labs,
-            derivations, PYQs, quizzes and your Veer tutor — with your own
-            saved chat histories, AI sparks for Veer, and content sparks for notes.
+            derivations, PYQs, quizzes and your Verner tutor — with your own
+            saved chat histories, AI sparks for Verner, and content sparks for notes.
           </p>
           <table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;">
             <tr>

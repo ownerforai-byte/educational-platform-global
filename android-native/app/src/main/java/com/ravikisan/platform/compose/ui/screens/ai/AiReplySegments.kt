@@ -3,7 +3,7 @@ package com.ravikisan.platform.compose.ui.screens.ai
 /**
  * Reply shaping for the AI surfaces — a mechanical Kotlin port of the
  * website's PURE CLIENT string work (`frontend/lib/content/steps-blocks.ts`),
- * so a Veer answer reads the same on both platforms: ```steps fences become
+ * so a Verner answer reads the same on both platforms: ```steps fences become
  * numbered step cards, ```svg fences become figures, everything else is prose.
  * No prompt logic lives here — the server wrote the fences.
  */
@@ -14,6 +14,9 @@ sealed class AiReplySegment {
     data class Prose(val text: String) : AiReplySegment()
     data class Steps(val steps: List<AiStepCard>) : AiReplySegment()
     data class Figure(val caption: String, val svg: String) : AiReplySegment()
+
+    /** Mid-stream drawing fence: show a placeholder, never the raw SVG code. */
+    data class PendingFigure(val label: String = "Drawing diagram…") : AiReplySegment()
 }
 
 private val CARD_HEADING = Regex("^###\\s+(.+?)\\s*$")
@@ -21,6 +24,55 @@ private val STEPS_OPEN = Regex("^```steps\\b")
 private val SVG_OPEN = Regex("^```svg\\b(.*)$")
 private val FENCE_OPEN = Regex("^```\\S")
 private val FENCE_CLOSE = Regex("^```\\s*$")
+
+private val SVG_BLOCKED_BLOCK = Regex(
+    "<\\s*(script|foreignObject|iframe|object|embed|style|image|use)\\b[\\s\\S]*?<\\s*/\\s*\\1\\s*>",
+    RegexOption.IGNORE_CASE,
+)
+private val SVG_BLOCKED_SINGLE = Regex(
+    "<\\s*(script|foreignObject|iframe|object|embed|style|image|use)\\b[^>]*/?>",
+    RegexOption.IGNORE_CASE,
+)
+private val SVG_EVENT_ATTR = Regex(
+    "\\son[a-zA-Z]+\\s*=\\s*(\"[^\"]*\"|'[^']*')",
+    RegexOption.IGNORE_CASE,
+)
+private val SVG_NAMESPACE_DECL = Regex(
+    "xmlns(:[a-zA-Z]+)?\\s*=\\s*[\"']http://www\\.w3\\.org/[^\"']*[\"']",
+    RegexOption.IGNORE_CASE,
+)
+private val SVG_EXTERNAL_HREF = Regex(
+    "(?:xlink:)?href\\s*=\\s*[\"']\\s*(?:https?:)?//[^\"']*[\"']",
+    RegexOption.IGNORE_CASE,
+)
+
+/**
+ * Sanitise one model-authored `<svg>` block for the JS-disabled WebView.
+ *
+ * AI diagrams routinely carry the standard `xmlns="http://www.w3.org/2000/svg"`
+ * declaration, `<defs>`, gradients, markers and `url(#id)` paint references —
+ * all harmless with JavaScript off and the exact things the old guard rejected,
+ * which is why figures used to fall through and show raw code. This strips the
+ * genuinely active/external constructs (scripts, foreignObject, styles, event
+ * handlers, remote hrefs, data URIs) and returns null when nothing safe remains.
+ */
+fun sanitizeSvgForDisplay(raw: String): String? {
+    var svg = raw.trim()
+    val start = svg.indexOf("<svg", ignoreCase = true)
+    val close = svg.lastIndexOf("</svg>", ignoreCase = true)
+    if (start < 0 || close < start) return null
+    svg = svg.substring(start, close + "</svg>".length)
+    svg = SVG_BLOCKED_BLOCK.replace(svg, "")
+    svg = SVG_BLOCKED_SINGLE.replace(svg, "")
+    svg = SVG_EVENT_ATTR.replace(svg, "")
+    svg = SVG_EXTERNAL_HREF.replace(svg, "")
+    val withoutNamespaces = SVG_NAMESPACE_DECL.replace(svg, "")
+    val lower = withoutNamespaces.lowercase()
+    if (lower.contains("javascript:") || lower.contains("http://") || lower.contains("https://") || lower.contains("data:")) {
+        return null
+    }
+    return svg.trim().takeIf { it.startsWith("<svg", ignoreCase = true) && it.contains("</svg>", ignoreCase = true) }
+}
 
 /** Parse the inside of one steps fence into cards (empty = not usable). */
 fun parseAiStepBlock(raw: String): List<AiStepCard> {
@@ -53,7 +105,7 @@ fun parseAiStepBlock(raw: String): List<AiStepCard> {
 
 /**
  * Split a whole reply into prose / step-card / svg-figure segments, in order.
- * Unclosed fences (mid-stream) stay verbatim prose — nothing silently dropped.
+ * Unclosed fences (mid-stream) become a placeholder figure instead of raw code.
  */
 fun splitAiReplySegments(content: String): List<AiReplySegment> {
     if (!content.contains("```steps") && !content.contains("```svg")) {
@@ -92,18 +144,25 @@ fun splitAiReplySegments(content: String): List<AiReplySegment> {
             }
         }
         if (close == -1) {
-            prose.addAll(lines.subList(i, lines.size))
+            if (svgOpen != null) {
+                // Mid-stream drawing: never dump the half-written SVG source.
+                flushProse()
+                segments.add(AiReplySegment.PendingFigure())
+            } else {
+                prose.addAll(lines.subList(i, lines.size))
+            }
             break
         }
         val inner = lines.subList(i + 1, close).joinToString("\n")
         if (svgOpen != null) {
-            val svg = inner.trim()
-            if (svg.startsWith("<svg") && isGuardedSvg(svg)) {
+            val safeSvg = sanitizeSvgForDisplay(inner)
+            if (safeSvg != null) {
                 flushProse()
-                segments.add(AiReplySegment.Figure(svgOpen.groupValues[1].trim(), svg))
+                segments.add(AiReplySegment.Figure(svgOpen.groupValues[1].trim(), safeSvg))
             } else {
-                // Unusable drawing: keep the text, never draw half-stripped.
-                prose.addAll(lines.subList(i, close + 1))
+                // Unusable drawing: show the caption + placeholder, never raw code.
+                flushProse()
+                segments.add(AiReplySegment.PendingFigure(svgOpen.groupValues[1].trim().ifBlank { "Diagram unavailable" }))
             }
         } else {
             val steps = parseAiStepBlock(inner)
@@ -121,14 +180,8 @@ fun splitAiReplySegments(content: String): List<AiReplySegment> {
 }
 
 /**
- * The website's figure guard (`frontend/lib/content/visuals.ts`): no script /
- * style / defs / gradients / markers / use / external fetches / url(#…) /
- * inline on* handlers. An unusable drawing is skipped, never half-rendered.
+ * The website's figure guard (`frontend/lib/content/visuals.ts`) now backed by
+ * [sanitizeSvgForDisplay]: active/external constructs are stripped or rejected
+ * so an unusable drawing is skipped, never half-rendered.
  */
-fun isGuardedSvg(svg: String): Boolean {
-    val lower = svg.lowercase()
-    val banned = listOf("<script", "<style", "<defs", "<foreignobject", "<use", "<image", "<a ", "gradient", "marker", "url(#", "http://", "https://", "xlink:href")
-    if (banned.any { lower.contains(it) }) return false
-    if (Regex("\\son\\w+\\s*=").containsMatchIn(lower)) return false
-    return true
-}
+fun isGuardedSvg(svg: String): Boolean = sanitizeSvgForDisplay(svg) != null

@@ -58,7 +58,7 @@ export function requireAiSpark(): (
       const slot = await consumeUserSlot(user.id, limit);
       if (slot.status === "unavailable") {
         res.status(503).json({
-          error: "Veer is temporarily unavailable. Please try again in a moment.",
+          error: "Verner is temporarily unavailable. Please try again in a moment.",
         });
         return;
       }
@@ -116,9 +116,9 @@ const VEER_CHAT_TIERS = STUDIO_TIERS;
 
 const veerChatDenied = (res: Response) => {
   res.status(403).json({
-    error: "Veer chat opens at Plus",
+    error: "Verner chat opens at Plus",
     message:
-      "Members can use Community and bot answers on posts. Private Veer Study, Nepali, and Grammar chats open on the Plus plan — or refer a friend to get 100 sparks for Verner AI and content.",
+      "Members can use Community and bot answers on posts. Private Verner Study, Nepali, and Grammar chats open on the Plus plan — or refer a friend to get 100 sparks for Verner AI and content.",
   });
 };
 
@@ -155,7 +155,7 @@ export function requirePlusAiStudio(): (
     const user = await getUserFromRequest(req);
     if (!user) {
       res.status(403).json({
-        error: "Veer studio opens at Plus",
+        error: "Verner studio opens at Plus",
         message:
           "Math, diagrams, deep-dive, and quiz open on the Plus plan — or refer a friend to get 100 sparks for Verner AI and content.",
       });
@@ -163,7 +163,7 @@ export function requirePlusAiStudio(): (
     }
     if (!STUDIO_TIERS.has(aiSparkTierFor(user)) && !(await hasWalletSparksForAccess(user.id))) {
       res.status(403).json({
-        error: "Veer studio opens at Plus",
+        error: "Verner studio opens at Plus",
         message:
           "Math, diagrams, deep-dive, and quiz open on the Plus plan — or refer a friend to get 100 sparks for Verner AI and content.",
       });

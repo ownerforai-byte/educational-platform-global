@@ -3,20 +3,17 @@ import { serverError, ERROR_ID_HEADER } from "../../middleware/error-handler";
 import { createAIService, type AIChatMessage } from "../../ai/service";
 import { studyModeFor } from "../../ai/study-mode";
 import { requireAuth, type AuthedRequest } from "../../middleware/auth";
-import { consumeUserSlot, rollbackUserSlot, readUserSlot } from "../../utils/guestQuota";
-import { refundCredits, spendCredits } from "../../services/credit.service.js";
+import { readUserSlot } from "../../utils/guestQuota";
 import {
-  AI_SPARK_LIMITS,
   aiSparkIsMetered,
   aiSparkLimitFor,
   aiSparkTierFor,
   type AiSparkTier,
 } from "../../utils/aiSpark";
-import { requireVeerChatTier } from "../../middleware/aiSparkGate";
-// (Owner policy 2026-10-13, tightened 2026-10-26: this route is signed-in
-// only and metered by AI sparks — member 3 / plus 25 / pro 50 per UTC day,
-// owner unlimited. Guests have no Verner access at all: the /api/ai/guest
-// route is closed and answers 403, so only approved members can chat.)
+// (Owner policy 2026-12-26: Verner chat is ad-funded on the client — a
+// rewarded ad plays on every send — so the route is signed-in only and no
+// longer gates Member behind Plus or debits daily AI sparks. Guests still
+// have no Verner access: /api/ai/guest answers 403.)
 import { logServerError, newErrorId } from "../../middleware/error-handler";
 import {
   answerTierRules,
@@ -142,7 +139,7 @@ router.get("/status", (req: Request, res: Response) => {
   }
 });
 
-router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: Response) => {
+router.post("/", requireAuth, async (req: Request, res: Response) => {
   // Verner chat costs no CONTENT sparks (owner policy 2026-10-12). It is,
   // however, metered by AI sparks per tier since 2026-10-13 — see the gate
   // below. streamState survives to know whether the student saw anything.
@@ -206,88 +203,14 @@ router.post("/", requireAuth, requireVeerChatTier(), async (req: Request, res: R
       }
     }
 
-    // ── AI-spark gate (owner policy 2026-10-13) ──
-    // "restrict the ai spark to 1 for public 7 for member and unlimited for
-    // owner … create for plus and pro member also like 25 and 50".
-    // Owners are never counted. Everyone else draws one spark per message
-    // from the day-keyed CAS pool — a refresh, reload or redeploy cannot
-    // refill it; only UTC midnight does.
+    // ── Ad-funded Verner chat (owner 2026-12-26) ──
+    // Every send now plays a rewarded ad on the client before the reply, so
+    // the retired Plus-tier gate and the daily AI-spark debit/402 block are
+    // gone: every signed-in account (Member, Plus, Pro, Owner) can chat.
+    // AI sparks still meter the other AI Studio tools; chat never blocks here.
     const user = (req as AuthedRequest).user;
     const tier = aiSparkTierFor(user);
-    let sparkRemaining: number | null = null;
-    if (aiSparkIsMetered(tier)) {
-      const limit = AI_SPARK_LIMITS[tier];
-      let usedWalletSpark = false;
-      if (limit > 0) {
-        const slot = await consumeUserSlot(user.id, limit);
-        if (slot.status === "unavailable") {
-          res.status(503).json({
-            error: "Verner is temporarily unavailable. Please try again in a moment.",
-          });
-          return;
-        }
-        if (slot.status === "limited") {
-          const left = await spendCredits(user.id, 1, "Verner AI chat spark");
-          if (left === null) {
-            await captureEvent({
-              event: "ai_spark_limit_reached",
-              properties: { tier, daily_limit: limit },
-            });
-            res.status(402).json({
-              error: "Daily AI sparks used",
-              remaining: 0,
-              limit,
-              message: `You've used all ${limit} AI sparks for today — they reset at 12:00 AM UTC, or refer a friend to get 100 sparks for Verner AI and content.`,
-            });
-            return;
-          }
-          usedWalletSpark = true;
-          sparkRemaining = left;
-        } else {
-          sparkRemaining = slot.remaining;
-        }
-      } else {
-        const left = await spendCredits(user.id, 1, "Verner AI chat spark");
-        if (left === null) {
-          await captureEvent({
-            event: "ai_spark_limit_reached",
-            properties: { tier, daily_limit: limit },
-          });
-          res.status(402).json({
-            error: "No AI sparks available",
-            remaining: 0,
-            limit,
-            message: "Refer a friend to get 100 sparks for Verner AI and content, or upgrade to Plus.",
-          });
-          return;
-        }
-        usedWalletSpark = true;
-        sparkRemaining = left;
-      }
-      // The student was never answered → give the spark back (best-effort).
-      // A streamed request only "delivered" if any character actually
-      // reached the browser; a plain request delivered on a <400 status.
-      // CodeRabbit: `finish` never fires when the client aborts the fetch
-      // (Stop button), which used to burn a spark with no answer at all.
-      // `close` covers that path; the guard settles the refund exactly once.
-      let sparkSettled = false;
-      const settleSpark = () => {
-        if (sparkSettled) return;
-        sparkSettled = true;
-        const delivered = stream
-          ? streamState.streamedAny
-          : res.writableEnded && res.statusCode < 400;
-        if (!delivered) {
-          if (usedWalletSpark) {
-            refundCredits(user.id, 1, "Refund: Verner AI chat did not complete").catch(() => {});
-          } else {
-            rollbackUserSlot(user.id).catch(() => {});
-          }
-        }
-      };
-      res.on("finish", settleSpark);
-      res.on("close", settleSpark);
-    }
+    const sparkRemaining: number | null = null;
     setAiConversation(user.id, messages);
 
     // Not awaited: the request stays open long enough for the send.

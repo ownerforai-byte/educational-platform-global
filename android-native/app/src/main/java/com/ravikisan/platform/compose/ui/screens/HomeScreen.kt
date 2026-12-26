@@ -2094,19 +2094,42 @@ fun GetSparksBanner(onClick: () -> Unit) {
 @Composable
 private fun QuizBanner(access: StudyAccessLevel, open: (String) -> Unit) {
     val context = LocalContext.current
-    val gateAccess = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(access)
 
     LaunchedEffect(Unit) {
         com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
     }
 
-    // Deep-teal "Start a quiz" banner with tiered ad gate and balanced icon/text alignment
+    // Deep-teal "Start a quiz" banner — shows a rewarded ad on every tap before opening the quiz hub.
     androidx.compose.material3.Surface(
         onClick = {
-            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+            val proceedFlag = java.util.concurrent.atomic.AtomicBoolean(false)
+            val proceedOnce = {
+                if (proceedFlag.compareAndSet(false, true)) {
+                    open("/quiz")
+                }
+            }
+            com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.showRewardedOrInterstitial(
                 context = context,
-                access = gateAccess,
-            ) { open("/quiz") }
+                onRewarded = { _, _ -> proceedOnce() },
+                onUnavailable = {
+                    com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
+                    android.widget.Toast.makeText(
+                        context,
+                        "Ad not ready yet — opening quiz.",
+                        android.widget.Toast.LENGTH_SHORT,
+                    ).show()
+                    proceedOnce()
+                },
+                onDismissed = {
+                    if (!proceedFlag.get()) {
+                        android.widget.Toast.makeText(
+                            context,
+                            "Watch the ad to start the quiz.",
+                            android.widget.Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                },
+            )
         },
         shape = RoundedCornerShape(16.dp),
         color = Color.Transparent,

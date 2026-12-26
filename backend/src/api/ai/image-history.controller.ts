@@ -1,6 +1,6 @@
 import { Router, Request, Response } from "express";
 import { z } from "zod";
-import { requireAuth, requireOwnerEmail } from "../../middleware/auth";
+import { requireAccessTier, requireAuth } from "../../middleware/auth";
 import { supabaseAdmin } from "../../db/supabase";
 import { asyncHandler } from "../../middleware/asyncHandler";
 
@@ -9,7 +9,7 @@ import { asyncHandler } from "../../middleware/asyncHandler";
  * account.
  *
  * AUTHORISED ACCOUNTS ONLY (owner request 2026-10-05: "make the image hub under
- * authorised accounts only"): `requireAuth` + `requireOwnerEmail` on every route.
+ * Pro & Owner only, 2026-12-26): `requireAuth` + `requireAccessTier("pro")` on every route.
  * Storage: the `image_history` table (migration 007_image_history.sql). Server
  * draws (/api/ai/image and /api/ai/figure) save THEMSELVES through
  * saveImageHistoryRow — saving is hardcoded on the server, no client opt-in,
@@ -95,7 +95,7 @@ export async function saveImageHistoryRow(
 }
 
 /** GET /api/ai/image-history?limit=60 — the user's saved draws, newest first. */
-router.get("/", requireAuth, requireOwnerEmail, asyncHandler(async (req: Request, res: Response) => {
+router.get("/", requireAuth, requireAccessTier("pro"), asyncHandler(async (req: Request, res: Response) => {
   const user = (req as Request & { user: { id: string } }).user;
   const limitRaw = Number(req.query.limit);
   const limit = Number.isFinite(limitRaw)
@@ -136,7 +136,7 @@ router.get("/", requireAuth, requireOwnerEmail, asyncHandler(async (req: Request
 }));
 
 /** POST /api/ai/image-history — save one client-submitted image result. */
-router.post("/", requireAuth, requireOwnerEmail, asyncHandler(async (req: Request, res: Response) => {
+router.post("/", requireAuth, requireAccessTier("pro"), asyncHandler(async (req: Request, res: Response) => {
   const parsed = imageHistorySaveSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid image history payload" });
@@ -149,7 +149,7 @@ router.post("/", requireAuth, requireOwnerEmail, asyncHandler(async (req: Reques
 }));
 
 /** DELETE /api/ai/image-history?id=<uuid> — clear one item, or the whole history. */
-router.delete("/", requireAuth, requireOwnerEmail, asyncHandler(async (req: Request, res: Response) => {
+router.delete("/", requireAuth, requireAccessTier("pro"), asyncHandler(async (req: Request, res: Response) => {
   const user = (req as Request & { user: { id: string } }).user;
   const id = typeof req.query.id === "string" ? req.query.id.trim() : null;
 

@@ -21,8 +21,8 @@ import java.util.concurrent.atomic.AtomicLong
 /**
  * Thread-safe, lifecycle-safe AdMob Rewarded + Rewarded Interstitial manager.
  *
- * Uses Google's official test ad unit IDs in debug builds and production IDs in
- * release builds (configured in `android-native/app/build.gradle.kts`).
+ * Uses the real production AdMob ad unit IDs in BOTH debug and release builds
+ * (configured in `android-native/app/build.gradle.kts`).
  *
  * Priority: shows a loaded Rewarded ad first; if not ready, falls back to a
  * loaded Rewarded Interstitial ad. Automatically re-preloads after dismiss or

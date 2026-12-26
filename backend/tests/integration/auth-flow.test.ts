@@ -1229,7 +1229,7 @@ describe("auth flow", () => {
     });
     expect(res.status).toBe(403);
     const body = await res.json();
-    expect(body.error).toBe("Veer studio opens at Plus");
+    expect(body.error).toBe("Verner studio opens at Plus");
   });
 
   test("biology progress POST requires auth and stores the session user id", async () => {

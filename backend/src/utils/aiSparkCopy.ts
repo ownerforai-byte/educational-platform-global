@@ -6,6 +6,6 @@ export function signInForMoreAiSparkMessage(extra?: string): string {
   const prefix = extra ? `${extra} ` : "";
   return (
     `${prefix}Sign in to keep going — members get ${member} AI sparks per UTC day. ` +
-    "AI sparks meter Veer chat; content sparks unlock notes separately."
+    "AI sparks meter Verner AI tools; content sparks unlock notes separately."
   );
 }

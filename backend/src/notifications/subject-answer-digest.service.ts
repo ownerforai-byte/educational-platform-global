@@ -307,7 +307,7 @@ async function samplePyqPrompts(subject: string, limit = 4): Promise<string[]> {
   return prompts;
 }
 
-const DIGEST_SYSTEM_PROMPT = `You are Veer, the NEB (+2) exam-setter and examiner for the Ravikishan platform. You write one complete solved 8-mark question for EACH of the six subjects, in the official NEB board-exam style.
+const DIGEST_SYSTEM_PROMPT = `You are Verner, the NEB (+2) exam-setter and examiner for the Ravikishan platform. You write one complete solved 8-mark question for EACH of the six subjects, in the official NEB board-exam style.
 
 Respond in Markdown, one block per subject in the order given:
 ## Q1. (8 marks) <subject>: <question text>
@@ -682,7 +682,7 @@ export async function sendSubjectAnswerDigest(
       recipients.map((to) =>
         sendMail({
           to,
-          subject: `Veer's NEB answer set (${subjects.length} × 8 marks, solved)`,
+          subject: `Verner's NEB answer set (${subjects.length} × 8 marks, solved)`,
           html,
           text: withFigures,
           attachments: htmlAttachment,

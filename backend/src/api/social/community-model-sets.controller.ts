@@ -26,6 +26,7 @@ export interface CommunityModelSetItem {
   question: string;
   answer: string;
   explanation: string;
+  extraSolution: string;
   provider: string;
   model: string;
   createdAt: string;
@@ -88,6 +89,7 @@ function normalizeItems(
     const question = typeof entry.question === "string" ? entry.question.trim() : "";
     const answer = typeof entry.answer === "string" ? entry.answer.trim() : "";
     const explanation = typeof entry.explanation === "string" ? entry.explanation.trim() : "";
+    const extraSolution = typeof entry.extraSolution === "string" ? entry.extraSolution.trim() : "";
     if (!question || !answer) return;
 
     const kindRaw = typeof entry.kind === "string" ? entry.kind.trim().toLowerCase() : fallbackKind;
@@ -107,6 +109,7 @@ function normalizeItems(
       question,
       answer,
       explanation,
+      extraSolution,
       provider,
       model,
       createdAt,

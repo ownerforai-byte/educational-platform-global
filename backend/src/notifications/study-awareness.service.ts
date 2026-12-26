@@ -99,7 +99,7 @@ async function subjectGrounding(subject: string): Promise<string> {
   return snippets.join(", ").slice(0, 1800);
 }
 
-const AWARENESS_PROMPT = `You are Veer, an NEB (Nepal) study teacher. Write ONE short study-awareness message about the subject given.
+const AWARENESS_PROMPT = `You are Verner, an NEB (Nepal) study teacher. Write ONE short study-awareness message about the subject given.
 Rules: pick ONE exam-relevant concept, explain it plainly in 2-4 sentences with one concrete example, keep the whole body under 90 words.
 Use $...$ LaTeX for any formula (\\ce{...} for chemistry). No markdown headings, no greeting, no code fences.
 Answer as strict JSON: {"title":"<under 60 chars>","body":"<the message>"}`;
@@ -136,7 +136,7 @@ export async function runStudyAwareness(
       if (typeof parsed.body === "string") body = parsed.body.trim();
     }
   } catch (err) {
-    logger.warn("[study-awareness] Veer message failed", {
+    logger.warn("[study-awareness] Verner message failed", {
       error: err instanceof Error ? err.message : String(err),
     });
   }

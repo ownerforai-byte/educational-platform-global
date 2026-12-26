@@ -169,7 +169,11 @@ def parse_set(raw: str) -> dict:
     missing = [k for k in ("question", "answer", "explanation") if not str(data.get(k, "")).strip()]
     if missing:
         raise ValueError(f"reply missing {', '.join(missing)}")
-    return {k: str(data[k]).strip() for k in ("question", "answer", "explanation")}
+    out = {k: str(data[k]).strip() for k in ("question", "answer", "explanation")}
+    extra = str(data.get("extraSolution") or "").strip()
+    if extra:
+        out["extraSolution"] = extra
+    return out
 
 
 def _normalize_question(text: str) -> str:
@@ -299,13 +303,18 @@ def main() -> None:
             else ""
         )
 
+        extra_rules = os.environ.get("EXTRA_CREATOR_RULES", "").strip()
         system = (
             f"You are Verner, {spec['system_intro'].format(subject=subject)} of the Verner learning platform, "
             f"writing one {class_label} NEB syllabus community model set for students. Standard of the best education platforms: "
             "exact, syllabus-accurate, complete. Reply with STRICT JSON only: "
-            '{"question": string, "answer": string, "explanation": string}. '
+            '{"question": string, "answer": string, "explanation": string, "extraSolution": string}. '
             f"The question is {spec['marks']} ({class_label} scope). {spec['answer_rule']} "
-            "The explanation says why it is right, step by step, first, second, third."
+            "The explanation says why it is right, step by step, first, second, third. "
+            "Write solutions normally without exposing extra details or advanced English vocabulary lessons. "
+            "For Math, do each step simply. Keep extraordinary/extra extended solutions out of the normal fields and "
+            "put them only in extraSolution (reserved for Pro & Owner tier; empty string if none)."
+            + (f" {extra_rules}" if extra_rules else "")
         )
         user_prompt = (
             spec["ask"].format(subject=subject)

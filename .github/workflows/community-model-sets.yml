@@ -55,6 +55,15 @@ jobs:
       SUBQ_API_KEY: ${{ secrets.SUBQ_API_KEY }}
       SUBQ_MODEL: ${{ secrets.SUBQ_MODEL }}
       ROUNDS: ${{ inputs.rounds || '25' }}
+      # Content-creator prompt rules (passed into community_model_set.py system prompt)
+      EXTRA_CREATOR_RULES: >-
+        Creator rules: (1) Write the solution normally and plainly — do NOT expose extra details,
+        long background theory, or alternative explanations, and do NOT use or teach advanced/rare English words
+        (no vocabulary explanations or word-learning notes; use simple everyday English only).
+        (2) For Mathematics questions, simply solve step by step (Step 1, Step 2, Step 3...) with clean calculations only.
+        (3) Hide extraordinary/extra extended solutions from normal answers — place any extra or extended
+        ("extraordinary") answer only in the separate `extraSolution` field, because the app hides `extraSolution`
+        from regular users and shows it only to Pro and Owner tier subscribers. Leave `extraSolution` as "" when there is nothing extra.
     steps:
       - uses: actions/checkout@v4
         with:

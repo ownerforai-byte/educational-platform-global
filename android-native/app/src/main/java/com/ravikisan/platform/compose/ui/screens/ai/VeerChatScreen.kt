@@ -158,17 +158,44 @@ fun VeerChatScreen(
     val enhancing by viewModel.enhancing.collectAsState()
     val enhancedDraft by viewModel.enhancedDraft.collectAsState()
     val attachments by viewModel.attachments.collectAsState()
-    val currentUser by viewModel.user.collectAsState()
-    val userAccess = com.ravikisan.platform.compose.ui.screens.mynotes.accessLevelFor(currentUser)
     var input by remember { mutableStateOf("") }
     var pendingDeleteSession by remember { mutableStateOf<String?>(null) }
     val listState = rememberLazyListState()
     val context = LocalContext.current
-    val sendWithAdGate: (String) -> Unit = { prompt ->
-        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+    // Verner AI is ad-funded: EVERY send plays a rewarded ad before the reply.
+    // Reward earned -> send; ad unavailable (offline/no fill) -> preload + send
+    // with a toast so chat never dead-ends; dismissed early without reward ->
+    // no reply and the typed question stays in the composer.
+    fun sendWithAdGate(prompt: String, onSent: (() -> Unit)? = null) {
+        val proceedFlag = java.util.concurrent.atomic.AtomicBoolean(false)
+        val proceedOnce = {
+            if (proceedFlag.compareAndSet(false, true)) {
+                viewModel.send(prompt)
+                onSent?.invoke()
+            }
+        }
+        com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.showRewardedOrInterstitial(
             context = context,
-            access = userAccess,
-        ) { viewModel.send(prompt) }
+            onRewarded = { _, _ -> proceedOnce() },
+            onUnavailable = {
+                com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
+                android.widget.Toast.makeText(
+                    context,
+                    "Ad not ready yet — sending your question.",
+                    android.widget.Toast.LENGTH_SHORT,
+                ).show()
+                proceedOnce()
+            },
+            onDismissed = {
+                if (!proceedFlag.get()) {
+                    android.widget.Toast.makeText(
+                        context,
+                        "Watch the ad to get Verner's reply.",
+                        android.widget.Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            },
+        )
     }
 
     val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -308,8 +335,8 @@ fun VeerChatScreen(
                 }
                 Text(
                     if (!spark.signedIn) "Sign in for private Verner Study chat"
-                    else if (spark.metered) "${spark.remaining}/${spark.limit} sparks left"
-                    else "Unlimited AI sparks",
+                    else if (!spark.metered) "Unlimited AI sparks"
+                    else "Watch an ad for each reply",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -606,10 +633,6 @@ fun VeerChatScreen(
                                 Button(onClick = { onNavigate(Routes.AUTH_LOGIN) }) {
                                     Text("Sign in")
                                 }
-                            } else if (errorStatus == 403) {
-                                OutlinedButton(onClick = { onNavigate(Routes.PLANS) }) {
-                                    Text("View Plans")
-                                }
                             }
                         }
                     }
@@ -623,8 +646,7 @@ fun VeerChatScreen(
                 value = input,
                 onValueChange = { input = it },
                 onSend = {
-                    sendWithAdGate(input)
-                    input = ""
+                    sendWithAdGate(input) { input = "" }
                 },
                 onStop = viewModel::stopStreaming,
                 isStreaming = isStreaming,

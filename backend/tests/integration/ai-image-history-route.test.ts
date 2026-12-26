@@ -7,10 +7,10 @@ import type { Request, Response } from "express";
 import type { Server } from "node:http";
 
 /**
- * /api/ai/image-history — the Image Hub's per-owner saved history.
+ * /api/ai/image-history — the Image Hub's per-user saved history (Pro & Owner).
  *
  * Pinned here:
- *   · the router keeps `requireAuth` AND `requireOwnerEmail` (source pin);
+ *   · the router keeps `requireAuth` AND the Pro access-tier gate (source pin);
  *   · saves, loads and clears are scoped to the requesting user (no IDOR):
  *     a second account never sees or deletes the first account's drawings;
  *   · payload validation: a picture needs a url, a figure needs its svg.
@@ -101,7 +101,7 @@ describe("/api/ai/image-history", () => {
   test("is guarded by requireAuth AND the owner gate on every route (source pin)", () => {
     const src = readApiSource("ai-image-history.ts");
     const routes = src.match(/router\.(get|post|delete)\(/g) ?? [];
-    const guarded = src.match(/router\.(get|post|delete)\("[^"]*", requireAuth, requireOwnerEmail/g) ?? [];
+    const guarded = src.match(/router\.(get|post|delete)\("[^"]*", requireAuth, requireAccessTier\("pro"\)/g) ?? [];
     expect(routes).toHaveLength(3);
     expect(guarded).toHaveLength(3);
   });

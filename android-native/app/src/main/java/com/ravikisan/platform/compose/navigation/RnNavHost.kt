@@ -1064,7 +1064,8 @@ fun RnNavHost() {
     //           planner/SRS/search/syllabus/community/leaderboard …
     //   pro   → analytics, journal, knowledge hubs, Loksewa/world
     //           knowledge, mock exams, PDFs, site index, levels …
-    //   owner → offline downloads, mind studio.
+    //   pro   → …, mind studio (Image Hub — Pro & Owner).
+    //   owner → offline downloads.
     // Member-level sections and guest-visible pages stay ungated.
     val webTier: (String) -> StudyAccessLevel = { route ->
         val path = route.substringBefore('?')
@@ -1098,7 +1099,7 @@ fun RnNavHost() {
             under("users", StudyAccessLevel.MEMBER),
             under(Routes.MY_NOTES, StudyAccessLevel.MEMBER),
             under(Routes.DOWNLOADS, StudyAccessLevel.OWNER),
-            under(Routes.MIND_STUDIO, StudyAccessLevel.OWNER),
+            under(Routes.MIND_STUDIO, StudyAccessLevel.PRO),
             under(Routes.AD_P_TABLE, StudyAccessLevel.PLUS),
             under("lab", StudyAccessLevel.PLUS),
             // Native chapter/topic study pages mirror the web class-hub

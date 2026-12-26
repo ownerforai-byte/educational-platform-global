@@ -266,7 +266,7 @@ export const NOTIFICATION_RULES: Record<NotificationKind, NotificationRule> = {
     condition: (ctx) => Boolean(ctx.metadata?.insightReady),
     buildPayload: () => ({
       title: "💡 Verner AI Study Insights Ready",
-      body: "Veer analyzed your practice questions and identified recommended review topics.",
+      body: "Verner analyzed your practice questions and identified recommended review topics.",
       deepLink: "/home",
       actionLabel: "See Insights",
     }),

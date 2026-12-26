@@ -81,8 +81,9 @@ describe("POST /api/ai/figure", () => {
   test("is guarded by requireAuth AND the owner gate (source pin)", () => {
     const src = readApiSource("ai-figure.ts");
     expect(src).toContain("requireAuth");
-    // Owner emails only (owner request 2026-10-05) — the gate must be wired.
-    expect(src).toContain("requireOwnerEmail");
+    // Pro & Owner only (owner request 2026-12-26: Image Hub hidden below Pro)
+    // — the Pro access-tier gate must be wired.
+    expect(src).toContain('requireAccessTier("pro")');
     // Every drawn figure is hardcoded to save into the user's history.
     expect(src).toContain("saveImageHistoryRow");
   });

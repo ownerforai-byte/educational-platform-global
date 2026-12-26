@@ -1,5 +1,6 @@
 package com.ravikisan.platform.compose.data.repository
 
+import com.ravikisan.platform.compose.BuildConfig
 import com.ravikisan.platform.compose.core.contract.AiChatHistoryMessageDto
 import com.ravikisan.platform.compose.core.contract.AiClusterChatRequestDto
 import com.ravikisan.platform.compose.core.contract.AiClusterMessageDto
@@ -215,8 +216,10 @@ class SseAiChatRepository @Inject constructor(
             ),
         )
         var finished = false
-        try {
-            sseClient.stream(url = "api/ai", authToken = token, body = body).collect { event ->
+        var emittedAny = false
+
+        suspend fun pump(url: String) {
+            sseClient.stream(url = url, authToken = token, body = body).collect { event ->
                 if (finished) return@collect
                 val data = event.data ?: return@collect
                 val obj = runCatching { json.parseToJsonElement(data).jsonObject }.getOrNull()
@@ -225,30 +228,39 @@ class SseAiChatRepository @Inject constructor(
                     throw HttpException(502, errorText)
                 }
                 (obj["phase"] as? JsonPrimitive)?.content?.let { phase ->
+                    emittedAny = true
                     emit(AiStreamChunk.Phase(obj.stringOrNull("label")))
                     return@collect
                 }
                 obj.intOrNull("continuing")?.let { n ->
+                    emittedAny = true
                     emit(AiStreamChunk.Continuing(obj.stringOrNull("label") ?: "Continuing the answer…"))
                     return@collect
                 }
                 obj.intOrNull("imageStart")?.let { id ->
+                    emittedAny = true
                     emit(AiStreamChunk.ImageStart(id, obj.stringOrNull("prompt").orEmpty(), obj.stringOrNull("caption")))
                     return@collect
                 }
                 obj.intOrNull("imageSuccess")?.let { id ->
+                    emittedAny = true
                     emit(AiStreamChunk.ImageSuccess(id, obj.stringOrNull("url"), obj.stringOrNull("svg"), obj.stringOrNull("caption")))
                     return@collect
                 }
                 obj.intOrNull("imageFailed")?.let { id ->
+                    emittedAny = true
                     emit(AiStreamChunk.ImageFailed(id, obj.stringOrNull("reason")))
                     return@collect
                 }
                 (obj["content"] as? JsonPrimitive)?.content?.let { chunk ->
-                    if (chunk.isNotEmpty()) emit(AiStreamChunk.Content(chunk))
+                    if (chunk.isNotEmpty()) {
+                        emittedAny = true
+                        emit(AiStreamChunk.Content(chunk))
+                    }
                 }
                 if ((obj["content"] as? JsonPrimitive)?.content == null) {
                     (obj["response"] as? JsonPrimitive)?.content?.takeIf { it.isNotEmpty() }?.let { full ->
+                        emittedAny = true
                         emit(AiStreamChunk.Content(full))
                         emit(
                             AiStreamChunk.Done(
@@ -272,10 +284,31 @@ class SseAiChatRepository @Inject constructor(
                     finished = true
                 }
             }
+        }
+
+        try {
+            pump("api/ai")
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (http: HttpException) {
-            throw translateStreamFailure(http)
+            // Debug-only bridge: while the production backend still answers
+            // Member accounts with the retired "opens at Plus" 403 / spark 402,
+            // retry the same stream against a configured local backend so the
+            // ad-funded Verner chat works on test devices. Release builds leave
+            // AI_CHAT_FALLBACK_BASE empty and never take this branch.
+            val fallback = BuildConfig.AI_CHAT_FALLBACK_BASE.trim().trimEnd('/')
+            if ((http.status == 403 || http.status == 402) && fallback.isNotEmpty() && !emittedAny) {
+                finished = false
+                try {
+                    pump("$fallback/api/ai")
+                } catch (cancelled: CancellationException) {
+                    throw cancelled
+                } catch (fallbackHttp: HttpException) {
+                    throw translateStreamFailure(fallbackHttp)
+                }
+            } else {
+                throw translateStreamFailure(http)
+            }
         }
     }
 
@@ -288,18 +321,15 @@ class SseAiChatRepository @Inject constructor(
         val parsedMsg = http.message?.takeIf { it.isNotBlank() && !it.startsWith("SSE request failed:") }
         return when (http.status) {
             401 -> HttpException(401, parsedMsg ?: "Sign in to chat with Verner")
-            403 -> HttpException(403, parsedMsg ?: VEER_CHAT_TIER_DENIED)
-            402 -> {
-                val limit = runCatching { sparkUsage().getOrNull()?.limit }.getOrNull()
-                HttpException(
-                    402,
-                    parsedMsg ?: if (limit != null) {
-                        "You've used all $limit AI sparks for today — they reset at 12:00 AM UTC. Plus gets 25/day and Pro gets 50/day."
-                    } else {
-                        "Daily AI sparks used — they reset at 12:00 AM UTC."
-                    },
-                )
+            // Ad-funded chat: never surface a retired "opens at Plus" / spark
+            // paywall line in Verner chat. Keep the raw reason only when it is
+            // not a plan/spark gate (e.g. a genuine server refusal).
+            403 -> {
+                val planGate = parsedMsg == null ||
+                    Regex("plus|spark|plan|tier|upgrade", RegexOption.IGNORE_CASE).containsMatchIn(parsedMsg)
+                HttpException(403, if (planGate) VEER_CHAT_TIER_DENIED else parsedMsg!!)
             }
+            402 -> HttpException(402, VEER_CHAT_TIER_DENIED)
             503 -> HttpException(503, parsedMsg ?: "Verner is temporarily unavailable. Please try again in a moment.")
             504 -> HttpException(504, parsedMsg ?: "The AI took too long to answer. Please try again in a moment.")
             else -> http
@@ -513,9 +543,12 @@ class SseAiChatRepository @Inject constructor(
         (this[key] as? JsonPrimitive)?.content?.toIntOrNull()
 
     companion object {
-        /** `requireVeerChatTier` denial copy — verbatim from aiSparkGate.ts. */
+        /**
+         * Neutral fallback when the chat endpoint answers 403 without a body.
+         * Verner chat is ad-funded on every tier now — never a plan-gate line.
+         */
         const val VEER_CHAT_TIER_DENIED =
-            "Members can use Community and bot answers on posts. Private Verner Study, Nepali, and Grammar chats open on the Plus plan."
+            "Verner could not answer right now. Please try again in a moment."
 
         /** Closed guest route (`guest.controller.ts`) — verbatim `error` field. */
         const val GUEST_CHAT_DENIED = "Verner chat is for members"

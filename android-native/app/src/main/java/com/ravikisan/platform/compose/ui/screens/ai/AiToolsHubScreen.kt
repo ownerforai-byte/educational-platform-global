@@ -219,7 +219,12 @@ fun AiToolsHubScreen(
     }
 
     val modes by ChatStudyWidgetStore.allowed.collectAsState()
-    val all = AI_DIRECTORY_TOOLS.filterNot { it.href == "/chat" }
+    // Image Hub is a Pro & Owner tool only: Member and Plus never see the card.
+    val all = remember(level) {
+        AI_DIRECTORY_TOOLS.filterNot { tool ->
+            tool.href == "/chat" || (tool.href == "/mind-studio" && !hasLevel(level, AccessLevel.PRO))
+        }
+    }
     val visible = remember(active, searchQuery, all) {
         val q = searchQuery.trim().lowercase()
         all.filter { tool ->

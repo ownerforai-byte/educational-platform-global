@@ -18,7 +18,7 @@ import { readReferralParam } from "@/lib/api/referrals";
 import { AUTH_TRY_AGAIN } from "../public-messages";
 import { useAuthFormError } from "../use-auth-form-error";
 
-const PERKS = ["Save progress across subjects", "Bookmark notes & labs", "Veer quiz credits"];
+const PERKS = ["Save progress across subjects", "Bookmark notes & labs", "Verner quiz credits"];
 
 export function SignupForm() {
   const router = useRouter();

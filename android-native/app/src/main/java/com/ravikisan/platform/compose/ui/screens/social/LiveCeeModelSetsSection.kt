@@ -102,11 +102,12 @@ fun LiveModelSetsSection(
     limit: Int = 100,
     modifier: Modifier = Modifier,
     viewModel: CommunityModelSetsViewModel = hiltViewModel(),
+    isProOrOwner: Boolean = false,
 ) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
     var selectedSubject by remember(fixedSubject) { mutableStateOf(fixedSubject ?: "all") }
-    var showAllExplanations by remember { mutableStateOf(false) }
+    val showAllExplanations = false
     var toggledExplanationIds by remember { mutableStateOf(setOf<String>()) }
     var activeSetOpen by remember(kind, selectedSubject) { mutableStateOf(false) }
     var currentIndex by remember(kind, selectedSubject) { mutableIntStateOf(0) }
@@ -286,7 +287,11 @@ fun LiveModelSetsSection(
                             Text(if (showCourseExplanation) "Hide Explanation" else "Show Answer & Explanation")
                         }
                         if (showCourseExplanation) {
-                            ModelSetExplanationBox(answer = item.answer, explanation = item.explanation)
+                            ModelSetExplanationBox(
+                                answer = item.answer,
+                                explanation = item.explanation,
+                                extraSolution = if (isProOrOwner) item.extraSolution else "",
+                            )
                         }
                     }
                 }
@@ -359,14 +364,6 @@ fun LiveModelSetsSection(
                             Button(onClick = { openCourseAt(0) }) {
                                 Text("Open CEE Set")
                             }
-                            FilterChip(
-                                selected = showAllExplanations,
-                                onClick = {
-                                    showAllExplanations = !showAllExplanations
-                                    toggledExplanationIds = emptySet()
-                                },
-                                label = { Text(if (showAllExplanations) "Explanations On" else "Show Explanations") },
-                            )
                         }
                     }
                 }
@@ -428,7 +425,11 @@ fun LiveModelSetsSection(
                                 }
                             }
                             if (expanded) {
-                                ModelSetExplanationBox(answer = item.answer, explanation = item.explanation)
+                                ModelSetExplanationBox(
+                                answer = item.answer,
+                                explanation = item.explanation,
+                                extraSolution = if (isProOrOwner) item.extraSolution else "",
+                            )
                             }
                         }
                     }
@@ -442,6 +443,7 @@ fun LiveModelSetsSection(
 private fun ModelSetExplanationBox(
     answer: String,
     explanation: String,
+    extraSolution: String = "",
 ) {
     Surface(
         color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
@@ -459,6 +461,12 @@ private fun ModelSetExplanationBox(
             if (explanation.isNotBlank()) {
                 MathText(
                     text = explanation,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+            if (extraSolution.isNotBlank()) {
+                MathText(
+                    text = "Extra solution (Pro & Owner): $extraSolution",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }

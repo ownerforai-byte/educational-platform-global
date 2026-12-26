@@ -804,7 +804,7 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
     return {
       status: 502,
       saved: false,
-      error: `Veer could not produce a valid 75-mark set: ${problems.join("; ")}`,
+      error: `Verner could not produce a valid 75-mark set: ${problems.join("; ")}`,
     };
   }
 
@@ -817,7 +817,7 @@ Already used (never repeat): ${(existing?.questions ?? []).map((question) => que
     return {
       status: 502,
       saved: false,
-      error: `Veer's set is short of diagrams: ${diagramProblems.join("; ")}`,
+      error: `Verner's set is short of diagrams: ${diagramProblems.join("; ")}`,
     };
   }
 

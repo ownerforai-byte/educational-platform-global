@@ -40,10 +40,10 @@ val AI_DIRECTORY_TOOLS = listOf(
     AiDirectoryTool("/ai/vocabulary-builder", "Vocabulary Builder", "Language", "Extract and learn key words from any text.", AccessLevel.MEMBER),
     AiDirectoryTool("/ai/diagrams", "Diagram", "Visual Learning", "Generate clear labelled academic diagrams on demand.", AccessLevel.MEMBER),
     AiDirectoryTool("/search", "Curriculum Search", "Study Tools", "Find notes, labs, diagrams and past questions in one search.", AccessLevel.MEMBER),
-    // Owner-only surfaces: the cards stay visible (as on the website) but the
-    // owner console cluster owns their native destinations; until it lands
-    // they render at the Owner+ rung and never navigate to a fake screen.
-    AiDirectoryTool("/mind-studio", "Image Hub", "Visual Learning", "Generate academic figures and images from a written prompt.", AccessLevel.OWNER),
+    // Pro & Owner surface (owner 2026-12-26): hidden entirely from Member and
+    // Plus — the AI Tools grid filters it out below Pro; Pro & Owner open the
+    // native Diagram Studio at the Pro rung.
+    AiDirectoryTool("/mind-studio", "Image Hub", "Visual Learning", "Generate academic figures and images from a written prompt.", AccessLevel.PRO),
 )
 
 /** One workspace chip (AI_TOOLS port). */

@@ -489,12 +489,12 @@ export async function answerHtml(
   <body style="margin:0;padding:24px;background:#f4f6fb;font-family:Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#111827;">
     <div style="max-width:680px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:14px;padding:26px 30px;">
       <div style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2563eb;">
-        Veer · ${escapeHtmlText(subjectLabel)} · NEB previous-year question
+        Verner · ${escapeHtmlText(subjectLabel)} · NEB previous-year question
       </div>
       <h2 style="margin:10px 0 16px;font-size:18px;line-height:1.5;">${await inlineWithMath(question)}</h2>
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:16px 0;"/>
       ${paragraphs}
-      <p style="margin:22px 0 0;font-size:12px;color:#9ca3af;">Full answer written by Veer and delivered by email because a notification only fits a couple of lines.</p>
+      <p style="margin:22px 0 0;font-size:12px;color:#9ca3af;">Full answer written by Verner and delivered by email because a notification only fits a couple of lines.</p>
     </div>
   </body>
 </html>`;

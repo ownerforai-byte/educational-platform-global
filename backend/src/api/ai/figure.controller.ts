@@ -1,5 +1,5 @@
 import { Router, Request, Response } from "express";
-import { requireAuth, requireOwnerEmail } from "../../middleware/auth";
+import { requireAccessTier, requireAuth } from "../../middleware/auth";
 import { drawAcademicFigure } from "../../ai/figure-draw";
 import { classifyFigureKind, type FigureKind } from "../../ai/academic-figures";
 import { saveImageHistoryRow } from "./image-history.controller";
@@ -21,7 +21,7 @@ import { asyncHandler } from "../../middleware/asyncHandler";
  *
  * OPEN TO AUTHORISED ACCOUNTS ONLY (owner request 2026-10-05: "make the image
  * hub under authorised accounts only"), exactly like /api/ai/image:
- * `requireAuth` + `requireOwnerEmail`, and the key is protected by the
+ * `requireAuth` + `requireAccessTier("pro")`, and the key is protected by the
  * ai-image rate-limit tier instead. Every drawn figure is saved to the
  * owner's image history on the server (hardcoded, best-effort).
  * On failure it answers 503 with a reason, and the hub falls back to the
@@ -45,7 +45,7 @@ const KINDS = new Set<string>([
   "illustration",
 ]);
 
-router.post("/", requireAuth, requireOwnerEmail, asyncHandler(async (req: Request, res: Response) => {
+router.post("/", requireAuth, requireAccessTier("pro"), asyncHandler(async (req: Request, res: Response) => {
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
   if (!prompt) {
     res.status(400).json({ error: "Prompt required" });
@@ -106,9 +106,9 @@ const AGENT_STREAM_MAX = 40;
  * Lines: {"type":"diagram","svg","caption"} once, then
  *        {"type":"image","index","url","page","title","width","height"} per
  *        image, then {"type":"done","images"} (or {"type":"error",…}).
- * Owner-gated like the figure route; nothing is persisted here.
+ * Pro/Owner-gated like the figure route; nothing is persisted here.
  */
-router.post("/agents", requireAuth, requireOwnerEmail, asyncHandler(async (req: Request, res: Response) => {
+router.post("/agents", requireAuth, requireAccessTier("pro"), asyncHandler(async (req: Request, res: Response) => {
   const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim().slice(0, 500) : "";
   if (!prompt) {
     res.status(400).json({ error: "Prompt required" });

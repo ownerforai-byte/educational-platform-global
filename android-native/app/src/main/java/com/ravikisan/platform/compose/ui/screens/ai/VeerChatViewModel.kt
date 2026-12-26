@@ -383,8 +383,8 @@ class VeerChatViewModel private constructor(
 
         fun figureBlocks(): String = figs.values.joinToString("") { f ->
             when {
-                f.done && f.svg != null -> "\n\n```svg ${f.caption ?: "Veer-drawn figure"}\n${f.svg}\n```\n\n"
-                f.done && f.url != null -> "\n\n![${f.caption ?: "Veer-drawn figure"}](${f.url})\n\n"
+                f.done && f.svg != null -> "\n\n```svg ${f.caption ?: "Verner-drawn figure"}\n${f.svg}\n```\n\n"
+                f.done && f.url != null -> "\n\n![${f.caption ?: "Verner-drawn figure"}](${f.url})\n\n"
                 !f.done && !f.failed -> "\n\n*🎨 Verner is drawing a figure…*"
                 else -> ""
             }
