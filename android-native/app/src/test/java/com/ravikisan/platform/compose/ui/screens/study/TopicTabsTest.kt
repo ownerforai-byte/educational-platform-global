@@ -43,23 +43,23 @@ class TopicTabsTest {
     }
 
     @Test
-    fun `language subjects get the eight companion tabs only`() {
+    fun `language subjects get the nine companion tabs including post`() {
         for (subject in listOf("nepali", "english")) {
             assertTrue(subject, hasLanguageProTrack(subject))
             assertEquals(
                 subject,
-                listOf("notes", "self-check", "curated-notes", "related", "bounds", "exam-tips", "journal", "resources"),
+                listOf("notes", "self-check", "curated-notes", "related", "bounds", "exam-tips", "journal", "resources", "post"),
                 topicTabsFor(subject).map { it.id },
             )
         }
         assertFalse(hasLanguageProTrack("physics"))
         assertFalse(hasLanguageProTrack("mathematics"))
-        // The language set never carries the STEM rails or the owner Post tab.
+        // The language set never carries the STEM rails, and now includes Post.
         val languageIds = topicTabsFor("english").map { it.id }
         assertFalse("mcq" in languageIds)
         assertFalse("numericals" in languageIds)
         assertFalse("entrance" in languageIds)
-        assertFalse("post" in languageIds)
+        assertTrue("post" in languageIds)
     }
 
     @Test
