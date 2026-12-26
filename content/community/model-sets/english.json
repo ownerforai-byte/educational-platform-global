@@ -366,5 +366,49 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T11:04:21Z"
+  },
+  {
+    "question": "Write a diary entry in about 100 words expressing your feelings about a recent school cultural festival you attended. Include the name of the event, what you liked most, and how it made you feel. (4 Marks)",
+    "answer": "Dear Diary,\n\n15 April, 2025\n\nToday was the annual inter-school cultural festival at our school, and it was truly unforgettable. The stage was beautifully decorated with colorful lights and banners. Students from different schools performed folk dances, dramas, and music concerts. What I liked most was the traditional dance performance by the senior batch, which showed our rich heritage with great energy and grace. The event was well-organized and brought everyone together in a spirit of unity. It made me feel proud of our school and excited to participate in more such activities. I hope we can organize it bigger next year.\n\nGoodnight,\nYour Friend",
+    "explanation": "First, the answer begins with a proper diary format including a date and a personal greeting, which is required by NEB guidelines. Second, it clearly mentions the event name, highlights the favorite performance, and states personal feelings, directly answering all parts of the prompt. Third, it ends with a standard closing and signature, stays within the word limit, and uses simple, direct language to meet the 4-mark scoring criteria.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T13:25:52Z"
+  },
+  {
+    "question": "Write a report on the impact of social media on students.",
+    "answer": "Report on the Impact of Social Media on Students\n\nIntroduction:\nSocial media is now a part of daily life of many students. It is used to talk with friends, see videos, and get information. This report shows the good and bad effects of social media on students.\n\nGood effects:\nSocial media helps students learn. They can watch short lessons, read news, and ask questions. It also helps them stay in touch with family and friends. For shy students, social media can be a way to share their ideas.\n\nBad effects:\nToo much social media can hurt students. They may spend less time on homework. They may compare themselves with others and feel bad. They may also face wrong information or online bullying. It can break their sleep if they use it late at night.\n\nEnding:\nSocial media is useful but it must be used with care. Students should limit their time and talk with parents about safe use. So, social media has both good and bad impact on students.",
+    "explanation": "First, the report introduces social media and states it will show good and bad effects. Second, it lists good effects: students can learn, stay in touch, and share ideas. Third, it lists bad effects: less homework time, comparison, wrong information, online bullying, and sleep loss, then concludes that social media is useful but must be used with care.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T13:27:10Z"
+  },
+  {
+    "question": "Write a descriptive paragraph (150-200 words) describing the scene of a rainy day in a hill station.",
+    "answer": "The sky was dark and heavy as clouds gathered over the hill station. A gentle breeze carried the fresh scent of wet earth. When the first drops fell, they made a soft patter on the tin roofs and the stone pathways. The rain grew stronger, turning the narrow lanes into shimmering streams. Green trees swayed, their leaves dripping bright water that sparkled in the dim light. Puddles formed on the road, reflecting the gray sky and the occasional flash of distant thunder. People hurried under umbrellas, their footsteps echoing on the wet ground. The temperature dropped, making the air feel cool and crisp. Children laughed as they splashed in the puddles, their joy mixing with the soothing sound of rain. The whole scene felt calm and peaceful, as if nature itself had taken a deep breath. The hills in the distance were covered with mist, giving a beautiful view that made everyone pause and admire the beauty of the rainy landscape.",
+    "explanation": "First, the task asks for a descriptive paragraph of 150‑200 words about a rainy day in a hill station. Second, I thought about what elements to include: sky, clouds, rain, sounds, trees, people, temperature, and atmosphere. Third, I wrote the paragraph using simple sentences and everyday words, making sure the description flows step by step. Fourth, I counted the words and found it was 161 words, which fits the required range. Fifth, I checked that the language is simple and avoids advanced vocabulary, meeting the syllabus requirement.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:29:26Z"
+  },
+  {
+    "question": "Transform the following sentences as directed: (4 Marks)\n(a) The technician is repairing the generator. (Change into Passive Voice)\n(b) She said, \"I have finished my homework.\" (Change into Indirect Speech)\n(c) This movie is more interesting than that one. (Change into Superlative Degree)\n(d) He works hard. He is not promoted. (Join using 'although')",
+    "answer": "(a) The generator is being repaired by the technician.\n(b) She said that she had finished her homework.\n(c) This movie is the most interesting of all.\n(d) Although he works hard, he is not promoted.\n\nFinal Result:\n(a) The generator is being repaired by the technician.\n(b) She said that she had finished her homework.\n(c) This movie is the most interesting of all.\n(d) Although he works hard, he is not promoted.",
+    "explanation": "First, identify the voice and tense in (a). It is present continuous active. Change to passive by making the object the subject, using 'is being' + past participle 'repaired', and keeping the original subject with 'by'.\nSecond, for indirect speech in (b), remove quotation marks, add 'that', change pronouns and possessive adjectives to match the new subject, and backshift the tense from present perfect to past perfect.\nThird, for degree of comparison in (c), change 'more + adjective' to 'the most + adjective' and add a scope like 'of all' to complete the superlative form.\nFourth, for sentence joining in (d), use 'although' to link two contrasting statements into one complex sentence, placing a comma after the dependent clause.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T13:31:51Z"
   }
 ]

@@ -358,5 +358,51 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T11:03:43Z"
+  },
+  {
+    "question": "(a) State Faraday's first law of electrolysis. [1]\n(b) A current of 1.5 A is passed through a CuSO₄ solution for 40 minutes using inert electrodes. Calculate: (i) the quantity of charge passed, and (ii) the mass of copper deposited at the cathode. [3]\n(c) The same current is passed for the same time through an AgNO₃ solution connected in series with the CuSO₄ cell. Calculate the mass of silver deposited. [2]\n(Atomic masses: Cu = 63.5, Ag = 108; F = 96500 C mol⁻¹)",
+    "answer": "...",
+    "explanation": "...",
+    "extraSolution": "...",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T13:25:19Z"
+  },
+  {
+    "question": "Write the balanced chemical equation for the combustion of ethane (C2H6) and calculate the heat released when 3.0 mol of ethane is completely burnt, given ΔHc = -1560 kJ mol⁻¹. (4‑5 marks)",
+    "answer": "Step 1: Write the balanced equation: 2 C2H6 + 7 O2 → 4 CO2 + 6 H2O. Step 2: Heat released = n × ΔHc = 3.0 mol × (–1560 kJ mol⁻¹) = –4680 kJ. The negative sign shows heat is released. Final result: –4680 kJ.",
+    "explanation": "First, balance the combustion reaction by ensuring the number of carbon, hydrogen, and oxygen atoms are equal on both sides. Second, use the given enthalpy of combustion (ΔHc) and multiply by the number of moles (3.0 mol) to find the total heat. Third, the negative sign indicates that the reaction releases heat, so the amount of heat released is 4680 kJ.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:26:45Z"
+  },
+  {
+    "question": "(a) Define standard enthalpy of formation. [1]\n(b) Calculate the standard enthalpy change (ΔH°) for the following reaction:\n2Al(s) + Fe₂O₃(s) → Al₂O₃(s) + 2Fe(s)\nGiven: ΔH°f(Al₂O₃) = -1675.7 kJ mol⁻¹, ΔH°f(Fe₂O₃) = -824.2 kJ mol⁻¹. [4]",
+    "answer": "Step 1: Write the formula for standard enthalpy change of reaction: ΔH°rxn = Σ ΔH°f(products) - Σ ΔH°f(reactants)\nStep 2: Identify the formation enthalpies. The value for Al₂O₃ is -1675.7 kJ mol⁻¹ and for Fe₂O₃ is -824.2 kJ mol⁻¹. Pure elements in their standard state, Al(s) and Fe(s), have ΔH°f = 0 kJ mol⁻¹.\nStep 3: Substitute into the formula:\nΔH°rxn = [1 × (-1675.7) + 2 × 0] - [2 × 0 + 1 × (-824.2)]\nΔH°rxn = -1675.7 - (-824.2)\nΔH°rxn = -1675.7 + 824.2 = -851.5\nFinal Answer: ΔH°rxn = -851.5 kJ mol⁻¹",
+    "explanation": "First, recognize that the standard enthalpy change of a reaction is found by comparing the energy stored in the products versus the reactants, which is measured using standard enthalpies of formation.\nSecond, apply the standard rule that you subtract the total formation enthalpy of the reactants from the total formation enthalpy of the products. Remember that elements like solid aluminum and solid iron in their normal form have zero formation enthalpy.\nThird, plug in the given numbers and calculate the difference. The result is negative, which correctly shows that the reaction gives off heat to the surroundings, confirming it is an exothermic process. The steps follow the exact NEB marking scheme.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T13:27:45Z"
+  },
+  {
+    "question": "(a) State Le Chatelier's principle. [1] (b) 1.0 mol of N2 and 2.0 mol of H2 are heated in a closed 10 L vessel at a certain temperature. At equilibrium, 0.4 mol of NH3 is formed according to the reaction: N2(g) + 3H2(g) ⇌ 2NH3(g). Calculate the equilibrium constant Kc for this reaction, including its units. [4]",
+    "answer": "(a) Le Chatelier's principle: When a system at equilibrium is disturbed by a change in concentration, pressure or temperature, the equilibrium shifts in the direction that tends to reduce (oppose) that change. [1]\n\n(b) Given: Initial N2 = 1.0 mol, H2 = 2.0 mol; NH3 at equilibrium = 0.4 mol; V = 10 L.\n\nStep 1: Find moles used up. From the equation, 2 mol NH3 need 1 mol N2 and 3 mol H2.\nNH3 formed = 0.4 mol, so N2 used = 0.2 mol and H2 used = 0.6 mol.\n\nStep 2: Moles at equilibrium:\nN2 = 1.0 − 0.2 = 0.8 mol\nH2 = 2.0 − 0.6 = 1.4 mol\nNH3 = 0.4 mol\n\nStep 3: Concentrations (moles ÷ 10 L):\n[N2] = 0.8/10 = 0.08 mol L⁻¹\n[H2] = 1.4/10 = 0.14 mol L⁻¹\n[NH3] = 0.4/10 = 0.04 mol L⁻¹\n\nStep 4: Kc = [NH3]² / ([N2][H2]³)\n= (0.04)² / (0.08 × (0.14)³)\n= 1.6 × 10⁻³ / (0.08 × 2.744 × 10⁻³)\n= 1.6 × 10⁻³ / 2.1952 × 10⁻⁴\n= 7.29\n\nStep 5: Units: (mol L⁻¹)² / [(mol L⁻¹)(mol L⁻¹)³] = mol⁻² L²\n\n∴ Kc = 7.29 mol⁻² L²",
+    "explanation": "First, the change in moles must follow the balanced equation in the ratio 1 : 3 : 2. Since 0.4 mol NH3 was formed, 0.2 mol N2 and 0.6 mol H2 were used up, giving the equilibrium moles 0.8, 1.4 and 0.4. Second, Kc is defined using concentrations, not mole numbers, so each amount is divided by the vessel volume of 10 L to get 0.08 M, 0.14 M and 0.04 M. Third, the values are put into Kc = [NH3]²/([N2][H2]³), where the powers 1, 3 and 2 come from the coefficients in the balanced equation; the calculation gives 0.0016 ÷ 0.00021952 ≈ 7.29. Since two concentration powers are on top and four are on the bottom, the unit works out to mol⁻² L², which must be written with the answer.",
+    "extraSolution": "Extra application (Le Chatelier on this system): The formation of ammonia is exothermic (ΔH = −92 kJ mol⁻¹) and reduces the gas molecules from 4 to 2. (i) Increasing pressure shifts the equilibrium to the right (towards fewer molecules), so more NH3 forms. (ii) Increasing temperature shifts the equilibrium to the left (the endothermic reverse direction), so NH3 yield falls. (iii) Removing NH3 as soon as it forms shifts the equilibrium to the right, producing more NH3. These three points are the basis of the conditions used in the Haber process: high pressure, moderate temperature with a catalyst, and continuous removal of ammonia.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T13:31:25Z"
   }
 ]

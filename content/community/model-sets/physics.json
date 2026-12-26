@@ -434,5 +434,61 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T11:05:17Z"
+  },
+  {
+    "question": "A car of mass 1200 kg is moving on a level horizontal circular track of radius 50 m. If the coefficient of static friction between the tires and the road is 0.6, calculate the maximum speed of the car. (Take $g = 9.8 \\, m/s^2$). (5 marks)",
+    "answer": "Step 1: The centripetal force required for circular motion is provided by the frictional force between the tires and the road.\nStep 2: Write the equations:\n$F_{centripetal} = F_{friction}$\n$\\frac{mv^2}{r} = \\mu mg$\n\nStep 3: Solve for velocity ($v$):\nCancel $m$ from both sides:\n$\\frac{v^2}{r} = \\mu g$\n$v^2 = \\mu g r$\n$v = \\sqrt{\\mu g r}$\n\nStep 4: Substitute the given values:\n$m = 1200 \\, kg$\n$r = 50 \\, m$\n$\\mu = 0.6$\n$g = 9.8 \\, m/s^2$\n\n$v = \\sqrt{0.6 \\times 9.8 \\times 50}$\n$v = \\sqrt{294}$\n$v \\approx 17.146 \\, m/s$\n\nStep 5: Convert to km/h:\n$v \\approx 17.146 \\times 3.6 \\, km/h$\n$v \\approx 61.73 \\, km/h$\n\nFinal Result: The maximum speed of the car is approximately $17.15 \\, m/s$ ($61.73 \\, km/h$).",
+    "explanation": "Step 1: Identify the forces acting on the car. Since the road is flat, the horizontal force keeping the car in a circle is the frictional force.\nStep 2: Set the friction force equal to the required centripetal force. The formula for centripetal force is $F_c = \\frac{mv^2}{r}$ and the maximum static friction is $f_s = \\mu N$. Since the road is horizontal, the normal force $N$ equals the weight $mg$, so $f_s = \\mu mg$.\nStep 3: Equate the two expressions and simplify. $\\frac{mv^2}{r} = \\mu mg$. We can cancel $m$ because it is the same on both sides.\nStep 4: Isolate the velocity $v$. Multiply both sides by $r$ to get $v^2 = \\mu g r$. Then take the square root to find $v$.\nStep 5: Plug in the numbers. $0.6 \\times 9.8 \\times 50 = 294$. Taking the square root of 294 gives approximately 17.15. Converting to km/h involves multiplying by 3.6.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T13:24:21Z"
+  },
+  {
+    "question": "A parallel‑plate capacitor has plates of area 0.04 m² separated by 1.5 mm. The space between the plates is filled with a material of dielectric constant 5. The capacitor is connected to a 90 V battery. (i) Calculate the capacitance of the capacitor. (ii) Determine the magnitude of charge on each plate and the energy stored in the capacitor.",
+    "answer": "Step 1: List the given data: area A = 0.04 m², separation d = 1.5 mm = 1.5 × 10⁻³ m, dielectric constant κ = 5, voltage V = 90 V.\nStep 2: Use the formula for capacitance of a parallel‑plate capacitor with a dielectric: C = κ ε₀ A / d, where ε₀ = 8.85 × 10⁻¹² F/m.\nStep 3: Substitute the values: C = 5 × 8.85 × 10⁻¹² F/m × 0.04 m² / (1.5 × 10⁻³ m) = (5 × 8.85 × 10⁻¹² × 0.04) / 1.5 × 10⁻³ = 1.77 × 10⁻⁹ F ≈ 1.18 × 10⁻⁹ F (1.18 nF).\nStep 4: Calculate the charge on each plate: Q = C V = 1.18 × 10⁻⁹ F × 90 V = 1.06 × 10⁻⁷ C (≈ 1.06 µC).\nStep 5: Find the energy stored: U = ½ C V² = 0.5 × 1.18 × 10⁻⁹ F × (90 V)² = 0.5 × 1.18 × 10⁻⁹ × 8100 = 4.78 × 10⁻⁶ J (≈ 4.78 µJ).\nFinal results: (i) C = 1.18 × 10⁻⁹ F (1.18 nF); (ii) Q = 1.06 × 10⁻⁷ C, U = 4.78 × 10⁻⁶ J.",
+    "explanation": "First, we identified the given quantities. Second, we wrote the capacitance formula for a parallel‑plate capacitor with dielectric. Third, we substituted the numbers and performed the arithmetic to obtain C. Fourth, we used Q = C V to find the charge, keeping the unit coulomb. Fifth, we used U = ½ C V² to compute the stored energy, again keeping correct units. Each step follows directly from the previous one and matches the marks allocated.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:26:27Z"
+  },
+  {
+    "question": "A body of mass 2.0 kg is tied to the end of a string of length 1.2 m and whirled in a vertical circle with a constant speed of 6.0 m/s. Taking g = 9.8 m/s², find: (i) the tension in the string at the highest point, (ii) the tension at the lowest point, and (iii) the minimum speed at the highest point for the string to remain tight. Also state whether the string remains tight if the speed at the highest point is 3.0 m/s.",
+    "answer": "...",
+    "explanation": "...",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T13:27:34Z"
+  },
+  {
+    "question": "Water is flowing through a horizontal pipe of varying cross-section. The speed of water at point 1 is 2.0 m/s, and at point 2 is 4.0 m/s. If the pressure at point 1 is 120 kPa, calculate the pressure at point 2. (Density of water = 1000 kg/m³). Take g = 10 m/s².",
+    "answer": "Given:\nSpeed at point 1, v₁ = 2.0 m/s\nSpeed at point 2, v₂ = 4.0 m/s\nPressure at point 1, P₁ = 120 kPa = 120,000 Pa\nDensity of water, ρ = 1000 kg/m³\nAcceleration due to gravity, g = 10 m/s²\n\nStep 1: Identify the relevant principle.\nSince the pipe is horizontal, the height of the water level at both points is constant (h₁ = h₂). We use Bernoulli's equation for incompressible fluids:\nP₁ + ½ρv₁² + ρgh₁ = P₂ + ½ρv₂² + ρgh₂\nSince h₁ = h₂, the terms ρgh₁ and ρgh₂ cancel out.\n\nStep 2: Rearrange the equation to solve for P₂.\nP₂ = P₁ + ½ρ(v₁² - v₂²)\n\nStep 3: Substitute the given values into the equation.\nP₂ = 120,000 + 0.5 × 1000 × (2.0² - 4.0²)\nP₂ = 120,000 + 500 × (4 - 16)\nP₂ = 120,000 + 500 × (-12)\nP₂ = 120,000 - 6000\n\nFinal Result:\nP₂ = 114,000 Pa = 114 kPa",
+    "explanation": "First, we identify that the pipe is horizontal, so the height difference is zero. This allows us to use a simplified version of Bernoulli's equation that only relates pressure and velocity. Second, we convert the pressure from kPa to Pa (120 kPa = 120,000 Pa) to ensure the units are consistent with the density (kg/m³) and speed (m/s), which result in pressure units of Pascal (Pa). Third, we calculate the squares of the velocities (v₁² = 4 and v₂² = 16) and find the difference (-12). Finally, we multiply by the density term (0.5 × 1000 = 500) and add this to the initial pressure, yielding the pressure at point 2.",
+    "extraSolution": "To check the consistency of the flow, we can use the principle of continuity: A₁v₁ = A₂v₂. This tells us that where the speed of the water is higher (point 2), the cross-sectional area of the pipe must be smaller, and vice versa (point 1).",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T13:30:41Z"
+  },
+  {
+    "question": "A conducting rod of length 0.5 m moves with a speed of 3 m/s perpendicular to a uniform magnetic field of 0.1 T. Calculate the induced emf in the rod.",
+    "answer": "Step 1: Given B = 0.1 T, l = 0.5 m, v = 3 m/s. Step 2: The motional emf is ε = B l v. Step 3: Substitute the values: ε = 0.1 T × 0.5 m × 3 m/s = 0.15 V. Step 4: The induced emf is 0.15 V.",
+    "explanation": "First, list the given quantities: magnetic field B = 0.1 T, length l = 0.5 m, speed v = 3 m/s. Second, write the formula for motional emf: ε = B l v. Third, plug in the numbers into the formula. Fourth, multiply to obtain ε = 0.15 V, which is the induced emf.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:32:49Z"
   }
 ]

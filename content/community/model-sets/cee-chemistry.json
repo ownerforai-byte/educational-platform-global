@@ -444,5 +444,61 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T11:10:07Z"
+  },
+  {
+    "question": "The IUPAC name of the coordination compound [Cr(NH3)4Cl2]Cl is:\nA) Tetraamminedichloridochromium(III) chloride\nB) Tetraamminedichloridochromium(II) chloride\nC) Dichloridotetraamminechromium(III) chloride\nD) Tetraamminechloridochromium(II) chloride",
+    "answer": "A) Tetraamminedichloridochromium(III) chloride",
+    "explanation": "First, name the ligands inside the complex ion before the metal, in alphabetical order: 'ammine' (a) comes before 'chlorido' (c), so we get 'tetraammine' then 'dichlorido', followed by the metal name 'chromium'. Second, find the oxidation state of chromium: the complex ion [Cr(NH3)4Cl2]+ carries a +1 charge because there is one Cl- ion outside the bracket; NH3 is neutral and each Cl- is -1, so x + 0 + 2(-1) = +1, which gives x = +3. Third, write the oxidation state in Roman numerals right after the metal name and finish with the counter ion as a separate word, so the full name is tetraamminedichloridochromium(III) chloride. This matches option A; option B and D show the wrong oxidation state, and option C puts the ligands in the wrong order.",
+    "extraSolution": "Extra note: The complex ion [Cr(NH3)4Cl2]+ shows geometrical isomerism. Because it has the formula MA4B2 (octahedral), it exists as two isomers: cis, where the two chlorido ligands are next to each other (bond angle 90 degrees), and trans, where the two chlorido ligands are opposite each other (bond angle 180 degrees). The cis isomer is polar while the trans isomer is non-polar, so they can be separated by their difference in dipole moment. Similar cis-trans isomerism is seen in [Co(NH3)4Cl2]+ and [Pt(NH3)2Cl2].",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T13:33:35Z"
+  },
+  {
+    "question": "For the reaction 2H2(g) + O2(g) → 2H2O(l), the standard enthalpy change (ΔH°) is –571.6 kJ per mole of reaction as written. How much heat is released when 0.5 mol of H2 reacts completely under standard conditions?",
+    "answer": "A) –142.9 kJ",
+    "explanation": "First, note that ΔH° = –571.6 kJ corresponds to 2 mol H2 reacting. Second, find the fraction of 2 mol that 0.5 mol represents: 0.5/2 = 0.25. Third, multiply this fraction by –571.6 kJ to get the heat released: 0.25 × –571.6 kJ = –142.9 kJ, which matches option A.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:34:52Z"
+  },
+  {
+    "question": "For the cell reaction Zn(s) | Zn²⁺(1 M) || Cu²⁺(0.01 M) | Cu(s) at 25 °C, which value best represents the cell potential (E_cell)?",
+    "answer": "B) 1.04 V",
+    "explanation": "First, find the standard cell potential. The standard reduction potential for Cu²⁺/Cu is +0.34 V and for Zn²⁺/Zn is –0.76 V, so E°cell = 0.34 V – (–0.76 V) = 1.10 V. Second, write the reaction quotient Q. The reaction is Zn → Zn²⁺ + 2e⁻ (oxidation) and Cu²⁺ + 2e⁻ → Cu (reduction), so Q = [Zn²⁺]/[Cu²⁺] = 1 M / 0.01 M = 100. Third, apply the Nernst equation: E = E° – (0.0592 V / n) log Q, where n = 2. log 100 = 2, so E = 1.10 V – (0.0592 V / 2) × 2 = 1.10 V – 0.0592 V = 1.0408 V, which rounds to 1.04 V. The option that matches this value is B.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:35:58Z"
+  },
+  {
+    "question": "In the reaction 2H₂ + O₂ → 2H₂O, if 5.0 g of H₂ and 16.0 g of O₂ are mixed, which reactant is limiting?",
+    "answer": "B) O₂",
+    "explanation": "Step 1: Calculate moles of each reactant. H₂ has a molar mass of 2 g/mol, so 5.0 g ÷ 2 g/mol = 2.5 mol. O₂ has a molar mass of 32 g/mol, so 16.0 g ÷ 32 g/mol = 0.5 mol. Step 2: Determine the stoichiometric ratio. The equation requires 2 mol H₂ for every 1 mol O₂. For 0.5 mol O₂, the needed H₂ is 2 × 0.5 = 1.0 mol. Step 3: Compare available H₂ (2.5 mol) with required H₂ (1.0 mol). Since 2.5 mol > 1.0 mol, H₂ is in excess and O₂ is the limiting reactant.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:37:07Z"
+  },
+  {
+    "question": "For the cell reaction Fe(s) + Cu²⁺(aq) → Fe²⁺(aq) + Cu(s), given standard reduction potentials E°(Fe²⁺/Fe) = –0.44 V and E°(Cu²⁺/Cu) = +0.34 V, what is the standard cell potential E°cell?",
+    "answer": "A) 0.78 V",
+    "explanation": "Step 1: Identify the half‑reaction that is reduced (cathode) – Cu²⁺ + 2e⁻ → Cu, with E° = +0.34 V. Step 2: Identify the half‑reaction that is oxidized (anode) – Fe → Fe²⁺ + 2e⁻, with E° = –0.44 V (the reduction potential is –0.44 V, so the oxidation potential is the opposite sign). Step 3: Apply the formula E°cell = E°cathode – E°anode = 0.34 V – (–0.44 V) = 0.78 V. Step 4: Compare the result with the answer choices; option A is 0.78 V, so it is the correct answer.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:38:40Z"
   }
 ]

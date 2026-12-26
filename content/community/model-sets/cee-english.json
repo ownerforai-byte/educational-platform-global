@@ -463,5 +463,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T11:10:33Z"
+  },
+  {
+    "question": "Choose the correct preposition to complete the sentence:\n\"She accused her brother ______ stealing her wallet.\"\nA) for\nB) with\nC) of\nD) about",
+    "answer": "C) of",
+    "explanation": "First, identify the main verb in the sentence, which is 'accused'. Second, apply the fixed preposition rule: the verb 'accuse' is always followed by 'of' when stating the offense or act. Third, eliminate the other choices since 'for', 'with', and 'about' are not used with 'accuse' in this context. Thus, 'of' correctly completes the standard phrase 'accuse someone of something'.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T13:34:04Z"
+  },
+  {
+    "question": "Which of the following sentences is correct? A) Only the manager understood the plan. B) Only understood the manager the plan. C) Only the plan the manager understood. D) Only the manager the plan understood.",
+    "answer": "A) Only the manager understood the plan",
+    "explanation": "First, the word Only can start a sentence. Second, the subject is the manager. Third, the verb is understood and the object is the plan, so the order is correct.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T13:35:28Z"
+  },
+  {
+    "question": "Which sentence is punctuated correctly?",
+    "answer": "D) She bought apples; oranges and bananas.",
+    "explanation": "Step 1: A semicolon must join two independent clauses; option D does this with two clear clauses. Step 2: Option A lacks a conjunction after the semicolon, making the second part a fragment. Step 3: Option B adds an unnecessary comma before \"and,\" which is not required after a semicolon. Step 4: Option C places a comma after \"oranges,\" breaking the clause structure. Therefore, D is the only correctly punctuated sentence.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:36:22Z"
+  },
+  {
+    "question": "In reported speech, which of the following sentences correctly transforms the direct statement: She said, 'I am going to the market'?",
+    "answer": "B) She said that I was going to the market",
+    "explanation": "Step 1: The direct statement uses present progressive 'am going'. Step 2: In reported speech, present progressive changes to past progressive 'was going'. Step 3: The option that matches this change is B.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:38:06Z"
+  },
+  {
+    "question": "In the sentence 'The manager, who had been promoted last month, announced the new policy,' what is the function of the phrase 'who had been promoted last month'?",
+    "answer": "B) Non-defining relative clause",
+    "explanation": "First, the phrase is set off by commas, showing it adds extra information and is not needed for the basic meaning. Second, it describes the manager but does not define which manager is meant, so it is a non-defining relative clause. Third, this matches option B, making it the correct answer.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:40:24Z"
   }
 ]

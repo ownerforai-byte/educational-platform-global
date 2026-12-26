@@ -447,5 +447,61 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T11:10:06Z"
+  },
+  {
+    "question": "A body of mass 2 kg is moving with a velocity of 4 m/s. A force of 8 N acts on it in the same direction. What is the acceleration caused by the force?",
+    "answer": "B 4 m/s²",
+    "explanation": "First, note that the mass is 2 kg and the force is 8 N. Second, use the formula acceleration = force divided by mass. Third, put in the numbers: acceleration = 8 N / 2 kg = 4 m/s². So the correct choice is B.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T13:32:55Z"
+  },
+  {
+    "question": "A long straight wire carries a current of 5 A. What is the magnitude of the magnetic field at a distance of 2 cm from the wire? (μ0 = 4π × 10⁻⁷ T·m/A)",
+    "answer": "A) 5 × 10^-5 T",
+    "explanation": "First, recall the formula for magnetic field around a long straight wire: B = μ0 I / (2πr). Second, substitute the given values: μ0 = 4π × 10⁻⁷ T·m/A, I = 5 A, r = 2 cm = 0.02 m. Third, calculate: B = (4π × 10⁻⁷ × 5) / (2π × 0.02) = (20 × 10⁻⁷) / 0.04 = 5 × 10⁻⁵ T. Therefore option A is correct.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:34:30Z"
+  },
+  {
+    "question": "A small ring of radius r is placed on the surface of a liquid. The surface tension of the liquid is T. What is the upward force due to surface tension on the ring? (Ignore the weight of the ring.) Options: A) 2πrT B) πrT C) 4πrT D) rT",
+    "answer": "A. 2πrT",
+    "explanation": "First: The liquid surface acts along the whole circular edge of the ring, and that edge length is 2πr. Second: Each small piece of the edge pulls with force T. Third: So the total upward force is T times the edge length: F = T × 2πr = 2πrT. Therefore option A is correct.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T13:35:36Z"
+  },
+  {
+    "question": "In Young's double-slit experiment, if the distance between the two slits is d = 0.5 mm, the distance from the slits to the screen is D = 2 m, and the wavelength of light used is λ = 600 nm, the fringe width β on the screen is given by β = λD/d. What is the value of β?",
+    "answer": "B 2.4 mm",
+    "explanation": "First, write the formula β = λD/d. Second, convert the given values to meters: λ = 600 nm = 6×10⁻⁷ m, d = 0.5 mm = 5×10⁻⁴ m, D = 2 m. Third, substitute and calculate β = (6×10⁻⁷ × 2) / (5×10⁻⁴) = 2.4×10⁻³ m = 2.4 mm.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:36:55Z"
+  },
+  {
+    "question": "The escape velocity from the surface of the Earth is about 11.2 km/s. What would be the escape velocity from the surface of a planet whose mass is four times that of the Earth and whose radius is twice that of the Earth?\nA. 5.6 km/s\nB. 11.2 km/s\nC. 15.8 km/s\nD. 22.4 km/s",
+    "answer": "C. 15.8 km/s",
+    "explanation": "First, recall the formula for escape velocity: v = √(2GM/R), where M is the mass of the planet and R is its radius. Second, substitute the new values: M' = 4M and R' = 2R. Then v' = √(2G × 4M / 2R) = √(2GM/R) × √2. Third, multiply the Earth's escape velocity by √2: v' = 1.414 × 11.2 ≈ 15.8 km/s. So the correct option is C.",
+    "extraSolution": "Extra point: Escape velocity can also be written as v = √(2gR), since g = GM/R². For the Earth: v = √(2 × 9.8 × 6.4 × 10⁶) ≈ √(1.2544 × 10⁸) ≈ 1.12 × 10⁴ m/s = 11.2 km/s, which matches. Also note that escape velocity does not depend on the mass of the escaping body or the direction of launch — it is fixed by the planet's mass and radius only.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T13:38:19Z"
   }
 ]

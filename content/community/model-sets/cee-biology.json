@@ -444,5 +444,61 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T11:10:14Z"
+  },
+  {
+    "question": "During aerobic respiration, what is the total net gain of ATP molecules produced from the complete oxidation of one molecule of glucose in a eukaryotic cell?\nA) 2 ATP\nB) 36 ATP\nC) 38 ATP\nD) 40 ATP",
+    "answer": "C) 38 ATP",
+    "explanation": "First, glycolysis in the cytoplasm splits glucose into two pyruvate molecules and gives a net gain of 2 ATP (4 ATP are made but 2 ATP are used in the early steps). Second, the two pyruvate molecules pass through the link reaction and the Krebs cycle in the mitochondrial matrix, giving 2 ATP in total (1 ATP per Krebs turn, and there are two turns). Third, the 10 NADH and 2 FADH2 molecules made in earlier stages release their energy through the electron transport chain in the inner mitochondrial membrane, giving 34 ATP (10 × 3 = 30 ATP from NADH and 2 × 2 = 4 ATP from FADH2). Fourth, adding all the stages: 2 + 2 + 34 = 38 ATP. Therefore, option C is correct; option A gives only the net glycolysis gain, option B and option D are not the standard totals for complete glucose oxidation.",
+    "extraSolution": "Extra note for deeper study: Some modern textbooks quote 36 or even 30-32 ATP instead of 38. This is because (1) the 2 NADH made in glycolysis must be carried into the mitochondrion by a shuttle system that can cost 2 ATP, giving 36, and (2) newer measurements show about 2.5 ATP per NADH and 1.5 ATP per FADH2, giving roughly 30-32 ATP in total. However, for the NEB Class 11 syllabus and CEE exam, the accepted classical figure is 38 ATP, so option C remains the best answer.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T13:33:53Z"
+  },
+  {
+    "question": "Which of the following best describes the function of the enzyme telomerase in human cells?",
+    "answer": "C) It extends the telomeres by adding repetitive DNA sequences to chromosome ends.",
+    "explanation": "First, telomerase is a ribonucleoprotein enzyme that adds DNA repeats to the ends of chromosomes. Second, it uses its internal RNA template to synthesize new DNA, thereby extending telomeres. Third, this activity prevents chromosome shortening during repeated cell divisions, which is essential in germ cells and stem cells.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:35:15Z"
+  },
+  {
+    "question": "Which statement about the transport of water in plants is correct?",
+    "answer": "B. Water moves through the xylem mainly by transpiration pull",
+    "explanation": "First, water is absorbed by root hairs from the soil and enters the xylem. Second, as water evaporates from leaves during transpiration, it creates a pull that draws water upward through the xylem. Third, cohesion between water molecules keeps the water column unbroken, so water moves mainly by transpiration pull.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T13:35:59Z"
+  },
+  {
+    "question": "In the human female reproductive cycle, the mid-cycle surge of luteinizing hormone (LH) most directly triggers which event?\n\nA. Proliferation of the endometrium\nB. Ovulation\nC. Formation of the corpus luteum\nD. Secretion of progesterone by the corpus luteum",
+    "answer": "B. Ovulation",
+    "explanation": "First, LH is secreted by the anterior pituitary and rises sharply near the middle of the menstrual cycle. Second, this LH surge causes the mature Graafian follicle to rupture. Third, the ovum is released from the ovary, which is called ovulation. The corpus luteum forms after ovulation, so it is not the event directly triggered by the surge.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T13:37:10Z"
+  },
+  {
+    "question": "Which of the following statements about meiosis in human cells is correct?",
+    "answer": "C. Meiosis reduces the chromosome number by half and produces four genetically different cells.",
+    "explanation": "Step 1: Meiosis consists of two consecutive cell divisions (meiosis I and meiosis II) that cut the chromosome number in half. Step 2: The process creates four daughter cells, and because of crossing over and independent assortment each cell has a unique genetic makeup. Step 3: Thus the statement that says meiosis reduces chromosome number by half and produces four genetically different cells is the right one.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:39:24Z"
   }
 ]

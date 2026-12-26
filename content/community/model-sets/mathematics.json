@@ -350,5 +350,50 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T11:04:10Z"
+  },
+  {
+    "question": "Solve the differential equation: dy/dx = (x^2 + y^2)/(2xy), given y = 2 when x = 1.",
+    "answer": "Step 1: Identify the equation as homogeneous.\nThe right side is (x² + y²)/(2xy), which is a function of y/x only, so the equation is homogeneous.\n\nStep 2: Put y = vx.\nThen dy/dx = v + x(dv/dx).\n\nSubstitute:\nv + x(dv/dx) = (x² + v²x²)/(2x·vx) = (1 + v²)/(2v)\n\nStep 3: Separate the variables.\nx(dv/dx) = (1 + v²)/(2v) − v = (1 + v² − 2v²)/(2v) = (1 − v²)/(2v)\n\nSo, 2v/(1 − v²) dv = dx/x\n\nStep 4: Integrate both sides.\n∫ 2v/(1 − v²) dv = ∫ dx/x\n\nLet u = 1 − v², du = −2v dv, so ∫ 2v/(1 − v²) dv = −ln|1 − v²|.\n\nThus, −ln|1 − v²| = ln|x| + C\n\nStep 5: Simplify.\nln|1 − v²| + ln|x| = C′ (where C′ = −C)\nln|x(1 − v²)| = C′\n\nTaking exponentials: x(1 − v²) = k, a constant k.\n\nStep 6: Put back v = y/x.\nx(1 − y²/x²) = k\nx − y²/x = k\ny² = x² − kx\n\nStep 7: Apply the condition y = 2 when x = 1.\n4 = 1 − k(1) ⟹ k = −3\n\nSo, y² = x² + 3x.\n\nFinal result: y² = x² + 3x.",
+    "explanation": "Why this is right, step by step:\n1. First, the equation is homogeneous because (x² + y²)/(2xy) depends only on y/x. So we set y = vx, which gives dy/dx = v + x(dv/dx).\n2. Second, substituting y = vx turns the equation into x(dv/dx) = (1 − v²)/(2v), which can be separated as 2v/(1 − v²) dv = dx/x.\n3. Third, integrating gives −ln|1 − v²| = ln|x| + C, which simplifies to x(1 − v²) = k.\n4. Fourth, replacing v by y/x gives y² = x² − kx.\n5. Finally, using y = 2 at x = 1 gives k = −3, so the particular solution is y² = x² + 3x. This satisfies both the differential equation and the given condition.",
+    "extraSolution": "Alternative check by substitution: Let y² = u, so 2y dy/dx = du/dx. The equation becomes dy/dx = (x² + y²)/(2xy). Multiplying both sides by 2y: 2y dy/dx = (x² + y²)/x = x + y²/x. So du/dx = x + u/x, which is linear: du/dx − (1/x)u = x. Integrating factor = e^{∫−1/x dx} = 1/x. Then d/dx(u/x) = 1. Integrating: u/x = x + C, so u = x² + Cx, i.e., y² = x² + Cx. Using y = 2 at x = 1 gives 4 = 1 + C, so C = 3. Hence y² = x² + 3x, which matches the earlier result.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T13:25:34Z"
+  },
+  {
+    "question": "Find the equation of the tangent and the normal to the curve y = x^3 - 3x at the point where x = 2.",
+    "answer": "Step 1: Find dy/dx. dy/dx = 3x^2 - 3.\nStep 2: At x = 2, slope m = 3(2)^2 - 3 = 9. Also y = (2)^3 - 3(2) = 8 - 6 = 2. So the point is (2, 2).\nStep 3: Tangent equation: y - 2 = 9(x - 2), so y = 9x - 16.\nStep 4: Normal slope = -1/9. Equation: y - 2 = -1/9 (x - 2). Multiply by 9: 9y - 18 = -x + 2, so x + 9y - 20 = 0.\nFinal result: Tangent: y = 9x - 16. Normal: x + 9y - 20 = 0.",
+    "explanation": "First, find the derivative of y = x^3 - 3x. Second, put x = 2 in the derivative to get the slope, and put x = 2 in the curve to get the point. Third, use the point-slope form for the tangent and normal. The tangent has slope 9, and the normal has slope -1/9 because its slope is the negative reciprocal of the tangent slope.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T13:26:58Z"
+  },
+  {
+    "question": "Find the equation of the circle passing through the points (2, 1), (0, 5) and (-1, 2). (4 marks)",
+    "answer": "Step 1: Let the general equation of a circle be x^2 + y^2 + Dx + Ey + F = 0. Step 2: Substitute the three points to obtain three equations: 5 + 2D + E + F = 0, 5E + F = -25, -D + 2E + F = -5. Step 3: Solve the system; from the second equation F = -25 -5E. Substituting in the first gives D -2E = 10. Substituting F in the third gives D +3E = -20. Solving these two equations yields E = -6, D = -2, and F = 5. Step 4: Write the equation: x^2 + y^2 - 2x - 6y + 5 = 0, which can be written as (x-1)^2 + (y-3)^2 = 5. Final result: (x-1)^2 + (y-3)^2 = 5.",
+    "explanation": "Step 1: Use the standard circle equation with unknown coefficients D, E, F. Step 2: Plug each point into the equation to get three linear equations in D, E, F. Step 3: Solve the linear system step by step, eliminating F first, then finding D and E, and finally F. Step 4: Insert the found values back into the general equation to obtain the required circle equation, which can also be expressed in centre‑radius form, confirming the result is correct.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T13:28:52Z"
+  },
+  {
+    "question": "A bag contains 5 red and 4 blue balls. Two balls are drawn at random one after another without replacement. (i) Find the probability that both balls are red. (ii) Find the probability that the balls are of different colours. (iii) Given that the second ball drawn is red, find the probability that the first ball drawn was blue.",
+    "answer": "Total balls = 5 + 4 = 9.\n\nStep 1: Probability that both balls are red.\nP(both red) = (5/9) × (4/8) = 20/72 = 5/18.\n\nStep 2: Probability that the balls are of different colours.\nThis happens as (red then blue) or (blue then red).\nP(red then blue) = (5/9) × (4/8) = 20/72 = 5/18.\nP(blue then red) = (4/9) × (5/8) = 20/72 = 5/18.\nP(different colours) = 5/18 + 5/18 = 10/18 = 5/9.\n\nStep 3: Conditional probability that the first ball was blue, given the second is red.\nLet A = first ball is blue, B = second ball is red.\nP(A ∩ B) = P(blue then red) = (4/9) × (5/8) = 20/72 = 5/18.\nP(second ball is red) = P(red then red) + P(blue then red)\n= (5/9)(4/8) + (4/9)(5/8) = 20/72 + 20/72 = 40/72 = 5/9.\nSo P(A|B) = P(A ∩ B)/P(B) = (5/18) ÷ (5/9) = (5/18) × (9/5) = 1/2.\n\nFinal answers:\n(i) P(both red) = 5/18\n(ii) P(different colours) = 5/9\n(iii) P(first was blue | second is red) = 1/2",
+    "explanation": "Why this is right, step by step:\nFirst, after one ball is taken, the total number of balls falls from 9 to 8, so the second draw uses denominator 8. This is why we multiply 5/9 by 4/8 for two reds.\nSecond, 'different colours' means red-blue or blue-red. These two cases cannot happen together, so we add their probabilities: 5/18 + 5/18 = 5/9.\nThird, for the condition 'the second ball is red', we use the conditional probability formula P(A|B) = P(A ∩ B)/P(B). The event 'second ball is red' can be reached in two ways: red then red, or blue then red. Adding gives P(second red) = 5/9. Dividing P(blue then red) = 5/18 by 5/9 gives 1/2.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T13:31:43Z"
   }
 ]
