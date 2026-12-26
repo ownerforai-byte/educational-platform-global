@@ -277,5 +277,60 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T05:53:43Z"
+  },
+  {
+    "question": "A galvanic cell is set up as Zn(s) | Zn²⁺(0.1 M) || Cu²⁺(1.0 M) | Cu(s) at 298 K. Given the standard cell potential E°cell = 1.10 V for the reaction Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), what is the emf of the cell under these conditions? (Use 2.303RT/F = 0.059 V at 298 K)",
+    "answer": "B) 1.13 V",
+    "explanation": "The Nernst equation for the cell reaction Zn(s) + Cu²⁺ → Zn²⁺ + Cu at 298 K is E = E° − (0.059/n) log Q, where n = 2 electrons are transferred. First, the reaction quotient Q = [Zn²⁺]/[Cu²⁺] = 0.1/1.0 = 0.1, and log 0.1 = −1. Second, substituting: E = 1.10 − (0.059/2)(−1) = 1.10 + 0.0295 = 1.1295 V. Third, since the anode concentration is lower than standard (0.1 M), the quotient term is negative, raising the emf above E°, so the cell emf is approximately 1.13 V, making option B correct; option A ignores the concentration effect, and C and D result from sign or stoichiometric (n) errors.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:40:42Z"
+  },
+  {
+    "question": "Which of the following molecules exhibits a trigonal bipyramidal shape according to VSEPR theory?",
+    "answer": "B) PCl5",
+    "explanation": "First, count the electron domains around the central atom; PCl5 has five bonding pairs and no lone pairs. Second, VSEPR predicts that five electron domains adopt a trigonal bipyramidal arrangement. Third, among the given choices, only PCl5 matches this geometry, while NH3 is trigonal pyramidal, H2O is bent, and CH4 is tetrahedral.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:41:33Z"
+  },
+  {
+    "question": "Which of the following statements is correct regarding the complex ion [Ni(CN)₄]²⁻? (Given: atomic number of Ni = 28)",
+    "answer": "B) It has a square planar geometry and is diamagnetic",
+    "explanation": "First, determine the oxidation state and d-electron count of nickel: each CN⁻ ligand carries a charge of −1, and the overall complex carries a charge of −2, so Ni is in the +2 oxidation state (Ni²⁺), with the electronic configuration 3d⁸ (two unpaired electrons in the free ion). Second, CN⁻ is a strong-field ligand according to the spectrochemical series, so it causes pairing of the two unpaired 3d electrons, leaving one vacant 3d orbital. Third, this vacant 3d orbital combines with the 4s and two 4p orbitals to give dsp² hybridization, which corresponds to a square planar geometry; since all electrons are now paired, the complex is diamagnetic with a magnetic moment of zero. Hence option B is correct; the other options wrongly describe it as tetrahedral or paramagnetic, which applies to weak-field tetrahedral complexes like [NiCl₄]²⁻.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:42:23Z"
+  },
+  {
+    "question": "In the compound potassium chlorate (KClO3), the oxidation state of chlorine is: A) +5 B) +3 C) +7 D) -1",
+    "answer": "A) +5",
+    "explanation": "First, assign the known oxidation numbers: potassium (K) is +1, each oxygen (O) is –2. Second, write the overall charge balance equation: (+1) + (oxidation state of Cl) + 3(–2) = 0. Third, solve for the oxidation state of Cl: Cl + 1 – 6 = 0 → Cl = +5, which corresponds to option A.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:43:45Z"
+  },
+  {
+    "question": "Which of the following statements about the reaction of an alkyl halide with aqueous KOH is correct? A) It follows SN1 mechanism only for primary halides. B) The rate depends on the concentration of both alkyl halide and KOH for a primary halide. C) The product is an alkene by elimination. D) The reaction is a free-radical substitution.",
+    "answer": "B",
+    "explanation": "First, aqueous KOH is a nucleophilic substitution medium that converts alkyl halides to alcohols. Second, for primary alkyl halides the reaction proceeds by the SN2 mechanism, whose rate law is Rate = k[alkyl halide][OH⁻], i.e., first order in each reactant. Third, option A is wrong because primary halides prefer SN2, option C is wrong since alkenes form with alcoholic KOH (elimination), and option D is wrong as free-radical substitution needs sunlight/UV and non-polar conditions.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T08:44:20Z"
   }
 ]

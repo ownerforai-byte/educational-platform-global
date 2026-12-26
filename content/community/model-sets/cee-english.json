@@ -295,5 +295,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T05:54:16Z"
+  },
+  {
+    "question": "Which of the following sentences uses the correct form after the verb 'enjoy'?",
+    "answer": "B) She enjoys swimming in the river.",
+    "explanation": "First, the verb 'enjoy' requires a gerund (verb+ing) as its complement. Second, examine each option: A uses the infinitive 'to swim', which is incorrect; B uses the gerund 'swimming', which matches the required form; C uses the past tense 'enjoyed' followed by an infinitive, which is also incorrect; D uses the present tense 'enjoys' but still takes an infinitive 'to play', which does not satisfy the gerund requirement. Third, therefore only option B correctly follows the verb 'enjoy' with a gerund.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:41:08Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: 'Each of the participants, along with the team leader, ______ required to submit the project report by Friday.'\n\nA) are\nB) is\nC) were\nD) have been",
+    "answer": "B) is",
+    "explanation": "First, identify the true subject: it is 'Each of the participants', and the pronoun 'each' is always grammatically singular, so it demands a singular verb. Second, the phrase 'along with the team leader' is merely a parenthetical additive phrase, not part of the subject, so it cannot change the verb's number — the verb must still agree with 'each', not with 'participants' or 'leader'. Third, the sentence states a present-day requirement, so the singular present form 'is required' is correct; option A ('are') and option D ('have been') are plural in agreement, and option C ('were') is plural and also wrongly shifts the sentence into the past tense.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:42:01Z"
+  },
+  {
+    "question": "Which of the following sentences uses the verb 'suggest' correctly with a gerund?",
+    "answer": "C) The teacher suggests studying harder for the exam.",
+    "explanation": "First, the subject 'The teacher' is third‑person singular, so the verb must agree in the present simple with –s, i.e., 'suggests'. Second, the verb 'suggest' is normally followed by a gerund (verb‑ing) or a that‑clause, not by an infinitive with 'to'. Third, examining the options: A lacks the –s and uses the base form, B uses the base form and an infinitive, D uses past tense with an infinitive; only C has correct subject‑verb agreement and the required gerund complement.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:43:04Z"
+  },
+  {
+    "question": "Choose the correct option to change the following sentence into reported (indirect) speech: 'I will meet you here tomorrow,' she said.",
+    "answer": "A) She said that she would meet me there the next day.",
+    "explanation": "First, the reporting verb 'said' is in the past tense, so the future modal 'will' must backshift to 'would' in reported speech. Second, words that point to the speaker's situation must also shift: 'here' becomes 'there' and 'tomorrow' becomes 'the next day' (or 'the following day') because the time and place of reporting differ from the time and place of speaking. Third, the other options fail: B keeps 'will,' 'here,' and 'tomorrow' unchanged; C backshifts the verb but leaves 'here' and 'tomorrow' unchanged; D wrongly backshifts 'will meet' to 'had met,' changing the meaning of a future promise into a past event.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:44:06Z"
+  },
+  {
+    "question": "Which of the following sentences uses 'whom' correctly?\nA) Who did you see at the party?\nB) To whom did you speak?\nC) Whom is coming to the meeting?\nD) Who are you?",
+    "answer": "B) To whom did you speak?",
+    "explanation": "First, recall that 'whom' is the objective case of the pronoun and is used after a preposition or as the object of a verb. Second, examine each option: A) uses 'who' as the subject of 'did see', which is incorrect because the pronoun is the object. C) uses 'whom' as the subject of 'is coming', which is wrong because the pronoun should be 'who' in the subject position. D) again uses 'who' as the subject of 'are you', which is incorrect for the same reason. Third, only option B places 'whom' after the preposition 'to', fulfilling the objective case requirement, so it is the only sentence that uses 'whom' correctly.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:45:40Z"
   }
 ]

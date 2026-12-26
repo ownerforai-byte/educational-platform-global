@@ -223,5 +223,49 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T05:45:47Z"
+  },
+  {
+    "question": "5. (a) What is meant by the depression of freezing point? [1] (b) 12.0 g of glucose (C6H12O6, molar mass = 180 g mol⁻¹) is dissolved in 250 g of water. Calculate the freezing point of the resulting solution. (Kf for water = 1.86 K kg mol⁻¹; freezing point of pure water = 273.15 K) [3] (c) Why is the depression of freezing point called a colligative property? [1]",
+    "answer": "(a) Depression of freezing point is the lowering of the freezing point of a pure solvent that occurs when a non-volatile solute is dissolved in it: ΔTf = Tf° − Tf, where Tf° is the freezing point of the pure solvent and Tf that of the solution.\n\n(b) Step 1 — Moles of glucose:\nn = mass ÷ molar mass = 12.0 g ÷ 180 g mol⁻¹ = 0.0667 mol\n\nStep 2 — Molality of the solution:\nMass of water = 250 g = 0.250 kg\nm = 0.0667 mol ÷ 0.250 kg = 0.267 mol kg⁻¹\n\nStep 3 — Depression in freezing point:\nΔTf = Kf × m = 1.86 K kg mol⁻¹ × 0.267 mol kg⁻¹ = 0.496 K ≈ 0.50 K\n\nStep 4 — Freezing point of the solution:\nTf = Tf° − ΔTf = 273.15 K − 0.496 K = 272.65 K (≈ −0.50 °C)\n\nFinal result: The solution freezes at 272.65 K, i.e. about 0.50 K lower than pure water (−0.50 °C).\n\n(c) It is a colligative property because the magnitude of ΔTf depends only on the number of moles of solute particles dissolved in a fixed mass of solvent, and not on the chemical nature (identity) of the solute.",
+    "explanation": "First, molality (mol kg⁻¹) is the correct concentration term here because the cryoscopic constant Kf is defined per kilogram of solvent; hence the mass of water actually taken (250 g = 0.250 kg) is used, not the total mass of the solution. Second, the relation ΔTf = Kf × m applies directly because glucose is a non-electrolyte — it neither dissociates nor associates in water, so the van't Hoff factor i = 1 and no correction factor is needed. Third, the sign and units confirm the answer: the solute always lowers the freezing point of the solvent, so Tf = Tf° − ΔTf = 273.15 K − 0.496 K = 272.65 K, and the units cancel correctly (K kg mol⁻¹ × mol kg⁻¹ = K), showing the solution freezes about 0.50 K below pure water.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:30:34Z"
+  },
+  {
+    "question": "A 25.0 mL aliquot of an aqueous solution containing Pb²⁺ ions is treated with excess I⁻ ions, precipitating PbI₂(s). The mass of the white precipitate obtained is 0.450 g. Calculate the solubility product constant (Ksp) of PbI₂ at 25 °C. (Molar mass of PbI₂ = 461.4 g mol⁻¹).",
+    "answer": "Ksp = 2.4 × 10⁻⁴ (dimensionless)",
+    "explanation": "Step 1: Determine the amount of PbI₂ precipitated. Moles = mass / molar mass = 0.450 g / 461.4 g mol⁻¹ = 9.75 × 10⁻⁴ mol. Step 2: Calculate the molar solubility (s) of PbI₂ in the 25.0 mL (0.0250 L) sample. s = moles / volume = 9.75 × 10⁻⁴ mol / 0.0250 L = 0.0390 M. Step 3: Write the expression for Ksp. For PbI₂ ⇌ Pb²⁺ + 2 I⁻, the equilibrium concentrations are [Pb²⁺] = s and [I⁻] = 2s, so Ksp = [Pb²⁺][I⁻]² = s × (2s)² = 4s³. Step 4: Substitute s = 0.0390 M into Ksp = 4 × (0.0390)³. (0.0390)³ = 5.95 × 10⁻⁵, thus Ksp = 4 × 5.95 × 10⁻⁵ = 2.38 × 10⁻⁴, which rounds to 2.4 × 10⁻⁴. The result is dimensionless.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:32:43Z"
+  },
+  {
+    "question": "Calculate the standard EMF of a galvanic cell made from Zn/Zn2+ and Cu/Cu2+ half‑cells. The standard reduction potentials are: Zn2+ + 2e− → Zn(s)   E° = −0.76 V; Cu2+ + 2e− → Cu(s)   E° = +0.34 V. Write the overall cell reaction and state the direction of electron flow.",
+    "answer": "E°cell = E°cathode – E°anode = (+0.34 V) – (−0.76 V) = +1.10 V.\nOverall cell reaction: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s).\nElectrons flow from the Zn electrode (anode) to the Cu electrode (cathode).",
+    "explanation": "First, identify the cathode as the half‑reaction with the higher (more positive) reduction potential, which is Cu²⁺/Cu (E° = +0.34 V); the Zn²⁺/Zn couple (E° = –0.76 V) serves as the anode. Second, calculate the standard cell potential using E°cell = E°cathode – E°anode, giving +1.10 V, and include the unit volts. Third, write the overall redox reaction by combining the oxidation of Zn (Zn → Zn²⁺ + 2e⁻) with the reduction of Cu²⁺ (Cu²⁺ + 2e⁻ → Cu), resulting in Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s). Finally, state that electrons are released at the anode (Zn) and travel through the external circuit to the cathode (Cu).",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:35:00Z"
+  },
+  {
+    "question": "21. (a) What is meant by the half-life of a reaction? [1]\n(b) The decomposition of dinitrogen pentoxide, 2N₂O₅ → 2N₂O₄ + O₂, is a first-order reaction with a half-life of 25.0 minutes at 25 °C. Calculate the rate constant of the reaction. [2]\n(c) Starting with an initial concentration of 0.200 M N₂O₅, how long will it take for 90% of the N₂O₅ to decompose? [3]",
+    "answer": "(a) The half-life (t½) of a reaction is the time required for the concentration of a reactant to fall to one-half of its initial value. [1]\n\n(b) For a first-order reaction:\nk = 0.693 / t½ = 0.693 / 25.0 min = 0.0277 min⁻¹\n∴ k ≈ 2.77 × 10⁻² min⁻¹ [2]\n\n(c) For a first-order reaction, the integrated rate equation is:\nt = (2.303 / k) × log(a / (a − x))\n\n90% decomposition means the remaining concentration is 10% of the initial:\na = 0.200 M, a − x = 0.020 M, so a / (a − x) = 0.200 / 0.020 = 10\n\nt = (2.303 / 0.0277 min⁻¹) × log(10)\n t = (2.303 / 0.0277) × 1.000 min\n t = 83.1 min\n\n∴ Time required for 90% decomposition ≈ 83.1 minutes (about 1 hour 23 minutes). [3]",
+    "explanation": "First, the half-life definition is standard: it applies to any order of reaction, but only for first-order reactions is t½ independent of the initial concentration. Second, since the reaction is first order, the half-life and rate constant are related by k = 0.693/t½; substituting t½ = 25.0 min gives k = 0.0277 min⁻¹, and the unit min⁻¹ (not mol⁻¹ L s⁻¹) confirms the first-order nature. Third, for part (c) the integrated first-order rate law t = (2.303/k) log[a/(a−x)] is used; 90% decomposition leaves 10% remaining, so a/(a−x) = 0.200/0.020 = 10 and log 10 = 1, giving t = 2.303/0.0277 = 83.1 min. Note that the initial concentration (0.200 M) cancels out in the ratio — for a first-order reaction the time for a given fraction of decomposition is independent of the starting concentration, which is why the answer depends only on k and the fraction decomposed.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:38:28Z"
   }
 ]

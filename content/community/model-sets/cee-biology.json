@@ -277,5 +277,60 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T05:53:52Z"
+  },
+  {
+    "question": "In C4 plants such as maize, CO2 is first fixed in mesophyll cells by PEP carboxylase, and the resulting 4-carbon acids are transported to bundle sheath cells where CO2 is released for RuBisCO. What is the primary adaptive advantage of this Kranz anatomy mechanism?\n\nA. It allows stomata to remain closed throughout the day, eliminating water loss entirely\nB. It concentrates CO2 around RuBisCO, thereby suppressing the oxygenase activity of the enzyme\nC. It enables the plant to fix atmospheric nitrogen alongside carbon dioxide\nD. It removes the requirement for ATP in the Calvin cycle",
+    "answer": "B. It concentrates CO2 around RuBisCO, thereby suppressing the oxygenase activity of the enzyme",
+    "explanation": "First, PEP carboxylase in the mesophyll cells has a very high affinity for CO2 (as bicarbonate) and does not bind O2, so carbon dioxide is captured efficiently even under conditions of partial stomatal closure. Second, the C4 acids formed (oxaloacetate, then malate or aspartate) are transported to the bundle sheath cells, where decarboxylation releases CO2 at a high local concentration around RuBisCO. Third, this raised CO2:O2 ratio drives RuBisCO to act predominantly as a carboxylase rather than an oxygenase, so photorespiration is strongly suppressed — the crucial advantage in hot, dry climates. Option A fails because stomata cannot remain shut all day and water loss is reduced, not eliminated; option C confuses carbon fixation with nitrogen fixation; option D is incorrect because the Calvin cycle still requires ATP and the C4 pathway actually costs an extra ATP per CO2.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T08:40:55Z"
+  },
+  {
+    "question": "Which enzyme removes RNA primers and replaces them with DNA nucleotides during prokaryotic DNA replication? A) DNA helicase B) DNA polymerase I C) DNA ligase D) Topoisomerase",
+    "answer": "B) DNA polymerase I",
+    "explanation": "First, primase synthesizes short RNA primers that initiate DNA synthesis. Second, the enzyme must both excise the RNA primer and fill the resulting gap with DNA nucleotides. Third, DNA polymerase I has 5'→3' exonuclease activity that removes the RNA primer and 5'→3' polymerase activity that synthesizes DNA to replace it, whereas DNA helicase unwinds the double helix, DNA ligase joins adjacent DNA fragments, and topoisomerase relieves supercoiling, none of which perform primer removal and replacement; therefore option B is correct.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:41:48Z"
+  },
+  {
+    "question": "A student observes a plant cell under a microscope and notes that the cell plate forms during cytokinesis. Which of the following best identifies the plant cell type and the mode of cell division it is undergoing?",
+    "answer": "C. A plant cell undergoing mitosis, where the cell plate forms at the metaphase plate and develops into the middle lamella",
+    "explanation": "First, the cell plate is a characteristic feature of plant cytokinesis, formed by the fusion of Golgi-derived vesicles at the equator of the dividing cell. Second, this process occurs during mitosis (and not meiosis exclusively), specifically after telophase, when the phragmoplast guides vesicle fusion. Third, the cell plate matures into the middle lamella, which separates the two daughter cells, confirming that the cell is a plant cell undergoing mitotic division.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T08:42:24Z"
+  },
+  {
+    "question": "A patient with untreated diabetes mellitus excretes very large volumes of urine. Which of the following is the most direct explanation for this polyuria?\nA. The filtered load of glucose exceeds the transport maximum of the carriers in the proximal convoluted tubule, so unreabsorbed glucose remains in the tubular fluid and holds water there osmotically\nB. Secretion of antidiuretic hormone (ADH) from the posterior pituitary is reduced, so the collecting duct becomes impermeable to water\nC. The counter-current multiplier of the loop of Henle is enhanced, producing a steeper medullary osmotic gradient\nD. Aldosterone secretion increases, so more Na+ is reabsorbed in the distal convoluted tubule",
+    "answer": "A. The filtered load of glucose exceeds the transport maximum of the carriers in the proximal convoluted tubule, so unreabsorbed glucose remains in the tubular fluid and holds water there osmotically",
+    "explanation": "First, glucose in the filtrate is reabsorbed almost entirely in the proximal convoluted tubule by Na+-dependent co-transporters (SGLT), which like all carriers have a limited transport maximum; the renal threshold is about 180 mg/dL of blood glucose. Second, in untreated diabetes mellitus blood glucose rises above this threshold, the carriers become saturated, and the excess glucose is left behind in the tubular fluid and finally in the urine. Third, glucose is an osmotically active solute, so it retains water in the tubule lumen by osmosis, and the resulting osmotic diuresis produces the large urine volume of polyuria (accompanied by polydipsia). Option B describes diabetes insipidus, not diabetes mellitus, where ADH is normal or even raised; option C concerns urine concentration, not the cause of the diuresis; option D would increase Na+ reabsorption and so reduce, not increase, urine volume.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T08:43:50Z"
+  },
+  {
+    "question": "Which of the following statements accurately describes the function of guard cells in plant leaves?",
+    "answer": "B) They regulate the opening and closing of stomata to control gas exchange and transpiration.",
+    "explanation": "First, the question asks for the specific role of guard cells. Second, guard cells are specialized epidermal cells that surround each stoma and modify their turgor pressure to open or close the pore, thereby regulating CO2 entry and water loss. Third, this function matches option B, while options A, C, and D describe unrelated processes (photosynthesis, hormone production, and starch storage) that are not performed by guard cells.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T08:44:35Z"
   }
 ]
