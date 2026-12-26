@@ -185,5 +185,60 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T04:07:26Z"
+  },
+  {
+    "question": "Identify the correct passive voice transformation of the following sentence: \"The committee has been reviewing the budget proposals for weeks.\"\nA) The budget proposals have been being reviewed by the committee for weeks.\nB) The budget proposals have been reviewed by the committee for weeks.\nC) The budget proposals were being reviewed by the committee for weeks.\nD) The budget proposals are being reviewed by the committee for weeks.",
+    "answer": "A) The budget proposals have been being reviewed by the committee for weeks.",
+    "explanation": "First, recognize that the active sentence uses the present perfect continuous tense (\"has been reviewing\"), which requires the specific passive structure \"has/have been being + past participle\". Second, shift the original object (\"the budget proposals\") to the subject position and attach the correct passive verb phrase while preserving the original time expression (\"for weeks\"). Third, eliminate the incorrect options by verifying tense accuracy: option B drops the continuous aspect, option C incorrectly shifts to the past perfect continuous, and option D changes to the present continuous, all of which violate standard voice transformation rules.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T05:01:06Z"
+  },
+  {
+    "question": "Choose the correct option to complete the sentence: 'Each of the participants ___ required to submit the assignment by Friday.' A) are B) is C) were D) have been",
+    "answer": "B) is",
+    "explanation": "First, the true grammatical subject of the sentence is 'Each,' an indefinite pronoun that is always treated as singular. Second, the phrase 'of the participants' is only a prepositional modifier; the plural noun 'participants' cannot change the number of the subject. Third, because the subject is singular and the sentence is in the simple present tense, the singular verb 'is' agrees correctly, whereas 'are,' 'were,' and 'have been' are plural forms that create a subject-verb agreement error.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:02:01Z"
+  },
+  {
+    "question": "Which of the following sentences has correct subject–verb agreement with a collective noun in the present continuous tense?\n\nA) The committee are discussing the proposal.\n\nB) The committee is discussing the proposal.\n\nC) The committee have been discussing the proposal.\n\nD) The committee were discussing the proposal.",
+    "answer": "B) The committee is discussing the proposal.",
+    "explanation": "1. A collective noun such as \"committee\" is treated as a singular entity, so it takes a singular verb.\n2. In the present continuous tense the verb form is \"is …ing\" for singular subjects.\n3. Option A uses the plural verb \"are\", which is incorrect.  Option C incorrectly uses the plural auxiliary \"have\" in a continuous construction.  Option D uses the past tense auxiliary \"were\", which is not present continuous.  Only Option B uses the singular auxiliary \"is\" with the continuous form \"discussing\", giving the correct present‑continuous agreement.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T05:02:51Z"
+  },
+  {
+    "question": "Choose the correct reported speech transformation of the following sentence: She said, 'I will submit my project tomorrow.' A) She said that she will submit her project tomorrow. B) She said that she would submit her project the next day. C) She said that she would submit her project tomorrow. D) She said that I would submit my project the next day.",
+    "answer": "B) She said that she would submit her project the next day.",
+    "explanation": "First, the reporting verb 'said' is in the past tense, so the tense in the quoted speech must shift back one step: 'will' becomes 'would'; this rules out option A. Second, pronouns must change from first person to third person when reporting: 'I' becomes 'she' and 'my' becomes 'her'; this rules out option D, which keeps 'I' and 'my'. Third, time expressions also shift in reported speech: 'tomorrow' becomes 'the next day' because the moment of speaking has changed; option C incorrectly retains 'tomorrow', so only option B applies all three backshift rules correctly.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:04:03Z"
+  },
+  {
+    "question": "Which of the following sentences contains a dangling modifier? A) Walking through the park, the flowers were in full bloom. B) After finishing his homework, John went to play basketball. C) The teacher explained the lesson, and the students listened attentively. D) Running quickly, we saw the finish line.",
+    "answer": "A) Walking through the park, the flowers were in full bloom.",
+    "explanation": "First, look for a participial phrase that modifies the subject of the main clause. Second, in option A the phrase \"Walking through the park\" appears to describe the flowers, but flowers cannot walk, so the modifier is dangling. Third, options B, C and D have subjects that logically perform the action described, so they are not dangling; thus A is the only correct choice.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:05:13Z"
   }
 ]

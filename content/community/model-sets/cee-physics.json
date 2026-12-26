@@ -167,5 +167,60 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T04:06:16Z"
+  },
+  {
+    "question": "The molar specific heat capacity of an ideal gas at constant pressure ($C_p$) is measured to be 7 cal mol\\(^{-1}\\) K\\(^{-1}\\). Given the universal gas constant $R = 2$ cal mol\\(^{-1}\\) K\\(^{-1}\\), what is the molar specific heat capacity at constant volume ($C_v$) for this gas?",
+    "answer": "C. 5 cal mol\\(^{-1}\\) K\\(^{-1}\\)",
+    "explanation": "1. Recall the relationship between molar specific heats at constant pressure ($C_p$) and constant volume ($C_v$) for an ideal gas, known as Mayer's formula: $C_p = C_v + R$. 2. Identify the given values: $C_p = 7$ cal mol\\(^{-1}\\) K\\(^{-1}\\) and $R = 2$ cal mol\\(^{-1}\\) K\\(^{-1}\\). 3. Substitute the values into the formula to solve for $C_v$: $C_v = C_p - R$. 4. Therefore, $C_v = 7 - 2 = 5$ cal mol\\(^{-1}\\) K\\(^{-1}\\).",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T05:00:21Z"
+  },
+  {
+    "question": "A thin circular loop of radius 10 cm carries a steady current of 5 A. The magnitude of the magnetic field at the centre of the loop is:",
+    "answer": "C: 3.14×10⁻⁵ T",
+    "explanation": "Step 1: Recognise that the magnetic field at the centre of a single circular loop of radius R carrying current I is given by B = μ₀I/(2R). Step 2: Substitute the given values: μ₀ = 4π × 10⁻⁷ T·m/A, I = 5 A, R = 0.10 m. Step 3: Compute B = (4π × 10⁻⁷ × 5)/(2 × 0.10) = (20π × 10⁻⁷)/0.20 = 100π × 10⁻⁷ ≈ 3.14 × 10⁻⁵ T. Thus option C is correct.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T05:01:12Z"
+  },
+  {
+    "question": "A planet has a mass twice that of the Earth and a radius twice that of the Earth. The escape velocity from the surface of this planet is nearly (take escape velocity at the Earth's surface = 11.2 km/s):\nA) 5.6 km/s\nB) 11.2 km/s\nC) 15.8 km/s\nD) 22.4 km/s",
+    "answer": "B) 11.2 km/s",
+    "explanation": "First, the escape velocity from a planet's surface is v_e = √(2GM/R), so it depends only on the ratio M/R, not on M and R separately. Second, substituting the planet's values, M' = 2M and R' = 2R, gives v_e' = √(2G(2M)/(2R)) = √(2GM/R), which is exactly the same expression as for the Earth. Third, since the mass-to-radius ratio is unchanged, the escape velocity remains 11.2 km/s (option B); 22.4 km/s (D) comes from doubling only the mass, 5.6 km/s (A) from doubling only the radius, and 15.8 km/s (C) from multiplying by √2 incorrectly, which are the standard distractors.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:02:13Z"
+  },
+  {
+    "question": "A long straight conductor carrying a steady current I is placed in free space. The magnetic field at a distance r from the conductor is given by B = μ₀I/(2πr). If the current is increased to 2I and the distance is decreased to r/2, the magnetic field at the new point is:",
+    "answer": "B) 4B",
+    "explanation": "First, recall the formula for the magnetic field around a long straight wire: B = μ₀I/(2πr). Second, substitute the new current (2I) and the new distance (r/2) into the formula: B' = μ₀(2I)/(2π(r/2)) = μ₀(2I)·2/(2πr) = 4·μ₀I/(2πr) = 4B. Third, the new magnetic field is four times the original, which matches option B) 4B.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:03:13Z"
+  },
+  {
+    "question": "A radioactive isotope has a half-life of 15 days. If the initial mass of a pure sample of this isotope is 64 g, what mass of the isotope remains undecayed after 60 days?\nA) 2 g\nB) 4 g\nC) 8 g\nD) 16 g",
+    "answer": "B) 4 g",
+    "explanation": "First, determine the number of half-lives elapsed: n = total time / half-life = 60 days ÷ 15 days = 4 half-lives. Second, in each half-life the undecayed mass is halved, so the remaining fraction is (1/2)^n = (1/2)^4 = 1/16. Third, multiply the initial mass by this fraction: remaining mass = 64 g × (1/16) = 4 g. Note the distractors arise from miscounting half-lives: C (8 g) corresponds to 3 half-lives, D (16 g) to 2 half-lives, and A (2 g) to 5 half-lives — hence the single best answer is B.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:04:22Z"
   }
 ]

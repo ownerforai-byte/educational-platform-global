@@ -167,5 +167,60 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T04:06:40Z"
+  },
+  {
+    "question": "During which sub-stage of prophase I of meiosis does crossing over between homologous chromosomes take place?\nA) Leptotene\nB) Zygotene\nC) Pachytene\nD) Diplotene",
+    "answer": "C) Pachytene",
+    "explanation": "First, recall the sequence of prophase I sub-stages: leptotene → zygotene → pachytene → diplotene → diakinesis. Second, in zygotene homologous chromosomes pair by synapsis to form bivalents held by the synaptonemal complex, but no exchange of genetic material has yet occurred. Third, in pachytene, recombination nodules appear along the synaptonemal complex and crossing over occurs between non-sister chromatids of homologous chromosomes, producing new allele combinations (chiasmata only become visibly separated later in diplotene when the synaptonemal complex dissolves). Hence the correct option is C) Pachytene.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:00:39Z"
+  },
+  {
+    "question": "During each cycle of PCR, the temperature is raised to ~95°C. What is the main purpose of this step?",
+    "answer": "A) Denaturation of the double‑stranded DNA template",
+    "explanation": "First, the heating step to ~95°C separates the two strands of the template DNA, which is called denaturation. Second, this step is essential because only single‑stranded DNA can serve as a template for primer annealing in the subsequent cooler step. Third, the other options describe steps that occur at different temperatures or are unrelated to the heating step, therefore the correct choice is A.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:01:51Z"
+  },
+  {
+    "question": "Which of the following best describes the role of the enzyme DNA ligase during DNA replication?",
+    "answer": "B",
+    "explanation": "First, DNA replication is semi-conservative and involves helicase unwinding the duplex, primase laying down RNA primers, and DNA polymerase extending new strands only in the 5'→3' direction. Second, because the two template strands are antiparallel, the lagging strand is made discontinuously as short Okazaki fragments, each beginning with an RNA primer. Third, DNA ligase seals the nicks between adjacent fragments by catalysing phosphodiester bond formation between the 3'-OH of one fragment and the 5'-phosphate of the next, producing a continuous sugar-phosphate backbone. Option A describes helicase, option C describes primase (RNA polymerase), and option D is incorrect because nucleotides enter as deoxynucleoside triphosphates and DNA polymerase releases pyrophosphate, not ligase.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:02:28Z"
+  },
+  {
+    "question": "In a grassland ecosystem, the primary producers fix 20,000 kJ m⁻² yr⁻¹ of energy. If the ecological efficiency between trophic levels is 10%, how much energy is available to the secondary consumers?\n\nA. 2,000 kJ m⁻² yr⁻¹\nB. 200 kJ m⁻² yr⁻¹\nC. 20 kJ m⁻² yr⁻¹\nD. 2 kJ m⁻² yr⁻¹",
+    "answer": "B. 200 kJ m⁻² yr⁻¹",
+    "explanation": "First, identify the trophic levels: producers → primary consumers → secondary consumers. Second, apply the 10% law at each transfer: energy at primary consumers = 20,000 × 10/100 = 2,000 kJ m⁻² yr⁻¹. Third, transfer again to secondary consumers: 2,000 × 10/100 = 200 kJ m⁻² yr⁻¹, so option B is correct.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T05:03:31Z"
+  },
+  {
+    "question": "Which of the following statements best explains how transpiration pull generates sufficient tension to lift water to the top of tall trees? A) Water molecules are actively pumped upward by ATP-dependent proton pumps in xylem parenchyma cells. B) Adhesive forces between water and xylem walls create a positive pressure that pushes water upward against gravity. C) Cohesive forces between water molecules and adhesive forces with xylem walls, combined with transpirational loss, create a continuous negative pressure gradient. D) Root pressure actively pushes water upward through the xylem, compensating for the loss of water through stomata.",
+    "answer": "C) Cohesive forces between water molecules and adhesive forces with xylem walls, combined with transpirational loss, create a continuous negative pressure gradient.",
+    "explanation": "First, transpiration from leaf stomata removes water molecules, creating a suction force (negative pressure or tension) in the leaf mesophyll cells that extends into the xylem vessels. Second, water molecules maintain a continuous, unbroken column through strong cohesion (hydrogen bonding between water molecules) and adhesion (attraction to xylem wall surfaces), allowing this tension to be transmitted all the way to the roots without the column fracturing. Third, because root pressure cannot exceed ~2 atmospheres (insufficient for heights >10 m) and no ATP-driven pumps exist in the dead xylem tissue, only the cohesive-tension mechanism driven by transpirational loss can theoretically explain sustained, high-velocity water ascent in tall trees.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T05:04:47Z"
   }
 ]

@@ -135,5 +135,49 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T03:59:03Z"
+  },
+  {
+    "question": "(a) State Hess's law of constant heat summation. [2]\n(b) The standard enthalpies of combustion of C(s), H₂(g) and CH₄(g) are −393.5 kJ mol⁻¹, −285.8 kJ mol⁻¹ and −890.3 kJ mol⁻¹ respectively. Using Hess's law, calculate the standard enthalpy of formation of methane, CH₄(g). [4]",
+    "answer": "(a) Hess's law: The total enthalpy change of a chemical reaction is the same whether the reaction is carried out in a single step or in several steps, i.e. the enthalpy change depends only on the initial and final states of the system and not on the path followed.\n\n(b) Target (formation) equation: C(s) + 2H₂(g) → CH₄(g), ΔH°f = ?\n\nGiven combustion data:\n(1) C(s) + O₂(g) → CO₂(g)   ΔH°c = −393.5 kJ mol⁻¹\n(2) H₂(g) + ½O₂(g) → H₂O(l)   ΔH°c = −285.8 kJ mol⁻¹\n(3) CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)   ΔH°c = −890.3 kJ mol⁻¹\n\nBy Hess's law, ΔH°f(CH₄) = ΔH°c(C) + 2 × ΔH°c(H₂) − ΔH°c(CH₄)\n= (−393.5) + 2(−285.8) − (−890.3)\n= −393.5 − 571.6 + 890.3\n= −74.8 kJ mol⁻¹\n\n∴ The standard enthalpy of formation of methane, ΔH°f(CH₄) = −74.8 kJ mol⁻¹ (exothermic).",
+    "explanation": "First, the formation reaction C(s) + 2H₂(g) → CH₄(g) cannot be measured directly in a calorimeter because carbon does not combine cleanly with hydrogen under laboratory conditions, so Hess's law is used with combustion data, which are easily and accurately measurable.\nSecond, the target equation is built from the given equations: carbon and hydrogen appear as reactants in the formation equation, so their combustion enthalpies are added on the right-hand side (hydrogen doubled because the formation equation needs 2H₂), while methane appears as a product, so its combustion equation is reversed and its enthalpy is subtracted. The CO₂ and H₂O terms cancel from both sides, leaving exactly C + 2H₂ → CH₄.\nThird, the arithmetic check: 2 × (−285.8) = −571.6 kJ mol⁻¹; then −393.5 − 571.6 = −965.1 kJ mol⁻¹; finally −965.1 + 890.3 = −74.8 kJ mol⁻¹. The negative sign confirms that forming methane from its elements releases energy, which agrees with the accepted tabulated value of about −74.8 kJ mol⁻¹, so the answer is consistent and complete.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:51:22Z"
+  },
+  {
+    "question": "Question: The standard Gibbs free energy change for the reaction A(g) ⇌ B(g) at 298 K is ΔG° = –5.0 kJ mol⁻¹. (a) Write the thermodynamic relationship between ΔG° and the equilibrium constant Kp. [1] (b) Calculate Kp at 298 K. [2] (c) If the initial partial pressures are P_A = 2.0 atm and P_B = 1.0 atm, calculate the reaction quotient Q and state whether the reaction proceeds forward, backward or is at equilibrium. [1]",
+    "answer": "(a) ΔG° = –RT ln Kp ⇒ Kp = e^(–ΔG°/RT). (b) Using R = 8.314 J mol⁻¹ K⁻¹, T = 298 K, ΔG° = –5.0 kJ mol⁻¹ = –5000 J mol⁻¹, Kp = e^(5000/(8.314×298)) = e^(2.018) ≈ 7.5 (dimensionless). (c) Q = P_B / P_A = 1.0 atm / 2.0 atm = 0.50; since Q < Kp, the reaction proceeds forward (toward products).",
+    "explanation": "First, the relationship ΔG° = –RT ln Kp is rearranged to Kp = e^(–ΔG°/RT). Then substitute R = 8.314 J mol⁻¹ K⁻¹, T = 298 K and ΔG° = –5.0 kJ mol⁻¹ = –5000 J mol⁻¹ to obtain Kp = e^(5000/(8.314×298)) ≈ e^(2.018) ≈ 7.5, a dimensionless constant. Next, the reaction quotient Q is calculated as Q = P_B / P_A = 1.0 atm / 2.0 atm = 0.50. Because Q is less than Kp (0.50 < 7.5), the system is not at equilibrium and the reaction proceeds in the forward direction (toward B) until equilibrium is reached.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:53:31Z"
+  },
+  {
+    "question": "Calculate the pH of a 0.10 M solution of acetic acid (CH₃COOH) at 25 °C, given Ka = 1.8 × 10⁻⁵. (4 marks)",
+    "answer": "Step 1: Write the dissociation equilibrium: CH₃COOH ⇌ CH₃COO⁻ + H⁺\nKa = [CH₃COO⁻][H⁺]/[CH₃COOH] = x·x/(0.10 – x) ≈ x²/0.10 (assuming x ≪ 0.10)\n=> x² = Ka·0.10 = 1.8 × 10⁻⁵ × 0.10 = 1.8 × 10⁻⁶\n=> x = √(1.8 × 10⁻⁶) = 1.34 × 10⁻³ M (this is [H⁺])\nStep 2: pH = –log₁₀[H⁺] = –log₁₀(1.34 × 10⁻³) = 2.87\nFinal result: pH = 2.87 (unit‑less).",
+    "explanation": "First, the equilibrium expression for the weak acid is written and the approximation x ≪ C is applied to simplify Ka = x²/C. Second, the numerical value of x (the hydrogen ion concentration) is obtained by taking the square root of Ka·C, giving [H⁺] = 1.34 × 10⁻³ M. Third, the pH is calculated using the definition pH = –log₁₀[H⁺], which yields 2.87. Therefore the calculated pH of the 0.10 M acetic acid solution is 2.87.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:55:34Z"
+  },
+  {
+    "question": "An electrochemical cell is set up as: Zn(s) | Zn²⁺(0.1 M) || Cu²⁺(0.01 M) | Cu(s) at 25 °C. Given E°(Zn²⁺/Zn) = −0.76 V and E°(Cu²⁺/Cu) = +0.34 V (F = 96500 C mol⁻¹, R = 8.314 J K⁻¹ mol⁻¹). [6]\n(a) Write the overall cell reaction and calculate the standard cell potential, E°cell. [2]\n(b) Calculate the EMF of the cell at 25 °C using the Nernst equation. [2]\n(c) Calculate the equilibrium constant K for the cell reaction at 25 °C. [2]",
+    "answer": "(a) The half-reactions are:\nAnode (oxidation): Zn(s) → Zn²⁺(aq) + 2e⁻\nCathode (reduction): Cu²⁺(aq) + 2e⁻ → Cu(s)\nOverall cell reaction: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s); n = 2 electrons transferred.\nE°cell = E°(cathode) − E°(anode) = E°(Cu²⁺/Cu) − E°(Zn²⁺/Zn) = (+0.34) − (−0.76) = +1.10 V\n\n(b) Nernst equation at 25 °C (298 K):\nE = E°cell − (0.0591/n) log([Zn²⁺]/[Cu²⁺])\nE = 1.10 − (0.0591/2) × log(0.1/0.01)\nE = 1.10 − (0.02955) × log(10)\nE = 1.10 − 0.02955 × 1\nE = 1.10 − 0.02955 ≈ 1.07 V (1.0705 V)\n\n(c) At equilibrium, E = 0, so E°cell = (0.0591/n) log K\nlog K = nE°cell/0.0591 = (2 × 1.10)/0.0591 = 2.20/0.0591 = 37.23\nK = 10^37.23 ≈ 1.7 × 10^37\n\nFinal results: E°cell = +1.10 V; E_cell ≈ 1.07 V at the given concentrations; K ≈ 1.7 × 10^37 (equilibrium strongly favours the products Zn²⁺ and Cu).",
+    "explanation": "First, the cell potential is found by combining the two standard reduction potentials: E°cell = E°cathode − E°anode = 0.34 − (−0.76) = 1.10 V, and adding the half-reactions (electrons cancel, n = 2) gives Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), which is spontaneous because zinc is above copper in the electrochemical series. Second, the Nernst equation corrects E° for non-standard concentrations: the reaction quotient Q = [Zn²⁺]/[Cu²⁺] = 0.1/0.01 = 10, and since Q appears as log(Q) multiplied by 0.0591/n = 0.02955, the EMF drops by 0.02955 V, giving E = 1.10 − 0.02955 ≈ 1.07 V — lower than E° because the product concentration (Zn²⁺) exceeds the reactant concentration (Cu²⁺). Third, at equilibrium no net current flows, so E = 0 and the Nernst equation reduces to log K = nE°/0.0591; inserting n = 2 and E° = 1.10 V gives log K = 37.23, hence K ≈ 1.7 × 10^37, an enormous value confirming that the reaction goes essentially to completion — consistent with the large positive cell potential.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:58:12Z"
   }
 ]

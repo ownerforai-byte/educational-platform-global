@@ -167,5 +167,60 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T04:06:17Z"
+  },
+  {
+    "question": "A buffer solution is prepared by mixing 100 mL of 0.1 M CH3COOH with 100 mL of 0.2 M CH3COONa. Given Ka of acetic acid = 1.8 × 10⁻⁵, the pH of the resulting buffer is: (A) 4.44 (B) 4.74 (C) 5.04 (D) 7.00",
+    "answer": "C) 5.04",
+    "explanation": "First, calculate pKa: pKa = −log(1.8 × 10⁻⁵) = 5.00 − log 1.8 = 5.00 − 0.26 = 4.74. Second, apply the Henderson–Hasselbalch equation for an acidic buffer: pH = pKa + log([salt]/[acid]). Since equal volumes (100 mL each) are mixed, both concentrations are diluted equally, so the ratio stays [CH3COONa]/[CH3COOH] = 0.2/0.1 = 2. Third, compute pH = 4.74 + log 2 = 4.74 + 0.30 = 5.04, confirming option C; option B would hold only for equimolar salt and acid, while D is the neutral water value and A would correspond to the acid-rich ratio 0.1/0.2.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:00:30Z"
+  },
+  {
+    "question": "Which of the following correctly describes the trend of ionization enthalpy for elements moving from left to right across a period?",
+    "answer": "B) It increases because the effective nuclear charge experienced by the outer electrons increases.",
+    "explanation": "First, ionization enthalpy is the energy required to remove an electron from a gaseous atom. Second, as we move left to right across a period, the nuclear charge increases while the added electrons enter the same principal energy level, so shielding remains nearly constant and the effective nuclear charge (Z_eff) felt by the outer electrons rises. Third, a higher Z_eff pulls the electron cloud tighter, making electron removal more difficult and thus causing ionization enthalpy to increase; this matches option B, while options A, C, and D either state the opposite trend or give incorrect reasons.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:01:40Z"
+  },
+  {
+    "question": "For the galvanic cell Zn(s) | Zn2+(0.1 M) || Cu2+(1.0 M) | Cu(s) operating at 298 K, given E°(Cu2+/Cu) = +0.34 V and E°(Zn2+/Zn) = -0.76 V, the EMF of the cell is: A) 1.07 V  B) 1.10 V  C) 1.13 V  D) 1.16 V",
+    "answer": "C) 1.13 V",
+    "explanation": "First, write the cell reaction from the notation: Zn(s) + Cu2+(aq) → Zn2+(aq) + Cu(s), in which n = 2 electrons are transferred per mole of reaction. Second, calculate the standard cell EMF: E°cell = E°cathode - E°anode = (+0.34) - (-0.76) = +1.10 V. Third, apply the Nernst equation at 298 K: E = E°cell - (0.0592/n) log([Zn2+]/[Cu2+]) = 1.10 - (0.0592/2) × log(0.1/1.0) = 1.10 - (0.0296 × (-1)) = 1.10 + 0.0296 ≈ 1.13 V. Option B is wrong because it ignores the concentration correction, option A arises from a sign error in the Nernst term, and option D results from using 0.0592 without dividing by n = 2.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T05:02:27Z"
+  },
+  {
+    "question": "Which of the following molecules has a central atom that is sp2 hybridized and exhibits a trigonal planar molecular geometry?",
+    "answer": "A) BF3",
+    "explanation": "First, examine the hybridization of the central atom in each option: BF3 has sp2, CO2 is sp, CH4 is sp3, and NH3 is sp3. Second, sp2 hybridization corresponds to a trigonal planar geometry with 120° bond angles. Third, only BF3 matches both the sp2 hybridization and trigonal planar shape, making option A the correct choice.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T05:03:27Z"
+  },
+  {
+    "question": "Which of the following statements about the reaction of a primary amine with nitrous acid (NaNO2 + HCl) at low temperature (0–5 °C) is correct?",
+    "answer": "C. Ethylamine gives ethanol, nitrogen gas and water; the nitrogen gas released is used in the estimation of amino nitrogen.",
+    "explanation": "First, aliphatic primary amines react with nitrous acid (generated in situ from NaNO2 and HCl) at 0–5 °C to form an unstable diazonium salt, which immediately decomposes to give a carbocation. Second, the carbocation reacts with water to form the corresponding alcohol, with liberation of N2 gas and water, e.g. C2H5NH2 + HNO2 → C2H5OH + N2 + H2O. Third, because one mole of N2 is liberated per mole of –NH2 group, measuring the volume of nitrogen gas evolved is the basis of the estimation of amino nitrogen; hence option C is correct, while aromatic primary amines (not aliphatic) give stable diazonium salts and secondary/tertiary amines give N-nitrosamines or no N2.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T05:04:23Z"
   }
 ]

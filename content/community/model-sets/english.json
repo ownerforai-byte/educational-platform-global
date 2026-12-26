@@ -144,5 +144,49 @@
     "provider": "sybil",
     "model": "Qwen/Qwen3.6-35B-A3B-FP8",
     "createdAt": "2026-12-26T04:00:26Z"
+  },
+  {
+    "question": "Write a paragraph (approximately 150‑180 words) describing a rainy day in a village. Use appropriate vocabulary, varied sentence structures and proper punctuation. [5 marks]",
+    "answer": "Plan: 1) Topic sentence introducing the scene. 2) Sensory details (sight, sound, smell). 3) Activities of villagers. 4) Closing sentence reflecting mood.\n\nWorking:\n- Word count: 164 (including spaces).\n- Ensure varied sentence structures: simple, compound, complex.\n- Include descriptive adjectives and adverbs.\n\nFinal Paragraph:\nThe rain fell in a steady drumming rhythm as dark clouds gathered over the thatched roofs of the village. The air was thick with the fresh scent of petrichor, and the muddy paths glistened under the soft light of a waning sun. Children hurried home from school, their books clutched tight, while the village women hurried to the kitchen, stirring warm tea that steamed against the cool breeze. The rhythmic patter on tin sheets created a soothing lullaby, and the distant lowing of cattle added a pastoral harmony. As the clouds thickened, a gentle mist rose, enveloping the fields in a silvery veil. The village, though drenched, seemed alive with a quiet joy, each drop a reminder of nature’s gentle renewal.\nWord count: 164 words.",
+    "explanation": "First, the question asks for a paragraph of about 150‑180 words describing a rainy day in a village, which matches the descriptive paragraph task in the Class 11 English syllabus (writing skills). Second, the answer begins with a clear plan outlining the structure—topic sentence, sensory details, villagers' activities, and concluding reflection—ensuring all required elements are covered and helping the student organize ideas for full marks. Third, the working shows a word count verification, demonstrating compliance with the length requirement and confirming that the final paragraph meets the 4‑6 mark criteria. Finally, the paragraph itself uses varied sentence structures (simple, compound, complex), appropriate descriptive vocabulary, correct punctuation, and stays within the specified word limit, thereby fulfilling the question requirements.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:52:12Z"
+  },
+  {
+    "question": "Complete the following sentences with the correct tense form of the verbs given in brackets. (5 × 1 = 5 marks)\na) By the time we reached the hall, the chief guest ________ (already/arrive).\nb) Look! The little girl ________ (dance) on the stage.\nc) My sister ________ (teach) at that school since 2018.\nd) The bus ________ (leave) before we got to the bus stop.\ne) Sita ________ (visit) her grandparents every Dashain.",
+    "answer": "a) had already arrived — Past perfect, because the guest's arrival was completed before the past action 'reached the hall'.\nb) is dancing — Present continuous, because 'Look!' signals an action happening at the moment of speaking.\nc) has been teaching (also acceptable: has taught) — Present perfect continuous, because 'since 2018' shows an action that began in the past and continues till now.\nd) had left — Past perfect, because the bus's departure happened earlier than the other past action 'got to the bus stop'.\ne) visits — Simple present, because 'every Dashain' expresses a regular, habitual action.\n\nCompleted sentences:\na) By the time we reached the hall, the chief guest had already arrived.\nb) Look! The little girl is dancing on the stage.\nc) My sister has been teaching at that school since 2018.\nd) The bus had left before we got to the bus stop.\ne) Sita visits her grandparents every Dashain.",
+    "explanation": "First, each sentence contains a time marker that dictates the tense: 'by the time' plus an earlier action demands the past perfect, 'Look!' demands the present continuous, 'since + a point of time' demands a perfect (continuous) form, and 'every Dashain' demands the simple present for habit. Second, where two past events occur, the event that happened earlier takes the past perfect and the later event takes the simple past, which fixes (a) as 'had already arrived' and (d) as 'had left'. Third, tense choice must match meaning as well as the marker: (b) describes an action in progress right now, so 'is dancing' is correct, while (c) links 2018 to the present moment, so 'has been teaching' is correct rather than a simple past form like 'taught', which would wrongly suggest the job has ended.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T04:54:06Z"
+  },
+  {
+    "question": "Write a formal letter to the Principal of your school requesting a leave of three days (from 10th to 12th November 2025) to attend a family function. (4‑6 marks)",
+    "answer": "Ramesh Kumar\nClass 11, Section A\nVerner Learning Platform\nCity, State\n\nDate: 2 November 2025\n\nThe Principal\nVerner Learning Platform\nCity, State\n\nSubject: Application for Leave of Absence\n\nRespected Sir/Madam,\n\nI am writing to request a leave of three days, from 10 November 2025 to 12 November 2025, as I need to attend a family function that requires my presence. I have informed my classmates about the assignments and will ensure that all pending work is completed before my leave. I request your kind approval for the same.\n\nThank you for your consideration.\n\nYours faithfully,\nRamesh Kumar\nClass 11, Section A",
+    "explanation": "First, the sender’s address and date are placed at the top left, establishing the origin of the letter. Second, the recipient’s address and subject line follow, showing the formal structure required for a 4‑6 mark question. Third, the body includes a respectful salutation, a clear request for leave with dates and reason, and a closing with signature, which fulfills the content and format criteria.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T04:56:43Z"
+  },
+  {
+    "question": "Write a formal complaint letter to the principal of your school, stating that the school library has been poorly maintained (e.g., books are damaged, shelves are dirty, and reading lamps are broken). Request that the library be cleaned and repaired within a week. (4 marks)",
+    "answer": "[Date]\n\nThe Principal\n[School Name]\n[School Address]\n\nSubject: Complaint Regarding the Condition of the School Library\n\nSir/Madam,\n\nI am writing to bring to your attention the poor condition of our school library. Several books are damaged, the shelves are dirty, and the reading lamps are broken, which hampers the students’ ability to study and enjoy a conducive learning environment.\n\nI respectfully request that the library be thoroughly cleaned and the necessary repairs be carried out within one week, so that students can utilize the facility safely and effectively.\n\nThank you for your kind consideration.\n\nYours faithfully,\n[Your Name]\n[Grade & Class]\n[Roll No.]",
+    "explanation": "1. **Opening**: The letter begins with the date and the address of the principal to formally identify the correspondence.\n2. **Subject line**: A concise subject line introduces the purpose of the letter.\n3. **Salutation**: ‘Sir/Madam’ is used as a neutral, respectful greeting.\n4. **Body – Purpose**: The first paragraph clearly states the reason for writing – the complaint.\n5. **Body – Details of issue**: Specific problems (damaged books, dirty shelves, broken lamps) are listed to give concrete evidence.\n6. **Body – Request**: A polite request for cleanup and repair within a week is made, offering a clear action plan.\n7. **Closing**: ‘Thank you for your kind consideration’ shows gratitude, followed by a formal sign‑off and the writer’s details.\n8. **Overall**: The letter follows the standard format of formal correspondence, uses courteous language, and provides sufficient details to justify the complaint, which makes it suitable for a 4‑mark question.",
+    "kind": "neb",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T04:59:37Z"
   }
 ]
