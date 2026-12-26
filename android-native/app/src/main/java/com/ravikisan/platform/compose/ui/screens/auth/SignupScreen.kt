@@ -336,7 +336,10 @@ fun SignupScreen(
                 Text("Full Name", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = darkInk)
                 OutlinedTextField(
                     value = fullName,
-                    onValueChange = { fullName = it },
+                    onValueChange = {
+                        fullName = it
+                        if (state.error != null || state.info != null) viewModel.clearError()
+                    },
                     placeholder = { Text("Enter your full name", color = mutedInk) },
                     leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null, tint = mutedInk) },
                     singleLine = true,
@@ -351,6 +354,7 @@ fun SignupScreen(
                     value = username,
                     onValueChange = { raw ->
                         username = raw.removePrefix("@").lowercase().filter { it.isLetterOrDigit() || it == '_' || it == '.' }.take(32)
+                        if (state.error != null || state.info != null) viewModel.clearError()
                     },
                     placeholder = { Text("e.g. ravikisan01 or badal67", color = mutedInk) },
                     prefix = { Text("@", color = brandTeal, fontWeight = FontWeight.SemiBold) },
@@ -364,7 +368,10 @@ fun SignupScreen(
                 Text("Email", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = darkInk)
                 OutlinedTextField(
                     value = email,
-                    onValueChange = { email = it },
+                    onValueChange = {
+                        email = it
+                        if (state.error != null || state.info != null) viewModel.clearError()
+                    },
                     placeholder = { Text("Enter your email address", color = mutedInk) },
                     leadingIcon = { Icon(Icons.Filled.Mail, contentDescription = null, tint = mutedInk) },
                     singleLine = true,
@@ -380,7 +387,10 @@ fun SignupScreen(
                 Text("Password", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold, color = darkInk)
                 OutlinedTextField(
                     value = password,
-                    onValueChange = { password = it },
+                    onValueChange = {
+                        password = it
+                        if (state.error != null || state.info != null) viewModel.clearError()
+                    },
                     placeholder = { Text("Create a password (min 8 chars)", color = mutedInk) },
                     leadingIcon = { Icon(Icons.Filled.Lock, contentDescription = null, tint = mutedInk) },
                     trailingIcon = {

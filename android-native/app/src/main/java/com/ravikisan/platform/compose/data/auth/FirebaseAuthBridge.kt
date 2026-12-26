@@ -34,6 +34,8 @@ interface FirebaseAuthBridge {
     ): String? = null
     /** Whether the current Firebase user has an email/password credential attached. */
     fun hasPasswordProvider(): Boolean = true
+    /** Whether the currently signed-in Firebase user has verified their email address. */
+    fun isCurrentUserEmailVerified(): Boolean = true
     /** Deletes a newly created Firebase Auth user if backend signup rejects (avoids orphan accounts). */
     suspend fun deleteCurrentUser() {}
     /** Sends a Firebase password reset email directly if the backend mailer is unavailable. */
@@ -89,6 +91,9 @@ class AndroidFirebaseAuthBridge(
         val user = auth.currentUser ?: return true
         return user.providerData.any { it.providerId == EmailAuthProvider.PROVIDER_ID }
     }
+
+    override fun isCurrentUserEmailVerified(): Boolean =
+        auth.currentUser?.isEmailVerified == true
 
     override suspend fun changePassword(
         currentPassword: String,

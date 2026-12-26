@@ -1233,6 +1233,7 @@ fun RnNavHost() {
             Routes.RESET_PASSWORD,
             Routes.PLANS,
             Routes.AI_QUAD,
+            Routes.AI_MATH,
             Routes.AI_QUIZ,
             Routes.QUIZ,
             Routes.SRS,
@@ -2793,7 +2794,7 @@ fun RnNavHost() {
             composable(
                 route = Routes.AI_MATH,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/math" }),
-            ) { memberOnly { AiMathScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiMathScreen(onNavigate = navigateAiOrPath, onBack = navigateBack) } }
             composable(
                 route = Routes.AI_DEEP_DIVE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/deep-dive" }),

@@ -40,6 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
+      PYTHONUNBUFFERED: "1"
       ZAI_BASE_URL: ${{ secrets.ZAI_BASE_URL }}
       ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       ZAI_MODEL: ${{ secrets.ZAI_MODEL }}
@@ -64,12 +65,12 @@ jobs:
           python-version: "3.12"
 
       - name: Write NEB model sets (25 rounds)
-        run: python scripts/agents/community_model_set.py
+        run: python -u scripts/agents/community_model_set.py
         env:
           SET_KIND: neb
 
       - name: Write CEE model sets (25 rounds)
-        run: python scripts/agents/community_model_set.py
+        run: python -u scripts/agents/community_model_set.py
         env:
           SET_KIND: cee
 

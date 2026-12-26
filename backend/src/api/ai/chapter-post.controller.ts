@@ -76,12 +76,33 @@ const CEE_SUBJECTS = new Set(["biology", "physics", "chemistry"]);
 /** Cap per drawing so a paper with a dozen diagrams stays small. */
 const MAX_DIAGRAM_CHARS = 14_000;
 const MIN_SET_DIAGRAMS = 5;
-const MIN_SAVABLE_SET_DIAGRAMS = 2;
+const MIN_SAVABLE_SET_DIAGRAMS = 1;
 const MIN_BIOLOGY_WRITTEN_DIAGRAMS = 2;
 
 export function isLanguageSubject(subjectSlug: string): boolean {
   const low = subjectSlug.toLowerCase();
   return low.includes("english") || low.includes("nepali");
+}
+
+const NON_DIAGRAM_KEYWORDS = [
+  "social",
+  "economics",
+  "accounting",
+  "business",
+  "marketing",
+  "hotel",
+  "law",
+  "sociology",
+  "education",
+  "population",
+  "mass-comm",
+  "journalism",
+];
+
+export function isNonDiagramSubject(subjectSlug: string): boolean {
+  if (isLanguageSubject(subjectSlug)) return true;
+  const low = subjectSlug.toLowerCase();
+  return NON_DIAGRAM_KEYWORDS.some((kw) => low.includes(kw));
 }
 
 function cleanTopics(value: unknown): string[] {
@@ -406,7 +427,7 @@ function validatePaper(questions: ChapterPostQuestion[], subjectSlug: string): s
       problems.push(`missing ${format} questions`);
     }
   }
-  if (!isLanguageSubject(subjectSlug)) {
+  if (!isNonDiagramSubject(subjectSlug)) {
     const diagrams = questions.reduce((sum, question) => sum + question.diagrams.length, 0);
     if (diagrams < MIN_SAVABLE_SET_DIAGRAMS) {
       problems.push(`only ${diagrams} diagrams; at least ${MIN_SAVABLE_SET_DIAGRAMS} are required`);
@@ -506,38 +527,43 @@ async function fillMissingGroups(
   questions: ChapterPostQuestion[],
   input: PostInput,
 ): Promise<void> {
-  const has = (format: ChapterPostQuestion["format"]) =>
-    questions.some((question) => question.format === format);
+  for (const group of NEB_PAPER_STRUCTURE) {
+    const currentCount = questions.filter((question) => question.format === group.format).length;
+    const deficit = group.count - currentCount;
+    if (deficit <= 0) continue;
 
-  for (const format of ["short-answer", "long-answer"] as const) {
-    if (has(format)) continue;
-    const marks = format === "short-answer" ? 5 : 10;
-    const wanted = format === "short-answer" ? 6 : 2;
-    const prompt = `You are Verner, the NEB (+2) exam-setter. The chapter set below is missing its ${format} questions. Write ${wanted} ${format} questions (${marks} marks each) for THIS chapter only, each with a complete NEB-style modelAnswer.
+    const itemSchema =
+      group.format === "mcq"
+        ? `{ "format": "mcq", "prompt": "…", "options": ["option a", "option b", "option c", "option d"], "correctIndex": 0, "explanation": "why the correct option is right", "marks": ${group.marks} }`
+        : `{ "format": "${group.format}", "prompt": "…", "modelAnswer": "complete answer with working and units", "marks": ${group.marks}, "diagrams": [ { "caption": "…", "svg": "<svg viewBox=\\"0 0 640 400\\">…</svg>" } ] }`;
+
+    const prompt = `You are Verner, the NEB (+2) exam-setter. The chapter set below needs ${deficit} more ${group.format} question(s) (${group.marks} mark${group.marks === 1 ? "" : "s"} each) to complete Group ${group.group}. Write EXACTLY ${deficit} ${group.format} question(s) for THIS chapter only, each with a complete answer.
 
 Respond with ONLY valid JSON, no markdown fences:
-{ "questions": [ { "format": "${format}", "prompt": "…", "modelAnswer": "complete answer with working and units", "marks": ${marks}, "diagrams": [ { "caption": "…", "svg": "<svg viewBox=\\"0 0 640 400\\">…</svg>" } ] } ] }
+{ "questions": [ ${itemSchema} ] }
 
 Chapter: ${input.chapterTitle} (${input.unitId}) · ${input.subjectSlug}
 Topics: ${input.topics.slice(0, 30).join("; ") || "the full official NEB scope of this chapter"}
 Already in the set (do not repeat): ${questions.map((question) => question.prompt.slice(0, 80)).join(" | ") || "none"}
-Diagrams use only shape/text SVG primitives (no script, style, defs or external references).`;
+${group.format === "mcq" ? "Every MCQ must have exactly 4 options and correctIndex 0-3." : "Diagrams use only shape/text SVG primitives (no script, style, defs or external references)."}`;
 
     try {
       const raw = await getService().chat(getWorkLaneProvider("quiz-generate"), [
         { role: "system", content: SET_SYSTEM_PROMPT },
         { role: "user", content: prompt },
       ]);
-      const json = extractJsonObject(raw);
-      if (!json) continue;
-      const parsed = JSON.parse(json) as { questions?: unknown };
+      const parsed = parseJsonLeniently(raw) as { questions?: unknown } | null;
+      if (!parsed) continue;
       const filled = normalizeQuestions(parsed.questions);
-      questions.push(
-        ...filled.questions.filter((question) => question.format === format),
-      );
+      const matching = filled.questions
+        .filter((question) => question.format === group.format)
+        .slice(0, deficit)
+        .map((question) => ({ ...question, marks: group.marks }));
+      questions.push(...matching);
     } catch (err) {
       logger.warn("[chapter-post] group fill skipped", {
-        format,
+        format: group.format,
+        deficit,
         error: err instanceof Error ? err.message : String(err),
       });
     }
@@ -555,7 +581,7 @@ async function fillDiagramGap(
   subjectSlug: string,
   chapterTitle: string,
 ): Promise<void> {
-  if (isLanguageSubject(subjectSlug)) return;
+  if (isNonDiagramSubject(subjectSlug)) return;
 
   const isBiology = subjectSlug.toLowerCase().includes("biology");
   const wantedFor = (question: ChapterPostQuestion) =>
@@ -608,10 +634,8 @@ async function fillDiagramGap(
       { role: "system", content: DIAGRAM_LIBRARY_PROMPT },
       { role: "user", content: request },
     ]);
-    const json = extractJsonObject(raw);
-    if (!json) return;
-    const parsed = JSON.parse(json) as { diagrams?: unknown };
-    if (!Array.isArray(parsed.diagrams)) return;
+    const parsed = parseJsonLeniently(raw) as { diagrams?: unknown } | null;
+    if (!parsed || !Array.isArray(parsed.diagrams)) return;
     for (const item of parsed.diagrams) {
       const entry = (item ?? {}) as { index?: unknown; svg?: unknown; caption?: unknown };
       const target = questions[Number(entry.index) - 1];
@@ -735,10 +759,9 @@ Return ONLY JSON: { "questions": [ { "format": "mcq"|"short-answer"|"long-answer
 Topics: ${input.topics.slice(0, 30).join("; ") || "official NEB scope"}
 Already used (never repeat): ${(existing?.questions ?? []).map((question) => question.prompt.slice(0, 80)).join(" | ") || "none"}`,
     );
-    const json = extractJsonObject(raw);
-    if (json) {
+    const parsed = parseJsonLeniently(raw) as { questions?: unknown } | null;
+    if (parsed) {
       try {
-        const parsed = JSON.parse(json) as { questions?: unknown };
         const neb = normalizeQuestions(parsed.questions).questions;
         if (neb.length > 0) {
           // Replace the NEB part, keep the extra-practice questions.

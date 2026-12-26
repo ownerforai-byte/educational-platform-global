@@ -154,7 +154,7 @@ def _request_json(provider: str, base: str, key: str, model: str, system: str, u
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
         method="POST",
     )
-    with urllib.request.urlopen(req, timeout=180) as res:
+    with urllib.request.urlopen(req, timeout=60) as res:
         data = json.loads(res.read().decode("utf-8"))
     msg = (data.get("choices") or [{}])[0].get("message") or {}
     content = msg.get("content") or ""

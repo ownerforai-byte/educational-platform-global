@@ -18,6 +18,7 @@ import {
 } from "../../src/api/ai/chapter-post.service.js";
 import {
   isLanguageSubject,
+  isNonDiagramSubject,
   parseJsonLeniently,
   repairExtraMarks,
   repairMarks,
@@ -241,6 +242,20 @@ describe("mark repair", () => {
     expect(isLanguageSubject("nepali-11")).toBe(true);
     expect(isLanguageSubject("physics")).toBe(false);
     expect(isLanguageSubject("biology")).toBe(false);
+  });
+
+  test("isNonDiagramSubject skips diagram requirements for language and humanities/commerce subjects", () => {
+    expect(isNonDiagramSubject("english")).toBe(true);
+    expect(isNonDiagramSubject("nepali-11")).toBe(true);
+    expect(isNonDiagramSubject("social-studies-10")).toBe(true);
+    expect(isNonDiagramSubject("economics-11")).toBe(true);
+    expect(isNonDiagramSubject("accounting-12")).toBe(true);
+    expect(isNonDiagramSubject("business-studies")).toBe(true);
+    expect(isNonDiagramSubject("physics")).toBe(false);
+    expect(isNonDiagramSubject("chemistry")).toBe(false);
+    expect(isNonDiagramSubject("biology")).toBe(false);
+    expect(isNonDiagramSubject("mathematics")).toBe(false);
+    expect(isNonDiagramSubject("computer-science")).toBe(false);
   });
 });
 

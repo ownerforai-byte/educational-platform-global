@@ -38,6 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 50
     env:
+      PYTHONUNBUFFERED: "1"
       ZAI_BASE_URL: ${{ secrets.ZAI_BASE_URL }}
       ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       ZAI_MODEL: ${{ secrets.ZAI_MODEL }}
@@ -67,7 +68,7 @@ jobs:
           node-version: "20"
 
       - name: Complete incomplete concept notes
-        run: python scripts/agents/complete_notes.py
+        run: python -u scripts/agents/complete_notes.py
 
       - name: Check for modified concept notes
         id: changed

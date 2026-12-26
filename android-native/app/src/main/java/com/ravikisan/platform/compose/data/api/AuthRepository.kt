@@ -108,9 +108,27 @@ class AuthRepository(
             val trimmedEmail = email.trim()
             val code = referralCode?.trim()?.takeIf { it.isNotEmpty() }
             val cleanUsername = username?.trim()?.removePrefix("@")?.lowercase()?.takeIf { it.length >= 2 }
-            val request = if (firebaseAuth != null) {
-                val idToken = firebaseAuth.signUpWithEmail(trimmedName, trimmedEmail, password)
-                createdFirebaseUser = true
+            val fb = firebaseAuth
+            val request = if (fb != null) {
+                val idToken = try {
+                    val createdToken = fb.signUpWithEmail(trimmedName, trimmedEmail, password)
+                    createdFirebaseUser = true
+                    createdToken
+                } catch (e: Exception) {
+                    val raw = e.message.orEmpty().lowercase()
+                    val isCollision = "already in use" in raw || "email_exists" in raw
+                    if (!isCollision) throw e
+                    val recoveredToken = runCatching {
+                        val tok = fb.signInWithEmail(trimmedEmail, password)
+                        if (!fb.isCurrentUserEmailVerified()) {
+                            tok
+                        } else {
+                            fb.signOut()
+                            null
+                        }
+                    }.getOrNull()
+                    recoveredToken ?: throw e
+                }
                 SignupRequest(
                     fullName = trimmedName,
                     email = trimmedEmail,
@@ -128,7 +146,9 @@ class AuthRepository(
                 )
             }
             val result = handleAuthResponse(api.signup(request), isSignup = true)
-            if (result is Result.Failure && createdFirebaseUser) {
+            if (result is Result.Success && result.pendingEmailConfirmation) {
+                firebaseAuth?.signOut()
+            } else if (result is Result.Failure && createdFirebaseUser) {
                 runCatching { firebaseAuth?.deleteCurrentUser() }
             }
             result

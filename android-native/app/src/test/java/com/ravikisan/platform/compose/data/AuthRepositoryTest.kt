@@ -354,4 +354,56 @@ class AuthRepositoryTest {
         assertTrue(fallback is AuthRepository.Result.Success)
         assertEquals("ravikisan1814@gmail.com", sentTo)
     }
+
+    @Test
+    fun `signup recovers orphaned unverified Firebase account instead of showing already exists`() = runBlocking {
+        var signOutCount = 0
+        var deleteCount = 0
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String) = "recovered-id-token"
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String): String {
+                throw RuntimeException("The email address is already in use by another account.")
+            }
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "tok"
+            override fun isCurrentUserEmailVerified(): Boolean = false
+            override suspend fun deleteCurrentUser() { deleteCount++ }
+            override fun signOut() { signOutCount++ }
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+        api.signupResponse = retrofit2.Response.success(
+            202,
+            AuthResponse(
+                code = "EMAIL_CONFIRMATION_REQUIRED",
+                message = "Check your email to confirm your account before logging in.",
+            ),
+        )
+
+        val result = fbRepo.signup("Bro", "branders607@gmail.com", "secret1234", username = "bro")
+        assertTrue(result is AuthRepository.Result.Success)
+        assertTrue((result as AuthRepository.Result.Success).pendingEmailConfirmation)
+        assertEquals("recovered-id-token", api.signupBodies.single().idToken)
+        assertEquals(0, deleteCount)
+        assertEquals(1, signOutCount)
+    }
+
+    @Test
+    fun `signup still rejects verified existing Firebase account and signs out`() = runBlocking {
+        var signOutCount = 0
+        val bridge = object : FirebaseAuthBridge {
+            override suspend fun signInWithEmail(email: String, password: String) = "verified-id-token"
+            override suspend fun signUpWithEmail(fullName: String, email: String, password: String): String {
+                throw RuntimeException("The email address is already in use by another account.")
+            }
+            override suspend fun signInWithGoogleIdToken(googleIdToken: String) = "tok"
+            override fun isCurrentUserEmailVerified(): Boolean = true
+            override fun signOut() { signOutCount++ }
+        }
+        val fbRepo = AuthRepository(api, session, bridge)
+
+        val result = fbRepo.signup("Bro", "verified@example.com", "secret1234")
+        val failure = result as AuthRepository.Result.Failure
+        assertTrue(failure.message.contains("already exists"))
+        assertEquals(1, signOutCount)
+        assertTrue(api.signupBodies.isEmpty())
+    }
 }
