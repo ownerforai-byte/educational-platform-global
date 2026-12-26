@@ -25,5 +25,55 @@
     "subject": "english",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-25T11:26:44Z"
+  },
+  {
+    "question": "Choose the correct passive voice form of the sentence: 'The chef is preparing the meal.' A. The meal is prepared by the chef. B. The meal is being prepared by the chef. C. The meal has been prepared by the chef. D. The meal was prepared by the chef.",
+    "answer": "B. The meal is being prepared by the chef.",
+    "explanation": "First, identify the tense of the active sentence: 'is preparing' is in the present continuous tense. Second, apply the correct passive structure for this tense: 'is/am/are + being + past participle', so 'is preparing' becomes 'is being prepared'. Third, convert the rest of the sentence: the object 'the meal' becomes the subject and the doer is retained as 'by the chef', giving 'The meal is being prepared by the chef.' Options A (simple present), C (present perfect) and D (simple past) all change the tense of the original sentence, so they are incorrect.",
+    "kind": "cee",
+    "subject": "english",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-25T17:06:41Z"
+  },
+  {
+    "question": "Choose the sentence that correctly uses a collective noun with the appropriate verb form.\n\nA. The committee will have decided on the award winners by tomorrow.\n\nB. The committee have decided on the award winners by tomorrow.\n\nC. The committee has decided on the award winners by tomorrow.\n\nD. The committee is decided on the award winners by tomorrow.",
+    "answer": "C. The committee has decided on the award winners by tomorrow.",
+    "explanation": "First, identify the collective noun – “committee” – which is treated as a singular entity. Second, apply subject‑verb agreement: a singular collective noun takes a singular verb. Third, compare the options: (A) uses a future perfect that is acceptable but (C) uses the simple past, which fits the context best, and (B) uses a plural verb, while (D) has a grammatical error. Thus, (C) is the correct choice.",
+    "kind": "cee",
+    "subject": "english",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-25T17:07:04Z"
+  },
+  {
+    "question": "Choose the correct reported (indirect) speech form of the sentence: 'I am reading a new novel,' Riya said. A. Riya said that she is reading a new novel. B. Riya said that she was reading a new novel. C. Riya said that she had read a new novel. D. Riya said that she reads a new novel.",
+    "answer": "B. Riya said that she was reading a new novel.",
+    "explanation": "First, the reporting verb 'said' is in the past tense, so the verb inside the quotation must shift one step back into the past: the present continuous 'am reading' becomes the past continuous 'was reading'. Second, the first-person pronoun 'I' must change to the third-person pronoun 'she' to agree with the subject Riya, and the possessive/reference to the speaker is kept consistent. Third, the other options fail the rules of backshift: A retains the present continuous without shifting the tense, C wrongly converts to the past perfect (that step applies only when the original is present perfect, e.g. 'I have read'), and D uses the simple present, which cannot follow a past reporting verb in reported speech.",
+    "kind": "cee",
+    "subject": "english",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-25T17:08:42Z"
+  },
+  {
+    "question": "Which sentence correctly uses the past perfect continuous tense?",
+    "answer": "B. She had been working at the company for five years when the manager called.",
+    "explanation": "First, the past perfect continuous tense is formed with 'had been' plus a present participle (verb‑ing). Second, examine each option: A uses 'has been' (present perfect continuous), C uses 'will have been' (future perfect continuous), and D uses 'was working' (simple past progressive), none of which match the required structure. Third, only option B contains 'had been working', which satisfies the past perfect continuous form, making it the correct choice.",
+    "kind": "cee",
+    "subject": "english",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:09:22Z"
+  },
+  {
+    "question": "Choose the correct question tag to complete the sentence: 'She rarely arrives late for class, ______'",
+    "answer": "B) does she?",
+    "explanation": "First, identify the polarity of the main clause: the adverb 'rarely' is a semi-negative word, so 'She rarely arrives late for class' is negative in meaning even though it contains no word like 'not'. Second, apply the rule that a question tag must reverse the polarity of the statement: a negative statement takes a positive tag, so the tag must be positive ('does...?'), not negative ('doesn't...?'). Third, match the auxiliary with the tense and subject: 'arrives' is simple present, third person singular, so the correct auxiliary is 'does', giving the full question 'She rarely arrives late for class, does she?'. Option A ('doesn't she?') wrongly makes the tag negative, creating a double negative; option C ('isn't she?') uses the wrong auxiliary because the verb is not a form of 'be'; option D ('didn't she?') shifts the tense from present to past.",
+    "kind": "cee",
+    "subject": "english",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-25T17:10:13Z"
   }
 ]

@@ -7,5 +7,55 @@
     "subject": "biology",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-16T15:17:06Z"
+  },
+  {
+    "question": "Which of the following statements about the mammalian nephron is correct?",
+    "answer": "B — The proximal convoluted tubule reabsorbs all glucose and most sodium ions from the filtrate by active transport.",
+    "explanation": "First, the glomerulus produces a filtrate containing glucose, amino acids, salts and urea, but no blood cells or large proteins. Second, the proximal convoluted tubule is the main site of reabsorption: it reabsorbs 100% of glucose and amino acids and about 65–70% of sodium and water, using active transport and co-transport, so none of these useful solutes normally remain in the urine. Third, the loop of Henle and collecting duct only adjust water and salt balance (the loop creates a medullary osmotic gradient; ADH controls water reabsorption in the collecting duct), and the distal convoluted tubule fine-tunes sodium and hydrogen ion secretion — so options A, C and D are wrong, confirming B.",
+    "kind": "cee",
+    "subject": "biology",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-25T17:06:54Z"
+  },
+  {
+    "question": "In a typical dicotyledonous leaf, which structure is the main route by which carbon dioxide enters the leaf for photosynthesis?\nA. Waxy cuticle on the upper epidermis\nB. Palisade mesophyll cells\nC. Stomata in the lower epidermis\nD. Xylem vessels in the leaf midrib",
+    "answer": "C. Stomata in the lower epidermis",
+    "explanation": "First, carbon dioxide is a gas and must diffuse from the air into the leaf; the waxy cuticle is largely impermeable, so it is not the main route. Second, stomata are pores, mainly in the lower epidermis, each bounded by guard cells; when open, they allow carbon dioxide to diffuse into the air spaces of the spongy mesophyll. Third, palisade mesophyll cells are the main photosynthetic cells and xylem vessels transport water and mineral ions, not carbon dioxide entry, so C is the best answer.",
+    "kind": "cee",
+    "subject": "biology",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-25T17:07:44Z"
+  },
+  {
+    "question": "A biochemistry student adds a novel compound to a test tube containing the enzyme sucrase and its substrate, sucrose. The initial rate of glucose production drops significantly. However, when the student doubles the concentration of sucrose, the reaction rate returns to the level observed before the compound was added. Which statement correctly explains this observation?\nA. The compound is a non-competitive inhibitor that binds to the enzyme's active site.\nB. The compound is a competitive inhibitor that binds reversibly to the active site.\nC. The compound is a competitive inhibitor that binds irreversibly to an allosteric site.\nD. The compound is a denaturing agent that permanently alters the enzyme's tertiary structure.",
+    "answer": "B. The compound is a competitive inhibitor that binds reversibly to the active site.",
+    "explanation": "First, the restoration of the original reaction rate upon doubling the substrate concentration indicates that the inhibitor's effect can be overcome by increasing substrate availability, which is the defining kinetic signature of competitive inhibition. Second, competitive inhibitors function by reversibly binding to the enzyme's active site, directly competing with the substrate for the same catalytic pocket without altering the enzyme's maximum catalytic capacity (Vmax). Third, because the inhibition is surmountable by excess substrate, it cannot be irreversible, denaturing, or non-competitive (which would permanently lower Vmax regardless of substrate concentration), confirming that the compound acts as a reversible competitive inhibitor at the active site.",
+    "kind": "cee",
+    "subject": "biology",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-25T17:09:12Z"
+  },
+  {
+    "question": "A pregnant woman develops an active immunity against a pathogen. Which antibody is most likely to cross the placenta to provide this protection to the developing fetus?",
+    "answer": "C. IgG",
+    "explanation": "First, identify the specific requirement of the scenario: the transfer of antibodies from maternal blood to fetal circulation via the placenta. Second, recall the structural properties of IgG: it is a monomer, the most abundant antibody in blood, and possesses specific Fc receptors on the placental syncytiotrophoblast cells that facilitate its crossing. Third, rule out the other options: IgA is typically found at mucosal surfaces and is a dimer, IgM is a pentamer (too large), and IgE is involved in allergic responses. Therefore, IgG is the correct class.",
+    "kind": "cee",
+    "subject": "biology",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-25T17:10:04Z"
+  },
+  {
+    "question": "Which of the following is a primary function of auxin in higher plants?\n\nA. Stimulates ethylene production in fruits\nB. Promotes root initiation and elongation\nC. Inhibits cell division in shoots\nD. Induces stomatal closure",
+    "answer": "B. Promotes root initiation and elongation",
+    "explanation": "1. Auxin is transported in a polar manner from the shoot tip to the root, accumulating at the root apex.\n2. At high concentrations, auxin stimulates cell elongation and division in the root cap and elongation zone.\n3. This action is essential for root initiation, primary root growth, and the formation of lateral roots, making it a principal function of auxin.",
+    "kind": "cee",
+    "subject": "biology",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-25T17:10:25Z"
   }
 ]

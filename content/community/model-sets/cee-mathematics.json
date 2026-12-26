@@ -7,5 +7,55 @@
     "subject": "mathematics",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-24T11:20:13Z"
+  },
+  {
+    "question": "If the second term of an arithmetic progression is 5 and the sixth term is 17, what is the sum of its first eight terms?\nA) 80\nB) 90\nC) 100\nD) 110",
+    "answer": "C) 100",
+    "explanation": "First, recall the formula for the nth term of an arithmetic progression, $a_n = a + (n-1)d$, and translate the given information into two equations: $a + d = 5$ and $a + 5d = 17$. Second, subtract the first equation from the second to eliminate $a$ and solve for the common difference: $(a + 5d) - (a + d) = 17 - 5 \\Rightarrow 4d = 12 \\Rightarrow d = 3$. Substitute $d = 3$ back into $a + d = 5$ to find the first term: $a + 3 = 5 \\Rightarrow a = 2$. Third, apply the sum formula for the first $n$ terms, $S_n = \\frac{n}{2}[2a + (n-1)d]$, using $n = 8$, $a = 2$, and $d = 3$: $S_8 = \\frac{8}{2}[2(2) + 7(3)] = 4[4 + 21] = 4 \\times 25 = 100$, which matches option C.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-25T17:07:03Z"
+  },
+  {
+    "question": "What is the distance between the points (1, 2) and (4, 6) on a Cartesian plane?",
+    "answer": "C, 5",
+    "explanation": "First, recall the distance formula: $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$. Second, identify the coordinates: $(x_1, y_1) = (1, 2)$ and $(x_2, y_2) = (4, 6)$. Third, calculate the differences in x and y: $4 - 1 = 3$ and $6 - 2 = 4$. Fourth, square these differences: $3^2 = 9$ and $4^2 = 16$. Fifth, add the squares: $9 + 16 = 25$. Finally, take the square root: $\\sqrt{25} = 5$.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-25T17:08:10Z"
+  },
+  {
+    "question": "During the period from 2000 to 2100 inclusive, what is the probability that a randomly selected year is a leap year?",
+    "answer": "A: 25/101",
+    "explanation": "1. A leap year occurs if the year is divisible by 4, except for years divisible by 100 unless they are also divisible by 400. 2. In 2000‑2100, the only century year is 2100, which is not a leap year; 2000 is a leap year. 3. Starting at 2000 and stepping by 4 years gives the sequence 2000, 2004, 2008, …, 2096. The number of terms is (2096–2000)/4 + 1 = 24 + 1 = 25. 4. Total years in the interval = 2100 – 2000 + 1 = 101. 5. Hence the probability = 25/101.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-25T17:09:15Z"
+  },
+  {
+    "question": "If a and b are the roots of the equation x^2 - 7x + 10 = 0, then the value of (a - b)^2 is (A) 9 (B) 13 (C) 17 (D) 25",
+    "answer": "A) 9",
+    "explanation": "First, by Vieta's formulas, the sum of the roots is a + b = 7 and the product is ab = 10. Second, (a - b)^2 = (a + b)^2 - 4ab = 7^2 - 4(10) = 49 - 40 = 9. Third, the correct option is A) 9.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-25T17:10:08Z"
+  },
+  {
+    "question": "If the side length of a square is increased by 10%, the area of the square increases by:",
+    "answer": "C) 21%",
+    "explanation": "First, let the original side length be s; the original area is s². Second, after a 10% increase the new side length is 1.10s, so the new area becomes (1.10s)² = 1.21s². Third, the percentage increase is (1.21s² - s²)/s² × 100% = 0.21 × 100% = 21%, which corresponds to option C.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:10:40Z"
   }
 ]

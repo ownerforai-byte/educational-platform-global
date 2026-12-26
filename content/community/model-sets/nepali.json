@@ -16,5 +16,55 @@
     "subject": "nepali",
     "model": "subq-savant-1.4",
     "createdAt": "2026-12-25T11:26:40Z"
+  },
+  {
+    "question": "निम्न शब्दहरूलाई नाम (Naman), क्रिया (Kriya) र विशेषण (Vishesha) मा छुट्टाएर लेख्नुहोस् र ती समूहहरूको बारेमा सोचाइ १ अनुसार लेख्नुहोस्:\n\n1. गन्तव्य  2. रातो  3. खेल्नु  4. जागिर  5. साधु  6. गर्नु",
+    "answer": "समूह १ (Naman/Noun):\nगन्तव्य, जागिर\nc-कारक (karak) को साथ नाम शब्द हुन्छन् जसले ठाउँ, काम वा व्यक्ति जनाउँछ।\n\nसमूह २ (Kriya/Verb):\nखेल्नु, गर्नु\nयी शब्दहरू क्रिया वा कार्य जनाउँछन्।\n\nसमूह ३ (Vishesha/Adjective):\nरातो, साधु\nयी शब्दहरूले कुनै वस्तुको गुण, रंग वा विशेषता वर्णन गर्छन्।",
+    "explanation": "यो उत्तर सही किनभने यसले नेपाली भाषाको सोचाइ १ (Thought 1) को सिद्धान्तलाई अनुसरण गरेको छ। पहिलो कदममा, हरेक शब्दको प्रकृति हेरिन्छ। 'गन्तव्य' र 'जागिर' वस्तु वा ठाउँको नाम हुनाले नाम (Naman) हुन्। 'खेल्नु' र 'गर्नु' व्यक्तिले गर्ने कार्य हुनाले क्रिया (Kriya) हुन्। 'रातो' र 'साधु' शब्दहरूले कुनै वस्तुको गुण वा विशेषता वर्णन गर्ने काम गर्छन् भन्दा त्यो विशेषण (Vishesha) हो।",
+    "kind": "neb",
+    "subject": "nepali",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-25T16:56:21Z"
+  },
+  {
+    "question": "एक विद्युत परिपर्तामा 10 µF र 20 µF क्यापेसिटरहरूलाई समान्तर जोडिएको छ। यदि 200 V विद्युत वोल्टेज लागू गरियो भने, यस परिपर्तामा राख्ने कुल ऊर्जा (J) कति हुनेछ?",
+    "answer": "C_total = 10 µF + 20 µF = 30 µF = 30 × 10⁻⁶ F; Energy U = ½ C V² = ½ × 30 × 10⁻⁶ F × (200 V)² = ½ × 30 × 10⁻⁶ × 40000 = 0.5 × 1.2 = 0.6 J.",
+    "explanation": "पहिलो, समान्तर जोडिएको क्यापेसिटरको कुल क्यापेसिटन्स (C_total) गणना गर्नुपर्छ: 10 µF + 20 µF = 30 µF। अर्को, µF लाई फरड (F) मा रूपान्तरण गर्नुपर्छ: 30 µF = 30 × 10⁻⁶ F। तपाईंले दिएको वोल्टेज (V) 200 V हो, त्यसैले ऊर्जा सूत्र U = ½ C V² प्रयोग गरी गणना गर्नुपर्छ: ½ × 30 × 10⁻⁶ F × (200)² = ½ × 30 × 10⁻⁶ × 40000 = 0.5 × 1.2 = 0.6 J।",
+    "kind": "neb",
+    "subject": "nepali",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T16:58:48Z"
+  },
+  {
+    "question": "A simple pendulum of length 1.0 m is taken to the top of a mountain where the acceleration due to gravity is 0.4% less than at sea level. Calculate the change in its time period. Also state whether the pendulum will gain or lose time in one day at the mountain top.",
+    "answer": "Given:\nLength of pendulum, l = 1.0 m\nAt sea level, g = 9.8 m/s² (standard value)\nAt mountain top, g' = g − 0.4% of g = 9.8 − (0.4/100)×9.8 = 9.8 − 0.0392 = 9.7608 m/s²\n\nTime period at sea level:\nT = 2π√(l/g) = 2 × 3.14 × √(1.0/9.8)\n= 6.28 × √(0.10204) = 6.28 × 0.31944 = 2.006 s\n\nTime period at mountain top:\nT' = 2π√(l/g') = 6.28 × √(1.0/9.7608)\n= 6.28 × √(0.10245) = 6.28 × 0.32008 = 2.010 s\n\nChange in time period:\nΔT = T' − T = 2.010 − 2.006 = 0.004 s (increase)\n\nSince T' > T, the time period increases, so the pendulum clock oscillates more slowly and loses time.\n\nTime lost in one day (86400 s):\nFractional change = ΔT/T = 0.004/2.006 = 1.994 × 10⁻³ ≈ 0.002\nTime lost per day = (ΔT/T) × 86400 = 0.002 × 86400 ≈ 172 s ≈ 2.9 minutes\n\n(Using approximation: ΔT/T = ½ × Δg/g = ½ × 0.004 = 0.002, so time lost = 0.002 × 86400 = 172.8 s ≈ 173 s ≈ 2 min 53 s.)\n\nAnswer: The time period increases by about 0.004 s (2.010 s instead of 2.006 s), and the pendulum clock loses about 173 seconds (≈ 2 min 53 s) in one day at the mountain top.",
+    "explanation": "First, the time period of a simple pendulum depends only on its length and the acceleration due to gravity through T = 2π√(l/g); a 0.4% decrease in g at the mountain top gives g' = 9.7608 m/s², which is used to find the new period T'. Second, substituting l = 1.0 m in both cases gives T ≈ 2.006 s at sea level and T' ≈ 2.010 s at the mountain top, so the period increases by about 0.004 s. Third, because the period increases, the pendulum makes fewer oscillations per day and therefore loses time; the fractional loss ΔT/T = ½(Δg/g) = 0.002, and multiplying by 86400 s gives a loss of about 173 s (≈ 2 min 53 s) per day. The sign check confirms the pendulum loses, not gains, time.",
+    "kind": "neb",
+    "subject": "nepali",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-25T17:00:48Z"
+  },
+  {
+    "question": "नेपालको संविधान २०७२ अनुसार मौलिक हकहरूको सूची दिँदै कुनै दुईवटा मौलिक हकको संक्षिप्त व्याख्या गर्नुहोस्। (४-६ अंक)",
+    "answer": "...",
+    "explanation": "...",
+    "kind": "neb",
+    "subject": "nepali",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-25T17:04:41Z"
+  },
+  {
+    "question": "A fixed amount (1 mol) of an ideal gas expands isothermally at 300 K from a volume of 2 L to 6 L against a constant external pressure of 1 atm. Calculate the work done by the gas. (Take 1 atm = 1.013 × 10⁵ Pa, R = 8.314 J mol⁻¹ K⁻¹).",
+    "answer": "Work done = nRT ln(V_f/V_i) = 1 mol × 8.314 J mol⁻¹ K⁻¹ × 300 K × ln(6 L/2 L) = 8.314 × 300 × ln3 ≈ 2.74 × 10³ J, i.e., about 2.74 kJ.",
+    "explanation": "First, the work done by a gas in an isothermal reversible process is given by W = nRT ln(V_f/V_i). Second, substitute the given values: n = 1 mol, R = 8.314 J mol⁻¹ K⁻¹, T = 300 K, and the volume ratio V_f/V_i = 6/2 = 3, giving ln3 ≈ 1.0986. Third, multiply: 8.314 × 300 = 2494.2 J, then 2494.2 × 1.0986 ≈ 2740.9 J. Finally, express the result with the appropriate unit, joules (J), which is 2.74 × 10³ J or 2.74 kJ.",
+    "kind": "neb",
+    "subject": "nepali",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:06:12Z"
   }
 ]

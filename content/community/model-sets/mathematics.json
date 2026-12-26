@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Find the magnitude and direction of the resultant of two vectors A = 3i + 4j cm and B = -5i + 12j cm.",
+    "answer": "Resultant R = (3 + (-5))i + (4 + 12)j ² = (-2i + 16j) cm. Magnitude |R| = \\sqrt{(-2)^2 + 16^2} = \\sqrt{4 + 256} = \\sqrt{260} = 2\\sqrt{65}\\,\\text{cm} \\approx 16.12\\,\\text{cm}. Direction: tanθ = 16/(-2) = -8. Hence θ = arctan(-8) ² = -82.87° . Since the vector lies in the 2nd quadrant, add 180° to get θ = 97.13° from the positive x‑axis.",
+    "explanation": "First, add the component forms of the vectors to get the resultant R = (-2i + 16j) cm. Second, compute its magnitude using |R| = √[(-2)^2 + 16^2] = √260 = 2√65 ≈ 16.12 cm. Third, find the direction by tanθ = (j‑component)/(i‑component) = 16/(-2) = -8, giving θ ≈ -82.87°. Since the resultant lies in the 2nd quadrant, the final angle from the positive x‑axis is 97.13°.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-25T16:58:17Z"
+  },
+  {
+    "question": "Find the equation of the line parallel to the line 3x - y + 2 = 0 and passing through the point (1, 4).",
+    "answer": "Step 1: The given line is 3x - y + 2 = 0. Its slope is 3 because y = 3x + 2. Step 2: A parallel line has the same slope, so its slope is 3. Step 3: Using point-slope form through (1, 4): y - 4 = 3(x - 1). Simplify: y - 4 = 3x - 3, so y = 3x + 1. Rewrite as 3x - y + 1 = 0. Final result: y = 3x + 1, or 3x - y + 1 = 0. Units: not applicable for coordinate geometry.",
+    "explanation": "First, compare the given line with the general slope-intercept form; its slope is 3. Second, parallel lines have equal slopes, so the required line must also have slope 3. Third, substitute the given point into the point-slope equation and simplify to obtain the required line. This is correct because the slope condition ensures parallelism and the point condition ensures the line passes through (1, 4).",
+    "kind": "neb",
+    "subject": "mathematics",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-25T17:00:12Z"
+  },
+  {
+    "question": "Prove by mathematical induction that for every positive integer n, the sum of the first n odd numbers is equal to n^2. (5 marks)",
+    "answer": "Base case (n=1): 1 = 1^2, which is true.\nInductive hypothesis: Assume that for some integer k≥1, 1+3+5+…+(2k-1)=k^2.\nInductive step: For n=k+1, the sum becomes 1+3+5+…+(2k-1)+(2(k+1)-1)=k^2+(2k+1)=k^2+2k+1=(k+1)^2.\nThus the statement holds for n=k+1.\nConclusion: By the principle of mathematical induction, 1+3+5+…+(2n-1)=n^2 for all positive integers n. Final result: n^2.",
+    "explanation": "First, verify the base case n=1, showing 1 equals 1^2, establishing truth for the smallest n. Second, assume the formula holds for an arbitrary integer k (inductive hypothesis) so the sum up to (2k-1) equals k^2. Third, add the next odd term (2(k+1)-1) to both sides and simplify algebraically to obtain (k+1)^2, proving the step. Fourth, conclude by induction that the formula is valid for every positive integer n, giving the final result n^2.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-25T17:02:30Z"
+  },
+  {
+    "question": "A region in the xy‑plane is bounded by the parabola y = 4 – x² and the x‑axis. Find the volume of the solid obtained when this region is revolved about the x‑axis. Express your answer in terms of π and give the result in cubic units.",
+    "answer": "Volume, V = 512\\,\\pi/15\\;\\text{cubic units}",
+    "explanation": "1. Identify the bounding curve: y = 4 – x² intersects the x‑axis when 4 – x² = 0 ⇒ x = ±2. Thus the limits of integration are –2 to 2.\n2. For rotation about the x‑axis, use the disc method: V = π\\int_{-2}^{2}(y)²dx = π\\int_{-2}^{2}(4 – x²)²dx.\n3. Expand the integrand: (4 – x²)² = 16 – 8x² + x⁴.\n4. Integrate term‑by‑term:\\n   ∫_{-2}^{2}16dx = 16x|_{-2}^{2} = 32;\\n   ∫_{-2}^{2}-8x²dx = -8(x³/3)|_{-2}^{2} = -64/3;\\n   ∫_{-2}^{2}x⁴dx = (x⁵/5)|_{-2}^{2} = 32/5.\n5. Sum the results: 32 – 64/3 + 32/5 = (480 – 320 + 96)/15 = 256/15.\n6. Multiply by π: V = π × 256/15.\n   Because the integrand is even, the same value is obtained from 0 to 2 and doubled: V = 2π × 256/15 = 512π/15.\n7. Hence the volume is 512π/15 cubic units.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-25T17:05:54Z"
+  }
+]
