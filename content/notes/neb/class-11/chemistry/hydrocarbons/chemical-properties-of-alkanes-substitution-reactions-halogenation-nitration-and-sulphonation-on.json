@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "hydrocarbons",
+  "unitTitle": "Hydrocarbons",
+  "topicSlug": "chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on",
+  "topicTitle": "Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane",
+  "syllabusOrder": 113,
+  "neb": {
+    "priorityScore": 66,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/hydrocarbons/02-chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on.json"
+    ],
+    "noteArchives": [
+      "hydrocarbons/02-chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/hydrocarbons/topics/chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on",
+    "legendHref": "/legend/class-11-notes/chemistry/hydrocarbons/chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/hydrocarbons/topics/chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — The Quiet Family Speaks\n\nAlkanes have only strong, non-polar C–C and C–H σ bonds, so they ignore ionic reagents and burn or substitute instead. Their chemistry is **free-radical substitution** (halogenation), plus harsh-condition **nitration**, **sulphonation**, and **combustion/oxidation** — with ethane's controlled oxidation as the set example.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Halogenation (free-radical substitution)\n\n- **CH₄ + Cl₂ → CH₃Cl + HCl** (diffused sunlight/UV); continues: CH₂Cl₂ → CHCl₃ → CCl₄.\n- Mechanism: **initiation** (Cl₂ → 2Cl·), **propagation** (Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·), **termination** (radical combination).\n- Reactivity of halogens: **F₂ > Cl₂ > Br₂ > I₂** (fluorine explodes; iodine is reversible).\n- Higher alkanes give mixtures — H abstraction at any position.\n\n### 2.2 Nitration (vapour phase)\n\n- **CH₄ + HNO₃ → CH₃NO₂ + H₂O** at ~400 °C — the radical route (nitroethane from ethane similarly); ionic nitration fails on the inert C–H bonds.\n\n### 2.3 Sulphonation\n\n- Only longer alkanes react: **C₆H₁₄ + H₂SO₄ (fuming) → C₆H₁₃SO₃H + H₂O** — a sulphonic acid; methane/ethane are too unreactive.\n\n### 2.4 Oxidation\n\n- **Complete:** CH₄ + 2O₂ → CO₂ + 2H₂O (ΔH ≈ −890 kJ/mol) — the fuel reaction.\n- **Controlled (ethane):** with O₂ over a heated catalyst or limited conditions, ethane gives **CH₃CHO (acetaldehyde)** and can proceed to **CH₃COOH**; methane gives CH₃OH/HCHO under controlled oxidation.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Halogenation** | Free-radical substitution of H by X under UV/heat | CH₄ + Cl₂ → CH₃Cl |\n| **Nitration** | Vapour-phase substitution of H by –NO₂ | CH₃NO₂ from CH₄ |\n| **Sulphonation** | Substitution of H by –SO₃H (long alkanes, fuming H₂SO₄) | C₆H₁₃SO₃H |\n| **Controlled oxidation** | Partial oxidation to oxygenates rather than CO₂ | ethane → acetaldehyde |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why substitution, not addition\n\n- With no π bond to attack, ionic reagents find no foothold; radicals (which need only one electron) can abstract H from strong C–H bonds when heat or light supplies the activation energy.\n\n### 4.2 The product mixture problem\n\n- Once CH₃Cl forms, further chlorination continues — CH₂Cl₂, CHCl₃, CCl₄ — so methane chlorination is a **mixture**; excess methane suppresses over-chlorination. For higher alkanes, different H positions (1°/2°/3°) give positional mixtures.\n\n### 4.3 Oxidation as energy chemistry\n\n- Complete combustion is why alkanes are fuels; controlled oxidation is why they are also **feedstock** — the same C–H bonds, two destinies, set by oxygen supply and catalyst.",
+    "## 5. Comparison Tables\n\n**Halogen reactivity and selectivity**\n\n| Halogen | Reactivity | Notes |\n|---|---|---|\n| F₂ | explosive | uncontrolled |\n| Cl₂ | fast, UV | mixture of products |\n| Br₂ | slower, selective | prefers weaker C–H |\n| I₂ | reversible, slow | needs oxidising agent |\n\n**Reaction conditions compared**\n\n| Reaction | Reagent | Conditions | Product |\n|---|---|---|---|\n| chlorination | Cl₂ | UV/diffused sunlight | CH₃Cl…CCl₄ |\n| nitration | HNO₃ vapour | ~400 °C | CH₃NO₂ |\n| sulphonation | fuming H₂SO₄ | long-chain only | C₆H₁₃SO₃H |\n| combustion | O₂ excess | flame | CO₂ + H₂O |",
+    "## 6. Common Confusions\n\n**Substitution, not addition:** alkanes have nothing to add to; every halogenation replaces an H.",
+    "**Nitration needs vapour phase:** aqueous HNO₃ does nothing to methane — the ~400 °C vapour reaction is the exam answer.",
+    "**Iodination runs backwards:** HI reduces the alkyl iodide back, so I₂ halogenation needs HNO₃ or HIO₃ to remove HI.",
+    "## 7. Exam Application\n\n**NEB 2020 (verified PYQ): Explain the mechanism of the free-radical chlorination of methane in the presence of ultraviolet light, and account for the mixture of products formed. (3m)** — **Initiation:** UV light splits chlorine homolytically: **Cl₂ → 2Cl·**. **Propagation:** Cl· abstracts a hydrogen: **Cl· + CH₄ → CH₃· + HCl**; the methyl radical then attacks another chlorine molecule: **CH₃· + Cl₂ → CH₃Cl + Cl·** — regenerating Cl·, so one photon sustains many conversions. **Termination:** radicals combine — Cl· + Cl· → Cl₂, CH₃· + Cl· → CH₃Cl, CH₃· + CH₃· → C₂H₆. **The mixture:** the reaction does not stop at CH₃Cl — the product is itself an alkane derivative whose C–H bonds can be substituted further, so **CH₂Cl₂, CHCl₃ and CCl₄** form successively; excess methane and controlled Cl₂ limit over-chlorination.",
+    "**NEB-style (2m): How does ethane undergo controlled oxidation?** — Ethane heated with a **limited supply of O₂ over a heated catalyst (e.g. Cu at ~200 °C, or controlled air oxidation)** gives **acetaldehyde**: **CH₃CH₃ + O₂ → CH₃CHO + H₂O**; further mild oxidation gives **acetic acid (CH₃COOH)**. Unlike combustion, only part of the molecule is oxidised — the product is an oxygenate, not CO₂.",
+    "**NEB-style (2m): Arrange F₂, Cl₂, Br₂, I₂ in order of alkane halogenation reactivity with reason.** — **F₂ > Cl₂ > Br₂ > I₂.** Reactivity tracks how easily the halogen radical abstracts hydrogen and how strong the new H–X bond formed is: fluorine's F–H bond is enormously strong (violently exothermic, explosive), chlorine is fast, bromine slower but more selective, and iodination is **reversible** because HI reduces the product back — it needs an oxidant to remove HI.",
+    "```svg Free-radical chlorination of methane — initiation, propagation, termination\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"60\">Initiation:</text><text x=\"160\" y=\"60\">Cl&#8322; &#8594; 2Cl&#183; (UV)</text><text x=\"60\" y=\"110\">Propagation:</text><text x=\"180\" y=\"110\">CH&#8324; + Cl&#183; &#8594; CH&#8323;&#183; + HCl</text><text x=\"180\" y=\"140\">CH&#8323;&#183; + Cl&#8322; &#8594; CH&#8323;Cl + Cl&#183;</text><text x=\"60\" y=\"190\">Termination:</text><text x=\"190\" y=\"190\">CH&#8323;&#183; + Cl&#183; &#8594; CH&#8323;Cl</text></g><text x=\"320\" y=\"240\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">chain reaction: one photon can chlorinate thousands of molecules</text></svg>\n```",
+    "## Hydrocarbons",
+    "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link.",
+    "### Diagram: Chemical properties of alkanes substitution reactions haloge - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Chemical properties of alkanes substitution reactions haloge - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Chemical properties of alkanes substitution reactions haloge - figure 2</text>\n</svg>\n```",
+    "### Diagram: Chemical properties of alkanes substitution reactions haloge - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Chemical properties of alkanes substitution reactions haloge - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Chemical properties of alkanes substitution reactions haloge - figure 3</text>\n</svg>\n```",
+    "### Diagram: Chemical properties of alkanes substitution reactions haloge - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Chemical properties of alkanes substitution reactions haloge - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Chemical properties of alkanes substitution reactions haloge - figure 4</text>\n</svg>\n```",
+    "### Diagram: Chemical properties of alkanes substitution reactions haloge - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Chemical properties of alkanes substitution reactions haloge - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Chemical properties of alkanes substitution reactions haloge - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Alkanes answer only to radicals and brute conditions. **Halogenation** is free-radical substitution under UV: initiation (**Cl₂ → 2Cl·**), propagation (**Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·**), termination (radical combination) — the NEB 2020 mechanism, whose product mixture arises because CH₃Cl keeps reacting on to CH₂Cl₂, CHCl₃ and CCl₄. Halogen reactivity runs **F₂ > Cl₂ > Br₂ > I₂** (iodination reversible). **Nitration** needs HNO₃ vapour at ~400 °C (CH₄ → CH₃NO₂); **sulphonation** needs fuming H₂SO₄ and a long chain (C₆H₁₃SO₃H). **Oxidation** splits into complete combustion (CH₄ + 2O₂ → CO₂ + 2H₂O, ≈890 kJ — the fuel reaction) and **controlled oxidation**, which stops at oxygenates: ethane → **CH₃CHO** → CH₃COOH. Same bonds, two destinies — set by oxygen supply and catalyst."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Alkane halogenation is a free-radical chain substitution initiated by light; nitration and sulphonation require harsh vapour-phase or fuming-acid conditions.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Quiet Family Speaks\n\nAlkanes have only strong, non-polar C–C and C–H σ bonds, so they ignore ionic reagents and burn or substitute instead. Their chemistry is **free-radical substitution** (halogenation), plus harsh-condition **nitration**, **sulphonation**, and **combustion/oxidation** — with ethane's controlled oxidation as the set example."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Halogenation (free-radical substitution)\n\n- **CH₄ + Cl₂ → CH₃Cl + HCl** (diffused sunlight/UV); continues: CH₂Cl₂ → CHCl₃ → CCl₄.\n- Mechanism: **initiation** (Cl₂ → 2Cl·), **propagation** (Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·), **termination** (radical combination).\n- Reactivity of halogens: **F₂ > Cl₂ > Br₂ > I₂** (fluorine explodes; iodine is reversible).\n- Higher alkanes give mixtures — H abstraction at any position.\n\n### 2.2 Nitration (vapour phase)\n\n- **CH₄ + HNO₃ → CH₃NO₂ + H₂O** at ~400 °C — the radical route (nitroethane from ethane similarly); ionic nitration fails on the inert C–H bonds.\n\n### 2.3 Sulphonation\n\n- Only longer alkanes react: **C₆H₁₄ + H₂SO₄ (fuming) → C₆H₁₃SO₃H + H₂O** — a sulphonic acid; methane/ethane are too unreactive.\n\n### 2.4 Oxidation\n\n- **Complete:** CH₄ + 2O₂ → CO₂ + 2H₂O (ΔH ≈ −890 kJ/mol) — the fuel reaction.\n- **Controlled (ethane):** with O₂ over a heated catalyst or limited conditions, ethane gives **CH₃CHO (acetaldehyde)** and can proceed to **CH₃COOH**; methane gives CH₃OH/HCHO under controlled oxidation."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Halogenation** | Free-radical substitution of H by X under UV/heat | CH₄ + Cl₂ → CH₃Cl |\n| **Nitration** | Vapour-phase substitution of H by –NO₂ | CH₃NO₂ from CH₄ |\n| **Sulphonation** | Substitution of H by –SO₃H (long alkanes, fuming H₂SO₄) | C₆H₁₃SO₃H |\n| **Controlled oxidation** | Partial oxidation to oxygenates rather than CO₂ | ethane → acetaldehyde |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why substitution, not addition\n\n- With no π bond to attack, ionic reagents find no foothold; radicals (which need only one electron) can abstract H from strong C–H bonds when heat or light supplies the activation energy.\n\n### 4.2 The product mixture problem\n\n- Once CH₃Cl forms, further chlorination continues — CH₂Cl₂, CHCl₃, CCl₄ — so methane chlorination is a **mixture**; excess methane suppresses over-chlorination. For higher alkanes, different H positions (1°/2°/3°) give positional mixtures.\n\n### 4.3 Oxidation as energy chemistry\n\n- Complete combustion is why alkanes are fuels; controlled oxidation is why they are also **feedstock** — the same C–H bonds, two destinies, set by oxygen supply and catalyst."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Halogen reactivity and selectivity**\n\n| Halogen | Reactivity | Notes |\n|---|---|---|\n| F₂ | explosive | uncontrolled |\n| Cl₂ | fast, UV | mixture of products |\n| Br₂ | slower, selective | prefers weaker C–H |\n| I₂ | reversible, slow | needs oxidising agent |\n\n**Reaction conditions compared**\n\n| Reaction | Reagent | Conditions | Product |\n|---|---|---|---|\n| chlorination | Cl₂ | UV/diffused sunlight | CH₃Cl…CCl₄ |\n| nitration | HNO₃ vapour | ~400 °C | CH₃NO₂ |\n| sulphonation | fuming H₂SO₄ | long-chain only | C₆H₁₃SO₃H |\n| combustion | O₂ excess | flame | CO₂ + H₂O |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Substitution, not addition:** alkanes have nothing to add to; every halogenation replaces an H."
+      },
+      {
+        "type": "fact",
+        "content": "**Nitration needs vapour phase:** aqueous HNO₃ does nothing to methane — the ~400 °C vapour reaction is the exam answer."
+      },
+      {
+        "type": "fact",
+        "content": "**Iodination runs backwards:** HI reduces the alkyl iodide back, so I₂ halogenation needs HNO₃ or HIO₃ to remove HI."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2020 (verified PYQ): Explain the mechanism of the free-radical chlorination of methane in the presence of ultraviolet light, and account for the mixture of products formed. (3m)** — **Initiation:** UV light splits chlorine homolytically: **Cl₂ → 2Cl·**. **Propagation:** Cl· abstracts a hydrogen: **Cl· + CH₄ → CH₃· + HCl**; the methyl radical then attacks another chlorine molecule: **CH₃· + Cl₂ → CH₃Cl + Cl·** — regenerating Cl·, so one photon sustains many conversions. **Termination:** radicals combine — Cl· + Cl· → Cl₂, CH₃· + Cl· → CH₃Cl, CH₃· + CH₃· → C₂H₆. **The mixture:** the reaction does not stop at CH₃Cl — the product is itself an alkane derivative whose C–H bonds can be substituted further, so **CH₂Cl₂, CHCl₃ and CCl₄** form successively; excess methane and controlled Cl₂ limit over-chlorination."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): How does ethane undergo controlled oxidation?** — Ethane heated with a **limited supply of O₂ over a heated catalyst (e.g. Cu at ~200 °C, or controlled air oxidation)** gives **acetaldehyde**: **CH₃CH₃ + O₂ → CH₃CHO + H₂O**; further mild oxidation gives **acetic acid (CH₃COOH)**. Unlike combustion, only part of the molecule is oxidised — the product is an oxygenate, not CO₂."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Arrange F₂, Cl₂, Br₂, I₂ in order of alkane halogenation reactivity with reason.** — **F₂ > Cl₂ > Br₂ > I₂.** Reactivity tracks how easily the halogen radical abstracts hydrogen and how strong the new H–X bond formed is: fluorine's F–H bond is enormously strong (violently exothermic, explosive), chlorine is fast, bromine slower but more selective, and iodination is **reversible** because HI reduces the product back — it needs an oxidant to remove HI."
+      },
+      {
+        "type": "fact",
+        "content": "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link."
+      },
+      {
+        "type": "fact",
+        "content": "Bromine's selectivity (3° > 2° > 1° H) makes it the diagnostic halogen — chlorine is fast but careless, bromine is slow but choosy."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Halogenation of methane gives only CH₃Cl. ✅ Substitution continues",
+        "clarification": "CH₂Cl₂, CHCl₃ and CCl₄ form in sequence — excess Cl₂ drives it further."
+      },
+      {
+        "misconception": "Confusion about Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane",
+        "clarification": "❌ Nitration of alkanes is like nitration of benzene. ✅ Alkanes need vapour-phase nitration at 400–500 °C (radical substitution); benzene nitrates cold with NO₂⁺ electrophile."
+      },
+      {
+        "misconception": "Confusion about Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane",
+        "clarification": "❌ Complete and controlled oxidation of alkanes give the same products. ✅ Complete combustion gives CO₂ + H₂O; controlled oxidation gives alcohols, aldehydes or acids (e.g. ethane → acetic acid)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Chain: initiation (hν), propagation (×2), termination. Product ladder CH3Cl→CCl4. F>Cl>Br>I. Nitration 400 °C vapour. Sulphonation long-chain only. Ethane controlled oxidation → CH3CHO.",
+    "The NEB 2020 answer needs all three chain stages with equations AND the over-chlorination explanation (CH₃Cl continues reacting) — the mixture account carries a full mark."
+  ],
+  "timeSavers": [
+    "Alkanes: only radical substitution + harsh-condition reactions. Halogenation: CH4 + Cl2 -> CH3Cl + HCl (UV); chain continues to CH2Cl2, CHCl3, CCl4 (mixture); mechanism initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination; reactivity F2 > Cl2 > Br2 > I2 (iodination reversible). Nitration: CH4 + HNO3 (vapour, ~400C) -> CH3NO2 + H2O. Sulphonation: only long alkanes, fuming H2SO4 -> C6H13SO3H. Oxidation: complete CH4 + 2O2 -> CO2 + 2H2O (~890 kJ); controlled oxidation of ethane -> CH3CHO -> CH3COOH.",
+    "Free-radical substitution stops only by controlling the Cl₂:CH₄ ratio — the industrial detail.",
+    "Verified PYQ: NEB 2020 — mechanism of free-radical chlorination of methane with product mixture (assigned to this row).",
+    "No π bond means no ionic foothold: every alkane reaction is radical substitution or oxidation — conditions (UV, 400 °C vapour, fuming acid) supply the energy the σ bonds demand.",
+    "\"Alkane halogenation is a free-radical chain substitution initiated by light; nitration and sulphonation require harsh vapour-phase or fuming-acid conditions.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2020 (verified PYQ): Explain the mechanism of the free-radical chlorination of methane in the presence of ultraviolet light, and account for the mixture of products formed. (3m)** — **Initiation:** ultraviolet light supplies the energy to split the Cl–Cl bond homolytically: **Cl₂ → 2Cl·**. **Propagation:** the chlorine radical abstracts a hydrogen atom from methane: **Cl· + CH₄ → CH₃· + HCl**; the methyl radical then attacks a chlorine molecule: **CH₃· + Cl₂ → CH₃Cl + Cl·** — the Cl· consumed in step one is regenerated in step two, so the two propagation steps cycle and one absorbed photon produces **many** molecules of product (a chain reaction). **Termination:** the chain ends when two radicals combine: **Cl· + Cl· → Cl₂**, **CH₃· + Cl· → CH₃Cl**, or **CH₃· + CH₃· → C₂H₆** (traces of ethane confirm the radical path). **Why a mixture:** chlorination does not stop at monochlorination — **CH₃Cl still has C–H bonds**, so Cl· continues substituting: **CH₃Cl → CH₂Cl₂ → CHCl₃ → CCl₄**. Unless methane is kept in large excess, all four chlorinated products form together; over-chlorination is suppressed by using excess methane and only limited Cl₂.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): How does ethane undergo controlled oxidation?** — Under **controlled oxidation** (limited oxygen, heated catalyst such as Cu at about 200 °C, or controlled air oxidation at high pressure), ethane is only **partially oxidised** to an oxygenated product: **CH₃CH₃ + O₂ → CH₃CHO + H₂O** (acetaldehyde); under further mild conditions it proceeds to **acetic acid, CH₃COOH**. This contrasts with complete combustion, where the whole molecule burns to CO₂ and H₂O — the oxygen supply and catalyst decide whether ethane is a fuel or a feedstock.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Arrange F₂, Cl₂, Br₂ and I₂ in order of reactivity toward alkane halogenation, with reason.** — The order is **F₂ > Cl₂ > Br₂ > I₂**. Reactivity follows the ease of H-abstraction and the strength of the H–X bond formed: **fluorine** reacts explosively (the C–F and H–F bonds are extremely strong, the reaction uncontrolled); **chlorine** reacts fast under UV but gives product mixtures; **bromine** is slower but more **selective** (prefers the weakest C–H bond); **iodination** is **reversible** — the HI formed reduces the alkyl iodide back to the alkane — so it proceeds only when an oxidising agent (HNO₃ or HIO₃) destroys the HI.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Monochlorination of methane gives:",
+      "options": [
+        "CH₃Cl only",
+        "CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄ mixture",
+        "No reaction",
+        "Ethane"
+      ],
+      "answer": "B",
+      "explanation": "Successive substitution.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Alkanes undergo nitration in the ___ phase.",
+      "options": [
+        "Liquid",
+        "Vapour",
+        "Solid",
+        "Aqueous"
+      ],
+      "answer": "B",
+      "explanation": "High temperature vapour.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Alkanes: only radical substitution + harsh-condition reactions. Halogenation: CH4 + Cl2 -> CH3Cl + HCl (UV); chain continues to CH2Cl2, CHCl3, CCl4 (mixture); mechanism initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination; reactivity F2 > Cl2 > Br2 > I2 (iodination reversible). Nitration: CH4 + HNO3 (vapour, ~400C) -> CH3NO2 + H2O. Sulphonation: only long alkanes, fuming H2SO4 -> C6H13SO3H. Oxidation: complete CH4 + 2O2 -> CO2 + 2H2O (~890 kJ); controlled oxidation of ethane -> CH3CHO -> CH3COOH.",
+      "No π bond means no ionic foothold: every alkane reaction is radical substitution or oxidation — conditions (UV, 400 °C vapour, fuming acid) supply the energy the σ bonds demand.",
+      "**Relation:** - Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O",
+      "**1. Topic Introduction — The Quiet Family Speaks** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Hydrocarbons** — explain with the correct term, relation and one example.",
+      "**Diagram: Chemical properties of alkanes substitution reactions haloge - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Alkanes: only radical substitution + harsh-condition reactions. Halogenation: CH4 + Cl2 -> CH3Cl + HCl (UV); chain continues to CH2Cl2, CHCl3, CCl4 (mixture); mechanism initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination; reactivity F2 > Cl2 > Br2 > I2 (iodination reversible). Nitration: CH4 + HNO3 (vapour, ~400C) -> CH3NO2 + H2O. Sulphonation: only long alkanes, fuming H2SO4 -> C6H13SO3H. Oxidation: complete CH4 + 2O2 -> CO2 + 2H2O (~890 kJ); controlled oxidation of ethane -> CH3CHO -> CH3COOH.",
+      "Free-radical substitution stops only by controlling the Cl₂:CH₄ ratio — the industrial detail.",
+      "**Key relation:** - Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O",
+      "No π bond means no ionic foothold: every alkane reaction is radical substitution or oxidation — conditions (UV, 400 °C vapour, fuming acid) supply the energy the σ bonds demand.",
+      "**Relation:** - Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O"
+    ],
+    "laq8Marks": [
+      "Alkanes: only radical substitution + harsh-condition reactions. Halogenation: CH4 + Cl2 -> CH3Cl + HCl (UV); chain continues to CH2Cl2, CHCl3, CCl4 (mixture); mechanism initiation Cl2 -> 2Cl., propagation Cl. + CH4 -> CH3. + HCl then CH3. + Cl2 -> CH3Cl + Cl., termination radical combination; reactivity F2 > Cl2 > Br2 > I2 (iodination reversible). Nitration: CH4 + HNO3 (vapour, ~400C) -> CH3NO2 + H2O. Sulphonation: only long alkanes, fuming H2SO4 -> C6H13SO3H. Oxidation: complete CH4 + 2O2 -> CO2 + 2H2O (~890 kJ); controlled oxidation of ethane -> CH3CHO -> CH3COOH.",
+      "Free-radical substitution stops only by controlling the Cl₂:CH₄ ratio — the industrial detail.",
+      "**Key relation:** - Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O",
+      "No π bond means no ionic foothold: every alkane reaction is radical substitution or oxidation — conditions (UV, 400 °C vapour, fuming acid) supply the energy the σ bonds demand.",
+      "**Relation:** - Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O",
+      "**1. Topic Introduction — The Quiet Family Speaks** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Monochlorination of methane gives:",
+      "options": [
+        "CH₃Cl only",
+        "CH₃Cl, CH₂Cl₂, CHCl₃, CCl₄ mixture",
+        "No reaction",
+        "Ethane"
+      ],
+      "answer": "B",
+      "explanation": "Successive substitution."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Monochlorination of methane gives:",
+    "saq": "5-mark SAQ: Alkanes answer only to radicals and brute conditions. **Halogenation** is free-radical substitution under UV: initiation (**Cl₂ → 2Cl·**), propagation (**Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·**), termination (radical combination) — the NEB 2020 mechanism, whose product mixture arises because CH₃Cl keeps reacting on to CH₂Cl₂, CHCl₃ and CCl₄. Halogen reactivity runs **F₂ > Cl₂ > Br₂ > I₂** (iodination reversible). **Nitration** needs HNO₃ vapour at ~400 °C (CH₄ → CH₃NO₂); **sulphonation** needs fuming H₂SO₄ and a long chain (C₆H₁₃SO₃H). **Oxidation** splits into complete combustion (CH₄ + 2O₂ → CO₂ + 2H₂O, ≈890 kJ — the fuel reaction) and **controlled oxidation**, which stops at oxygenates: ethane → **CH₃CHO** → CH₃COOH. Same bonds, two destinies — set by oxygen supply and catalyst. Use - Cl₂ → 2Cl· (hν); Cl· + CH₄ → CH₃· + HCl; CH₃· + Cl₂ → CH₃Cl + Cl·\n- CH₄ + HNO₃ → CH₃NO₂ + H₂O (~400 °C)\n- C₆H₁₄ + H₂SO₄ → C₆H₁₃SO₃H + H₂O\n- CH₄ + 2O₂ → CO₂ + 2H₂O; CH₃CH₃ + O₂ → CH₃CHO + H₂O. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Chemical properties of alkanes: substitution reactions (halogenation, nitration and sulphonation only), oxidation of ethane\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 18,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/hydrocarbons/02-chemical-properties-of-alkanes-substitution-reactions-halogenation-nitration-and-sulphonation-on.json"
+    ]
+  },
+  "emptySlots": []
+}

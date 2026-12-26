@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "hydrocarbons",
+  "unitTitle": "Hydrocarbons",
+  "topicSlug": "kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes",
+  "topicTitle": "Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes",
+  "syllabusOrder": 120,
+  "neb": {
+    "priorityScore": 60,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 70,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/hydrocarbons/09-kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes.json"
+    ],
+    "noteArchives": [
+      "hydrocarbons/09-kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/hydrocarbons/topics/kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes",
+    "legendHref": "/legend/class-11-notes/chemistry/hydrocarbons/kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/hydrocarbons/topics/kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Electricity Builds Hydrocarbons\n\nKolbe's electrolysis passes current through a **carboxylate solution**: at the anode, carboxylate ions surrender electrons, lose CO₂, and **couple into hydrocarbons**. Sodium acetate gives **ethane**; succinic acid gives **ethyne**; a suitable salt can even deliver **ethene** — electrolysis as a C–C bond factory.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Kolbe electrolysis of sodium acetate → alkane\n\n- Electrolyte: **concentrated sodium acetate solution**; electrodes: platinum; product at **anode**.\n- **CH₃COO⁻ → CH₃· + CO₂ + e⁻** (anodic oxidation); **2CH₃· → CH₃–CH₃** (ethane).\n- Cathode: **2H₂O + 2e⁻ → H₂ + 2OH⁻** (hydrogen evolves); solution turns alkaline.\n- Overall: **2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH**.\n\n### 2.2 Kolbe route to alkynes (potassium succinate)\n\n- **Potassium succinate** — KOOC–CH₂–CH₂–COOK — loses both carboxyls at the anode; the two CH₂· radicals couple with **two fewer H**: product **HC≡CH (ethyne)**.\n- Overall: **KOOC–CH₂–CH₂–COOK + 2KOH → HC≡CH + 2K₂CO₃ + 2H₂** (electrolysis).\n- Geometry does the work: the two radicals are born joined — they combine and shed the extra hydrogens.\n\n### 2.3 Kolbe route to alkenes\n\n- Electrolysing salts that leave radicals with a β-H and the right geometry gives alkenes — e.g. electrolysis of **potassium succinate under modified conditions/adipate-type salts** yields **ethene** from the coupled intermediate by further loss of H₂; textbook-level: **succinate → ethyne; modified/adjacent-dicarboxylate electrolysis → ethene**.\n- Simpler framing for the syllabus: **Kolbe of sodium propionate gives butane; the alkene/alkyne variants come from dicarboxylates** — succinic (alkyne), and electrolysis of **potassium maleate/succinate variants** for ethene.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Kolbe electrolysis** | Anodic decarboxylative coupling of carboxylates to hydrocarbons | acetate → ethane |\n| **Anodic oxidation** | Loss of electron(s) at the anode: RCOO⁻ → R· + CO₂ | the coupling engine |\n| **Dicarboxylate electrolysis** | Both ends decarboxylate; intramolecular coupling builds π bonds | succinate → ethyne |",
+    "## 4. Detailed Explanation\n\n### 4.1 The anode is the workshop\n\n- Every carbon–carbon bond of the product is forged **at the anode**: RCOO⁻ surrenders its electron, CO₂ departs, the naked R· radicals meet and couple. The cathode merely makes hydrogen and base.\n\n### 4.2 Counting carbons\n\n- Two acetates (C₂ each) − two carboxyl carbons → **C₂ ethane**. The rule: **product carbons = (carbons of R) × 2** where R is the group remaining after –COO⁻.\n\n### 4.3 The succinate surprise\n\n- Succinate's two carboxylates sit at the two ends of –CH₂–CH₂–; decarboxylating both leaves two joined CH₂· units that shed H₂ to become **C≡C** — the only syllabus route where a **triple bond appears from electrolysis**.",
+    "## 5. Comparison Tables\n\n**Kolbe products by electrolyte**\n\n| Electrolyte | Product | Family |\n|---|---|---|\n| sodium acetate | ethane | alkane |\n| sodium propionate | butane (n-) | alkane |\n| potassium succinate | ethyne | alkyne |\n| suitable dicarboxylate (modified) | ethene | alkene |",
+    "## 6. Common Confusions\n\n**The product appears at the anode:** oxidation happens there; students who put ethane at the cathode lose the logic (and the marks).",
+    "**Carboxyl carbons vanish as CO₂:** acetate (C₂) gives ethane (C₂) because both carboxyl carbons leave — count R groups, not the whole salt.",
+    "**Cathode chemistry still happens:** H₂ evolves and NaOH forms — the full equation includes them.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Describe the Kolbe electrolysis of sodium acetate with the overall equation.** — Concentrated **sodium acetate solution** is electrolysed with **platinum electrodes**. **At the anode:** acetate ions are oxidised — **CH₃COO⁻ → CH₃· + CO₂ + e⁻** — and the methyl radicals **dimerise**: **2CH₃· → CH₃–CH₃ (ethane)**. **At the cathode:** water is reduced — **2H₂O + 2e⁻ → H₂↑ + 2OH⁻** — so hydrogen evolves and the solution becomes **alkaline (NaOH)**. **Overall:** **2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH**. The two carboxyl carbons leave as CO₂; the two methyl groups couple into the alkane.",
+    "**NEB-style (2m): How does the electrolysis of potassium succinate give ethyne?** — **Potassium succinate, KOOC–CH₂–CH₂–COOK**, is electrolysed: **both carboxylate groups are oxidised at the anode**, each losing CO₂ and an electron, leaving the two central carbons as joined radicals — **·CH₂–CH₂·** — which shed **two hydrogens** to form the triple bond: **HC≡CH (ethyne)**. Overall: **KOOC–CH₂–CH₂–COOK + 2KOH(electrolysis) → HC≡CH + 2K₂CO₃ + 2H₂**. The dicarboxylate's own skeleton becomes the alkyne.",
+    "**NEB-style (2m): Predict the Kolbe product of sodium propionate.** — Sodium propionate, **CH₃CH₂COONa**: anodic oxidation gives **ethyl radicals (C₂H₅·)** which couple: **2C₂H₅· → C₄H₁₀ (n-butane)**. Overall **2CH₃CH₂COONa + 2H₂O → C₄H₁₀ + 2CO₂ + H₂ + 2NaOH**. The rule: **product carbons = 2 × (carbons in R)** — propionate's R has 2 carbons, so the alkane has 4.",
+    "```svg Kolbe electrolysis — acetate to ethane at the anode\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">anode: 2CH&#8323;COO&#8315; &#8594; 2CH&#8323;&#183; + 2CO&#8322;</text><text x=\"60\" y=\"100\">2CH&#8323;&#183; &#8594; CH&#8323;&#8211;CH&#8323; (ethane)</text><text x=\"60\" y=\"130\">cathode: 2H&#8322;O + 2e&#8315; &#8594; H&#8322;&#8593; + 2OH&#8315;</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Kolbe: alkane from sodium acetate; propionate gives butane (symmetrical coupling)</text></svg>\n```",
+    "## Hydrocarbons",
+    "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link.",
+    "### Diagram: Kolbe s electrolysis methods for the preparation - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kolbe s electrolysis methods for the preparation - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kolbe s electrolysis methods for the preparation - figure 2</text>\n</svg>\n```",
+    "### Diagram: Kolbe s electrolysis methods for the preparation - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kolbe s electrolysis methods for the preparation - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kolbe s electrolysis methods for the preparation - figure 3</text>\n</svg>\n```",
+    "### Diagram: Kolbe s electrolysis methods for the preparation - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kolbe s electrolysis methods for the preparation - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kolbe s electrolysis methods for the preparation - figure 4</text>\n</svg>\n```",
+    "### Diagram: Kolbe s electrolysis methods for the preparation - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Kolbe s electrolysis methods for the preparation - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Kolbe s electrolysis methods for the preparation - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Kolbe's electrolysis forges C–C bonds with electricity. In **sodium acetate solution (Pt electrodes)** the **anode** oxidises acetate — **CH₃COO⁻ → CH₃· + CO₂ + e⁻** — and methyl radicals couple to **ethane**, while the **cathode** makes H₂ and NaOH: **2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH**. The carbon rule: carboxyl carbons exit as CO₂, so the product carries **2 × (R carbons)** — propionate gives **n-butane**. **Dicarboxylates** close the loop: **potassium succinate** loses both carboxyls and its own –CH₂–CH₂– skeleton sheds hydrogen to become **ethyne**; modified dicarboxylate electrolyses deliver **ethene**. One apparatus, three families: alkane from the acetate, alkyne from the succinate, alkene from the engineered middle ground — all welded at the anode."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Kolbe electrolysis converts carboxylates to hydrocarbons at the anode by decarboxylative radical coupling; dicarboxylates yield alkenes and alkynes.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Electricity Builds Hydrocarbons\n\nKolbe's electrolysis passes current through a **carboxylate solution**: at the anode, carboxylate ions surrender electrons, lose CO₂, and **couple into hydrocarbons**. Sodium acetate gives **ethane**; succinic acid gives **ethyne**; a suitable salt can even deliver **ethene** — electrolysis as a C–C bond factory."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Kolbe electrolysis of sodium acetate → alkane\n\n- Electrolyte: **concentrated sodium acetate solution**; electrodes: platinum; product at **anode**.\n- **CH₃COO⁻ → CH₃· + CO₂ + e⁻** (anodic oxidation); **2CH₃· → CH₃–CH₃** (ethane).\n- Cathode: **2H₂O + 2e⁻ → H₂ + 2OH⁻** (hydrogen evolves); solution turns alkaline.\n- Overall: **2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH**.\n\n### 2.2 Kolbe route to alkynes (potassium succinate)\n\n- **Potassium succinate** — KOOC–CH₂–CH₂–COOK — loses both carboxyls at the anode; the two CH₂· radicals couple with **two fewer H**: product **HC≡CH (ethyne)**.\n- Overall: **KOOC–CH₂–CH₂–COOK + 2KOH → HC≡CH + 2K₂CO₃ + 2H₂** (electrolysis).\n- Geometry does the work: the two radicals are born joined — they combine and shed the extra hydrogens.\n\n### 2.3 Kolbe route to alkenes\n\n- Electrolysing salts that leave radicals with a β-H and the right geometry gives alkenes — e.g. electrolysis of **potassium succinate under modified conditions/adipate-type salts** yields **ethene** from the coupled intermediate by further loss of H₂; textbook-level: **succinate → ethyne; modified/adjacent-dicarboxylate electrolysis → ethene**.\n- Simpler framing for the syllabus: **Kolbe of sodium propionate gives butane; the alkene/alkyne variants come from dicarboxylates** — succinic (alkyne), and electrolysis of **potassium maleate/succinate variants** for ethene."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Kolbe electrolysis** | Anodic decarboxylative coupling of carboxylates to hydrocarbons | acetate → ethane |\n| **Anodic oxidation** | Loss of electron(s) at the anode: RCOO⁻ → R· + CO₂ | the coupling engine |\n| **Dicarboxylate electrolysis** | Both ends decarboxylate; intramolecular coupling builds π bonds | succinate → ethyne |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 The anode is the workshop\n\n- Every carbon–carbon bond of the product is forged **at the anode**: RCOO⁻ surrenders its electron, CO₂ departs, the naked R· radicals meet and couple. The cathode merely makes hydrogen and base.\n\n### 4.2 Counting carbons\n\n- Two acetates (C₂ each) − two carboxyl carbons → **C₂ ethane**. The rule: **product carbons = (carbons of R) × 2** where R is the group remaining after –COO⁻.\n\n### 4.3 The succinate surprise\n\n- Succinate's two carboxylates sit at the two ends of –CH₂–CH₂–; decarboxylating both leaves two joined CH₂· units that shed H₂ to become **C≡C** — the only syllabus route where a **triple bond appears from electrolysis**."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Kolbe products by electrolyte**\n\n| Electrolyte | Product | Family |\n|---|---|---|\n| sodium acetate | ethane | alkane |\n| sodium propionate | butane (n-) | alkane |\n| potassium succinate | ethyne | alkyne |\n| suitable dicarboxylate (modified) | ethene | alkene |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**The product appears at the anode:** oxidation happens there; students who put ethane at the cathode lose the logic (and the marks)."
+      },
+      {
+        "type": "fact",
+        "content": "**Carboxyl carbons vanish as CO₂:** acetate (C₂) gives ethane (C₂) because both carboxyl carbons leave — count R groups, not the whole salt."
+      },
+      {
+        "type": "fact",
+        "content": "**Cathode chemistry still happens:** H₂ evolves and NaOH forms — the full equation includes them."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): Describe the Kolbe electrolysis of sodium acetate with the overall equation.** — Concentrated **sodium acetate solution** is electrolysed with **platinum electrodes**. **At the anode:** acetate ions are oxidised — **CH₃COO⁻ → CH₃· + CO₂ + e⁻** — and the methyl radicals **dimerise**: **2CH₃· → CH₃–CH₃ (ethane)**. **At the cathode:** water is reduced — **2H₂O + 2e⁻ → H₂↑ + 2OH⁻** — so hydrogen evolves and the solution becomes **alkaline (NaOH)**. **Overall:** **2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH**. The two carboxyl carbons leave as CO₂; the two methyl groups couple into the alkane."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): How does the electrolysis of potassium succinate give ethyne?** — **Potassium succinate, KOOC–CH₂–CH₂–COOK**, is electrolysed: **both carboxylate groups are oxidised at the anode**, each losing CO₂ and an electron, leaving the two central carbons as joined radicals — **·CH₂–CH₂·** — which shed **two hydrogens** to form the triple bond: **HC≡CH (ethyne)**. Overall: **KOOC–CH₂–CH₂–COOK + 2KOH(electrolysis) → HC≡CH + 2K₂CO₃ + 2H₂**. The dicarboxylate's own skeleton becomes the alkyne."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Predict the Kolbe product of sodium propionate.** — Sodium propionate, **CH₃CH₂COONa**: anodic oxidation gives **ethyl radicals (C₂H₅·)** which couple: **2C₂H₅· → C₄H₁₀ (n-butane)**. Overall **2CH₃CH₂COONa + 2H₂O → C₄H₁₀ + 2CO₂ + H₂ + 2NaOH**. The rule: **product carbons = 2 × (carbons in R)** — propionate's R has 2 carbons, so the alkane has 4."
+      },
+      {
+        "type": "fact",
+        "content": "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link."
+      },
+      {
+        "type": "fact",
+        "content": "Kolbe's 1845 synthesis was the first total synthesis of an organic compound from elements — acetic acid from C, H, O — the ancestor of all synthetic organic chemistry."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes",
+        "clarification": "❌ Kolbe's electrolysis works with dilute solutions. ✅ Concentrated sodium carboxylate is needed; dilute solution wastes current on water electrolysis."
+      },
+      {
+        "misconception": "Confusion about Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes",
+        "clarification": "❌ The reaction happens at the cathode. ✅ The carboxylate radicals form and dimerise at the anode; H₂ evolves at the cathode."
+      },
+      {
+        "misconception": "❌ Kolbe's method gives alkenes from acetate. ✅ Acetate gives ethane (alkane); succinate gives ethyne",
+        "clarification": "each salt decides the product."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Anode = product (radical coupling); cathode = H2 + NaOH. Acetate → ethane; propionate → butane (2×R carbons); succinate → ethyne. CO2 is the carboxyl carbon's exit.",
+    "Write the half-reactions at both electrodes plus the overall equation — the cathode half is worth a mark on its own."
+  ],
+  "timeSavers": [
+    "Kolbe electrolysis: anodic decarboxylative coupling. Sodium acetate (conc, Pt electrodes): anode CH3COO- -> CH3. + CO2 + e-; 2CH3. -> C2H6; cathode 2H2O + 2e- -> H2 + 2OH-; overall 2CH3COONa + 2H2O -> C2H6 + 2CO2 + H2 + 2NaOH (solution becomes NaOH). Rule: product carbons = 2 x (R carbons); propionate -> n-butane. Potassium succinate KOOC-CH2-CH2-COOK -> both ends decarboxylate -> .CH2-CH2. -> loses H2 -> HCCH (ethyne); overall -> HCCH + 2K2CO3 + 2H2. Alkene variants: modified dicarboxylate electrolysis -> ethene.",
+    "Succinate → ethene is the standard alkene preparation variant.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "Electrolysis as a bond forge: the anode strips electrons and CO2 from carboxylates, and the freed radicals couple — the current literally welds carbons together.",
+    "\"Kolbe electrolysis converts carboxylates to hydrocarbons at the anode by decarboxylative radical coupling; dicarboxylates yield alkenes and alkynes.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Describe the Kolbe electrolysis of sodium acetate with the overall equation.** — A **concentrated solution of sodium acetate** is electrolysed using **platinum electrodes**. **At the anode (oxidation):** acetate ions lose an electron and decarboxylate: **CH₃COO⁻ → CH₃· + CO₂ + e⁻**; the methyl radicals so formed **dimerise** on the anode surface: **2CH₃· → CH₃–CH₃** — **ethane** is the anodic product. **At the cathode (reduction):** water is reduced instead: **2H₂O + 2e⁻ → H₂↑ + 2OH⁻** — hydrogen gas evolves and hydroxide accumulates, so the solution around the cathode turns **alkaline (NaOH forms)**. **Overall equation:** **2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂↑ + H₂↑ + 2NaOH**. Note the carbon accounting: the **two carboxyl carbons leave as CO₂**; the two methyl carbons (one from each acetate) couple into ethane.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): How does the electrolysis of potassium succinate give ethyne?** — **Potassium succinate** carries **two carboxylate groups** on a –CH₂–CH₂– skeleton: **KOOC–CH₂–CH₂–COOK**. During electrolysis **both ends are oxidised at the anode**, each losing CO₂ and an electron, which leaves the two central carbons as a **joined diradical pair, ·CH₂–CH₂·**. This pair eliminates two hydrogen atoms to form the **triple bond**: **·CH₂–CH₂· → HC≡CH (ethyne)**. Overall: **KOOC–CH₂–CH₂–COOK + 2KOH →(electrolysis) HC≡CH + 2K₂CO₃ + 2H₂**. The alkyne is built entirely from the succinate's own two central carbons — intramolecular coupling.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Predict the Kolbe product of sodium propionate.** — Sodium propionate is **CH₃CH₂COONa**. At the anode each propionate ion decarboxylates: **CH₃CH₂COO⁻ → C₂H₅· + CO₂ + e⁻**, and two **ethyl radicals couple**: **2C₂H₅· → CH₃CH₂CH₂CH₃** — **n-butane**. Overall: **2CH₃CH₂COONa + 2H₂O → C₄H₁₀ + 2CO₂ + H₂ + 2NaOH**. The counting rule: the alkane contains **twice the carbons of the R group** (R = C₂H₅, 2 carbons → 4-carbon product), because the carboxyl carbon is always lost as CO₂.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Kolbe electrolysis of sodium succinate gives:",
+      "options": [
+        "Ethane",
+        "Ethene",
+        "Ethyne",
+        "Methane"
+      ],
+      "answer": "B",
+      "explanation": "Dicarboxylate → alkene.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In Kolbe electrolysis, CO₂ is released at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Oxidation of carboxylate.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Kolbe electrolysis: anodic decarboxylative coupling. Sodium acetate (conc, Pt electrodes): anode CH3COO- -> CH3. + CO2 + e-; 2CH3. -> C2H6; cathode 2H2O + 2e- -> H2 + 2OH-; overall 2CH3COONa + 2H2O -> C2H6 + 2CO2 + H2 + 2NaOH (solution becomes NaOH). Rule: product carbons = 2 x (R carbons); propionate -> n-butane. Potassium succinate KOOC-CH2-CH2-COOK -> both ends decarboxylate -> .CH2-CH2. -> loses H2 -> HCCH (ethyne); overall -> HCCH + 2K2CO3 + 2H2. Alkene variants: modified dicarboxylate electrolysis -> ethene.",
+      "Electrolysis as a bond forge: the anode strips electrons and CO2 from carboxylates, and the freed radicals couple — the current literally welds carbons together.",
+      "**Relation:** - Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)",
+      "**1. Topic Introduction — Electricity Builds Hydrocarbons** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Hydrocarbons** — explain with the correct term, relation and one example.",
+      "**Diagram: Kolbe s electrolysis methods for the preparation - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Kolbe electrolysis: anodic decarboxylative coupling. Sodium acetate (conc, Pt electrodes): anode CH3COO- -> CH3. + CO2 + e-; 2CH3. -> C2H6; cathode 2H2O + 2e- -> H2 + 2OH-; overall 2CH3COONa + 2H2O -> C2H6 + 2CO2 + H2 + 2NaOH (solution becomes NaOH). Rule: product carbons = 2 x (R carbons); propionate -> n-butane. Potassium succinate KOOC-CH2-CH2-COOK -> both ends decarboxylate -> .CH2-CH2. -> loses H2 -> HCCH (ethyne); overall -> HCCH + 2K2CO3 + 2H2. Alkene variants: modified dicarboxylate electrolysis -> ethene.",
+      "Succinate → ethene is the standard alkene preparation variant.",
+      "**Key relation:** - Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)",
+      "Electrolysis as a bond forge: the anode strips electrons and CO2 from carboxylates, and the freed radicals couple — the current literally welds carbons together.",
+      "**Relation:** - Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)"
+    ],
+    "laq8Marks": [
+      "Kolbe electrolysis: anodic decarboxylative coupling. Sodium acetate (conc, Pt electrodes): anode CH3COO- -> CH3. + CO2 + e-; 2CH3. -> C2H6; cathode 2H2O + 2e- -> H2 + 2OH-; overall 2CH3COONa + 2H2O -> C2H6 + 2CO2 + H2 + 2NaOH (solution becomes NaOH). Rule: product carbons = 2 x (R carbons); propionate -> n-butane. Potassium succinate KOOC-CH2-CH2-COOK -> both ends decarboxylate -> .CH2-CH2. -> loses H2 -> HCCH (ethyne); overall -> HCCH + 2K2CO3 + 2H2. Alkene variants: modified dicarboxylate electrolysis -> ethene.",
+      "Succinate → ethene is the standard alkene preparation variant.",
+      "**Key relation:** - Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)",
+      "Electrolysis as a bond forge: the anode strips electrons and CO2 from carboxylates, and the freed radicals couple — the current literally welds carbons together.",
+      "**Relation:** - Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂)",
+      "**1. Topic Introduction — Electricity Builds Hydrocarbons** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Kolbe electrolysis of sodium succinate gives:",
+      "options": [
+        "Ethane",
+        "Ethene",
+        "Ethyne",
+        "Methane"
+      ],
+      "answer": "B",
+      "explanation": "Dicarboxylate → alkene."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Kolbe electrolysis of sodium succinate gives:",
+    "saq": "5-mark SAQ: Kolbe's electrolysis forges C–C bonds with electricity. In **sodium acetate solution (Pt electrodes)** the **anode** oxidises acetate — **CH₃COO⁻ → CH₃· + CO₂ + e⁻** — and methyl radicals couple to **ethane**, while the **cathode** makes H₂ and NaOH: **2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH**. The carbon rule: carboxyl carbons exit as CO₂, so the product carries **2 × (R carbons)** — propionate gives **n-butane**. **Dicarboxylates** close the loop: **potassium succinate** loses both carboxyls and its own –CH₂–CH₂– skeleton sheds hydrogen to become **ethyne**; modified dicarboxylate electrolyses deliver **ethene**. One apparatus, three families: alkane from the acetate, alkyne from the succinate, alkene from the engineered middle ground — all welded at the anode. Use - Anode: CH₃COO⁻ → CH₃· + CO₂ + e⁻; 2CH₃· → C₂H₆\n- Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Overall: 2CH₃COONa + 2H₂O → C₂H₆ + 2CO₂ + H₂ + 2NaOH\n- Succinate: KOOC–CH₂–CH₂–COOK → HC≡CH (+ 2K₂CO₃ + 2H₂). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Kolbe's electrolysis methods for the preparation of alkanes, alkenes and alkynes\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 18,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/hydrocarbons/09-kolbe-s-electrolysis-methods-for-the-preparation-of-alkanes-alkenes-and-alkynes.json"
+    ]
+  },
+  "emptySlots": []
+}

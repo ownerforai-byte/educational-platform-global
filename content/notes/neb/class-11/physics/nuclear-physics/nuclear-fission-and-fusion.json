@@ -1,0 +1,638 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "nuclear-physics",
+  "unitTitle": "Nuclear Physics",
+  "topicSlug": "nuclear-fission-and-fusion",
+  "topicTitle": "Nuclear fission and fusion",
+  "syllabusOrder": 111,
+  "neb": {
+    "priorityScore": 58,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 4,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Modern Physics",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 96,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/nuclear-physics/03-fission-fusion-2.json",
+      "content/notes/concepts/class-11/physics/nuclear-physics/03-fission-fusion.json",
+      "content/notes/concepts/class-11/physics/nuclear-physics/07-nuclear-fission-and-fusion.json"
+    ],
+    "noteArchives": [
+      "nuclear-physics/03-fission-fusion-2.json",
+      "nuclear-physics/03-fission-fusion.json",
+      "nuclear-physics/07-nuclear-fission-and-fusion.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/nuclear-physics/topics/nuclear-fission-and-fusion",
+    "legendHref": "/legend/class-11-notes/physics/nuclear-physics/nuclear-fission-and-fusion",
+    "exercisesHref": "/class-11-notes/physics/chapters/nuclear-physics/topics/nuclear-fission-and-fusion/exercises"
+  },
+  "notes": [
+    "**Particle creation (pair production):** A high-energy photon (γ-ray) with energy hν ≥ 2mc² can create a particle-antiparticle pair. For electron-positron: γ → e⁺ + e⁻. The minimum photon energy is 2m_e c² = 1.022 MeV. Both rest mass energy (2mc²) and momentum must be conserved, requiring a nearby nucleus to absorb recoil.",
+    "**Pair production threshold:** For a photon to create a particle of mass m at rest, the photon must have energy at least E_min = 2mc² (for pair production). In the center-of-mass frame, the threshold is exactly 2mc². At rest, the created particles have zero kinetic energy.",
+    "**Annihilation:** When a particle meets its antiparticle, they annihilate, converting their entire rest mass into energy. e⁺ + e⁻ → γ + γ (two photons to conserve momentum). Total energy released = 2m_e c² = 1.022 MeV.",
+    "**Nuclear fission:** A heavy nucleus splits into two (or more) lighter nuclei plus neutrons, releasing large amounts of energy. Example: ²³⁵U + n → ⁹²Kr + ¹⁴¹Ba + 3n + 200 MeV. The neutrons released trigger a chain reaction.",
+    "**Chain reaction and criticality:** In ²³⁵U fission, an average of 2-3 neutrons are released per fission. If, on average, exactly one neutron causes another fission, the reaction is critical. More than one → supercritical (exponential growth). Less than one → subcritical (reaction dies out).",
+    "**Nuclear fusion:** Light nuclei combine to form heavier nuclei, releasing energy when the product has higher binding energy per nucleon. Example: ²H + ³H → ⁴He + n + 17.6 MeV. Fusion powers stars (proton-proton chain, CNO cycle) and hydrogen bombs.",
+    "**Coulomb barrier in fusion:** Positively charged nuclei repel each other (Coulomb force). To overcome this and fuse, particles need high kinetic energy (high temperature) to approach within the nuclear force range (< 10⁻¹⁵ m). This requires temperatures of 10⁷-10⁸ K.",
+    "**Deuterium-tritium (D-T) fusion:** The easiest fusion reaction to achieve on Earth. ²H + ³H → ⁴He (3.5 MeV) + n (14.1 MeV) + 17.6 MeV total. The neutron can be captured to generate heat for electricity. Requires ~100 million K.",
+    "**Proton-proton chain (solar fusion):** The dominant fusion process in stars like the Sun. 4p → ⁴He + 2e⁺ + 2ν_e + 26.7 MeV. Involves proton to neutron conversion via weak interaction (beta-plus decay).",
+    "**Fusion vs. fission energy per event:** A single U-235 fission releases ~200 MeV. A D-T fusion event releases ~17.6 MeV. However, fusion releases about 3-4 times more energy PER UNIT MASS because lighter nuclei have more nucleons.",
+    "**Controlled vs. uncontrolled reactions:** Nuclear reactors use control rods (boron, cadmium) and moderators (water, graphite) to absorb excess neutrons and control the reaction. Nuclear weapons allow uncontrolled supercritical chain reactions producing massive energy release.",
+    "**Binding energy perspective:** Fusion increases binding energy (releases energy) for nuclei lighter than iron (~8.8 MeV/nucleon). Fission increases binding energy for nuclei heavier than iron. Iron itself is the most stable — neither fission nor fusion releases energy.",
+    "**Nuclear energy — release classified**\n\n| Source | Per-nucleon gain | Example |\n|---|---|---|\n| Fission | ~0.9 MeV | U-235 + n -> Ba, Kr + 3n |\n| Fusion | ~3-4 MeV | D + T -> He + n |",
+    "## Nuclear physics",
+    "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards.",
+    "### Diagram: Fission fusion - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 1</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 2</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 3</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 4</text>\n</svg>\n```",
+    "### Diagram: Fission fusion - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Fission fusion - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Fission fusion - figure 5</text>\n</svg>\n```",
+    "Fission splits a heavy nucleus into medium-mass fragments, often after neutron absorption. Fusion combines light nuclei. Either can release energy when products have greater total binding energy than reactants.",
+    "Reaction energy follows mass-energy conservation: Q=(mi−mf)c². Positive Q means the final rest mass is lower and the difference appears as kinetic energy, radiation or excitation.",
+    "Uranium-235 fission can release several neutrons. A sustained chain reaction requires, on average, enough neutrons to induce further fissions; a reactor controls this multiplication with neutron absorbers and moderators.",
+    "Deuterium–tritium fusion can form helium-4 and a neutron, releasing about 17.6 MeV. The positively charged nuclei must approach closely despite Coulomb repulsion, requiring high temperature and adequate confinement.",
+    "Fission is used in nuclear power stations; fusion powers stars. Practical fusion requires maintaining a hot dense plasma long enough for reaction energy to exceed losses.",
+    "Fission and fusion release energy for the same structural reason: the products sit higher on the curve of binding energy per nucleon. Fission starts from a very heavy nucleus. Fusion starts from very light ones. A typical fission releases about 200 MeV, carried by the fragments, neutrons and radiation.",
+    "**Fission vs fusion — classified**\n\n| Feature | Fission | Fusion |\n|---|---|---|\n| Process | Heavy nucleus splits | Light nuclei merge |\n| Fuel | U-235, Pu-239 | Hydrogen isotopes |\n| Conditions | Neutron capture | Million-kelvin temperatures |\n| Waste | Radioactive | Minimal |",
+    "## 1. Topic Introduction — Splitting and Joining for Energy\n\nBoth routes to nuclear energy walk up the binding-energy curve toward iron: **fission** splits a heavy nucleus, **fusion** joins light ones. Each gram of fuel converts milligrams of mass into energy millions of times beyond any chemical reaction.",
+    "## 2. Fundamental Concepts (NEB 2022)\n\n### 2.1 Nuclear fission\n\nA heavy nucleus (A > 200) absorbs a neutron and splits into two medium nuclei plus neutrons and energy:\n$$^{235}_{92}U + n \\rightarrow ^{141}_{56}Ba + ^{92}_{36}Kr + 3n + \\text{energy}$$\n- The fragments have higher BE/A than uranium — the mass difference appears as ~200 MeV per fission.\n- Released neutrons can trigger further fissions: a **chain reaction** (controlled in reactors via moderators and control rods; uncontrolled in weapons).\n- Used in nuclear reactors.\n\n### 2.2 Nuclear fusion\n\nTwo light nuclei merge into a heavier one, releasing energy:\n$$^{2}_{1}H + ^{3}_{1}H \\rightarrow ^{4}_{2}He + n + 17.6 \\text{ MeV}$$\n- Requires enormous temperature (~10⁸ K) to overcome Coulomb repulsion — hence \"thermonuclear\".\n- Powers the Sun and stars; the goal of fusion reactors (plasma confinement). Per kilogram, fusion releases more energy than fission.\n\n### 2.3 Why both release energy (NEB 2022, 3m)\n\nThe BE/A curve peaks at iron-56. Heavy nuclei fission and light nuclei fuse — each move **toward the iron peak raises BE/A**, and the increase times the nucleon count is the energy released, supplied by the corresponding mass loss (Δm c²).\n\n### 2.4 Comparison (NEB 2022, 3m)\n\n| | Fission | Fusion |\n|---|---|---|\n| Process | Heavy nucleus splits | Light nuclei combine |\n| Example | ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n | ²H + ³H → ⁴He + n |\n| Conditions | Neutron capture; possible at room T | ~10⁸ K (thermonuclear) |\n| Energy per event | ~200 MeV | 17.6 MeV (but higher per kg) |\n| By-products | Radioactive waste | Mostly harmless helium |\n| Application | Reactors | Stars; experimental reactors |",
+    "## 3. Conceptual Relationships\n\n- **To Topic 109:** the BE/A curve is the master explanation of both processes.\n- **To Topic 108:** the released energy equals the mass loss × c².\n- **To Topic 107:** fission fragments are radioactive isotopes with their own half-lives.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Nuclear physics | Fission & fusion | Distinguish between nuclear fission and nuclear fusion with one example each. | 3 | Comparison |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Explain the chain reaction and reactor control (3m).\n2. Mass-to-energy numerical for a fission event (3m).\n3. Why does the Sun need fusion, not fission? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the example equations — they carry marks in the 3m comparison.\n2. Saying fusion happens \"at room temperature\" — the Coulomb barrier demands ~10⁸ K.\n3. Claiming fission yields more energy *per kilogram* — fusion wins per kg, fission per event.",
+    "```svg Fission splits heavy; fusion joins light — both release energy\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"170\" cy=\"120\" r=\"34\" fill=\"#fecaca\" stroke=\"#991b1b\"/><text x=\"170\" y=\"125\" fill=\"#991b1b\">U</text><path d=\"M210 120 L 260 120\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M260 120 L 245 113 L 245 127 Z\" fill=\"#374151\"/><circle cx=\"300\" cy=\"90\" r=\"22\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><circle cx=\"300\" cy=\"150\" r=\"22\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><text x=\"170\" y=\"190\" fill=\"#991b1b\">fission (&#8776;200 MeV)</text><circle cx=\"470\" cy=\"90\" r=\"16\" fill=\"#dcfce7\" stroke=\"#166534\"/><circle cx=\"470\" cy=\"150\" r=\"16\" fill=\"#dcfce7\" stroke=\"#166534\"/><path d=\"M470 106 L 470 134\" stroke=\"#374151\" stroke-width=\"2\"/><circle cx=\"470\" cy=\"120\" r=\"22\" fill=\"#fef08a\" stroke=\"#a16207\"/><text x=\"470\" y=\"190\" fill=\"#166534\">fusion (stars, H&#8594;He)</text></g></svg>\n```",
+    "### Diagram: Nuclear fission and fusion - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 2</text>\n</svg>\n```",
+    "### Diagram: Nuclear fission and fusion - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 3</text>\n</svg>\n```",
+    "### Diagram: Nuclear fission and fusion - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 4</text>\n</svg>\n```",
+    "### Diagram: Nuclear fission and fusion - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear fission and fusion - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear fission and fusion - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Creation and annihilation; nuclear fission and fusion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Fission and fusion release energy when products are more tightly bound, with Q=(mi−mf)c². Fission can multiply neutrons; fusion needs extreme conditions.",
+    "**Fission** splits a heavy nucleus: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV, with the freed neutrons sustaining a **chain reaction** (controlled in reactors by moderators and control rods). **Fusion** joins light nuclei: ²H + ³H → ⁴He + n + 17.6 MeV, but demands ~10⁸ K to overcome Coulomb repulsion — the engine of the Sun. Both release energy because the binding energy per nucleon rises toward iron-56 (NEB 2022, 3m); per kilogram fusion releases more energy and leaves only helium, while fission produces radioactive waste."
+  ],
+  "specificConditions": [
+    "**Fission vs Fusion Energy Release:** Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. Both increase the average $BE/A$ of the system.",
+    "**Chain Reaction Requirement:** Fission of $^{235}$U by thermal neutrons produces ~2.4 fast neutrons/fission. A sustained chain reaction requires at least 1 neutron to cause another fission ($k \\ge 1$). Critical mass is the minimum mass where neutron losses are balanced by productions. Moderators (graphite, water) slow neutrons to thermal energies to increase capture probability.",
+    "**Fusion Conditions:** Requires extreme temperature ($T \\sim 10^7-10^8$ K) for nuclei to overcome Coulomb barrier ($kT \\sim 1$ keV vs barrier $\\sim 1$ MeV). Quantum tunneling allows fusion at lower energies. Plasma confinement (magnetic/inertial) is needed to maintain density and temperature long enough for significant fusion (Lawson criterion: $n\\tau > 10^{20}$ m⁻³·s).",
+    "Criticality: Chain reaction self-sustains when each fission causes exactly one more fission (k = 1). k < 1 subcritical, k > 1 supercritical.",
+    "Fusion Temperature: ~10⁸ K needed — much hotter than sun's core (~1.5×10⁷ K) because terrestrial fusion uses D-T (easier than p-p).",
+    "Fissile vs Fertile: ²³⁵U, ²³³U, ²³⁹Pu are fissile (fission with thermal neutrons). ²³⁸U, ²³²Th are fertile (convert to fissile via neutron capture)."
+  ],
+  "importantStatements": [
+    "Nuclear fission is the splitting of a heavy nucleus into two comparable fragments with release of energy and neutrons.",
+    "Nuclear fusion combines light nuclei into heavier ones, releasing more energy per nucleon than fission but requiring extreme temperatures.",
+    "Energy comes from reduced total rest mass.",
+    "Fission splits heavy nuclei; fusion combines light nuclei.",
+    "Fusion must overcome or tunnel through Coulomb repulsion.",
+    "\"Fission splits heavy nuclei; fusion combines light nuclei; both release energy because the binding energy per nucleon increases toward iron.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Particle creation (pair production):** A high-energy photon (γ-ray) with energy hν ≥ 2mc² can create a particle-antiparticle pair. For electron-positron: γ → e⁺ + e⁻. The minimum photon energy is 2m_e c² = 1.022 MeV. Both rest mass energy (2mc²) and momentum must be conserved, requiring a nearby nucleus to absorb recoil."
+      },
+      {
+        "type": "fact",
+        "content": "**Pair production threshold:** For a photon to create a particle of mass m at rest, the photon must have energy at least E_min = 2mc² (for pair production). In the center-of-mass frame, the threshold is exactly 2mc². At rest, the created particles have zero kinetic energy."
+      },
+      {
+        "type": "fact",
+        "content": "**Annihilation:** When a particle meets its antiparticle, they annihilate, converting their entire rest mass into energy. e⁺ + e⁻ → γ + γ (two photons to conserve momentum). Total energy released = 2m_e c² = 1.022 MeV."
+      },
+      {
+        "type": "fact",
+        "content": "**Nuclear fission:** A heavy nucleus splits into two (or more) lighter nuclei plus neutrons, releasing large amounts of energy. Example: ²³⁵U + n → ⁹²Kr + ¹⁴¹Ba + 3n + 200 MeV. The neutrons released trigger a chain reaction."
+      },
+      {
+        "type": "fact",
+        "content": "**Chain reaction and criticality:** In ²³⁵U fission, an average of 2-3 neutrons are released per fission. If, on average, exactly one neutron causes another fission, the reaction is critical. More than one → supercritical (exponential growth). Less than one → subcritical (reaction dies out)."
+      },
+      {
+        "type": "fact",
+        "content": "**Nuclear fusion:** Light nuclei combine to form heavier nuclei, releasing energy when the product has higher binding energy per nucleon. Example: ²H + ³H → ⁴He + n + 17.6 MeV. Fusion powers stars (proton-proton chain, CNO cycle) and hydrogen bombs."
+      },
+      {
+        "type": "fact",
+        "content": "**Coulomb barrier in fusion:** Positively charged nuclei repel each other (Coulomb force). To overcome this and fuse, particles need high kinetic energy (high temperature) to approach within the nuclear force range (< 10⁻¹⁵ m). This requires temperatures of 10⁷-10⁸ K."
+      },
+      {
+        "type": "fact",
+        "content": "**Deuterium-tritium (D-T) fusion:** The easiest fusion reaction to achieve on Earth. ²H + ³H → ⁴He (3.5 MeV) + n (14.1 MeV) + 17.6 MeV total. The neutron can be captured to generate heat for electricity. Requires ~100 million K."
+      },
+      {
+        "type": "fact",
+        "content": "**Proton-proton chain (solar fusion):** The dominant fusion process in stars like the Sun. 4p → ⁴He + 2e⁺ + 2ν_e + 26.7 MeV. Involves proton to neutron conversion via weak interaction (beta-plus decay)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fusion vs. fission energy per event:** A single U-235 fission releases ~200 MeV. A D-T fusion event releases ~17.6 MeV. However, fusion releases about 3-4 times more energy PER UNIT MASS because lighter nuclei have more nucleons."
+      },
+      {
+        "type": "fact",
+        "content": "**Controlled vs. uncontrolled reactions:** Nuclear reactors use control rods (boron, cadmium) and moderators (water, graphite) to absorb excess neutrons and control the reaction. Nuclear weapons allow uncontrolled supercritical chain reactions producing massive energy release."
+      },
+      {
+        "type": "fact",
+        "content": "**Binding energy perspective:** Fusion increases binding energy (releases energy) for nuclei lighter than iron (~8.8 MeV/nucleon). Fission increases binding energy for nuclei heavier than iron. Iron itself is the most stable — neither fission nor fusion releases energy."
+      },
+      {
+        "type": "fact",
+        "content": "**Nuclear energy — release classified**\n\n| Source | Per-nucleon gain | Example |\n|---|---|---|\n| Fission | ~0.9 MeV | U-235 + n -> Ba, Kr + 3n |\n| Fusion | ~3-4 MeV | D + T -> He + n |"
+      },
+      {
+        "type": "fact",
+        "content": "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards."
+      },
+      {
+        "type": "fact",
+        "content": "Fission splits a heavy nucleus into medium-mass fragments, often after neutron absorption. Fusion combines light nuclei. Either can release energy when products have greater total binding energy than reactants."
+      },
+      {
+        "type": "fact",
+        "content": "Reaction energy follows mass-energy conservation: Q=(mi−mf)c². Positive Q means the final rest mass is lower and the difference appears as kinetic energy, radiation or excitation."
+      },
+      {
+        "type": "fact",
+        "content": "Uranium-235 fission can release several neutrons. A sustained chain reaction requires, on average, enough neutrons to induce further fissions; a reactor controls this multiplication with neutron absorbers and moderators."
+      },
+      {
+        "type": "fact",
+        "content": "Deuterium–tritium fusion can form helium-4 and a neutron, releasing about 17.6 MeV. The positively charged nuclei must approach closely despite Coulomb repulsion, requiring high temperature and adequate confinement."
+      },
+      {
+        "type": "fact",
+        "content": "Fission is used in nuclear power stations; fusion powers stars. Practical fusion requires maintaining a hot dense plasma long enough for reaction energy to exceed losses."
+      },
+      {
+        "type": "fact",
+        "content": "Fission and fusion release energy for the same structural reason: the products sit higher on the curve of binding energy per nucleon. Fission starts from a very heavy nucleus. Fusion starts from very light ones. A typical fission releases about 200 MeV, carried by the fragments, neutrons and radiation."
+      },
+      {
+        "type": "fact",
+        "content": "**Fission vs fusion — classified**\n\n| Feature | Fission | Fusion |\n|---|---|---|\n| Process | Heavy nucleus splits | Light nuclei merge |\n| Fuel | U-235, Pu-239 | Hydrogen isotopes |\n| Conditions | Neutron capture | Million-kelvin temperatures |\n| Waste | Radioactive | Minimal |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Splitting and Joining for Energy\n\nBoth routes to nuclear energy walk up the binding-energy curve toward iron: **fission** splits a heavy nucleus, **fusion** joins light ones. Each gram of fuel converts milligrams of mass into energy millions of times beyond any chemical reaction."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 109:** the BE/A curve is the master explanation of both processes.\n- **To Topic 108:** the released energy equals the mass loss × c².\n- **To Topic 107:** fission fragments are radioactive isotopes with their own half-lives."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Nuclear physics | Fission & fusion | Distinguish between nuclear fission and nuclear fusion with one example each. | 3 | Comparison |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Explain the chain reaction and reactor control (3m).\n2. Mass-to-energy numerical for a fission event (3m).\n3. Why does the Sun need fusion, not fission? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the example equations — they carry marks in the 3m comparison.\n2. Saying fusion happens \"at room temperature\" — the Coulomb barrier demands ~10⁸ K.\n3. Claiming fission yields more energy *per kilogram* — fusion wins per kg, fission per event."
+      },
+      {
+        "type": "fact",
+        "content": "Einstein's E = mc² is a special case of the full equation E² = (mc²)² + (pc)², which applies to moving particles. At rest (p=0), this reduces to E = mc²."
+      },
+      {
+        "type": "fact",
+        "content": "The binding energy curve peaks at iron-56. This is why stars stop producing energy via fusion once they form iron — fusing iron consumes energy instead of releasing it, which is the trigger for stellar collapse and supernova."
+      },
+      {
+        "type": "fact",
+        "content": "The Q-value of a nuclear reaction equals the difference in total rest mass energy (binding energy) of reactants and products: Q = (Σm_reactants - Σm_products)c². This is ALWAYS computed using the full relativistic mass-energy relation."
+      },
+      {
+        "type": "fact",
+        "content": "Pair production is not just a laboratory curiosity — it is how high-energy photons (gamma rays) interact with matter. Medical X-ray and PET imaging relies on understanding these particle creation and annihilation processes."
+      },
+      {
+        "type": "fact",
+        "content": "Both fission and fusion convert mass-energy (Δmc²) to kinetic energy of products. The energy density of nuclear fuel is millions of times greater than chemical fuel precisely because nuclear binding energies (MeV) dwarf chemical energies (eV)."
+      },
+      {
+        "type": "fact",
+        "content": "Energy comes from reduced total rest mass."
+      },
+      {
+        "type": "fact",
+        "content": "Fission splits heavy nuclei; fusion combines light nuclei."
+      },
+      {
+        "type": "fact",
+        "content": "Fusion must overcome or tunnel through Coulomb repulsion."
+      },
+      {
+        "type": "fact",
+        "content": "Fission leaves radioactive waste; fusion's main product is helium."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2022)\n\n### 2.1 Nuclear fission\n\nA heavy nucleus (A > 200) absorbs a neutron and splits into two medium nuclei plus neutrons and energy:\n$$^{235}_{92}U + n \\rightarrow ^{141}_{56}Ba + ^{92}_{36}Kr + 3n + \\text{energy}$$\n- The fragments have higher BE/A than uranium — the mass difference appears as ~200 MeV per fission.\n- Released neutrons can trigger further fissions: a **chain reaction** (controlled in reactors via moderators and control rods; uncontrolled in weapons).\n- Used in nuclear reactors.\n\n### 2.2 Nuclear fusion\n\nTwo light nuclei merge into a heavier one, releasing energy:\n$$^{2}_{1}H + ^{3}_{1}H \\rightarrow ^{4}_{2}He + n + 17.6 \\text{ MeV}$$\n- Requires enormous temperature (~10⁸ K) to overcome Coulomb repulsion — hence \"thermonuclear\".\n- Powers the Sun and stars; the goal of fusion reactors (plasma confinement). Per kilogram, fusion releases more energy than fission.\n\n### 2.3 Why both release energy (NEB 2022, 3m)\n\nThe BE/A curve peaks at iron-56. Heavy nuclei fission and light nuclei fuse — each move **toward the iron peak raises BE/A**, and the increase times the nucleon count is the energy released, supplied by the corresponding mass loss (Δm c²).\n\n### 2.4 Comparison (NEB 2022, 3m)\n\n| | Fission | Fusion |\n|---|---|---|\n| Process | Heavy nucleus splits | Light nuclei combine |\n| Example | ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n | ²H + ³H → ⁴He + n |\n| Conditions | Neutron capture; possible at room T | ~10⁸ K (thermonuclear) |\n| Energy per event | ~200 MeV | 17.6 MeV (but higher per kg) |\n| By-products | Radioactive waste | Mostly harmless helium |\n| Application | Reactors | Stars; experimental reactors |"
+      },
+      {
+        "type": "formula",
+        "content": "Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)"
+      },
+      {
+        "type": "formula",
+        "content": "Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV"
+      },
+      {
+        "type": "formula",
+        "content": "Energy comparison: fusion per nucleon ~3.5 MeV vs fission ~1 MeV; 1 kg D–T ≈ 4× fission energy"
+      },
+      {
+        "type": "formula",
+        "content": "Q-value: Q = (m_initial − m_final)c² with 1 u·c² ≈ 931.5 MeV — a 0.215 u defect in U-235 fission gives ~200 MeV; the conversion constant is the topic's centrepiece."
+      },
+      {
+        "type": "formula",
+        "content": "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical."
+      },
+      {
+        "type": "formula",
+        "content": "- ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV\n- ²H + ³H → ⁴He + n + 17.6 MeV\n- E = Δmc²"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Pair production requires a nucleus to conserve momentum",
+        "clarification": "a photon alone cannot produce a particle-antiparticle pair even if it has enough energy, because momentum conservation would be violated if the particles are at rest."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "Fusion does NOT occur in ordinary stars like the Sun because the 'fusion' of everyday materials involves atomic (electron) interactions, not nuclear. Fusion requires overcoming the Coulomb barrier at 10⁷-10⁸ K, far hotter than any chemical reaction."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "Nuclear fission is NOT the same as radioactive decay. Fission requires a neutron to trigger the split; decay is spontaneous. Fission releases ∼200 MeV; decay releases typically 1-5 MeV."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "The energy in nuclear reactions comes from the binding energy difference (mass defect), NOT from the rest mass of the fuel itself being 'converted.' Only Δm (the mass difference between reactants and products) converts, not the entire fuel mass."
+      },
+      {
+        "misconception": "Antimatter annihilation produces energy (E = mc²), but creating antimatter requires MORE energy than it produces. It is never an energy source on Earth",
+        "clarification": "antimatter is produced in particle accelerators at enormous energy cost."
+      },
+      {
+        "misconception": "Nuclear fusion and fission are NOT just 'bigger bombs'",
+        "clarification": "fusion is the opposite of fission in terms of the binding energy curve. Fusion moves nuclei toward the peak (iron); fission moves heavy nuclei toward the peak too. Both release energy by moving toward greater stability."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "Mass is converted to other forms of energy; total energy is conserved."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "High temperature alone does not guarantee useful fusion; confinement matters."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "A symbol is not a number until the unit is named."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "A proportional relation is not an equality until the constant is included."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "A vector answer needs a direction as well as a magnitude."
+      },
+      {
+        "misconception": "Confusion about Nuclear fission and fusion",
+        "clarification": "A special case, such as a right angle or a steady temperature, has to be stated before it is used."
+      },
+      {
+        "misconception": "**Fission = split (heavy), fusion = join (light)**",
+        "clarification": "both climb toward the iron peak."
+      },
+      {
+        "misconception": "**Fusion beats fission per kilogram**",
+        "clarification": "but needs ~10⁸ K, which is why reactors use fission."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Balance fission equations by A and Z: the sum of mass numbers and atomic numbers must match on both sides — the missing fragment follows from arithmetic.",
+    "'Why fusion needs heat': Coulomb barrier between positive nuclei — quote ~10⁷ K and tunnelling for the complete answer.",
+    "Exam Tip 1: Focus on numerical problems from Creation and annihilation; nuclear fission and fusion",
+    "Exam Tip 2: Practice previous year questions on Creation and annihilation; nuclear fission and fusion",
+    "Exam Tip 4: Learn the derivations for Creation and annihilation; nuclear fission and fusion thoroughly",
+    "Exam Tip 5: Review common mistakes related to Creation and annihilation; nuclear fission and fusion",
+    "Q = Δm·c² with 1 u → 931.5 MeV: count nucleons before and after, subtract masses, multiply by 931.5 — three lines from reaction to MeV, no kg or J needed.",
+    "Chain factor k<1 subcritical, k=1 critical, k>1 supercritical.",
+    "Contrast fission and fusion by reactant mass and mechanism.",
+    "A reaction has mass defect 0.020 u. Estimate released energy in MeV.",
+    "What does k=0.95 imply for a chain reaction?",
+    "\"FISSION = Fragments; FUSION = Unite.\"",
+    "Write both nuclear equations in the comparison answer."
+  ],
+  "timeSavers": [
+    "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+    "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass.",
+    "Fusion needs extreme temperature to overcome Coulomb repulsion — explain the barrier.",
+    "Fission: neutron-induced splitting, chain reaction.",
+    "Fusion: light nuclei, extreme temperature, stellar energy.",
+    "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release.",
+    "Fission needs a neutron to start and releases more neutrons (chain); fusion needs enormous temperature (~10⁷ K) to overcome Coulomb repulsion — the two activation problems differ completely.",
+    "Fission splits a heavy nucleus into two mid-weight fragments plus neutrons — mass converts to energy because the fragments bind tighter per nucleon.",
+    "Convert units before substituting: mass defects in u, energies in MeV via 1 u ↔ 931.5 MeV — mixing kg and joules here buries the answer in exponents.",
+    "Quote the unit with the result: 'Q ≈ 200 MeV per fission' — MeV per event, J per kilogram; state which accounting you are using.",
+    "Mass is converted to other forms of energy; total energy is conserved.",
+    "High temperature alone does not guarantee useful fusion; confinement matters.",
+    "Energy comes from reduced total rest mass.",
+    "Fission splits heavy nuclei; fusion combines light nuclei.",
+    "Fusion must overcome or tunnel through Coulomb repulsion.",
+    "Fission — a heavy nucleus splits (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV): the fragments' binding energy per nucleon exceeds the parent's, and the difference is released. Example: 1 kg of U-235 fissioning releases ~8 × 10¹³ J — two million times the burning of 1 kg of coal.",
+    "Fusion — light nuclei merge (D + T → He-4 + n + 17.6 MeV): the curve of binding energy rises steeply at the light end. Example: the Sun converts 4 million tonnes of mass to energy every second by fusing hydrogen; a fusion gram outshines a fission kilogram per gram.",
+    "Chain reaction and criticality — each fission's 2-3 neutrons can trigger more: subcritical (dies out), critical (steady), supercritical (exponential). Example: reactors hold k = 1 with control rods absorbing the excess neutrons; bombs run k ≫ 1 — the same physics with a dial between them.",
+    "Energy accounting — Q = (m_initial − m_final)c² with 1 u c² = 931.5 MeV. Example: the U-235 fission's mass defect of ~0.215 u gives 0.215 × 931.5 ≈ 200 MeV per fission — the arithmetic every reactor design starts from.",
+    "²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; ²H + ³H → ⁴He + n + 17.6 MeV.",
+    "Verified PYQ: fission vs fusion comparison (2022, 3m).",
+    "**Chain reaction** — one fission's neutrons trigger more fissions; controlled by moderators and control rods.",
+    "Nuclear fission is the splitting of a heavy nucleus into two comparable fragments with release of energy and neutrons.",
+    "Nuclear fusion combines light nuclei into heavier ones, releasing more energy per nucleon than fission but requiring extreme temperatures.",
+    "\"Fission splits heavy nuclei; fusion combines light nuclei; both release energy because the binding energy per nucleon increases toward iron.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Creation and annihilation; nuclear fission and fusion with suitable example.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Creation and annihilation; nuclear fission and fusion.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Creation and annihilation; nuclear fission and fusion.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Creation and annihilation; nuclear fission and fusion.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Creation and annihilation; nuclear fission and fusion?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Contrast fission and fusion by reactant mass and mechanism.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A reaction has mass defect 0.020 u. Estimate released energy in MeV.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "What does k=0.95 imply for a chain reaction?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2022 (3m): Distinguish fission and fusion with one example each.** — Fission: heavy nucleus splits after neutron capture, e.g. ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n (~200 MeV). Fusion: light nuclei combine at ~10⁸ K, e.g. ²H + ³H → ⁴He + n + 17.6 MeV. Both release energy as BE/A rises toward iron.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Chain reactions occur in:",
+      "options": [
+        "Fusion",
+        "Fission",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Neutrons trigger further fissions.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The Sun's energy comes from:",
+      "options": [
+        "Fission",
+        "Fusion",
+        "Chemical burning",
+        "Friction"
+      ],
+      "answer": "B",
+      "explanation": "H → He fusion.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Creation and annihilation; nuclear fission and fusion is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Fission is the splitting of",
+      "options": [
+        "A very light nucleus as the usual fuel",
+        "A very heavy nucleus",
+        "An electron",
+        "A molecule only"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Fusion joins",
+      "options": [
+        "Light nuclei",
+        "Only nuclei heavier than iron",
+        "Electrons into a nucleus",
+        "Nothing, and absorbs energy always"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "200 MeV is",
+      "options": [
+        "3.2 × 10^−11 J",
+        "200 J",
+        "1.6 × 10^−19 J",
+        "931 J"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Both processes can release energy because the products have",
+      "options": [
+        "Lower binding energy per nucleon",
+        "Higher binding energy per nucleon",
+        "Zero mass",
+        "No neutrons"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Nuclear fission is:",
+      "options": [
+        "Joining light nuclei",
+        "Splitting heavy nucleus",
+        "Radioactive decay",
+        "Pair production"
+      ],
+      "answer": "B",
+      "explanation": "Fission = splitting of heavy nucleus into lighter fragments.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Energy released per ²³⁵U fission is approximately:",
+      "options": [
+        "17.6 MeV",
+        "200 MeV",
+        "26.7 MeV",
+        "931.5 MeV"
+      ],
+      "answer": "B",
+      "explanation": "Typical fission releases ~200 MeV per nucleus.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Nuclear fusion requires:",
+      "options": [
+        "Low temperature",
+        "High temperature and pressure",
+        "Only high pressure",
+        "Only low density"
+      ],
+      "answer": "B",
+      "explanation": "~10⁸ K to overcome Coulomb repulsion between nuclei.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Chain reaction is controlled in reactor by:",
+      "options": [
+        "Moderator only",
+        "Control rods only",
+        "Both moderator and control rods",
+        "Coolant only"
+      ],
+      "answer": "C",
+      "explanation": "Moderator slows neutrons; control rods absorb excess neutrons.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which releases more energy per unit mass:",
+      "options": [
+        "Fission",
+        "Fusion",
+        "Same",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Fusion converts ~0.4% mass vs fission ~0.1% — more energy per kg.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+      "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass.",
+      "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release.",
+      "Fission needs a neutron to start and releases more neutrons (chain); fusion needs enormous temperature (~10⁷ K) to overcome Coulomb repulsion — the two activation problems differ completely.",
+      "**Fission vs Fusion Energy Release:** Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. Both increase the average $BE/A$ of the system.",
+      "**Chain Reaction Requirement:** Fission of $^{235}$U by thermal neutrons produces ~2.4 fast neutrons/fission. A sustained chain reaction requires at least 1 neutron to cause another fission ($k \\ge 1$). Critical mass is the minimum mass where neutron losses are balanced by productions. Moderators (graphite, water) slow neutrons to thermal energies to increase capture probability.",
+      "**Fusion Conditions:** Requires extreme temperature ($T \\sim 10^7-10^8$ K) for nuclei to overcome Coulomb barrier ($kT \\sim 1$ keV vs barrier $\\sim 1$ MeV). Quantum tunneling allows fusion at lower energies. Plasma confinement (magnetic/inertial) is needed to maintain density and temperature long enough for significant fusion (Lawson criterion: $n\\tau > 10^{20}$ m⁻³·s).",
+      "Criticality: Chain reaction self-sustains when each fission causes exactly one more fission (k = 1). k < 1 subcritical, k > 1 supercritical.",
+      "Fusion Temperature: ~10⁸ K needed — much hotter than sun's core (~1.5×10⁷ K) because terrestrial fusion uses D-T (easier than p-p).",
+      "Fissile vs Fertile: ²³⁵U, ²³³U, ²³⁹Pu are fissile (fission with thermal neutrons). ²³⁸U, ²³²Th are fertile (convert to fissile via neutron capture).",
+      "**Relation:** Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+      "**Relation:** Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV"
+    ],
+    "saq5Marks": [
+      "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+      "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass.",
+      "Fusion needs extreme temperature to overcome Coulomb repulsion — explain the barrier.",
+      "**Key relation:** Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+      "**Key relation:** Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV"
+    ],
+    "laq8Marks": [
+      "Fission splits heavy nuclei (U-235 + n → Ba-141 + Kr-92 + 3n + ~200 MeV); fusion merges light ones (D + T → He-4 + n + 17.6 MeV) — both climb toward iron's binding-energy peak.",
+      "Per nucleon, fusion wins: ~3.5 MeV versus fission's ~0.9 — the Sun's engine outperforms reactors by fourfold per unit mass.",
+      "Fusion needs extreme temperature to overcome Coulomb repulsion — explain the barrier.",
+      "**Key relation:** Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical)",
+      "**Key relation:** Fusion (p-p cycle): 4¹H → ⁴He + 2e⁺ + 2ν + ~26.7 MeV; D–T: ²H + ³H → ⁴He + n + 17.6 MeV",
+      "Both processes climb the binding-energy curve toward iron-56 — fusion merges light nuclei upward, fission splits heavy nuclei downward; direction of BE increase = energy release.",
+      "Fission needs a neutron to start and releases more neutrons (chain); fusion needs enormous temperature (~10⁷ K) to overcome Coulomb repulsion — the two activation problems differ completely.",
+      "**Fission vs Fusion Energy Release:** Both release energy by moving toward higher $BE/A$ (iron peak). Fission splits heavy nuclei ($A > 56$) into medium fragments. Fusion combines light nuclei ($A < 56$) into heavier ones. Both increase the average $BE/A$ of the system."
+    ],
+    "mcqCheck": {
+      "question": "Chain reactions occur in:",
+      "options": [
+        "Fusion",
+        "Fission",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Neutrons trigger further fissions."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Chain reactions occur in:",
+    "saq": "5-mark SAQ: Creation and annihilation; nuclear fission and fusion is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Fission: ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ~200 MeV; chain reaction needs k = 1 (critical). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Nuclear fission and fusion\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 36,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/nuclear-physics/03-fission-fusion-2.json",
+      "content/notes/concepts/class-11/physics/nuclear-physics/03-fission-fusion.json",
+      "content/notes/concepts/class-11/physics/nuclear-physics/07-nuclear-fission-and-fusion.json"
+    ]
+  },
+  "emptySlots": []
+}

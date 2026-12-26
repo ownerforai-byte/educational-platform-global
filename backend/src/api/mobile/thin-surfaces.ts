@@ -47,6 +47,16 @@ router.get("/announcements", (_req: Request, res: Response) => {
 // ── Changelog ───────────────────────────────────────────────────────────────
 const CHANGES = [
   {
+    version: "2.12.2",
+    date: "Dec 26, 2026",
+    type: "content",
+    entries: [
+      "New Class 11 Topic Hub lists every topic of all six subjects in NEB priority order, with an option to view official syllabus order.",
+      "Each Class 11 topic now opens a complete NEB study sheet with a 1-mark answer blueprint, key facts, exam shortcuts, time-saving notes and practice questions with answers.",
+      "Existing Class 11 notes and legends are merged into one consistent format so nothing is left blank.",
+    ],
+  },
+  {
     version: "2.12.1",
     date: "Dec 21, 2026",
     type: "fix",

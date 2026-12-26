@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "calculus",
+  "unitTitle": "Calculus",
+  "topicSlug": "the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu",
+  "topicTitle": "The definite integral; the definite integral as an area under the given curve; area between two curves",
+  "syllabusOrder": 24,
+  "neb": {
+    "priorityScore": 98,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 48,
+    "estimatedUnitMarks": 23,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Calculus",
+    "contentAreaMarks": 23,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "cognitiveLevels": "Remembering · Understanding",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/calculus/05-the-definite-integral-as-an-area-under-a-curve.json",
+      "content/notes/concepts/class-11/mathematics/calculus/07-the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu.json"
+    ],
+    "noteArchives": [
+      "calculus/05-the-definite-integral-as-an-area-under-a-curve.json",
+      "calculus/07-the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/calculus/topics/the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu",
+    "legendHref": "/legend/class-11-notes/mathematics/calculus/the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/calculus/topics/the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Area Becomes a Limit\n\n**The definite integral as area under a curve**: Riemann sums, the limit definition, and the Fundamental Theorem that makes evaluation algebraic.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The area problem\n\n- Area under y = f(x) ≥ 0 from a to b: partition [a, b] into n subintervals, erect rectangles of height f(xᵢ*), sum the areas — the **Riemann sum** Σf(xᵢ*)Δxᵢ. Refine: **∫ₐᵇ f(x)dx = lim_{n→∞} Σ f(xᵢ*)Δx** — the definite integral.\n- **Notation:** ∫ (elongated S for sum), a and b the limits, dx the width differential.\n\n### 2.2 Signed area\n\n- The integral counts area **above the axis positively, below negatively**: ∫ can be zero (cancelling lobes) or negative — \"area under the curve\" means *signed* area; true geometric area needs |f|.\n\n### 2.3 Properties of the definite integral\n\n- **Linearity:** ∫(af + bg) = a∫f + b∫g. **Additivity:** ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ. **Reversal:** ∫ᵇₐ = −∫ₐᵇ. **Same limits:** 0. **Domination:** f ≤ g ⟹ ∫f ≤ ∫g. **Estimate:** m(b−a) ≤ ∫ ≤ M(b−a).\n\n### 2.4 The Fundamental Theorem of Calculus\n\n- **Part 1:** if f is continuous, F(x) = ∫ₐˣ f(t)dt satisfies **F′(x) = f(x)** — differentiation undoes integration.\n- **Part 2 (evaluation theorem):** ∫ₐᵇ f(x)dx = **F(b) − F(a)** for any anti-derivative F — the bridge from limit to algebra. Constants cancel: any anti-derivative works.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Riemann sum** | Rectangle-area total | Σf(xᵢ*)Δx |\n| **Definite integral** | Limit of Riemann sums | ∫ₐᵇ f dx |\n| **Signed area** | Above +, below − | sine over a period = 0 |\n| **FTC Part 2** | F(b) − F(a) | evaluation bridge |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the limit definition matters\n\n- The Riemann limit is the *definition* — it makes \"area under a curve\" precise for curved boundaries where geometry fails, and it is the license for every property (linearity, additivity) proved from sums.\n\n### 4.2 FTC as the dictionary\n\n- Part 1: the accumulation function ∫ₐˣ f(t)dt is an anti-derivative of f — integration builds derivatives. Part 2: evaluation needs only one anti-derivative — the constant C cancels, which is why definite integrals need no +C.\n\n### 4.3 The definite-integral workflow\n\n- Find any anti-derivative F (indefinite-integral skills), compute F(b) − F(a), done. The upper-minus-lower order matters: reversing limits flips the sign.",
+    "## 5. Comparison Tables\n\n**Indefinite vs definite**\n\n| Feature | Indefinite ∫f dx | Definite ∫ₐᵇ f dx |\n|---|---|---|\n| Output | family F + C | number |\n| Meaning | anti-derivative | signed area |\n| Constant | required | cancels |\n| Tool | table/rules | FTC Part 2 |",
+    "## 6. Common Confusions\n\n**No +C in definite integrals:** the evaluation theorem subtracts — constants cancel by construction.\n**Negative integrals are fine:** f < 0 gives ∫ < 0 — signed area; geometric area needs ∫|f|.\n**Limits order:** ∫ᵇₐ = −∫ₐᵇ — flipping the limits flips the sign.",
+    "## 7. Exam Application\n\n**NEB 2022 (verified PYQ): Evaluate ∫₀¹ x² dx. (2m)** — **Anti-derivative:** F(x) = x³/3. **FTC Part 2:** ∫₀¹ x²dx = F(1) − F(0) = 1/3 − 0 = **1/3**. (Geometric check: the area under the parabola from 0 to 1 is a third of the unit square — Archimedes knew this by exhaustion.)",
+    "**NEB-style (3m): Compute ∫₀^π sin x dx and interpret.** — **Anti-derivative:** −cos x. **Evaluate:** [−cos x]₀^π = (−cos π) − (−cos 0) = 1 + 1 = **2**. **Interpretation:** the sine hump above the axis from 0 to π has signed area 2 — the full period ∫₀^{2π} = 0 because the two humps cancel (signed area).",
+    "**NEB-style (3m): Show from the definition that ∫ₐᵇ c dx = c(b − a).** — Partition [a, b]: every rectangle has height c and width Δxᵢ; the Riemann sum = Σc·Δxᵢ = c·ΣΔxᵢ = c(b − a) exactly — for **every** n, so the limit is c(b − a) ∎. Constant functions are the case where the sum never changes: no refinement needed.",
+    "## 8. Deep Conceptual — Symmetry Halves the Work\n\n- **Odd functions:** ∫₋ₐᵃ f dx = 0 when f is odd (f(−x) = −f(x)) — the two halves cancel exactly (sin x over [−π/2, π/2] gives 0). **Even functions:** ∫₋ₐᵃ f dx = 2∫₀ᵃ f dx — compute one half, double it (x² over [−1, 1] gives 2/3).\n- **Why this is deep:** symmetry is *structural* information that survives before any anti-derivative is found — an odd integrand's definite integral is zero even when its anti-derivative is uncomputable. The definite integral reads the function's shape, not just its formula.\n- **Shifted symmetry:** ∫₀^π sin x dx = 2 uses symmetry about x = π/2 (the hump's two halves are mirror images) — recognising the axis of symmetry is the skill, and it applies to any integrand symmetric about its interval's midpoint.",
+    "## 9. Deep Conceptual — The Accumulation Function\n\n- **F(x) = ∫ₐˣ f(t)dt** is a *function* — the running total of area from the anchor a. FTC Part 1 says F′ = f: **the rate of accumulation is the density**. Velocity integrates to position; marginal cost integrates to total cost; the density of rain integrates to depth.\n- **The lower limit is a choice of zero:** changing a shifts F by a constant — anti-derivatives differ by constants, and the anchor is where the constant is spent. Initial conditions (starting position, starting balance) choose the anchor.\n- **Part 1 as existence theorem:** every continuous function *has* an anti-derivative — namely its own accumulation function. This is non-constructive in the same spirit as the IVT: continuity guarantees the object exists even when no formula closes it.",
+    "## 10. Deep Conceptual — Riemann Sums Before and After the FTC\n\n- **Before FTC (definition):** ∫₀³ x²dx via right-endpoint sums: Δx = 3/n, xᵢ = 3i/n, sum = Σ(9i²/n²)(3/n) = 27/n³·Σi² = 27·n(n+1)(2n+1)/(6n³) → 27·2/6 = **9** — the limit machinery in full, with Σi² = n(n+1)(2n+1)/6 doing the heavy lifting.\n- **After FTC (evaluation):** the same integral is [x³/3]₀³ = 9 — one line. The FTC *compressed* the entire Riemann-limit computation into an anti-derivative lookup; that compression is the Fundamental Theorem's meaning.\n- **When to use which:** Riemann sums compute integrals with no known anti-derivative (x², sin x/x numerically) and *prove* the FTC itself; the FTC evaluates everything with a table entry. Knowing both routes is knowing why the shortcut is true.",
+    "## Calculus",
+    "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals.",
+    "### Diagram: The definite integral as an area under - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral as an area under - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral as an area under - figure 1</text>\n</svg>\n```",
+    "### Diagram: The definite integral as an area under - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral as an area under - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral as an area under - figure 2</text>\n</svg>\n```",
+    "### Diagram: The definite integral as an area under - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral as an area under - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral as an area under - figure 3</text>\n</svg>\n```",
+    "### Diagram: The definite integral as an area under - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral as an area under - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral as an area under - figure 4</text>\n</svg>\n```",
+    "### Diagram: The definite integral as an area under - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral as an area under - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral as an area under - figure 5</text>\n</svg>\n```",
+    "**Scope.** The definite integral; the definite integral as an area u… — Calculus, Mathematics (class-11-notes).",
+    "**Tested.** define it · list: definite integral, the definite integral as an area under the given curve, area between two curves · one worked example · one misconception each.",
+    "# The definite integral; the definite integral as an area under the given curve; area between two curves\n\n## 1. Introduction and motivation\nWhat the tool **The definite integral; the definite integral as an area under the given curve; area between two curves** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Calculus fill pass.\n\n## 2. Definitions and theorems\n### The definite integral\n### the definite integral as an area under the given curve\n### area between two curves\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship).",
+    "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1).",
+    "## 4. Methods and standard forms",
+    "## 5. Figures and graphs\n- **F1** — The definite integral; the definite integral as an area under the given curve; area between two curves — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — The definite integral; the definite integral as an area under the given curve; area between two curves — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — The definite integral; the definite integral as an area under the given curve; area between two curves — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses.",
+    "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI).",
+    "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces.",
+    "```svg Area between two curves: top minus bottom\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 150 C 220 60, 420 60, 540 150\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M100 190 C 220 140, 420 140, 540 190\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M100 150 C 220 60, 420 60, 540 150 L 540 190 C 420 140, 220 140, 100 190 Z\" fill=\"#fefce8\" opacity=\"0.6\"/><text x=\"320\" y=\"95\" fill=\"#1d4ed8\">upper</text><text x=\"320\" y=\"180\" fill=\"#166534\">lower</text><text x=\"320\" y=\"225\" fill=\"#6b7280\" font-size=\"12\">A = &#8747;(f &#8722; g) dx between the intersection points</text></g></svg>\n```",
+    "**Definite integral as area — cases classified**\n\n| Case | Set-up | Sign |\n|---|---|---|\n| Above x-axis | Integral of f | Positive |\n| Below axis | Negative value | Take modulus |\n| Between curves | Upper minus lower | Split at crossings |",
+    "### Diagram: The definite integral the definite integral as - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral the definite integral as - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral the definite integral as - figure 2</text>\n</svg>\n```",
+    "### Diagram: The definite integral the definite integral as - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral the definite integral as - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral the definite integral as - figure 3</text>\n</svg>\n```",
+    "### Diagram: The definite integral the definite integral as - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral the definite integral as - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral the definite integral as - figure 4</text>\n</svg>\n```",
+    "### Diagram: The definite integral the definite integral as - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"The definite integral the definite integral as - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">The definite integral the definite integral as - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The **definite integral** converts area into analysis: partition, erect rectangles, sum — and the **Riemann sum** Σf(xᵢ*)Δxᵢ, refined without end, *defines* ∫ₐᵇ f dx. The integral measures **signed** area (above +, below −): ∫₀^π sin x = 2 (the hump), while the full period gives 0 (cancelling lobes). Its **properties** — linearity, additivity, reversal (∫ᵇₐ = −∫ₐᵇ), domination, the m(b−a)–M(b−a) bounds — all flow from sum arithmetic. The **Fundamental Theorem of Calculus** is the bridge: Part 1 makes the accumulation function ∫ₐˣ f(t)dt an anti-derivative (F′ = f); **Part 2** evaluates — ∫ₐᵇ f dx = F(b) − F(a) for any anti-derivative, the constant cancelling by subtraction. Workflow: anti-derivative, bracket, upper minus lower (NEB 2022: ∫₀¹x²dx = 1/3 — Archimedes' one-third of the square). No +C, mind the limit order, read the sign: area made algebraic.",
+    "The definite integral and its area readings: Riemann's limit defines the integral (chop, sample, sum, refine - valid even where no anti-derivative exists) while the Fundamental Theorem computes it as F(b) - F(a). The accumulation function bridges the two, the dummy variable separates numbers from functions, and live limits bring the chain rule and the reversal minus. Geometric area is the signed integral split at the axis crossings; area between curves is |f - g| resolved by the intersection analysis into top-minus-bottom, with the slicing axis chosen to minimise splits."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Integral a to b f dx = lim of Riemann sums = F(b) - F(a) for any anti-derivative F.\"",
+    "The definite integral of a non-negative function over an interval equals the area of the region bounded by its graph, the x-axis and the vertical lines at the endpoints.",
+    "The area between two curves is the integral of the difference of the upper and lower functions over the interval between their intersection points."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Area Becomes a Limit\n\n**The definite integral as area under a curve**: Riemann sums, the limit definition, and the Fundamental Theorem that makes evaluation algebraic."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 The area problem\n\n- Area under y = f(x) ≥ 0 from a to b: partition [a, b] into n subintervals, erect rectangles of height f(xᵢ*), sum the areas — the **Riemann sum** Σf(xᵢ*)Δxᵢ. Refine: **∫ₐᵇ f(x)dx = lim_{n→∞} Σ f(xᵢ*)Δx** — the definite integral.\n- **Notation:** ∫ (elongated S for sum), a and b the limits, dx the width differential.\n\n### 2.2 Signed area\n\n- The integral counts area **above the axis positively, below negatively**: ∫ can be zero (cancelling lobes) or negative — \"area under the curve\" means *signed* area; true geometric area needs |f|.\n\n### 2.3 Properties of the definite integral\n\n- **Linearity:** ∫(af + bg) = a∫f + b∫g. **Additivity:** ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ. **Reversal:** ∫ᵇₐ = −∫ₐᵇ. **Same limits:** 0. **Domination:** f ≤ g ⟹ ∫f ≤ ∫g. **Estimate:** m(b−a) ≤ ∫ ≤ M(b−a).\n\n### 2.4 The Fundamental Theorem of Calculus\n\n- **Part 1:** if f is continuous, F(x) = ∫ₐˣ f(t)dt satisfies **F′(x) = f(x)** — differentiation undoes integration.\n- **Part 2 (evaluation theorem):** ∫ₐᵇ f(x)dx = **F(b) − F(a)** for any anti-derivative F — the bridge from limit to algebra. Constants cancel: any anti-derivative works."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Riemann sum** | Rectangle-area total | Σf(xᵢ*)Δx |\n| **Definite integral** | Limit of Riemann sums | ∫ₐᵇ f dx |\n| **Signed area** | Above +, below − | sine over a period = 0 |\n| **FTC Part 2** | F(b) − F(a) | evaluation bridge |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why the limit definition matters\n\n- The Riemann limit is the *definition* — it makes \"area under a curve\" precise for curved boundaries where geometry fails, and it is the license for every property (linearity, additivity) proved from sums.\n\n### 4.2 FTC as the dictionary\n\n- Part 1: the accumulation function ∫ₐˣ f(t)dt is an anti-derivative of f — integration builds derivatives. Part 2: evaluation needs only one anti-derivative — the constant C cancels, which is why definite integrals need no +C.\n\n### 4.3 The definite-integral workflow\n\n- Find any anti-derivative F (indefinite-integral skills), compute F(b) − F(a), done. The upper-minus-lower order matters: reversing limits flips the sign."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Indefinite vs definite**\n\n| Feature | Indefinite ∫f dx | Definite ∫ₐᵇ f dx |\n|---|---|---|\n| Output | family F + C | number |\n| Meaning | anti-derivative | signed area |\n| Constant | required | cancels |\n| Tool | table/rules | FTC Part 2 |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**No +C in definite integrals:** the evaluation theorem subtracts — constants cancel by construction.\n**Negative integrals are fine:** f < 0 gives ∫ < 0 — signed area; geometric area needs ∫|f|.\n**Limits order:** ∫ᵇₐ = −∫ₐᵇ — flipping the limits flips the sign."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2022 (verified PYQ): Evaluate ∫₀¹ x² dx. (2m)** — **Anti-derivative:** F(x) = x³/3. **FTC Part 2:** ∫₀¹ x²dx = F(1) − F(0) = 1/3 − 0 = **1/3**. (Geometric check: the area under the parabola from 0 to 1 is a third of the unit square — Archimedes knew this by exhaustion.)"
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Compute ∫₀^π sin x dx and interpret.** — **Anti-derivative:** −cos x. **Evaluate:** [−cos x]₀^π = (−cos π) − (−cos 0) = 1 + 1 = **2**. **Interpretation:** the sine hump above the axis from 0 to π has signed area 2 — the full period ∫₀^{2π} = 0 because the two humps cancel (signed area)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Show from the definition that ∫ₐᵇ c dx = c(b − a).** — Partition [a, b]: every rectangle has height c and width Δxᵢ; the Riemann sum = Σc·Δxᵢ = c·ΣΔxᵢ = c(b − a) exactly — for **every** n, so the limit is c(b − a) ∎. Constant functions are the case where the sum never changes: no refinement needed."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Deep Conceptual — Symmetry Halves the Work\n\n- **Odd functions:** ∫₋ₐᵃ f dx = 0 when f is odd (f(−x) = −f(x)) — the two halves cancel exactly (sin x over [−π/2, π/2] gives 0). **Even functions:** ∫₋ₐᵃ f dx = 2∫₀ᵃ f dx — compute one half, double it (x² over [−1, 1] gives 2/3).\n- **Why this is deep:** symmetry is *structural* information that survives before any anti-derivative is found — an odd integrand's definite integral is zero even when its anti-derivative is uncomputable. The definite integral reads the function's shape, not just its formula.\n- **Shifted symmetry:** ∫₀^π sin x dx = 2 uses symmetry about x = π/2 (the hump's two halves are mirror images) — recognising the axis of symmetry is the skill, and it applies to any integrand symmetric about its interval's midpoint."
+      },
+      {
+        "type": "fact",
+        "content": "## 9. Deep Conceptual — The Accumulation Function\n\n- **F(x) = ∫ₐˣ f(t)dt** is a *function* — the running total of area from the anchor a. FTC Part 1 says F′ = f: **the rate of accumulation is the density**. Velocity integrates to position; marginal cost integrates to total cost; the density of rain integrates to depth.\n- **The lower limit is a choice of zero:** changing a shifts F by a constant — anti-derivatives differ by constants, and the anchor is where the constant is spent. Initial conditions (starting position, starting balance) choose the anchor.\n- **Part 1 as existence theorem:** every continuous function *has* an anti-derivative — namely its own accumulation function. This is non-constructive in the same spirit as the IVT: continuity guarantees the object exists even when no formula closes it."
+      },
+      {
+        "type": "fact",
+        "content": "## 10. Deep Conceptual — Riemann Sums Before and After the FTC\n\n- **Before FTC (definition):** ∫₀³ x²dx via right-endpoint sums: Δx = 3/n, xᵢ = 3i/n, sum = Σ(9i²/n²)(3/n) = 27/n³·Σi² = 27·n(n+1)(2n+1)/(6n³) → 27·2/6 = **9** — the limit machinery in full, with Σi² = n(n+1)(2n+1)/6 doing the heavy lifting.\n- **After FTC (evaluation):** the same integral is [x³/3]₀³ = 9 — one line. The FTC *compressed* the entire Riemann-limit computation into an anti-derivative lookup; that compression is the Fundamental Theorem's meaning.\n- **When to use which:** Riemann sums compute integrals with no known anti-derivative (x², sin x/x numerically) and *prove* the FTC itself; the FTC evaluates everything with a table entry. Knowing both routes is knowing why the shortcut is true."
+      },
+      {
+        "type": "fact",
+        "content": "The derivative measures instantaneous rate of change: slope of the tangent, f'(x) = lim(h→0)(f(x+h) − f(x))/h. Power, product, quotient and chain rules build every derivative; maxima/minima occur where f' = 0. The integral is the accumulated area, and the fundamental theorem ties it back to the derivative: ∫ab f = F(b) − F(a). Definite integrals compute areas, volumes and physical totals."
+      },
+      {
+        "type": "fact",
+        "content": "**Scope.** The definite integral; the definite integral as an area u… — Calculus, Mathematics (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: definite integral, the definite integral as an area under the given curve, area between two curves · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "# The definite integral; the definite integral as an area under the given curve; area between two curves\n\n## 1. Introduction and motivation\nWhat the tool **The definite integral; the definite integral as an area under the given curve; area between two curves** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Calculus fill pass.\n\n## 2. Definitions and theorems\n### The definite integral\n### the definite integral as an area under the given curve\n### area between two curves\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Methods and standard forms"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Figures and graphs\n- **F1** — The definite integral; the definite integral as an area under the given curve; area between two curves — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — The definite integral; the definite integral as an area under the given curve; area between two curves — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — The definite integral; the definite integral as an area under the given curve; area between two curves — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces."
+      },
+      {
+        "type": "fact",
+        "content": "**Definite integral as area — cases classified**\n\n| Case | Set-up | Sign |\n|---|---|---|\n| Above x-axis | Integral of f | Positive |\n| Below axis | Negative value | Take modulus |\n| Between curves | Upper minus lower | Split at crossings |"
+      },
+      {
+        "type": "fact",
+        "content": "Odometer trip distance is a definite integral of speed from start to finish time - F(b) - F(a) with the starting point as the lower limit."
+      },
+      {
+        "type": "fact",
+        "content": "answer pattern for \"The definite integral; the definite integral as an area u…\": define → method → result. Structure earns the marks on 6–10 mark questions."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ*)Δxᵢ = F(b) − F(a)"
+      },
+      {
+        "type": "formula",
+        "content": "additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ"
+      },
+      {
+        "type": "formula",
+        "content": "∫₀¹ x² dx = 1/3; ∫₀^π sin x dx = 2"
+      },
+      {
+        "type": "formula",
+        "content": "Standard result for \"The definite integral; the definite integral as an area u…\" — state it and verify by substituting a simple case."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "clarification": "x Definite integral always positive. x Can be negative if curve is below x-axis."
+      },
+      {
+        "misconception": "Confusion about The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "clarification": "x int f(x)dx = F(x) + C (definite). x C cancels in definite integrals."
+      },
+      {
+        "misconception": "Confusion about The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "clarification": "x Area = int f(x)dx always. x Use |f(x)| for total geometric area."
+      },
+      {
+        "misconception": "Confusion about The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about The definite integral; the definite integral as an area under the given curve; area between two curves",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Anti-derivative, then F(b) - F(a). No +C. Watch limit order (reversal flips sign). Signed area: negative integrands subtract.",
+    "Write the bracket evaluation [F(x)] with limits shown - the substitution display is the expected working for FTC Part 2.",
+    "Intersections first: solve f = g before integrating — the crossing points are the limits, and integrating beyond them flips which curve is upper.",
+    "Symmetry halves the work: even functions double the [0, a] piece; odd functions over symmetric limits integrate to zero — check parity before any antiderivative.",
+    "Area questions: sketch first, intersections set the limits, integrate upper − lower — the drawing is graded.",
+    "Definite integrals carry no +C; odd/even symmetry over symmetric intervals halves the work."
+  ],
+  "timeSavers": [
+    "Definite integral: Riemann sum Sigma f(x_i*) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral b a = - integral a b), zero width, domination, m(b-a) <= integral <= M(b-a). FTC Part 1: F(x) = integral a to x f(t) dt has F' = f. FTC Part 2 (evaluation): integral a to b f = F(b) - F(a), any anti-derivative, constant cancels. Workflow: anti-derivative, then upper minus lower. No +C in definite integrals. Sine over full period = 0 (signed cancellation).",
+    "A definite integral can be negative, because the region below the x-axis contributes negatively; only the area given by int |f(x)|dx is never negative.",
+    "The power rule for integration fails at n = -1, so int 1/x dx = ln|x| + C keeps the absolute value bars, and the integrand is undefined at x = 0.",
+    "An antiderivative of a continuous f exists on [a, b] and the definite integral exists there too, so F(b) - F(a) is always well defined.",
+    "int_a^b f(x)dx depends on the limits as well as on f, so two different integrals of the same function can differ in value and even in sign.",
+    "Adding a constant to f changes the integral by that constant times (b - a), not by the constant itself.",
+    "Verified PYQ: NEB 2022 integral 0 to 1 of x^2 dx = 1/3 - assigned to this row. Other items NEB-style practice.",
+    "The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2).",
+    "• Definite integral",
+    "• The definite integral as an area under the given curve",
+    "• Area between two curves",
+    "Always find intersection points first — they are the limits of integration.",
+    "For y-simple regions integrate with respect to y (x = g(y)) — choose the direction that avoids splitting the region.",
+    "A = ∫ₐᵇ (upper − lower) dx with limits from the intersections.",
+    "∫₋ₐᵃ odd = 0; ∫₋ₐᵃ even = 2∫₀ᵃ — the symmetry shortcuts.",
+    "Definite integral as area: ∫ₐᵇ f(x)dx sums signed rectangles — positive above the axis, negative below. Example: ∫₀²x²dx = 8/3 square units under the parabola.",
+    "Area between curves: integrate (upper − lower) between the intersection points — the vertical gap is the integrand. Example: between y² = x and x = 2 (as functions of y): ∫(2 − y²)dy from −√2 to √2 = 8√2/3.",
+    "Split at sign changes: geometric area needs |f| — find the zeros, integrate the positive and negative lobes separately, add magnitudes. Example: |x| on [−1, 1] gives area 1, while the integral alone gives 0.",
+    "Curves crossing mid-interval: when upper and lower swap, split the integral at each crossing — one setup per region. Example: y = x and y = x² cross at 0 and 1; on (0,1) the line is upper, and the area is 1/6.",
+    "\"Integral a to b f dx = lim of Riemann sums = F(b) - F(a) for any anti-derivative F.\"",
+    "The definite integral of a non-negative function over an interval equals the area of the region bounded by its graph, the x-axis and the vertical lines at the endpoints.",
+    "The area between two curves is the integral of the difference of the upper and lower functions over the interval between their intersection points."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2022 (verified PYQ): Evaluate ∫₀¹ x² dx. (2m)** — **Anti-derivative:** F(x) = x³/3 (power rule reversed). **FTC Part 2 (evaluation theorem):** ∫₀¹ x²dx = [x³/3]₀¹ = F(1) − F(0) = **1/3 − 0 = 1/3**. **No +C:** any constant in F cancels in the subtraction — definite integrals are numbers, not families. **Geometric reading:** the region under y = x² from 0 to 1 fills exactly one-third of the unit square — the fact Archimedes established by exhaustion two millennia before limits had a name.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Compute ∫₀^π sin x dx and interpret the result as signed area.** — **Anti-derivative:** ∫sin x dx = −cos x. **Evaluate:** ∫₀^π sin x dx = [−cos x]₀^π = (−cos π) − (−cos 0) = (−(−1)) − (−1) = 1 + 1 = **2**. **Interpretation:** the single sine hump between 0 and π lies entirely **above** the axis, so its signed area is positive — exactly 2 square units. **Contrast:** over a full period, ∫₀^{2π} sin x dx = [−cos x]₀^{2π} = (−1) − (−1) = **0** — the upper hump (+2) and the lower trough (−2) cancel: the definite integral measures **signed** area, and symmetric oscillation integrates to nothing.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Using the definition of the definite integral as a limit of Riemann sums, show that ∫ₐᵇ c dx = c(b − a) for any constant c.** — **Setup:** partition [a, b] into n subintervals with widths Δxᵢ and any sample points xᵢ*. **Riemann sum:** since f(x) = c for every x, every rectangle has height c: Σ f(xᵢ*)Δxᵢ = Σ c·Δxᵢ = **c·ΣΔxᵢ = c(b − a)** — the widths telescope to the full interval length. **Limit:** the sum equals c(b − a) for *every* partition and every n — the sequence is constant, so its limit is c(b − a) ∎. **Reading:** constant functions are the degenerate case where refinement changes nothing; the formula ∫ₐᵇ c dx = c(b − a) is also the m(b − a) ≤ ∫ ≤ M(b − a) estimate with m = M = c, binding tight.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): Evaluate ∫₀² |x − 1| dx and explain why the absolute value demands a split.** — **The obstacle:** |x − 1| is not a single formula — it equals 1 − x for x < 1 and x − 1 for x ≥ 1; its anti-derivative changes formula at the zero crossing. **Split at the crossing:** ∫₀² |x−1|dx = ∫₀¹ (1 − x)dx + ∫₁² (x − 1)dx. **First piece:** [x − x²/2]₀¹ = (1 − 1/2) − 0 = **1/2**. **Second piece:** [x²/2 − x]₁² = (2 − 2) − (1/2 − 1) = **1/2**. **Total: 1.** **Geometric check:** the two triangles (base 1, height 1 each) have total area 2·(1/2) = 1 ✓. **Deep points:** (1) the definite integral of |f| is the **true geometric area** — without the absolute value, ∫₀² (x−1)dx = [x²/2 − x]₀² = 0, the signed cancellation of two equal lobes; the absolute value forbids the cancellation by flipping the lower lobe positive; (2) **split at every zero crossing** of the inside function — the split points are where the integrand's formula changes, exactly as piecewise continuity seams demanded in the limits unit.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): Compute ∫₀³ x² dx (i) via a Riemann sum limit and (ii) via the FTC, and reconcile the two.** — **(i) Riemann sum (right endpoints):** partition [0, 3] into n equal parts: Δx = 3/n, xᵢ = 3i/n. Sum = Σᵢ f(xᵢ)Δx = Σ (3i/n)²·(3/n) = (27/n³)Σi². **The sum formula:** Σi² = n(n+1)(2n+1)/6, so the sum = 27·n(n+1)(2n+1)/(6n³) = (27/6)(1 + 1/n)(2 + 1/n) → (9/2)(1)(2) = **9** as n → ∞. **(ii) FTC:** anti-derivative x³/3 ⟹ ∫₀³ x²dx = [x³/3]₀³ = 27/3 − 0 = **9** ✓. **Reconciliation:** the two routes agree — and that agreement *is* the Fundamental Theorem of Calculus: the limit of sums (Part 2's left side) equals the anti-derivative difference (right side). The Riemann route needed Σi², a genuine number-theoretic formula; the FTC route needed only the power rule reversed. **Deep point:** the FTC is the theorem that makes this reconciliation universal — every integral with a table entry inherits the compression that x² just demonstrated.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (5m): Evaluate ∫₋₁¹ x³ dx and ∫₋₁¹ x² dx, stating the symmetry property each uses.** — **First integral:** f(x) = x³ is **odd** (f(−x) = −x³ = −f(x)). **Property:** for odd f, ∫₋ₐᵃ f dx = 0 — the sub-integral over [−a, 0] is the exact negative of the one over [0, a] (substitute x = −t: ∫₋ₐ⁰ f = ∫ₐ⁰ f(−t)(−dt) = −∫₀ᵃ f). **Result: ∫₋₁¹ x³dx = 0** — the cubic's negative lobe cancels its positive lobe exactly. **Second integral:** g(x) = x² is **even** (g(−x) = g(x)). **Property:** for even g, ∫₋ₐᵃ g dx = 2∫₀ᵃ g dx. **Result:** 2∫₀¹ x²dx = 2·(1/3) = **2/3**. **Deep point:** symmetry converts evaluation into recognition — no anti-derivative was needed for the odd case, and the even case needed only half the interval. These are the first entries of a general principle: *structure in the integrand is as valuable as computation*, and checking parity before integrating is free marks.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (4m): Using FTC Part 1, find d/dx of F(x) = ∫₁ˣ (t + sin t) dt and G(x) = ∫₀^{x²} e^{−t²} dt.** — **First case (direct Part 1):** the upper limit is x itself ⟹ **F′(x) = x + sin x** — the integrand evaluated at the upper limit. **Second case (Part 1 + chain rule):** the upper limit is x², an inner function — write G(x) = H(u) with H(u) = ∫₀ᵘ e^{−t²}dt and u = x². Then G′ = H′(u)·u′ = e^{−u²}·2x = **2x·e^{−x⁴}**. **Deep points:** (1) FTC Part 1 says the accumulation function's derivative *is* the integrand — differentiation and definite integration are inverse operations at the function level; (2) the composite upper limit engages the chain rule exactly as any composite differentiation would — the accumulation function is a function like any other, and the table + chain rule apply to it unchanged.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. **NEB-style (5m):** Evaluate $\\int_1^3(2x+1)\\,dx$ and verify geometrically. **Solution.** FTC Part 2: $F(x)=x^2+x$, so $F(3)-F(1)=12-2=10$. Geometry: the region under $y=2x+1$ from 1 to 3 is a trapezoid with parallel sides $f(1)=3$ and $f(3)=7$, width 2: area $=\\frac12(3+7)(2)=10$. Deep point: for linear integrands the Riemann limit is finite geometry - the trapezoid check is the FTC made visible.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. **NEB-style (6m):** Evaluate $\\lim_{n\\to\\infty}\\sum_{i=1}^{n}\\left(\\frac{i}{n}\\right)^2\\cdot\\frac1n$ by recognising it as a definite integral. **Solution.** Anatomy: $\\Delta x=1/n$ gives $b-a=1$ with $a=0$; $x_i=i/n$ are the right endpoints of $[0,1]$; $f(x_i)=(i/n)^2=x_i^2$. The sum is the right-endpoint Riemann sum of $f(x)=x^2$ on $[0,1]$, so the limit is $\\int_0^1x^2dx=\\frac13$. Cross-check: $\\sum i^2=\\frac{n(n+1)(2n+1)}{6}$ gives $\\frac{1}{n^3}\\cdot\\frac{n(n+1)(2n+1)}{6}\\to\\frac26=\\frac13$. Deep point: recognising $\\Delta x$ and the sample points is the entire translation skill from sum to integral.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. **NEB-style (6m):** Find $\\frac{d}{dx}\\int_1^{x^2}e^t\\,dt$ and $\\frac{d}{dx}\\int_x^5\\cos(t^2)\\,dt$. **Solution.** First (upper limit is a function): FTC Part 1 plus the chain rule gives $f(g(x))g'(x)=e^{x^2}\\cdot2x=2xe^{x^2}$. Second (lower limit is live): reversal gives $-\\int_5^x\\cos(t^2)dt$, so the derivative is $-\\cos(x^2)$. Verification of the first by Part 2: $\\int_1^{x^2}e^tdt=e^{x^2}-e$, derivative $2xe^{x^2}$. Deep point: $\\cos(t^2)$ has no elementary anti-derivative, yet Part 1 differentiates its accumulation anyway - the theorem outruns the table.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. **NEB-style (6m):** Find the area between $y=x^2$ and $y=x$. **Solution.** Intersections: $x^2=x$ gives $x=0,1$. Order test at $x=1/2$: the line ($1/2$) is above the parabola ($1/4$), and with no interior crossing one test settles the strip. Area $=\\int_0^1(x-x^2)dx=\\frac12-\\frac13=\\frac16$. Deep point: the order cannot change without a crossing, so one sample point per strip is a proof, not a guess.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. **NEB-style (6m):** Find the geometric area between $y=x^2-4$ and the $x$-axis on $[0,5]$. **Solution.** Root in $[0,5]$: $x=2$; the curve is below on $[0,2)$ and above on $(2,5]$. Piece 1: $\\int_0^2(4-x^2)dx=\\frac{16}{3}$. Piece 2: $\\int_2^5(x^2-4)dx=27$. Geometric area $=\\frac{16}{3}+27=\\frac{97}{3}$. The raw signed integral is $\\frac{65}{3}$ - smaller by exactly $2\\cdot\\frac{16}{3}$, the double-counted dip. Deep point: skipping the split understates the map by twice the below-axis region.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q6. **NEB-style (5m):** Given $\\int_1^4f=5$ and $\\int_4^6f=-2$, find $\\int_6^1f$ and $\\int_1^6f$. **Solution.** Additivity: $\\int_1^6f=5+(-2)=3$. Reversal: $\\int_6^1f=-3$. Deep point: additivity concatenates journeys along the $x$-axis and reversal walks one backwards - every integral property has a picture that verifies it.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q7. **NEB-style (6m):** Find the area enclosed by $y=\\sqrt{9-x^2}$ and the $x$-axis, verifying by geometry. **Solution.** The integrand is the upper semicircle of $x^2+y^2=9$; it is nonnegative on $[-3,3]$, so no split. Even symmetry: area $=2\\int_0^3\\sqrt{9-x^2}dx=2\\cdot\\frac{\\pi\\cdot9}{4}=\\frac{9\\pi}{2}$. Geometry: semicircle area $\\frac{\\pi r^2}{2}=\\frac{9\\pi}{2}$. Deep point: $\\sqrt{a^2-x^2}$ is the circle's signature - recognising it converts calculus to $\\pi a^2/4$ per quarter, and symmetry halving stacks a second saving.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The value of the definite integral from 0 to pi of sin x dx is",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "-2"
+      ],
+      "answer": "A",
+      "explanation": "An antiderivative of sin x is -cos x, so the value is -cos(pi) - (-cos 0) = 1 - (-1) = 2. The value 0 is the trap of writing the answer as cos(b) - cos(a).",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The value of the definite integral from 1 to e of (1/x) dx is",
+      "options": [
+        "0",
+        "1",
+        "e - 1",
+        "1/e"
+      ],
+      "answer": "B",
+      "explanation": "An antiderivative of 1/x is ln|x|, so the value is ln(e) - ln(1) = 1 - 0 = 1.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The area of the region bounded by the curves y = x and y = x^2 is",
+      "options": [
+        "1/6",
+        "1/2",
+        "1/3",
+        "1/4"
+      ],
+      "answer": "A",
+      "explanation": "The curves meet where x = x^2, that is at x = 0 and x = 1, and x lies above x^2 in between, so the area is the integral of (x - x^2) from 0 to 1, which is 1/2 - 1/3 = 1/6.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "For every integrable function f, the definite integral from a to a of f(x) dx equals",
+      "options": [
+        "f(a)",
+        "a",
+        "0",
+        "1"
+      ],
+      "answer": "C",
+      "explanation": "An interval of zero length encloses no area, so the integral is 0. This also follows from F(a) - F(a) = 0 by the Fundamental Theorem of Calculus.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If f(x) is negative on part of the interval [a, b], the total geometric area between the curve and the x-axis is given by",
+      "options": [
+        "the integral from a to b of f(x) dx",
+        "the integral from a to b of |f(x)| dx",
+        "the integral from b to a of f(x) dx",
+        "minus the integral from a to b of f(x) dx"
+      ],
+      "answer": "B",
+      "explanation": "The definite integral counts the region below the axis negatively, so it gives a net area. Taking the absolute value of the integrand turns every contribution positive and yields the total geometric area.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The area under y = f(x) ≥ 0 from a to b is:",
+      "options": [
+        "f(b) − f(a)",
+        "∫ₐᵇ f(x) dx",
+        "f′(b)",
+        "π ab"
+      ],
+      "answer": "B",
+      "explanation": "Definite integral of the height function.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Area between two curves uses:",
+      "options": [
+        "Sum of both",
+        "Upper minus lower",
+        "Product",
+        "Ratio"
+      ],
+      "answer": "B",
+      "explanation": "Non-negative height difference.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "∫ₐᵇ f(x) dx with f < 0 gives:",
+      "options": [
+        "Area above the x-axis",
+        "Negative of the area",
+        "Zero",
+        "Undefined"
+      ],
+      "answer": "B",
+      "explanation": "Signed area — take |f| for geometric area.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Definite integral: Riemann sum Sigma f(x_i*) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral b a = - integral a b), zero width, domination, m(b-a) <= integral <= M(b-a). FTC Part 1: F(x) = integral a to x f(t) dt has F' = f. FTC Part 2 (evaluation): integral a to b f = F(b) - F(a), any anti-derivative, constant cancels. Workflow: anti-derivative, then upper minus lower. No +C in definite integrals. Sine over full period = 0 (signed cancellation).",
+      "The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2).",
+      "**Relation:** ∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ*)Δxᵢ = F(b) − F(a)",
+      "**Relation:** additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ",
+      "**Relation:** ∫₀¹ x² dx = 1/3; ∫₀^π sin x dx = 2",
+      "**Relation:** Standard result for \"The definite integral; the definite integral as an area u…\" — state it and verify by substituting a simple case.",
+      "**1. Topic Introduction — Area Becomes a Limit** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Definite integral: Riemann sum Sigma f(x_i*) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral b a = - integral a b), zero width, domination, m(b-a) <= integral <= M(b-a). FTC Part 1: F(x) = integral a to x f(t) dt has F' = f. FTC Part 2 (evaluation): integral a to b f = F(b) - F(a), any anti-derivative, constant cancels. Workflow: anti-derivative, then upper minus lower. No +C in definite integrals. Sine over full period = 0 (signed cancellation).",
+      "A definite integral can be negative, because the region below the x-axis contributes negatively; only the area given by int |f(x)|dx is never negative.",
+      "The power rule for integration fails at n = -1, so int 1/x dx = ln|x| + C keeps the absolute value bars, and the integrand is undefined at x = 0.",
+      "An antiderivative of a continuous f exists on [a, b] and the definite integral exists there too, so F(b) - F(a) is always well defined.",
+      "int_a^b f(x)dx depends on the limits as well as on f, so two different integrals of the same function can differ in value and even in sign."
+    ],
+    "laq8Marks": [
+      "Definite integral: Riemann sum Sigma f(x_i*) Delta x_i refined to the limit - area under y = f(x) from a to b, signed (above +, below -). Properties: linearity, additivity (a to b plus b to c = a to c), reversal (integral b a = - integral a b), zero width, domination, m(b-a) <= integral <= M(b-a). FTC Part 1: F(x) = integral a to x f(t) dt has F' = f. FTC Part 2 (evaluation): integral a to b f = F(b) - F(a), any anti-derivative, constant cancels. Workflow: anti-derivative, then upper minus lower. No +C in definite integrals. Sine over full period = 0 (signed cancellation).",
+      "A definite integral can be negative, because the region below the x-axis contributes negatively; only the area given by int |f(x)|dx is never negative.",
+      "The power rule for integration fails at n = -1, so int 1/x dx = ln|x| + C keeps the absolute value bars, and the integrand is undefined at x = 0.",
+      "An antiderivative of a continuous f exists on [a, b] and the definite integral exists there too, so F(b) - F(a) is always well defined.",
+      "int_a^b f(x)dx depends on the limits as well as on f, so two different integrals of the same function can differ in value and even in sign.",
+      "The FTC is the dictionary between the two halves of calculus: accumulation functions differentiate back (Part 1) and evaluation needs only one anti-derivative (Part 2).",
+      "**Relation:** ∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ*)Δxᵢ = F(b) − F(a)",
+      "**Relation:** additivity: ∫ₐᵇ + ∫ᵦᶜ = ∫ₐᶜ; reversal: ∫ᵇₐ = −∫ₐᵇ"
+    ],
+    "mcqCheck": {
+      "question": "The value of the definite integral from 0 to pi of sin x dx is",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "-2"
+      ],
+      "answer": "A",
+      "explanation": "An antiderivative of sin x is -cos x, so the value is -cos(pi) - (-cos 0) = 1 - (-1) = 2. The value 0 is the trap of writing the answer as cos(b) - cos(a)."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The value of the definite integral from 0 to pi of sin x dx is",
+    "saq": "5-mark SAQ: The **definite integral** converts area into analysis: partition, erect rectangles, sum — and the **Riemann sum** Σf(xᵢ*)Δxᵢ, refined without end, *defines* ∫ₐᵇ f dx. The integral measures **signed** area (above +, below −): ∫₀^π sin x = 2 (the hump), while the full period gives 0 (cancelling lobes). Its **properties** — linearity, additivity, reversal (∫ᵇₐ = −∫ₐᵇ), domination, the m(b−a)–M(b−a) bounds — all flow from sum arithmetic. The **Fundamental Theorem of Calculus** is the bridge: Part 1 makes the accumulation function ∫ₐˣ f(t)dt an anti-derivative (F′ = f); **Part 2** evaluates — ∫ₐᵇ f dx = F(b) − F(a) for any anti-derivative, the constant cancelling by subtraction. Workflow: anti-derivative, bracket, upper minus lower (NEB 2022: ∫₀¹x²dx = 1/3 — Archimedes' one-third of the square). No +C, mind the limit order, read the sign: area made algebraic. Use ∫ₐᵇ f dx = lim_{n→∞} Σ f(xᵢ*)Δxᵢ = F(b) − F(a). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"The definite integral; the definite integral as an area under the given curve; area between two curves\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 33,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/calculus/05-the-definite-integral-as-an-area-under-a-curve.json",
+      "content/notes/concepts/class-11/mathematics/calculus/07-the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu.json"
+    ]
+  },
+  "emptySlots": []
+}

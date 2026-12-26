@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "solids",
+  "unitTitle": "Solids",
+  "topicSlug": "intrinsic-and-extrinsic-semiconductors",
+  "topicTitle": "Intrinsic and extrinsic semiconductors",
+  "syllabusOrder": 114,
+  "neb": {
+    "priorityScore": 54,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Modern Physics",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/solids/03-intrinsic-and-extrinsic-semiconductors.json"
+    ],
+    "noteArchives": [
+      "solids/03-intrinsic-and-extrinsic-semiconductors.json",
+      "solids/02-semiconductors.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/solids/topics/intrinsic-and-extrinsic-semiconductors",
+    "legendHref": "/legend/class-11-notes/physics/solids/intrinsic-and-extrinsic-semiconductors",
+    "exercisesHref": "/class-11-notes/physics/chapters/solids/topics/intrinsic-and-extrinsic-semiconductors/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Engineering Conductivity Atom by Atom\n\nPure silicon conducts feebly. Add one phosphorus atom per million silicon atoms and conductivity jumps a thousandfold. **Doping** — the deliberate addition of impurities — turns a passive crystal into the raw material of every diode, transistor and solar cell.",
+    "## 2. Fundamental Concepts (NEB 2022, 2024)\n\n### 2.1 Intrinsic semiconductors (NEB 2022, 2024, 2m)\n\nAn **intrinsic semiconductor** is a pure crystal (e.g. pure Si or Ge) with no added impurities. Thermal energy breaks covalent bonds, promoting electrons to the conduction band:\n- **Electron:** a negatively charged charge carrier promoted to the conduction band.\n- **Hole:** the positively charged vacancy left in the valence band, which drifts along the field as neighbouring electrons fill it — behaving as a mobile +e charge.\n- Carriers come in equal pairs: n = p = n_i. Conductivity rises steeply with temperature.\n\n### 2.2 Doping and extrinsic semiconductors (NEB 2024, 3m)\n\n**Doping** is adding trace impurities to boost conductivity enormously:\n- **n-type:** pentavalent impurity (P, As, Sb) donates an extra (fifth) electron loosely bound — **electrons are the majority carriers**, holes the minority. Donor level lies just below the conduction band.\n- **p-type:** trivalent impurity (B, Al, In) leaves one covalent bond unfilled, creating an extra **hole** — holes are the majority carriers, electrons the minority. Acceptor level lies just above the valence band.\n\nThe crystal as a whole remains electrically neutral in both cases.\n\n### 2.3 Worked reasoning\n\n**Q (NEB-style):** Why does doping one atom in a million change conductivity so dramatically?\nThe intrinsic carrier density n_i in Si at room temperature is ~10¹⁶ /m³, while the atomic density is ~10²⁸ /m³. Adding donors at 10²² /m³ multiplies the electron population a millionfold — conductivity, proportional to carrier density, rises accordingly.\n\n**Q (NEB-style):** In an n-type semiconductor, what happens to the hole concentration?\nThe mass-action law n·p = n_i² holds: raising n by doping forces p *below* its intrinsic value — majority up, minority down.",
+    "## 3. Conceptual Relationships\n\n- **To Topics 112–113:** doping populates the conduction band without waiting for thermal excitation.\n- **To p-n junctions:** joining p-type and n-type creates the diode — the next step beyond this syllabus.\n- **To drift (Topic 98):** both electrons and holes drift under fields, contributing to current.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Modern physics | Semiconductors | What is an intrinsic semiconductor? Define electrons and holes as charge carriers. | 2 | Definition |\n| 2080/2024 | Modern physics | Semiconductors | What is an intrinsic semiconductor? Define electrons and holes as charge carriers. | 2 | Definition |\n| 2080/2024 | Modern physics | Semiconductors | What is doping? Distinguish between n-type and p-type semiconductors. | 3 | Definition + comparison |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Why is an intrinsic semiconductor's conductivity temperature-sensitive? (2m)\n2. Why does an n-type crystal remain neutral? (2m)\n3. Majority/minority carrier table (2m).\n\n### 4.3 Common examination mistakes\n\n1. Calling a doped crystal \"charged\" — doping adds atoms, not net charge.\n2. Confusing donor (n-type) with acceptor (p-type) impurities.\n3. Forgetting that holes move as effective positive carriers.",
+    "```svg Doping: pentavalent gives n-type, trivalent gives p-type\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"60\" width=\"180\" height=\"110\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"200\" y=\"100\" fill=\"#1d4ed8\">n-type (P in Si)</text><text x=\"200\" y=\"130\" fill=\"#374151\" font-size=\"12\">extra electron</text><rect x=\"370\" y=\"60\" width=\"180\" height=\"110\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"460\" y=\"100\" fill=\"#991b1b\">p-type (B in Si)</text><text x=\"460\" y=\"130\" fill=\"#374151\" font-size=\"12\">extra hole</text><text x=\"320\" y=\"200\" fill=\"#6b7280\" font-size=\"12\">both stay neutral; only the carriers change</text></g></svg>\n```",
+    "**Semiconductors — types classified**\n\n| Type | Carriers | Doping |\n|---|---|---|\n| Intrinsic | n = p | None (pure) |\n| n-type | Electrons majority | Group V donor |\n| p-type | Holes majority | Group III acceptor |",
+    "## Solids",
+    "Amorphous solids (glass, plastic) have no long-range order; crystalline solids do, with unit cells repeated in lattices (simple cubic, BCC, FCC). Density depends on packing; anisotropy (different behaviour in different directions) distinguishes crystals from amorphous solids. Elasticity, thermal expansion and electrical conductivity are all explained from the lattice of atoms bonded in position.",
+    "### Diagram: Intrinsic and extrinsic semiconductors - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Intrinsic and extrinsic semiconductors - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Intrinsic and extrinsic semiconductors - figure 2</text>\n</svg>\n```",
+    "### Diagram: Intrinsic and extrinsic semiconductors - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Intrinsic and extrinsic semiconductors - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Intrinsic and extrinsic semiconductors - figure 3</text>\n</svg>\n```",
+    "### Diagram: Intrinsic and extrinsic semiconductors - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Intrinsic and extrinsic semiconductors - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Intrinsic and extrinsic semiconductors - figure 4</text>\n</svg>\n```",
+    "### Diagram: Intrinsic and extrinsic semiconductors - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Intrinsic and extrinsic semiconductors - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Intrinsic and extrinsic semiconductors - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "An **intrinsic semiconductor** is a pure crystal (Si, Ge) whose carriers come only from thermal bond-breaking: promoted **electrons** (negative carriers) and the **holes** they leave — positive vacancies that drift with the field (NEB 2022/2024, 2m); n = p = n_i. **Doping** adds trace impurities: **n-type** uses pentavalent donors (P, As) whose fifth electron becomes a conduction electron (electrons majority); **p-type** uses trivalent acceptors (B, Al) that create extra holes (holes majority) (NEB 2024, 3m). One atom per million multiplies conductivity a thousandfold, the mass-action law n·p = n_i² keeps the product fixed, and every doped crystal remains electrically neutral."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Doping is the deliberate addition of impurities to increase a semiconductor's conductivity.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Engineering Conductivity Atom by Atom\n\nPure silicon conducts feebly. Add one phosphorus atom per million silicon atoms and conductivity jumps a thousandfold. **Doping** — the deliberate addition of impurities — turns a passive crystal into the raw material of every diode, transistor and solar cell."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts (NEB 2022, 2024)\n\n### 2.1 Intrinsic semiconductors (NEB 2022, 2024, 2m)\n\nAn **intrinsic semiconductor** is a pure crystal (e.g. pure Si or Ge) with no added impurities. Thermal energy breaks covalent bonds, promoting electrons to the conduction band:\n- **Electron:** a negatively charged charge carrier promoted to the conduction band.\n- **Hole:** the positively charged vacancy left in the valence band, which drifts along the field as neighbouring electrons fill it — behaving as a mobile +e charge.\n- Carriers come in equal pairs: n = p = n_i. Conductivity rises steeply with temperature.\n\n### 2.2 Doping and extrinsic semiconductors (NEB 2024, 3m)\n\n**Doping** is adding trace impurities to boost conductivity enormously:\n- **n-type:** pentavalent impurity (P, As, Sb) donates an extra (fifth) electron loosely bound — **electrons are the majority carriers**, holes the minority. Donor level lies just below the conduction band.\n- **p-type:** trivalent impurity (B, Al, In) leaves one covalent bond unfilled, creating an extra **hole** — holes are the majority carriers, electrons the minority. Acceptor level lies just above the valence band.\n\nThe crystal as a whole remains electrically neutral in both cases.\n\n### 2.3 Worked reasoning\n\n**Q (NEB-style):** Why does doping one atom in a million change conductivity so dramatically?\nThe intrinsic carrier density n_i in Si at room temperature is ~10¹⁶ /m³, while the atomic density is ~10²⁸ /m³. Adding donors at 10²² /m³ multiplies the electron population a millionfold — conductivity, proportional to carrier density, rises accordingly.\n\n**Q (NEB-style):** In an n-type semiconductor, what happens to the hole concentration?\nThe mass-action law n·p = n_i² holds: raising n by doping forces p *below* its intrinsic value — majority up, minority down."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topics 112–113:** doping populates the conduction band without waiting for thermal excitation.\n- **To p-n junctions:** joining p-type and n-type creates the diode — the next step beyond this syllabus.\n- **To drift (Topic 98):** both electrons and holes drift under fields, contributing to current."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Modern physics | Semiconductors | What is an intrinsic semiconductor? Define electrons and holes as charge carriers. | 2 | Definition |\n| 2080/2024 | Modern physics | Semiconductors | What is an intrinsic semiconductor? Define electrons and holes as charge carriers. | 2 | Definition |\n| 2080/2024 | Modern physics | Semiconductors | What is doping? Distinguish between n-type and p-type semiconductors. | 3 | Definition + comparison |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Why is an intrinsic semiconductor's conductivity temperature-sensitive? (2m)\n2. Why does an n-type crystal remain neutral? (2m)\n3. Majority/minority carrier table (2m).\n\n### 4.3 Common examination mistakes\n\n1. Calling a doped crystal \"charged\" — doping adds atoms, not net charge.\n2. Confusing donor (n-type) with acceptor (p-type) impurities.\n3. Forgetting that holes move as effective positive carriers."
+      },
+      {
+        "type": "fact",
+        "content": "**Semiconductors — types classified**\n\n| Type | Carriers | Doping |\n|---|---|---|\n| Intrinsic | n = p | None (pure) |\n| n-type | Electrons majority | Group V donor |\n| p-type | Holes majority | Group III acceptor |"
+      },
+      {
+        "type": "fact",
+        "content": "Amorphous solids (glass, plastic) have no long-range order; crystalline solids do, with unit cells repeated in lattices (simple cubic, BCC, FCC). Density depends on packing; anisotropy (different behaviour in different directions) distinguishes crystals from amorphous solids. Elasticity, thermal expansion and electrical conductivity are all explained from the lattice of atoms bonded in position."
+      },
+      {
+        "type": "fact",
+        "content": "Doping ratios of 10⁻⁶ raise conductivity a thousandfold — the leverage of band engineering."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Doped crystals stay neutral**",
+        "clarification": "impurity atoms are neutral; only the carrier balance changes."
+      },
+      {
+        "misconception": "**n-type",
+        "clarification": "pentavalent donor, electrons majority. p-type — trivalent acceptor, holes majority.**"
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Pentavalent → n (Negative); Trivalent → p (Positive holes).\"",
+    "State neutrality and majority/minority carriers explicitly."
+  ],
+  "timeSavers": [
+    "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors.",
+    "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier.",
+    "Verified PYQs: intrinsic + carriers (2022, 2024 — 2m); doping, n vs p (2024, 3m).",
+    "**A hole is a mobile positive vacancy** — it drifts with the field as electrons hop into it.",
+    "\"Doping is the deliberate addition of impurities to increase a semiconductor's conductivity.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2024 (3m): Define doping; distinguish n-type and p-type.** — Doping adds trace impurities to boost conductivity. n-type: pentavalent (P, As) donates extra electrons; electrons majority. p-type: trivalent (B, Al) creates extra holes; holes majority. Both crystals remain neutral.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "An intrinsic semiconductor is:",
+      "options": [
+        "Heavily doped",
+        "Pure, without impurities",
+        "A metal",
+        "Always conducting"
+      ],
+      "answer": "B",
+      "explanation": "Pure Si or Ge.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A hole is:",
+      "options": [
+        "A missing atom",
+        "A positive vacancy in the valence band",
+        "An electron",
+        "A photon"
+      ],
+      "answer": "B",
+      "explanation": "Effective +e carrier.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "NEB 2024: n-type uses:",
+      "options": [
+        "Trivalent impurity",
+        "Pentavalent impurity",
+        "No impurity",
+        "Electron beams"
+      ],
+      "answer": "B",
+      "explanation": "P, As donors.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "NEB 2024: p-type majority carriers are:",
+      "options": [
+        "Electrons",
+        "Holes",
+        "Ions",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Trivalent doping.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In an intrinsic semiconductor:",
+      "options": [
+        "n > p",
+        "p > n",
+        "n = p",
+        "n = 0"
+      ],
+      "answer": "C",
+      "explanation": "Pairs.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Doping one atom per million:",
+      "options": [
+        "Has no effect",
+        "Greatly raises conductivity",
+        "Adds charge",
+        "Destroys the crystal"
+      ],
+      "answer": "B",
+      "explanation": "Carrier multiplication.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A doped semiconductor is:",
+      "options": [
+        "Negatively charged",
+        "Positively charged",
+        "Electrically neutral",
+        "Ionised"
+      ],
+      "answer": "C",
+      "explanation": "Neutral atoms.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Donor levels lie:",
+      "options": [
+        "Deep in the gap",
+        "Just below the conduction band",
+        "In the valence band",
+        "Above the CB"
+      ],
+      "answer": "B",
+      "explanation": "Easy ionisation.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors.",
+      "**A hole is a mobile positive vacancy** — it drifts with the field as electrons hop into it.",
+      "**Relation:** - Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB",
+      "**1. Topic Introduction — Engineering Conductivity Atom by Atom** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2022, 2024)** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**Solids** — explain with the correct term, relation and one example.",
+      "**Diagram: Intrinsic and extrinsic semiconductors - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Intrinsic and extrinsic semiconductors - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Intrinsic and extrinsic semiconductors - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Intrinsic and extrinsic semiconductors - figure 5** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors.",
+      "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier.",
+      "**Key relation:** - Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB",
+      "**A hole is a mobile positive vacancy** — it drifts with the field as electrons hop into it.",
+      "**Relation:** - Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB"
+    ],
+    "laq8Marks": [
+      "Intrinsic: pure, n = p = n_i. n-type: P/As donors. p-type: B/Al acceptors.",
+      "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier.",
+      "**Key relation:** - Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB",
+      "**A hole is a mobile positive vacancy** — it drifts with the field as electrons hop into it.",
+      "**Relation:** - Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB",
+      "**1. Topic Introduction — Engineering Conductivity Atom by Atom** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2022, 2024)** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "An intrinsic semiconductor is:",
+      "options": [
+        "Heavily doped",
+        "Pure, without impurities",
+        "A metal",
+        "Always conducting"
+      ],
+      "answer": "B",
+      "explanation": "Pure Si or Ge."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: An intrinsic semiconductor is:",
+    "saq": "5-mark SAQ: An **intrinsic semiconductor** is a pure crystal (Si, Ge) whose carriers come only from thermal bond-breaking: promoted **electrons** (negative carriers) and the **holes** they leave — positive vacancies that drift with the field (NEB 2022/2024, 2m); n = p = n_i. **Doping** adds trace impurities: **n-type** uses pentavalent donors (P, As) whose fifth electron becomes a conduction electron (electrons majority); **p-type** uses trivalent acceptors (B, Al) that create extra holes (holes majority) (NEB 2024, 3m). One atom per million multiplies conductivity a thousandfold, the mass-action law n·p = n_i² keeps the product fixed, and every doped crystal remains electrically neutral. Use - Intrinsic: n = p = n_i\n- Mass-action law: n·p = n_i²\n- Donor level just below CB; acceptor level just above VB. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Intrinsic and extrinsic semiconductors\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 12,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/solids/03-intrinsic-and-extrinsic-semiconductors.json"
+    ]
+  },
+  "emptySlots": []
+}

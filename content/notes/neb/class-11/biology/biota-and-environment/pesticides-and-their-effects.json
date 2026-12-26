@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "biota-and-environment",
+  "unitTitle": "Biota and Environment",
+  "topicSlug": "pesticides-and-their-effects",
+  "topicTitle": "Pesticides and their effects",
+  "syllabusOrder": 53,
+  "neb": {
+    "priorityScore": 46,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Zoology (Section II)",
+    "contentAreaMarks": 38,
+    "relevance": 100,
+    "pyqEvidenceScore": 0,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Remembering · Understanding",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/biota-and-environment/05-pesticides-and-their-effects.json"
+    ],
+    "noteArchives": [
+      "biota-and-environment/05-pesticides-and-their-effects.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/biota-and-environment/topics/pesticides-and-their-effects",
+    "legendHref": "/legend/class-11-notes/biology/biota-and-environment/pesticides-and-their-effects",
+    "exercisesHref": "/class-11-notes/biology/chapters/biota-and-environment/topics/pesticides-and-their-effects/exercises"
+  },
+  "notes": [
+    "[Remember] Pesticides are chemicals that kill pests: insecticides (insects), herbicides (weeds), fungicides (fungi), rodenticides (rats) — e.g. DDT, BHC, malathion, 2,4-D.",
+    "[Remember] Effects on pests: target kill and crop protection; effects beyond target — killing of pollinators and predators, pest resurgence and resistance after repeated use.",
+    "[Understand] Human-health effects: acute poisoning (nausea, tremor) and chronic effects (organ damage, suspected carcinogenicity); Terai farm workers face the highest exposure risk.",
+    "[Understand] Environmental effects: soil-microbe loss and fertility fall; water pollution and fish kills; biomagnification up food chains (classic case: DDT in birds); harm to bees and natural enemies.",
+    "[Apply] Safe-use table — read label dose, wear protection, spray with wind direction, observe waiting period before harvest, never wash sprayers in ponds or rivers.",
+    "[Analyze] Chemical control vs biological control vs IPM (Integrated Pest Management: resistant varieties + predators + need-based minimal spray); why blanket spraying fails in the long run.",
+    "[Evaluate/Create] NEB answer frame: define with classes → target vs non-target effects → health + environment with biomagnification → safe-use and IPM conclusion with a Terai paddy example.",
+    "# Pesticides and their effects\n\n## 1. Introduction\nOpening frame for **Pesticides and their effects** — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Biota and Environment fill pass.\n\n## 2. Hierarchy body — every syllabus sub-point\n### Pesticides and their effects\n\nFill order per concept: definition → structure → process → significance (§3.2). Step-by-step numbered points, Pioneer style.",
+    "## 3. Classified tables\n\nTables carry examples in every classification and characteristics row, ≤ 12 rows, and each is referenced from the body text (§3.3).",
+    "**Pesticide classes — the classification table**\n\n| Class | Targets | Example | Notable hazard |\n|---|---|---|---|\n| Insecticides — organochlorine | Insects | DDT, endosulfan | Persistent; biomagnification; banned widely |\n| Insecticides — organophosphate | Insects | Malathion, parathion | Cholinesterase poison — acute toxicity |\n| Insecticides — carbamate | Insects | Carbaryl | Moderate persistence |\n| Herbicides | Weeds | 2,4-D, glyphosate | Runoff to water; resistance evolution |\n| Fungicides | Fungi | Copper compounds, carbendazim | Soil microbe disturbance |\n| Rodenticides | Rodents | Zinc phosphide | Secondary poisoning of scavengers |",
+    "## 4. Diagrams and figures\n- **D1** — Pesticides and their effects — structure (authored SVG — English labels, viewBox 900×640)\n- **D2** — Pesticides and their effects — process or life-cycle flow (authored SVG — English labels)\n- **D3** — Pesticides and their effects — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Pesticides and their effects — comparison or application figure (curated external — license recorded at fill)\n\nFigure slots are declared up front (§3.4): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y), every external figure license-recorded at fill.",
+    "```svg Biomagnification — DDT climbs the food chain\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Biomagnification: dose grows up the chain</text><rect x=\"80\" y=\"290\" width=\"480\" height=\"40\" rx=\"8\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"320\" y=\"315\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">water: 0.000003 ppm DDT</text><rect x=\"130\" y=\"235\" width=\"380\" height=\"40\" rx=\"8\" fill=\"#86efac\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"320\" y=\"260\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">plankton: 0.04 ppm (&#215;10,000)</text><rect x=\"180\" y=\"180\" width=\"280\" height=\"40\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"320\" y=\"205\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">small fish: 0.5 ppm</text><rect x=\"230\" y=\"125\" width=\"180\" height=\"40\" rx=\"8\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"320\" y=\"150\" text-anchor=\"middle\" font-size=\"12\" fill=\"#831843\">large fish: 2 ppm</text><rect x=\"270\" y=\"70\" width=\"100\" height=\"40\" rx=\"8\" fill=\"#fca5a5\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"320\" y=\"95\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#7f1d1d\">bird: 25 ppm</text><text x=\"320\" y=\"350\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Each level concentrates the residue — top predators (and humans) inherit everyone&#8217;s dose.</text></svg>\n```",
+    "## 5. Worked examples and applications\n≥ 6 worked examples with solved steps, live examples and Nepal-context applications (biology-plan.md §3.1, block V) — written in the unit fill pass.\n\n## 6. Key terms and statements\nEvery new term defined once; exam-grade definitions live here and in keyPoints (block VI).",
+    "## 7. Exam Zone\nNEB past-question map (long/short), topic-wise MCQs with explanations, and short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.",
+    "## 8. Summary and self-check\n5–10 line chapter summary, self-check questions and the common-confusions list (block VIII) — completed in the unit fill pass.",
+    "## Pollution and its control",
+    "Pollution is the release of harmful substances or energy into the environment. Air pollution (smoke, CO, SO2, NOx, particulates) damages lungs and buildings and helps acid rain; water pollution (sewage, industrial effluents, fertilisers) causes eutrophication and kills aquatic life; soil pollution (pesticides, plastics, heavy metals) harms crops and enters food chains. Biomagnification concentrates non-degradable pesticides at each higher trophic level, so top predators suffer most. Control means reducing emission at the source, treating waste, switching to cleaner energy, and using integrated pest management instead of heavy pesticide use.",
+    "## Diagrams",
+    "### Diagram: Air pollution sources and effects (Wikimedia Commons)\n\n![Air pollution sources and effects (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Air_Pollution_Sources_and_Effects.jpg)",
+    "### Diagram: Carbon cycle (Wikimedia Commons)\n\n![Carbon cycle (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_cycle.svg)",
+    "### Diagram: Nitrogen cycle (Wikimedia Commons)\n\n![Nitrogen cycle (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Nitrogen_cycle.svg)"
+  ],
+  "summary": [
+    "Pesticides and their effects: classes with examples, target and non-target effects, biomagnification and resistance, safe-use rules and IPM with Terai paddy examples."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Insecticides, herbicides, fungicides and rodenticides are the classes. DDT, BHC, malathion and 2,4-D are the names to place.",
+    "Non-target death includes bees and the predators that had been eating the pest.",
+    "Repeated spraying selects resistant pests, so the next generation is harder to kill."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "[Remember] Pesticides are chemicals that kill pests: insecticides (insects), herbicides (weeds), fungicides (fungi), rodenticides (rats) — e.g. DDT, BHC, malathion, 2,4-D."
+      },
+      {
+        "type": "fact",
+        "content": "[Remember] Effects on pests: target kill and crop protection; effects beyond target — killing of pollinators and predators, pest resurgence and resistance after repeated use."
+      },
+      {
+        "type": "fact",
+        "content": "[Understand] Human-health effects: acute poisoning (nausea, tremor) and chronic effects (organ damage, suspected carcinogenicity); Terai farm workers face the highest exposure risk."
+      },
+      {
+        "type": "fact",
+        "content": "[Understand] Environmental effects: soil-microbe loss and fertility fall; water pollution and fish kills; biomagnification up food chains (classic case: DDT in birds); harm to bees and natural enemies."
+      },
+      {
+        "type": "fact",
+        "content": "[Apply] Safe-use table — read label dose, wear protection, spray with wind direction, observe waiting period before harvest, never wash sprayers in ponds or rivers."
+      },
+      {
+        "type": "fact",
+        "content": "[Analyze] Chemical control vs biological control vs IPM (Integrated Pest Management: resistant varieties + predators + need-based minimal spray); why blanket spraying fails in the long run."
+      },
+      {
+        "type": "fact",
+        "content": "[Evaluate/Create] NEB answer frame: define with classes → target vs non-target effects → health + environment with biomagnification → safe-use and IPM conclusion with a Terai paddy example."
+      },
+      {
+        "type": "fact",
+        "content": "# Pesticides and their effects\n\n## 1. Introduction\nOpening frame for **Pesticides and their effects** — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Biota and Environment fill pass.\n\n## 2. Hierarchy body — every syllabus sub-point\n### Pesticides and their effects\n\nFill order per concept: definition → structure → process → significance (§3.2). Step-by-step numbered points, Pioneer style."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Classified tables\n\nTables carry examples in every classification and characteristics row, ≤ 12 rows, and each is referenced from the body text (§3.3)."
+      },
+      {
+        "type": "fact",
+        "content": "**Pesticide classes — the classification table**\n\n| Class | Targets | Example | Notable hazard |\n|---|---|---|---|\n| Insecticides — organochlorine | Insects | DDT, endosulfan | Persistent; biomagnification; banned widely |\n| Insecticides — organophosphate | Insects | Malathion, parathion | Cholinesterase poison — acute toxicity |\n| Insecticides — carbamate | Insects | Carbaryl | Moderate persistence |\n| Herbicides | Weeds | 2,4-D, glyphosate | Runoff to water; resistance evolution |\n| Fungicides | Fungi | Copper compounds, carbendazim | Soil microbe disturbance |\n| Rodenticides | Rodents | Zinc phosphide | Secondary poisoning of scavengers |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Diagrams and figures\n- **D1** — Pesticides and their effects — structure (authored SVG — English labels, viewBox 900×640)\n- **D2** — Pesticides and their effects — process or life-cycle flow (authored SVG — English labels)\n- **D3** — Pesticides and their effects — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Pesticides and their effects — comparison or application figure (curated external — license recorded at fill)\n\nFigure slots are declared up front (§3.4): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y), every external figure license-recorded at fill."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Worked examples and applications\n≥ 6 worked examples with solved steps, live examples and Nepal-context applications (biology-plan.md §3.1, block V) — written in the unit fill pass.\n\n## 6. Key terms and statements\nEvery new term defined once; exam-grade definitions live here and in keyPoints (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Zone\nNEB past-question map (long/short), topic-wise MCQs with explanations, and short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Summary and self-check\n5–10 line chapter summary, self-check questions and the common-confusions list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "Pollution is the release of harmful substances or energy into the environment. Air pollution (smoke, CO, SO2, NOx, particulates) damages lungs and buildings and helps acid rain; water pollution (sewage, industrial effluents, fertilisers) causes eutrophication and kills aquatic life; soil pollution (pesticides, plastics, heavy metals) harms crops and enters food chains. Biomagnification concentrates non-degradable pesticides at each higher trophic level, so top predators suffer most. Control means reducing emission at the source, treating waste, switching to cleaner energy, and using integrated pest management instead of heavy pesticide use."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Air pollution sources and effects (Wikimedia Commons)\n\n![Air pollution sources and effects (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Air_Pollution_Sources_and_Effects.jpg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Carbon cycle (Wikimedia Commons)\n\n![Carbon cycle (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Carbon_cycle.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Nitrogen cycle (Wikimedia Commons)\n\n![Nitrogen cycle (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Nitrogen_cycle.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "DDT and BHC are persistent organochlorines; malathion degrades faster — persistence decides exam answers."
+      },
+      {
+        "type": "fact",
+        "content": "Biomagnification explains why top predators suffer most even when water levels look low."
+      },
+      {
+        "type": "fact",
+        "content": "IPM is the NEB-expected conclusion for every pesticide long answer."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Insecticides, herbicides, fungicides and rodenticides are the classes. DDT, BHC, malathion and 2,4-D are the names to place."
+      },
+      {
+        "type": "formula",
+        "content": "Non-target death includes bees and the predators that had been eating the pest."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Insecticide kills insects, herbicide kills weeds, fungicide kills fungi",
+        "clarification": "match the suffix to the target."
+      },
+      {
+        "misconception": "Confusion about Pesticides and their effects",
+        "clarification": "Biomagnification is concentration rising UP the food chain; bioaccumulation is build-up within one body."
+      },
+      {
+        "misconception": "Pest resurgence happens because pesticides also kill predators",
+        "clarification": "more spray can mean more pests later."
+      },
+      {
+        "misconception": "Confusion about Pesticides and their effects",
+        "clarification": "IPM reduces but does not always eliminate chemicals; 'zero spray' is not the NEB definition."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Insecticides, herbicides, fungicides and rodenticides are the classes. DDT, BHC, malathion",
+    "Non-target death includes bees and the predators that had been eating the pest.",
+    "Lead with the definition, then the classification or the table.",
+    "Close with one cost, one control, or one exception."
+  ],
+  "timeSavers": [
+    "Target effects kill the pest; non-target effects hit beneficial insects, fish and birds — DDT thinned the eggshells of fish-eating birds worldwide.",
+    "Biomagnification concentrates pesticide up the food chain while repeated spraying selects resistant pest strains — two compounding failures of chemical control.",
+    "Safe use means correct dose, protective gear and pre-harvest intervals; IPM combines biological control and resistant varieties so chemistry is the last resort, not the first.",
+    "Keep the course example attached to the right class.",
+    "A direction word (to sea, to fresh water, in-situ, ex-situ) is part of the mark.",
+    "Do not swap the two sides of the contrast.",
+    "The example organism has to be able to do the job you assign it.",
+    "Pesticide classes — insecticides (organochlorines like DDT, organophosphates like malathion, carbamates), herbicides (atrazine, glyphosate) and fungicides; each class attacks a different biochemical target, from nerve acetylcholinesterase to photosystem II.",
+    "Biomagnification — persistent lipophilic pesticides concentrate up the food chain: water 0.000003 ppm DDT → zooplankton 0.04 → small fish 0.5 → large fish 2 → birds 25 ppm; the top predator suffers eggshell thinning and reproductive collapse. Example: DDT biomagnification nearly exterminated peregrine falcons and brown pelicans before the 1972 ban — the classic conservation biology case.",
+    "Bioaccumulation vs biomagnification — bioaccumulation is uptake faster than excretion WITHIN one organism; biomagnification is concentration INCREASING across trophic levels — a single organism stores, a food chain multiplies.",
+    "Resistance — repeated pesticide application selects resistant individuals (target-site mutation, detoxifying enzymes); resistant populations require ever-higher doses — an arms race in miniature. Example: over 500 insect species now resist at least one insecticide, which is why integrated pest management replaced chemical-only control.",
+    "Pesticide effects on non-targets — pollinators (neonicotinoids impair bee navigation), natural enemies (broad-spectrum sprays kill ladybirds, releasing pest outbreaks), soil microflora and human health (organophosphates inhibit acetylcholinesterase in farm workers). Example: after DDT killed mosquito-eating lizards in Borneo, caterpillars exploded and ate roofs — the unintended food-web cascade.",
+    "Insecticides, herbicides, fungicides and rodenticides are the classes. DDT, BHC, malathion and 2,4-D are the names to place.",
+    "Non-target death includes bees and the predators that had been eating the pest.",
+    "Repeated spraying selects resistant pests, so the next generation is harder to kill."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Short answer (3):** Define pesticide and classify it with one example of each class.\n\n**Answer.** **Pesticide** — any chemical used to kill or control organisms declared pests.\n\n| Class | Target | Example |\n|---|---|---|\n| Insecticide | Insects | DDT (organochlorine), malathion (organophosphate) |\n| Herbicide | Weeds | 2,4-D, glyphosate |\n| Fungicide | Fungi | Bordeaux mixture, captan |\n| Rodenticide | Rodents | Zinc phosphide, warfarin |",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Short answer (4):** Explain the harmful effects of pesticides on human health and the environment.\n\n**Answer.** **On human health:**\n- acute poisoning of farm workers (organophosphates block the nerve enzyme acetylcholinesterase);\n- chronic risks — cancers, nerve damage, birth defects from long-term low doses;\n- residues in food and milk.\n\n**On the environment:**\n- **biomagnification** — persistent chemicals (DDT) climb the food chain and reach toxic levels in top predators (thin eggshells killed raptors and vultures' decline was worsened by similar persistence);\n- **non-target killing** — bees, fish, frogs and natural enemies of pests die alongside the pest;\n- **resistance** — pest populations evolve tolerance, forcing ever-heavier spraying;\n- soil and water contamination, killing beneficial soil microbes and aquatic life.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Short answer (3):** What is IPM? Why is it preferred over blanket chemical spraying?\n\n**Answer.** **IPM (Integrated Pest Management)** — a pest-control strategy that combines methods and uses chemicals only as a last, targeted resort:\n\n1. **Cultural** — crop rotation, resistant varieties, field sanitation;\n2. **Biological** — natural enemies (ladybirds, *Bacillus thuringiensis*, Trichogramma);\n3. **Mechanical/physical** — hand picking, traps, light traps;\n4. **Chemical** — only when the pest crosses the economic threshold, and then selective, correctly dosed chemicals.\n\n**Why preferred:** blanket spraying kills pollinators and pest predators, selects resistant super-pests, leaves residues and costs more each season. IPM keeps pests below economic damage while protecting beneficial insects, human health and the soil — cheaper and sustainable in the long run.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "DDT became a problem in birds mainly because it",
+      "options": [
+        "Broke down in a day",
+        "Was biomagnified in fat along the food chain",
+        "Is a fertiliser",
+        "Kills only fungi"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "2,4-D is used as",
+      "options": [
+        "A herbicide",
+        "A nitrogen fertiliser",
+        "An antibiotic",
+        "A seed coat"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Pest resistance appears when",
+      "options": [
+        "A predator is added once",
+        "The same chemical is used repeatedly",
+        "The waiting period is observed",
+        "Bees are protected"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "IPM means",
+      "options": [
+        "Spray on a calendar with no count of pests",
+        "Resistant varieties, predators, and a spray only when needed",
+        "DDT on every crop",
+        "Washing sprayers in the pond"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Target effects kill the pest; non-target effects hit beneficial insects, fish and birds — DDT thinned the eggshells of fish-eating birds worldwide.",
+      "Biomagnification concentrates pesticide up the food chain while repeated spraying selects resistant pest strains — two compounding failures of chemical control.",
+      "Safe use means correct dose, protective gear and pre-harvest intervals; IPM combines biological control and resistant varieties so chemistry is the last resort, not the first.",
+      "Pesticide classes — insecticides (organochlorines like DDT, organophosphates like malathion, carbamates), herbicides (atrazine, glyphosate) and fungicides; each class attacks a different biochemical target, from nerve acetylcholinesterase to photosystem II.",
+      "Biomagnification — persistent lipophilic pesticides concentrate up the food chain: water 0.000003 ppm DDT → zooplankton 0.04 → small fish 0.5 → large fish 2 → birds 25 ppm; the top predator suffers eggshell thinning and reproductive collapse. Example: DDT biomagnification nearly exterminated peregrine falcons and brown pelicans before the 1972 ban — the classic conservation biology case.",
+      "Bioaccumulation vs biomagnification — bioaccumulation is uptake faster than excretion WITHIN one organism; biomagnification is concentration INCREASING across trophic levels — a single organism stores, a food chain multiplies.",
+      "Resistance — repeated pesticide application selects resistant individuals (target-site mutation, detoxifying enzymes); resistant populations require ever-higher doses — an arms race in miniature. Example: over 500 insect species now resist at least one insecticide, which is why integrated pest management replaced chemical-only control.",
+      "Pesticide effects on non-targets — pollinators (neonicotinoids impair bee navigation), natural enemies (broad-spectrum sprays kill ladybirds, releasing pest outbreaks), soil microflora and human health (organophosphates inhibit acetylcholinesterase in farm workers). Example: after DDT killed mosquito-eating lizards in Borneo, caterpillars exploded and ate roofs — the unintended food-web cascade.",
+      "**Relation:** Insecticides, herbicides, fungicides and rodenticides are the classes. DDT, BHC, malathion and 2,4-D are the names to place.",
+      "**Relation:** Non-target death includes bees and the predators that had been eating the pest.",
+      "**Pesticides and their effects** — explain with the correct term, relation and one example.",
+      "**3. Classified tables** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Target effects kill the pest; non-target effects hit beneficial insects, fish and birds — DDT thinned the eggshells of fish-eating birds worldwide.",
+      "Biomagnification concentrates pesticide up the food chain while repeated spraying selects resistant pest strains — two compounding failures of chemical control.",
+      "Safe use means correct dose, protective gear and pre-harvest intervals; IPM combines biological control and resistant varieties so chemistry is the last resort, not the first.",
+      "Keep the course example attached to the right class.",
+      "A direction word (to sea, to fresh water, in-situ, ex-situ) is part of the mark."
+    ],
+    "laq8Marks": [
+      "Target effects kill the pest; non-target effects hit beneficial insects, fish and birds — DDT thinned the eggshells of fish-eating birds worldwide.",
+      "Biomagnification concentrates pesticide up the food chain while repeated spraying selects resistant pest strains — two compounding failures of chemical control.",
+      "Safe use means correct dose, protective gear and pre-harvest intervals; IPM combines biological control and resistant varieties so chemistry is the last resort, not the first.",
+      "Keep the course example attached to the right class.",
+      "A direction word (to sea, to fresh water, in-situ, ex-situ) is part of the mark.",
+      "Pesticide classes — insecticides (organochlorines like DDT, organophosphates like malathion, carbamates), herbicides (atrazine, glyphosate) and fungicides; each class attacks a different biochemical target, from nerve acetylcholinesterase to photosystem II.",
+      "Biomagnification — persistent lipophilic pesticides concentrate up the food chain: water 0.000003 ppm DDT → zooplankton 0.04 → small fish 0.5 → large fish 2 → birds 25 ppm; the top predator suffers eggshell thinning and reproductive collapse. Example: DDT biomagnification nearly exterminated peregrine falcons and brown pelicans before the 1972 ban — the classic conservation biology case.",
+      "Bioaccumulation vs biomagnification — bioaccumulation is uptake faster than excretion WITHIN one organism; biomagnification is concentration INCREASING across trophic levels — a single organism stores, a food chain multiplies."
+    ],
+    "mcqCheck": {
+      "question": "DDT became a problem in birds mainly because it",
+      "options": [
+        "Broke down in a day",
+        "Was biomagnified in fat along the food chain",
+        "Is a fertiliser",
+        "Kills only fungi"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: DDT became a problem in birds mainly because it",
+    "saq": "5-mark SAQ: Pesticides and their effects: classes with examples, target and non-target effects, biomagnification and resistance, safe-use rules and IPM with Terai paddy examples. Use Insecticides, herbicides, fungicides and rodenticides are the classes. DDT, BHC, malathion and 2,4-D are the names to place.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Pesticides and their effects\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 21,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/biota-and-environment/05-pesticides-and-their-effects.json"
+    ]
+  },
+  "emptySlots": []
+}

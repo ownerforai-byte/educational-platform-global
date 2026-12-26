@@ -1,0 +1,297 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "trigonometry",
+  "unitTitle": "Trigonometry",
+  "topicSlug": "inverse-circular-functions",
+  "topicTitle": "Inverse circular functions",
+  "syllabusOrder": 9,
+  "neb": {
+    "priorityScore": 43,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 12,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Trigonometry",
+    "contentAreaMarks": 6,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/trigonometry/01-inverse-circular-functions.json"
+    ],
+    "noteArchives": [
+      "trigonometry/01-inverse-circular-functions.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/trigonometry/topics/inverse-circular-functions",
+    "legendHref": "/legend/class-11-notes/mathematics/trigonometry/inverse-circular-functions",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/trigonometry/topics/inverse-circular-functions/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Undoing Periodic Functions\n\nsin, cos, tan are many-to-one; their **inverse circular functions** pick the **principal branch** — a restricted domain where each function is one-to-one — so the inverse is a genuine function. The theorems: principal value branches, inverse compositions, and the addition formulas for sin⁻¹ ± cos⁻¹/tan⁻¹.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Principal value branches (the core theorem)\n\n- **sin⁻¹:** domain [−1, 1], range **[−π/2, π/2]**.\n- **cos⁻¹:** domain [−1, 1], range **[0, π]**.\n- **tan⁻¹:** domain ℝ, range **(−π/2, π/2)**.\n- Proof idea: on these intervals each function is **bijective** (strictly monotone), so the inverse exists; the branch is *chosen* to make it so.\n\n### 2.2 Inverse compositions\n\n- **sin(sin⁻¹x) = x** for x ∈ [−1, 1]; but **sin⁻¹(sin θ) = θ only if θ ∈ [−π/2, π/2]** — outside the branch the answer is the branch-representative of θ.\n- Same discipline for cos⁻¹(cos θ) with θ ∈ [0, π] and tan⁻¹(tan θ) with θ ∈ (−π/2, π/2).\n\n### 2.3 Reciprocal and reflection relations\n\n- **sin⁻¹x + cos⁻¹x = π/2** for all x ∈ [−1, 1]; **tan⁻¹x + cot⁻¹x = π/2**; **sec⁻¹x + cosec⁻¹x = π/2**.\n- Proof idea: sin⁻¹x and cos⁻¹x measure complementary arcs of the same right triangle — their sum is the right angle.\n\n### 2.4 Addition theorems for inverses\n\n- **tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy))** for xy < 1; add **π** if x > 0, y > 0, xy > 1; subtract **π** if x < 0, y < 0, xy > 1.\n- **sin⁻¹x + sin⁻¹y = sin⁻¹(x√(1−y²) + y√(1−x²))** (when x² + y² ≤ 1 or the product sign permits).\n- **2tan⁻¹x = tan⁻¹(2x/(1−x²))** (|x| < 1) — the double-angle echo.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Principal value** | The unique value of the inverse in the standard branch | sin⁻¹(1/2) = π/6, not 5π/6 |\n| **Principal branch** | Domain interval where the trig function is one-to-one | [−π/2, π/2] for sine |\n| **Inverse composition** | f(f⁻¹(x)) = x only inside the branch | sin⁻¹(sin 2π/3) = π/3 |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why branches are necessary\n\n- sin θ = 1/2 holds for π/6, 5π/6, 13π/6, … — a function must return **one** value, so the inverse is defined only on a branch where the original is injective. The branch is a convention, but a universal one.\n\n### 4.2 Reading inverse expressions geometrically\n\n- sin⁻¹x means \"the angle whose sine is x, in the first/fourth quadrant\". Draw the right triangle with opposite x, hypotenuse 1 — the third side √(1−x²) unlocks every addition formula.\n\n### 4.3 The quadrant adjustment in tan⁻¹ sums\n\n- The formula tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) can land outside (−π/2, π/2); the π corrections restore the principal branch. Check the sign conditions **before** quoting the result.",
+    "## 5. Comparison Tables\n\n**Principal branches**\n\n| Function | Domain | Range (branch) |\n|---|---|---|\n| sin⁻¹ | [−1, 1] | [−π/2, π/2] |\n| cos⁻¹ | [−1, 1] | [0, π] |\n| tan⁻¹ | ℝ | (−π/2, π/2) |\n| cot⁻¹ | ℝ | (0, π) |\n| sec⁻¹ | ℝ∖(−1,1) | [0, π] − {π/2} |\n| cosec⁻¹ | ℝ∖(−1,1) | [−π/2, π/2] − {0} |",
+    "## 6. Common Confusions\n\n**sin⁻¹(sin θ) ≠ θ in general:** only inside the branch; sin⁻¹(sin 120°) = 60°, not 120°.",
+    "**sin⁻¹x is not 1/sin x:** the −1 is inverse-function notation, never a reciprocal — cosecant is the reciprocal.",
+    "**cos⁻¹(−x) = π − cos⁻¹x:** negative inputs in cosine's branch reflect about π/2; the value stays in [0, π].",
+    "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Find the principal value of sin⁻¹(−1/2). (2m)** — Let θ = sin⁻¹(−1/2), so sin θ = −1/2 with **θ ∈ [−π/2, π/2]** (the principal branch). The reference angle with sine 1/2 is π/6; the negative sign puts θ in the **fourth quadrant** of the branch: **θ = −π/6**. Verification: sin(−π/6) = −1/2 ✓ and −π/6 lies in [−π/2, π/2] ✓. **Principal value: −π/6.**",
+    "**NEB 2023 (verified PYQ): Find cos⁻¹(√3/2) + sin⁻¹(1/2). (2m)** — **cos⁻¹(√3/2)**: cosine's branch is [0, π]; the angle with cosine √3/2 there is **π/6**. **sin⁻¹(1/2)**: sine's branch is [−π/2, π/2]; the angle is **π/6**. Sum: **π/6 + π/6 = π/3**. Cross-check with the complement theorem: sin⁻¹(1/2) = π/2 − cos⁻¹(1/2) = π/2 − π/3 = π/6 ✓.",
+    "**NEB-style (3m): Prove that tan⁻¹(1/2) + tan⁻¹(1/3) = π/4.** — Since xy = (1/2)(1/3) = 1/6 < 1, the addition theorem applies directly: tan⁻¹(1/2) + tan⁻¹(1/3) = tan⁻¹((1/2 + 1/3)/(1 − 1/6)) = tan⁻¹((5/6)/(5/6)) = **tan⁻¹(1) = π/4** (principal value in (−π/2, π/2)). Both summands are positive and less than π/4, so their sum is less than π/2 — no quadrant correction is needed. ∎",
+    "```svg Inverse trig: restrict the domain to make it one-to-one\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 160 C 160 60, 240 60, 300 160\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M100 190 C 160 90, 240 90, 300 190\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"140\" y1=\"40\" x2=\"140\" y2=\"200\" stroke=\"#166534\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><line x1=\"260\" y1=\"40\" x2=\"260\" y2=\"200\" stroke=\"#166534\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><text x=\"200\" y=\"30\" fill=\"#166534\">principal branch [&#8722;&#960;/2, &#960;/2]</text><text x=\"470\" y=\"120\" fill=\"#6b7280\">sin&#8315;&#185;(sin x) = x</text><text x=\"470\" y=\"150\" fill=\"#6b7280\">only inside the branch</text></g></svg>\n```",
+    "## Trigonometry",
+    "The unit circle defines sin θ and cos θ as y and x of a point at angle θ, so sin²θ + cos²θ = 1 follows directly; tan θ = sin θ/cos θ. Radian measure links angle to arc length. Standard values (30°, 45°, 60°, 90°) come from special triangles. Sum formulas, doubled-angle formulas and the sine/cosine rules solve triangles, and general solutions of sin θ = sin α are θ = nπ + (−1)ⁿα.",
+    "## Diagrams",
+    "### Diagram: Unit circle (Wikimedia Commons)\n\n![Unit circle (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Unit_circle.svg)",
+    "### Diagram: Sine wave (Wikimedia Commons)\n\n![Sine wave (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Sine_wave.svg)",
+    "### Diagram: Inverse circular functions - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inverse circular functions - figure 4 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inverse circular functions - figure 4</text>\n</svg>\n```",
+    "### Diagram: Inverse circular functions - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Inverse circular functions - figure 5 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Inverse circular functions - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Inverse circular functions exist only because the trig functions are **restricted to principal branches**: sin⁻¹ on [−1,1] → **[−π/2, π/2]**, cos⁻¹ on [−1,1] → **[0, π]**, tan⁻¹ on ℝ → **(−π/2, π/2)**. Inside the branch, f⁻¹(f(θ)) = θ; outside it, the answer is the branch-representative (sin⁻¹(sin 2π/3) = π/3). The **complement theorems** — sin⁻¹x + cos⁻¹x = π/2, and their tan/sec cousins — follow from two arcs of one right triangle. The **addition theorem** tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) holds for xy < 1 with π-corrections otherwise; NEB-style example: tan⁻¹(1/2) + tan⁻¹(1/3) = tan⁻¹(1) = **π/4**. Verified PYQs: **sin⁻¹(−1/2) = −π/6** (NEB 2024) and **cos⁻¹(√3/2) + sin⁻¹(1/2) = π/3** (NEB 2023) — both are branch-discipline questions at heart."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"sin^-1 x + cos^-1 x = pi/2 for all x in [-1, 1]: the two inverses measure complementary arcs of the same triangle.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Undoing Periodic Functions\n\nsin, cos, tan are many-to-one; their **inverse circular functions** pick the **principal branch** — a restricted domain where each function is one-to-one — so the inverse is a genuine function. The theorems: principal value branches, inverse compositions, and the addition formulas for sin⁻¹ ± cos⁻¹/tan⁻¹."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Principal value branches (the core theorem)\n\n- **sin⁻¹:** domain [−1, 1], range **[−π/2, π/2]**.\n- **cos⁻¹:** domain [−1, 1], range **[0, π]**.\n- **tan⁻¹:** domain ℝ, range **(−π/2, π/2)**.\n- Proof idea: on these intervals each function is **bijective** (strictly monotone), so the inverse exists; the branch is *chosen* to make it so.\n\n### 2.2 Inverse compositions\n\n- **sin(sin⁻¹x) = x** for x ∈ [−1, 1]; but **sin⁻¹(sin θ) = θ only if θ ∈ [−π/2, π/2]** — outside the branch the answer is the branch-representative of θ.\n- Same discipline for cos⁻¹(cos θ) with θ ∈ [0, π] and tan⁻¹(tan θ) with θ ∈ (−π/2, π/2).\n\n### 2.3 Reciprocal and reflection relations\n\n- **sin⁻¹x + cos⁻¹x = π/2** for all x ∈ [−1, 1]; **tan⁻¹x + cot⁻¹x = π/2**; **sec⁻¹x + cosec⁻¹x = π/2**.\n- Proof idea: sin⁻¹x and cos⁻¹x measure complementary arcs of the same right triangle — their sum is the right angle.\n\n### 2.4 Addition theorems for inverses\n\n- **tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy))** for xy < 1; add **π** if x > 0, y > 0, xy > 1; subtract **π** if x < 0, y < 0, xy > 1.\n- **sin⁻¹x + sin⁻¹y = sin⁻¹(x√(1−y²) + y√(1−x²))** (when x² + y² ≤ 1 or the product sign permits).\n- **2tan⁻¹x = tan⁻¹(2x/(1−x²))** (|x| < 1) — the double-angle echo."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Principal value** | The unique value of the inverse in the standard branch | sin⁻¹(1/2) = π/6, not 5π/6 |\n| **Principal branch** | Domain interval where the trig function is one-to-one | [−π/2, π/2] for sine |\n| **Inverse composition** | f(f⁻¹(x)) = x only inside the branch | sin⁻¹(sin 2π/3) = π/3 |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why branches are necessary\n\n- sin θ = 1/2 holds for π/6, 5π/6, 13π/6, … — a function must return **one** value, so the inverse is defined only on a branch where the original is injective. The branch is a convention, but a universal one.\n\n### 4.2 Reading inverse expressions geometrically\n\n- sin⁻¹x means \"the angle whose sine is x, in the first/fourth quadrant\". Draw the right triangle with opposite x, hypotenuse 1 — the third side √(1−x²) unlocks every addition formula.\n\n### 4.3 The quadrant adjustment in tan⁻¹ sums\n\n- The formula tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) can land outside (−π/2, π/2); the π corrections restore the principal branch. Check the sign conditions **before** quoting the result."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Principal branches**\n\n| Function | Domain | Range (branch) |\n|---|---|---|\n| sin⁻¹ | [−1, 1] | [−π/2, π/2] |\n| cos⁻¹ | [−1, 1] | [0, π] |\n| tan⁻¹ | ℝ | (−π/2, π/2) |\n| cot⁻¹ | ℝ | (0, π) |\n| sec⁻¹ | ℝ∖(−1,1) | [0, π] − {π/2} |\n| cosec⁻¹ | ℝ∖(−1,1) | [−π/2, π/2] − {0} |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**sin⁻¹(sin θ) ≠ θ in general:** only inside the branch; sin⁻¹(sin 120°) = 60°, not 120°."
+      },
+      {
+        "type": "fact",
+        "content": "**sin⁻¹x is not 1/sin x:** the −1 is inverse-function notation, never a reciprocal — cosecant is the reciprocal."
+      },
+      {
+        "type": "fact",
+        "content": "**cos⁻¹(−x) = π − cos⁻¹x:** negative inputs in cosine's branch reflect about π/2; the value stays in [0, π]."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Find the principal value of sin⁻¹(−1/2). (2m)** — Let θ = sin⁻¹(−1/2), so sin θ = −1/2 with **θ ∈ [−π/2, π/2]** (the principal branch). The reference angle with sine 1/2 is π/6; the negative sign puts θ in the **fourth quadrant** of the branch: **θ = −π/6**. Verification: sin(−π/6) = −1/2 ✓ and −π/6 lies in [−π/2, π/2] ✓. **Principal value: −π/6.**"
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2023 (verified PYQ): Find cos⁻¹(√3/2) + sin⁻¹(1/2). (2m)** — **cos⁻¹(√3/2)**: cosine's branch is [0, π]; the angle with cosine √3/2 there is **π/6**. **sin⁻¹(1/2)**: sine's branch is [−π/2, π/2]; the angle is **π/6**. Sum: **π/6 + π/6 = π/3**. Cross-check with the complement theorem: sin⁻¹(1/2) = π/2 − cos⁻¹(1/2) = π/2 − π/3 = π/6 ✓."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Prove that tan⁻¹(1/2) + tan⁻¹(1/3) = π/4.** — Since xy = (1/2)(1/3) = 1/6 < 1, the addition theorem applies directly: tan⁻¹(1/2) + tan⁻¹(1/3) = tan⁻¹((1/2 + 1/3)/(1 − 1/6)) = tan⁻¹((5/6)/(5/6)) = **tan⁻¹(1) = π/4** (principal value in (−π/2, π/2)). Both summands are positive and less than π/4, so their sum is less than π/2 — no quadrant correction is needed. ∎"
+      },
+      {
+        "type": "fact",
+        "content": "The unit circle defines sin θ and cos θ as y and x of a point at angle θ, so sin²θ + cos²θ = 1 follows directly; tan θ = sin θ/cos θ. Radian measure links angle to arc length. Standard values (30°, 45°, 60°, 90°) come from special triangles. Sum formulas, doubled-angle formulas and the sine/cosine rules solve triangles, and general solutions of sin θ = sin α are θ = nπ + (−1)ⁿα."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Unit circle (Wikimedia Commons)\n\n![Unit circle (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Unit_circle.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Sine wave (Wikimedia Commons)\n\n![Sine wave (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Sine_wave.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "Calculators return principal values only — that is why sin(150 degrees) needs you, not the machine, to say 30 degrees when the branch demands it."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + cot⁻¹x = π/2; sec⁻¹x + cosec⁻¹x = π/2"
+      },
+      {
+        "type": "formula",
+        "content": "tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) (xy < 1)"
+      },
+      {
+        "type": "formula",
+        "content": "2tan⁻¹x = tan⁻¹(2x/(1−x²)) (|x| < 1)"
+      },
+      {
+        "type": "formula",
+        "content": "sin⁻¹(−x) = −sin⁻¹x; cos⁻¹(−x) = π − cos⁻¹x; tan⁻¹(−x) = −tan⁻¹x"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Inverse circular functions",
+        "clarification": "❌ sin⁻¹(sin x) = x for all x. ✅ Only when x lies in the principal range [−π/2, π/2]; outside it, the output shifts by multiples of π."
+      },
+      {
+        "misconception": "Confusion about Inverse circular functions",
+        "clarification": "❌ tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) always. ✅ Only for xy < 1; for xy > 1 add or subtract π to land in the principal range."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Negative inputs: sine/tangent inverses are odd (keep the minus), cosine inverse gives pi - value. tan^-1 sums: check xy < 1 before the formula; correct by +- pi otherwise. sin^-1(sin th): reduce th into [-pi/2, pi/2] first.",
+    "Always state the branch when quoting a principal value — \"pi/6, since it lies in [0, pi]\" is a mark-bearing sentence."
+  ],
+  "timeSavers": [
+    "Principal branches: sin^-1 on [-1,1] -> [-pi/2, pi/2]; cos^-1 on [-1,1] -> [0, pi]; tan^-1 on R -> (-pi/2, pi/2); cot^-1 -> (0, pi); sec^-1, cosec^-1 on R minus (-1,1). Compositions: sin(sin^-1 x) = x on [-1,1]; sin^-1(sin th) = th only inside the branch (sin^-1(sin 2pi/3) = pi/3). Complement theorems: sin^-1 x + cos^-1 x = pi/2; tan^-1 x + cot^-1 x = pi/2; sec^-1 x + cosec^-1 x = pi/2. Addition: tan^-1 x + tan^-1 y = tan^-1((x+y)/(1-xy)) for xy < 1, add/subtract pi when xy > 1 by signs; 2tan^-1 x = tan^-1(2x/(1-x^2)) for |x| < 1. Negative inputs: sin^-1(-x) = -sin^-1 x; cos^-1(-x) = pi - cos^-1 x; tan^-1(-x) = -tan^-1 x.",
+    "Inverse trig values are ANGLES — always state the principal branch before solving.",
+    "tan⁻¹ addition needs the xy < 1 check; add/subtract π when xy > 1 — the branch adjustment is where marks go.",
+    "Verified PYQs: NEB 2024 (principal value of sin^-1(-1/2)), NEB 2023 (cos^-1(sqrt3/2) + sin^-1(1/2)) — assigned to this row. Other items are NEB-style practice.",
+    "The branch is a choice that buys uniqueness: restrict the periodic function until it is one-to-one, and only then does the inverse exist.",
+    "\"sin^-1 x + cos^-1 x = pi/2 for all x in [-1, 1]: the two inverses measure complementary arcs of the same triangle.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2024 (verified PYQ): Find the principal value of sin⁻¹(−1/2). (2m)** — Let **θ = sin⁻¹(−1/2)**. By definition sin θ = −1/2 **and θ must lie in the principal branch [−π/2, π/2]**. The reference angle whose sine is 1/2 is π/6; the negative sign places θ in the fourth quadrant of the branch, so **θ = −π/6**. Verification: sin(−π/6) = −1/2 ✓ and −π/6 ∈ [−π/2, π/2] ✓. (Equivalently, use the oddness of the sine inverse: sin⁻¹(−1/2) = −sin⁻¹(1/2) = −π/6.) **Principal value: −π/6.**",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2023 (verified PYQ): Find cos⁻¹(√3/2) + sin⁻¹(1/2). (2m)** — **First term:** cos⁻¹(√3/2) asks for the angle in the **cosine branch [0, π]** with cosine √3/2 — that is **π/6**. **Second term:** sin⁻¹(1/2) asks for the angle in the **sine branch [−π/2, π/2]** with sine 1/2 — that is **π/6**. **Sum: π/6 + π/6 = π/3.** Consistency check via the complement theorem sin⁻¹x + cos⁻¹x = π/2 with x = 1/2: sin⁻¹(1/2) = π/2 − π/3 = π/6 ✓ — the two readings agree, confirming the branch discipline.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Prove that tan⁻¹(1/2) + tan⁻¹(1/3) = π/4.** — **Check the condition:** xy = (1/2)(1/3) = 1/6 < 1, so the addition theorem applies without quadrant correction: tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)). **Substitute:** (1/2 + 1/3)/(1 − 1/6) = (5/6)/(5/6) = 1, so the sum equals **tan⁻¹(1)**. **Principal value:** tan⁻¹(1) = π/4, since π/4 ∈ (−π/2, π/2). Hence tan⁻¹(1/2) + tan⁻¹(1/3) = **π/4**. ∎ (Sanity check: both summands lie in (0, π/4), so their sum lies in (0, π/2) — the principal branch is respected and no π adjustment is needed.)",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The principal range of sin⁻¹ is:",
+      "options": [
+        "[0, π]",
+        "[−π/2, π/2]",
+        "(−π/2, π/2)",
+        "ℝ"
+      ],
+      "answer": "B",
+      "explanation": "Includes both endpoints for the sine branch.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "cos⁻¹x + sin⁻¹x equals:",
+      "options": [
+        "0",
+        "π/2",
+        "π",
+        "x"
+      ],
+      "answer": "B",
+      "explanation": "Complementary inverse relation, x ∈ [−1,1].",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "tan⁻¹x + tan⁻¹(1/x) (x > 0) equals:",
+      "options": [
+        "π/2",
+        "π",
+        "0",
+        "tan⁻¹2x"
+      ],
+      "answer": "A",
+      "explanation": "Product xy = 1 → the pair is complementary.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Principal branches: sin^-1 on [-1,1] -> [-pi/2, pi/2]; cos^-1 on [-1,1] -> [0, pi]; tan^-1 on R -> (-pi/2, pi/2); cot^-1 -> (0, pi); sec^-1, cosec^-1 on R minus (-1,1). Compositions: sin(sin^-1 x) = x on [-1,1]; sin^-1(sin th) = th only inside the branch (sin^-1(sin 2pi/3) = pi/3). Complement theorems: sin^-1 x + cos^-1 x = pi/2; tan^-1 x + cot^-1 x = pi/2; sec^-1 x + cosec^-1 x = pi/2. Addition: tan^-1 x + tan^-1 y = tan^-1((x+y)/(1-xy)) for xy < 1, add/subtract pi when xy > 1 by signs; 2tan^-1 x = tan^-1(2x/(1-x^2)) for |x| < 1. Negative inputs: sin^-1(-x) = -sin^-1 x; cos^-1(-x) = pi - cos^-1 x; tan^-1(-x) = -tan^-1 x.",
+      "The branch is a choice that buys uniqueness: restrict the periodic function until it is one-to-one, and only then does the inverse exist.",
+      "**Relation:** sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + cot⁻¹x = π/2; sec⁻¹x + cosec⁻¹x = π/2",
+      "**Relation:** tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) (xy < 1)",
+      "**Relation:** 2tan⁻¹x = tan⁻¹(2x/(1−x²)) (|x| < 1)",
+      "**Relation:** sin⁻¹(−x) = −sin⁻¹x; cos⁻¹(−x) = π − cos⁻¹x; tan⁻¹(−x) = −tan⁻¹x",
+      "**1. Topic Introduction — Undoing Periodic Functions** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Principal branches: sin^-1 on [-1,1] -> [-pi/2, pi/2]; cos^-1 on [-1,1] -> [0, pi]; tan^-1 on R -> (-pi/2, pi/2); cot^-1 -> (0, pi); sec^-1, cosec^-1 on R minus (-1,1). Compositions: sin(sin^-1 x) = x on [-1,1]; sin^-1(sin th) = th only inside the branch (sin^-1(sin 2pi/3) = pi/3). Complement theorems: sin^-1 x + cos^-1 x = pi/2; tan^-1 x + cot^-1 x = pi/2; sec^-1 x + cosec^-1 x = pi/2. Addition: tan^-1 x + tan^-1 y = tan^-1((x+y)/(1-xy)) for xy < 1, add/subtract pi when xy > 1 by signs; 2tan^-1 x = tan^-1(2x/(1-x^2)) for |x| < 1. Negative inputs: sin^-1(-x) = -sin^-1 x; cos^-1(-x) = pi - cos^-1 x; tan^-1(-x) = -tan^-1 x.",
+      "Inverse trig values are ANGLES — always state the principal branch before solving.",
+      "tan⁻¹ addition needs the xy < 1 check; add/subtract π when xy > 1 — the branch adjustment is where marks go.",
+      "**Key relation:** sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + cot⁻¹x = π/2; sec⁻¹x + cosec⁻¹x = π/2",
+      "**Key relation:** tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) (xy < 1)"
+    ],
+    "laq8Marks": [
+      "Principal branches: sin^-1 on [-1,1] -> [-pi/2, pi/2]; cos^-1 on [-1,1] -> [0, pi]; tan^-1 on R -> (-pi/2, pi/2); cot^-1 -> (0, pi); sec^-1, cosec^-1 on R minus (-1,1). Compositions: sin(sin^-1 x) = x on [-1,1]; sin^-1(sin th) = th only inside the branch (sin^-1(sin 2pi/3) = pi/3). Complement theorems: sin^-1 x + cos^-1 x = pi/2; tan^-1 x + cot^-1 x = pi/2; sec^-1 x + cosec^-1 x = pi/2. Addition: tan^-1 x + tan^-1 y = tan^-1((x+y)/(1-xy)) for xy < 1, add/subtract pi when xy > 1 by signs; 2tan^-1 x = tan^-1(2x/(1-x^2)) for |x| < 1. Negative inputs: sin^-1(-x) = -sin^-1 x; cos^-1(-x) = pi - cos^-1 x; tan^-1(-x) = -tan^-1 x.",
+      "Inverse trig values are ANGLES — always state the principal branch before solving.",
+      "tan⁻¹ addition needs the xy < 1 check; add/subtract π when xy > 1 — the branch adjustment is where marks go.",
+      "**Key relation:** sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + cot⁻¹x = π/2; sec⁻¹x + cosec⁻¹x = π/2",
+      "**Key relation:** tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) (xy < 1)",
+      "The branch is a choice that buys uniqueness: restrict the periodic function until it is one-to-one, and only then does the inverse exist.",
+      "**Relation:** sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + cot⁻¹x = π/2; sec⁻¹x + cosec⁻¹x = π/2",
+      "**Relation:** tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) (xy < 1)"
+    ],
+    "mcqCheck": {
+      "question": "The principal range of sin⁻¹ is:",
+      "options": [
+        "[0, π]",
+        "[−π/2, π/2]",
+        "(−π/2, π/2)",
+        "ℝ"
+      ],
+      "answer": "B",
+      "explanation": "Includes both endpoints for the sine branch."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The principal range of sin⁻¹ is:",
+    "saq": "5-mark SAQ: Inverse circular functions exist only because the trig functions are **restricted to principal branches**: sin⁻¹ on [−1,1] → **[−π/2, π/2]**, cos⁻¹ on [−1,1] → **[0, π]**, tan⁻¹ on ℝ → **(−π/2, π/2)**. Inside the branch, f⁻¹(f(θ)) = θ; outside it, the answer is the branch-representative (sin⁻¹(sin 2π/3) = π/3). The **complement theorems** — sin⁻¹x + cos⁻¹x = π/2, and their tan/sec cousins — follow from two arcs of one right triangle. The **addition theorem** tan⁻¹x + tan⁻¹y = tan⁻¹((x+y)/(1−xy)) holds for xy < 1 with π-corrections otherwise; NEB-style example: tan⁻¹(1/2) + tan⁻¹(1/3) = tan⁻¹(1) = **π/4**. Verified PYQs: **sin⁻¹(−1/2) = −π/6** (NEB 2024) and **cos⁻¹(√3/2) + sin⁻¹(1/2) = π/3** (NEB 2023) — both are branch-discipline questions at heart. Use sin⁻¹x + cos⁻¹x = π/2; tan⁻¹x + cot⁻¹x = π/2; sec⁻¹x + cosec⁻¹x = π/2. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Inverse circular functions\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 19,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/trigonometry/01-inverse-circular-functions.json"
+    ]
+  },
+  "emptySlots": []
+}

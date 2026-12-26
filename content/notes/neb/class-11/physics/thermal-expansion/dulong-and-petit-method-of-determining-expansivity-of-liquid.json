@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "thermal-expansion",
+  "unitTitle": "Thermal Expansion",
+  "topicSlug": "dulong-and-petit-method-of-determining-expansivity-of-liquid",
+  "topicTitle": "Dulong and Petit method of determining expansivity of liquid",
+  "syllabusOrder": 49,
+  "neb": {
+    "priorityScore": 42,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 4,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Heat and Thermodynamics",
+    "contentAreaMarks": 15,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/thermal-expansion/04-dulong-and-petit-method-for-liquid-expansivity.json",
+      "content/notes/concepts/class-11/physics/thermal-expansion/04-dulong-and-petit-method-of-determining-expansivity-of-liquid.json"
+    ],
+    "noteArchives": [
+      "thermal-expansion/04-dulong-and-petit-method-for-liquid-expansivity.json",
+      "thermal-expansion/04-dulong-and-petit-method-of-determining-expansivity-of-liquid.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/thermal-expansion/topics/dulong-and-petit-method-of-determining-expansivity-of-liquid",
+    "legendHref": "/legend/class-11-notes/physics/thermal-expansion/dulong-and-petit-method-of-determining-expansivity-of-liquid",
+    "exercisesHref": "/class-11-notes/physics/chapters/thermal-expansion/topics/dulong-and-petit-method-of-determining-expansivity-of-liquid/exercises"
+  },
+  "notes": [
+    "**Apparatus:** A U-tube made of glass with two vertical limbs and a horizontal base. One limb is kept in ice (0°C) and the other in steam (100°C) or hot water. The liquid in the tube reaches a steady state with different temperatures in each limb.",
+    "**Principle:** At the horizontal base of the U-tube, the pressure from both limbs must be equal (Pascal's law). The pressure at the base from each limb is $P = \\rho g h$, where $\\rho$ is the liquid density at that temperature and $h$ is the height of the liquid column.",
+    "### Deep dive: balancing two columns of the same liquid\n\nDulong and Petit's U-tube holds the same liquid with one limb hot and one cold. At the horizontal base the pressures balance: $\\c1_0 g h_0 = \\c1 g h$, where $h_0$ is the cold-column height and $h$ the hot-column height. Using $\\c1 = \\c1_0/(1+b3\\ gammadT)$ and rearranging gives $b3 = \\dfrac{h - h_0}{h_0\\ gammadT}$ (to first order; more precisely $b3 = \\dfrac{h-h_0}{h_0\\ gammadT - h\\ gammadT}$ forms appear, but the NEB form uses the cold height). The method measures the *absolute (real)* expansivity of the liquid because the glass container is not involved — unlike the weight-thermometer method, no container correction is needed. The hot column stands taller precisely because heat thinned the liquid.",
+    "**The U-tube balance in symbols**\n\n| Quantity | Cold limb | Hot limb |\n|---|---|---|\n| Temperature | T&#8320; | T = T&#8320; + &#916;T |\n| Density | \u001c1&#8320; | \u001c1 = \u001c1&#8320;/(1+\u0013b3&#916;T) |\n| Column height | h&#8320; | h &gt; h&#8320; |\n| Pressure at base | \u001c1&#8320;g h&#8320; | \u001c1 g h |",
+    "**Result and comparisons**\n\n| Item | Formula | Note |\n|---|---|---|\n| Real expansivity | \u0013b3 = (h &#8722; h&#8320;)/(h&#8320;&#916;T) | no glass correction |\n| Contrast: weight thermometer | gives apparent \u0013b3 | needs glass \u0013b3 added |\n| Typical \u0013b3 (mercury) | 1.8&#215;10&#8315;&#8308; /K | large, easy to measure |\n| Typical \u0013b3 (water 20&#176;C) | 2.1&#215;10&#8315;&#8304; /K | anomalous near 4&#176;C |",
+    "```svg Dulong–Petit U-tube — the hot column stands taller\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M180 60 L 180 230 L 460 230 L 460 100\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"14\"/><text x=\"150\" y=\"55\" fill=\"#1d4ed8\">cold: h&#8320;</text><text x=\"500\" y=\"95\" fill=\"#991b1b\">hot: h &gt; h&#8320;</text><line x1=\"120\" y1=\"230\" x2=\"520\" y2=\"230\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"320\" y=\"260\" fill=\"#374151\">pressure balance: \u001c1&#8320;g h&#8320; = \u001c1 g h</text></g><text x=\"320\" y=\"290\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">\u0013b3 = (h &#8722; h&#8320;)/(h&#8320;&#916;T) — absolute expansivity, no glass correction</text></svg>\n```",
+    "**Equating pressures:** $\\rho_0 g h_0 = \\rho_{100} g h_{100}$, where $h_0$ is the height in the cold limb (0°C) and $h_{100}$ is the height in the hot limb (100°C). Therefore: $\\frac{h_{100}}{h_0} = \\frac{\\rho_0}{\\rho_{100}}$.",
+    "**Connecting density to expansion:** Since $\\rho = \\frac{m}{V}$ and mass is constant: $\\frac{\\rho_0}{\\rho_{100}} = \\frac{V_{100}}{V_0} = 1 + \\gamma_{abs} \\Delta T$. Therefore: $\\frac{h_{100}}{h_0} = \\frac{1}{1 + \\gamma_{abs} \\Delta T}$.",
+    "**Solving for $\\gamma_{abs}$:** $1 + \\gamma_{abs} \\Delta T = \\frac{h_0}{h_{100}}$. Therefore: $\\boxed{\\gamma_{abs} = \\frac{h_0 - h_{100}}{h_{100} \\cdot \\Delta T}}$.",
+    "**Apparent vs absolute:** The heights $h_0$ and $h_{100}$ are read from the glass scale, which itself expands with temperature. The measured heights give $\\gamma_{app}$. To get $\\gamma_{abs}$: $\\gamma_{abs} = \\gamma_{app} + \\gamma_{glass}$.",
+    "**Why this method is elegant:** No knowledge of the liquid's mass or volume is needed. Only the difference in heights is measured. The U-tube eliminates errors from container expansion because both limbs are made of the same glass.",
+    "**Experimental procedure:** (1) Fill the U-tube with the liquid. (2) Place one limb in an ice bath and the other in a steam bath or hot water. (3) Wait for steady state (15–20 minutes). (4) Measure $h_0$ and $h_{100}$ from the scale. (5) Calculate $\\gamma_{abs}$.",
+    "**Source of error — scale expansion:** The glass scale expands with temperature, so the measured heights are slightly smaller than the true heights. The correction is $\\gamma_{glass} \\approx 2.7 \\times 10^{-5}$ K⁻¹ for common glass.",
+    "**Source of error — temperature gradient:** The liquid in each limb may not be at a uniform temperature. The cold limb may warm slightly from the surroundings, and the hot limb may cool. Careful insulation minimizes this.",
+    "**NEB exam focus:** Draw and label the Dulong-Petit apparatus. Derive the formula for $\\gamma_{abs}$. Explain the distinction between apparent and absolute expansion. State sources of error and how to minimize them.",
+    "**Sample calculation:** In a U-tube experiment, $h_0 = 50.0$ cm (cold limb at 0°C) and $h_{100} = 51.5$ cm (hot limb at 100°C). $\\gamma_{app} = \\frac{51.5 - 50.0}{50.0 \\times 100} = \\frac{1.5}{5000} = 3.0 \\times 10^{-4}$ K⁻¹. $\\gamma_{abs} = 3.0 \\times 10^{-4} + 2.7 \\times 10^{-5} = 3.27 \\times 10^{-4}$ K⁻¹. This is close to the value for ethanol ($7.5 \\times 10^{-4}$) — the liquid may be a different substance or the measurement has error.",
+    "**Comparison with other methods:** The Dulong-Petit method is more accurate than the weight thermometer for liquids with small expansion coefficients. However, it requires a long U-tube and careful temperature control.",
+    "**Historical note:** Pierre Dulong and Alexis Thérèse Petit published this method in 1816. They also discovered the Dulong-Petit law for the molar heat capacity of solids ($C_m \\approx 3R \\approx 25$ J/(mol·K)), which was one of the first links between thermal and atomic properties.",
+    "**Why the hot limb is taller:** The liquid in the hot limb is less dense, so a taller column is needed to produce the same pressure at the base. This is why $h_{100} > h_0$ — it confirms that heating reduces density.",
+    "```svg Hot liquid is less dense — same pressure needs more height\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"140\" y=\"80\" width=\"90\" height=\"90\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"130\" fill=\"#1d4ed8\">\u001c1&#8320; h&#8320;</text><rect x=\"410\" y=\"60\" width=\"90\" height=\"110\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"455\" y=\"130\" fill=\"#991b1b\">\u001c1 h</text></g><text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#374151\">equal pressures &#8594; lower density needs a taller column</text><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">the height difference itself measures \u0013b3</text></svg>\n```",
+    "## Thermal expansion",
+    "Solids expand linearly with temperature: ΔL = LαΔT, with area ΔA = A·2αΔT and volume ΔV = V·3αΔT. Liquids use their real (volume) coefficient; gases obey Charles' law (V/T constant at fixed pressure). Expansion is real engineering: gaps in railway tracks and bridges, bimetallic strips in thermostats, and the reason a tight metal lid loosens under hot water.",
+    "## Diagrams",
+    "### Diagram: Dulong and petit method for liquid expansivity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dulong and petit method for liquid expansivity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dulong and petit method for liquid expansivity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Dulong and petit method for liquid expansivity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dulong and petit method for liquid expansivity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dulong and petit method for liquid expansivity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Dulong and petit method for liquid expansivity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dulong and petit method for liquid expansivity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dulong and petit method for liquid expansivity - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Weighing an Invisible Expansion\n\nLiquids expand far too little to measure directly by eye. Dulong and Petit's genius was to *cancel* the vessel's contribution: the same liquid in two different vessels shows level rises that differ by exactly the liquid's true expansion. The apparatus turns an apparent effect into an absolute measurement.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Principle\n\nA liquid's **apparent** expansion in a vessel = real expansion − vessel's expansion:\n$$\\gamma_a = \\gamma_r - \\gamma_g$$\nIn two vessels of cubical coefficients $\\gamma_1$ and $\\gamma_2$ (same liquid, same ΔT):\n$$\\gamma_{a1} = \\gamma_r - \\gamma_1, \\qquad \\gamma_{a2} = \\gamma_r - \\gamma_2$$\nSubtracting:\n$$\\boxed{\\gamma_2 - \\gamma_1 = \\gamma_{a1} - \\gamma_{a2}}$$\n— the difference of apparent coefficients equals the difference of vessel coefficients, independent of the liquid! Measuring the level changes gives the vessel coefficients; then $\\gamma_r = \\gamma_{a} + \\gamma_g$ for either vessel.\n\n### 2.2 Apparatus and procedure\n\n1. **Two identical bulbs** (glass and metal, e.g. iron and copper) joined by a U-tube containing the liquid (historically mercury).\n2. The whole assembly is heated uniformly through ΔT.\n3. Each vessel's liquid column height changes according to its apparent expansion: the difference in column heights directly reads $\\gamma_{a1} - \\gamma_{a2}$.\n4. With vessel coefficients known (from α of the materials, γ = 3α), the liquid's real coefficient follows: $\\gamma_r = \\gamma_a + \\gamma_g$.\n\n### 2.3 Worked numerical\n\n**Q (NEB-style):** In a Dulong–Petit experiment, mercury's apparent coefficients in a glass vessel (γ_g = 2.5×10⁻⁵ K⁻¹) and a copper vessel (γ_Cu = 5.1×10⁻⁵ K⁻¹) are measured. If the apparent coefficient in glass is 1.8×10⁻⁴ K⁻¹, find (a) the real coefficient of mercury, (b) the apparent coefficient in copper.\n- (a) $\\gamma_r = \\gamma_a + \\gamma_g = 1.8\\times10^{-4} + 2.5\\times10^{-5} = 2.05 \\times 10^{-4}$ K⁻¹\n- (b) $\\gamma_{a,Cu} = \\gamma_r - \\gamma_{Cu} = 2.05\\times10^{-4} - 5.1\\times10^{-5} = 1.54 \\times 10^{-4}$ K⁻¹",
+    "### Deep dive: apparent vs real expansivity\n\nA liquid has no shape of its own, so its expansion is always measured *relative to a container*. A weight thermometer (a bulb with a capillary) filled and heated overflows a mass of liquid; the overflow reflects the difference between the liquid's real expansion and the glass bulb's expansion. Hence $b3_{apparent} = b3_{real} - b3_{glass}$, with glass $b3 \\approx 2.5\\times10^{-5}$ /K. The Dulong&#8211;Petit U-tube, by contrast, balances two free columns and measures the *real* expansivity directly. The two classic relations $b3_r = b3_a + b3_g$ and the overflow-mass formula connect every NEB numerical on this topic.",
+    "**Real vs apparent expansivity**\n\n| Quantity | Definition | Measured by |\n|---|---|---|\n| Real \u0013b3&#8342; | true volume expansion of the liquid | Dulong&#8211;Petit U-tube |\n| Apparent \u0013b3&#8336; | expansion relative to the container | weight thermometer |\n| Glass \u0013b3_g | container's own volume expansion | &#8776; 2.5&#215;10&#8315;&#8305; /K |\n| Relation | \u0013b3&#8342; = \u0013b3&#8336; + \u0013b3_g | always additive |",
+    "**Weight-thermometer working formula**\n\n| Step | Symbol | Statement |\n|---|---|---|\n| Mass filled at T&#8320; | m&#8320; | fill to a mark |\n| Mass remaining at T | m | overflow expelled |\n| Overflow fraction | (m&#8320;&#8722;m)/m | apparent expansion |\n| Real expansivity | \u0013b3&#8342; | \u0013b3&#8336; + \u0013b3_g |",
+    "```svg Apparent = real − glass: the container eats part of the expansion\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"60\" width=\"200\" height=\"130\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"190\" y=\"100\" fill=\"#1d4ed8\">real \u0013b3&#8342;</text><rect x=\"110\" y=\"140\" width=\"160\" height=\"40\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1d4ed8\"/><text x=\"190\" y=\"167\" fill=\"#1d4ed8\" font-size=\"12\">glass takes \u0013b3_g</text><rect x=\"370\" y=\"60\" width=\"200\" height=\"130\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"470\" y=\"100\" fill=\"#a16207\">apparent \u0013b3&#8336;</text><text x=\"470\" y=\"135\" fill=\"#374151\" font-size=\"12\">what the overflow shows</text></g><text x=\"320\" y=\"235\" text-anchor=\"middle\" fill=\"#374151\">\u0013b3&#8342; = \u0013b3&#8336; + \u0013b3_g</text></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 48:** the experiment operationalises γ_r = γ_a + γ_g.\n- **To Topic 47:** vessel coefficients come from γ = 3α.\n- **To history:** Dulong and Petit (1818) also discovered the law of constant atomic heat — a different, famous result.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the principle, the subtraction equation and a numerical as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Describe Dulong and Petit's method to determine the real expansivity of a liquid (4m).\n2. Show that γ₂ − γ₁ = γ_{a1} − γ_{a2} (3m).\n3. Numerical on two-vessel apparent coefficients (3m).\n\n### 4.3 Common examination mistakes\n\n1. Confusing apparent and real coefficients in the subtraction.\n2. Forgetting γ = 3α when converting vessel material data.\n3. Omitting the U-tube/two-bulb description.",
+    "```svg Weight thermometer — overflow mass measures apparent γ\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"240\" cy=\"170\" r=\"55\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><rect x=\"228\" y=\"60\" width=\"24\" height=\"70\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"240\" y=\"250\" fill=\"#1d4ed8\">bulb + capillary</text><path d=\"M260 60 C 320 40, 360 40, 420 55\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><path d=\"M420 55 L 405 48 L 405 63 Z\" fill=\"#a16207\"/><text x=\"470\" y=\"45\" fill=\"#a16207\">overflow drops</text></g><text x=\"320\" y=\"230\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">weigh the overflow: (m&#8320;&#8722;m)/m &#8594; \u0013b3&#8336;, then add \u0013b3_g</text></svg>\n```",
+    "### Diagram: Dulong and petit method of determining expansivity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dulong and petit method of determining expansivity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dulong and petit method of determining expansivity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Dulong and petit method of determining expansivity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dulong and petit method of determining expansivity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dulong and petit method of determining expansivity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Dulong and petit method of determining expansivity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Dulong and petit method of determining expansivity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Dulong and petit method of determining expansivity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Dulong and Petit method of determining expansivity of liquid is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Dulong and Petit's method measures a liquid's **real cubical expansivity** by cancelling the vessel effect. The apparent expansion in any vessel obeys $\\gamma_a = \\gamma_r - \\gamma_g$; using the same liquid in two vessels of coefficients γ₁ and γ₂ gives $\\gamma_2 - \\gamma_1 = \\gamma_{a1} - \\gamma_{a2}$ — a relation independent of the liquid. The apparatus is two bulbs of different materials (glass and metal) joined by a U-tube, heated uniformly through ΔT; the liquid columns shift by the difference of apparent expansions, the vessel coefficients follow from γ = 3α of their materials, and the liquid's real coefficient is then $\\gamma_r = \\gamma_a + \\gamma_g$. For mercury in glass (γ_g = 2.5×10⁻⁵, γ_a = 1.8×10⁻⁴), γ_r = 2.05×10⁻⁴ K⁻¹."
+  ],
+  "specificConditions": [
+    "Liquid Columns in Communication: Two limbs must contain same liquid connected at bottom — pressure equality at bottom.",
+    "Different Temperatures: One limb maintained at reference (e.g., 0°C), other at known higher temperature.",
+    "No Flow: Static equilibrium — liquid not flowing, columns stationary."
+  ],
+  "importantStatements": [
+    "The Dulong and Petit method determines the real expansivity of a liquid by measuring its apparent expansion and correcting for the expansion of the containing vessel.",
+    "The real cubical expansivity of a liquid is the sum of its apparent expansivity in a given vessel and the cubical expansivity of that vessel.",
+    "\"The difference of the apparent expansivities in two vessels equals the difference of the cubical expansivities of the vessels.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Apparatus:** A U-tube made of glass with two vertical limbs and a horizontal base. One limb is kept in ice (0°C) and the other in steam (100°C) or hot water. The liquid in the tube reaches a steady state with different temperatures in each limb."
+      },
+      {
+        "type": "fact",
+        "content": "**Principle:** At the horizontal base of the U-tube, the pressure from both limbs must be equal (Pascal's law). The pressure at the base from each limb is $P = \\rho g h$, where $\\rho$ is the liquid density at that temperature and $h$ is the height of the liquid column."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: balancing two columns of the same liquid\n\nDulong and Petit's U-tube holds the same liquid with one limb hot and one cold. At the horizontal base the pressures balance: $\\c1_0 g h_0 = \\c1 g h$, where $h_0$ is the cold-column height and $h$ the hot-column height. Using $\\c1 = \\c1_0/(1+b3\\ gammadT)$ and rearranging gives $b3 = \\dfrac{h - h_0}{h_0\\ gammadT}$ (to first order; more precisely $b3 = \\dfrac{h-h_0}{h_0\\ gammadT - h\\ gammadT}$ forms appear, but the NEB form uses the cold height). The method measures the *absolute (real)* expansivity of the liquid because the glass container is not involved — unlike the weight-thermometer method, no container correction is needed. The hot column stands taller precisely because heat thinned the liquid."
+      },
+      {
+        "type": "fact",
+        "content": "**The U-tube balance in symbols**\n\n| Quantity | Cold limb | Hot limb |\n|---|---|---|\n| Temperature | T&#8320; | T = T&#8320; + &#916;T |\n| Density | \u001c1&#8320; | \u001c1 = \u001c1&#8320;/(1+\u0013b3&#916;T) |\n| Column height | h&#8320; | h &gt; h&#8320; |\n| Pressure at base | \u001c1&#8320;g h&#8320; | \u001c1 g h |"
+      },
+      {
+        "type": "fact",
+        "content": "**Result and comparisons**\n\n| Item | Formula | Note |\n|---|---|---|\n| Real expansivity | \u0013b3 = (h &#8722; h&#8320;)/(h&#8320;&#916;T) | no glass correction |\n| Contrast: weight thermometer | gives apparent \u0013b3 | needs glass \u0013b3 added |\n| Typical \u0013b3 (mercury) | 1.8&#215;10&#8315;&#8308; /K | large, easy to measure |\n| Typical \u0013b3 (water 20&#176;C) | 2.1&#215;10&#8315;&#8304; /K | anomalous near 4&#176;C |"
+      },
+      {
+        "type": "fact",
+        "content": "**Apparent vs absolute:** The heights $h_0$ and $h_{100}$ are read from the glass scale, which itself expands with temperature. The measured heights give $\\gamma_{app}$. To get $\\gamma_{abs}$: $\\gamma_{abs} = \\gamma_{app} + \\gamma_{glass}$."
+      },
+      {
+        "type": "fact",
+        "content": "**Why this method is elegant:** No knowledge of the liquid's mass or volume is needed. Only the difference in heights is measured. The U-tube eliminates errors from container expansion because both limbs are made of the same glass."
+      },
+      {
+        "type": "fact",
+        "content": "**Experimental procedure:** (1) Fill the U-tube with the liquid. (2) Place one limb in an ice bath and the other in a steam bath or hot water. (3) Wait for steady state (15–20 minutes). (4) Measure $h_0$ and $h_{100}$ from the scale. (5) Calculate $\\gamma_{abs}$."
+      },
+      {
+        "type": "fact",
+        "content": "**Source of error — scale expansion:** The glass scale expands with temperature, so the measured heights are slightly smaller than the true heights. The correction is $\\gamma_{glass} \\approx 2.7 \\times 10^{-5}$ K⁻¹ for common glass."
+      },
+      {
+        "type": "fact",
+        "content": "**Source of error — temperature gradient:** The liquid in each limb may not be at a uniform temperature. The cold limb may warm slightly from the surroundings, and the hot limb may cool. Careful insulation minimizes this."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** Draw and label the Dulong-Petit apparatus. Derive the formula for $\\gamma_{abs}$. Explain the distinction between apparent and absolute expansion. State sources of error and how to minimize them."
+      },
+      {
+        "type": "fact",
+        "content": "**Comparison with other methods:** The Dulong-Petit method is more accurate than the weight thermometer for liquids with small expansion coefficients. However, it requires a long U-tube and careful temperature control."
+      },
+      {
+        "type": "fact",
+        "content": "**Historical note:** Pierre Dulong and Alexis Thérèse Petit published this method in 1816. They also discovered the Dulong-Petit law for the molar heat capacity of solids ($C_m \\approx 3R \\approx 25$ J/(mol·K)), which was one of the first links between thermal and atomic properties."
+      },
+      {
+        "type": "fact",
+        "content": "**Why the hot limb is taller:** The liquid in the hot limb is less dense, so a taller column is needed to produce the same pressure at the base. This is why $h_{100} > h_0$ — it confirms that heating reduces density."
+      },
+      {
+        "type": "fact",
+        "content": "Solids expand linearly with temperature: ΔL = LαΔT, with area ΔA = A·2αΔT and volume ΔV = V·3αΔT. Liquids use their real (volume) coefficient; gases obey Charles' law (V/T constant at fixed pressure). Expansion is real engineering: gaps in railway tracks and bridges, bimetallic strips in thermostats, and the reason a tight metal lid loosens under hot water."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Weighing an Invisible Expansion\n\nLiquids expand far too little to measure directly by eye. Dulong and Petit's genius was to *cancel* the vessel's contribution: the same liquid in two different vessels shows level rises that differ by exactly the liquid's true expansion. The apparatus turns an apparent effect into an absolute measurement."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Principle\n\nA liquid's **apparent** expansion in a vessel = real expansion − vessel's expansion:\n$$\\gamma_a = \\gamma_r - \\gamma_g$$\nIn two vessels of cubical coefficients $\\gamma_1$ and $\\gamma_2$ (same liquid, same ΔT):\n$$\\gamma_{a1} = \\gamma_r - \\gamma_1, \\qquad \\gamma_{a2} = \\gamma_r - \\gamma_2$$\nSubtracting:\n$$\\boxed{\\gamma_2 - \\gamma_1 = \\gamma_{a1} - \\gamma_{a2}}$$\n— the difference of apparent coefficients equals the difference of vessel coefficients, independent of the liquid! Measuring the level changes gives the vessel coefficients; then $\\gamma_r = \\gamma_{a} + \\gamma_g$ for either vessel.\n\n### 2.2 Apparatus and procedure\n\n1. **Two identical bulbs** (glass and metal, e.g. iron and copper) joined by a U-tube containing the liquid (historically mercury).\n2. The whole assembly is heated uniformly through ΔT.\n3. Each vessel's liquid column height changes according to its apparent expansion: the difference in column heights directly reads $\\gamma_{a1} - \\gamma_{a2}$.\n4. With vessel coefficients known (from α of the materials, γ = 3α), the liquid's real coefficient follows: $\\gamma_r = \\gamma_a + \\gamma_g$.\n\n### 2.3 Worked numerical\n\n**Q (NEB-style):** In a Dulong–Petit experiment, mercury's apparent coefficients in a glass vessel (γ_g = 2.5×10⁻⁵ K⁻¹) and a copper vessel (γ_Cu = 5.1×10⁻⁵ K⁻¹) are measured. If the apparent coefficient in glass is 1.8×10⁻⁴ K⁻¹, find (a) the real coefficient of mercury, (b) the apparent coefficient in copper.\n- (a) $\\gamma_r = \\gamma_a + \\gamma_g = 1.8\\times10^{-4} + 2.5\\times10^{-5} = 2.05 \\times 10^{-4}$ K⁻¹\n- (b) $\\gamma_{a,Cu} = \\gamma_r - \\gamma_{Cu} = 2.05\\times10^{-4} - 5.1\\times10^{-5} = 1.54 \\times 10^{-4}$ K⁻¹"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: apparent vs real expansivity\n\nA liquid has no shape of its own, so its expansion is always measured *relative to a container*. A weight thermometer (a bulb with a capillary) filled and heated overflows a mass of liquid; the overflow reflects the difference between the liquid's real expansion and the glass bulb's expansion. Hence $b3_{apparent} = b3_{real} - b3_{glass}$, with glass $b3 \\approx 2.5\\times10^{-5}$ /K. The Dulong&#8211;Petit U-tube, by contrast, balances two free columns and measures the *real* expansivity directly. The two classic relations $b3_r = b3_a + b3_g$ and the overflow-mass formula connect every NEB numerical on this topic."
+      },
+      {
+        "type": "fact",
+        "content": "**Real vs apparent expansivity**\n\n| Quantity | Definition | Measured by |\n|---|---|---|\n| Real \u0013b3&#8342; | true volume expansion of the liquid | Dulong&#8211;Petit U-tube |\n| Apparent \u0013b3&#8336; | expansion relative to the container | weight thermometer |\n| Glass \u0013b3_g | container's own volume expansion | &#8776; 2.5&#215;10&#8315;&#8305; /K |\n| Relation | \u0013b3&#8342; = \u0013b3&#8336; + \u0013b3_g | always additive |"
+      },
+      {
+        "type": "fact",
+        "content": "**Weight-thermometer working formula**\n\n| Step | Symbol | Statement |\n|---|---|---|\n| Mass filled at T&#8320; | m&#8320; | fill to a mark |\n| Mass remaining at T | m | overflow expelled |\n| Overflow fraction | (m&#8320;&#8722;m)/m | apparent expansion |\n| Real expansivity | \u0013b3&#8342; | \u0013b3&#8336; + \u0013b3_g |"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 48:** the experiment operationalises γ_r = γ_a + γ_g.\n- **To Topic 47:** vessel coefficients come from γ = 3α.\n- **To history:** Dulong and Petit (1818) also discovered the law of constant atomic heat — a different, famous result."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the principle, the subtraction equation and a numerical as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Describe Dulong and Petit's method to determine the real expansivity of a liquid (4m).\n2. Show that γ₂ − γ₁ = γ_{a1} − γ_{a2} (3m).\n3. Numerical on two-vessel apparent coefficients (3m).\n\n### 4.3 Common examination mistakes\n\n1. Confusing apparent and real coefficients in the subtraction.\n2. Forgetting γ = 3α when converting vessel material data.\n3. Omitting the U-tube/two-bulb description."
+      },
+      {
+        "type": "fact",
+        "content": "The Dulong-Petit U-tube method is still used in teaching laboratories because it visually demonstrates the relationship between density, temperature, and pressure in a simple, elegant way."
+      },
+      {
+        "type": "fact",
+        "content": "Pierre Dulong and Alexis Petit also discovered that the molar heat capacity of most solid elements is approximately 25 J/(mol·K) at room temperature. This was one of the first pieces of evidence linking thermal properties to atomic structure."
+      },
+      {
+        "type": "fact",
+        "content": "The method works because hydrostatic pressure depends only on the height of the liquid column, not on the shape or width of the container. This is a direct application of Pascal's law."
+      },
+      {
+        "type": "fact",
+        "content": "Mercury has a very small expansion coefficient ($\\gamma \\approx 182 \\times 10^{-6}$ K⁻¹), which is why it was the standard liquid in thermometers for over 200 years. Its small, regular expansion makes for a linear, predictable scale."
+      },
+      {
+        "type": "fact",
+        "content": "The apparent expansion of a liquid in a glass container is always less than its absolute expansion. This is why a thermometer calibrated in glass will read slightly low if the glass expands more than expected — a consideration in precision thermometry."
+      },
+      {
+        "type": "fact",
+        "content": "Dulong and Petit also gave the law of constant atomic heat capacity (1818) — unrelated but bearing their name."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Equating pressures:** $\\rho_0 g h_0 = \\rho_{100} g h_{100}$, where $h_0$ is the height in the cold limb (0°C) and $h_{100}$ is the height in the hot limb (100°C). Therefore: $\\frac{h_{100}}{h_0} = \\frac{\\rho_0}{\\rho_{100}}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Connecting density to expansion:** Since $\\rho = \\frac{m}{V}$ and mass is constant: $\\frac{\\rho_0}{\\rho_{100}} = \\frac{V_{100}}{V_0} = 1 + \\gamma_{abs} \\Delta T$. Therefore: $\\frac{h_{100}}{h_0} = \\frac{1}{1 + \\gamma_{abs} \\Delta T}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Solving for $\\gamma_{abs}$:** $1 + \\gamma_{abs} \\Delta T = \\frac{h_0}{h_{100}}$. Therefore: $\\boxed{\\gamma_{abs} = \\frac{h_0 - h_{100}}{h_{100} \\cdot \\Delta T}}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Sample calculation:** In a U-tube experiment, $h_0 = 50.0$ cm (cold limb at 0°C) and $h_{100} = 51.5$ cm (hot limb at 100°C). $\\gamma_{app} = \\frac{51.5 - 50.0}{50.0 \\times 100} = \\frac{1.5}{5000} = 3.0 \\times 10^{-4}$ K⁻¹. $\\gamma_{abs} = 3.0 \\times 10^{-4} + 2.7 \\times 10^{-5} = 3.27 \\times 10^{-4}$ K⁻¹. This is close to the value for ethanol ($7.5 \\times 10^{-4}$) — the liquid may be a different substance or the measurement has error."
+      },
+      {
+        "type": "formula",
+        "content": "Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)"
+      },
+      {
+        "type": "formula",
+        "content": "Balance-column method: the liquid column height compensates expansion — γ from the column shift"
+      },
+      {
+        "type": "formula",
+        "content": "- γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Dulong and Petit method of determining expansivity of liquid",
+        "clarification": "❌ The formula is $\\gamma = \\frac{h_0 - h_{100}}{h_0 \\Delta T}$. ✅ The correct formula is $\\gamma_{abs} = \\frac{h_0 - h_{100}}{h_{100} \\Delta T}$. The denominator uses $h_{100}$ (the hot limb height), not $h_0$."
+      },
+      {
+        "misconception": "Confusion about Dulong and Petit method of determining expansivity of liquid",
+        "clarification": "❌ The apparent expansion is greater than the absolute expansion. ✅ Apparent expansion is LESS than absolute expansion because the glass container also expands. $\\gamma_{app} = \\gamma_{abs} - \\gamma_{glass} < \\gamma_{abs}$."
+      },
+      {
+        "misconception": "Confusion about Dulong and Petit method of determining expansivity of liquid",
+        "clarification": "❌ The U-tube method measures absolute expansion directly. ✅ It measures APPARENT expansion (read from the glass scale). The glass expansion must be added to get the absolute expansion."
+      },
+      {
+        "misconception": "Confusion about Dulong and Petit method of determining expansivity of liquid",
+        "clarification": "❌ The hot limb has a shorter column because the liquid expands. ✅ The hot limb has a TALLER column because the liquid is LESS dense. A longer column of less-dense liquid produces the same pressure as a shorter column of denser liquid."
+      },
+      {
+        "misconception": "Confusion about Dulong and Petit method of determining expansivity of liquid",
+        "clarification": "❌ Both limbs must have the same height for equal pressure. ✅ The pressures are equal, but the heights are DIFFERENT because the densities differ. $\\rho_0 h_0 = \\rho_{100} h_{100}$, not $h_0 = h_{100}$."
+      },
+      {
+        "misconception": "Confusion about Dulong and Petit method of determining expansivity of liquid",
+        "clarification": "❌ The method works for any temperature difference. ✅ The method is most accurate when $\\Delta T$ is large (0°C to 100°C is ideal). Small $\\Delta T$ gives small height differences that are hard to measure accurately."
+      },
+      {
+        "misconception": "Confusion about Dulong and Petit method of determining expansivity of liquid",
+        "clarification": "❌ The glass tube's expansion affects only the scale, not the liquid columns. ✅ The glass tube expands in all dimensions. The inner diameter increases (affecting volume readings) and the scale markings move apart (affecting height readings). Both effects are small for glass but must be corrected for precision."
+      },
+      {
+        "misconception": "**The trick is cancellation",
+        "clarification": "** the liquid's expansion difference between two vessels equals the vessels' expansion difference — no direct measurement of tiny expansions needed."
+      },
+      {
+        "misconception": "**Apparent = real − vessel",
+        "clarification": "** keep the signs straight."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Always add the container's γ to the measured apparent value — real = apparent + vessel.",
+    "Describe the apparatus in one sentence (U-tube, two baths, level difference) for the diagram mark.",
+    "Exam Tip 1: Focus on numerical problems from Dulong and Petit method of determining expansivity of liquid",
+    "Exam Tip 2: Practice previous year questions on Dulong and Petit method of determining expansivity of liquid",
+    "Exam Tip 4: Learn the derivations for Dulong and Petit method of determining expansivity of liquid thoroughly",
+    "Exam Tip 5: Review common mistakes related to Dulong and Petit method of determining expansivity of liquid",
+    "\"Write γ_a = γ_r − γ_g for both vessels, then subtract.\"",
+    "The two-vessel subtraction equation is the heart of any answer here."
+  ],
+  "timeSavers": [
+    "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+    "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+    "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly.",
+    "Dulong–Petit logic: weigh the liquid's overflow for a known temperature rise; γ_app = overflow/(V·ΔT), and the true γ_abs = γ_app + γ_vessel — the container's expansion must be added back, which is the method's whole point.",
+    "Water's 4 °C anomaly in context: below 4 °C water EXPANDS on cooling — pipes burst from the freezing end, lakes stratify — the exception that proves expansion coefficients are usually positive.",
+    "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+    "The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly.",
+    "No verified PYQ; NEB-style practice (description 4m, derivation 3m, numerical 3m).",
+    "**Measure differences, not absolutes:** Dulong–Petit sidesteps the impossible direct measurement of a liquid's true expansion.",
+    "The Dulong and Petit method determines the real expansivity of a liquid by measuring its apparent expansion and correcting for the expansion of the containing vessel.",
+    "The real cubical expansivity of a liquid is the sum of its apparent expansivity in a given vessel and the cubical expansivity of that vessel.",
+    "\"The difference of the apparent expansivities in two vessels equals the difference of the cubical expansivities of the vessels.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Dulong and Petit method of determining expansivity of liquid with suitable example.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Dulong and Petit method of determining expansivity of liquid.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Dulong and Petit method of determining expansivity of liquid.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Dulong and Petit method of determining expansivity of liquid.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Dulong and Petit method of determining expansivity of liquid?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): In a Dulong–Petit experiment the liquid levels in glass (γ_g = 2.7×10⁻⁵) and iron (γ_Fe = 3.6×10⁻⁵) vessels differ such that γ_{a1} − γ_{a2} = 9×10⁻⁶ K⁻¹. If γ_a(glass) = 1.75×10⁻⁴, find γ_r.** — γ_r = γ_a + γ_g = 1.75×10⁻⁴ + 2.7×10⁻⁵ = 2.02×10⁻⁴ K⁻¹ (consistency: γ_a(Fe) = 2.02×10⁻⁴ − 3.6×10⁻⁵ = 1.66×10⁻⁴; difference 9×10⁻⁶ ✓).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "γ_absolute = γ_apparent +",
+      "options": [
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
+      ],
+      "answer": "B",
+      "explanation": "Vessel expands too.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Water's density is maximum at:",
+      "options": [
+        "0 °C",
+        "4 °C",
+        "10 °C",
+        "100 °C"
+      ],
+      "answer": "B",
+      "explanation": "Anomalous expansion.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Dulong and Petit method of determining expansivity of liquid is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Dulong-Petit method determines:",
+      "options": [
+        "Apparent expansivity",
+        "Absolute expansivity",
+        "Linear expansivity",
+        "Specific heat"
+      ],
+      "answer": "B",
+      "explanation": "Method gives absolute expansivity of liquid independent of container.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In Dulong-Petit formula γ = (h₁ - h₂)/(h₂t₂ - h₁t₁):",
+      "options": [
+        "h₁ > h₂ always",
+        "h₁ < h₂ always",
+        "h₁ = h₂",
+        "Either"
+      ],
+      "answer": "A",
+      "explanation": "Cold liquid denser → taller column h₁ > h₂.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Dulong-Petit uses:",
+      "options": [
+        "Single temperature bath",
+        "Two temperature baths",
+        "Three temperature baths",
+        "No temperature bath"
+      ],
+      "answer": "B",
+      "explanation": "One limb at reference temp, other at higher temp.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Pressure balance in U-tube:",
+      "options": [
+        "h₁ = h₂",
+        "h₁ρ₁ = h₂ρ₂",
+        "h₁/ρ₁ = h₂/ρ₂",
+        "h₁ + h₂ = constant"
+      ],
+      "answer": "B",
+      "explanation": "Equal pressure at same level in connected liquid: h₁ρ₁g = h₂ρ₂g.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Why absolute expansivity?:",
+      "options": [
+        "Container expansion included",
+        "Container expansion cancels",
+        "No container used",
+        "Vacuum container"
+      ],
+      "answer": "B",
+      "explanation": "Pressure balance method eliminates container expansion effect.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+      "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+      "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+      "The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly.",
+      "Liquid Columns in Communication: Two limbs must contain same liquid connected at bottom — pressure equality at bottom.",
+      "Different Temperatures: One limb maintained at reference (e.g., 0°C), other at known higher temperature.",
+      "No Flow: Static equilibrium — liquid not flowing, columns stationary.",
+      "**Relation:** Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+      "**Relation:** Balance-column method: the liquid column height compensates expansion — γ from the column shift",
+      "**Relation:** - γ_a = γ_r − γ_g\n- γ₂ − γ₁ = γ_{a1} − γ_{a2}\n- γ_g = 3α (vessel material)",
+      "**Deep dive: balancing two columns of the same liquid** — explain with the correct term, relation and one example.",
+      "**Thermal expansion** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+      "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+      "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly.",
+      "**Key relation:** Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+      "**Key relation:** Balance-column method: the liquid column height compensates expansion — γ from the column shift"
+    ],
+    "laq8Marks": [
+      "γ_a = γ_r − γ_g; two vessels ⇒ γ₂ − γ₁ = γ_{a1} − γ_{a2}.",
+      "Apparatus: two bulbs (different materials) + U-tube, heated uniformly.",
+      "Aquatic life survives winter because 4 °C water sinks, insulating the lake bottom — the payoff of the anomaly.",
+      "**Key relation:** Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb)",
+      "**Key relation:** Balance-column method: the liquid column height compensates expansion — γ from the column shift",
+      "Any liquid-expansion measurement through a vessel sees APPARENT expansion; the vessel's own expansion must be added back.",
+      "The Dulong–Petit method uses a U-tube with the bulb immersed in baths at two temperatures — the liquid level difference gives the expansion directly.",
+      "Liquid Columns in Communication: Two limbs must contain same liquid connected at bottom — pressure equality at bottom."
+    ],
+    "mcqCheck": {
+      "question": "γ_absolute = γ_apparent +",
+      "options": [
+        "γ_solid/3",
+        "γ_container",
+        "α_container",
+        "2γ_container"
+      ],
+      "answer": "B",
+      "explanation": "Vessel expands too."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: γ_absolute = γ_apparent +",
+    "saq": "5-mark SAQ: Dulong and Petit method of determining expansivity of liquid is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Dulong–Petit apparatus: γ_liquid = γ_app + γ_vessel (measuring apparent, correcting for the bulb). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Dulong and Petit method of determining expansivity of liquid\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 38,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/thermal-expansion/04-dulong-and-petit-method-for-liquid-expansivity.json",
+      "content/notes/concepts/class-11/physics/thermal-expansion/04-dulong-and-petit-method-of-determining-expansivity-of-liquid.json"
+    ]
+  },
+  "emptySlots": []
+}

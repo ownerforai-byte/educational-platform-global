@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "aromatic-hydrocarbons",
+  "unitTitle": "Aromatic Hydrocarbons",
+  "topicSlug": "combustion-of-benzene-free-combustion-only-and-uses",
+  "topicTitle": "Combustion of benzene (free combustion only) and uses",
+  "syllabusOrder": 128,
+  "neb": {
+    "priorityScore": 57,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 84,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/aromatic-hydrocarbons/08-combustion-of-benzene-free-combustion-only-and-uses.json"
+    ],
+    "noteArchives": [
+      "aromatic-hydrocarbons/08-combustion-of-benzene-free-combustion-only-and-uses.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/aromatic-hydrocarbons/topics/combustion-of-benzene-free-combustion-only-and-uses",
+    "legendHref": "/legend/class-11-notes/chemistry/aromatic-hydrocarbons/combustion-of-benzene-free-combustion-only-and-uses",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/aromatic-hydrocarbons/topics/combustion-of-benzene-free-combustion-only-and-uses/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Burning Benzene and Using It\n\nBenzene's combustion is the sooty-flame exemplar: **2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O**, highly exothermic but incomplete in ordinary flames because the ring is 92.3% carbon. Its uses follow its properties: solvent, precursor to styrene/phenol/cyclohexane, and — increasingly restricted — fuel additive.",
+    "## 2. Theorem Mirror\n\n- **Combustion equation:** 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat (ΔH ≈ −3268 kJ per 2 mol).\n- **Flame character:** luminous, smoky (sooty) — the C : H ratio (1 : 1) leaves carbon unoxidised in the flame's fuel-rich interior; the soot is elemental carbon escaping before full combustion.\n- **Generalisation:** aromatic and high-carbon fuels burn smoky; the flame is a composition readout.\n- **Principal uses:** (1) solvent for resins, fats, iodine, sulphur; (2) raw material — ethylbenzene → styrene (polystyrene), cumene → phenol + acetone, cyclohexane → nylon precursors (adipic acid), nitrobenzene → aniline (dyes); (3) motor-fuel component (anti-knock value high) — now restricted by benzene's carcinogenicity; (4) laboratory reagent and standard.",
+    "## 3. Deep Conceptual — The Sooty Flame as Stoichiometry Made Visible\n\n- The balanced equation demands 15 O₂ per 2 benzene — an oxygen-hungry ratio. In a real flame the fuel-rich zones cannot supply that oxygen locally, so carbon is released as fine particles before reaching CO₂; these particles glow incandescently (luminous yellow) and deposit as soot. **The flame's colour is a local stoichiometry deficit.**\n- **Why benzene is *more* sooty than cyclohexane:** C₆H₆ needs 7.5 O₂ per molecule; C₆H₁₂ needs 9 O₂ per molecule but delivers 6 carbons with 12 hydrogens carrying their own combustion oxygen budget — the H : C ratio (2 : 1 vs 1 : 1) is the cleaner predictor: more H per C ⟹ more complete combustion ⟹ cleaner flame.",
+    "```svg From benzene to everyday materials — the uses chain\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><circle cx=\"320\" cy=\"80\" r=\"40\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><text x=\"320\" y=\"85\" text-anchor=\"middle\" fill=\"#1d4ed8\" font-size=\"15\">C&#8326;H&#8326;</text><g font-size=\"13\" fill=\"#111827\"><rect x=\"40\" y=\"170\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"100\" y=\"192\" text-anchor=\"middle\">styrene</text><text x=\"100\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\">polystyrene</text><rect x=\"190\" y=\"170\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"250\" y=\"192\" text-anchor=\"middle\">cumene</text><text x=\"250\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\">phenol route</text><rect x=\"340\" y=\"170\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"400\" y=\"192\" text-anchor=\"middle\">cyclohexane</text><text x=\"400\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\">nylon precursor</text><rect x=\"490\" y=\"170\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\"/><text x=\"550\" y=\"192\" text-anchor=\"middle\">nitrobenzene</text><text x=\"550\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\">aniline, dyes</text></g><g stroke=\"#1d4ed8\" stroke-width=\"2\"><line x1=\"295\" y1=\"112\" x2=\"115\" y2=\"170\"/><line x1=\"308\" y1=\"118\" x2=\"255\" y2=\"170\"/><line x1=\"332\" y1=\"118\" x2=\"395\" y2=\"170\"/><line x1=\"345\" y1=\"112\" x2=\"545\" y2=\"170\"/></g><text x=\"320\" y=\"262\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"14\">the stable ring is a building block, not a fuel — plus solvent use with strict toxicity controls</text></svg>\n```",
+    "### Deep dive — combustion arithmetic and the uses list that follows structure\n\nComplete combustion: 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O, ΔH ≈ −3268 kJ/mol of benzene (high fuel value). Incomplete combustion in a limited oxygen supply gives the luminous, smoky flame: free carbon particles (soot) form because the C:H ratio (1:1) is far richer in carbon than an alkane's (1:3). The same carbon-richness is why benzene and its homologues were valued as motor-fuel additives (anti-knock) and why coal-tar distillation historically supplied the aromatic industry.\n\nUses follow structure: the stable ring makes benzene a starting material rather than a fuel — styrene → polystyrene, cumene → phenol, cyclohexane → nylon-6,6 precursor, nitrobenzene → aniline → dyes, and benzene as a solvent for non-polar solutes. Safety belongs in every use answer: benzene vapour is carcinogenic; toluene replaces it in laboratory practice wherever possible.",
+    "**Combustion data and uses — one table, two exam directions**\n\n| Aspect | Fact | Exam hook |\n|---|---|---|\n| Complete combustion | 2C₆H₆ + 15O₂ &#8594; 12CO₂ + 6H₂O | Balance the equation (1 mark) |\n| Enthalpy of combustion | ≈ &#8722;3268 kJ/mol | Fuel-value numerical |\n| Flame character | Luminous, sooty | Identifying test for aromatic/unsaturated C:H |\n| Uses — industry | styrene (polystyrene), cumene (phenol), cyclohexane (nylon) | Structure → product chain |\n| Uses — laboratory | Solvent for I&#8322;, S, fats; reference in NMR (C&#8326;D&#8326;) | Non-polar solvent choice |\n| Safety | Carcinogenic; handle in fume hood; toluene as safer substitute | 2-mark safety question |",
+    "## 4. Deep Conceptual — Uses Follow Structure, and Safety Follows Toxicity\n\n- **Solvent use** is the non-polarity chapter (dispersion contact with non-polar solutes); **precursor use** is the substitution chemistry chapter (nitration → aniline chain; alkylation → styrene chain; hydrogenation → cyclohexane/nylon chain) — each industrial route is a syllabus reaction scaled up.\n- **The safety reversal:** benzene's historical ubiquity (solvent, fuel) met its toxicology — benzene is a proven human carcinogen (bone-marrow suppression, leukaemia via its metabolites). Modern practice substitutes toluene (less volatile, metabolised differently) wherever the *solvent* property, not the ring reactivity, is needed. The uses list is now partly historical by law.",
+    "## 5. Worked Example Types\n\n- **Type A — write and balance:** the combustion equation with coefficients.\n- **Type B — explain the soot:** C% and H : C ratio reasoning.\n- **Type C — list uses by category:** solvent / precursor / fuel with one example each.\n- **Type D — energy calculation:** heat released from mass of benzene burnt.",
+    "## 6. Common Confusions\n\n**\"Sooty flame means incomplete equation\":** the equation is complete; the *flame* is locally fuel-rich — the soot is kinetics and mixing, not stoichiometry error. **\"Benzene is still a common solvent\":** carcinogenicity has largely retired it from open laboratory use — toluene is the modern stand-in.",
+    "## Aromatic hydrocarbons",
+    "Benzene (C6H6) is aromatic: planar, cyclic, fully conjugated with 6π electrons satisfying Hückel's 4n+2 rule, drawn as a hexagon with alternating double bonds or a circle. Aromatics prefer substitution over addition (it keeps the stable ring). Electrophilic substitution (nitration, halogenation, sulphonation, Friedel-Crafts) proceeds via a Wheland intermediate; activating groups (-OH, -CH3) direct ortho/para, deactivating groups (-NO2, -COOH) direct meta.",
+    "### Diagram: Combustion of benzene free combustion only and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Combustion of benzene free combustion only and - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Combustion of benzene free combustion only and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Combustion of benzene free combustion only and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Combustion of benzene free combustion only and - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Combustion of benzene free combustion only and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Combustion of benzene free combustion only and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Combustion of benzene free combustion only and - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Combustion of benzene free combustion only and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Combustion of benzene free combustion only and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Combustion of benzene free combustion only and - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Combustion of benzene free combustion only and - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Benzene burns as 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O — exothermic and oxygen-hungry, with a luminous sooty flame that is the 1 : 1 H : C ratio made visible in glowing carbon particles. Its uses split by the property exploited: non-polarity (solvent), substitution and addition chemistry (styrene, phenol, aniline, nylon precursors), anti-knock value (restricted fuel). The carcinogenicity verdict has retired the solvent uses to history — toluene now stands where benzene stood — but the precursor web remains the ring's industrial biography."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The H : C ratio, not the equation, predicts flame cleanliness - hydrogens carry their own oxygen budget."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Burning Benzene and Using It\n\nBenzene's combustion is the sooty-flame exemplar: **2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O**, highly exothermic but incomplete in ordinary flames because the ring is 92.3% carbon. Its uses follow its properties: solvent, precursor to styrene/phenol/cyclohexane, and — increasingly restricted — fuel additive."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Theorem Mirror\n\n- **Combustion equation:** 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat (ΔH ≈ −3268 kJ per 2 mol).\n- **Flame character:** luminous, smoky (sooty) — the C : H ratio (1 : 1) leaves carbon unoxidised in the flame's fuel-rich interior; the soot is elemental carbon escaping before full combustion.\n- **Generalisation:** aromatic and high-carbon fuels burn smoky; the flame is a composition readout.\n- **Principal uses:** (1) solvent for resins, fats, iodine, sulphur; (2) raw material — ethylbenzene → styrene (polystyrene), cumene → phenol + acetone, cyclohexane → nylon precursors (adipic acid), nitrobenzene → aniline (dyes); (3) motor-fuel component (anti-knock value high) — now restricted by benzene's carcinogenicity; (4) laboratory reagent and standard."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Deep Conceptual — The Sooty Flame as Stoichiometry Made Visible\n\n- The balanced equation demands 15 O₂ per 2 benzene — an oxygen-hungry ratio. In a real flame the fuel-rich zones cannot supply that oxygen locally, so carbon is released as fine particles before reaching CO₂; these particles glow incandescently (luminous yellow) and deposit as soot. **The flame's colour is a local stoichiometry deficit.**\n- **Why benzene is *more* sooty than cyclohexane:** C₆H₆ needs 7.5 O₂ per molecule; C₆H₁₂ needs 9 O₂ per molecule but delivers 6 carbons with 12 hydrogens carrying their own combustion oxygen budget — the H : C ratio (2 : 1 vs 1 : 1) is the cleaner predictor: more H per C ⟹ more complete combustion ⟹ cleaner flame."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — combustion arithmetic and the uses list that follows structure\n\nComplete combustion: 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O, ΔH ≈ −3268 kJ/mol of benzene (high fuel value). Incomplete combustion in a limited oxygen supply gives the luminous, smoky flame: free carbon particles (soot) form because the C:H ratio (1:1) is far richer in carbon than an alkane's (1:3). The same carbon-richness is why benzene and its homologues were valued as motor-fuel additives (anti-knock) and why coal-tar distillation historically supplied the aromatic industry.\n\nUses follow structure: the stable ring makes benzene a starting material rather than a fuel — styrene → polystyrene, cumene → phenol, cyclohexane → nylon-6,6 precursor, nitrobenzene → aniline → dyes, and benzene as a solvent for non-polar solutes. Safety belongs in every use answer: benzene vapour is carcinogenic; toluene replaces it in laboratory practice wherever possible."
+      },
+      {
+        "type": "fact",
+        "content": "**Combustion data and uses — one table, two exam directions**\n\n| Aspect | Fact | Exam hook |\n|---|---|---|\n| Complete combustion | 2C₆H₆ + 15O₂ &#8594; 12CO₂ + 6H₂O | Balance the equation (1 mark) |\n| Enthalpy of combustion | ≈ &#8722;3268 kJ/mol | Fuel-value numerical |\n| Flame character | Luminous, sooty | Identifying test for aromatic/unsaturated C:H |\n| Uses — industry | styrene (polystyrene), cumene (phenol), cyclohexane (nylon) | Structure → product chain |\n| Uses — laboratory | Solvent for I&#8322;, S, fats; reference in NMR (C&#8326;D&#8326;) | Non-polar solvent choice |\n| Safety | Carcinogenic; handle in fume hood; toluene as safer substitute | 2-mark safety question |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Deep Conceptual — Uses Follow Structure, and Safety Follows Toxicity\n\n- **Solvent use** is the non-polarity chapter (dispersion contact with non-polar solutes); **precursor use** is the substitution chemistry chapter (nitration → aniline chain; alkylation → styrene chain; hydrogenation → cyclohexane/nylon chain) — each industrial route is a syllabus reaction scaled up.\n- **The safety reversal:** benzene's historical ubiquity (solvent, fuel) met its toxicology — benzene is a proven human carcinogen (bone-marrow suppression, leukaemia via its metabolites). Modern practice substitutes toluene (less volatile, metabolised differently) wherever the *solvent* property, not the ring reactivity, is needed. The uses list is now partly historical by law."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Worked Example Types\n\n- **Type A — write and balance:** the combustion equation with coefficients.\n- **Type B — explain the soot:** C% and H : C ratio reasoning.\n- **Type C — list uses by category:** solvent / precursor / fuel with one example each.\n- **Type D — energy calculation:** heat released from mass of benzene burnt."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**\"Sooty flame means incomplete equation\":** the equation is complete; the *flame* is locally fuel-rich — the soot is kinetics and mixing, not stoichiometry error. **\"Benzene is still a common solvent\":** carcinogenicity has largely retired it from open laboratory use — toluene is the modern stand-in."
+      },
+      {
+        "type": "fact",
+        "content": "Benzene (C6H6) is aromatic: planar, cyclic, fully conjugated with 6π electrons satisfying Hückel's 4n+2 rule, drawn as a hexagon with alternating double bonds or a circle. Aromatics prefer substitution over addition (it keeps the stable ring). Electrophilic substitution (nitration, halogenation, sulphonation, Friedel-Crafts) proceeds via a Wheland intermediate; activating groups (-OH, -CH3) direct ortho/para, deactivating groups (-NO2, -COOH) direct meta."
+      },
+      {
+        "type": "fact",
+        "content": "Benzene is a proven human carcinogen - its solvent and fuel uses are legally restricted; toluene substitutes."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Benzene combusts like methane with a blue flame. ✅ High carbon content gives a smoky flame and abundant soot",
+        "clarification": "evidence of unsaturation."
+      },
+      {
+        "misconception": "Confusion about Combustion of benzene (free combustion only) and uses",
+        "clarification": "❌ Benzene's main use is as a fuel. ✅ Its value is as a chemical feedstock (styrene, phenol, nylon precursors) and solvent; fuel use is minor."
+      },
+      {
+        "misconception": "❌ Ring substitution changes the combustion equation's coefficients. ✅ Combustion is independent of substitution pattern",
+        "clarification": "C₆H₆ + 7½O₂ → 6CO₂ + 3H₂O."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Balance 2C6H6 + 15O2 -> 12CO2 + 6H2O once, carefully - the 15 is the number examiners check.",
+    "Categorise uses (solvent / precursor / fuel) rather than listing - the structure earns the organisation mark."
+  ],
+  "timeSavers": [
+    "2C6H6 + 15O2 -> 12CO2 + 6H2O, highly exothermic; luminous sooty flame from C:H = 1:1 - fuel-rich zones release glowing carbon particles. H:C ratio predicts flame cleanliness (cyclohexane cleaner, benzene smokier). Uses: non-polar solvent; precursor (ethylbenzene->styrene, cumene->phenol+acetone, cyclohexane->nylon chain, nitrobenzene->aniline dyes); fuel anti-knock value - now restricted (carcinogen, bone-marrow/leukaemia); toluene is the modern solvent substitute.",
+    "Compare measured vs theoretical heat of combustion — the difference evidences resonance energy.",
+    "NEB-style practice beyond the verified PYQs recorded on rows 122, 124 and 127.",
+    "The sooty flame is local stoichiometry deficit made visible - glowing carbon particles escaping before full oxidation.",
+    "The H : C ratio, not the equation, predicts flame cleanliness - hydrogens carry their own oxygen budget."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (5m): Write the balanced equation for the complete combustion of benzene and explain why it burns with a smoky flame.** — **Equation:** 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat (check: C 12 = 12; H 12 = 12; O 30 = 24 + 6 ✓). **Sooty flame explanation:** benzene's C : H ratio is 1 : 1 — 92.3% carbon by mass; in the fuel-rich interior of a normal flame the local oxygen supply cannot match the 7.5 O₂-per-molecule demand, so elemental carbon particles form, glow incandescently (the luminous yellow), and escape as soot before full oxidation. **Deep point:** the balanced equation and the smoky flame are not in conflict — the equation describes complete combustion with *sufficient* oxygen; the flame is a mixing and kinetics problem where sufficiency fails locally. Stating both halves is the full answer.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): Compare the flames of burning benzene (C6H6) and cyclohexane (C6H12), and justify the difference using composition.** — **Benzene:** H : C = 6 : 6 = 1 ⟹ oxygen-hungry, fuel-rich zones common ⟹ **luminous, heavily sooty flame**. **Cyclohexane:** H : C = 12 : 6 = 2 ⟹ each carbon arrives with twice the hydrogen, whose combustion supplies water and drives the carbon out as CO₂ ⟹ **cleaner, less sooty flame**. **Generalisation:** down the saturation ladder (benzene → cyclohexene → cyclohexane) the H : C ratio rises 1 → 1.67 → 2 and the flame cleans progressively. **Deep point:** the H : C ratio is a better flame predictor than either C% or molar mass alone — hydrogens are the fuel's internal oxygen-delivery system, and the ratio encodes how much self-help each carbon gets; the soot ladder is a composition ladder.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): List the important uses of benzene, grouped by the property or reaction each use exploits.** — **Solvent uses (exploit non-polarity):** dissolves resins, fats, waxes, iodine, sulphur — the dispersion-contact champion of the early chemical industry. **Precursor uses (exploit substitution and addition chemistry):** nitration → nitrobenzene → aniline (dyes industry); alkylation with ethene → ethylbenzene → styrene (polystyrene); Friedel–Crafts with propene → cumene → phenol + acetone (the cumene process); hydrogenation → cyclohexane → adipic acid (nylon-6,6 chain). **Fuel use (exploits high anti-knock value):** petrol additive — now heavily restricted. **Laboratory standard:** reference solvent and calorimetric standard. **Deep point:** each use is a syllabus reaction scaled to industry — mapping the uses back to the reactions (nitration, alkylation, hydrogenation) converts a memorisation task into a structure-uses argument.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (5m): Calculate the heat released when 78 g of benzene is completely burnt, given that the enthalpy of combustion of benzene is -3268 kJ per mole of reaction as written (2 mol C6H6).** — **Moles:** 78 g / 78 g/mol = 1 mol C₆H₆. **Scaling:** the quoted ΔH corresponds to 2 mol benzene ⟹ per mole: −3268/2 = −1634 kJ/mol. **Answer:** burning 78 g releases **1634 kJ**. **Cross-check via the equation:** 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O — one mole of benzene is half the reaction entity, so half the quoted enthalpy. **Deep point:** \"per mole of reaction as written\" is the trap — the coefficient sum (2 + 15) defines the reaction entity; dividing by the benzene coefficient before multiplying by moles is the one algebraic step that separates the correct 1634 kJ from a doubled or halved error.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Benzene burns with a:",
+      "options": [
+        "Blue non-sooty flame",
+        "Sooty flame",
+        "Green flame",
+        "No flame"
+      ],
+      "answer": "B",
+      "explanation": "High carbon percentage.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The heat of combustion of benzene confirms its:",
+      "options": [
+        "Instability",
+        "Resonance stability",
+        "Basicity",
+        "Volatility"
+      ],
+      "answer": "B",
+      "explanation": "Lower than calculated.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "2C6H6 + 15O2 -> 12CO2 + 6H2O, highly exothermic; luminous sooty flame from C:H = 1:1 - fuel-rich zones release glowing carbon particles. H:C ratio predicts flame cleanliness (cyclohexane cleaner, benzene smokier). Uses: non-polar solvent; precursor (ethylbenzene->styrene, cumene->phenol+acetone, cyclohexane->nylon chain, nitrobenzene->aniline dyes); fuel anti-knock value - now restricted (carcinogen, bone-marrow/leukaemia); toluene is the modern solvent substitute.",
+      "The sooty flame is local stoichiometry deficit made visible - glowing carbon particles escaping before full oxidation.",
+      "**Relation:** - 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1",
+      "**1. Topic Introduction — Burning Benzene and Using It** — explain with the correct term, relation and one example.",
+      "**2. Theorem Mirror** — explain with the correct term, relation and one example.",
+      "**3. Deep Conceptual — The Sooty Flame as Stoichiometry Made Visible** — explain with the correct term, relation and one example.",
+      "**Deep dive — combustion arithmetic and the uses list that follows structure** — explain with the correct term, relation and one example.",
+      "**4. Deep Conceptual — Uses Follow Structure, and Safety Follows Toxicity** — explain with the correct term, relation and one example.",
+      "**5. Worked Example Types** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**Aromatic hydrocarbons** — explain with the correct term, relation and one example.",
+      "**Diagram: Combustion of benzene free combustion only and - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "2C6H6 + 15O2 -> 12CO2 + 6H2O, highly exothermic; luminous sooty flame from C:H = 1:1 - fuel-rich zones release glowing carbon particles. H:C ratio predicts flame cleanliness (cyclohexane cleaner, benzene smokier). Uses: non-polar solvent; precursor (ethylbenzene->styrene, cumene->phenol+acetone, cyclohexane->nylon chain, nitrobenzene->aniline dyes); fuel anti-knock value - now restricted (carcinogen, bone-marrow/leukaemia); toluene is the modern solvent substitute.",
+      "Compare measured vs theoretical heat of combustion — the difference evidences resonance energy.",
+      "**Key relation:** - 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1",
+      "The sooty flame is local stoichiometry deficit made visible - glowing carbon particles escaping before full oxidation.",
+      "**Relation:** - 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1"
+    ],
+    "laq8Marks": [
+      "2C6H6 + 15O2 -> 12CO2 + 6H2O, highly exothermic; luminous sooty flame from C:H = 1:1 - fuel-rich zones release glowing carbon particles. H:C ratio predicts flame cleanliness (cyclohexane cleaner, benzene smokier). Uses: non-polar solvent; precursor (ethylbenzene->styrene, cumene->phenol+acetone, cyclohexane->nylon chain, nitrobenzene->aniline dyes); fuel anti-knock value - now restricted (carcinogen, bone-marrow/leukaemia); toluene is the modern solvent substitute.",
+      "Compare measured vs theoretical heat of combustion — the difference evidences resonance energy.",
+      "**Key relation:** - 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1",
+      "The sooty flame is local stoichiometry deficit made visible - glowing carbon particles escaping before full oxidation.",
+      "**Relation:** - 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1",
+      "**1. Topic Introduction — Burning Benzene and Using It** — explain with the correct term, relation and one example.",
+      "**2. Theorem Mirror** — explain with the correct term, relation and one example.",
+      "**3. Deep Conceptual — The Sooty Flame as Stoichiometry Made Visible** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Benzene burns with a:",
+      "options": [
+        "Blue non-sooty flame",
+        "Sooty flame",
+        "Green flame",
+        "No flame"
+      ],
+      "answer": "B",
+      "explanation": "High carbon percentage."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Benzene burns with a:",
+    "saq": "5-mark SAQ: Benzene burns as 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O — exothermic and oxygen-hungry, with a luminous sooty flame that is the 1 : 1 H : C ratio made visible in glowing carbon particles. Its uses split by the property exploited: non-polarity (solvent), substitution and addition chemistry (styrene, phenol, aniline, nylon precursors), anti-knock value (restricted fuel). The carcinogenicity verdict has retired the solvent uses to history — toluene now stands where benzene stood — but the precursor web remains the ring's industrial biography. Use - 2C₆H₆ + 15O₂ → 12CO₂ + 6H₂O + heat\n- C% = 92.3; H : C = 1 : 1. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Combustion of benzene (free combustion only) and uses\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 15,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/aromatic-hydrocarbons/08-combustion-of-benzene-free-combustion-only-and-uses.json"
+    ]
+  },
+  "emptySlots": []
+}

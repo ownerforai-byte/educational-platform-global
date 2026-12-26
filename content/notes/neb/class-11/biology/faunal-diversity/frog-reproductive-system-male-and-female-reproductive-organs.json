@@ -1,0 +1,687 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "faunal-diversity",
+  "unitTitle": "Faunal Diversity",
+  "topicSlug": "frog-reproductive-system-male-and-female-reproductive-organs",
+  "topicTitle": "Frog: Reproductive system (male and female reproductive organs)",
+  "syllabusOrder": 48,
+  "neb": {
+    "priorityScore": 86,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 34,
+    "estimatedUnitMarks": 20,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Zoology (Section II)",
+    "contentAreaMarks": 38,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/faunal-diversity/11-frog-reproductive-system-male-and-female-reproductive-organs.json",
+      "content/notes/concepts/class-11/biology/faunal-diversity/04-earthworm-excretory-nervous-and-reproductive-systems.json",
+      "content/notes/concepts/class-11/biology/faunal-diversity/07-frog-reproductive-system-male-and-female-reproductive-organs.json"
+    ],
+    "noteArchives": [
+      "faunal-diversity/04-earthworm-excretory-nervous-and-reproductive-systems.json",
+      "faunal-diversity/07-frog-reproductive-system-male-and-female-reproductive-organs.json",
+      "faunal-diversity/11-frog-reproductive-system-male-and-female-reproductive-organs.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/faunal-diversity/topics/frog-reproductive-system-male-and-female-reproductive-organs",
+    "legendHref": "/legend/class-11-notes/biology/faunal-diversity/frog-reproductive-system-male-and-female-reproductive-organs",
+    "exercisesHref": "/class-11-notes/biology/chapters/faunal-diversity/topics/frog-reproductive-system-male-and-female-reproductive-organs/exercises"
+  },
+  "notes": [
+    "# Frog: Reproductive system (male and female reproductive organs)\n\n## 1. Introduction\nOpening frame for **Frog** — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Faunal Diversity fill pass.\n\n## 2. Hierarchy body — every syllabus sub-point\n### Frog: Reproductive system (male and female reproductive organs)\n\nFill order per concept: definition → structure → process → significance (§3.2). Step-by-step numbered points, Pioneer style.",
+    "## 3. Classified tables\n\nTables carry examples in every classification and characteristics row, ≤ 12 rows, and each is referenced from the body text (§3.3).",
+    "**Frog urogenital system — the NEB comparison**\n\n| Feature | Male frog | Female frog |\n|---|---|---|\n| Gonads | Testes (yellow, ovoid) near kidneys | Ovaries (lobed, seasonal size) |\n| Duct system | Vasa efferentia &#8594; kidney &#8594; Bidder's canal &#8594; urinogenital duct &#8594; cloaca | Oviducts independent of kidneys &#8594; ovisac &#8594; cloaca |\n| Kidney link | Sperm and urine share the final duct | Eggs and urine separate until cloaca |\n| Seasonal change | Vocal sacs + nuptial pads in breeding season | Ovaries swell enormously before monsoon |\n| Fertilisation | External, during amplexus | External, eggs in jelly strings |",
+    "## 4. Diagrams and figures\n- **D1** — Frog heart structure and working-mechanism flow (authored SVG — English labels, viewBox 900×640)\n- **D2** — Frog — process or life-cycle flow (authored SVG — English labels)\n- **D3** — Frog — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Frog — comparison or application figure (curated external — license recorded at fill)\n\nFigure slots are declared up front (§3.4): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y), every external figure license-recorded at fill.",
+    "```svg Frog life cycle — metamorphosis stages\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Egg &#8594; tadpole &#8594; frog: metamorphosis</text><circle cx=\"110\" cy=\"150\" r=\"22\" fill=\"#1f2937\" stroke=\"#111827\" stroke-width=\"2\"/><circle cx=\"104\" cy=\"144\" r=\"7\" fill=\"#fde68a\"/><text x=\"110\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111827\">egg in jelly</text><ellipse cx=\"260\" cy=\"150\" rx=\"45\" ry=\"22\" fill=\"#4ade80\" stroke=\"#14532d\" stroke-width=\"2.5\"/><circle cx=\"285\" cy=\"142\" r=\"9\" fill=\"#111827\"/><path d=\"M 215 150 q -45 8 -70 30\" fill=\"none\" stroke=\"#14532d\" stroke-width=\"3\"/><text x=\"260\" y=\"205\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">tadpole: gills, tail, no legs</text><ellipse cx=\"420\" cy=\"150\" rx=\"40\" ry=\"20\" fill=\"#86efac\" stroke=\"#14532d\" stroke-width=\"2.5\"/><circle cx=\"440\" cy=\"142\" r=\"9\" fill=\"#111827\"/><path d=\"M 385 155 q -35 10 -55 28\" fill=\"none\" stroke=\"#14532d\" stroke-width=\"3\"/><path d=\"M 415 172 l -14 16 M 435 172 l 12 16\" stroke=\"#14532d\" stroke-width=\"3\"/><text x=\"420\" y=\"215\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">hind legs appear; lungs form</text><ellipse cx=\"580\" cy=\"150\" rx=\"38\" ry=\"18\" fill=\"#22c55e\" stroke=\"#14532d\" stroke-width=\"2.5\"/><circle cx=\"598\" cy=\"140\" r=\"9\" fill=\"#111827\"/><path d=\"M 545 158 q -20 5 -28 15\" fill=\"none\" stroke=\"#14532d\" stroke-width=\"2\"/><text x=\"580\" y=\"205\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">adult frog: tail gone,</text><text x=\"580\" y=\"223\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">lungs + legs complete</text><line x1=\"134\" y1=\"150\" x2=\"212\" y2=\"150\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"210,145 210,155 220,150\" fill=\"#475569\"/><line x1=\"307\" y1=\"150\" x2=\"377\" y2=\"150\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"375,145 375,155 385,150\" fill=\"#475569\"/><line x1=\"462\" y1=\"150\" x2=\"539\" y2=\"150\" stroke=\"#475569\" stroke-width=\"2.5\"/><polygon points=\"537,145 537,155 547,150\" fill=\"#475569\"/><text x=\"320\" y=\"320\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Thyroxine drives metamorphosis — the tadpole literally re-engineers from gills to lungs,</text><text x=\"320\" y=\"342\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">herbivore mouth to carnivore tongue, in weeks.</text></svg>\n```",
+    "## 5. Worked examples and applications\n≥ 6 worked examples with solved steps, live examples and Nepal-context applications (biology-plan.md §3.1, block V) — written in the unit fill pass.\n\n## 6. Key terms and statements\nEvery new term defined once; exam-grade definitions live here and in keyPoints (block VI).",
+    "## 7. Exam Zone\nNEB past-question map (long/short), topic-wise MCQs with explanations, and short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.",
+    "## 8. Summary and self-check\n5–10 line chapter summary, self-check questions and the common-confusions list (block VIII) — completed in the unit fill pass.",
+    "## Frog (Rana tigrina)",
+    "Frogs are amphibians - they live on land and water, with moist permeable skin for respiration. Digestive, respiratory (lungs plus skin), three-chambered heart, excretory and reproductive systems all reflect this dual life. Their life cycle goes egg → tadpole → adult (metamorphosis), and they help plant cells divide as insect-eaters.",
+    "## Diagrams",
+    "### Diagram: Frog internal anatomy, labeled (Wikimedia Commons)\n\n![Frog internal anatomy, labeled (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Frog_anatomy_tags.PNG)",
+    "### Diagram: Frog anatomy (Wikimedia Commons)\n\n![Frog anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Frog_anatomy.JPG)",
+    "Digestive system: buccal cavity → pharynx → oesophagus → crop (storage) → gizzard (grinding) → intestine (with typhlosole for increased surface) → rectum → anus.",
+    "Nervous system: cerebral ganglion (brain) above the oesophagus; ventral nerve cord (double sub-oesophageal ganglion) with segmental ganglia; sensory organs in prostomium.",
+    "Excretory system: metanephridia (nephridia) — one pair per segment; types: integmentary (perivisceral), septal, and genital; collect coelomic fluid and excrete ammonia/urea.",
+    "Circulatory system: closed; dorsal vessel (collects blood), ventral vessel (delivers), 5–6 pairs of heart-like vessels (anterior); coelomic fluid + blood.",
+    "Reproductive system: hermaphrodite; male (testes, vasa deferentia, seminal vesicles, sperm duct) and female (ovaries, oviduct, ova); clitellum forms the cocoon; cross-fertilisation via exchange of sperm in a copulatory loop.",
+    "Economic importance: soil aeration, humus, decomposition; used in bioremediation; indicator of soil health.",
+    "NEB focus: excretory, nervous, and reproductive systems; copulation and cocoon formation.",
+    "**Earthworm excretion and nerves — classified**\n\n| System | Unit | Feature |\n|---|---|---|\n| Excretory | Nephridium | Ciliated funnel and tube |\n| Nervous | Ventral nerve cord | Segmental ganglia |\n| Reproductive | Hermaphrodite | Cross-fertilisation via clitellum |",
+    "## Earthworm (Pheretima posthuma)",
+    "Earthworm is a segmented annelid that lives in moist soil. Externally it has a clitellum (glandular band for cocoon formation) and setae for grip. Its closed circulatory system has hearts pumping blood; nephridia excrete; it is hermaphroditic, with both male and female organs. Its burrowing aerates soil, making it valuable for agriculture.",
+    "### Diagram: Earthworm (Oligochaeta) anatomy (Wikimedia Commons)\n\n![Earthworm (Oligochaeta) anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Oligochaeta_anatomy.svg)",
+    "### Diagram: Earthworm head (Wikimedia Commons)\n\n![Earthworm head (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Earthworm_head.svg)",
+    "## 1. Topic Introduction — Dioecious Amphibian Reproduction\n\nUnlike the hermaphrodite earthworm, the frog is **dioecious** — separate sexes with distinct organs — and fertilisation is **external**: eggs and sperm are shed into water. This topic covers the male and female reproductive organs and their roles in breeding.",
+    "## 2. Male Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **Two testes** | Yellowish ovoid bodies attached to the **kidneys** (by mesorchium) | Produce sperm and **testosterone** |\n| **Vasa efferentia** | Several ducts from each testis entering the kidney | Conduct sperm through the kidney |\n| **Bidder's canal** | Longitudinal canal through the kidney | Collects sperm from vasa efferentia |\n| **Urino-genital ducts** | Run along the kidney's outer edge to the **cloaca** | Carry sperm (and urine) to the cloaca |\n| **Spermatic sacs / seminal vesicles** | Terminal swelling near the cloaca | Temporary sperm storage before mating |\n\nSperm path: testes → vasa efferentia → kidney (Bidder's canal) → urino-genital duct → cloaca. The urinary and genital tracts share the duct — hence \"urino-genital\".",
+    "```svg Male frog urogenital pathway — testis to cloaca\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Male frog: sperm share the kidney road</text><ellipse cx=\"160\" cy=\"160\" rx=\"34\" ry=\"20\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"160\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">testis (yellow, ovoid)</text><line x1=\"190\" y1=\"150\" x2=\"260\" y2=\"130\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"230\" y=\"115\" font-size=\"12\" fill=\"#854d0e\">vasa efferentia (4-6 tiny ducts)</text><ellipse cx=\"300\" cy=\"150\" rx=\"46\" ry=\"26\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"300\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">kidney</text><text x=\"300\" y=\"218\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">Bidder&#8217;s canal inside</text><line x1=\"348\" y1=\"155\" x2=\"450\" y2=\"175\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><text x=\"400\" y=\"145\" font-size=\"12\" fill=\"#1e3a8a\">urinogenital duct (sperm + urine)</text><ellipse cx=\"510\" cy=\"190\" rx=\"40\" ry=\"30\" fill=\"#e7e5e4\" stroke=\"#57534e\" stroke-width=\"2.5\"/><text x=\"510\" y=\"255\" text-anchor=\"middle\" font-size=\"12\" fill=\"#44403c\">cloaca</text><text x=\"320\" y=\"320\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">In males the urinary and genital tracts join — hence &#8216;urinogenital&#8217;.</text><text x=\"320\" y=\"342\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">In females the oviducts are separate until the cloaca — the classic NEB contrast.</text></svg>\n```",
+    "## 3. Female Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **Two ovaries** | Near the kidneys, attached by mesovarium; size varies seasonally | Produce ova and **oestrogen** |\n| **Two oviducts** | Long, coiled tubes running independently on either side | Transport ova; secrete albumen and jelly |\n| **Ovisac / uterus** | Enlarged posterior end of each oviduct opening into the **cloaca** | Temporarily stores eggs before laying |\n\n**Egg structure:** each ovum is black-and-white pigmented (animal pole dark), surrounded by a protective **jelly coat** secreted by the oviduct — the jelly swells in water, protecting and anchoring the eggs.",
+    "## 4. Breeding and Fertilisation\n\n1. **Breeding season:** monsoon; males croak (vocal sacs) to attract females.\n2. **Amplexus:** the male clasps the female's back with his nuptial pads.\n3. **External fertilisation:** the female sheds hundreds of eggs into water; the male releases sperm over them simultaneously.\n4. **Development in water:** jelly swells; the zygote develops into embryo → tadpole (aquatic larva with gills) → metamorphosis into an adult frog.\n\n**Contrast with earthworm:** frog is dioecious with external fertilisation and indirect development; earthworm is hermaphrodite with internal (cocoon) fertilisation and direct development.",
+    "**Frog reproduction — male vs female, classified**\n\n| Feature | Male | Female |\n|---|---|---|\n| Gonad | Two yellow ovoid testes | Two lobed ovaries (size varies with season) |\n| Ducts | Vasa efferentia &#8594; Bidder's canal &#8594; urinogenital duct | Oviducts (Mullerian) open at ovisac |\n| Shared pathway | Sperm travel WITH the urinary ducts (urogenital) | Ova travel separately from urine |\n| Copulation | Amplexus — male clasps female's back | No intromission; external fertilisation |\n| Gamete release | Sperm released over eggs in water | Hundreds to thousands of ova in strings |\n| Development | — | Tadpole larva &#8594; metamorphosis to adult |",
+    "## 5. Conceptual Relationships\n\n- **Topics 43–46 → here:** completes the frog's organ systems.\n- **Here → Topic 44:** hermaphrodite (earthworm) vs dioecious (frog) — two reproductive strategies compared.\n- **Here → Class 12 (reproduction):** hormonal control of breeding and metamorphosis deepen there.\n- **Here → ecology:** egg masses and tadpoles are a food-web link in ponds; breeding synchronises with the monsoon.",
+    "**Deep dive — why external fertilisation still works.** Frogs trade parental care for numbers: one amplexus releases thousands of eggs, and the jelly coat swells in water to protect and oxygenate them. The gamble is that enough tadpoles survive pond predators. Note the NEB-favourite contrast with the earthworm: earthworm = hermaphrodite, internal exchange, cocoon, direct development; frog = dioecious, external fertilisation, larval stage. Same goal — gene delivery to the next generation — via opposite strategies.",
+    "## 6. Exam Orientation\n\n### 6.1 Previous year questions\n\nNo frog reproductive question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 6.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe the male reproductive system of the frog.**\nAnswer: Two yellowish **testes** are attached to the kidneys by the mesorchium; they produce sperm and testosterone. Several **vasa efferentia** carry sperm from each testis into the kidney, where the **Bidder's canal** collects them; sperm then travel along the **urino-genital ducts** (shared with the ureters) to a small **seminal vesicle** near the cloaca, and are released through the cloaca during mating. The shared duct is why the tract is called urino-genital.\n\n**Q2 (3m) — Describe the female reproductive system of the frog and the structure of its egg.**\nAnswer: Two **ovaries** near the kidneys produce ova and oestrogen; their size varies with the breeding season. Two long coiled **oviducts** run independently to the cloaca, enlarging into **ovisacs (uterus)** that store eggs before laying; their walls secrete the albumen and the **jelly coat**. Each ovum is pigmented — dark animal pole, light vegetative pole — and is released in water, where the jelly swells to protect and anchor the egg mass; fertilisation is external.\n\n### 6.3 Common examination mistakes\n\n1. Saying fertilisation is internal — frog fertilisation is **external**, in water.\n2. Giving the testes an independent duct — sperm travel **through the kidney** (Bidder's canal) in the shared urino-genital duct.\n3. Calling the jelly coat part of the ovum — it is secreted by the **oviduct**.\n4. Saying development is direct — the frog has an aquatic **tadpole larva** (indirect development)."
+  ],
+  "summary": [
+    "The earthworm's internal systems are well adapted to its soil-dwelling life. The digestive system (buccal cavity → crop → gizzard → intestine with typhlosole) processes decaying matter. The closed circulatory system has 5–6 heart-like vessels. The excretory system uses metanephridia (intersegmentary, septal, genital). The nervous system (cerebral ganglion + ventral nerve cord) coordinates peristaltic movement. Reproduction is hermaphroditic with cross-fertilisation and cocoon formation by the clitellum. Earthworms are ecologically and agriculturally important.",
+    "The frog is dioecious, contrasting with the hermaphrodite earthworm. The male's yellowish testes sit on the kidneys; sperm travel through vasa efferentia and the kidney's Bidder's canal along the shared urino-genital ducts to a seminal vesicle and the cloaca. The female's ovaries swell seasonally with pigmented ova; long coiled oviducts add albumen and the protective jelly coat before eggs reach the ovisacs and the cloaca. In the monsoon, males croak with vocal sacs, amplexus positions the pair, and eggs and sperm are shed into water for external fertilisation; the jelly-swollen eggs hatch into tadpoles that metamorphose into adults — indirect development in the amphibian way."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"External fertilisation trades protection for numbers.\"",
+    "The crop stores food; the gizzard grinds it; the typhlosole increases absorption.",
+    "Earthworms have a closed circulatory system with heart-like vessels.",
+    "Metanephridia are the excretory organs of annelids.",
+    "Earthworms are hermaphrodites that cross-fertilise and form cocoons."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "# Frog: Reproductive system (male and female reproductive organs)\n\n## 1. Introduction\nOpening frame for **Frog** — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Faunal Diversity fill pass.\n\n## 2. Hierarchy body — every syllabus sub-point\n### Frog: Reproductive system (male and female reproductive organs)\n\nFill order per concept: definition → structure → process → significance (§3.2). Step-by-step numbered points, Pioneer style."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Classified tables\n\nTables carry examples in every classification and characteristics row, ≤ 12 rows, and each is referenced from the body text (§3.3)."
+      },
+      {
+        "type": "fact",
+        "content": "**Frog urogenital system — the NEB comparison**\n\n| Feature | Male frog | Female frog |\n|---|---|---|\n| Gonads | Testes (yellow, ovoid) near kidneys | Ovaries (lobed, seasonal size) |\n| Duct system | Vasa efferentia &#8594; kidney &#8594; Bidder's canal &#8594; urinogenital duct &#8594; cloaca | Oviducts independent of kidneys &#8594; ovisac &#8594; cloaca |\n| Kidney link | Sperm and urine share the final duct | Eggs and urine separate until cloaca |\n| Seasonal change | Vocal sacs + nuptial pads in breeding season | Ovaries swell enormously before monsoon |\n| Fertilisation | External, during amplexus | External, eggs in jelly strings |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Diagrams and figures\n- **D1** — Frog heart structure and working-mechanism flow (authored SVG — English labels, viewBox 900×640)\n- **D2** — Frog — process or life-cycle flow (authored SVG — English labels)\n- **D3** — Frog — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Frog — comparison or application figure (curated external — license recorded at fill)\n\nFigure slots are declared up front (§3.4): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y), every external figure license-recorded at fill."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Worked examples and applications\n≥ 6 worked examples with solved steps, live examples and Nepal-context applications (biology-plan.md §3.1, block V) — written in the unit fill pass.\n\n## 6. Key terms and statements\nEvery new term defined once; exam-grade definitions live here and in keyPoints (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Zone\nNEB past-question map (long/short), topic-wise MCQs with explanations, and short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Summary and self-check\n5–10 line chapter summary, self-check questions and the common-confusions list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "Frogs are amphibians - they live on land and water, with moist permeable skin for respiration. Digestive, respiratory (lungs plus skin), three-chambered heart, excretory and reproductive systems all reflect this dual life. Their life cycle goes egg → tadpole → adult (metamorphosis), and they help plant cells divide as insect-eaters."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Frog internal anatomy, labeled (Wikimedia Commons)\n\n![Frog internal anatomy, labeled (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Frog_anatomy_tags.PNG)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Frog anatomy (Wikimedia Commons)\n\n![Frog anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Frog_anatomy.JPG)"
+      },
+      {
+        "type": "fact",
+        "content": "Digestive system: buccal cavity → pharynx → oesophagus → crop (storage) → gizzard (grinding) → intestine (with typhlosole for increased surface) → rectum → anus."
+      },
+      {
+        "type": "fact",
+        "content": "Nervous system: cerebral ganglion (brain) above the oesophagus; ventral nerve cord (double sub-oesophageal ganglion) with segmental ganglia; sensory organs in prostomium."
+      },
+      {
+        "type": "fact",
+        "content": "Excretory system: metanephridia (nephridia) — one pair per segment; types: integmentary (perivisceral), septal, and genital; collect coelomic fluid and excrete ammonia/urea."
+      },
+      {
+        "type": "fact",
+        "content": "Circulatory system: closed; dorsal vessel (collects blood), ventral vessel (delivers), 5–6 pairs of heart-like vessels (anterior); coelomic fluid + blood."
+      },
+      {
+        "type": "fact",
+        "content": "Reproductive system: hermaphrodite; male (testes, vasa deferentia, seminal vesicles, sperm duct) and female (ovaries, oviduct, ova); clitellum forms the cocoon; cross-fertilisation via exchange of sperm in a copulatory loop."
+      },
+      {
+        "type": "fact",
+        "content": "Economic importance: soil aeration, humus, decomposition; used in bioremediation; indicator of soil health."
+      },
+      {
+        "type": "fact",
+        "content": "NEB focus: excretory, nervous, and reproductive systems; copulation and cocoon formation."
+      },
+      {
+        "type": "fact",
+        "content": "**Earthworm excretion and nerves — classified**\n\n| System | Unit | Feature |\n|---|---|---|\n| Excretory | Nephridium | Ciliated funnel and tube |\n| Nervous | Ventral nerve cord | Segmental ganglia |\n| Reproductive | Hermaphrodite | Cross-fertilisation via clitellum |"
+      },
+      {
+        "type": "fact",
+        "content": "## Earthworm (Pheretima posthuma)"
+      },
+      {
+        "type": "fact",
+        "content": "Earthworm is a segmented annelid that lives in moist soil. Externally it has a clitellum (glandular band for cocoon formation) and setae for grip. Its closed circulatory system has hearts pumping blood; nephridia excrete; it is hermaphroditic, with both male and female organs. Its burrowing aerates soil, making it valuable for agriculture."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Earthworm (Oligochaeta) anatomy (Wikimedia Commons)\n\n![Earthworm (Oligochaeta) anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Oligochaeta_anatomy.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Earthworm head (Wikimedia Commons)\n\n![Earthworm head (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Earthworm_head.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Dioecious Amphibian Reproduction\n\nUnlike the hermaphrodite earthworm, the frog is **dioecious** — separate sexes with distinct organs — and fertilisation is **external**: eggs and sperm are shed into water. This topic covers the male and female reproductive organs and their roles in breeding."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Male Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **Two testes** | Yellowish ovoid bodies attached to the **kidneys** (by mesorchium) | Produce sperm and **testosterone** |\n| **Vasa efferentia** | Several ducts from each testis entering the kidney | Conduct sperm through the kidney |\n| **Bidder's canal** | Longitudinal canal through the kidney | Collects sperm from vasa efferentia |\n| **Urino-genital ducts** | Run along the kidney's outer edge to the **cloaca** | Carry sperm (and urine) to the cloaca |\n| **Spermatic sacs / seminal vesicles** | Terminal swelling near the cloaca | Temporary sperm storage before mating |\n\nSperm path: testes → vasa efferentia → kidney (Bidder's canal) → urino-genital duct → cloaca. The urinary and genital tracts share the duct — hence \"urino-genital\"."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Female Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **Two ovaries** | Near the kidneys, attached by mesovarium; size varies seasonally | Produce ova and **oestrogen** |\n| **Two oviducts** | Long, coiled tubes running independently on either side | Transport ova; secrete albumen and jelly |\n| **Ovisac / uterus** | Enlarged posterior end of each oviduct opening into the **cloaca** | Temporarily stores eggs before laying |\n\n**Egg structure:** each ovum is black-and-white pigmented (animal pole dark), surrounded by a protective **jelly coat** secreted by the oviduct — the jelly swells in water, protecting and anchoring the eggs."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Breeding and Fertilisation\n\n1. **Breeding season:** monsoon; males croak (vocal sacs) to attract females.\n2. **Amplexus:** the male clasps the female's back with his nuptial pads.\n3. **External fertilisation:** the female sheds hundreds of eggs into water; the male releases sperm over them simultaneously.\n4. **Development in water:** jelly swells; the zygote develops into embryo → tadpole (aquatic larva with gills) → metamorphosis into an adult frog.\n\n**Contrast with earthworm:** frog is dioecious with external fertilisation and indirect development; earthworm is hermaphrodite with internal (cocoon) fertilisation and direct development."
+      },
+      {
+        "type": "fact",
+        "content": "**Frog reproduction — male vs female, classified**\n\n| Feature | Male | Female |\n|---|---|---|\n| Gonad | Two yellow ovoid testes | Two lobed ovaries (size varies with season) |\n| Ducts | Vasa efferentia &#8594; Bidder's canal &#8594; urinogenital duct | Oviducts (Mullerian) open at ovisac |\n| Shared pathway | Sperm travel WITH the urinary ducts (urogenital) | Ova travel separately from urine |\n| Copulation | Amplexus — male clasps female's back | No intromission; external fertilisation |\n| Gamete release | Sperm released over eggs in water | Hundreds to thousands of ova in strings |\n| Development | — | Tadpole larva &#8594; metamorphosis to adult |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Conceptual Relationships\n\n- **Topics 43–46 → here:** completes the frog's organ systems.\n- **Here → Topic 44:** hermaphrodite (earthworm) vs dioecious (frog) — two reproductive strategies compared.\n- **Here → Class 12 (reproduction):** hormonal control of breeding and metamorphosis deepen there.\n- **Here → ecology:** egg masses and tadpoles are a food-web link in ponds; breeding synchronises with the monsoon."
+      },
+      {
+        "type": "fact",
+        "content": "**Deep dive — why external fertilisation still works.** Frogs trade parental care for numbers: one amplexus releases thousands of eggs, and the jelly coat swells in water to protect and oxygenate them. The gamble is that enough tadpoles survive pond predators. Note the NEB-favourite contrast with the earthworm: earthworm = hermaphrodite, internal exchange, cocoon, direct development; frog = dioecious, external fertilisation, larval stage. Same goal — gene delivery to the next generation — via opposite strategies."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Exam Orientation\n\n### 6.1 Previous year questions\n\nNo frog reproductive question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 6.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe the male reproductive system of the frog.**\nAnswer: Two yellowish **testes** are attached to the kidneys by the mesorchium; they produce sperm and testosterone. Several **vasa efferentia** carry sperm from each testis into the kidney, where the **Bidder's canal** collects them; sperm then travel along the **urino-genital ducts** (shared with the ureters) to a small **seminal vesicle** near the cloaca, and are released through the cloaca during mating. The shared duct is why the tract is called urino-genital.\n\n**Q2 (3m) — Describe the female reproductive system of the frog and the structure of its egg.**\nAnswer: Two **ovaries** near the kidneys produce ova and oestrogen; their size varies with the breeding season. Two long coiled **oviducts** run independently to the cloaca, enlarging into **ovisacs (uterus)** that store eggs before laying; their walls secrete the albumen and the **jelly coat**. Each ovum is pigmented — dark animal pole, light vegetative pole — and is released in water, where the jelly swells to protect and anchor the egg mass; fertilisation is external.\n\n### 6.3 Common examination mistakes\n\n1. Saying fertilisation is internal — frog fertilisation is **external**, in water.\n2. Giving the testes an independent duct — sperm travel **through the kidney** (Bidder's canal) in the shared urino-genital duct.\n3. Calling the jelly coat part of the ovum — it is secreted by the **oviduct**.\n4. Saying development is direct — the frog has an aquatic **tadpole larva** (indirect development)."
+      },
+      {
+        "type": "fact",
+        "content": "A female frog may release 2,000–4,000 eggs in one spawning — overproduction in action."
+      },
+      {
+        "type": "fact",
+        "content": "The typhlosole (internal fold of the intestine) increases absorptive surface area."
+      },
+      {
+        "type": "fact",
+        "content": "The cerebral ganglion (\"brain\") sits above the oesophagus; the ventral nerve cord runs the length of the body."
+      },
+      {
+        "type": "fact",
+        "content": "Earthworms can regenerate severed anterior segments (to a limited extent)."
+      },
+      {
+        "type": "fact",
+        "content": "One pair of metanephridia per segment = ~100+ nephridia in a typical earthworm."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Male: testes → vasa deferentia → seminal vesicles → cloaca"
+      },
+      {
+        "type": "formula",
+        "content": "Female: ovaries → oviducts (jelly coat) → uterus → cloaca"
+      },
+      {
+        "type": "formula",
+        "content": "Fertilisation: external (in water) during amplexus"
+      },
+      {
+        "type": "formula",
+        "content": "Development: zygote → blastula → gastrula → tadpole → metamorphosis → adult"
+      },
+      {
+        "type": "formula",
+        "content": "Digestive: buccal → pharynx → oesophagus → crop → gizzard → intestine (typhlosole) → rectum → anus"
+      },
+      {
+        "type": "formula",
+        "content": "Nephridia: intersegmentary + septal + genital"
+      },
+      {
+        "type": "formula",
+        "content": "Circulatory: dorsal vessel → 5–6 hearts → ventral vessel → capillaries (closed)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Frogs fertilise internally. ✅ Eggs and sperm are shed in water",
+        "clarification": "external fertilisation."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "Earthworms have a CLOSED circulatory system (blood in vessels), not open."
+      },
+      {
+        "misconception": "The crop STORES food; the gizzard GRINDS it (like a chicken's gizzard)",
+        "clarification": "they are different organs."
+      },
+      {
+        "misconception": "Nephridia types",
+        "clarification": "intersegmentary (perivisceral) connect two segments; septal are at septa; genital in the clitellum region."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "Earthworms are hermaphrodites but STILL cross-fertilise (exchange sperm with a partner)."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "The ventral nerve cord is the main nerve structure; the cerebral ganglion (brain) is above the oesophagus."
+      },
+      {
+        "misconception": "Excretion",
+        "clarification": "earthworms excrete ammonia (urea) in moist environments; they do NOT produce urea like mammals in large amounts."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "Frogs have EXTERNAL fertilisation (in water), NOT internal."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "The male does NOT have a copulatory organ; he releases sperm over the eggs during amplexus."
+      },
+      {
+        "misconception": "Amplexus",
+        "clarification": "male grasps the female (axillary in Rana, inguinal in some frogs) to coordinate egg and sperm release."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "The oviduct adds a jelly coat to the eggs; the jelly protects the eggs in water."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "Tadpoles have gills + tail; adults have lungs + no tail (metamorphosis)."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "The testes are kidney-shaped and lie along the dorsal body wall; the ovaries are lobed and also on the dorsal wall."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "Distinguish between key concepts in Protista and Protozoa."
+      },
+      {
+        "misconception": "Confusion about Frog: Reproductive system (male and female reproductive organs)",
+        "clarification": "Understand the differences between similar topics."
+      },
+      {
+        "misconception": "❌ Frogs fertilise internally. ✅ Eggs and sperm are shed in water",
+        "clarification": "external fertilisation."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Frog digits: 4 fore + 5 hind (webbed).",
+    "Amphibian = amphi (both) + bios (life) = land + water.",
+    "Tympanum = ear; Nictitating membrane = third eyelid.",
+    "Tadpole = tail + gills; Adult = no tail + lungs.",
+    "Frog reproduction = EXTERNAL + amplexus + water.",
+    "Male = no copulatory organ; Female = oviducts with jelly coat.",
+    "Tadpole = gills + tail; Adult = lungs + no tail.",
+    "Bio-indicator = sensitive skin = early warning of pollution.",
+    "Focus on definitions and classifications.",
+    "Use diagrams to understand Protista and Protozoa.",
+    "Draw and label the external anatomy of Rana tigrina.",
+    "Explain the habit and habitat of the frog.",
+    "Differentiate the forelimbs and hindlimbs.",
+    "State the adaptations to amphibious life.",
+    "Explain metamorphosis (tadpole → frog).",
+    "Why is the frog a good bio-indicator?",
+    "Draw and label the male reproductive system.",
+    "Draw and label the female reproductive system.",
+    "Explain external fertilisation and amplexus.",
+    "Describe the development from egg to adult.",
+    "State the ecological importance of frogs.",
+    "Protista and Protozoa is frequently tested.",
+    "Sexual dimorphism features (vocal sac, nuptial pad) are quick MCQ marks — memorise them.",
+    "Digestive: C-G-T (Crop store, Gizzard grind, Typhlosole absorb).",
+    "Circulatory = CLOSED (blood in vessels).",
+    "Nephridia = intersegmentary + septal + genital.",
+    "Reproductive = hermaphrodite + cross-fertilisation + cocoon.",
+    "Draw and label the digestive system of Pheretima.",
+    "Explain the excretory system (nephridia types).",
+    "Describe the earthworm's nervous system: a circumpharyngeal ring (supra- and sub-pharyngeal ganglia joined around the pharynx) and a double ventral nerve cord with segmental ganglia and lateral nerves — a ladder-like plan with distributed control, which is why an earthworm keeps moving even when cut in half."
+  ],
+  "timeSavers": [
+    "Male: testes on kidneys (mesorchium) → vasa efferentia → Bidder's canal in kidney → urino-genital duct → seminal vesicle → cloaca; shared urinary-genital duct.",
+    "Female: ovaries (seasonal size) → long coiled oviducts secreting albumen and jelly → ovisacs/uterus → cloaca.",
+    "Breeding: monsoon; amplexus with nuptial pads; external fertilisation in water; jelly-swollen egg masses; tadpole larva; metamorphosis — indirect development.",
+    "Metamorphosis (egg → tadpole → frog) links reproduction to development — mention larval adaptations.",
+    "Reproduction: paired gonads, external fertilisation during amplexus.",
+    "Dimorphism: vocal sac and nuptial pad mark the male.",
+    "**Urino-genital duct:** in the male frog one duct serves urine and sperm — a primitive vertebrate condition retained in amphibians.",
+    "Digestive: crop (store) + gizzard (grind) + typhlosole (absorb).",
+    "Nervous: cerebral ganglion + ventral nerve cord + segmental ganglia.",
+    "Excretory: metanephridia (intersegmentary, septal, genital).",
+    "Circulatory: closed system; 5–6 heart-like vessels.",
+    "Reproductive: hermaphrodite; cross-fertilisation; clitellum forms cocoon.",
+    "Economic: soil aeration, humus, bioremediation, soil health indicator.",
+    "NEB expects labelled diagrams of the digestive, excretory, and reproductive systems.",
+    "The typhlosole (intestine fold) and the crop/gizzard distinction are common exam points.",
+    "Nephridia types (intersegmentary, septal, genital) are a frequent short-answer.",
+    "Copulation and cocoon formation are a favourite long-answer.",
+    "Learn the digestive pathway (buccal to anus).",
+    "Differentiate crop (storage) and gizzard (grinding).",
+    "List the three types of nephridia by where they open: septal (into the intestine via septal funnels), integumentary (directly to the outside through the body wall) and pharyngeal (into the pharynx) — the naming rule is the opening, not the structure.",
+    "Explain copulation and cocoon formation.",
+    "State the economic importance of earthworms.",
+    "Nervous system — a central nervous system of paired cerebral ganglia (brain) above the pharynx, circumpharyngeal connectives and a ventral nerve cord with segmental ganglia and lateral nerves; the brain inhibits rather than commands movement. Example: decerebrate earthworms move MORE vigorously — the brain's main job here is inhibition, a classic physiological surprise.",
+    "Excretory (metanephridia) — each segment (from 3rd onward) bears a pair of nephridia: a ciliated nephrostome opening into the coelom, a coiled tubule through three loops, and a nephridiopore opening to the exterior; they extract coelomic fluid and blood waste. Example: enteronephric nephridia dump waste INTO the intestine where it moistens faeces — excretion recruited for osmoregulation.",
+    "Closed circulatory system — blood stays in vessels: dorsal vessel (contractile, pumps forward), five pairs of lateral hearts (4th–7th segments) pumping down to the ventral vessel, plus sub-neural and lateral neural vessels; blood lacks cells and respiratory pigment is haemoglobin dissolved in plasma. Example: the five 'hearts' are contractile arches, not chambers — the dorsal vessel is the true pump.",
+    "Hermaphroditic reproduction — both sexes in one animal: testes (segments 10–11), seminal vesicles (9–13), ovaries (13), oviducts, spermathecae (4 pairs, segments 6–9) for stored partner sperm; cross-fertilisation via protandry. Example: sperm from one worm's prostate is stored in the partner's four spermathecae until egg release weeks later — storage organs decouple mating from breeding.",
+    "Copulation and cocoon — two worms align ventro-ventrally in opposite directions, exchange sperm mutually into spermathecae, separate, then the clitellum secretes a mucus band that hardens into a cocoon receiving eggs, sperm and albumen; fertilisation occurs IN the cocoon, not in the body. Example: each cocoon yields 1–20 young after 2–3 weeks — the worm's whole sexual life compresses into one glue-sealed capsule.",
+    "Economic importance — vermicomposting, soil aeration, use as fish bait and medicine (traditional), and as pollution bio-indicators (absence signals contaminated soil). Example: a household vermicompost unit converts kitchen waste to fertiliser in ~45 days — one worm bin replaces a bag of urea per season.",
+    "NEB expects labelled male and female reproductive diagrams.",
+    "External fertilisation + amplexus is a very common long-answer."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Describe the external anatomy of Rana tigrina.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain the habit and habitat of the frog.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Differentiate the forelimbs and hindlimbs of the frog.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "State the adaptations of the frog to an amphibious life.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "State the taxonomic position of Rana tigrina.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe the male reproductive system of the frog.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe the female reproductive system of the frog.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain external fertilisation and amplexus.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe the development of the frog from egg to adult.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "State the ecological importance of frogs.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "state + explain the main idea of \"Frog: Reproductive system (male and female reproductive o…\" with one example.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "compare \"Frog\" with the related idea from a neighbouring unit.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "solve / apply for \"Frog: Reproductive system (male and female reproductive o…\" and verify the answer is plausible.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe the key features of Protista and Protozoa.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe the digestive system of Pheretima.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The frog's hindlimbs have how many digits?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The external eardrum of a frog is called:",
+      "options": [
+        "Tympanum",
+        "Nictitating membrane",
+        "Webbed foot",
+        "Lateral line"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The transparent third eyelid of a frog is the:",
+      "options": [
+        "Tympanum",
+        "Nictitating membrane",
+        "Web",
+        "Claw"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A frog tadpole has:",
+      "options": [
+        "Lungs and no tail",
+        "Gills and a tail",
+        "No tail and lungs",
+        "Gills and no tail"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Frog fertilisation is:",
+      "options": [
+        "Internal",
+        "External",
+        "Both",
+        "No fertilisation"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The male's grip on the female during reproduction is called:",
+      "options": [
+        "Copulation",
+        "Amplexus",
+        "Mating",
+        "Pairing"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The frog male has:",
+      "options": [
+        "A copulatory organ",
+        "No copulatory organ",
+        "A penis",
+        "A cloaca only"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The tadpole has:",
+      "options": [
+        "Lungs and no tail",
+        "Gills and a tail",
+        "No gills and no tail",
+        "Lungs and a tail"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The grinding organ in the earthworm is the:",
+      "options": [
+        "Crop",
+        "Gizzard",
+        "Typhlosole",
+        "Pharynx"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The internal fold that increases the intestine absorptive area is the:",
+      "options": [
+        "Crop",
+        "Gizzard",
+        "Typhlosole",
+        "Clitellum"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Earthworms have a ______ circulatory system.",
+      "options": [
+        "Open",
+        "Closed",
+        "No",
+        "Lymphatic"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The excretory organs of earthworms are called:",
+      "options": [
+        "Nephrons",
+        "Metanephridia",
+        "Malpighian tubules",
+        "Flame cells"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Male: testes on kidneys (mesorchium) → vasa efferentia → Bidder's canal in kidney → urino-genital duct → seminal vesicle → cloaca; shared urinary-genital duct.",
+      "Female: ovaries (seasonal size) → long coiled oviducts secreting albumen and jelly → ovisacs/uterus → cloaca.",
+      "Breeding: monsoon; amplexus with nuptial pads; external fertilisation in water; jelly-swollen egg masses; tadpole larva; metamorphosis — indirect development.",
+      "**Urino-genital duct:** in the male frog one duct serves urine and sperm — a primitive vertebrate condition retained in amphibians.",
+      "**Relation:** Male: testes → vasa deferentia → seminal vesicles → cloaca",
+      "**Relation:** Female: ovaries → oviducts (jelly coat) → uterus → cloaca",
+      "**Relation:** Fertilisation: external (in water) during amplexus",
+      "**Relation:** Development: zygote → blastula → gastrula → tadpole → metamorphosis → adult",
+      "**Relation:** Digestive: buccal → pharynx → oesophagus → crop → gizzard → intestine (typhlosole) → rectum → anus",
+      "**Relation:** Nephridia: intersegmentary + septal + genital",
+      "**Relation:** Circulatory: dorsal vessel → 5–6 hearts → ventral vessel → capillaries (closed)",
+      "**Frog: Reproductive system (male and female reproductive organs)** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Male: testes on kidneys (mesorchium) → vasa efferentia → Bidder's canal in kidney → urino-genital duct → seminal vesicle → cloaca; shared urinary-genital duct.",
+      "Female: ovaries (seasonal size) → long coiled oviducts secreting albumen and jelly → ovisacs/uterus → cloaca.",
+      "Breeding: monsoon; amplexus with nuptial pads; external fertilisation in water; jelly-swollen egg masses; tadpole larva; metamorphosis — indirect development.",
+      "Metamorphosis (egg → tadpole → frog) links reproduction to development — mention larval adaptations.",
+      "**Key relation:** Male: testes → vasa deferentia → seminal vesicles → cloaca"
+    ],
+    "laq8Marks": [
+      "Male: testes on kidneys (mesorchium) → vasa efferentia → Bidder's canal in kidney → urino-genital duct → seminal vesicle → cloaca; shared urinary-genital duct.",
+      "Female: ovaries (seasonal size) → long coiled oviducts secreting albumen and jelly → ovisacs/uterus → cloaca.",
+      "Breeding: monsoon; amplexus with nuptial pads; external fertilisation in water; jelly-swollen egg masses; tadpole larva; metamorphosis — indirect development.",
+      "Metamorphosis (egg → tadpole → frog) links reproduction to development — mention larval adaptations.",
+      "**Key relation:** Male: testes → vasa deferentia → seminal vesicles → cloaca",
+      "**Urino-genital duct:** in the male frog one duct serves urine and sperm — a primitive vertebrate condition retained in amphibians.",
+      "**Relation:** Male: testes → vasa deferentia → seminal vesicles → cloaca",
+      "**Relation:** Female: ovaries → oviducts (jelly coat) → uterus → cloaca"
+    ],
+    "mcqCheck": {
+      "question": "The frog's hindlimbs have how many digits?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The frog's hindlimbs have how many digits?",
+    "saq": "5-mark SAQ: The earthworm's internal systems are well adapted to its soil-dwelling life. The digestive system (buccal cavity → crop → gizzard → intestine with typhlosole) processes decaying matter. The closed circulatory system has 5–6 heart-like vessels. The excretory system uses metanephridia (intersegmentary, septal, genital). The nervous system (cerebral ganglion + ventral nerve cord) coordinates peristaltic movement. Reproduction is hermaphroditic with cross-fertilisation and cocoon formation by the clitellum. Earthworms are ecologically and agriculturally important. Use Male: testes → vasa deferentia → seminal vesicles → cloaca. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Frog: Reproductive system (male and female reproductive organs)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 34,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/faunal-diversity/11-frog-reproductive-system-male-and-female-reproductive-organs.json",
+      "content/notes/concepts/class-11/biology/faunal-diversity/04-earthworm-excretory-nervous-and-reproductive-systems.json",
+      "content/notes/concepts/class-11/biology/faunal-diversity/07-frog-reproductive-system-male-and-female-reproductive-organs.json"
+    ]
+  },
+  "emptySlots": []
+}

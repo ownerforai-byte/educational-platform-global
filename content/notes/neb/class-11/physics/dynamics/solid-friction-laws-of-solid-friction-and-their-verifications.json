@@ -1,0 +1,754 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "dynamics",
+  "unitTitle": "Dynamics",
+  "topicSlug": "solid-friction-laws-of-solid-friction-and-their-verifications",
+  "topicTitle": "Solid friction: laws of solid friction and their verifications",
+  "syllabusOrder": 15,
+  "neb": {
+    "priorityScore": 75,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/dynamics/05-solid-friction-laws-of-solid-friction-and-their-verifications.json",
+      "content/notes/concepts/class-11/physics/dynamics/05-solid-friction-laws-and-verifications.json",
+      "content/notes/concepts/class-11/physics/dynamics/05-solid-friction.json"
+    ],
+    "noteArchives": [
+      "dynamics/05-solid-friction.json",
+      "dynamics/05-solid-friction-laws-and-verifications-2.json",
+      "dynamics/05-solid-friction-laws-of-solid-friction-and-their-verifications.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/dynamics/topics/solid-friction-laws-of-solid-friction-and-their-verifications",
+    "legendHref": "/legend/class-11-notes/physics/dynamics/solid-friction-laws-of-solid-friction-and-their-verifications",
+    "exercisesHref": "/class-11-notes/physics/chapters/dynamics/topics/solid-friction-laws-of-solid-friction-and-their-verifications/exercises"
+  },
+  "notes": [
+    "Definition of Solid Friction: Force opposing relative motion (or tendency of motion) between two solid surfaces in contact. Acts tangentially at the interface. Always opposes actual or impending motion.",
+    "Types of Solid Friction: (1) Static friction — acts when bodies are at rest relative to each other; self-adjusting up to a maximum value f_s(max) = μ_s N. (2) Kinetic (dynamic) friction — acts during sliding; constant magnitude f_k = μ_k N. (3) Rolling friction — much smaller than sliding friction.",
+    "Law 1 — Independence of Apparent Area: The force of friction is independent of the apparent area of contact, provided the normal reaction remains the same. A brick lying flat or on its edge experiences the same frictional force if weight is unchanged.",
+    "Law 2 — Proportionality to Normal Reaction: The limiting frictional force is directly proportional to the normal reaction between the surfaces: f_max = μN, where μ is the coefficient of friction. This defines μ as the ratio f_max/N.",
+    "Law 3 — Dependence on Nature of Surfaces: Friction depends on the materials and roughness of the contacting surfaces. Smooth glass-on-glass has low μ; rubber-on-concrete has high μ. Lubrication reduces μ dramatically.",
+    "Law 4 — Static vs Kinetic: Limiting static friction is greater than kinetic friction (μ_s > μ_k). Once motion begins, less force is needed to maintain it. This explains why starting a heavy object requires more effort than keeping it moving.",
+    "Law 5 — Direction of Friction: Friction always acts opposite to the direction of relative motion (kinetic) or impending motion (static). It is a passive force — it arises only in response to an applied force.",
+    "Verification by Horizontal Surface Method: Place a block on a horizontal table. Attach a spring balance horizontally. Pull gradually until the block just starts moving. Record the reading (= limiting friction f_max). Repeat with different weights on the block. Plot f_max vs N — straight line through origin confirms f ∝ N. Slope gives μ.",
+    "Verification by Inclined Plane Method: Place a block on an adjustable inclined plane. Gradually increase the angle θ until the block just begins to slide. At this critical angle (angle of repose), tan θ = μ. Measure θ for different surface combinations. Confirms μ depends on surface nature, not area or mass.",
+    "Coefficient of Friction Values: Steel on steel (dry): μ ≈ 0.6; wood on wood: μ ≈ 0.3–0.5; ice on ice: μ ≈ 0.03; rubber on dry concrete: μ ≈ 0.8; lubricated metal: μ ≈ 0.05.",
+    "# Solid friction: laws of solid friction and their verifications\n\n## 1. Introduction\nPhysical picture of **Solid friction** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Dynamics fill pass.\n\n## 2. Concepts and laws\n### Solid friction: laws of solid friction and their verifications\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Solid friction — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Solid friction — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Solid friction — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Solid friction — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Friction vs applied force — static plateau then kinetic\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"210\" x2=\"580\" y2=\"210\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"210\" x2=\"80\" y2=\"50\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M90 200 L 300 90 L 310 90 L 560 140\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"300\" y1=\"90\" x2=\"300\" y2=\"210\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"4 4\"/><text x=\"180\" y=\"70\" fill=\"#1d4ed8\">static (rises with F)</text><text x=\"470\" y=\"120\" fill=\"#166534\">kinetic (constant)</text><text x=\"300\" y=\"235\" fill=\"#374151\">F = &#956;sN at slipping</text><text x=\"90\" y=\"45\" fill=\"#111827\">friction</text><text x=\"590\" y=\"230\" fill=\"#111827\">applied F</text></g></svg>\n```",
+    "**Friction — the laws classified**\n\n| Law | Statement | Verification |\n|---|---|---|\n| Limiting F | Proportional to normal | F = mu N |\n| Independence | Of apparent area | Blocks of different faces |\n| Independence | Of speed (slow) | Same pull at any slow speed |",
+    "## Newton's laws and momentum",
+    "Newton's first law: an object stays at rest or uniform motion unless a net force acts. Second law: F = ma (net force = rate of change of momentum). Third law: every action has an equal and opposite reaction. Momentum p = mv, impulse = Ft = Δp, and momentum is conserved in collisions (elastic: KE kept; inelastic: KE lost). Friction opposes relative motion; equilibrium means net force and torque are zero. A free-body diagram is the first step of every problem.",
+    "## Diagrams",
+    "### Diagram: Free-body diagram (Wikimedia Commons)\n\n![Free-body diagram (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Free_body_diagram.svg)",
+    "### Diagram: Solid friction laws of solid friction and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction laws of solid friction and - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction laws of solid friction and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Solid friction laws of solid friction and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction laws of solid friction and - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction laws of solid friction and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Solid friction laws of solid friction and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction laws of solid friction and - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction laws of solid friction and - figure 5</text>\n</svg>\n```",
+    "**What friction is:** a contact force that opposes relative motion (or its tendency) between two surfaces in contact. It acts parallel to the contact surface. Static friction (no sliding) and kinetic friction (sliding) are the two main types.",
+    "**Static vs kinetic friction**\n\n| Property | Static friction | Kinetic friction |\n|---|---|---|\n| Acts when | no relative sliding | surfaces sliding |\n| Magnitude | self-adjusting, $0 \\le f_s \\le \\mu_s N$ | nearly constant, $f_k = \\mu_k N$ |\n| Coefficient | $\\mu_s$ (larger) | $\\mu_k$ (smaller, $\\mu_k < \\mu_s$) |\n| Direction | opposes *impending* motion | opposes actual sliding |\n| On an incline | slips when $\\tan\\theta > \\mu_s$ | $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$ |",
+    "**Laws of friction and their limits**\n\n| Law | Statement | Limit / caveat |\n|---|---|---|\n| Normal dependence | $f \\propto N$ | holds for dry surfaces; fails under lubrication |\n| Area independence | f independent of apparent area | true only for *apparent* area; real contact area &#8746; N |\n| Speed independence | $f_k$ roughly speed-independent | only at moderate speeds |\n| Material pair dependence | &#956; depends on both surfaces | rubber-on-road &#8776; 1; ice-on-ice &#8776; 0.05 |",
+    "### Deep dive: the two-coefficient picture\n\nFriction is really two regimes separated by the point of slipping. While the surfaces are static, friction self-adjusts from 0 up to a ceiling $f_s \\le \\mu_s N$; the moment sliding starts it drops to the roughly constant kinetic value $f_k = \\mu_k N$, with $\\mu_k < \\mu_s$ — which is why a heavy crate jerks loose and then slides more easily. The classic laws (independent of apparent area, proportional to normal reaction) hold for dry, unlubricated surfaces; the area-independence is *apparent*-area only, because the real microscopic contact area grows in proportion to $N$. On an incline, slipping begins at $\\tan\\theta = \\mu_s$, giving a clean experimental route to $\\mu_s$ that NEB asks as a verification practical.",
+    "```svg Friction vs applied force — rise, peak, drop to kinetic\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"60\"/></g><path d=\"M100 220 L 240 100\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M240 100 L 280 130\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><path d=\"M280 130 L 560 130\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"150\" y=\"140\" fill=\"#1d4ed8\">static: f = applied</text><text x=\"240\" y=\"85\" text-anchor=\"middle\" fill=\"#991b1b\">peak &#956;sN</text><text x=\"420\" y=\"118\" fill=\"#166534\">kinetic: &#956;kN (constant)</text><text x=\"90\" y=\"55\" fill=\"#111827\">f</text><text x=\"590\" y=\"240\" fill=\"#111827\">applied force</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\">slip starts when applied force exceeds &#956;sN; friction then drops to &#956;kN</text></svg>\n```",
+    "**Laws of friction:** (1) Friction is independent of the apparent area of contact (to a good approximation). (2) Maximum static friction and kinetic friction are both proportional to the normal reaction: f_s(max) = μ_sN, f_k = μ_kN. (3) μ_k < μ_s — it is harder to start sliding than to keep sliding.",
+    "**Static friction is a variable force:** it matches the applied force up to a maximum: f_s ≤ μ_sN. If you push with 30 N and the object doesn't move, f_s = 30 N (not μ_sN). Only at the point of slipping does f_s = μ_sN.",
+    "**Angle of friction (λ):** the angle between the normal reaction and the resultant reaction (normal + friction) when slipping is about to occur. tan λ = μ_s. The resultant reaction makes angle λ with the normal.",
+    "**Angle of repose (θ_r):** the steepest angle of a slope at which a body just remains at rest. At this angle, mg sin θ_r = μ_s mg cos θ_r → tan θ_r = μ_s. So θ_r = λ — the angle of repose equals the angle of friction.",
+    "**Worked example — body on a slope:** a 10 kg block on a 25° slope (μ_s = 0.5). Does it slide? tan 25° = 0.466 < 0.5 → no, it stays. Static friction = mg sin 25° = 41.5 N (less than μ_sN = 0.5 × 92.4 = 46.2 N).",
+    "**Worked example — pulling a block:** a 5 kg block on a horizontal surface (μ_k = 0.3). Pulled by a 20 N force at 30° above horizontal. Normal N = mg − F sin 30° = 49 − 10 = 39 N. Friction = 0.3 × 39 = 11.7 N. Net force = 20 cos 30° − 11.7 = 5.6 N. a = 5.6/5 = 1.12 m/s².",
+    "**NEB exam focus:** distinguish static vs kinetic friction; solve slope problems (does it slide? find acceleration); angle of repose and its equality with angle of friction; pulling/pushing at an angle (changes the normal, hence friction).",
+    "```svg Incline verification — block slips when tanθ = μs\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><path d=\"M100 200 L 520 200 L 520 90 Z\" fill=\"#f3f4f6\" stroke=\"#6b7280\"/><rect x=\"300\" y=\"155\" width=\"60\" height=\"34\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"140\" y=\"225\" fill=\"#6b7280\" font-size=\"12\">raise θ slowly</text><text x=\"420\" y=\"120\" fill=\"#374151\">slips when tan θ = &#956;s</text><text x=\"320\" y=\"245\" text-anchor=\"middle\" fill=\"#374151\">mg sin θ (down slope) vs &#956;s mg cos θ (up slope)</text></svg>\n```",
+    "### Diagram: Solid friction laws and verifications - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction laws and verifications - figure 4 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction laws and verifications - figure 4</text>\n</svg>\n```",
+    "### Diagram: Solid friction laws and verifications - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction laws and verifications - figure 5 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction laws and verifications - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Force That Opposes Every Push\n\nFriction is the contact force opposing relative (or attempted) motion between surfaces. It is indispensable — walking, brakes, nail grips — and costly — worn engines, wasted fuel. The syllabus asks for the laws of solid friction and their experimental verifications, plus incline numericals.",
+    "## 2. Fundamental Concepts\n\n| Term | Definition |\n|---|---|\n| **Static friction** | Opposes the *start* of motion; self-adjusting up to a maximum |\n| **Limiting friction** | Maximum static friction just before sliding begins: $f_s^{max} = \\mu_s N$ |\n| **Kinetic friction** | Opposes motion once sliding: $f_k = \\mu_k N$, roughly constant and slightly less than limiting friction |\n| **Normal reaction** | The surface's perpendicular push: $N = mg$ on level ground, $mg\\cos\\theta$ on an incline |\n| **Coefficient of friction (μ)** | Ratio of friction to normal reaction — dimensionless, typically 0.05–1.5 |\n\n### 2.1 Laws of solid friction\n\n1. Friction acts **opposite to the direction of attempted/actual relative motion**, along the surfaces in contact.\n2. Friction is **proportional to the normal reaction**: $f \\propto N$.\n3. Friction is **independent of the apparent area of contact** (for a given normal reaction).\n4. Kinetic friction is **independent of the relative velocity** (at ordinary speeds).\n5. Kinetic friction is slightly **less than limiting static friction**.\n\n### 2.2 Experimental verifications\n\n- **Proportional to N:** a block on a table is pulled by a spring balance at constant speed; repeat with weights stacked on the block — the reading scales with total weight; a graph of f against N is a straight line whose slope is μ.\n- **Independent of area:** repeat with the block on different faces (different contact areas) — the balance reading is unchanged.\n- **Independent of speed:** pull at different steady speeds — the reading stays (approximately) constant.\n- **Angle of repose:** a block on an adjustable incline just slides at angle θ_r; resolving gives $\\mu = \\tan\\theta_r$ — a direct measurement.\n\n### 2.3 Incline relations\n\n| Quantity | Formula |\n|---|---|\n| On the point of sliding down | $\\mu_s = \\tan\\theta_r$ (angle of repose) |\n| Sliding down with friction | $a = g(\\sin\\theta - \\mu\\cos\\theta)$ |\n| Force to pull up the incline at constant speed | $F = mg(\\sin\\theta + \\mu\\cos\\theta)$ |",
+    "## 3. Worked Numericals\n\n**Q1 (3m, 2023):** A block of mass 5 kg rests on a horizontal plane. The coefficient of static friction is 0.4. What horizontal force is needed to start the block moving? (g = 10 m/s²)\n$N = mg = 50$ N; $f_{limiting} = \\mu_s N = 0.4 \\times 50 = 20$ N. **A force just over 20 N starts the motion.**\n\n**Q2 (3m, 2021):** A block of mass 10 kg rests on a rough inclined plane of angle 30°. If the coefficient of friction is 0.2, find the frictional force (and the acceleration). (g = 10 m/s²)\n$N = mg\\cos30° = 100 \\times 0.866 = 86.6$ N; $f = \\mu N = 0.2 \\times 86.6 = 17.3$ N.\nDriving component: $mg\\sin30° = 50$ N > 17.3 N, so it slides: $a = g(\\sin30° - \\mu\\cos30°) = 10(0.5 - 0.173) = 3.27$ m/s².\n**Friction ≈ 17.3 N up the plane; a ≈ 3.3 m/s² down the plane.**\n\n**Q3 (3m, 2024):** A block just begins to slide down a rough incline when the angle of inclination is 30°. Calculate the coefficient of static friction.\nAt the point of sliding, gravity's component equals limiting friction: $mg\\sin\\theta = \\mu mg\\cos\\theta → \\mu = \\tan\\theta = \\tan30° = 0.577$. **μ ≈ 0.58.**",
+    "## 4. Conceptual Relationships\n\n- **To Topic 13:** friction is a contact force entering Newton's-law applications; the incline formulas combine the second law with friction.\n- **To Work/Energy (Unit 5):** friction dissipates mechanical energy as heat — the reason slides stop.\n- **To Circular Motion:** friction supplies the centripetal force for cornering vehicles (banking topic).\n- **To real life:** tyres, brakes, belts and nails need friction; engines and skates fight it with lubrication (replacing solid with fluid friction).",
+    "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Dynamics | Friction | A block of mass 5 kg rests on a horizontal plane. The coefficient of static friction is 0.4. What horizontal force is needed to start the block moving? | 3 | Numerical |\n| 2077/2021 | Dynamics | Friction | A block of mass 10 kg rests on a rough inclined plane of angle 30 degrees with the horizontal. If the coefficient of friction is 0.2, find the magnitude of frictional force. | 3 | Numerical |\n| 2080/2024 | Mechanics | Friction | A block just begins to slide down a rough incline when the angle of inclination is 30°. Calculate the coefficient of static friction between the block and the plane. | 3 | Numerical |\n\n### 5.2 Model answers — see worked numericals in §3.\n\n### 5.3 Common examination mistakes\n\n1. Using $N = mg$ on an incline — there $N = mg\\cos\\theta$.\n2. Forgetting that static friction **self-adjusts** — it equals the applied force up to its limit, not always μN.\n3. Saying friction depends on contact area — the law says it does not.\n4. Confusing the angle of repose relation ($\\mu = \\tan\\theta_r$) with $\\sin$ or $\\cos$.\n5. Mixing μ_s and μ_k in one problem without saying which.",
+    "**Friction types and laws (classified)**\n\n| Type | When it acts | Size |\n|---|---|---|\n| Static | Before sliding starts | Adjusts up to μ_sN |\n| Kinetic | During sliding | μ_kN, roughly constant |\n| Rolling | Wheel contact | Much smaller |\n| Limiting | Just at slip | Maximum static value |",
+    "**Angle of repose and inclination**\n\n| Quantity | Relation | Meaning |\n|---|---|---|\n| Angle of repose | tanθ = μ_s | Slide begins at θ |\n| On incline at rest | f = mg sinθ | Friction equals pull |\n| Sliding down | a = g(sinθ − μ_k cosθ) | Net acceleration |\n| Just slipping | μ_s = tanθ_limit | Measurement method |",
+    "```svg Friction grows to a limit, then drops\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M110 160 L 560 160\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M110 160 L 110 40\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M110 160 L 300 60\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M300 75 L 540 75\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"330\" y=\"60\" fill=\"#a16207\" font-size=\"12\">kinetic μ_kN</text><text x=\"310\" y=\"45\" fill=\"#1d4ed8\" font-size=\"12\">limiting μ_sN</text><text x=\"320\" y=\"190\" fill=\"#6b7280\" font-size=\"12\">static adjusts; kinetic holds steady</text></g></svg>\n```",
+    "### Diagram: Solid friction - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction - figure 3</text>\n</svg>\n```",
+    "### Diagram: Solid friction - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction - figure 4</text>\n</svg>\n```",
+    "### Diagram: Solid friction - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Solid friction - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Solid friction - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Solid friction opposes relative motion between surfaces in contact. The laws state that friction is independent of apparent area, proportional to normal reaction, and depends on surface nature. Static friction exceeds kinetic friction. Verified experimentally using inclined plane and horizontal surface methods.",
+    "Friction is a contact force opposing relative motion. Static friction (variable, up to μ_sN) acts before sliding; kinetic friction (constant, μ_kN) acts during sliding, with μ_k < μ_s. The angle of repose equals the angle of friction (tan⁻¹μ_s). Slope problems, pulling/pushing at angles, and the distinction between static and kinetic friction are the key NEB topics.",
+    "Friction opposes attempted or actual relative motion along surfaces. **Static friction self-adjusts** up to the limiting value μ_sN; kinetic friction runs at μ_kN, slightly smaller and nearly speed-independent. The laws: friction opposes relative motion, is proportional to normal reaction, and ignores contact area — verified by spring-balance pulls with added weights (straight-line f–N graph), face-swaps (same reading) and the **angle of repose**, where μ = tan θ_r. Incline numericals flow from $N = mg\\cos\\theta$: a 5 kg block with μ_s = 0.4 needs just over 20 N to start (NEB 2023); a 10 kg block on 30° with μ = 0.2 feels 17.3 N of friction and slides at 3.3 m/s² (NEB 2021); a block just sliding at 30° fixes μ = tan 30° ≈ 0.58 (NEB 2024)."
+  ],
+  "specificConditions": [
+    "Normal Reaction Must Be Constant: Laws hold only when comparing surfaces under the same normal load. Changing N changes f proportionally but μ remains constant for given materials.",
+    "Dry Surfaces Assumed: Standard laws apply to dry (Coulomb) friction. Wet or lubricated surfaces follow fluid friction rules where viscosity matters.",
+    "Low Speeds: Kinetic friction is approximately constant at low speeds. At very high speeds, heating and surface deformation change μ.",
+    "Angle of Repose Equals Friction Angle: On an inclined plane, the angle at which sliding begins equals arctan(μ). This provides a direct experimental measure of μ without measuring forces."
+  ],
+  "importantStatements": [
+    "Statement 1: Limiting friction is directly proportional to the normal reaction between surfaces.",
+    "Statement 2: Friction is independent of the apparent area of contact for a given normal load.",
+    "Statement 3: Coefficient of friction depends solely on the nature and roughness of contacting surfaces.",
+    "Statement 4: Limiting static friction exceeds kinetic friction for the same pair of surfaces.",
+    "Statement 5: Angle of repose equals the angle whose tangent is the coefficient of static friction.",
+    "Friction opposes relative motion (or its tendency) between two surfaces in contact.",
+    "Maximum static friction and kinetic friction are both proportional to the normal reaction: f_max = μN.",
+    "μ_k < μ_s for most surface pairs — it is harder to start sliding than to keep sliding.",
+    "The angle of repose equals the angle of friction: θ_r = λ = tan⁻¹μ_s.",
+    "Friction is (approximately) independent of the apparent area of contact.",
+    "\"Friction always bills the motion.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Definition of Solid Friction: Force opposing relative motion (or tendency of motion) between two solid surfaces in contact. Acts tangentially at the interface. Always opposes actual or impending motion."
+      },
+      {
+        "type": "fact",
+        "content": "Types of Solid Friction: (1) Static friction — acts when bodies are at rest relative to each other; self-adjusting up to a maximum value f_s(max) = μ_s N. (2) Kinetic (dynamic) friction — acts during sliding; constant magnitude f_k = μ_k N. (3) Rolling friction — much smaller than sliding friction."
+      },
+      {
+        "type": "fact",
+        "content": "Law 1 — Independence of Apparent Area: The force of friction is independent of the apparent area of contact, provided the normal reaction remains the same. A brick lying flat or on its edge experiences the same frictional force if weight is unchanged."
+      },
+      {
+        "type": "fact",
+        "content": "Law 2 — Proportionality to Normal Reaction: The limiting frictional force is directly proportional to the normal reaction between the surfaces: f_max = μN, where μ is the coefficient of friction. This defines μ as the ratio f_max/N."
+      },
+      {
+        "type": "fact",
+        "content": "Law 3 — Dependence on Nature of Surfaces: Friction depends on the materials and roughness of the contacting surfaces. Smooth glass-on-glass has low μ; rubber-on-concrete has high μ. Lubrication reduces μ dramatically."
+      },
+      {
+        "type": "fact",
+        "content": "Law 4 — Static vs Kinetic: Limiting static friction is greater than kinetic friction (μ_s > μ_k). Once motion begins, less force is needed to maintain it. This explains why starting a heavy object requires more effort than keeping it moving."
+      },
+      {
+        "type": "fact",
+        "content": "Law 5 — Direction of Friction: Friction always acts opposite to the direction of relative motion (kinetic) or impending motion (static). It is a passive force — it arises only in response to an applied force."
+      },
+      {
+        "type": "fact",
+        "content": "Verification by Horizontal Surface Method: Place a block on a horizontal table. Attach a spring balance horizontally. Pull gradually until the block just starts moving. Record the reading (= limiting friction f_max). Repeat with different weights on the block. Plot f_max vs N — straight line through origin confirms f ∝ N. Slope gives μ."
+      },
+      {
+        "type": "fact",
+        "content": "Verification by Inclined Plane Method: Place a block on an adjustable inclined plane. Gradually increase the angle θ until the block just begins to slide. At this critical angle (angle of repose), tan θ = μ. Measure θ for different surface combinations. Confirms μ depends on surface nature, not area or mass."
+      },
+      {
+        "type": "fact",
+        "content": "Coefficient of Friction Values: Steel on steel (dry): μ ≈ 0.6; wood on wood: μ ≈ 0.3–0.5; ice on ice: μ ≈ 0.03; rubber on dry concrete: μ ≈ 0.8; lubricated metal: μ ≈ 0.05."
+      },
+      {
+        "type": "fact",
+        "content": "# Solid friction: laws of solid friction and their verifications\n\n## 1. Introduction\nPhysical picture of **Solid friction** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Dynamics fill pass.\n\n## 2. Concepts and laws\n### Solid friction: laws of solid friction and their verifications\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Diagrams and figures\n- **D1** — Solid friction — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Solid friction — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Solid friction — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Solid friction — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "**Friction — the laws classified**\n\n| Law | Statement | Verification |\n|---|---|---|\n| Limiting F | Proportional to normal | F = mu N |\n| Independence | Of apparent area | Blocks of different faces |\n| Independence | Of speed (slow) | Same pull at any slow speed |"
+      },
+      {
+        "type": "fact",
+        "content": "Newton's first law: an object stays at rest or uniform motion unless a net force acts. Second law: F = ma (net force = rate of change of momentum). Third law: every action has an equal and opposite reaction. Momentum p = mv, impulse = Ft = Δp, and momentum is conserved in collisions (elastic: KE kept; inelastic: KE lost). Friction opposes relative motion; equilibrium means net force and torque are zero. A free-body diagram is the first step of every problem."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Free-body diagram (Wikimedia Commons)\n\n![Free-body diagram (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Free_body_diagram.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "**What friction is:** a contact force that opposes relative motion (or its tendency) between two surfaces in contact. It acts parallel to the contact surface. Static friction (no sliding) and kinetic friction (sliding) are the two main types."
+      },
+      {
+        "type": "fact",
+        "content": "**Static vs kinetic friction**\n\n| Property | Static friction | Kinetic friction |\n|---|---|---|\n| Acts when | no relative sliding | surfaces sliding |\n| Magnitude | self-adjusting, $0 \\le f_s \\le \\mu_s N$ | nearly constant, $f_k = \\mu_k N$ |\n| Coefficient | $\\mu_s$ (larger) | $\\mu_k$ (smaller, $\\mu_k < \\mu_s$) |\n| Direction | opposes *impending* motion | opposes actual sliding |\n| On an incline | slips when $\\tan\\theta > \\mu_s$ | $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$ |"
+      },
+      {
+        "type": "fact",
+        "content": "**Laws of friction and their limits**\n\n| Law | Statement | Limit / caveat |\n|---|---|---|\n| Normal dependence | $f \\propto N$ | holds for dry surfaces; fails under lubrication |\n| Area independence | f independent of apparent area | true only for *apparent* area; real contact area &#8746; N |\n| Speed independence | $f_k$ roughly speed-independent | only at moderate speeds |\n| Material pair dependence | &#956; depends on both surfaces | rubber-on-road &#8776; 1; ice-on-ice &#8776; 0.05 |"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: the two-coefficient picture\n\nFriction is really two regimes separated by the point of slipping. While the surfaces are static, friction self-adjusts from 0 up to a ceiling $f_s \\le \\mu_s N$; the moment sliding starts it drops to the roughly constant kinetic value $f_k = \\mu_k N$, with $\\mu_k < \\mu_s$ — which is why a heavy crate jerks loose and then slides more easily. The classic laws (independent of apparent area, proportional to normal reaction) hold for dry, unlubricated surfaces; the area-independence is *apparent*-area only, because the real microscopic contact area grows in proportion to $N$. On an incline, slipping begins at $\\tan\\theta = \\mu_s$, giving a clean experimental route to $\\mu_s$ that NEB asks as a verification practical."
+      },
+      {
+        "type": "fact",
+        "content": "**Laws of friction:** (1) Friction is independent of the apparent area of contact (to a good approximation). (2) Maximum static friction and kinetic friction are both proportional to the normal reaction: f_s(max) = μ_sN, f_k = μ_kN. (3) μ_k < μ_s — it is harder to start sliding than to keep sliding."
+      },
+      {
+        "type": "fact",
+        "content": "**Static friction is a variable force:** it matches the applied force up to a maximum: f_s ≤ μ_sN. If you push with 30 N and the object doesn't move, f_s = 30 N (not μ_sN). Only at the point of slipping does f_s = μ_sN."
+      },
+      {
+        "type": "fact",
+        "content": "**Angle of friction (λ):** the angle between the normal reaction and the resultant reaction (normal + friction) when slipping is about to occur. tan λ = μ_s. The resultant reaction makes angle λ with the normal."
+      },
+      {
+        "type": "fact",
+        "content": "**Angle of repose (θ_r):** the steepest angle of a slope at which a body just remains at rest. At this angle, mg sin θ_r = μ_s mg cos θ_r → tan θ_r = μ_s. So θ_r = λ — the angle of repose equals the angle of friction."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — body on a slope:** a 10 kg block on a 25° slope (μ_s = 0.5). Does it slide? tan 25° = 0.466 < 0.5 → no, it stays. Static friction = mg sin 25° = 41.5 N (less than μ_sN = 0.5 × 92.4 = 46.2 N)."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — pulling a block:** a 5 kg block on a horizontal surface (μ_k = 0.3). Pulled by a 20 N force at 30° above horizontal. Normal N = mg − F sin 30° = 49 − 10 = 39 N. Friction = 0.3 × 39 = 11.7 N. Net force = 20 cos 30° − 11.7 = 5.6 N. a = 5.6/5 = 1.12 m/s²."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** distinguish static vs kinetic friction; solve slope problems (does it slide? find acceleration); angle of repose and its equality with angle of friction; pulling/pushing at an angle (changes the normal, hence friction)."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Force That Opposes Every Push\n\nFriction is the contact force opposing relative (or attempted) motion between surfaces. It is indispensable — walking, brakes, nail grips — and costly — worn engines, wasted fuel. The syllabus asks for the laws of solid friction and their experimental verifications, plus incline numericals."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n| Term | Definition |\n|---|---|\n| **Static friction** | Opposes the *start* of motion; self-adjusting up to a maximum |\n| **Limiting friction** | Maximum static friction just before sliding begins: $f_s^{max} = \\mu_s N$ |\n| **Kinetic friction** | Opposes motion once sliding: $f_k = \\mu_k N$, roughly constant and slightly less than limiting friction |\n| **Normal reaction** | The surface's perpendicular push: $N = mg$ on level ground, $mg\\cos\\theta$ on an incline |\n| **Coefficient of friction (μ)** | Ratio of friction to normal reaction — dimensionless, typically 0.05–1.5 |\n\n### 2.1 Laws of solid friction\n\n1. Friction acts **opposite to the direction of attempted/actual relative motion**, along the surfaces in contact.\n2. Friction is **proportional to the normal reaction**: $f \\propto N$.\n3. Friction is **independent of the apparent area of contact** (for a given normal reaction).\n4. Kinetic friction is **independent of the relative velocity** (at ordinary speeds).\n5. Kinetic friction is slightly **less than limiting static friction**.\n\n### 2.2 Experimental verifications\n\n- **Proportional to N:** a block on a table is pulled by a spring balance at constant speed; repeat with weights stacked on the block — the reading scales with total weight; a graph of f against N is a straight line whose slope is μ.\n- **Independent of area:** repeat with the block on different faces (different contact areas) — the balance reading is unchanged.\n- **Independent of speed:** pull at different steady speeds — the reading stays (approximately) constant.\n- **Angle of repose:** a block on an adjustable incline just slides at angle θ_r; resolving gives $\\mu = \\tan\\theta_r$ — a direct measurement.\n\n### 2.3 Incline relations\n\n| Quantity | Formula |\n|---|---|\n| On the point of sliding down | $\\mu_s = \\tan\\theta_r$ (angle of repose) |\n| Sliding down with friction | $a = g(\\sin\\theta - \\mu\\cos\\theta)$ |\n| Force to pull up the incline at constant speed | $F = mg(\\sin\\theta + \\mu\\cos\\theta)$ |"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Worked Numericals\n\n**Q1 (3m, 2023):** A block of mass 5 kg rests on a horizontal plane. The coefficient of static friction is 0.4. What horizontal force is needed to start the block moving? (g = 10 m/s²)\n$N = mg = 50$ N; $f_{limiting} = \\mu_s N = 0.4 \\times 50 = 20$ N. **A force just over 20 N starts the motion.**\n\n**Q2 (3m, 2021):** A block of mass 10 kg rests on a rough inclined plane of angle 30°. If the coefficient of friction is 0.2, find the frictional force (and the acceleration). (g = 10 m/s²)\n$N = mg\\cos30° = 100 \\times 0.866 = 86.6$ N; $f = \\mu N = 0.2 \\times 86.6 = 17.3$ N.\nDriving component: $mg\\sin30° = 50$ N > 17.3 N, so it slides: $a = g(\\sin30° - \\mu\\cos30°) = 10(0.5 - 0.173) = 3.27$ m/s².\n**Friction ≈ 17.3 N up the plane; a ≈ 3.3 m/s² down the plane.**\n\n**Q3 (3m, 2024):** A block just begins to slide down a rough incline when the angle of inclination is 30°. Calculate the coefficient of static friction.\nAt the point of sliding, gravity's component equals limiting friction: $mg\\sin\\theta = \\mu mg\\cos\\theta → \\mu = \\tan\\theta = \\tan30° = 0.577$. **μ ≈ 0.58.**"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Conceptual Relationships\n\n- **To Topic 13:** friction is a contact force entering Newton's-law applications; the incline formulas combine the second law with friction.\n- **To Work/Energy (Unit 5):** friction dissipates mechanical energy as heat — the reason slides stop.\n- **To Circular Motion:** friction supplies the centripetal force for cornering vehicles (banking topic).\n- **To real life:** tyres, brakes, belts and nails need friction; engines and skates fight it with lubrication (replacing solid with fluid friction)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Dynamics | Friction | A block of mass 5 kg rests on a horizontal plane. The coefficient of static friction is 0.4. What horizontal force is needed to start the block moving? | 3 | Numerical |\n| 2077/2021 | Dynamics | Friction | A block of mass 10 kg rests on a rough inclined plane of angle 30 degrees with the horizontal. If the coefficient of friction is 0.2, find the magnitude of frictional force. | 3 | Numerical |\n| 2080/2024 | Mechanics | Friction | A block just begins to slide down a rough incline when the angle of inclination is 30°. Calculate the coefficient of static friction between the block and the plane. | 3 | Numerical |\n\n### 5.2 Model answers — see worked numericals in §3.\n\n### 5.3 Common examination mistakes\n\n1. Using $N = mg$ on an incline — there $N = mg\\cos\\theta$.\n2. Forgetting that static friction **self-adjusts** — it equals the applied force up to its limit, not always μN.\n3. Saying friction depends on contact area — the law says it does not.\n4. Confusing the angle of repose relation ($\\mu = \\tan\\theta_r$) with $\\sin$ or $\\cos$.\n5. Mixing μ_s and μ_k in one problem without saying which."
+      },
+      {
+        "type": "fact",
+        "content": "**Friction types and laws (classified)**\n\n| Type | When it acts | Size |\n|---|---|---|\n| Static | Before sliding starts | Adjusts up to μ_sN |\n| Kinetic | During sliding | μ_kN, roughly constant |\n| Rolling | Wheel contact | Much smaller |\n| Limiting | Just at slip | Maximum static value |"
+      },
+      {
+        "type": "fact",
+        "content": "**Angle of repose and inclination**\n\n| Quantity | Relation | Meaning |\n|---|---|---|\n| Angle of repose | tanθ = μ_s | Slide begins at θ |\n| On incline at rest | f = mg sinθ | Friction equals pull |\n| Sliding down | a = g(sinθ − μ_k cosθ) | Net acceleration |\n| Just slipping | μ_s = tanθ_limit | Measurement method |"
+      },
+      {
+        "type": "fact",
+        "content": "Amontons formulated the first two laws of friction in 1699; Coulomb added the distinction between static and kinetic friction in 1785."
+      },
+      {
+        "type": "fact",
+        "content": "Friction converts mechanical energy into heat — brakes get hot because of this."
+      },
+      {
+        "type": "fact",
+        "content": "Without friction, walking, driving, and holding objects would be impossible."
+      },
+      {
+        "type": "fact",
+        "content": "Gecko feet use van der Waals forces (not Coulomb friction) to climb smooth vertical surfaces."
+      },
+      {
+        "type": "fact",
+        "content": "Friction is independent of the apparent area of contact — a counterintuitive but experimentally verified law."
+      },
+      {
+        "type": "fact",
+        "content": "μ_k < μ_s for most surface pairs — this is why objects jerk when starting to slide."
+      },
+      {
+        "type": "fact",
+        "content": "The angle of repose equals the angle of friction: θ_r = λ = tan⁻¹μ_s — a beautiful geometric connection."
+      },
+      {
+        "type": "fact",
+        "content": "Friction can act in the direction of motion — static friction is the force that accelerates you forward when walking."
+      },
+      {
+        "type": "fact",
+        "content": "Pulling a block at an angle reduces friction (by reducing N); pushing at an angle increases it (by increasing N)."
+      },
+      {
+        "type": "fact",
+        "content": "Anti-lock brakes keep tyres rolling rather than sliding because kinetic friction is smaller than peak static friction — maximum stopping force comes just below sliding."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Limiting static friction: $f_{s(max)} = \\mu_s N$"
+      },
+      {
+        "type": "formula",
+        "content": "Kinetic friction: f_k = μ_k N, proportional to the NORMAL force and independent of contact area — dragging the same block on a different face changes nothing, doubling the load doubles the friction."
+      },
+      {
+        "type": "formula",
+        "content": "Coefficient of friction: $\\mu = f/N$"
+      },
+      {
+        "type": "formula",
+        "content": "Angle of repose: $\\tan \\theta = \\mu$"
+      },
+      {
+        "type": "formula",
+        "content": "Friction on incline (just sliding): $mg \\sin \\theta = \\mu mg \\cos \\theta$"
+      },
+      {
+        "type": "formula",
+        "content": "Net force with friction: $F_{net} = F_{applied} - f_k$"
+      },
+      {
+        "type": "formula",
+        "content": "Maximum static friction: f_s(max) = μ_sN (acts just before slipping)"
+      },
+      {
+        "type": "formula",
+        "content": "Kinetic friction: f_k = μ_kN (acts during sliding; μ_k < μ_s)"
+      },
+      {
+        "type": "formula",
+        "content": "Slope sliding condition: body slides when tan θ > μ_s; a = g(sin θ − μ_k cos θ)"
+      },
+      {
+        "type": "formula",
+        "content": "Angle of friction: tan λ = μ_s (angle between normal and resultant reaction)"
+      },
+      {
+        "type": "formula",
+        "content": "Angle of repose: tan θ_r = μ_s → θ_r = λ (steepest angle for rest)"
+      },
+      {
+        "type": "formula",
+        "content": "- f_max = μN; f_k = μ_k N\n- Angle of repose: μ = tan θ_r\n- Incline: N = mg cos θ; a = g(sin θ − μ cos θ)\n- Pull up at constant speed: F = mg(sin θ + μ cos θ)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Thinking friction depends on contact area",
+        "clarification": "It does NOT for dry friction — only normal reaction matters."
+      },
+      {
+        "misconception": "Confusing μ_s and μ_k",
+        "clarification": "μ_s applies to stationary/impending motion; μ_k applies during sliding. μ_s ≥ μ_k always."
+      },
+      {
+        "misconception": "Believing friction always opposes motion",
+        "clarification": "Static friction can act in the direction of motion (e.g., car tire pushing forward on road)."
+      },
+      {
+        "misconception": "Assuming μ > 1 is impossible",
+        "clarification": "μ can exceed 1 for very sticky surfaces (e.g., silicone rubber)."
+      },
+      {
+        "misconception": "Forgetting friction is passive",
+        "clarification": "It only exists in response to an applied force or tendency to move."
+      },
+      {
+        "misconception": "❌ 'Friction always opposes motion.' ✅ Friction opposes RELATIVE motion (or its tendency). Static friction can act IN the direction of motion",
+        "clarification": "e.g., the static friction on your feet pushes you forward when walking."
+      },
+      {
+        "misconception": "Confusion about Solid friction: laws of solid friction and their verifications",
+        "clarification": "❌ 'Friction depends on the area of contact.' ✅ For a given normal force, friction is (approximately) independent of area. A wide tyre and a narrow tyre with the same load have the same maximum friction (in the simple model)."
+      },
+      {
+        "misconception": "❌ 'Static friction is always μ_sN.' ✅ Static friction is VARIABLE",
+        "clarification": "it matches the applied force up to μ_sN. Only at the point of slipping does f_s = μ_sN."
+      },
+      {
+        "misconception": "❌ 'μ_k > μ_s because sliding is faster.' ✅ μ_k < μ_s",
+        "clarification": "it is harder to start sliding than to keep sliding. This is why a heavy box jerks when you first push it."
+      },
+      {
+        "misconception": "❌ 'The angle of repose depends on the mass of the body.' ✅ tan θ_r = μ_s",
+        "clarification": "mass cancels out. All bodies with the same μ_s have the same angle of repose."
+      },
+      {
+        "misconception": "Confusion about Solid friction: laws of solid friction and their verifications",
+        "clarification": "❌ 'Pulling a block at an angle reduces friction because the force is smaller.' ✅ Pulling upward reduces the normal (N = mg − F sin θ), which reduces friction. Pushing downward increases the normal and friction."
+      },
+      {
+        "misconception": "**Static vs kinetic friction",
+        "clarification": "** static self-adjusts up to μ_s N (starting is harder); kinetic is roughly constant at μ_k N and slightly smaller."
+      },
+      {
+        "misconception": "**Friction vs normal reaction",
+        "clarification": "** friction is proportional to N — press harder and it grows; lighten the load and it shrinks."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "f ∝ N → plot f vs N → slope = μ: load the block with known weights, plot friction against normal force, and the straight line's gradient is μ_k — the verification experiment in one sentence.",
+    "tan(angle of repose) = μ — no force measurement needed.",
+    "Area doesn't matter — doubling area with same weight gives same friction.",
+    "μ_s > μ_k — harder to start than to keep moving.",
+    "On incline: component of weight parallel = mg sin θ drives motion; friction = μ mg cos θ resists.",
+    "NEB asks to describe verification of laws using either horizontal or inclined plane method with diagram.",
+    "Numerical problems typically give μ and ask for acceleration, stopping distance, or minimum force.",
+    "Distinguish clearly between static (self-adjusting ≤ μ_s N) and kinetic (constant = μ_k N) friction.",
+    "Always draw free-body diagram showing normal reaction, weight components, applied force, and friction direction.",
+    "Slope check: compare tan θ with μ_s — if tan θ > μ_s, the body slides; otherwise it stays.",
+    "Normal force shortcut: N = mg (horizontal), N = mg cos θ (slope), N = mg − F sin θ (pulling up), N = mg + F sin θ (pushing down).",
+    "Friction direction: it opposes relative motion — for a block being pulled, friction acts opposite to the pull.",
+    "Angle of repose shortcut: θ_r = tan⁻¹μ_s — just take the inverse tangent of the coefficient.",
+    "Static vs kinetic: use μ_s for 'just about to slip' problems; use μ_k for 'already sliding' problems.",
+    "Slope problems are the most common — know the tan θ vs μ_s check and the a = g(sin θ − μ_k cos θ) formula.",
+    "Pulling/pushing at an angle changes the normal force — always recalculate N before finding friction.",
+    "Static friction is variable — do NOT assume f = μ_sN unless the body is at the point of slipping.",
+    "The angle of repose equals the angle of friction — both are tan⁻¹μ_s.",
+    "Friction can act in the direction of motion (walking, conveyor belts) — static friction pushes you forward.",
+    "Just slides → μ = tan θ: at the sliding angle, mg sin θ = μmg cos θ, so the masses cancel — μ = tan θ independent of the block's weight; a heavier block slides at the SAME angle.",
+    "Most-tested: the three incline/starting numericals (2021, 2023, 2024). Learn the laws + verifications for theory marks."
+  ],
+  "timeSavers": [
+    "Friction is independent of apparent contact area.",
+    "Limiting friction ∝ normal reaction (f_max = μN).",
+    "μ depends only on material pair and surface condition.",
+    "Static friction > kinetic friction (μ_s > μ_k).",
+    "Angle of repose θ satisfies tan θ = μ.",
+    "Friction always opposes relative or impending motion.",
+    "Friction is self-adjusting up to the limiting value — explain with the f–N graph.",
+    "μ is dimensionless — it is a ratio of two forces.",
+    "Real contact area is microscopic; friction arises from molecular adhesion and interlocking asperities.",
+    "Rolling friction coefficient is typically 100× smaller than sliding friction.",
+    "In NEB exams, verification experiments (horizontal pull and inclined plane) are frequently asked as long-answer questions.",
+    "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+    "Static friction is variable (up to μ_sN); kinetic friction is approximately constant (μ_kN).",
+    "μ_k < μ_s — harder to start sliding than to keep sliding.",
+    "The angle of repose equals the angle of friction: θ_r = λ = tan⁻¹μ_s.",
+    "Friction is (approximately) independent of the apparent area of contact.",
+    "Static friction is VARIABLE: it matches the applied force up to μ_sN.",
+    "Kinetic friction is approximately CONSTANT: f_k = μ_kN during sliding.",
+    "Pulling at an angle reduces N and friction; pushing at an angle increases both.",
+    "Static friction is NOT always μ_sN — it is a variable force that matches the applied force up to that maximum.",
+    "The normal force is NOT always mg — on a slope it is mg cos θ; with pulling/pushing at an angle it changes.",
+    "Friction can act in the direction of motion — static friction pushes you forward when walking.",
+    "The angle of repose depends only on μ_s, not on the mass of the body.",
+    "NEB frequently asks: 'Does the body slide? If so, find the acceleration' — check tan θ vs μ_s first.",
+    "Static friction is a variable force — it adjusts to match the applied force up to μ_sN.",
+    "The normal force is NOT always mg — on a slope it is mg cos θ; with angled pulling/pushing it changes.",
+    "μ_k < μ_s — this is why objects jerk when starting to slide (static friction breaks, kinetic takes over).",
+    "The angle of repose depends only on μ_s — mass cancels out, so all bodies with the same μ_s have the same θ_r.",
+    "NEB friction problems: always check tan θ vs μ_s first to determine if the body slides.",
+    "Angle of repose: the incline angle at which a block just slides, μ = tan θ_r — for μ = 0.5 the critical angle is 26.6°; tip a book slowly and the slide angle reads μ directly."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. State and explain the laws of solid friction.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Describe an experiment to verify that limiting friction is proportional to normal reaction.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Why is it easier to keep a body moving than to start it? Explain in terms of μ_s and μ_k.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. A block of mass 10 kg rests on a horizontal surface with μ = 0.3. Find the minimum horizontal force to move it.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. Derive the relation tan θ = μ for a body just about to slide on an inclined plane.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q6. Explain why friction is independent of apparent area of contact.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 15 kg block rests on a horizontal surface (μ_s = 0.6). What is the maximum static friction? What horizontal force is needed to just start it moving?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 5 kg block slides down a 40° slope (μ_k = 0.25). Find the acceleration.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 10 kg block is pulled by a 50 N force at 30° above horizontal (μ_k = 0.2). Find the acceleration.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A block remains at rest on a slope up to 35°. Find μ_s. If the slope is increased to 40°, find the acceleration (μ_k = 0.6).",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain why it is harder to start sliding a heavy box than to keep it sliding.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A 20 kg block is pulled up a 30° incline (μ = 0.25) at constant speed. Find the required force (g = 10).** — F = mg(sin θ + μ cos θ) = 200(0.5 + 0.25×0.866) = 200 × 0.7165 = 143.3 N.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The force of limiting friction is:",
+      "options": [
+        "Proportional to area of contact",
+        "Independent of normal reaction",
+        "Proportional to normal reaction",
+        "Independent of surface nature"
+      ],
+      "answer": "C",
+      "explanation": "Law 2 states f_max = μN — directly proportional to normal reaction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which is true about coefficients of friction?",
+      "options": [
+        "μ_k > μ_s",
+        "μ_s = μ_k",
+        "μ_s > μ_k",
+        "μ_s < μ_k always"
+      ],
+      "answer": "C",
+      "explanation": "Limiting static friction exceeds kinetic friction for the same surfaces.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Angle of repose θ is related to μ by:",
+      "options": [
+        "sin θ = μ",
+        "cos θ = μ",
+        "tan θ = μ",
+        "θ = μ"
+      ],
+      "answer": "C",
+      "explanation": "At the point of sliding on an incline, tan θ = μ.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Friction on a horizontal surface depends on:",
+      "options": [
+        "Apparent area of contact",
+        "Speed of sliding",
+        "Normal reaction",
+        "Shape of the body"
+      ],
+      "answer": "C",
+      "explanation": "Laws state friction ∝ N and is independent of area and speed (at low speeds).",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "To reduce friction between two surfaces, one should:",
+      "options": [
+        "Increase normal force",
+        "Use rougher surfaces",
+        "Apply lubricant",
+        "Increase contact area"
+      ],
+      "answer": "C",
+      "explanation": "Lubricants separate surfaces and replace solid friction with much lower fluid friction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A 10 kg block rests on a horizontal surface (μ_s = 0.5). The maximum static friction is: (g = 10 m/s²)",
+      "options": [
+        "50 N",
+        "5 N",
+        "100 N",
+        "25 N"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A block slides down a 30° slope at constant speed. The coefficient of kinetic friction is:",
+      "options": [
+        "0.577",
+        "0.500",
+        "0.866",
+        "1.000"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A 5 kg block is pulled by a 20 N force at 30° above horizontal (μ_k = 0.2). The normal force is: (g = 10 m/s²)",
+      "options": [
+        "40 N",
+        "45 N",
+        "50 N",
+        "35 N"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about friction is correct?",
+      "options": [
+        "Friction is always equal to μN",
+        "Friction depends on the area of contact",
+        "Static friction is always less than kinetic friction",
+        "Static friction is a variable force that matches the applied force up to a maximum"
+      ],
+      "answer": "D",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The angle of repose for a surface with μ_s = 0.75 is:",
+      "options": [
+        "37°",
+        "45°",
+        "53°",
+        "30°"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A 10 kg block rests on a horizontal surface (μ_s = 0.5). The maximum static friction is: (g = 10 m/s²)",
+      "options": [
+        "50 N",
+        "5 N",
+        "100 N",
+        "25 N"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A block slides down a 30° slope at constant speed. The coefficient of kinetic friction is:",
+      "options": [
+        "0.577",
+        "0.500",
+        "0.866",
+        "1.000"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Friction is independent of apparent contact area.",
+      "Limiting friction ∝ normal reaction (f_max = μN).",
+      "μ depends only on material pair and surface condition.",
+      "Static friction > kinetic friction (μ_s > μ_k).",
+      "Angle of repose θ satisfies tan θ = μ.",
+      "Friction always opposes relative or impending motion.",
+      "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+      "Static friction is variable (up to μ_sN); kinetic friction is approximately constant (μ_kN).",
+      "μ_k < μ_s — harder to start sliding than to keep sliding.",
+      "The angle of repose equals the angle of friction: θ_r = λ = tan⁻¹μ_s.",
+      "Friction is (approximately) independent of the apparent area of contact.",
+      "Normal Reaction Must Be Constant: Laws hold only when comparing surfaces under the same normal load. Changing N changes f proportionally but μ remains constant for given materials."
+    ],
+    "saq5Marks": [
+      "Friction is independent of apparent contact area.",
+      "Limiting friction ∝ normal reaction (f_max = μN).",
+      "μ depends only on material pair and surface condition.",
+      "Static friction > kinetic friction (μ_s > μ_k).",
+      "Angle of repose θ satisfies tan θ = μ."
+    ],
+    "laq8Marks": [
+      "Friction is independent of apparent contact area.",
+      "Limiting friction ∝ normal reaction (f_max = μN).",
+      "μ depends only on material pair and surface condition.",
+      "Static friction > kinetic friction (μ_s > μ_k).",
+      "Angle of repose θ satisfies tan θ = μ.",
+      "Friction always opposes relative or impending motion.",
+      "Friction is a contact force opposing relative motion (or its tendency) between two surfaces.",
+      "Static friction is variable (up to μ_sN); kinetic friction is approximately constant (μ_kN)."
+    ],
+    "mcqCheck": {
+      "question": "The force of limiting friction is:",
+      "options": [
+        "Proportional to area of contact",
+        "Independent of normal reaction",
+        "Proportional to normal reaction",
+        "Independent of surface nature"
+      ],
+      "answer": "C",
+      "explanation": "Law 2 states f_max = μN — directly proportional to normal reaction."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The force of limiting friction is:",
+    "saq": "5-mark SAQ: Solid friction opposes relative motion between surfaces in contact. The laws state that friction is independent of apparent area, proportional to normal reaction, and depends on surface nature. Static friction exceeds kinetic friction. Verified experimentally using inclined plane and horizontal surface methods. Use Limiting static friction: $f_{s(max)} = \\mu_s N$. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Solid friction: laws of solid friction and their verifications\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 51,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/dynamics/05-solid-friction-laws-of-solid-friction-and-their-verifications.json",
+      "content/notes/concepts/class-11/physics/dynamics/05-solid-friction-laws-and-verifications.json",
+      "content/notes/concepts/class-11/physics/dynamics/05-solid-friction.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -83,6 +83,11 @@ Whenever you need to know how the platform works and where things route, refer O
 | `frontend/lib/billing.ts` | **Billing Ledger Reader** (turns `lib/api/credits` transactions into receipts and totals; no payment backend). Used by `/billing`; `/referrals` reads invite data through `getMyReferrals`. |
 | `frontend/lib/study-goals.ts` | **Study Goals & Preferences Reader** (device-local). Shared by `/onboarding`, `/settings`, `/dashboard`, `/report-card` (views in `frontend/components/study/`); subject options come from `syllabus.ts`. |
 | `frontend/lib/core/syllabus.ts` (shim: `frontend/lib/syllabus.ts`) | **Curriculum Single Source of Truth**. Contains official class, subject, unit, and topic hierarchies and slugs. |
+| `frontend/lib/core/neb-class-11.ts` | **NEB Class 11 Topic Hub reader**. Typed accessors over the 425 canonical `content/notes/neb/class-11/**` topic files and 6 subject priority plans (`nebTopicHref`, `getNebTopic`, `getNebSubjectPlan`, `getNebPriorityNeighbors`, `listNebClass11TopicParams`). |
+| `frontend/components/content/neb-class-11-topic-index.tsx` | Interactive Class 11 topic index: subject tabs, NEB priority / official syllabus order toggle, tier and search filters, clickable topic names. |
+| `frontend/components/content/neb-class-11-doc.tsx` | Academic Docs Viewer rendering of one canonical NEB Class 11 topic note (priority card, 1-mark answer blueprint, concept notes, legend & key facts, exam shortcuts, time-saving notes, PYQ-style practice, wired sources, priority neighbours). |
+| `frontend/app/(app)/topics/class-11/page.tsx` | Class 11 Topic Hub (`/topics/class-11`) — all 6 subjects and their NEB priority-ordered topic lists. |
+| `frontend/app/(app)/topics/class-11/[subject]/[unit]/[topicSlug]/page.tsx` | Canonical NEB topic content page (425 static pages via `generateStaticParams`). |
 | `frontend/app/(app)/layout.tsx` | Main App layout shell, wraps pages in header, sidebar, navigation, auth, and credit gates. |
 | `frontend/components/layout/app-shell.tsx` | Main UI layout container and responsive navigation shell. |
 | `frontend/app/(app)/not-found.tsx` | In-app 404 boundary: compact `ErrorPage` for non-lab routes; lab routes keep the prior full-screen fallback. |

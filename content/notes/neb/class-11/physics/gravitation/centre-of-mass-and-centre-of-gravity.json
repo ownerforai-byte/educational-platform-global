@@ -1,0 +1,590 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "gravitation",
+  "unitTitle": "Gravitation",
+  "topicSlug": "centre-of-mass-and-centre-of-gravity",
+  "topicTitle": "Centre of mass and centre of gravity",
+  "syllabusOrder": 32,
+  "neb": {
+    "priorityScore": 82,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/gravitation/05-centre-mass-gravity.json",
+      "content/notes/concepts/class-11/physics/gravitation/05-centre-of-mass-and-centre-of-gravity.json"
+    ],
+    "noteArchives": [
+      "gravitation/05-centre-mass-gravity.json",
+      "gravitation/05-centre-of-mass-and-centre-of-gravity.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/gravitation/topics/centre-of-mass-and-centre-of-gravity",
+    "legendHref": "/legend/class-11-notes/physics/gravitation/centre-of-mass-and-centre-of-gravity",
+    "exercisesHref": "/class-11-notes/physics/chapters/gravitation/topics/centre-of-mass-and-centre-of-gravity/exercises"
+  },
+  "notes": [
+    "**Centre of mass (COM):** the point where the entire mass of a body (or system) may be considered to be concentrated for translational (linear) motion analysis. Position: $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$. For continuous bodies: $R_{cm} = \\frac{\\int r dm}{M}$.",
+    "**Centre of gravity (CG):** the point where the entire weight of a body may be considered to act. In a uniform gravitational field, the CG coincides exactly with the COM. If the field is non-uniform (very large bodies, varying g), the CG may shift slightly relative to the COM.",
+    "**Why CG equals COM in uniform g:** weight $W = mg$ at each point, and since $g$ is the same everywhere, the torque balance condition that defines the CG reduces to the same weighted average that defines the COM. The two centres coincide.",
+    "**Solved example — two masses:** masses 2 kg at x = 0 and 8 kg at x = 3 m. COM: $x_{cm} = \\frac{2 \\times 0 + 8 \\times 3}{2+8} = \\frac{24}{10} = 2.4 \\text{ m}$. The COM is closer to the heavier mass.",
+    "**Solved example — system of three:** 1 kg at (0,0), 2 kg at (2,0), 3 kg at (0,4). $x_{cm} = \\frac{1 \\times 0 + 2 \\times 2 + 3 \\times 0}{6} = \\frac{4}{6} = 0.67 \\text{ m}$; $y_{cm} = \\frac{1 \\times 0 + 2 \\times 0 + 3 \\times 4}{6} = \\frac{12}{6} = 2 \\text{ m}$. COM at (0.67, 2) m.",
+    "**Properties:** (1) The COM of a uniform, symmetric body lies at its geometric centre. (2) The COM of two bodies lies on the line joining them. (3) For irregular bodies the COM can lie OUTSIDE the material (e.g., a ring, a boomerang, a bent L-shape). (4) The total linear momentum of a system equals $M \\cdot V_{cm}$ — external forces alone can change $V_{cm}$.",
+    "**Finding CG experimentally (NEB practical):** suspend the body from two different points; the two vertical lines through the suspension points intersect at the centre of gravity. Plumb lines are used — the intersection of the two suspension lines locates the CG.",
+    "**Applications:** designing stable structures (ships, cars, tables) keeps the CG low and inside the base; balancing acts use alignment of the CG above the support; in projectiles, the COM follows a smooth parabola even if the object rotates; spacecraft alignment uses the COM.",
+    "**Centre of mass (COM):** the point where the entire mass of a body (or system) may be considered to be concentrated for translational (linear) motion analysis. Position: R_cm = (Σ mᵢrᵢ)/(Σ mᵢ). For continuous bodies: R_cm = (∫r dm)/M.",
+    "**Why CG equals COM in uniform g:** weight W = mg at each point, and since g is the same everywhere, the torque balance condition that defines the CG reduces to the same weighted average that defines the COM. The two centres coincide.",
+    "**Solved example — two masses:** masses 2 kg at x = 0 and 8 kg at x = 3 m. COM: x_cm = (2×0 + 8×3)/(2+8) = 24/10 = 2.4 m. The COM is closer to the heavier mass.",
+    "**Solved example — system of three:** 1 kg at (0,0), 2 kg at (2,0), 3 kg at (0,4). x_cm = (1×0 + 2×2 + 3×0)/6 = 4/6 = 0.67 m; y_cm = (1×0 + 2×0 + 3×4)/6 = 12/6 = 2 m. COM at (0.67, 2) m.",
+    "**Properties:** (1) The COM of a uniform, symmetric body lies at its geometric centre. (2) The COM of two bodies lies on the line joining them. (3) For irregular bodies the COM can lie OUTSIDE the material (e.g., a ring, a boomerang, a bent L-shape). (4) The total linear momentum of a system equals M·V_cm — external forces alone can change V_cm.",
+    "**Centre of mass vs centre of gravity (classified)**\n\n| Aspect | Centre of mass | Centre of gravity |\n|---|---|---|\n| Definition | Mass-weighted average point | Point where weight acts |\n| Uniform field | Same point | Same point |\n| Non-uniform field | Still defined | Shifts slightly |\n| Calculation | Σmx/Σm | Same in uniform g |",
+    "**COM positions to remember**\n\n| Body | COM location | Note |\n|---|---|---|\n| Uniform rod | Midpoint | Symmetry |\n| Triangle (lamina) | Centroid | Medians meet |\n| Two-body system | Closer to heavier mass | Lever rule |\n| Ring/hollow shell | Centre (empty space!) | COM need not be in material |",
+    "```svg COM of two masses sits on the lever rule\n<svg viewBox=\"0 0 640 180\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"180\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 100 L 520 100\" stroke=\"#374151\" stroke-width=\"2.5\"/><circle cx=\"160\" cy=\"88\" r=\"14\" fill=\"#1d4ed8\"/><circle cx=\"460\" cy=\"88\" r=\"9\" fill=\"#991b1b\"/><path d=\"M320 100 L 320 130\" stroke=\"#a16207\" stroke-width=\"3\"/><text x=\"320\" y=\"155\" fill=\"#a16207\" font-size=\"12\">COM: closer to the heavy one</text></g></svg>\n```",
+    "**Centre of mass vs gravity — classified**\n\n| Concept | Definition | Depends on |\n|---|---|---|\n| Centre of mass | Mass-weighted average point | Mass distribution only |\n| Centre of gravity | Torque balance point | Gravity field too |\n| Coincidence | Uniform field | Same point |",
+    "## Gravitation",
+    "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r.",
+    "## Diagrams",
+    "### Diagram: Centre mass gravity - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Centre mass gravity - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Centre mass gravity - figure 2</text>\n</svg>\n```",
+    "### Diagram: Centre mass gravity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Centre mass gravity - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Centre mass gravity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Centre mass gravity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Centre mass gravity - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Centre mass gravity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Centre mass gravity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Centre mass gravity - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Centre mass gravity - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Where an Object \"Is\"\n\nEvery extended body behaves, under gravity and in collisions, as if all its mass were concentrated at one point. For most objects that point — the centre of mass — and the point where gravity effectively acts — the centre of gravity — coincide. Knowing where they sit explains balancing, stability and tumbling.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Centre of mass\n\nThe **centre of mass (COM)** is the point where the total mass of a system may be assumed to be concentrated for translational motion:\n$$\\vec r_{COM} = \\frac{\\sum m_i \\vec r_i}{\\sum m_i} \\qquad \\text{(continuous body: } \\vec r_{COM} = \\frac{1}{M}\\int \\vec r\\, dm\\text{)}$$\n\nTwo-particle shortcut: the COM divides the line joining $m_1, m_2$ in the ratio $m_2 : m_1$ (closer to the heavier mass).\n\n### 2.2 Centre of gravity\n\nThe **centre of gravity (COG)** is the point where the **total gravitational torque** on the body is zero — the point at which the resultant weight may be considered to act:\n$$\\vec r_{COG} = \\frac{\\sum m_i g_i \\vec r_i}{\\sum m_i g_i}$$\n\n**When do they coincide?** When $g$ is uniform over the body — true for everyday objects. They differ for very tall/large structures where g varies measurably with height (the COG sits slightly below the COM).\n\n### 2.3 Key properties\n\n- The COM of a **uniform symmetric body** is at its geometric centre (sphere, cube, rod, disc).\n- The COM may lie **outside the material** — a ring's COM is at its centre; a boomerang's is in the gap.\n- Motion of isolated systems: the COM of an isolated system moves with constant velocity (momentum conservation).\n- **Stability:** a body topples when the vertical line through its COG falls outside the base.\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** Masses 2 kg and 6 kg sit at x = 0 and x = 2 m. Find the COM.\n$x_{COM} = \\dfrac{2(0) + 6(2)}{8} = 1.5$ m — three-quarters of the way toward the heavier mass.\n\n**Q (NEB-style):** Where is the COM of a uniform L-shaped lamina made of two 20 cm rods (equal mass per length) joined at right angles?\nTreat each rod's mass at its midpoint: (10, 0) and (0, 10) cm with equal masses → COM at (5, 5) cm — inside the corner gap, outside both rods.",
+    "**Centre of mass vs centre of gravity**\n\n| Aspect | Centre of mass | Centre of gravity |\n|---|---|---|\n| Definition | mass-weighted average position | point where weight resultant acts |\n| Depends on | mass distribution only | mass distribution + field |\n| Uniform field | coincide | coincide |\n| Non-uniform field | unchanged | shifts slightly |\n| Use in problems | $F = Ma_{cm}$, collisions | stability, balancing, torque of weight |",
+    "**Centre of mass of standard bodies**\n\n| Body (uniform) | Centre of mass location | Note |\n|---|---|---|\n| Rod | midpoint | on the axis |\n| Triangle (lamina) | intersection of medians | 1/3 from each side's midpoint |\n| Disc / sphere | geometric centre | symmetry |\n| Two masses m, 2m | 2/3 of the way to the 2m mass | closer to heavier mass |\n| L-shaped / composite | split into parts, weight and average | no shortcut — compute |",
+    "### Deep dive: one point that behaves like the whole body\n\nThe centre of mass is the mass-weighted average position, $\\vec{r}_{cm} = \\sum m_i\\vec{r}_i/\\sum m_i$ — the single point whose motion obeys $\\vec{F}_{net} = M\\vec{a}_{cm}$ exactly, no matter how the body spins or deforms. The centre of gravity is where the *weight* resultant acts; in a uniform field the two coincide, which is why introductory physics uses them interchangeably. In a non-uniform field (a very tall rocket) they separate slightly. The practical power: a body balanced at its centre of mass stays balanced, and for a symmetric body the centre of mass sits on the symmetry axis — half-way for a rod, two-thirds along a triangle's median, at the geometric centre for a uniform disc.",
+    "```svg Centre of mass of two masses — closer to the heavier one\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><line x1=\"120\" y1=\"120\" x2=\"520\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"2\"/><circle cx=\"120\" cy=\"120\" r=\"14\" fill=\"#1d4ed8\"/><text x=\"120\" y=\"160\" text-anchor=\"middle\" fill=\"#1d4ed8\">m</text><circle cx=\"520\" cy=\"120\" r=\"20\" fill=\"#991b1b\"/><text x=\"520\" y=\"165\" text-anchor=\"middle\" fill=\"#991b1b\">2m</text><circle cx=\"387\" cy=\"120\" r=\"7\" fill=\"#a16207\"/><text x=\"387\" y=\"100\" text-anchor=\"middle\" fill=\"#a16207\">CM</text><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#374151\">CM divides the line in inverse ratio of masses (1:2)</text></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Unit 4 (torque and equilibrium):** the COG is where weight's torque acts; equilibrium requires it above the base.\n- **To momentum conservation (Topic 12):** $\\vec F_{ext} = M\\vec a_{COM}$ — Newton's second law for systems.\n- **To satellites:** two-body orbits are rotations about the common COM (barycentre).",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the definitions, the two-body calculation and the COM-vs-COG distinction as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Distinguish centre of mass and centre of gravity (2–3m).\n2. Find the COM of two masses (3m).\n3. When do COM and COG coincide? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Assuming the COM must lie inside the object (ring/boomerang counterexamples).\n2. Weighing both masses equally in the ratio — the COM is *closer to the heavier* mass.\n3. Treating COG and COM as always different — they coincide in a uniform field.",
+    "```svg Stability — the plumb line from CM must fall inside the base\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M180 200 L 280 200 L 265 90 L 195 90 Z\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><circle cx=\"230\" cy=\"130\" r=\"6\" fill=\"#a16207\"/><path d=\"M230 130 L 230 200\" stroke=\"#a16207\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"230\" y=\"235\" fill=\"#166534\">stable: line inside base</text><path d=\"M420 200 L 520 200 L 505 90 L 435 90 Z\" fill=\"#fef2f2\" stroke=\"#991b1b\" transform=\"rotate(9 470 200)\"/><circle cx=\"470\" cy=\"130\" r=\"6\" fill=\"#a16207\"/><path d=\"M470 130 L 470 215\" stroke=\"#a16207\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"470\" y=\"245\" fill=\"#991b1b\">tips: line outside base</text></g></svg>\n```",
+    "### Diagram: Centre of mass and centre of gravity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Centre of mass and centre of gravity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Centre of mass and centre of gravity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Centre of mass and centre of gravity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Centre of mass and centre of gravity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Centre of mass and centre of gravity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Centre of mass and centre of gravity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Centre of mass and centre of gravity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Centre of mass and centre of gravity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The centre of mass is the mass-weighted average position of a body or system: $R_{cm} = \\frac{\\Sigma m_i r_i}{M}$; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis. The centre of mass is the mass-weighted average position of a body or system: R_cm = Σmᵢrᵢ/M; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis.",
+    "The **centre of mass** $\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$ is the point where a system's mass acts concentrated for translation; the **centre of gravity** is where the resultant weight acts (zero net gravitational torque). They coincide in a uniform gravitational field — all everyday cases — and separate only when g varies across the body, the COG then sitting slightly below the COM. The COM divides the line between two masses in the ratio $m_2:m_1$, may lie outside the material (a ring), and obeys $\\vec F_{ext} = M\\vec a_{COM}$, which is momentum conservation restated. Stability is a COG story: a body topples when the vertical through its COG leaves its base."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The centre of mass of a system is the mass-weighted average position: $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$.",
+    "The centre of gravity is the point where the entire weight may be considered to act.",
+    "In a uniform gravitational field the centre of gravity coincides with the centre of mass.",
+    "For uniform symmetric bodies the COM is at the geometric centre.",
+    "External forces alone determine the motion of the centre of mass.",
+    "The centre of mass of a system is the mass-weighted average position: R_cm = Σmᵢrᵢ/Σmᵢ.",
+    "\"The centre of gravity is the point at which the resultant weight of the body acts.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Centre of gravity (CG):** the point where the entire weight of a body may be considered to act. In a uniform gravitational field, the CG coincides exactly with the COM. If the field is non-uniform (very large bodies, varying g), the CG may shift slightly relative to the COM."
+      },
+      {
+        "type": "fact",
+        "content": "**Why CG equals COM in uniform g:** weight $W = mg$ at each point, and since $g$ is the same everywhere, the torque balance condition that defines the CG reduces to the same weighted average that defines the COM. The two centres coincide."
+      },
+      {
+        "type": "fact",
+        "content": "**Properties:** (1) The COM of a uniform, symmetric body lies at its geometric centre. (2) The COM of two bodies lies on the line joining them. (3) For irregular bodies the COM can lie OUTSIDE the material (e.g., a ring, a boomerang, a bent L-shape). (4) The total linear momentum of a system equals $M \\cdot V_{cm}$ — external forces alone can change $V_{cm}$."
+      },
+      {
+        "type": "fact",
+        "content": "**Finding CG experimentally (NEB practical):** suspend the body from two different points; the two vertical lines through the suspension points intersect at the centre of gravity. Plumb lines are used — the intersection of the two suspension lines locates the CG."
+      },
+      {
+        "type": "fact",
+        "content": "**Applications:** designing stable structures (ships, cars, tables) keeps the CG low and inside the base; balancing acts use alignment of the CG above the support; in projectiles, the COM follows a smooth parabola even if the object rotates; spacecraft alignment uses the COM."
+      },
+      {
+        "type": "fact",
+        "content": "**Why CG equals COM in uniform g:** weight W = mg at each point, and since g is the same everywhere, the torque balance condition that defines the CG reduces to the same weighted average that defines the COM. The two centres coincide."
+      },
+      {
+        "type": "fact",
+        "content": "**Centre of mass vs centre of gravity (classified)**\n\n| Aspect | Centre of mass | Centre of gravity |\n|---|---|---|\n| Definition | Mass-weighted average point | Point where weight acts |\n| Uniform field | Same point | Same point |\n| Non-uniform field | Still defined | Shifts slightly |\n| Calculation | Σmx/Σm | Same in uniform g |"
+      },
+      {
+        "type": "fact",
+        "content": "**COM positions to remember**\n\n| Body | COM location | Note |\n|---|---|---|\n| Uniform rod | Midpoint | Symmetry |\n| Triangle (lamina) | Centroid | Medians meet |\n| Two-body system | Closer to heavier mass | Lever rule |\n| Ring/hollow shell | Centre (empty space!) | COM need not be in material |"
+      },
+      {
+        "type": "fact",
+        "content": "**Centre of mass vs gravity — classified**\n\n| Concept | Definition | Depends on |\n|---|---|---|\n| Centre of mass | Mass-weighted average point | Mass distribution only |\n| Centre of gravity | Torque balance point | Gravity field too |\n| Coincidence | Uniform field | Same point |"
+      },
+      {
+        "type": "fact",
+        "content": "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Where an Object \"Is\"\n\nEvery extended body behaves, under gravity and in collisions, as if all its mass were concentrated at one point. For most objects that point — the centre of mass — and the point where gravity effectively acts — the centre of gravity — coincide. Knowing where they sit explains balancing, stability and tumbling."
+      },
+      {
+        "type": "fact",
+        "content": "**Centre of mass vs centre of gravity**\n\n| Aspect | Centre of mass | Centre of gravity |\n|---|---|---|\n| Definition | mass-weighted average position | point where weight resultant acts |\n| Depends on | mass distribution only | mass distribution + field |\n| Uniform field | coincide | coincide |\n| Non-uniform field | unchanged | shifts slightly |\n| Use in problems | $F = Ma_{cm}$, collisions | stability, balancing, torque of weight |"
+      },
+      {
+        "type": "fact",
+        "content": "**Centre of mass of standard bodies**\n\n| Body (uniform) | Centre of mass location | Note |\n|---|---|---|\n| Rod | midpoint | on the axis |\n| Triangle (lamina) | intersection of medians | 1/3 from each side's midpoint |\n| Disc / sphere | geometric centre | symmetry |\n| Two masses m, 2m | 2/3 of the way to the 2m mass | closer to heavier mass |\n| L-shaped / composite | split into parts, weight and average | no shortcut — compute |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the definitions, the two-body calculation and the COM-vs-COG distinction as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Distinguish centre of mass and centre of gravity (2–3m).\n2. Find the COM of two masses (3m).\n3. When do COM and COG coincide? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Assuming the COM must lie inside the object (ring/boomerang counterexamples).\n2. Weighing both masses equally in the ratio — the COM is *closer to the heavier* mass.\n3. Treating COG and COM as always different — they coincide in a uniform field."
+      },
+      {
+        "type": "fact",
+        "content": "The centre of mass concept lets us treat multi-body problems as single-particle problems — the basis of all rigid-body and celestial mechanics."
+      },
+      {
+        "type": "fact",
+        "content": "For a system of only two masses, the COM divides the line joining them in the inverse ratio of the masses."
+      },
+      {
+        "type": "fact",
+        "content": "In projectile motion, the COM follows the ideal parabola even when the projectile tumbles."
+      },
+      {
+        "type": "fact",
+        "content": "A body rotating freely rotates about its COM — this is why juggling clubs spin about their balance point."
+      },
+      {
+        "type": "fact",
+        "content": "Satellites and spacecraft align around their COM for stable attitude control — even small COM shifts change flight behaviour."
+      },
+      {
+        "type": "fact",
+        "content": "High jumpers arch over the bar so their COM passes *under* it — less height needed for the same clearance."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Centre of mass (COM):** the point where the entire mass of a body (or system) may be considered to be concentrated for translational (linear) motion analysis. Position: $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$. For continuous bodies: $R_{cm} = \\frac{\\int r dm}{M}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Solved example — two masses:** masses 2 kg at x = 0 and 8 kg at x = 3 m. COM: $x_{cm} = \\frac{2 \\times 0 + 8 \\times 3}{2+8} = \\frac{24}{10} = 2.4 \\text{ m}$. The COM is closer to the heavier mass."
+      },
+      {
+        "type": "formula",
+        "content": "**Solved example — system of three:** 1 kg at (0,0), 2 kg at (2,0), 3 kg at (0,4). $x_{cm} = \\frac{1 \\times 0 + 2 \\times 2 + 3 \\times 0}{6} = \\frac{4}{6} = 0.67 \\text{ m}$; $y_{cm} = \\frac{1 \\times 0 + 2 \\times 0 + 3 \\times 4}{6} = \\frac{12}{6} = 2 \\text{ m}$. COM at (0.67, 2) m."
+      },
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Centre of mass\n\nThe **centre of mass (COM)** is the point where the total mass of a system may be assumed to be concentrated for translational motion:\n$$\\vec r_{COM} = \\frac{\\sum m_i \\vec r_i}{\\sum m_i} \\qquad \\text{(continuous body: } \\vec r_{COM} = \\frac{1}{M}\\int \\vec r\\, dm\\text{)}$$\n\nTwo-particle shortcut: the COM divides the line joining $m_1, m_2$ in the ratio $m_2 : m_1$ (closer to the heavier mass).\n\n### 2.2 Centre of gravity\n\nThe **centre of gravity (COG)** is the point where the **total gravitational torque** on the body is zero — the point at which the resultant weight may be considered to act:\n$$\\vec r_{COG} = \\frac{\\sum m_i g_i \\vec r_i}{\\sum m_i g_i}$$\n\n**When do they coincide?** When $g$ is uniform over the body — true for everyday objects. They differ for very tall/large structures where g varies measurably with height (the COG sits slightly below the COM).\n\n### 2.3 Key properties\n\n- The COM of a **uniform symmetric body** is at its geometric centre (sphere, cube, rod, disc).\n- The COM may lie **outside the material** — a ring's COM is at its centre; a boomerang's is in the gap.\n- Motion of isolated systems: the COM of an isolated system moves with constant velocity (momentum conservation).\n- **Stability:** a body topples when the vertical line through its COG falls outside the base.\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** Masses 2 kg and 6 kg sit at x = 0 and x = 2 m. Find the COM.\n$x_{COM} = \\dfrac{2(0) + 6(2)}{8} = 1.5$ m — three-quarters of the way toward the heavier mass.\n\n**Q (NEB-style):** Where is the COM of a uniform L-shaped lamina made of two 20 cm rods (equal mass per length) joined at right angles?\nTreat each rod's mass at its midpoint: (10, 0) and (0, 10) cm with equal masses → COM at (5, 5) cm — inside the corner gap, outside both rods."
+      },
+      {
+        "type": "formula",
+        "content": "### Deep dive: one point that behaves like the whole body\n\nThe centre of mass is the mass-weighted average position, $\\vec{r}_{cm} = \\sum m_i\\vec{r}_i/\\sum m_i$ — the single point whose motion obeys $\\vec{F}_{net} = M\\vec{a}_{cm}$ exactly, no matter how the body spins or deforms. The centre of gravity is where the *weight* resultant acts; in a uniform field the two coincide, which is why introductory physics uses them interchangeably. In a non-uniform field (a very tall rocket) they separate slightly. The practical power: a body balanced at its centre of mass stays balanced, and for a symmetric body the centre of mass sits on the symmetry axis — half-way for a rod, two-thirds along a triangle's median, at the geometric centre for a uniform disc."
+      },
+      {
+        "type": "formula",
+        "content": "## 3. Conceptual Relationships\n\n- **To Unit 4 (torque and equilibrium):** the COG is where weight's torque acts; equilibrium requires it above the base.\n- **To momentum conservation (Topic 12):** $\\vec F_{ext} = M\\vec a_{COM}$ — Newton's second law for systems.\n- **To satellites:** two-body orbits are rotations about the common COM (barycentre)."
+      },
+      {
+        "type": "formula",
+        "content": "Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$"
+      },
+      {
+        "type": "formula",
+        "content": "Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$"
+      },
+      {
+        "type": "formula",
+        "content": "Two masses: $x_{cm} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$"
+      },
+      {
+        "type": "formula",
+        "content": "Velocity of COM: $V_{cm} = \\frac{\\Sigma m_i v_i}{M}$"
+      },
+      {
+        "type": "formula",
+        "content": "Acceleration of COM: $a_{cm} = \\frac{\\Sigma m_i a_i}{M} = \\frac{F_{ext}}{M}$"
+      },
+      {
+        "type": "formula",
+        "content": "Centre of mass (discrete): R_cm = Σmᵢrᵢ / Σmᵢ"
+      },
+      {
+        "type": "formula",
+        "content": "Centre of mass (continuous): R_cm = ∫r dm / ∫ dm"
+      },
+      {
+        "type": "formula",
+        "content": "Two masses: x_cm = (m₁x₁ + m₂x₂)/(m₁ + m₂)"
+      },
+      {
+        "type": "formula",
+        "content": "Velocity of centre of mass: V_cm = Σmᵢvᵢ/M — two 2 kg carts at +3 and −1 m/s give V_cm = (6 − 2)/4 = 1 m/s, unchanged by any collision between them."
+      },
+      {
+        "type": "formula",
+        "content": "Acceleration of COM: a_cm = Σmᵢaᵢ / M = F_ext / M"
+      },
+      {
+        "type": "formula",
+        "content": "- r_COM = Σmᵢrᵢ/Σmᵢ\n- Two bodies: x = m₂d/(m₁+m₂) from m₁\n- F_ext = M a_COM"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Centre of mass and centre of gravity",
+        "clarification": "❌ 'COM and CG are always at the material centre.' ✅ Only for uniform, symmetric bodies. A ring's COM is at its empty centre; an L-shaped body has its COM outside its material."
+      },
+      {
+        "misconception": "Confusion about Centre of mass and centre of gravity",
+        "clarification": "❌ 'COM and CG are always the same point.' ✅ They coincide in a UNIFORM gravitational field. For very large objects in a non-uniform field, they differ slightly."
+      },
+      {
+        "misconception": "❌ 'COM is a force point.' ✅ COM is a mass-weighted average position",
+        "clarification": "a geometric point for translational dynamics, not a force."
+      },
+      {
+        "misconception": "❌ 'To find the COM, only the largest mass matters.' ✅ All masses contribute proportionally",
+        "clarification": "$R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$."
+      },
+      {
+        "misconception": "Confusion about Centre of mass and centre of gravity",
+        "clarification": "❌ 'The COM moves when the body spins.' ✅ The COM of an isolated system moves uniformly (or stays still); spinning happens about the COM."
+      },
+      {
+        "misconception": "❌ 'The CG of an object must lie within the object.' ✅ It can lie outside the material",
+        "clarification": "ring, hollow sphere, L-shape, boomerang."
+      },
+      {
+        "misconception": "❌ 'To find the COM, only the largest mass matters.' ✅ All masses contribute proportionally",
+        "clarification": "R_cm = Σmᵢrᵢ/Σmᵢ."
+      },
+      {
+        "misconception": "**COM vs COG",
+        "clarification": "** COM is mass-weighted position; COG is weight-torque-weighted position — identical only in a uniform g field."
+      },
+      {
+        "misconception": "**COM can be empty space",
+        "clarification": "** a ring's COM is at its hollow centre."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "For two masses: COM divides the join inversely to the masses (closer to the heavier).",
+    "Uniform rod → COM at L/2; uniform square → centre; ring → centre (empty).",
+    "Velocity of COM: $V_{cm} = \\frac{P_{total}}{M}$ — total momentum divided by total mass.",
+    "To locate CG experimentally: hang from two points and mark the verticals.",
+    "External forces only change $V_{cm}$ — internal forces (collisions, explosions) cannot.",
+    "Velocity of COM: V_cm = P_total/M — total momentum divided by total mass.",
+    "External forces only change V_cm — internal forces (collisions, explosions) cannot.",
+    "COM calculation for two/three point masses is a standard numerical.",
+    "Comparing COM and CG is a frequent short-answer question.",
+    "Locating CG by suspending a lamina is a common practical question.",
+    "Know that the COM follows a parabola even for a spinning projectile.",
+    "\"COM divides the join in ratio m₂:m₁ — closer to heavier.\"",
+    "Most likely: the distinction question and a two-mass COM calculation."
+  ],
+  "timeSavers": [
+    "COM is a mass-weighted average position; CG is where the total weight acts.",
+    "In a uniform g, COM and CG coincide.",
+    "For uniform symmetric bodies, COM is at the geometric centre.",
+    "COM can lie outside the material (ring, L-shape, boomerang).",
+    "The motion of the COM is governed only by external forces.",
+    "In a uniform gravitational field the location of CG equals COM — that is almost always true in school problems.",
+    "For symmetric uniform bodies, COM = geometric centre (no calculation needed).",
+    "The COM of a system of two masses divides the connecting line inversely to the masses.",
+    "Suspend-and-plumb-line is the standard experiment to locate the CG.",
+    "NEB often asks to compute the COM of simple systems and to compare COM with CG.",
+    "COM is the mass-weighted average position — all masses contribute in proportion to their mass.",
+    "CG = COM in a uniform gravitational field.",
+    "COM of a uniform symmetric body is at its geometric centre.",
+    "The COM can lie outside the material — rings, L-shapes, hollow spheres.",
+    "The motion of the COM depends only on external forces.",
+    "Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 and 6 kg at 3 m balance at X_cm = (0×2 + 3×6)/8 = 2.25 m — two-thirds of the way to the heavy end.",
+    "Centre of gravity — the point where the net gravitational torque vanishes; in a UNIFORM field it coincides with the centre of mass. Example: a tall building's CG and CM coincide for building-scale heights; for a satellite kilometres long, the two separate because g varies along it.",
+    "Velocity of centre of mass — V_cm = Σmᵢvᵢ/M, which conservation of momentum keeps constant for isolated systems. Example: an exploding shell's fragments fly every which way, but their mass-weighted average velocity stays exactly the shell's pre-explosion velocity — the COM continues on the original trajectory.",
+    "$\\vec r_{COM} = \\sum m_i\\vec r_i/\\sum m_i$; COG = point of zero gravitational torque.",
+    "They coincide when g is uniform; COG sits below COM for tall structures.",
+    "Stability: an object tips when its CoG line falls outside the base — a nice application.",
+    "No verified PYQ; NEB-style practice (definitions 2–3m, two-body numerical 3m).",
+    "**The whole body acts as a point mass at its COM** for translational motion and two-body orbits.",
+    "The centre of mass of a system is the mass-weighted average position: $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$.",
+    "The centre of gravity is the point where the entire weight may be considered to act.",
+    "In a uniform gravitational field the centre of gravity coincides with the centre of mass.",
+    "For uniform symmetric bodies the COM is at the geometric centre.",
+    "External forces alone determine the motion of the centre of mass.",
+    "The centre of mass of a system is the mass-weighted average position: R_cm = Σmᵢrᵢ/Σmᵢ.",
+    "\"The centre of gravity is the point at which the resultant weight of the body acts.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Masses of 2 kg and 6 kg are placed at x = 0 and x = 4 m. Find their centre of mass.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Three point masses 1 kg, 2 kg, 3 kg lie at (0,0), (3,0), (0,4) m. Find the COM.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Two uniform rods, each 1 m long and 1 kg, are joined at right angles forming an L. Find the COM of the L.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain when the centre of gravity differs from the centre of mass.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 50 cm ruler is pivoted 10 cm from its edge; where is its centre of gravity?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe how you would locate the CG of an irregular-shaped lamina in the laboratory.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): Masses 1 kg, 2 kg, 3 kg sit at x = 0, 1, 2 m. Find the COM.** — x = (1×0 + 2×1 + 3×2)/6 = 8/6 = 1.33 m.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The centre of mass of a uniform rod lies at its:",
+      "options": [
+        "one end",
+        "middle",
+        "quarter point",
+        "varies with length"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In a uniform gravitational field, the centre of gravity:",
+      "options": [
+        "differs from COM",
+        "coincides with COM",
+        "is above the COM",
+        "is below the COM"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The centre of mass of a uniform ring lies:",
+      "options": [
+        "on the ring",
+        "at the centre (outside the material)",
+        "outside the ring",
+        "at a point dependent on radius"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Masses 2 kg at x = 0 and 4 kg at x = 6 m have their COM at:",
+      "options": [
+        "2 m",
+        "3 m",
+        "4 m",
+        "6 m"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which quantity governs the motion of the centre of mass?",
+      "options": [
+        "internal forces",
+        "external forces",
+        "friction only",
+        "contact forces only"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The centre of mass of a uniform ring lies:",
+      "options": [
+        "On the rim",
+        "At the centre (empty space)",
+        "At the bottom",
+        "Nowhere"
+      ],
+      "answer": "B",
+      "explanation": "Symmetry places it at the geometric centre.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "COM and COG coincide when:",
+      "options": [
+        "Masses are equal",
+        "g is uniform over the body",
+        "The body is small only",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "Uniform field makes the g-weighting identical.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Masses 2 kg and 6 kg, 2 m apart — COM from the 2 kg mass:",
+      "options": [
+        "0.5 m",
+        "1 m",
+        "1.5 m",
+        "2 m"
+      ],
+      "answer": "C",
+      "explanation": "x = 6×2/8 = 1.5 m.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The COM of an isolated system:",
+      "options": [
+        "Accelerates",
+        "Moves with constant velocity",
+        "Stays at origin",
+        "Oscillates"
+      ],
+      "answer": "B",
+      "explanation": "No external force → constant COM velocity.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A body topples when:",
+      "options": [
+        "Its COM is high",
+        "The vertical through COG leaves the base",
+        "Its mass is large",
+        "Friction is low only"
+      ],
+      "answer": "B",
+      "explanation": "Torque about the base edge then overturns it.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "For a very tall building, the COG lies:",
+      "options": [
+        "Above the COM",
+        "Below the COM",
+        "At the COM",
+        "At the ground"
+      ],
+      "answer": "B",
+      "explanation": "g is stronger lower down, weighting lower parts more.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The equation of motion for a system's COM is:",
+      "options": [
+        "F = ma for each particle",
+        "F_ext = M a_COM",
+        "F = 0 always",
+        "F = mv"
+      ],
+      "answer": "B",
+      "explanation": "Internal forces cancel in pairs.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "COM is a mass-weighted average position; CG is where the total weight acts.",
+      "In a uniform g, COM and CG coincide.",
+      "For uniform symmetric bodies, COM is at the geometric centre.",
+      "COM can lie outside the material (ring, L-shape, boomerang).",
+      "The motion of the COM is governed only by external forces.",
+      "Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 and 6 kg at 3 m balance at X_cm = (0×2 + 3×6)/8 = 2.25 m — two-thirds of the way to the heavy end.",
+      "Centre of gravity — the point where the net gravitational torque vanishes; in a UNIFORM field it coincides with the centre of mass. Example: a tall building's CG and CM coincide for building-scale heights; for a satellite kilometres long, the two separate because g varies along it.",
+      "Velocity of centre of mass — V_cm = Σmᵢvᵢ/M, which conservation of momentum keeps constant for isolated systems. Example: an exploding shell's fragments fly every which way, but their mass-weighted average velocity stays exactly the shell's pre-explosion velocity — the COM continues on the original trajectory.",
+      "**Relation:** Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$",
+      "**Relation:** Centre of mass (continuous): $R_{cm} = \\frac{\\int r dm}{\\int dm}$",
+      "**Relation:** Two masses: $x_{cm} = \\frac{m_1 x_1 + m_2 x_2}{m_1 + m_2}$",
+      "**Relation:** Velocity of COM: $V_{cm} = \\frac{\\Sigma m_i v_i}{M}$"
+    ],
+    "saq5Marks": [
+      "COM is a mass-weighted average position; CG is where the total weight acts.",
+      "In a uniform g, COM and CG coincide.",
+      "For uniform symmetric bodies, COM is at the geometric centre.",
+      "COM can lie outside the material (ring, L-shape, boomerang).",
+      "The motion of the COM is governed only by external forces."
+    ],
+    "laq8Marks": [
+      "COM is a mass-weighted average position; CG is where the total weight acts.",
+      "In a uniform g, COM and CG coincide.",
+      "For uniform symmetric bodies, COM is at the geometric centre.",
+      "COM can lie outside the material (ring, L-shape, boomerang).",
+      "The motion of the COM is governed only by external forces.",
+      "Centre of mass — the mass-weighted average position: X_cm = Σmᵢxᵢ/M; for a uniform rod it sits at the midpoint. Example: a 2 kg mass at 0 and 6 kg at 3 m balance at X_cm = (0×2 + 3×6)/8 = 2.25 m — two-thirds of the way to the heavy end.",
+      "Centre of gravity — the point where the net gravitational torque vanishes; in a UNIFORM field it coincides with the centre of mass. Example: a tall building's CG and CM coincide for building-scale heights; for a satellite kilometres long, the two separate because g varies along it.",
+      "Velocity of centre of mass — V_cm = Σmᵢvᵢ/M, which conservation of momentum keeps constant for isolated systems. Example: an exploding shell's fragments fly every which way, but their mass-weighted average velocity stays exactly the shell's pre-explosion velocity — the COM continues on the original trajectory."
+    ],
+    "mcqCheck": {
+      "question": "The centre of mass of a uniform rod lies at its:",
+      "options": [
+        "one end",
+        "middle",
+        "quarter point",
+        "varies with length"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The centre of mass of a uniform rod lies at its:",
+    "saq": "5-mark SAQ: The centre of mass is the mass-weighted average position of a body or system: $R_{cm} = \\frac{\\Sigma m_i r_i}{M}$; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis. The centre of mass is the mass-weighted average position of a body or system: R_cm = Σmᵢrᵢ/M; the centre of gravity is the point where total weight acts. They coincide in a uniform gravitational field. The COM may lie outside the material and its motion is controlled only by external forces — the key to rigid-body and stability analysis. Use Centre of mass (discrete): $R_{cm} = \\frac{\\Sigma m_i r_i}{\\Sigma m_i}$. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Centre of mass and centre of gravity\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 36,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/gravitation/05-centre-mass-gravity.json",
+      "content/notes/concepts/class-11/physics/gravitation/05-centre-of-mass-and-centre-of-gravity.json"
+    ]
+  },
+  "emptySlots": []
+}

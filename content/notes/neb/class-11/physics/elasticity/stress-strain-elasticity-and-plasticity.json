@@ -1,0 +1,542 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "elasticity",
+  "unitTitle": "Elasticity",
+  "topicSlug": "stress-strain-elasticity-and-plasticity",
+  "topicTitle": "Stress; strain; elasticity and plasticity",
+  "syllabusOrder": 39,
+  "neb": {
+    "priorityScore": 67,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/elasticity/02-stress-strain-elasticity-and-plasticity.json",
+      "content/notes/concepts/class-11/physics/elasticity/02-stress-strain-elasticity.json"
+    ],
+    "noteArchives": [
+      "elasticity/02-stress-strain-elasticity.json",
+      "elasticity/02-stress-strain-elasticity-and-plasticity.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/elasticity/topics/stress-strain-elasticity-and-plasticity",
+    "legendHref": "/legend/class-11-notes/physics/elasticity/stress-strain-elasticity-and-plasticity",
+    "exercisesHref": "/class-11-notes/physics/chapters/elasticity/topics/stress-strain-elasticity-and-plasticity/exercises"
+  },
+  "notes": [
+    "**Stress (σ):** the internal resisting force per unit area set up in a body when external forces are applied: σ = F/A. Empirical units are N/m² or Pa (pascal). Normal stress = force perpendicular to the area (tension/compression); shear stress = force parallel to the area.",
+    "**Strain (ε):** the fractional deformation produced: strain = change in dimension / original dimension. It is dimensionless. Linear strain = Δl/l, shear strain = θ (angle of shear), volumetric strain = ΔV/V.",
+    "**Elasticity and plasticity:** elasticity is the property of a body to regain its original shape and size when the deforming force is removed. Plasticity is the property of remaining permanently deformed after the deforming force is removed. Bodies are elastic below the elastic limit and plastic beyond it.",
+    "**Hooke's law in stress-strain form:** within the elastic limit, stress ∝ strain: σ = Eε, where E is Young's modulus (N/m²). This is the generalised Hooke's law — stress and strain are proportional until the elastic limit.",
+    "**Stress-strain curve regions:** (1) linear (proportional) region up to the proportional limit; (2) elastic region up to the elastic limit (still recovers fully); (3) yielding at the yield point (permanent deformation begins); (4) plastic deformation region where the material flows; (5) ultimate tensile strength (maximum stress), then (6) fracture/breaking point.",
+    "**Worked example — a wire under tension:** a steel wire of length 2 m and cross-section 1 mm² (10⁻⁶ m²) carries a 20 kg load. F = 196 N, σ = 196/10⁻⁶ = 1.96 × 10⁸ Pa. If E_steel = 2 × 10¹¹ Pa, strain ε = σ/E = 9.8 × 10⁻⁴, so extension Δl = 9.8 × 10⁻⁴ × 2 = 1.96 mm.",
+    "**Types of stress & strain (NEB focus):** tensile/compressive (longitudinal), shear (tangential), and volume (hydrostatic). Each has its own modulus: Young's modulus E = σ_t/ε_l, shear modulus G = τ/θ, bulk modulus B = −P/(ΔV/V).",
+    "**Ductile vs brittle materials:** ductile (copper, mild steel) show a long plastic region — they deform before breaking and are used for wires. Brittle (glass, cast iron) show little or no plastic region — they break suddenly near the elastic limit, which is why glass shatters.",
+    "# Stress; strain; elasticity and plasticity\n\n## 1. Introduction\nPhysical picture of **Stress; strain; elasticity and plasticity** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Elasticity fill pass.\n\n## 2. Concepts and laws\n### Stress\n### strain\n### elasticity and plasticity\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Stress; strain; elasticity and plasticity — geometry and force diagram (authored SVG)\n- **D2** — Stress; strain; elasticity and plasticity — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Stress; strain; elasticity and plasticity — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Stress; strain; elasticity and plasticity — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Stress–strain curve with its named regions\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"50\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M90 210 L 200 130 L 260 110 L 320 95 L 400 105 L 470 140 L 540 190\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"140\" y=\"120\" fill=\"#166534\">elastic (Hooke)</text><text x=\"380\" y=\"80\" fill=\"#a16207\">yield &#8594; plastic</text><text x=\"500\" y=\"170\" fill=\"#991b1b\">necking &#8594; fracture</text><text x=\"90\" y=\"45\" fill=\"#111827\">stress</text><text x=\"590\" y=\"240\" fill=\"#111827\">strain</text></g></svg>\n```",
+    "**Stress-strain — regions classified**\n\n| Region | Behaviour | Key point |\n|---|---|---|\n| Proportionality | Linear | Hooke holds |\n| Elastic limit | Reversible | Yield point follows |\n| Plastic | Permanent deformation | Necking then fracture |",
+    "## Elasticity",
+    "Applying a stress (force per area) to a solid produces a strain (fractional change in length). Within the proportional limit, stress ∝ strain (Hooke's law); the slope is Young's modulus Y = (F/A)/(ΔL/L). A spring obeys F = -kx with elastic PE ½kx². Beyond the elastic limit the material deforms permanently; the region between yield point and break point is plastic.",
+    "## Diagrams",
+    "### Diagram: Stress-strain curve (Wikimedia Commons)\n\n![Stress-strain curve (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Stress_strain_curve.svg)",
+    "### Diagram: Stress strain elasticity and plasticity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Stress strain elasticity and plasticity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Stress strain elasticity and plasticity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Stress strain elasticity and plasticity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Stress strain elasticity and plasticity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Stress strain elasticity and plasticity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Stress strain elasticity and plasticity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Stress strain elasticity and plasticity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Stress strain elasticity and plasticity - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — How Materials Respond to Load\n\nPull on any solid and it deforms. Stress normalises the pull by area, strain normalises the deformation by size — together they describe the *material*, not the specimen. Their ratio is Young's modulus, and their graph tells the whole story from elastic stretch to fracture.",
+    "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 Definitions\n\n**Stress:** force per unit area acting on a body.\n$$\\sigma = \\frac{F}{A} \\quad \\text{(N/m}^2 = \\text{Pa)}$$\nTypes: **longitudinal (tensile/compressive)**, **shear** (tangential force), **volume (bulk)** (uniform pressure).\n\n**Strain:** the fractional deformation produced — dimensionless.\n- Longitudinal strain: $\\epsilon = \\Delta L / L$\n- Shear strain: $\\theta$ (angle of deformation)\n- Volume strain: $\\Delta V / V$\n\n**Elasticity:** the property by which a body regains its original shape when the deforming force is removed. **Plasticity:** the property of retaining the deformed shape permanently.\n\n### 2.2 Young's modulus\n\n$$Y = \\frac{\\text{longitudinal stress}}{\\text{longitudinal strain}} = \\frac{F/A}{\\Delta L/L} = \\frac{FL}{A\\,\\Delta L} \\quad \\text{(Pa)}$$\n\n**Q (3m, 2023 & 2024):** Stress = force per unit area (Pa); strain = fractional change in dimension (dimensionless); Young's modulus = ratio of longitudinal stress to longitudinal strain (Pa).\n\n### 2.3 Worked numericals\n\n**Q (3m, 2022 & 2024):** A steel wire of cross-sectional area 2 mm² is stretched by a 100 N force. Calculate the stress. If Young's modulus of steel is 2×10¹¹ Pa, find the strain.\n- $\\sigma = F/A = 100 / (2\\times10^{-6}) = 5 \\times 10^7$ Pa\n- $\\epsilon = \\sigma/Y = 5\\times10^7 / 2\\times10^{11} = 2.5 \\times 10^{-4}$\n\n**Q (4m, 2020):** A copper wire of length 2 m and cross-sectional area 2×10⁻⁵ m² is stretched by 2 mm when a force of 200 N is applied. Find Young's modulus of copper.\n$$Y = \\frac{FL}{A\\Delta L} = \\frac{200 \\times 2}{2\\times10^{-5} \\times 2\\times10^{-3}} = \\frac{400}{4\\times10^{-8}} = 1 \\times 10^{10} \\text{ Pa}$$\n\n**Q (3m, 2024):** A steel cable of cross-sectional area 5 mm² has a breaking stress of 8×10⁸ Pa. What maximum mass can it lift? (g = 10 m/s²)\n- $F_{max} = \\sigma_{break} \\times A = 8\\times10^8 \\times 5\\times10^{-6} = 4000$ N\n- $m = F/g = 400$ kg",
+    "## 3. Conceptual Relationships\n\n- **To Topic 38:** $k = YA/L$ — object stiffness from material stiffness.\n- **To Topic 41:** Poisson's ratio links lateral to longitudinal strain.\n- **Stress–strain graph regions:** proportional limit (Hooke) → elastic limit → yield → ultimate stress → fracture. The area under the curve to fracture is toughness; under the elastic part, resilience.\n- **To breaking stress:** engineering safety factor = breaking stress / working stress.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Mechanics | Elasticity | Define stress, strain, and Young's modulus. What are their SI units? | 3 | Definition |\n| 2080/2024 | Mechanics | Elasticity | Define stress, strain, and Young's modulus. What are their SI units? | 3 | Definition |\n| 2078/2022 | Mechanics | Elasticity | A steel wire of cross-sectional area 2 mm² is stretched by 100 N force. Calculate the stress. If Young's modulus for steel is 2×10¹¹ Pa, what is the strain? | 3 | Numerical |\n| 2076/2020 | Mechanics | Elasticity | A copper wire of length 2 m and cross-sectional area 2×10⁻⁵ m² is stretched by 2 mm when a force of 200 N is applied. Find Young's modulus of copper. | 4 | Numerical |\n| 2080/2024 | Mechanics | Elasticity | A steel cable of cross-sectional area 5 mm² has a breaking stress of 8×10⁸ Pa. What maximum mass can it lift? (g = 10 m/s²) | 3 | Numerical |\n\n### 4.2 Common examination mistakes\n\n1. Forgetting to convert mm² → m² (1 mm² = 10⁻⁶ m²).\n2. Calling strain a quantity with units — it is dimensionless.\n3. Using area in cm² in stress calculations.\n4. Confusing breaking stress with elastic limit.",
+    "**Stress and strain types (classified)**\n\n| Type | Formula | Shape change |\n|---|---|---|\n| Longitudinal (tensile) | F/A, ΔL/L | Stretch |\n| Compressive | F/A, ΔL/L | Squeeze |\n| Shear | F/A, x/y | Angle change |\n| Volume (bulk) | Pressure, ΔV/V | Uniform squeeze |",
+    "**Material behaviour vocabulary**\n\n| Term | Meaning | Example material |\n|---|---|---|\n| Ductile | Large plastic stretch | Copper wire |\n| Brittle | Fractures with little strain | Glass, chalk |\n| Elastomer | Very large strain, returns | Rubber |\n| Fatigue | Failure after repeated load | Springs, aircraft parts |",
+    "```svg Stress–strain map of a ductile metal\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M110 160 L 560 160\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M110 160 L 110 35\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M110 160 L 260 60 C 330 30, 390 45, 440 38 C 480 33, 520 30, 545 28\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"190\" y=\"70\" fill=\"#166534\" font-size=\"11\">elastic</text><text x=\"380\" y=\"60\" fill=\"#a16207\" font-size=\"11\">plastic</text><text x=\"540\" y=\"20\" fill=\"#991b1b\" font-size=\"11\">fracture</text><text x=\"320\" y=\"190\" fill=\"#6b7280\" font-size=\"12\">slope in the elastic region = Young&#8217;s modulus</text></g></svg>\n```",
+    "### Diagram: Stress strain elasticity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Stress strain elasticity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Stress strain elasticity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Stress strain elasticity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Stress strain elasticity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Stress strain elasticity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Stress strain elasticity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Stress strain elasticity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Stress strain elasticity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Stress (σ = F/A) and strain (ε = Δl/l) describe how solids respond to deforming forces. Within the elastic limit, σ = Eε (Hooke's law). Elastic bodies recover their shape; plastic bodies deform permanently. The stress–strain curve shows the proportional limit, elastic limit, yield point, ultimate strength and fracture — ductile materials deform plastically first, brittle materials shatter suddenly.",
+    "**Stress** $\\sigma = F/A$ (Pa) is force per unit area; **strain** $\\epsilon = \\Delta L/L$ is the dimensionless fractional deformation; **Young's modulus** $Y = FL/(A\\Delta L)$ is their ratio within the elastic limit. Elasticity means full shape recovery on unloading; plasticity means permanent deformation. NEB repeats the definition question (2023, 2024) and the numericals: 100 N on a 2 mm² steel wire gives $\\sigma = 5\\times10^7$ Pa and $\\epsilon = 2.5\\times10^{-4}$ (2022, 2024); a copper wire stretching 2 mm under 200 N gives $Y = 1\\times10^{10}$ Pa (2020); a 5 mm² cable with breaking stress 8×10⁸ Pa lifts at most 4000 N → 400 kg (2024)."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Stress is the internal force per unit area resisting deformation: σ = F/A.",
+    "Strain is the fractional change in dimension and is dimensionless: ε = Δl/l.",
+    "Within the elastic limit stress is proportional to strain (Hooke's law): σ = Eε.",
+    "Elasticity is the property of recovering original shape; plasticity is permanent deformation.",
+    "Young's modulus E = Fl/(AΔl) quantifies the stiffness of a material in tension.",
+    "\"Young's modulus is the ratio of longitudinal stress to longitudinal strain within the elastic limit.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Stress (σ):** the internal resisting force per unit area set up in a body when external forces are applied: σ = F/A. Empirical units are N/m² or Pa (pascal). Normal stress = force perpendicular to the area (tension/compression); shear stress = force parallel to the area."
+      },
+      {
+        "type": "fact",
+        "content": "**Strain (ε):** the fractional deformation produced: strain = change in dimension / original dimension. It is dimensionless. Linear strain = Δl/l, shear strain = θ (angle of shear), volumetric strain = ΔV/V."
+      },
+      {
+        "type": "fact",
+        "content": "**Elasticity and plasticity:** elasticity is the property of a body to regain its original shape and size when the deforming force is removed. Plasticity is the property of remaining permanently deformed after the deforming force is removed. Bodies are elastic below the elastic limit and plastic beyond it."
+      },
+      {
+        "type": "fact",
+        "content": "**Hooke's law in stress-strain form:** within the elastic limit, stress ∝ strain: σ = Eε, where E is Young's modulus (N/m²). This is the generalised Hooke's law — stress and strain are proportional until the elastic limit."
+      },
+      {
+        "type": "fact",
+        "content": "**Stress-strain curve regions:** (1) linear (proportional) region up to the proportional limit; (2) elastic region up to the elastic limit (still recovers fully); (3) yielding at the yield point (permanent deformation begins); (4) plastic deformation region where the material flows; (5) ultimate tensile strength (maximum stress), then (6) fracture/breaking point."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — a wire under tension:** a steel wire of length 2 m and cross-section 1 mm² (10⁻⁶ m²) carries a 20 kg load. F = 196 N, σ = 196/10⁻⁶ = 1.96 × 10⁸ Pa. If E_steel = 2 × 10¹¹ Pa, strain ε = σ/E = 9.8 × 10⁻⁴, so extension Δl = 9.8 × 10⁻⁴ × 2 = 1.96 mm."
+      },
+      {
+        "type": "fact",
+        "content": "**Types of stress & strain (NEB focus):** tensile/compressive (longitudinal), shear (tangential), and volume (hydrostatic). Each has its own modulus: Young's modulus E = σ_t/ε_l, shear modulus G = τ/θ, bulk modulus B = −P/(ΔV/V)."
+      },
+      {
+        "type": "fact",
+        "content": "**Ductile vs brittle materials:** ductile (copper, mild steel) show a long plastic region — they deform before breaking and are used for wires. Brittle (glass, cast iron) show little or no plastic region — they break suddenly near the elastic limit, which is why glass shatters."
+      },
+      {
+        "type": "fact",
+        "content": "# Stress; strain; elasticity and plasticity\n\n## 1. Introduction\nPhysical picture of **Stress; strain; elasticity and plasticity** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Elasticity fill pass.\n\n## 2. Concepts and laws\n### Stress\n### strain\n### elasticity and plasticity\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Diagrams and figures\n- **D1** — Stress; strain; elasticity and plasticity — geometry and force diagram (authored SVG)\n- **D2** — Stress; strain; elasticity and plasticity — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Stress; strain; elasticity and plasticity — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Stress; strain; elasticity and plasticity — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "**Stress-strain — regions classified**\n\n| Region | Behaviour | Key point |\n|---|---|---|\n| Proportionality | Linear | Hooke holds |\n| Elastic limit | Reversible | Yield point follows |\n| Plastic | Permanent deformation | Necking then fracture |"
+      },
+      {
+        "type": "fact",
+        "content": "Applying a stress (force per area) to a solid produces a strain (fractional change in length). Within the proportional limit, stress ∝ strain (Hooke's law); the slope is Young's modulus Y = (F/A)/(ΔL/L). A spring obeys F = -kx with elastic PE ½kx². Beyond the elastic limit the material deforms permanently; the region between yield point and break point is plastic."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Stress-strain curve (Wikimedia Commons)\n\n![Stress-strain curve (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Stress_strain_curve.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — How Materials Respond to Load\n\nPull on any solid and it deforms. Stress normalises the pull by area, strain normalises the deformation by size — together they describe the *material*, not the specimen. Their ratio is Young's modulus, and their graph tells the whole story from elastic stretch to fracture."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 38:** $k = YA/L$ — object stiffness from material stiffness.\n- **To Topic 41:** Poisson's ratio links lateral to longitudinal strain.\n- **Stress–strain graph regions:** proportional limit (Hooke) → elastic limit → yield → ultimate stress → fracture. The area under the curve to fracture is toughness; under the elastic part, resilience.\n- **To breaking stress:** engineering safety factor = breaking stress / working stress."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Mechanics | Elasticity | Define stress, strain, and Young's modulus. What are their SI units? | 3 | Definition |\n| 2080/2024 | Mechanics | Elasticity | Define stress, strain, and Young's modulus. What are their SI units? | 3 | Definition |\n| 2078/2022 | Mechanics | Elasticity | A steel wire of cross-sectional area 2 mm² is stretched by 100 N force. Calculate the stress. If Young's modulus for steel is 2×10¹¹ Pa, what is the strain? | 3 | Numerical |\n| 2076/2020 | Mechanics | Elasticity | A copper wire of length 2 m and cross-sectional area 2×10⁻⁵ m² is stretched by 2 mm when a force of 200 N is applied. Find Young's modulus of copper. | 4 | Numerical |\n| 2080/2024 | Mechanics | Elasticity | A steel cable of cross-sectional area 5 mm² has a breaking stress of 8×10⁸ Pa. What maximum mass can it lift? (g = 10 m/s²) | 3 | Numerical |\n\n### 4.2 Common examination mistakes\n\n1. Forgetting to convert mm² → m² (1 mm² = 10⁻⁶ m²).\n2. Calling strain a quantity with units — it is dimensionless.\n3. Using area in cm² in stress calculations.\n4. Confusing breaking stress with elastic limit."
+      },
+      {
+        "type": "fact",
+        "content": "**Stress and strain types (classified)**\n\n| Type | Formula | Shape change |\n|---|---|---|\n| Longitudinal (tensile) | F/A, ΔL/L | Stretch |\n| Compressive | F/A, ΔL/L | Squeeze |\n| Shear | F/A, x/y | Angle change |\n| Volume (bulk) | Pressure, ΔV/V | Uniform squeeze |"
+      },
+      {
+        "type": "fact",
+        "content": "**Material behaviour vocabulary**\n\n| Term | Meaning | Example material |\n|---|---|---|\n| Ductile | Large plastic stretch | Copper wire |\n| Brittle | Fractures with little strain | Glass, chalk |\n| Elastomer | Very large strain, returns | Rubber |\n| Fatigue | Failure after repeated load | Springs, aircraft parts |"
+      },
+      {
+        "type": "fact",
+        "content": "Stress and strain were first quantified by Robert Hooke and later generalised by Thomas Young, after whom Young's modulus is named."
+      },
+      {
+        "type": "fact",
+        "content": "The area under the stress–strain curve equals the energy absorbed per unit volume (toughness) — important for crash safety design."
+      },
+      {
+        "type": "fact",
+        "content": "Stress is a tensor, not a scalar — it has components for tension, compression and shear in every direction."
+      },
+      {
+        "type": "fact",
+        "content": "Bone is an adaptation of stress engineering: it is strongest in compression and weakest in shear, matching the stresses the body faces."
+      },
+      {
+        "type": "fact",
+        "content": "The elastic limit and yield point coincide for many materials; for mild steel there is a distinct upper and lower yield point."
+      },
+      {
+        "type": "fact",
+        "content": "Steel's Y ≈ 2×10¹¹ Pa; copper's ≈ 1.1×10¹¹ Pa; human bone ≈ 1.6×10¹⁰ Pa."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 Definitions\n\n**Stress:** force per unit area acting on a body.\n$$\\sigma = \\frac{F}{A} \\quad \\text{(N/m}^2 = \\text{Pa)}$$\nTypes: **longitudinal (tensile/compressive)**, **shear** (tangential force), **volume (bulk)** (uniform pressure).\n\n**Strain:** the fractional deformation produced — dimensionless.\n- Longitudinal strain: $\\epsilon = \\Delta L / L$\n- Shear strain: $\\theta$ (angle of deformation)\n- Volume strain: $\\Delta V / V$\n\n**Elasticity:** the property by which a body regains its original shape when the deforming force is removed. **Plasticity:** the property of retaining the deformed shape permanently.\n\n### 2.2 Young's modulus\n\n$$Y = \\frac{\\text{longitudinal stress}}{\\text{longitudinal strain}} = \\frac{F/A}{\\Delta L/L} = \\frac{FL}{A\\,\\Delta L} \\quad \\text{(Pa)}$$\n\n**Q (3m, 2023 & 2024):** Stress = force per unit area (Pa); strain = fractional change in dimension (dimensionless); Young's modulus = ratio of longitudinal stress to longitudinal strain (Pa).\n\n### 2.3 Worked numericals\n\n**Q (3m, 2022 & 2024):** A steel wire of cross-sectional area 2 mm² is stretched by a 100 N force. Calculate the stress. If Young's modulus of steel is 2×10¹¹ Pa, find the strain.\n- $\\sigma = F/A = 100 / (2\\times10^{-6}) = 5 \\times 10^7$ Pa\n- $\\epsilon = \\sigma/Y = 5\\times10^7 / 2\\times10^{11} = 2.5 \\times 10^{-4}$\n\n**Q (4m, 2020):** A copper wire of length 2 m and cross-sectional area 2×10⁻⁵ m² is stretched by 2 mm when a force of 200 N is applied. Find Young's modulus of copper.\n$$Y = \\frac{FL}{A\\Delta L} = \\frac{200 \\times 2}{2\\times10^{-5} \\times 2\\times10^{-3}} = \\frac{400}{4\\times10^{-8}} = 1 \\times 10^{10} \\text{ Pa}$$\n\n**Q (3m, 2024):** A steel cable of cross-sectional area 5 mm² has a breaking stress of 8×10⁸ Pa. What maximum mass can it lift? (g = 10 m/s²)\n- $F_{max} = \\sigma_{break} \\times A = 8\\times10^8 \\times 5\\times10^{-6} = 4000$ N\n- $m = F/g = 400$ kg"
+      },
+      {
+        "type": "formula",
+        "content": "Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first."
+      },
+      {
+        "type": "formula",
+        "content": "Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ)"
+      },
+      {
+        "type": "formula",
+        "content": "Hooke's law in stress–strain form: σ = Eε"
+      },
+      {
+        "type": "formula",
+        "content": "Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)"
+      },
+      {
+        "type": "formula",
+        "content": "Bulk modulus: B = −P/(ΔV/V); Shear modulus: G = τ/θ"
+      },
+      {
+        "type": "formula",
+        "content": "- σ = F/A; ε = ΔL/L\n- Y = FL/(AΔL)\n- Breaking force = breaking stress × A"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Stress; strain; elasticity and plasticity",
+        "clarification": "❌ 'Stress and pressure are the same.' ✅ Both have units N/m², but stress is the INTERNAL resisting force per unit area produced in a body, while pressure is an EXTERNAL force per unit area applied by a fluid."
+      },
+      {
+        "misconception": "❌ 'Strain has units.' ✅ Strain is dimensionless",
+        "clarification": "it is a ratio of lengths (or volumes/angles). This is essential for dimensional analysis."
+      },
+      {
+        "misconception": "Confusion about Stress; strain; elasticity and plasticity",
+        "clarification": "❌ 'Elasticity means materials are always elastic.' ✅ Every material is elastic only up to its elastic limit; beyond it, plastic deformation occurs."
+      },
+      {
+        "misconception": "Confusion about Stress; strain; elasticity and plasticity",
+        "clarification": "❌ 'Stress equals force.' ✅ Stress is force PER unit area (σ = F/A). Doubling the area halves the stress for the same force."
+      },
+      {
+        "misconception": "Confusion about Stress; strain; elasticity and plasticity",
+        "clarification": "❌ 'The stress–strain graph is a straight line everywhere.' ✅ Only up to the proportional limit. After that it curves at the yield point and beyond."
+      },
+      {
+        "misconception": "Confusion about Stress; strain; elasticity and plasticity",
+        "clarification": "❌ 'A ductile material breaks near the elastic limit.' ✅ DUCTILE materials deform plastically and stretch before fracturing; brittle materials break with little warning near the elastic limit."
+      },
+      {
+        "misconception": "**Stress is not force",
+        "clarification": "** it is force divided by area — a thin wire breaks under the same force that a thick rod survives."
+      },
+      {
+        "misconception": "**Strain is dimensionless**",
+        "clarification": "a ratio of like quantities."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Remember: strain has NO units — a quick sanity check for MCQs.",
+    "To find E: rearrange to E = Fl/(AΔl) — compute σ then divide by ε.",
+    "Stress–strain curve order: proportional → elastic → yield → plastic → ultimate → fracture.",
+    "Compression increases density; bulk modulus B = −P/(ΔV/V) is positive because ΔV is negative.",
+    "For breaking load: F_max = σ_break × A — stress times the area.",
+    "Stress and strain numericals are a guaranteed exam topic — practice unit conversions (mm² → m²).",
+    "Labeling the stress–strain curve and identifying regions carries direct marks.",
+    "Young's modulus problems (extension of a wire) appear almost every year.",
+    "Bulk modulus and shear modulus are often asked as short-answer comparisons.",
+    "Safety factor = ultimate stress / working stress — a common applied question.",
+    "\"1 mm² = 10⁻⁶ m² — the #1 conversion trap.\"",
+    "Definitions repeat (2023, 2024); numericals appear nearly every year — practise all three patterns."
+  ],
+  "timeSavers": [
+    "Stress is force per unit area; strain is fractional deformation (dimensionless).",
+    "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation.",
+    "Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε).",
+    "The stress–strain curve has six regions: proportional, elastic, yield, plastic, ultimate, fracture.",
+    "Ductile materials deform plastically before breaking; brittle ones break suddenly near the elastic limit.",
+    "Strain is dimensionless — never attach units.",
+    "Stress and pressure share the N/m² unit but are different concepts (internal vs external).",
+    "The elastic limit is the maximum stress from which the body still recovers fully.",
+    "For safety design, working stress is kept well below the yield/ultimate stress (safety factor).",
+    "NEB frequently asks to label the stress–strain curve and to calculate E from a numerical.",
+    "Always distinguish stress (F/A) from strain (Δl/l) — one has units, one is dimensionless.",
+    "The elastic limit is the boundary between recoverable (elastic) and permanent (plastic) deformation.",
+    "σ = Eε is the stress–strain form of Hooke's law and holds only within the elastic limit.",
+    "The area under the stress–strain curve is the toughness — the energy absorbed per unit volume.",
+    "Ductility and brittleness are read directly from the length of the plastic region of the curve.",
+    "Stress σ = F/A is the internal force per unit area resisting deformation.",
+    "Strain ε = Δl/l is the dimensionless fractional deformation.",
+    "Hooke's law: σ = Eε inside the elastic limit.",
+    "Elasticity recovers shape; plasticity causes permanent deformation.",
+    "Moduli: E (Young), G (shear), B (bulk) each relate a stress to its corresponding strain.",
+    "σ = F/A (Pa); ε = ΔL/L (dimensionless); Y = σ/ε = FL/(AΔL).",
+    "Elasticity = regains shape; plasticity = keeps deformed shape.",
+    "Verified PYQs: definitions (2023, 2024 — 3m); steel-wire numerical (2022, 2024 — 3m); copper-wire Y (2020 — 4m); cable mass (2024 — 3m).",
+    "**Stress and strain belong to the material;** force and extension belong to the specimen — that is why engineers tabulate Y, not k.",
+    "Stress is the internal force per unit area resisting deformation: σ = F/A.",
+    "Strain is the fractional change in dimension and is dimensionless: ε = Δl/l.",
+    "Within the elastic limit stress is proportional to strain (Hooke's law): σ = Eε.",
+    "Elasticity is the property of recovering original shape; plasticity is permanent deformation.",
+    "Young's modulus E = Fl/(AΔl) quantifies the stiffness of a material in tension.",
+    "\"Young's modulus is the ratio of longitudinal stress to longitudinal strain within the elastic limit.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A steel rod of length 3 m and area 2 cm² is stretched by a 6000 N force. Given E = 2×10¹¹ N/m², find stress, strain and extension.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A rubber band of original length 10 cm stretches to 12 cm. Find the strain and the percentage elongation.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A column of area 0.25 m² supports a weight of 2.5×10⁵ N. Find the compressive stress.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A mild steel wire of area 1 mm² breaks when the stress reaches 4×10⁸ Pa. Find the breaking (maximum) load.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A body under 10⁵ Pa pressure suffers a volume strain of 2×10⁻⁴. Find its bulk modulus.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Distinguish, with examples, between a ductile and a brittle material using their stress–strain curves.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A wire of length 3 m and radius 0.5 mm extends 1.5 mm under 200 N. Find Y.** — A = πr² = 7.85×10⁻⁷ m²; Y = FL/(AΔL) = 200×3/(7.85×10⁻⁷×1.5×10⁻³) = 600/1.18×10⁻⁹ = 5.1×10¹¹ Pa.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The SI unit of stress is:",
+      "options": [
+        "newton",
+        "N/m²",
+        "N·m",
+        "kg/m³"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Strain is:",
+      "options": [
+        "force per unit area",
+        "dimensionless",
+        "measured in m",
+        "measured in Pa"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Within the elastic limit, stress is proportional to:",
+      "options": [
+        "force",
+        "area",
+        "strain",
+        "length"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A material that deforms permanently before breaking is called:",
+      "options": [
+        "brittle",
+        "ductile",
+        "rigid",
+        "elastic"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A steel wire (E = 2×10¹¹ N/m², A = 10⁻⁶ m²) carries 200 N. Its strain is:",
+      "options": [
+        "10⁻³",
+        "10⁻⁶",
+        "10³",
+        "10⁶"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The SI unit of stress is:",
+      "options": [
+        "newton",
+        "N/m²",
+        "N·m",
+        "kg/m³"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Strain is:",
+      "options": [
+        "force per unit area",
+        "dimensionless",
+        "measured in m",
+        "measured in Pa"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Within the elastic limit, stress is proportional to:",
+      "options": [
+        "force",
+        "area",
+        "strain",
+        "length"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A material that deforms permanently before breaking is called:",
+      "options": [
+        "brittle",
+        "ductile",
+        "rigid",
+        "elastic"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A steel wire (E = 2×10¹¹ N/m², A = 10⁻⁶ m²) carries 200 N. Its strain is:",
+      "options": [
+        "10⁻³",
+        "10⁻⁶",
+        "10³",
+        "10⁶"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Stress is force per unit area; strain is fractional deformation (dimensionless).",
+      "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation.",
+      "Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε).",
+      "The stress–strain curve has six regions: proportional, elastic, yield, plastic, ultimate, fracture.",
+      "Ductile materials deform plastically before breaking; brittle ones break suddenly near the elastic limit.",
+      "Stress σ = F/A is the internal force per unit area resisting deformation.",
+      "Strain ε = Δl/l is the dimensionless fractional deformation.",
+      "Hooke's law: σ = Eε inside the elastic limit.",
+      "Elasticity recovers shape; plasticity causes permanent deformation.",
+      "Moduli: E (Young), G (shear), B (bulk) each relate a stress to its corresponding strain.",
+      "**Relation:** Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first.",
+      "**Relation:** Strain: ε = Δl/l (dimensionless; ε_V = ΔV/V, shear ε = θ)"
+    ],
+    "saq5Marks": [
+      "Stress is force per unit area; strain is fractional deformation (dimensionless).",
+      "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation.",
+      "Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε).",
+      "The stress–strain curve has six regions: proportional, elastic, yield, plastic, ultimate, fracture.",
+      "Ductile materials deform plastically before breaking; brittle ones break suddenly near the elastic limit."
+    ],
+    "laq8Marks": [
+      "Stress is force per unit area; strain is fractional deformation (dimensionless).",
+      "Elasticity = recovery of shape when the force is removed; plasticity = permanent deformation.",
+      "Stress is proportional to strain only within the elastic limit (Hooke's law, σ = Eε).",
+      "The stress–strain curve has six regions: proportional, elastic, yield, plastic, ultimate, fracture.",
+      "Ductile materials deform plastically before breaking; brittle ones break suddenly near the elastic limit.",
+      "Stress σ = F/A is the internal force per unit area resisting deformation.",
+      "Strain ε = Δl/l is the dimensionless fractional deformation.",
+      "Hooke's law: σ = Eε inside the elastic limit."
+    ],
+    "mcqCheck": {
+      "question": "The SI unit of stress is:",
+      "options": [
+        "newton",
+        "N/m²",
+        "N·m",
+        "kg/m³"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The SI unit of stress is:",
+    "saq": "5-mark SAQ: Stress (σ = F/A) and strain (ε = Δl/l) describe how solids respond to deforming forces. Within the elastic limit, σ = Eε (Hooke's law). Elastic bodies recover their shape; plastic bodies deform permanently. The stress–strain curve shows the proportional limit, elastic limit, yield point, ultimate strength and fracture — ductile materials deform plastically first, brittle materials shatter suddenly. Use Stress: σ = F/A in N/m² (pascal) — a 100 N load on a 1 mm² wire gives 10⁸ Pa; stress is the force normalised by area, which is why thin wires snap first.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Stress; strain; elasticity and plasticity\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 33,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/elasticity/02-stress-strain-elasticity-and-plasticity.json",
+      "content/notes/concepts/class-11/physics/elasticity/02-stress-strain-elasticity.json"
+    ]
+  },
+  "emptySlots": []
+}

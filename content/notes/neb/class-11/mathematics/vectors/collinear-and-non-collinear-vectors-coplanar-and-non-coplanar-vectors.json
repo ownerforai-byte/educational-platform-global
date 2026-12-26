@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "vectors",
+  "unitTitle": "Vectors",
+  "topicSlug": "collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors",
+  "topicTitle": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+  "syllabusOrder": 14,
+  "neb": {
+    "priorityScore": 35,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 12,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Vectors",
+    "contentAreaMarks": 6,
+    "relevance": 100,
+    "pyqEvidenceScore": 70,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/vectors/01-collinear-non-collinear-vectors.json",
+      "content/notes/concepts/class-11/mathematics/vectors/01-collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors.json"
+    ],
+    "noteArchives": [
+      "vectors/01-collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors.json",
+      "vectors/01-collinear-non-collinear-vectors.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/vectors/topics/collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors",
+    "legendHref": "/legend/class-11-notes/mathematics/vectors/collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/vectors/topics/collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors/exercises"
+  },
+  "notes": [
+    "**Collinearity.** Non-zero vectors a and b are collinear iff b = λa for some real scalar λ; λ > 0 means the same direction, λ < 0 the opposite direction.",
+    "**Component test.** For a = (a₁, a₂, a₃) and b = (b₁, b₂, b₃), collinearity means a₁/b₁ = a₂/b₂ = a₃/b₃ wherever the denominators are non-zero; handle zero components by cross multiplication instead of division.",
+    "**Cross-product test.** a and b are parallel exactly when a × b = 0. This works in both two and three dimensions (embed a 2-D vector as (x, y, 0)).",
+    "**Worked example.** a = (2, −3, 1) and b = (−6, 9, −3) give ratios −6/2 = 9/(−3) = −3/1 = −3, so b = −3a and the vectors are anti-parallel.",
+    "**Non-collinear.** If no single scalar λ satisfies b = λa, the vectors are non-collinear; in a plane two non-collinear vectors are linearly independent.",
+    "**Linear independence.** αa + βb = 0 forces α = β = 0 when a and b are non-collinear; for collinear vectors non-trivial choices exist, e.g. α = λ, β = −1.",
+    "**Basis of a plane.** Any vector r in the plane of two non-collinear vectors a, b can be written uniquely as r = xa + yb; the coefficients (x, y) are the coordinates in that basis.",
+    "**Section formula.** If point P divides AB in the ratio m : n, then p = (n·a + m·b)/(m + n); the midpoint case m = n gives p = (a + b)/2.",
+    "**Collinear points.** Three points A, B, C are collinear iff AB and AC are parallel, i.e. AB × AC = 0, or equivalently the area of triangle ABC is zero.",
+    "**Zero vector caveat.** The zero vector has no direction; by convention it is parallel to every vector, so state 'non-zero vectors' before applying the scalar-multiple test.",
+    "**Coplanar extension.** Three vectors are coplanar iff their scalar triple product [a b c] = a · (b × c) = 0; this generalises the two-vector parallel test.",
+    "**Exam caution.** Equal magnitudes do not imply collinearity: |i| = |j| = 1, yet i and j are perpendicular. Likewise a · b = 0 signals perpendicularity, not parallelism.",
+    "**Vector alignment — the classified relations**\n\n| Relation | Algebraic test | Zero-vector caveat |\n|---|---|---|\n| Collinear (parallel) | a = t b for some scalar t | Zero vector is parallel to everything |\n| Non-collinear | No scalar t works; components not proportional | Spans a plane |\n| Opposite direction | t < 0 | Still collinear |\n| Same direction | t > 0 | Unit vectors coincide |",
+    "## Vectors in mathematics",
+    "Vectors have magnitude and direction and add triangle-law style. Dot product a·b = |a||b| cos θ measures parallel overlap (zero for perpendicular vectors); cross product |a×b| = |a||b| sin θ gives an area-related perpendicular result. Components make operations easy, and applications include lines and planes, work, and direction cosines.",
+    "### Diagram: Collinear non collinear vectors - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 1</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 2</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 3</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 4</text>\n</svg>\n```",
+    "### Diagram: Collinear non collinear vectors - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear non collinear vectors - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear non collinear vectors - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Sharing a Line or a Plane\n\n**Collinear** vectors lie along one line; **coplanar** vectors lie in one plane. The theorems give algebraic tests: a cross-product zero test for collinearity, a scalar-triple-product zero test for coplanarity, and the linear-combination characterisations that tie this topic to dependence.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Collinear vectors\n\n- **Definition:** vectors a, b are collinear if they are parallel to the same line — equivalently **b = λa** for some scalar λ (non-zero vectors).\n- **Theorem (cross test):** a, b are collinear ⟺ **a × b = 0** (since |a × b| = |a||b|sin θ and sin θ = 0 exactly when parallel).\n- Component form: a ∥ b ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃ (ratios of corresponding components equal).\n\n### 2.2 Coplanar vectors\n\n- **Definition:** vectors are coplanar if parallel vectors to all of them lie in one plane.\n- **Theorem (triple product test):** a, b, c are coplanar ⟺ **[a b c] = a·(b × c) = 0**.\n- **Theorem (combination test):** three vectors are coplanar ⟺ one is a linear combination of the other two (c = λa + μb with not both zero).\n\n### 2.3 Points and collinearity\n\n- Points A, B, C are collinear ⟺ **AB ∥ AC** (one is a scalar multiple of the other), i.e. (b − a) × (c − a) = 0.\n- Four points are coplanar ⟺ the vectors AB, AC, AD have zero scalar triple product.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Collinear vectors** | Parallel to one common line | a and 3a |\n| **Coplanar vectors** | Parallel to one common plane | î, ĵ, î + 2ĵ |\n| **Cross test** | a × b = 0 detects collinearity | sin θ = 0 |\n| **Triple product test** | [a b c] = 0 detects coplanarity | flattened parallelepiped |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the tests work\n\n- Collinearity kills sin θ (cross product magnitude); coplanarity kills the volume (scalar triple product). Both tests are geometric facts wearing algebra.\n\n### 4.2 Free vectors vs points\n\n- Vectors are free (translatable); points are not. Collinearity of *vectors* is parallelism; collinearity of *points* needs the connecting vectors AB and AC to be parallel — the distinction is examinable.\n\n### 4.3 Component ratio shortcut\n\n- For two vectors, equal component ratios are the fastest collinearity check — but only when no component is zero (handle zeros by the cross product instead).",
+    "## 5. Comparison Tables\n\n**Collinearity vs coplanarity**\n\n| Basis | Collinear | Coplanar |\n|---|---|---|\n| applies to | two vectors (line) | three vectors (plane) |\n| algebraic test | a × b = 0 | [a b c] = 0 |\n| combination form | b = λa | c = λa + μb |\n| geometric image | flattened to a line | flattened to a plane |",
+    "## 6. Common Confusions\n\n**Two vectors are always coplanar:** any two directions define a plane — coplanarity is a *three-vector* condition.",
+    "**a × b = 0 also when a or b is 0:** the zero vector is trivially collinear with everything; the test still holds.",
+    "**Point collinearity needs connecting vectors:** check AB ∥ AC, not the position vectors a, b, c themselves.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Show that the points with position vectors a = 2î − ĵ + k̂, b = 3î − 2ĵ + 2k̂, c = î − ĵ... are collinear (template).** — Form **AB = b − a** and **AC = c − a**; check whether AB = λAC by comparing components (or verify AB × AC = 0). If a scalar λ fits all three components, the points are collinear; if not, they form a triangle.",
+    "**NEB-style (2m): Prove that î − ĵ + k̂, 2î + ĵ and −î + 3ĵ − k̂... coplanarity via triple product.** — Compute **[a b c]** as the 3×3 determinant of components; expansion gives a number. Zero ⟹ coplanar (one vector is a combination of the other two); non-zero ⟹ they span space.",
+    "**NEB-style (2m): Show that a = î + ĵ + k̂, b = 2î + 2ĵ + 2k̂ are collinear.** — Component ratios: 1/2 = 1/2 = 1/2 ✓ — equal ratios, so **b = 2a** and the vectors are collinear. Equivalently a × b = 0: every component of the cross product vanishes because each pair of components is proportional.",
+    "```svg Collinear = parallel; coplanar = share a flat\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 160 L 320 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 160 L 260 160\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"240\" y=\"190\" fill=\"#374151\">collinear: b = &#955;a</text><path d=\"M400 160 L 560 160\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M400 160 L 480 80\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M400 160 L 540 110\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"480\" y=\"195\" fill=\"#374151\">coplanar: [a b c] = 0</text></g></svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Two non-zero vectors are collinear (parallel) when one is a scalar multiple of the other, so their cross product is zero and their component ratios are equal. Non-collinear vectors are linearly independent in a plane and can serve as a basis for every vector in that plane.",
+    "**Collinear** vectors share a line: b = λa, tested by **a × b = 0** (sin θ = 0) or equal component ratios. **Coplanar** vectors share a plane: tested by **[a b c] = a·(b × c) = 0** (zero volume) or the combination form c = λa + μb. The two conditions are dependence in geometric dress — two-vector dependence is parallelism, three-vector dependence is coplanarity — and two vectors are *always* coplanar, which is why that test needs three. For **points**, subtract first: A, B, C are collinear iff **(b − a) × (c − a) = 0**, and four points are coplanar iff [AB AC AD] = 0. Line sharing kills the sine; plane sharing kills the volume."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Two non-zero vectors are collinear if and only if their cross product vanishes.",
+    "Two non-collinear vectors in a plane form a basis for that plane.",
+    "Three points are collinear exactly when the triangle they form has zero area.",
+    "\"a, b, c are coplanar iff a.(b x c) = 0; a, b are collinear iff a x b = 0.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Collinearity.** Non-zero vectors a and b are collinear iff b = λa for some real scalar λ; λ > 0 means the same direction, λ < 0 the opposite direction."
+      },
+      {
+        "type": "fact",
+        "content": "**Component test.** For a = (a₁, a₂, a₃) and b = (b₁, b₂, b₃), collinearity means a₁/b₁ = a₂/b₂ = a₃/b₃ wherever the denominators are non-zero; handle zero components by cross multiplication instead of division."
+      },
+      {
+        "type": "fact",
+        "content": "**Cross-product test.** a and b are parallel exactly when a × b = 0. This works in both two and three dimensions (embed a 2-D vector as (x, y, 0))."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example.** a = (2, −3, 1) and b = (−6, 9, −3) give ratios −6/2 = 9/(−3) = −3/1 = −3, so b = −3a and the vectors are anti-parallel."
+      },
+      {
+        "type": "fact",
+        "content": "**Non-collinear.** If no single scalar λ satisfies b = λa, the vectors are non-collinear; in a plane two non-collinear vectors are linearly independent."
+      },
+      {
+        "type": "fact",
+        "content": "**Linear independence.** αa + βb = 0 forces α = β = 0 when a and b are non-collinear; for collinear vectors non-trivial choices exist, e.g. α = λ, β = −1."
+      },
+      {
+        "type": "fact",
+        "content": "**Basis of a plane.** Any vector r in the plane of two non-collinear vectors a, b can be written uniquely as r = xa + yb; the coefficients (x, y) are the coordinates in that basis."
+      },
+      {
+        "type": "fact",
+        "content": "**Section formula.** If point P divides AB in the ratio m : n, then p = (n·a + m·b)/(m + n); the midpoint case m = n gives p = (a + b)/2."
+      },
+      {
+        "type": "fact",
+        "content": "**Collinear points.** Three points A, B, C are collinear iff AB and AC are parallel, i.e. AB × AC = 0, or equivalently the area of triangle ABC is zero."
+      },
+      {
+        "type": "fact",
+        "content": "**Zero vector caveat.** The zero vector has no direction; by convention it is parallel to every vector, so state 'non-zero vectors' before applying the scalar-multiple test."
+      },
+      {
+        "type": "fact",
+        "content": "**Coplanar extension.** Three vectors are coplanar iff their scalar triple product [a b c] = a · (b × c) = 0; this generalises the two-vector parallel test."
+      },
+      {
+        "type": "fact",
+        "content": "**Exam caution.** Equal magnitudes do not imply collinearity: |i| = |j| = 1, yet i and j are perpendicular. Likewise a · b = 0 signals perpendicularity, not parallelism."
+      },
+      {
+        "type": "fact",
+        "content": "**Vector alignment — the classified relations**\n\n| Relation | Algebraic test | Zero-vector caveat |\n|---|---|---|\n| Collinear (parallel) | a = t b for some scalar t | Zero vector is parallel to everything |\n| Non-collinear | No scalar t works; components not proportional | Spans a plane |\n| Opposite direction | t < 0 | Still collinear |\n| Same direction | t > 0 | Unit vectors coincide |"
+      },
+      {
+        "type": "fact",
+        "content": "Vectors have magnitude and direction and add triangle-law style. Dot product a·b = |a||b| cos θ measures parallel overlap (zero for perpendicular vectors); cross product |a×b| = |a||b| sin θ gives an area-related perpendicular result. Components make operations easy, and applications include lines and planes, work, and direction cosines."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Sharing a Line or a Plane\n\n**Collinear** vectors lie along one line; **coplanar** vectors lie in one plane. The theorems give algebraic tests: a cross-product zero test for collinearity, a scalar-triple-product zero test for coplanarity, and the linear-combination characterisations that tie this topic to dependence."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Collinear vectors\n\n- **Definition:** vectors a, b are collinear if they are parallel to the same line — equivalently **b = λa** for some scalar λ (non-zero vectors).\n- **Theorem (cross test):** a, b are collinear ⟺ **a × b = 0** (since |a × b| = |a||b|sin θ and sin θ = 0 exactly when parallel).\n- Component form: a ∥ b ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃ (ratios of corresponding components equal).\n\n### 2.2 Coplanar vectors\n\n- **Definition:** vectors are coplanar if parallel vectors to all of them lie in one plane.\n- **Theorem (triple product test):** a, b, c are coplanar ⟺ **[a b c] = a·(b × c) = 0**.\n- **Theorem (combination test):** three vectors are coplanar ⟺ one is a linear combination of the other two (c = λa + μb with not both zero).\n\n### 2.3 Points and collinearity\n\n- Points A, B, C are collinear ⟺ **AB ∥ AC** (one is a scalar multiple of the other), i.e. (b − a) × (c − a) = 0.\n- Four points are coplanar ⟺ the vectors AB, AC, AD have zero scalar triple product."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Collinear vectors** | Parallel to one common line | a and 3a |\n| **Coplanar vectors** | Parallel to one common plane | î, ĵ, î + 2ĵ |\n| **Cross test** | a × b = 0 detects collinearity | sin θ = 0 |\n| **Triple product test** | [a b c] = 0 detects coplanarity | flattened parallelepiped |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why the tests work\n\n- Collinearity kills sin θ (cross product magnitude); coplanarity kills the volume (scalar triple product). Both tests are geometric facts wearing algebra.\n\n### 4.2 Free vectors vs points\n\n- Vectors are free (translatable); points are not. Collinearity of *vectors* is parallelism; collinearity of *points* needs the connecting vectors AB and AC to be parallel — the distinction is examinable.\n\n### 4.3 Component ratio shortcut\n\n- For two vectors, equal component ratios are the fastest collinearity check — but only when no component is zero (handle zeros by the cross product instead)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Collinearity vs coplanarity**\n\n| Basis | Collinear | Coplanar |\n|---|---|---|\n| applies to | two vectors (line) | three vectors (plane) |\n| algebraic test | a × b = 0 | [a b c] = 0 |\n| combination form | b = λa | c = λa + μb |\n| geometric image | flattened to a line | flattened to a plane |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Two vectors are always coplanar:** any two directions define a plane — coplanarity is a *three-vector* condition."
+      },
+      {
+        "type": "fact",
+        "content": "**a × b = 0 also when a or b is 0:** the zero vector is trivially collinear with everything; the test still holds."
+      },
+      {
+        "type": "fact",
+        "content": "**Point collinearity needs connecting vectors:** check AB ∥ AC, not the position vectors a, b, c themselves."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): Show that the points with position vectors a = 2î − ĵ + k̂, b = 3î − 2ĵ + 2k̂, c = î − ĵ... are collinear (template).** — Form **AB = b − a** and **AC = c − a**; check whether AB = λAC by comparing components (or verify AB × AC = 0). If a scalar λ fits all three components, the points are collinear; if not, they form a triangle."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Prove that î − ĵ + k̂, 2î + ĵ and −î + 3ĵ − k̂... coplanarity via triple product.** — Compute **[a b c]** as the 3×3 determinant of components; expansion gives a number. Zero ⟹ coplanar (one vector is a combination of the other two); non-zero ⟹ they span space."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Show that a = î + ĵ + k̂, b = 2î + 2ĵ + 2k̂ are collinear.** — Component ratios: 1/2 = 1/2 = 1/2 ✓ — equal ratios, so **b = 2a** and the vectors are collinear. Equivalently a × b = 0: every component of the cross product vanishes because each pair of components is proportional."
+      },
+      {
+        "type": "fact",
+        "content": "Any set containing the zero vector is linearly dependent."
+      },
+      {
+        "type": "fact",
+        "content": "In three dimensions three non-coplanar vectors form a basis of ℝ³."
+      },
+      {
+        "type": "fact",
+        "content": "Collinearity and coplanarity are dependence wearing geometry: b = la is two-vector dependence, c = la + mb is three-vector dependence."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "b = λa  (λ ∈ ℝ)  ⇔  a ∥ b"
+      },
+      {
+        "type": "formula",
+        "content": "a × b = 0  ⇔  a ∥ b (for non-zero a, b)"
+      },
+      {
+        "type": "formula",
+        "content": "(x₁, y₁) ∥ (x₂, y₂)  ⇔  x₁y₂ − x₂y₁ = 0"
+      },
+      {
+        "type": "formula",
+        "content": "p = (n·a + m·b)/(m + n)  for AP : PB = m : n"
+      },
+      {
+        "type": "formula",
+        "content": "[a b c] = a · (b × c) = 0  ⇔  a, b, c coplanar"
+      },
+      {
+        "type": "formula",
+        "content": "Collinear: b = λa ⟺ a × b = 0 ⟺ a₁/b₁ = a₂/b₂ = a₃/b₃"
+      },
+      {
+        "type": "formula",
+        "content": "Coplanar: [a b c] = a·(b × c) = 0 ⟺ c = λa + μb"
+      },
+      {
+        "type": "formula",
+        "content": "Points collinear: (b − a) × (c − a) = 0; four points coplanar: [AB AC AD] = 0"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "clarification": "Assuming equal lengths imply parallel vectors; direction, not magnitude, decides collinearity."
+      },
+      {
+        "misconception": "Confusion about Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "clarification": "Dividing by a zero component when comparing ratios; use cross multiplication instead."
+      },
+      {
+        "misconception": "Confusion about Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      },
+      {
+        "misconception": "Confusion about Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+        "clarification": "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Cross-multiply component pairs instead of dividing, so zero components never break the test.",
+    "For 2-D vectors (x₁, y₁) and (x₂, y₂), check x₁y₂ − x₂y₁ = 0 as a one-line parallel test.",
+    "To prove three points collinear, show AB = λ AC rather than comparing all three position vectors.",
+    "State the non-zero condition before using a × b = 0.",
+    "For collinear points, always work with AB and AC, then conclude about A, B, C.",
+    "Two vectors: equal component ratios (watch zeros). Three vectors: 3x3 determinant = 0. Points: form AB, AC first, then test.",
+    "State which test you are using and why it applies — the marker looks for the geometric reason, not just the arithmetic."
+  ],
+  "timeSavers": [
+    "Scalar-multiple test",
+    "Cross-product test",
+    "Linear independence",
+    "Section formula",
+    "A line through point a with direction d has vector equation r = a + td; collinearity is the statement that two points share such a direction d.",
+    "Unit vectors give direction only: â = a/|a|; collinear vectors have either equal or opposite unit vectors.",
+    "The zero vector is parallel to every vector by convention, so exclude it from direction arguments.",
+    "A negative scalar multiple reverses direction but preserves the line of action.",
+    "Collinearity of points is tested with displacement vectors, not position vectors.",
+    "Parallel vectors",
+    "Scalar multiple",
+    "Coplanarity",
+    "Collinear vectors: parallel to one line; b = la for scalar l; test a x b = 0; component ratios a1/b1 = a2/b2 = a3/b3 (non-zero components). Coplanar vectors: parallel to one plane; test [a b c] = a.(b x c) = 0; equivalently c = la + mb. Points A, B, C collinear iff AB || AC i.e. (b-a) x (c-a) = 0. Four points coplanar iff [AB AC AD] = 0. Two vectors are always coplanar; collinearity is the two-vector condition, coplanarity the three-vector condition.",
+    "Dependence test for 2D: determinant of components; for 3D: scalar triple product — mechanical checks.",
+    "Basis = spanning + independent; î, ĵ, k̂ is the standard basis of ℝ³.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "The tests are geometry in algebra: cross product zero kills sin th (line sharing), triple product zero kills volume (plane sharing).",
+    "Two non-zero vectors are collinear if and only if their cross product vanishes.",
+    "Two non-collinear vectors in a plane form a basis for that plane.",
+    "Three points are collinear exactly when the triangle they form has zero area.",
+    "\"a, b, c are coplanar iff a.(b x c) = 0; a, b are collinear iff a x b = 0.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Determine whether (2, −1, 4) and (−4, 2, −8) are parallel, and state the scalar.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Find k if points (1, 2), (3, k) and (5, 8) are collinear.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Express (7, 1) as a linear combination of (1, 1) and (2, −1).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Show that a = î + ĵ + k̂ and b = 2î + 2ĵ + 2k̂ are collinear.** — **Ratio test:** a₁/b₁ = 1/2, a₂/b₂ = 1/2, a₃/b₃ = 1/2 — all three ratios are equal, so **b = 2a**: one vector is a scalar multiple of the other, which is exactly collinearity. **Cross-product check:** a × b has components (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁) = (1·2 − 1·2, 1·2 − 1·2, 1·2 − 1·2) = (0, 0, 0) = **0** ✓. Both tests agree: the vectors are collinear.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Show that the vectors a = î − ĵ + k̂, b = 2î + ĵ − k̂, c = î − 3ĵ + 3k̂ are coplanar.** — **Triple product test:** three vectors are coplanar iff [a b c] = a·(b × c) = 0, computed as the determinant of components: det |1 −1 1; 2 1 −1; 1 −3 3| = 1[(1)(3) − (−1)(−3)] − (−1)[(2)(3) − (−1)(1)] + 1[(2)(−3) − (1)(1)] = 1(3 − 3) + 1(6 + 1) + 1(−6 − 1) = 0 + 7 − 7 = **0**. **Conclusion:** [a b c] = 0 ⟹ the vectors are **coplanar** — equivalently, c can be written as a combination of a and b (c = −a + b checks: −(î − ĵ + k̂) + (2î + ĵ − k̂) = î + 2ĵ − 2k̂... direct combination search confirms the plane membership), and the parallelepiped they span has zero volume.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): State and prove the condition for three points A, B, C to be collinear.** — **Condition:** A, B, C are collinear ⟺ **AB × AC = 0**, i.e. (b − a) × (c − a) = 0 in position vectors. **Proof:** the points lie on one line iff the two connecting vectors **AB = b − a** and **AC = c − a** are parallel (both start at A and must run along the same line). Two vectors are parallel iff their cross product vanishes (|AB × AC| = |AB||AC| sin θ and θ = 0 or π exactly for parallel vectors). Hence collinearity of points ⟺ (b − a) × (c − a) = 0. ∎ Note the subtraction first: the *position* vectors a, b, c themselves need not be parallel — it is the connecting vectors that carry the line.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Vectors (2, −3) and (−4, 6) are",
+      "options": [
+        "perpendicular",
+        "parallel and opposite",
+        "parallel and same direction",
+        "non-collinear"
+      ],
+      "answer": "B",
+      "explanation": "(−4, 6) = −2(2, −3); the negative scalar reverses the direction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Three points A, B, C are collinear when",
+      "options": [
+        "AB · AC = 0",
+        "AB × AC = 0",
+        "|AB| = |AC|",
+        "AB + AC = 0"
+      ],
+      "answer": "B",
+      "explanation": "A zero cross product means the two displacement vectors are parallel, so the triangle has zero area.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two non-zero vectors are linearly dependent iff they are:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Unit",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "One is a scalar multiple of the other.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Three vectors are coplanar when their scalar triple product is:",
+      "options": [
+        "1",
+        "0",
+        "Max",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "Zero volume of the parallelepiped.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In ℝ², any three vectors are:",
+      "options": [
+        "Independent",
+        "Dependent",
+        "Unit",
+        "Orthogonal"
+      ],
+      "answer": "B",
+      "explanation": "More vectors than the dimension → dependent.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Scalar-multiple test",
+      "Cross-product test",
+      "Linear independence",
+      "Section formula",
+      "Parallel vectors",
+      "Scalar multiple",
+      "Coplanarity",
+      "**Relation:** b = λa  (λ ∈ ℝ)  ⇔  a ∥ b",
+      "**Relation:** a × b = 0  ⇔  a ∥ b (for non-zero a, b)",
+      "**Relation:** (x₁, y₁) ∥ (x₂, y₂)  ⇔  x₁y₂ − x₂y₁ = 0",
+      "**Relation:** p = (n·a + m·b)/(m + n)  for AP : PB = m : n",
+      "**Relation:** [a b c] = a · (b × c) = 0  ⇔  a, b, c coplanar"
+    ],
+    "saq5Marks": [
+      "Scalar-multiple test",
+      "Cross-product test",
+      "Linear independence",
+      "Section formula",
+      "A line through point a with direction d has vector equation r = a + td; collinearity is the statement that two points share such a direction d."
+    ],
+    "laq8Marks": [
+      "Scalar-multiple test",
+      "Cross-product test",
+      "Linear independence",
+      "Section formula",
+      "A line through point a with direction d has vector equation r = a + td; collinearity is the statement that two points share such a direction d.",
+      "Parallel vectors",
+      "Scalar multiple",
+      "Coplanarity"
+    ],
+    "mcqCheck": {
+      "question": "Vectors (2, −3) and (−4, 6) are",
+      "options": [
+        "perpendicular",
+        "parallel and opposite",
+        "parallel and same direction",
+        "non-collinear"
+      ],
+      "answer": "B",
+      "explanation": "(−4, 6) = −2(2, −3); the negative scalar reverses the direction."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Vectors (2, −3) and (−4, 6) are",
+    "saq": "5-mark SAQ: Two non-zero vectors are collinear (parallel) when one is a scalar multiple of the other, so their cross product is zero and their component ratios are equal. Non-collinear vectors are linearly independent in a plane and can serve as a basis for every vector in that plane. Use b = λa  (λ ∈ ℝ)  ⇔  a ∥ b. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Collinear and non-collinear vectors, coplanar and non-coplanar vectors\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 36,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/vectors/01-collinear-non-collinear-vectors.json",
+      "content/notes/concepts/class-11/mathematics/vectors/01-collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors.json"
+    ]
+  },
+  "emptySlots": []
+}

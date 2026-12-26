@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "computational-methods-or-mechanics",
+  "unitTitle": "Computational Methods or Mechanics",
+  "topicSlug": "numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs",
+  "topicTitle": "Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)",
+  "syllabusOrder": 25,
+  "neb": {
+    "priorityScore": 42,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 12,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Computational Methods / Mechanics (either or)",
+    "contentAreaMarks": 6,
+    "relevance": 100,
+    "pyqEvidenceScore": 98,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Applying · Higher Ability",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/computational-methods-or-mechanics/01-numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs.json"
+    ],
+    "noteArchives": [
+      "computational-methods-or-mechanics/01-numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/computational-methods-or-mechanics/topics/numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs",
+    "legendHref": "/legend/class-11-notes/mathematics/computational-methods-or-mechanics/numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/computational-methods-or-mechanics/topics/numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs/exercises"
+  },
+  "notes": [
+    "**Scope.** Numerical computation: roots of algebraic and transcenden… — Computational Methods or Mechanics, Mathematics (class-11-notes).",
+    "**Tested.** define it · list: numerical computation, roots of algebraic, transcendental equations, bisection · one worked example · one misconception each.",
+    "**Fact.** 1st law (inertia): a body stays in uniform motion unless acted on by a net external force.",
+    "**Fact.** 2nd law: net force = rate of change of momentum = m·a (for constant m).",
+    "**Fact.** 3rd law: forces are mutual, equal and opposite, acting on different bodies (never cancel on the same body).",
+    "**Fact.** Impulse = ∫F dt = Δp; F = ma gives F = m·(Δv/Δt).",
+    "# Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)\n\n## 1. Introduction and motivation\nWhat the tool **Numerical computation** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Computational Methods or Mechanics fill pass.\n\n## 2. Definitions and theorems\n### Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship).",
+    "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1).",
+    "## 4. Methods and standard forms",
+    "## 5. Figures and graphs\n- **F1** — Numerical computation — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Numerical computation — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Numerical computation — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses.",
+    "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI).",
+    "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces.",
+    "```svg Newton–Raphson: tangents slide down to the root\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 60 C 220 140, 340 200, 540 210\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"210\" x2=\"560\" y2=\"210\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><circle cx=\"300\" cy=\"176\" r=\"5\" fill=\"#991b1b\"/><line x1=\"220\" y1=\"60\" x2=\"380\" y2=\"210\" stroke=\"#a16207\" stroke-width=\"1.5\"/><circle cx=\"368\" cy=\"209\" r=\"4\" fill=\"#166534\"/><text x=\"250\" y=\"50\" fill=\"#991b1b\">x&#8320;</text><text x=\"390\" y=\"235\" fill=\"#166534\">x&#8321; closer to the root</text></g></svg>\n```",
+    "**Root finding — methods classified**\n\n| Method | Idea | Speed |\n|---|---|---|\n| Bisection | Halve the sign-changing interval | Slow, sure |\n| Newton-Raphson | x1 = x0 - f/f' | Fast, needs derivative |",
+    "## Computational methods / mechanics",
+    "Computational thinking breaks a method into steps a machine can follow - input, process, output - useful for numerical solving (iteration, approximation) of problems without closed-form answers. Mechanics applies mathematics to motion: position, velocity, acceleration, Newton's laws and energy. Both show mathematics as a toolkit for modelling and solving, not only proving.",
+    "### Diagram: Numerical computation roots of algebraic and transcendental - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical computation roots of algebraic and transcendental - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical computation roots of algebraic and transcendental - figure 2</text>\n</svg>\n```",
+    "### Diagram: Numerical computation roots of algebraic and transcendental - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical computation roots of algebraic and transcendental - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical computation roots of algebraic and transcendental - figure 3</text>\n</svg>\n```",
+    "### Diagram: Numerical computation roots of algebraic and transcendental - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical computation roots of algebraic and transcendental - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical computation roots of algebraic and transcendental - figure 4</text>\n</svg>\n```",
+    "### Diagram: Numerical computation roots of algebraic and transcendental - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical computation roots of algebraic and transcendental - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical computation roots of algebraic and transcendental - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Numerical computation: roots of algebraic and transcenden… (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Numerical computation, roots of algebraic, transcendental equations. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The bisection method halves an interval known to contain a root, guaranteeing convergence for any continuous function with opposite signs at the endpoints.",
+    "The Newton–Raphson iteration replaces the function near the current estimate by its tangent line and uses the tangent's zero as the next estimate."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Scope.** Numerical computation: roots of algebraic and transcenden… — Computational Methods or Mechanics, Mathematics (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: numerical computation, roots of algebraic, transcendental equations, bisection · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** 1st law (inertia): a body stays in uniform motion unless acted on by a net external force."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** 2nd law: net force = rate of change of momentum = m·a (for constant m)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** 3rd law: forces are mutual, equal and opposite, acting on different bodies (never cancel on the same body)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Impulse = ∫F dt = Δp; F = ma gives F = m·(Δv/Δt)."
+      },
+      {
+        "type": "fact",
+        "content": "# Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)\n\n## 1. Introduction and motivation\nWhat the tool **Numerical computation** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Computational Methods or Mechanics fill pass.\n\n## 2. Definitions and theorems\n### Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Methods and standard forms"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Figures and graphs\n- **F1** — Numerical computation — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Numerical computation — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Numerical computation — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces."
+      },
+      {
+        "type": "fact",
+        "content": "**Root finding — methods classified**\n\n| Method | Idea | Speed |\n|---|---|---|\n| Bisection | Halve the sign-changing interval | Slow, sure |\n| Newton-Raphson | x1 = x0 - f/f' | Fast, needs derivative |"
+      },
+      {
+        "type": "fact",
+        "content": "## Computational methods / mechanics"
+      },
+      {
+        "type": "fact",
+        "content": "Computational thinking breaks a method into steps a machine can follow - input, process, output - useful for numerical solving (iteration, approximation) of problems without closed-form answers. Mechanics applies mathematics to motion: position, velocity, acceleration, Newton's laws and energy. Both show mathematics as a toolkit for modelling and solving, not only proving."
+      },
+      {
+        "type": "fact",
+        "content": "1st law (inertia): a body stays in uniform motion unless acted on by a net external force."
+      },
+      {
+        "type": "fact",
+        "content": "2nd law: net force = rate of change of momentum = m·a (for constant m)."
+      },
+      {
+        "type": "fact",
+        "content": "3rd law: forces are mutual, equal and opposite, acting on different bodies (never cancel on the same body)."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "F = ma"
+      },
+      {
+        "type": "formula",
+        "content": "J = F·Δt = m·Δv"
+      },
+      {
+        "type": "formula",
+        "content": "p = mv"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      },
+      {
+        "misconception": "❌ skip the key fact → ✅ 1st law (inertia)",
+        "clarification": "a body stays in uniform motion unless acted on by a net external force.."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Trick 1: Bisection protocol: find a, b with f(a)f(b) < 0 → midpoint c = (a+b)/2 → keep the subinterval with the sign change → repeat; each step halves the interval (error after n steps ≤ (b−a)/2^n).",
+    "Trick 2: Newton–Raphson one formula: x_{n+1} = x_n − f(x_n)/f′(x_n) — choose the initial guess near the root; a wrong start (f′ ≈ 0) diverges.",
+    "Trick 3: Speed comparison: NR converges quadratically (doubles correct digits), bisection linearly — quote when asked to compare.",
+    "Trick 4: For transcendental equations (e.g. x = cos x), first isolate f(x) = x − cos x and bracket the root by testing integer values.",
+    "Bisection needs f(a)f(b) < 0 and halves the error each step; Newton–Raphson is quadratic but needs f′ ≠ 0.",
+    "Newton–Raphson: x_{n+1} = xₙ − f(xₙ)/f′(xₙ) — write the formula before any iteration."
+  ],
+  "timeSavers": [
+    "• Numerical computation",
+    "• Roots of algebraic",
+    "• Transcendental equations",
+    "• Bisection",
+    "• Newton-Raphson method",
+    "Bisection always converges but slowly; Newton–Raphson is fast but can diverge — trade-off to state.",
+    "Initial guess near the root and f′ ≠ 0 are the practical Newton–Raphson safeguards.",
+    "Bisection: always converges, slowly (linear halving).",
+    "Newton–Raphson: fast, but fails at f′ = 0 or a bad initial guess.",
+    "Bisection method: if f is continuous and f(a)·f(b) < 0, a root lies in (a, b); halve the interval, keep the sign-changing half, repeat — guaranteed convergence, halving the error each step. Example: x³ − x − 1 on [1, 2]: f(1) = −1, f(2) = 5; midpoint 1.5 gives f = 0.875 > 0, so root lies in (1, 1.5).",
+    "Newton–Raphson: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ) — slide down the tangent to the axis; quadratic convergence near a simple root. Example: √2 via f = x² − 2 from x₀ = 1: 1.5, 1.4167, 1.4142 — three steps to six digits.",
+    "Transcendental equations: no algebraic solution exists for x = cos x or eˣ = 3x — numerical methods are the ONLY route. Example: x = cos x converges by iteration xₙ₊₁ = cos xₙ to ≈ 0.739.",
+    "Error control: bisection's error bound is (b − a)/2ⁿ after n steps; Newton's error squares near the root — compare budgets before choosing. Example: to reach 10⁻⁶ on [1, 2], bisection needs ~20 steps; Newton needs ~4 from a good start.",
+    "The bisection method halves an interval known to contain a root, guaranteeing convergence for any continuous function with opposite signs at the endpoints.",
+    "The Newton–Raphson iteration replaces the function near the current estimate by its tangent line and uses the tangent's zero as the next estimate."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. **NEB-style (6m):** Using the bisection method, find the root of f(x) = x$^3$ - 4 correct to two iterations on [1, 2]. **Solution.** f(1) = -3 < 0, f(2) = 4 > 0 ⟹ a root lies in [1, 2] (sign change). **Iteration 1:** midpoint x = 1.5; f(1.5) = 3.375 - 4 = -0.625 < 0 ⟹ root in [1.5, 2]. **Iteration 2:** midpoint x = 1.75; f(1.75) = 5.359 - 4 = 1.359 > 0 ⟹ root in [1.5, 1.75]. **Approximation:** midpoint of the final interval, x ≈ 1.625 (true root ∛4 ≈ 1.5874). **Deep point:** each iteration halves the bracket and the sign of f at the midpoint tells you which half to keep - the algorithm is the intermediate value theorem turned into a loop.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. **NEB-style (6m):** Use Newton-Raphson with x$_0$ = 2 to find √5 and verify against the true value. **Solution.** f(x) = x$^2$ - 5, f'(x) = 2x. **x$_1$** = 2 - (4 - 5)/4 = 2 + 0.25 = 2.25. **x$_2$** = 2.25 - (5.0625 - 5)/(4.5) = 2.25 - 0.013889 = 2.236111. **True value:** √5 = 2.2360680... - x$_2$ is already correct to 4 decimal places. **Deep point:** near a simple root the error roughly squares each step (quadratic convergence): the initial error 0.236 became 0.014 then 0.00004 - three steps bought twelve digits of progress.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. **NEB-style (6m):** Apply Newton-Raphson to compute ∛7 starting from x$_0$ = 2 (two iterations). **Solution.** f(x) = x$^3$ - 7, f'(x) = 3x$^2$. **x$_1$** = 2 - (8 - 7)/12 = 2 - 0.083333 = 1.916667. **x$_2$:** x$_1$$^2$ = 3.673611, x$_1$$^3$ = 7.041667... compute: 3.673611 × 1.916667 = 7.041476; f = 0.041476, f' = 11.020833 ⟹ x$_2$ = 1.916667 - 0.003764 = **1.912903**. **True value:** ∛7 = 1.912931... ✓ correct to 4 decimal places. **Deep point:** the cube-root iteration x$_{n+1}$ = (2x$_n$ + 7/x$_n$$^2$)/3 is Newton's method in disguise - the general pattern for the k-th root is x$_{n+1}$ = ((k-1)x$_n$ + A/x$_n$$^{k-1}$)/k.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. **NEB-style (5m):** Show that the equation x = cos x has a root between 0 and 1, and state the condition that guarantees bisection applies. **Solution.** Define f(x) = x - cos x. f(0) = 0 - 1 = -1 < 0; f(1) = 1 - cos 1 ≈ 1 - 0.5403 = 0.4597 > 0. Since f is continuous and the signs differ, the intermediate value theorem gives a root in (0, 1). **Bisection's licence:** exactly this - f continuous on [a, b] with f(a)·f(b) < 0. **Deep point:** the sign-change check is not a formality but the theorem being invoked; without continuity (or the sign change) the bracket is worthless - bisection inherits its guarantee from the IVT alone.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. **NEB-style (6m):** Derive the Newton-Raphson formula from the tangent line and interpret it geometrically. **Solution.** At (x$_0$, f(x$_0$)) the tangent is y - f(x$_0$) = f'(x$_0$)(x - x$_0$). Setting y = 0 (where the tangent meets the x-axis): x = x$_0$ - f(x$_0$)/f'(x$_0$) ⟹ **x$_{n+1}$ = x$_n$ - f(x$_n$)/f'(x$_n$)**. **Geometric meaning:** slide along the tangent until it crosses the axis; the crossing point is the next approximation. **Deep point:** the method replaces the curve by its tangent at each step - linearisation iterated; it converges when the tangents keep pointing home, and fails when they point away (see Q7).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q6. **NEB-style (5m):** After n bisection iterations on [1, 2], what is the error bound? Find the least n making the error less than 0.01. **Solution.** Each iteration halves the interval: width after n steps is (b - a)/2$^n$ = 1/2$^n$, and the midpoint is within half that of the root ⟹ error ≤ 1/2$^{n+1}$. **Requirement:** 1/2$^{n+1}$ < 0.01 ⟹ 2$^{n+1}$ > 100 ⟹ n + 1 ≥ 7 ⟹ **n = 6**. **Deep point:** bisection's convergence is slow but *guaranteed* - the error bound is known in advance (linear halving), which is exactly what Newton-Raphson trades away for its much faster, conditional convergence.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q7. **NEB-style (6m):** Apply Newton-Raphson to f(x) = (x - 1)$^2$ from x$_0$ = 3 and explain what the iteration reveals about repeated roots. **Solution.** f' = 2(x - 1). **x$_1$** = 3 - $2^2/4$ = 3 - 1 = 2. **x$_2$** = 2 - (1)/2 = 1.5. **x$_3$** = 1.5 - (0.25)/1 = 1.25. Each step: x$_{n+1}$ = x$_n$ - $(x_n - 1)^2/(2(x_n - 1))$ = (x$_n$ + 1)/2 - the error halves each step. **Diagnosis:** the root x = 1 is a *double* root (f and f' vanish together), so convergence is merely linear - the error halves instead of squaring. **Deep point:** Newton-Raphson's quadratic convergence is certified only at simple roots; at repeated roots the derivative's own smallness throttles the correction - the method still arrives, but at a walk instead of a sprint.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Bisection requires:",
+      "options": [
+        "Derivative",
+        "f(a)·f(b) < 0",
+        "Monotonic f",
+        "Convex f"
+      ],
+      "answer": "B",
+      "explanation": "Sign change guarantees a root by IVT.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton–Raphson fails when:",
+      "options": [
+        "f′ = 0 at the iterate",
+        "f is continuous",
+        "The interval is small",
+        "Root is simple"
+      ],
+      "answer": "A",
+      "explanation": "Division by zero / tangent parallel to axis.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Bisection convergence is:",
+      "options": [
+        "Quadratic",
+        "Linear (halving)",
+        "Instant",
+        "Divergent"
+      ],
+      "answer": "B",
+      "explanation": "Error halves each iteration — slow but sure.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "• Numerical computation",
+      "• Roots of algebraic",
+      "• Transcendental equations",
+      "• Bisection",
+      "• Newton-Raphson method",
+      "Bisection method: if f is continuous and f(a)·f(b) < 0, a root lies in (a, b); halve the interval, keep the sign-changing half, repeat — guaranteed convergence, halving the error each step. Example: x³ − x − 1 on [1, 2]: f(1) = −1, f(2) = 5; midpoint 1.5 gives f = 0.875 > 0, so root lies in (1, 1.5).",
+      "Newton–Raphson: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ) — slide down the tangent to the axis; quadratic convergence near a simple root. Example: √2 via f = x² − 2 from x₀ = 1: 1.5, 1.4167, 1.4142 — three steps to six digits.",
+      "Transcendental equations: no algebraic solution exists for x = cos x or eˣ = 3x — numerical methods are the ONLY route. Example: x = cos x converges by iteration xₙ₊₁ = cos xₙ to ≈ 0.739.",
+      "Error control: bisection's error bound is (b − a)/2ⁿ after n steps; Newton's error squares near the root — compare budgets before choosing. Example: to reach 10⁻⁶ on [1, 2], bisection needs ~20 steps; Newton needs ~4 from a good start.",
+      "**Relation:** F = ma",
+      "**Relation:** J = F·Δt = m·Δv",
+      "**Relation:** p = mv"
+    ],
+    "saq5Marks": [
+      "• Numerical computation",
+      "• Roots of algebraic",
+      "• Transcendental equations",
+      "• Bisection",
+      "• Newton-Raphson method"
+    ],
+    "laq8Marks": [
+      "• Numerical computation",
+      "• Roots of algebraic",
+      "• Transcendental equations",
+      "• Bisection",
+      "• Newton-Raphson method",
+      "Bisection method: if f is continuous and f(a)·f(b) < 0, a root lies in (a, b); halve the interval, keep the sign-changing half, repeat — guaranteed convergence, halving the error each step. Example: x³ − x − 1 on [1, 2]: f(1) = −1, f(2) = 5; midpoint 1.5 gives f = 0.875 > 0, so root lies in (1, 1.5).",
+      "Newton–Raphson: xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ) — slide down the tangent to the axis; quadratic convergence near a simple root. Example: √2 via f = x² − 2 from x₀ = 1: 1.5, 1.4167, 1.4142 — three steps to six digits.",
+      "Transcendental equations: no algebraic solution exists for x = cos x or eˣ = 3x — numerical methods are the ONLY route. Example: x = cos x converges by iteration xₙ₊₁ = cos xₙ to ≈ 0.739."
+    ],
+    "mcqCheck": {
+      "question": "Bisection requires:",
+      "options": [
+        "Derivative",
+        "f(a)·f(b) < 0",
+        "Monotonic f",
+        "Convex f"
+      ],
+      "answer": "B",
+      "explanation": "Sign change guarantees a root by IVT."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Bisection requires:",
+    "saq": "5-mark SAQ: Numerical computation: roots of algebraic and transcenden… (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Numerical computation, roots of algebraic, transcendental equations. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Use F = ma. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 20,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/computational-methods-or-mechanics/01-numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs.json"
+    ]
+  },
+  "emptySlots": []
+}

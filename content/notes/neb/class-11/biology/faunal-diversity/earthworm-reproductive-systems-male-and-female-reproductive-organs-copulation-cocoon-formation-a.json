@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "faunal-diversity",
+  "unitTitle": "Faunal Diversity",
+  "topicSlug": "earthworm-reproductive-systems-male-and-female-reproductive-organs-copulation-cocoon-formation-a",
+  "topicTitle": "Earthworm: Reproductive systems (male and female reproductive organs), copulation, cocoon formation and economic importance",
+  "syllabusOrder": 45,
+  "neb": {
+    "priorityScore": 85,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 34,
+    "estimatedUnitMarks": 20,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Zoology (Section II)",
+    "contentAreaMarks": 38,
+    "relevance": 96,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/faunal-diversity/08-earthworm-reproductive-systems-male-and-female-reproductive-organs-copulation-cocoon-formation-a.json"
+    ],
+    "noteArchives": [
+      "faunal-diversity/08-earthworm-reproductive-systems-male-and-female-reproductive-organs-copulation-cocoon-formation-a.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/faunal-diversity/topics/earthworm-reproductive-systems-male-and-female-reproductive-organs-copulation-cocoon-formation-a",
+    "legendHref": "/legend/class-11-notes/biology/faunal-diversity/earthworm-reproductive-systems-male-and-female-reproductive-organs-copulation-cocoon-formation-a",
+    "exercisesHref": "/class-11-notes/biology/chapters/faunal-diversity/topics/earthworm-reproductive-systems-male-and-female-reproductive-organs-copulation-cocoon-formation-a/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Male and Female Systems, Copulation and the Cocoon\n\nThis topic expands the earthworm's reproductive biology: the male and female organs in detail, the mechanism of copulation, and the formation of the cocoon with its direct development. Pheretima is a simultaneous hermaphrodite — each worm has complete male and female systems — yet cross-fertilisation is obligatory.",
+    "## 2. Male Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **Two testes** | In **testis sacs** in segments 10 and 11 | Produce sperm cells |\n| **Two seminal vesicles** | Segments 9 and 12 | Sperm mature and are stored here after leaving the testis sacs |\n| **Two vasa deferentia** | Run from the testis sacs (10, 11) backward to segment 18 | Conduct mature sperm to the male pores |\n| **Two prostate glands** | Segments 17–19, large, each with a short duct | Secrete seminal fluid; open with the vasa deferentia at the **male genital pores (segment 18)** |\n| **Accessory glands** | Around segment 18 | Secrete a sticky fluid for copulation |\n\nSperm path: testes → testis sacs → seminal vesicles (maturation) → vasa deferentia → male genital pores (segment 18).",
+    "## 3. Female Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **One pair of ovaries** | Segment 13, attached to the septum 12/13 | Produce ova |\n| **Oviducal funnels with ciliated oviducts** | Funnel in segment 13; duct opens at the **female pore (segment 14)** | Conduct ova to the exterior |\n| **Four pairs of spermathecae** | Segments 6–9 (one pair each) | Receive and **store** the partner's sperm during copulation |",
+    "## 4. Copulation, Cocoon Formation and Development\n\n1. **Copulation:** two worms lie with ventral surfaces apposed, heads pointing in opposite directions; each worm's male pores (18) align with the other's spermathecal pores (5/6–8/9); sperm are exchanged and stored in the spermathecae; accessory glands provide the sticky secretion.\n2. **Cocoon formation:** the clitellum (14–16) secretes a mucus band and albumen; the worm backs out of the hardened band, which becomes a **cocoon**; as it slides forward over segments 14 and 9–6 it receives ova from the female pore and sperm from the spermathecae.\n3. **Fertilisation:** occurs **inside the cocoon** — stored sperm fertilise the ova.\n4. **Development:** **direct** — no larval stage; each cocoon yields 1–20 young worms (commonly 2); young worms resemble adults.",
+    "```svg Earthworm copulation — head-to-tail exchange\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Copulation — two hermaphrodites, mutual exchange</text><path d=\"M 60 150 q 90 -30 180 0 q 90 30 180 0 q 60 -20 120 0\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"14\"/><path d=\"M 60 210 q 90 30 180 0 q -90 -30 -180 0 q -60 20 -120 0\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"14\" transform=\"translate(60,40)\"/><rect x=\"270\" y=\"135\" width=\"46\" height=\"18\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><rect x=\"270\" y=\"245\" width=\"46\" height=\"18\" rx=\"8\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"293\" y=\"115\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">clitellum (14-16)</text><text x=\"293\" y=\"300\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">clitellum (14-16)</text><text x=\"130\" y=\"115\" font-size=\"12\" fill=\"#14532d\">anterior ends overlap in opposite directions</text><text x=\"130\" y=\"135\" font-size=\"12\" fill=\"#14532d\">sperm travels seminal groove &#8594; partner&#8217;s spermathecae</text><text x=\"320\" y=\"340\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">After separation, the clitellum secretes the cocoon; ova + stored sperm enter it;</text><text x=\"320\" y=\"362\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">each cocoon yields 1-20 young worms — no larval stage, direct development.</text></svg>\n```",
+    "## 5. Conceptual Relationships\n\n- **Topic 43–44 → here:** completes the earthworm organ systems.\n- **Here → evolution:** hermaphroditism doubles reproductive assurance for a dispersed, slow animal; cross-fertilisation preserves genetic variation (link to Hardy–Weinberg, Topic 38).\n- **Here → ecology:** cocoon production and direct development suit soil life; earthworm populations rebuild soil.\n- **Here → comparison:** compare with frog (dioecious, external fertilisation) — two reproductive strategies.",
+    "**Earthworm reproduction — organs and events classified**\n\n| Stage / organ | Detail | Segment |\n|---|---|---|\n| Testes + seminal vesicles | Sperm made, matured and stored | 10-11; vesicles 9-15 |\n| Ovaries + ovisacs | Ova produced and stored | 13 |\n| Spermathecae | Receive partner's sperm during copulation | Two pairs, 8-9 and 9-10 |\n| Copulation | Head-to-tail, mutual sperm exchange | Night, warm moist soil |\n| Cocoon | Clitellar secretion; ova + sperm enter | 14-16 gland |\n| Development | Direct — no larva; young worms hatch | 2-4 weeks |",
+    "## 6. Exam Orientation\n\n### 6.1 Previous year questions\n\nNo reproductive-system question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 6.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe the male reproductive system of Pheretima.**\nAnswer: Two **testes** lie in testis sacs in segments 10 and 11; sperm pass into the two **seminal vesicles** in segments 9 and 12, where they mature and are stored; two **vasa deferentia** conduct mature sperm to the **male genital pores on segment 18**, where they open alongside the ducts of the large **prostate glands** (segments 17–19) whose secretion forms the seminal fluid; accessory glands at segment 18 secrete the sticky fluid used in copulation.\n\n**Q2 (3m) — Describe copulation and cocoon formation in Pheretima.**\nAnswer: During **copulation** two worms align with ventral surfaces apposed and heads in opposite directions; each worm's male pores (segment 18) lie against the other's spermathecal pores (grooves 5/6–8/9), and sperm are exchanged into the **four pairs of spermathecae**. In **cocoon formation** the clitellum (14–16) secretes a mucus band that hardens; as the worm backs out, the band slides forward, receiving ova at the female pore (14) and stored sperm from the spermathecae; **fertilisation occurs in the cocoon**, which yields 1–20 young by **direct development**.\n\n### 6.3 Common examination mistakes\n\n1. Saying self-fertilisation occurs — Pheretima is hermaphrodite but **obligately cross-fertilises**.\n2. Giving two pairs of spermathecae — **four pairs** in segments 6–9.\n3. Placing fertilisation in the spermatheca during copulation — it occurs **in the cocoon**.\n4. Saying development includes a larva — development is **direct**.",
+    "## Earthworm (Pheretima posthuma)",
+    "Earthworm is a segmented annelid that lives in moist soil. Externally it has a clitellum (glandular band for cocoon formation) and setae for grip. Its closed circulatory system has hearts pumping blood; nephridia excrete; it is hermaphroditic, with both male and female organs. Its burrowing aerates soil, making it valuable for agriculture.",
+    "## Diagrams",
+    "### Diagram: Earthworm (Oligochaeta) anatomy (Wikimedia Commons)\n\n![Earthworm (Oligochaeta) anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Oligochaeta_anatomy.svg)",
+    "### Diagram: Earthworm head (Wikimedia Commons)\n\n![Earthworm head (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Earthworm_head.svg)"
+  ],
+  "summary": [
+    "Pheretima's reproductive system is complete in both sexes in one body. The male side: testes in testis sacs at segments 10–11, sperm maturing in seminal vesicles at 9 and 12, conducted by vasa deferentia with prostatic secretions to the male pores at segment 18. The female side: ovaries at segment 13, oviducts to the female pore at 14, and four pairs of spermathecae at 6–9 to store the partner's sperm. During copulation, worms appose ventral surfaces with heads opposed and exchange sperm; the clitellar band hardens into a cocoon that receives ova and stored sperm, and fertilisation inside it yields 1–20 young by direct development — hermaphroditism with obligatory cross-fertilisation."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"One worm, two sexes, one cocoon — and still no self-fertilisation.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Male and Female Systems, Copulation and the Cocoon\n\nThis topic expands the earthworm's reproductive biology: the male and female organs in detail, the mechanism of copulation, and the formation of the cocoon with its direct development. Pheretima is a simultaneous hermaphrodite — each worm has complete male and female systems — yet cross-fertilisation is obligatory."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Male Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **Two testes** | In **testis sacs** in segments 10 and 11 | Produce sperm cells |\n| **Two seminal vesicles** | Segments 9 and 12 | Sperm mature and are stored here after leaving the testis sacs |\n| **Two vasa deferentia** | Run from the testis sacs (10, 11) backward to segment 18 | Conduct mature sperm to the male pores |\n| **Two prostate glands** | Segments 17–19, large, each with a short duct | Secrete seminal fluid; open with the vasa deferentia at the **male genital pores (segment 18)** |\n| **Accessory glands** | Around segment 18 | Secrete a sticky fluid for copulation |\n\nSperm path: testes → testis sacs → seminal vesicles (maturation) → vasa deferentia → male genital pores (segment 18)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Female Reproductive Organs\n\n| Organ | Location | Function |\n|---|---|---|\n| **One pair of ovaries** | Segment 13, attached to the septum 12/13 | Produce ova |\n| **Oviducal funnels with ciliated oviducts** | Funnel in segment 13; duct opens at the **female pore (segment 14)** | Conduct ova to the exterior |\n| **Four pairs of spermathecae** | Segments 6–9 (one pair each) | Receive and **store** the partner's sperm during copulation |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Copulation, Cocoon Formation and Development\n\n1. **Copulation:** two worms lie with ventral surfaces apposed, heads pointing in opposite directions; each worm's male pores (18) align with the other's spermathecal pores (5/6–8/9); sperm are exchanged and stored in the spermathecae; accessory glands provide the sticky secretion.\n2. **Cocoon formation:** the clitellum (14–16) secretes a mucus band and albumen; the worm backs out of the hardened band, which becomes a **cocoon**; as it slides forward over segments 14 and 9–6 it receives ova from the female pore and sperm from the spermathecae.\n3. **Fertilisation:** occurs **inside the cocoon** — stored sperm fertilise the ova.\n4. **Development:** **direct** — no larval stage; each cocoon yields 1–20 young worms (commonly 2); young worms resemble adults."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Conceptual Relationships\n\n- **Topic 43–44 → here:** completes the earthworm organ systems.\n- **Here → evolution:** hermaphroditism doubles reproductive assurance for a dispersed, slow animal; cross-fertilisation preserves genetic variation (link to Hardy–Weinberg, Topic 38).\n- **Here → ecology:** cocoon production and direct development suit soil life; earthworm populations rebuild soil.\n- **Here → comparison:** compare with frog (dioecious, external fertilisation) — two reproductive strategies."
+      },
+      {
+        "type": "fact",
+        "content": "**Earthworm reproduction — organs and events classified**\n\n| Stage / organ | Detail | Segment |\n|---|---|---|\n| Testes + seminal vesicles | Sperm made, matured and stored | 10-11; vesicles 9-15 |\n| Ovaries + ovisacs | Ova produced and stored | 13 |\n| Spermathecae | Receive partner's sperm during copulation | Two pairs, 8-9 and 9-10 |\n| Copulation | Head-to-tail, mutual sperm exchange | Night, warm moist soil |\n| Cocoon | Clitellar secretion; ova + sperm enter | 14-16 gland |\n| Development | Direct — no larva; young worms hatch | 2-4 weeks |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Exam Orientation\n\n### 6.1 Previous year questions\n\nNo reproductive-system question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 6.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe the male reproductive system of Pheretima.**\nAnswer: Two **testes** lie in testis sacs in segments 10 and 11; sperm pass into the two **seminal vesicles** in segments 9 and 12, where they mature and are stored; two **vasa deferentia** conduct mature sperm to the **male genital pores on segment 18**, where they open alongside the ducts of the large **prostate glands** (segments 17–19) whose secretion forms the seminal fluid; accessory glands at segment 18 secrete the sticky fluid used in copulation.\n\n**Q2 (3m) — Describe copulation and cocoon formation in Pheretima.**\nAnswer: During **copulation** two worms align with ventral surfaces apposed and heads in opposite directions; each worm's male pores (segment 18) lie against the other's spermathecal pores (grooves 5/6–8/9), and sperm are exchanged into the **four pairs of spermathecae**. In **cocoon formation** the clitellum (14–16) secretes a mucus band that hardens; as the worm backs out, the band slides forward, receiving ova at the female pore (14) and stored sperm from the spermathecae; **fertilisation occurs in the cocoon**, which yields 1–20 young by **direct development**.\n\n### 6.3 Common examination mistakes\n\n1. Saying self-fertilisation occurs — Pheretima is hermaphrodite but **obligately cross-fertilises**.\n2. Giving two pairs of spermathecae — **four pairs** in segments 6–9.\n3. Placing fertilisation in the spermatheca during copulation — it occurs **in the cocoon**.\n4. Saying development includes a larva — development is **direct**."
+      },
+      {
+        "type": "fact",
+        "content": "## Earthworm (Pheretima posthuma)"
+      },
+      {
+        "type": "fact",
+        "content": "Earthworm is a segmented annelid that lives in moist soil. Externally it has a clitellum (glandular band for cocoon formation) and setae for grip. Its closed circulatory system has hearts pumping blood; nephridia excrete; it is hermaphroditic, with both male and female organs. Its burrowing aerates soil, making it valuable for agriculture."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Earthworm (Oligochaeta) anatomy (Wikimedia Commons)\n\n![Earthworm (Oligochaeta) anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Oligochaeta_anatomy.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Earthworm head (Wikimedia Commons)\n\n![Earthworm head (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Earthworm_head.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "Earthworm cocoons can remain dormant through dry seasons and hatch when moisture returns."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Testes 10 and 11. Vesicles 11 and 12. Ovaries 13. Female pore 14. Male pores 18."
+      },
+      {
+        "type": "formula",
+        "content": "Spermathecae sit in segments 6, 7, 8 and 9 (four pairs) — they store sperm received during copulation until cocoons are laid in the clitellar region (segments 14–16)."
+      },
+      {
+        "type": "formula",
+        "content": "Copulation, then cocoon, then fertilisation, then direct development."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Earthworm: Reproductive systems (male and female reproductive organs), copulation, cocoon formation and economic importance",
+        "clarification": "Hermaphrodite does not mean self-fertilising. Pheretima exchanges sperm with another worm."
+      },
+      {
+        "misconception": "Confusion about Earthworm: Reproductive systems (male and female reproductive organs), copulation, cocoon formation and economic importance",
+        "clarification": "Fertilisation is not in the oviduct. It is in the cocoon, after both eggs and stored sperm have been shed into it."
+      },
+      {
+        "misconception": "Confusion about Earthworm: Reproductive systems (male and female reproductive organs), copulation, cocoon formation and economic importance",
+        "clarification": "Spermathecae store the partner's sperm. They are not the ovaries, and they are not the seminal vesicles."
+      },
+      {
+        "misconception": "Confusion about Earthworm: Reproductive systems (male and female reproductive organs), copulation, cocoon formation and economic importance",
+        "clarification": "The clitellum secretes the cocoon. It is not itself the cocoon, and it is not shed as a permanent organ."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Male 18, female 14, spermathecae 6–9, cocoon from 14–16.\"",
+    "No verified PYQ in the bank; practise male/female systems and cocoon formation as NEB-style practice."
+  ],
+  "timeSavers": [
+    "Male: testes in sacs (10, 11) → seminal vesicles (9, 12) → vasa deferentia + prostate glands → male pores (18).",
+    "Female: ovaries (13) → oviducts → female pore (14); four pairs of spermathecae (6–9) store partner's sperm.",
+    "Copulation: ventral apposition, heads opposite; sperm exchanged into spermathecae. Cocoon: clitellar mucus band slides forward, receives ova (14) and sperm; fertilisation in cocoon; direct development; 1–20 young.",
+    "Do not invent a larval stage. Direct development is a standard point against the marine annelid larva.",
+    "Prostate, accessory gland and spermatheca are three different structures. A labelled diagram that swaps them loses the segment numbers.",
+    "Segment numbers: male pores 18, female pore 14, spermathecae 6–9, clitellum 14–16.",
+    "**Hermaphrodite with cross-fertilisation:** complete male and female systems in one body, but obligate exchange of sperm — reproductive assurance without losing genetic variation.",
+    "\"One worm, two sexes, one cocoon — and still no self-fertilisation.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Short answer (2m):** Where does fertilisation occur in Pheretima and how many young hatch per cocoon?\n\n**Answer.** **Inside the clitellar cocoon**, not in the body: as the clitellum's mucus band slides forward it collects ova from the female pore (14) and sperm from the spermathecae (6–9), and fertilisation happens within the secreted cocoon. Each cocoon yields **1–20 young, commonly 2**, by direct development — no larva.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Fertilisation in Pheretima occurs",
+      "options": [
+        "Inside the seminal vesicle",
+        "In the cocoon",
+        "In the oviduct, before copulation",
+        "On the skin surface during hibernation"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Spermathecae store",
+      "options": [
+        "The worm's own eggs",
+        "Bile",
+        "Sperm received from the partner",
+        "Soil eaten during feeding"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Testes of Pheretima lie in segments",
+      "options": [
+        "10 and 11",
+        "14 and 15",
+        "17 and 19",
+        "6 and 7"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Development after the cocoon hatches is",
+      "options": [
+        "A trochophore larva",
+        "Direct, producing a small worm",
+        "A tadpole",
+        "A medusa"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Male: testes in sacs (10, 11) → seminal vesicles (9, 12) → vasa deferentia + prostate glands → male pores (18).",
+      "Female: ovaries (13) → oviducts → female pore (14); four pairs of spermathecae (6–9) store partner's sperm.",
+      "Copulation: ventral apposition, heads opposite; sperm exchanged into spermathecae. Cocoon: clitellar mucus band slides forward, receives ova (14) and sperm; fertilisation in cocoon; direct development; 1–20 young.",
+      "**Hermaphrodite with cross-fertilisation:** complete male and female systems in one body, but obligate exchange of sperm — reproductive assurance without losing genetic variation.",
+      "**Relation:** Testes 10 and 11. Vesicles 11 and 12. Ovaries 13. Female pore 14. Male pores 18.",
+      "**Relation:** Spermathecae sit in segments 6, 7, 8 and 9 (four pairs) — they store sperm received during copulation until cocoons are laid in the clitellar region (segments 14–16).",
+      "**Relation:** Copulation, then cocoon, then fertilisation, then direct development.",
+      "**1. Topic Introduction — Male and Female Systems, Copulation and the Cocoon** — explain with the correct term, relation and one example.",
+      "**2. Male Reproductive Organs** — explain with the correct term, relation and one example.",
+      "**3. Female Reproductive Organs** — explain with the correct term, relation and one example.",
+      "**4. Copulation, Cocoon Formation and Development** — explain with the correct term, relation and one example.",
+      "**5. Conceptual Relationships** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Male: testes in sacs (10, 11) → seminal vesicles (9, 12) → vasa deferentia + prostate glands → male pores (18).",
+      "Female: ovaries (13) → oviducts → female pore (14); four pairs of spermathecae (6–9) store partner's sperm.",
+      "Copulation: ventral apposition, heads opposite; sperm exchanged into spermathecae. Cocoon: clitellar mucus band slides forward, receives ova (14) and sperm; fertilisation in cocoon; direct development; 1–20 young.",
+      "Do not invent a larval stage. Direct development is a standard point against the marine annelid larva.",
+      "Prostate, accessory gland and spermatheca are three different structures. A labelled diagram that swaps them loses the segment numbers."
+    ],
+    "laq8Marks": [
+      "Male: testes in sacs (10, 11) → seminal vesicles (9, 12) → vasa deferentia + prostate glands → male pores (18).",
+      "Female: ovaries (13) → oviducts → female pore (14); four pairs of spermathecae (6–9) store partner's sperm.",
+      "Copulation: ventral apposition, heads opposite; sperm exchanged into spermathecae. Cocoon: clitellar mucus band slides forward, receives ova (14) and sperm; fertilisation in cocoon; direct development; 1–20 young.",
+      "Do not invent a larval stage. Direct development is a standard point against the marine annelid larva.",
+      "Prostate, accessory gland and spermatheca are three different structures. A labelled diagram that swaps them loses the segment numbers.",
+      "**Hermaphrodite with cross-fertilisation:** complete male and female systems in one body, but obligate exchange of sperm — reproductive assurance without losing genetic variation.",
+      "**Relation:** Testes 10 and 11. Vesicles 11 and 12. Ovaries 13. Female pore 14. Male pores 18.",
+      "**Relation:** Spermathecae sit in segments 6, 7, 8 and 9 (four pairs) — they store sperm received during copulation until cocoons are laid in the clitellar region (segments 14–16)."
+    ],
+    "mcqCheck": {
+      "question": "Fertilisation in Pheretima occurs",
+      "options": [
+        "Inside the seminal vesicle",
+        "In the cocoon",
+        "In the oviduct, before copulation",
+        "On the skin surface during hibernation"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Fertilisation in Pheretima occurs",
+    "saq": "5-mark SAQ: Pheretima's reproductive system is complete in both sexes in one body. The male side: testes in testis sacs at segments 10–11, sperm maturing in seminal vesicles at 9 and 12, conducted by vasa deferentia with prostatic secretions to the male pores at segment 18. The female side: ovaries at segment 13, oviducts to the female pore at 14, and four pairs of spermathecae at 6–9 to store the partner's sperm. During copulation, worms appose ventral surfaces with heads opposed and exchange sperm; the clitellar band hardens into a cocoon that receives ova and stored sperm, and fertilisation inside it yields 1–20 young by direct development — hermaphroditism with obligatory cross-fertilisation. Use Testes 10 and 11. Vesicles 11 and 12. Ovaries 13. Female pore 14. Male pores 18.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Earthworm: Reproductive systems (male and female reproductive organs), copulation, cocoon formation and economic importance\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 13,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/faunal-diversity/08-earthworm-reproductive-systems-male-and-female-reproductive-organs-copulation-cocoon-formation-a.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "gravitation",
+  "unitTitle": "Gravitation",
+  "topicSlug": "motion-of-a-satellite-orbital-velocity-and-time-period-of-the-satellite",
+  "topicTitle": "Motion of a satellite: orbital velocity and time period of the satellite",
+  "syllabusOrder": 33,
+  "neb": {
+    "priorityScore": 98,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/gravitation/06-motion-of-a-satellite-orbital-velocity-and-time-period.json",
+      "content/notes/concepts/class-11/physics/gravitation/06-motion-of-a-satellite-orbital-velocity-and-time-period-of-the-satellite.json"
+    ],
+    "noteArchives": [
+      "gravitation/06-motion-of-a-satellite-orbital-velocity-and-time-period.json",
+      "gravitation/06-motion-of-a-satellite-orbital-velocity-and-time-period-of-the-satellite.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/gravitation/topics/motion-of-a-satellite-orbital-velocity-and-time-period-of-the-satellite",
+    "legendHref": "/legend/class-11-notes/physics/gravitation/motion-of-a-satellite-orbital-velocity-and-time-period-of-the-satellite",
+    "exercisesHref": "/class-11-notes/physics/chapters/gravitation/topics/motion-of-a-satellite-orbital-velocity-and-time-period-of-the-satellite/exercises"
+  },
+  "notes": [
+    "**Orbital velocity (v₀):** a satellite stays in a circular orbit when the gravitational pull GMm/r² provides the required centripetal force mv²/r. Equating: GMm/r² = mv₀²/r → v₀ = √(GM/r). Near Earth's surface, v₀ = √(gR) ≈ 7.9 km/s.",
+    "**Circular-orbit formula set**\n\n| Quantity | Formula | Near-surface value |\n|---|---|---|\n| Orbital speed | $v_0 = \\sqrt{GM/r}$ | &#8776; 7.9 km/s |\n| Time period | $T = 2\\pi\\sqrt{r³/GM}$ | &#8776; 84 min |\n| Kinetic energy | $GMm/2r$ | &#8212; |\n| Potential energy | $-GMm/r$ | &#8212; |\n| Total energy | $-GMm/2r$ | negative = bound |\n| Escape speed | $\\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ | &#8776; 11.2 km/s |",
+    "**Kepler's third law in orbit problems**\n\n| Orbit radius | Relative period | Relative speed |\n|---|---|---|\n| r | T | v |\n| 2r | $2^{3/2}T \\approx 2.83T$ | $v/\\sqrt{2}$ |\n| 4r | $8T$ | $v/2$ |\n| 9r | $27T$ | $v/3$ |\n| Rule | $T^2 \\propto r^3$ | $v \\propto 1/\\sqrt{r}$ |",
+    "### Deep dive: gravity supplies exactly the centripetal force\n\nA circular orbit is a permanent state of free fall: gravity $GMm/r^2$ plays the role of the centripetal force $mv^2/r$, and setting them equal gives $v_0 = \\sqrt{GM/r}$ — orbital speed *falls* with orbit radius. Three consequences NEB recycles constantly. Kinetic energy $= GMm/2r$, potential energy $= -GMm/r$, total energy $= -GMm/2r$; the period obeys Kepler's third law, $T^2 \\propto r^3$; and the escape speed $\\sqrt{2GM/r}$ is exactly $\\sqrt{2}$ times the orbital speed at the same radius. Close to the surface ($r \\approx R$) this gives $v_0 \\approx 7.9$ km/s and $T \\approx 84$ minutes — the theoretical minimum period.",
+    "```svg Satellite in circular orbit — gravity as centripetal force\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><circle cx=\"280\" cy=\"150\" r=\"55\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"280\" y=\"155\" text-anchor=\"middle\" fill=\"#1d4ed8\">Earth</text><circle cx=\"280\" cy=\"150\" r=\"110\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"280\" cy=\"40\" r=\"8\" fill=\"#991b1b\"/><path d=\"M280 40 L 360 40\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M360 40 L 346 33 L 346 47 Z\" fill=\"#166534\"/><path d=\"M280 48 L 280 95\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"380\" y=\"35\" fill=\"#166534\">v&#8320; (tangent)</text><text x=\"300\" y=\"80\" fill=\"#a16207\">F = GMm/r&#178;</text><text x=\"320\" y=\"285\" text-anchor=\"middle\" fill=\"#374151\">v&#8320; = &#8730;(GM/r), T&#178; &#8746; r&#179; — gravity *is* the centripetal force</text></svg>\n```",
+    "**Why v₀ matters:** too slow → the satellite spirals in; too fast → it escapes to a higher ellipse. The orbital speed depends only on the radius (GM/r), not on the satellite's mass — heavy and light satellites share the same orbit speed.",
+    "**Time period (T):** T = circumference/velocity = 2πr/v₀ = 2π√(r³/GM) — Kepler's third law. Squaring: T² ∝ r³. A higher orbit has a longer period: the Moon (r ≈ 3.84×10⁸ m) takes ~27.3 days; the ISS (r ≈ 6.8×10⁶ m) takes ~92 minutes.",
+    "**Energy of an orbiting satellite:** K = ½mv₀² = GMm/2r, U = −GMm/r, so E_total = −GMm/2r. Notice K = −U/2 and E = U/2 — a signature of circular orbits. To raise a satellite to a higher orbit you must ADD energy, but the KE actually decreases (higher orbit = slower speed).",
+    "**Worked example — ISS orbit:** at height 400 km, r = 6.8×10⁶ m. v₀ = √(6.67×10⁻¹¹ × 5.97×10²⁴/6.8×10⁶) = √(5.86×10⁷) ≈ 7.66 km/s. T = 2π×6.8×10⁶/7.66×10³ ≈ 5570 s ≈ 93 min.",
+    "**Worked example — geostationary orbit:** for T = 24 h, r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m ≈ 35,800 km above the equator with v₀ ≈ 3.08 km/s.",
+    "**Low Earth vs geostationary comparison:** LEO (200–2000 km): v ≈ 7.8 km/s, T ≈ 90 min, covers Earth rapidly (imaging, ISS). Geostationary (35,800 km): v ≈ 3.07 km/s, T = 24 h, appears fixed over one spot (communications, weather).",
+    "**Orbit changes:** to transfer between circular orbits, a Hohmann ellipse uses two engine burns; near perigee/apogee speeds change by Δv = v₂ − v₁. Firing thrust ahead slows the satellite and lowers the orbit; firing backward raises it.",
+    "```svg Total orbital energy is negative — binding energy\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">KE = +GMm/2r</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">PE = &#8722;GMm/r</text><text x=\"180\" y=\"150\" fill=\"#6b7280\" font-size=\"12\">E = &#8722;GMm/2r (bound)</text><rect x=\"350\" y=\"70\" width=\"220\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"460\" y=\"100\" fill=\"#166534\">to escape</text><text x=\"460\" y=\"125\" fill=\"#374151\" font-size=\"12\">add +GMm/2r</text><text x=\"460\" y=\"150\" fill=\"#6b7280\" font-size=\"12\">E = 0 &#8594; free</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">binding energy = |E| = GMm/2r</text></svg>\n```",
+    "## Gravitation",
+    "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r.",
+    "## Diagrams",
+    "### Diagram: Motion of a satellite orbital velocity and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion of a satellite orbital velocity and - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion of a satellite orbital velocity and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Motion of a satellite orbital velocity and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion of a satellite orbital velocity and - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion of a satellite orbital velocity and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Motion of a satellite orbital velocity and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion of a satellite orbital velocity and - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion of a satellite orbital velocity and - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Falling Around the World\n\nA satellite is simply a projectile whose horizontal speed is so large that its fall curves around the Earth instead of ending on it. Gravity supplies exactly the centripetal force needed, and from that single equation follow the orbital speed, the period and Kepler's third law.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Orbital velocity derivation\n\nFor a satellite of mass $m$ in a circular orbit of radius $r$ (= R + h) around Earth (mass $M$):\n$$\\frac{mv_o^2}{r} = \\frac{GMm}{r^2} \\Rightarrow \\boxed{v_o = \\sqrt{\\frac{GM}{r}}}$$\nIndependent of the satellite's mass. Using $g_0 = GM/R^2$: $v_o = R\\sqrt{g/(R+h)}$.\n\n### 2.2 Time period and Kepler's third law\n\n$$T = \\frac{2\\pi r}{v_o} = 2\\pi\\sqrt{\\frac{r^3}{GM}} \\Rightarrow T^2 = \\frac{4\\pi^2}{GM}\\,r^3 \\quad (T^2 \\propto r^3)$$\n\n### 2.3 Key facts\n\n- Nearer satellites orbit faster (smaller r → larger v, smaller T).\n- Orbital speed at Earth's surface orbit (r = R): $v_o = \\sqrt{GM/R} = \\sqrt{gR} \\approx 7.9$ km/s.\n- Escape velocity is $\\sqrt{2} \\approx 1.41$ times orbital velocity: $v_e = \\sqrt{2}\\,v_o$.\n\n### 2.4 Worked numerical (NEB 2022)\n\n**Q (4m, 2022):** An artificial satellite revolves in a circular orbit 600 km above the surface of the earth. Take the radius of the earth as $6.4 \\times 10^6$ m, $G = 6.67 \\times 10^{-11}$ N m² kg⁻², $M = 6 \\times 10^{24}$ kg. Find the orbital speed of the satellite.\n- $r = R + h = 6.4\\times10^6 + 0.6\\times10^6 = 7.0 \\times 10^6$ m\n- $v_o = \\sqrt{\\dfrac{GM}{r}} = \\sqrt{\\dfrac{6.67\\times10^{-11} \\times 6\\times10^{24}}{7\\times10^6}} = \\sqrt{\\dfrac{4.00\\times10^{14}}{7\\times10^6}} = \\sqrt{5.72\\times10^7} = 7.56 \\times 10^3$ m/s ≈ **7.56 km/s**\n\n**Q (NEB-style):** Find that satellite's period.\n$T = 2\\pi r/v_o = 2\\pi \\times 7\\times10^6 / 7560 = 5.8 \\times 10^3$ s ≈ **96 minutes**.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 24:** gravity plays the centripetal role — the orbital equation is $F_c = F_g$.\n- **To Topic 34:** $v_e = \\sqrt{2}\\,v_o$ at the same radius.\n- **To Topic 35:** orbital KE = GMm/2r; total energy −GMm/2r.\n- **To Kepler:** $T^2 \\propto r^3$ is Kepler's third law derived from Newton.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Mechanics | Circular motion/Gravitation | An artificial satellite revolves in a circular orbit 600 km above the surface of the earth. Take the radius of the earth as 6.4×10⁶ m, G = 6.67×10⁻¹¹ N m² kg⁻², M = 6×10²⁴ kg. Find the orbital speed of the satellite. | 4 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Derive $v_o = \\sqrt{GM/r}$ and show $T^2 \\propto r^3$ (5m).\n2. Why do satellites not fall? (2m — they do fall; their path curves around Earth.)\n3. Numerical on period (3m).\n\n### 4.3 Common examination mistakes\n\n1. Using $R$ instead of $R + h$ for the orbital radius.\n2. Including the satellite's mass in $v_o$ — it cancels.\n3. Confusing orbital speed (7.9 km/s at surface) with escape speed (11.2 km/s).",
+    "```svg Orbit: gravity supplies exactly the centripetal force\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"320\" cy=\"130\" r=\"40\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"135\" fill=\"#1d4ed8\">Earth</text><circle cx=\"320\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"410\" cy=\"130\" r=\"7\" fill=\"#991b1b\"/><path d=\"M410 130 L 335 130\" stroke=\"#991b1b\" stroke-width=\"2\"/><path d=\"M410 130 L 400 90\" stroke=\"#166534\" stroke-width=\"2\"/><text x=\"360\" y=\"150\" fill=\"#991b1b\">F = GMm/r&#178;</text><text x=\"430\" y=\"80\" fill=\"#166534\">v = &#8730;(GM/r)</text></g></svg>\n```",
+    "**Satellite motion — formulas classified**\n\n| Quantity | Formula | Note |\n|---|---|---|\n| Orbital speed | v = sqrt(GM/r) | Independent of mass |\n| Period | T^2 prop r^3 | Kepler III |\n| Near surface | 7.9 km/s | Critical speed |",
+    "### Diagram: Motion of a satellite orbital velocity and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion of a satellite orbital velocity and - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion of a satellite orbital velocity and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Motion of a satellite orbital velocity and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion of a satellite orbital velocity and - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion of a satellite orbital velocity and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Motion of a satellite orbital velocity and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion of a satellite orbital velocity and - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion of a satellite orbital velocity and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Motion of a satellite orbital velocity and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Motion of a satellite orbital velocity and - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Motion of a satellite orbital velocity and - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "A satellite orbits when gravity supplies the centripetal force: v₀ = √(GM/r) and T = 2π√(r³/GM). Energy is K = GMm/2r, U = −GMm/r, E = −GMm/2r. Orbital speed is mass-independent; higher orbits are slower but longer-period. Weightlessness arises from continuous free fall.",
+    "A satellite orbits because gravity supplies exactly the centripetal force: $mv_o^2/r = GMm/r^2$, giving the orbital velocity $v_o = \\sqrt{GM/r}$ — independent of the satellite's own mass. The period $T = 2\\pi\\sqrt{r^3/GM}$ obeys Kepler's third law $T^2 \\propto r^3$: nearer orbits are faster. At Earth's surface the orbital speed is $\\sqrt{gR} \\approx 7.9$ km/s; escape speed is $\\sqrt{2}$ times larger. For NEB 2022's 600 km orbit, $r = 7.0 \\times 10^6$ m gives $v_o = 7.56$ km/s and a 96-minute period. A 24-hour period demands r ≈ 42 300 km — the geostationary orbit."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The orbital velocity of a satellite is v₀ = √(GM/r).",
+    "The period of revolution is T = 2π√(r³/GM).",
+    "Orbital speed is independent of the satellite's mass.",
+    "The total energy of an orbiting satellite is E = −GMm/2r.",
+    "A satellite is in continuous free fall; weightlessness does not mean zero gravity.",
+    "\"A satellite is a body continuously falling freely towards the Earth while moving tangentially.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Orbital velocity (v₀):** a satellite stays in a circular orbit when the gravitational pull GMm/r² provides the required centripetal force mv²/r. Equating: GMm/r² = mv₀²/r → v₀ = √(GM/r). Near Earth's surface, v₀ = √(gR) ≈ 7.9 km/s."
+      },
+      {
+        "type": "fact",
+        "content": "**Why v₀ matters:** too slow → the satellite spirals in; too fast → it escapes to a higher ellipse. The orbital speed depends only on the radius (GM/r), not on the satellite's mass — heavy and light satellites share the same orbit speed."
+      },
+      {
+        "type": "fact",
+        "content": "**Time period (T):** T = circumference/velocity = 2πr/v₀ = 2π√(r³/GM) — Kepler's third law. Squaring: T² ∝ r³. A higher orbit has a longer period: the Moon (r ≈ 3.84×10⁸ m) takes ~27.3 days; the ISS (r ≈ 6.8×10⁶ m) takes ~92 minutes."
+      },
+      {
+        "type": "fact",
+        "content": "**Energy of an orbiting satellite:** K = ½mv₀² = GMm/2r, U = −GMm/r, so E_total = −GMm/2r. Notice K = −U/2 and E = U/2 — a signature of circular orbits. To raise a satellite to a higher orbit you must ADD energy, but the KE actually decreases (higher orbit = slower speed)."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — ISS orbit:** at height 400 km, r = 6.8×10⁶ m. v₀ = √(6.67×10⁻¹¹ × 5.97×10²⁴/6.8×10⁶) = √(5.86×10⁷) ≈ 7.66 km/s. T = 2π×6.8×10⁶/7.66×10³ ≈ 5570 s ≈ 93 min."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — geostationary orbit:** for T = 24 h, r = (GMT²/4π²)^(1/3) ≈ 4.22×10⁷ m ≈ 35,800 km above the equator with v₀ ≈ 3.08 km/s."
+      },
+      {
+        "type": "fact",
+        "content": "**Low Earth vs geostationary comparison:** LEO (200–2000 km): v ≈ 7.8 km/s, T ≈ 90 min, covers Earth rapidly (imaging, ISS). Geostationary (35,800 km): v ≈ 3.07 km/s, T = 24 h, appears fixed over one spot (communications, weather)."
+      },
+      {
+        "type": "fact",
+        "content": "**Orbit changes:** to transfer between circular orbits, a Hohmann ellipse uses two engine burns; near perigee/apogee speeds change by Δv = v₂ − v₁. Firing thrust ahead slows the satellite and lowers the orbit; firing backward raises it."
+      },
+      {
+        "type": "fact",
+        "content": "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Falling Around the World\n\nA satellite is simply a projectile whose horizontal speed is so large that its fall curves around the Earth instead of ending on it. Gravity supplies exactly the centripetal force needed, and from that single equation follow the orbital speed, the period and Kepler's third law."
+      },
+      {
+        "type": "fact",
+        "content": "**Satellite motion — formulas classified**\n\n| Quantity | Formula | Note |\n|---|---|---|\n| Orbital speed | v = sqrt(GM/r) | Independent of mass |\n| Period | T^2 prop r^3 | Kepler III |\n| Near surface | 7.9 km/s | Critical speed |"
+      },
+      {
+        "type": "fact",
+        "content": "The first artificial satellite, Sputnik 1, launched in 1957, orbited at ~8 km/s — exactly the value predicted by v₀ = √(GM/r)."
+      },
+      {
+        "type": "fact",
+        "content": "Arthur C. Clarke proposed the geostationary orbit in 1945; it is now so crowded that slot allocation is internationally regulated."
+      },
+      {
+        "type": "fact",
+        "content": "Satellites in low orbit experience tiny atmospheric drag; station-keeping burns periodically restore their altitude."
+      },
+      {
+        "type": "fact",
+        "content": "GPS satellites orbit at 20,200 km altitude with a period of 12 hours (ground speed matched to Earth), giving precise timing signals."
+      },
+      {
+        "type": "fact",
+        "content": "The Moon is a natural satellite whose orbital period (27.3 days) follows the same T = 2π√(r³/GM) law as any spacecraft."
+      },
+      {
+        "type": "fact",
+        "content": "The ISS completes an orbit in about 92 minutes; the Moon, 60× farther out, takes 27.3 days — T² ∝ r³ in action."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Circular-orbit formula set**\n\n| Quantity | Formula | Near-surface value |\n|---|---|---|\n| Orbital speed | $v_0 = \\sqrt{GM/r}$ | &#8776; 7.9 km/s |\n| Time period | $T = 2\\pi\\sqrt{r³/GM}$ | &#8776; 84 min |\n| Kinetic energy | $GMm/2r$ | &#8212; |\n| Potential energy | $-GMm/r$ | &#8212; |\n| Total energy | $-GMm/2r$ | negative = bound |\n| Escape speed | $\\sqrt{2GM/r} = \\sqrt{2}\\,v_0$ | &#8776; 11.2 km/s |"
+      },
+      {
+        "type": "formula",
+        "content": "**Kepler's third law in orbit problems**\n\n| Orbit radius | Relative period | Relative speed |\n|---|---|---|\n| r | T | v |\n| 2r | $2^{3/2}T \\approx 2.83T$ | $v/\\sqrt{2}$ |\n| 4r | $8T$ | $v/2$ |\n| 9r | $27T$ | $v/3$ |\n| Rule | $T^2 \\propto r^3$ | $v \\propto 1/\\sqrt{r}$ |"
+      },
+      {
+        "type": "formula",
+        "content": "### Deep dive: gravity supplies exactly the centripetal force\n\nA circular orbit is a permanent state of free fall: gravity $GMm/r^2$ plays the role of the centripetal force $mv^2/r$, and setting them equal gives $v_0 = \\sqrt{GM/r}$ — orbital speed *falls* with orbit radius. Three consequences NEB recycles constantly. Kinetic energy $= GMm/2r$, potential energy $= -GMm/r$, total energy $= -GMm/2r$; the period obeys Kepler's third law, $T^2 \\propto r^3$; and the escape speed $\\sqrt{2GM/r}$ is exactly $\\sqrt{2}$ times the orbital speed at the same radius. Close to the surface ($r \\approx R$) this gives $v_0 \\approx 7.9$ km/s and $T \\approx 84$ minutes — the theoretical minimum period."
+      },
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Orbital velocity derivation\n\nFor a satellite of mass $m$ in a circular orbit of radius $r$ (= R + h) around Earth (mass $M$):\n$$\\frac{mv_o^2}{r} = \\frac{GMm}{r^2} \\Rightarrow \\boxed{v_o = \\sqrt{\\frac{GM}{r}}}$$\nIndependent of the satellite's mass. Using $g_0 = GM/R^2$: $v_o = R\\sqrt{g/(R+h)}$.\n\n### 2.2 Time period and Kepler's third law\n\n$$T = \\frac{2\\pi r}{v_o} = 2\\pi\\sqrt{\\frac{r^3}{GM}} \\Rightarrow T^2 = \\frac{4\\pi^2}{GM}\\,r^3 \\quad (T^2 \\propto r^3)$$\n\n### 2.3 Key facts\n\n- Nearer satellites orbit faster (smaller r → larger v, smaller T).\n- Orbital speed at Earth's surface orbit (r = R): $v_o = \\sqrt{GM/R} = \\sqrt{gR} \\approx 7.9$ km/s.\n- Escape velocity is $\\sqrt{2} \\approx 1.41$ times orbital velocity: $v_e = \\sqrt{2}\\,v_o$.\n\n### 2.4 Worked numerical (NEB 2022)\n\n**Q (4m, 2022):** An artificial satellite revolves in a circular orbit 600 km above the surface of the earth. Take the radius of the earth as $6.4 \\times 10^6$ m, $G = 6.67 \\times 10^{-11}$ N m² kg⁻², $M = 6 \\times 10^{24}$ kg. Find the orbital speed of the satellite.\n- $r = R + h = 6.4\\times10^6 + 0.6\\times10^6 = 7.0 \\times 10^6$ m\n- $v_o = \\sqrt{\\dfrac{GM}{r}} = \\sqrt{\\dfrac{6.67\\times10^{-11} \\times 6\\times10^{24}}{7\\times10^6}} = \\sqrt{\\dfrac{4.00\\times10^{14}}{7\\times10^6}} = \\sqrt{5.72\\times10^7} = 7.56 \\times 10^3$ m/s ≈ **7.56 km/s**\n\n**Q (NEB-style):** Find that satellite's period.\n$T = 2\\pi r/v_o = 2\\pi \\times 7\\times10^6 / 7560 = 5.8 \\times 10^3$ s ≈ **96 minutes**."
+      },
+      {
+        "type": "formula",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 24:** gravity plays the centripetal role — the orbital equation is $F_c = F_g$.\n- **To Topic 34:** $v_e = \\sqrt{2}\\,v_o$ at the same radius.\n- **To Topic 35:** orbital KE = GMm/2r; total energy −GMm/2r.\n- **To Kepler:** $T^2 \\propto r^3$ is Kepler's third law derived from Newton."
+      },
+      {
+        "type": "formula",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2078/2022 | Mechanics | Circular motion/Gravitation | An artificial satellite revolves in a circular orbit 600 km above the surface of the earth. Take the radius of the earth as 6.4×10⁶ m, G = 6.67×10⁻¹¹ N m² kg⁻², M = 6×10²⁴ kg. Find the orbital speed of the satellite. | 4 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Derive $v_o = \\sqrt{GM/r}$ and show $T^2 \\propto r^3$ (5m).\n2. Why do satellites not fall? (2m — they do fall; their path curves around Earth.)\n3. Numerical on period (3m).\n\n### 4.3 Common examination mistakes\n\n1. Using $R$ instead of $R + h$ for the orbital radius.\n2. Including the satellite's mass in $v_o$ — it cancels.\n3. Confusing orbital speed (7.9 km/s at surface) with escape speed (11.2 km/s)."
+      },
+      {
+        "type": "formula",
+        "content": "Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit."
+      },
+      {
+        "type": "formula",
+        "content": "Near-surface orbital speed: v₀ = √(gR)"
+      },
+      {
+        "type": "formula",
+        "content": "Time period: T = 2πr/v₀ = 2π√(r³/GM)"
+      },
+      {
+        "type": "formula",
+        "content": "Orbital kinetic energy: K = GMm/2r — half the magnitude of the potential energy; total E = K + U = −GMm/2r, negative for any bound orbit."
+      },
+      {
+        "type": "formula",
+        "content": "Total energy: E = −GMm/2r (E = U/2, K = −U/2)"
+      },
+      {
+        "type": "formula",
+        "content": "- mv_o²/r = GMm/r² → v_o = √(GM/r)\n- v_o = R√(g/(R+h))\n- T = 2π√(r³/GM); T² ∝ r³\n- v_e = √2 · v_o"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ 'A satellite must be above the atmosphere to feel no gravity.' ✅ A satellite feels gravity at every altitude",
+        "clarification": "it is in continuous free fall. It never falls to Earth because its forward speed curves its fall into an orbit."
+      },
+      {
+        "misconception": "Confusion about Motion of a satellite: orbital velocity and time period of the satellite",
+        "clarification": "❌ 'Weightlessness means g = 0 on the ISS.' ✅ g at 400 km is ≈ 8.7 m/s² (89% of surface). Astronauts float because both they and the station accelerate toward Earth together (free fall)."
+      },
+      {
+        "misconception": "❌ 'Heavier satellites orbit slower.' ✅ Orbital speed is independent of the satellite's mass",
+        "clarification": "v₀ = √(GM/r)."
+      },
+      {
+        "misconception": "Confusion about Motion of a satellite: orbital velocity and time period of the satellite",
+        "clarification": "❌ 'Higher orbit → faster speed.' ✅ Higher orbit means SLOWER speed (v₀ = √(GM/r)) but a LONGER period. To reach a higher orbit you must speed up at launch; once there, the circular speed is lower."
+      },
+      {
+        "misconception": "❌ 'T is proportional to r.' ✅ T ∝ r^{3/2}",
+        "clarification": "the period grows faster than the radius."
+      },
+      {
+        "misconception": "Confusion about Motion of a satellite: orbital velocity and time period of the satellite",
+        "clarification": "❌ 'A satellite's kinetic energy increases as it moves to a higher orbit.' ✅ KE = GMm/2r DECREASES with height; the added energy is stored as potential energy (+GmM·Δ(1/r)) making the total E = −GMm/2r less negative."
+      },
+      {
+        "misconception": "**Satellites DO fall**",
+        "clarification": "continuously; their sideways speed makes the fall miss the ground. That is orbiting."
+      },
+      {
+        "misconception": "Confusion about Motion of a satellite: orbital velocity and time period of the satellite",
+        "clarification": "**r means distance from the centre** (R + h), never the altitude alone."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Near surface: v₀ = √(gR) ≈ 7.9 km/s — remember this anchor value.",
+    "T applet: for the ISS (≈ 90 min) confirm with T = 2π√(r³/GM).",
+    "To find height for a given T: first find r = (GMT²/4π²)^(1/3), then subtract R.",
+    "K = −U/2 and E = U/2 — instantly get E from U.",
+    "If E > 0 the orbit is unbound — the satellite will escape.",
+    "Deriving v₀ and T from equating gravity to centripetal force is a year-on-year question.",
+    "Finding the altitude for a given period (e.g., 2 h, 24 h) is a standard numerical.",
+    "Energy numericals (K, U, E) for a given orbit are frequently asked.",
+    "Conceptual: 'why do astronauts float?' — answer free fall.",
+    "Geostationary orbit numbers (35,800 km, 3.08 km/s) are exam favourites.",
+    "\"r = R + h; v_o = √(GM/r); T = 2πr/v_o.\"",
+    "The 2022 numerical is the template: add the altitude, one square root, done."
+  ],
+  "timeSavers": [
+    "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+    "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³.",
+    "Higher orbit → slower speed, longer period.",
+    "E_total = −GMm/2r: bound orbit, with K = −U/2.",
+    "Astronauts float because of free fall, not absence of gravity.",
+    "r is measured from the centre of Earth: r = R + h, never forget to add the radius.",
+    "Orbital speed is ~7.9 km/s at the surface, 7.66 km/s at the ISS altitude, 3.08 km/s at geostationary.",
+    "E is negative everywhere in orbit — a positive total energy means escape.",
+    "To compare orbits always compute r = R + h first.",
+    "NEB asks to derive v₀ and T and to solve for altitude given T.",
+    "r = R + h — always measure from the centre of Earth.",
+    "v₀ = √(GM/r) is mass-independent: all satellites at the same height have the same speed.",
+    "T = 2π√(r³/GM): higher orbit, longer period.",
+    "E_total = −GMm/2r is negative — a signature of a bound orbit.",
+    "Astronauts float due to free fall, not zero gravity.",
+    "Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses on nothing; there is no gravity-free zone up there. Example: the ISS at 400 km feels g' ≈ 8.7 m/s² — astronauts float because they AND the station fall at the same rate, not because g is zero.",
+    "Orbital velocity — v₀ = √(GM/r): the speed at which gravity exactly supplies the centripetal force. Example: at r = R (grazing orbit), v₀ = √(gR) ≈ 7.9 km/s; launching slower means falling back, faster means an elliptical or escape path.",
+    "Kinetic and total energy — K = GMm/2r and E = −GMm/2r (half the potential): the negative total energy is the 'binding' that keeps the satellite owned by the planet. Example: doubling r halves the kinetic energy and makes the total energy less negative — larger orbits are slower and less tightly bound.",
+    "$v_o = \\sqrt{GM/r}$ (mass-independent); $T = 2\\pi\\sqrt{r^3/GM}$; $T^2 \\propto r^3$.",
+    "$v_o$ at surface orbit ≈ 7.9 km/s; $v_e = \\sqrt{2}v_o$.",
+    "Verified PYQ: orbital speed numerical (2022, 4m).",
+    "**Gravity is the centripetal force:** $mv_o^2/r = GMm/r^2$ — one line that generates all orbital results.",
+    "The orbital velocity of a satellite is v₀ = √(GM/r).",
+    "The period of revolution is T = 2π√(r³/GM).",
+    "Orbital speed is independent of the satellite's mass.",
+    "The total energy of an orbiting satellite is E = −GMm/2r.",
+    "A satellite is in continuous free fall; weightlessness does not mean zero gravity.",
+    "\"A satellite is a body continuously falling freely towards the Earth while moving tangentially.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A satellite orbits at 200 km above Earth. Find its orbital speed and period.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Find the height at which a satellite has an orbital period of 2 hours.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A satellite of mass 1000 kg orbits at r = 7×10⁶ m. Compute K, U and E.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Why is a satellite's orbital speed independent of its mass?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Show that T² ∝ r³ (Kepler's third law) from the orbit equations.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Compare the speed, period and energy of a LEO satellite with a geostationary one.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (4m): Find the orbital radius for a satellite with period 24 h (M = 6×10²⁴ kg, G = 6.67×10⁻¹¹).** — r³ = GMT²/4π² = 6.67×10⁻¹¹×6×10²⁴×(86400)²/39.48 = 7.54×10²² m³ → r = 4.23×10⁷ m ≈ 42 300 km (the geostationary radius).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The orbital velocity of a satellite is given by:",
+      "options": [
+        "√(2GM/r)",
+        "√(GM/r)",
+        "√(GM/2r)",
+        "GM/r"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The period of a satellite in orbit is:",
+      "options": [
+        "2π√(r/GM)",
+        "2π√(r³/GM)",
+        "2π√(GM/r)",
+        "π√(r³/GM)"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "As the orbital radius increases, the orbital speed:",
+      "options": [
+        "increases",
+        "decreases",
+        "stays constant",
+        "oscillates"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The total energy of a satellite in circular orbit is:",
+      "options": [
+        "+GMm/2r",
+        "−GMm/2r",
+        "GMm/r",
+        "zero"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Astronauts float in the ISS because:",
+      "options": [
+        "gravity is zero there",
+        "they are in continuous free fall",
+        "the station is outside Earth's gravity",
+        "they have no weight"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The orbital velocity of a satellite is given by:",
+      "options": [
+        "√(2GM/r)",
+        "√(GM/r)",
+        "√(GM/2r)",
+        "GM/r"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The period of a satellite in orbit is:",
+      "options": [
+        "2π√(r/GM)",
+        "2π√(r³/GM)",
+        "2π√(GM/r)",
+        "π√(r³/GM)"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "As the orbital radius increases, the orbital speed:",
+      "options": [
+        "increases",
+        "decreases",
+        "stays constant",
+        "oscillates"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The total energy of a satellite in circular orbit is:",
+      "options": [
+        "+GMm/2r",
+        "−GMm/2r",
+        "GMm/r",
+        "zero"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Astronauts float in the ISS because:",
+      "options": [
+        "gravity is zero there",
+        "they are in continuous free fall",
+        "the station is outside Earth's gravity",
+        "they have no weight"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+      "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³.",
+      "Higher orbit → slower speed, longer period.",
+      "E_total = −GMm/2r: bound orbit, with K = −U/2.",
+      "Astronauts float because of free fall, not absence of gravity.",
+      "Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses on nothing; there is no gravity-free zone up there. Example: the ISS at 400 km feels g' ≈ 8.7 m/s² — astronauts float because they AND the station fall at the same rate, not because g is zero.",
+      "Orbital velocity — v₀ = √(GM/r): the speed at which gravity exactly supplies the centripetal force. Example: at r = R (grazing orbit), v₀ = √(gR) ≈ 7.9 km/s; launching slower means falling back, faster means an elliptical or escape path.",
+      "Kinetic and total energy — K = GMm/2r and E = −GMm/2r (half the potential): the negative total energy is the 'binding' that keeps the satellite owned by the planet. Example: doubling r halves the kinetic energy and makes the total energy less negative — larger orbits are slower and less tightly bound.",
+      "**Relation:** Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.",
+      "**Relation:** Near-surface orbital speed: v₀ = √(gR)",
+      "**Relation:** Time period: T = 2πr/v₀ = 2π√(r³/GM)",
+      "**Relation:** Orbital kinetic energy: K = GMm/2r — half the magnitude of the potential energy; total E = K + U = −GMm/2r, negative for any bound orbit."
+    ],
+    "saq5Marks": [
+      "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+      "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³.",
+      "Higher orbit → slower speed, longer period.",
+      "E_total = −GMm/2r: bound orbit, with K = −U/2.",
+      "Astronauts float because of free fall, not absence of gravity."
+    ],
+    "laq8Marks": [
+      "v₀ = √(GM/r) — orbital speed depends only on radius, not satellite mass.",
+      "T = 2π√(r³/GM) — Kepler's third law: T² ∝ r³.",
+      "Higher orbit → slower speed, longer period.",
+      "E_total = −GMm/2r: bound orbit, with K = −U/2.",
+      "Astronauts float because of free fall, not absence of gravity.",
+      "Weightlessness = free fall — an orbiting satellite accelerates toward Earth at exactly g', so everything inside falls together and presses on nothing; there is no gravity-free zone up there. Example: the ISS at 400 km feels g' ≈ 8.7 m/s² — astronauts float because they AND the station fall at the same rate, not because g is zero.",
+      "Orbital velocity — v₀ = √(GM/r): the speed at which gravity exactly supplies the centripetal force. Example: at r = R (grazing orbit), v₀ = √(gR) ≈ 7.9 km/s; launching slower means falling back, faster means an elliptical or escape path.",
+      "Kinetic and total energy — K = GMm/2r and E = −GMm/2r (half the potential): the negative total energy is the 'binding' that keeps the satellite owned by the planet. Example: doubling r halves the kinetic energy and makes the total energy less negative — larger orbits are slower and less tightly bound."
+    ],
+    "mcqCheck": {
+      "question": "The orbital velocity of a satellite is given by:",
+      "options": [
+        "√(2GM/r)",
+        "√(GM/r)",
+        "√(GM/2r)",
+        "GM/r"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The orbital velocity of a satellite is given by:",
+    "saq": "5-mark SAQ: A satellite orbits when gravity supplies the centripetal force: v₀ = √(GM/r) and T = 2π√(r³/GM). Energy is K = GMm/2r, U = −GMm/r, E = −GMm/2r. Orbital speed is mass-independent; higher orbits are slower but longer-period. Weightlessness arises from continuous free fall. Use Orbital velocity: v₀ = √(GM/r) — set gravity equal to the required centripetal force (GMm/r² = mv²/r) and v falls out; 7.9 km/s for a grazing Earth orbit.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Motion of a satellite: orbital velocity and time period of the satellite\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 29,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/gravitation/06-motion-of-a-satellite-orbital-velocity-and-time-period.json",
+      "content/notes/concepts/class-11/physics/gravitation/06-motion-of-a-satellite-orbital-velocity-and-time-period-of-the-satellite.json"
+    ]
+  },
+  "emptySlots": []
+}

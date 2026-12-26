@@ -1,0 +1,636 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "chemistry-of-metals",
+  "unitTitle": "Chemistry of Metals",
+  "topicSlug": "alkali-metals-general-characteristics-of-alkali-metals",
+  "topicTitle": "Alkali metals: general characteristics of alkali metals",
+  "syllabusOrder": 83,
+  "neb": {
+    "priorityScore": 68,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Inorganic Chemistry",
+    "contentAreaMarks": 20,
+    "relevance": 100,
+    "pyqEvidenceScore": 84,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/02-alkali-metals.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/02-general-principles-of-extraction-of-metals.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/04-alkali-metals-general-characteristics.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/07-alkaline-earth-metals-general-characteristics.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/05-alkali-metals-general-characteristics-of-alkali-metals.json"
+    ],
+    "noteArchives": [
+      "chemistry-of-metals/02-alkali-metals.json",
+      "chemistry-of-metals/04-alkali-metals-general-characteristics.json",
+      "chemistry-of-metals/05-alkali-metals-general-characteristics-of-alkali-metals.json",
+      "chemistry-of-metals/07-alkaline-earth-metals-general-characteristics.json",
+      "chemistry-of-metals/02-general-principles-of-extraction-of-metals.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/chemistry-of-metals/topics/alkali-metals-general-characteristics-of-alkali-metals",
+    "legendHref": "/legend/class-11-notes/chemistry/chemistry-of-metals/alkali-metals-general-characteristics-of-alkali-metals",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/chemistry-of-metals/topics/alkali-metals-general-characteristics-of-alkali-metals/exercises"
+  },
+  "notes": [
+    "Metals: electropositive, form cations.",
+    "Activity series: K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au.",
+    "Extraction: smelting, electrolysis.",
+    "Alloys: mixtures of metals.",
+    "**Alkali metals — trend classification down the group**\n\n| Property | Trend down group 1 | Reason |\n|---|---|---|\n| Ionisation energy | Decreases | Shell distance grows |\n| Reactivity | Increases | Electron lost more easily |\n| Melting point | Decreases | Metallic bond weakens |\n| Density | Generally increases | Mass outpaces volume |",
+    "## Chemistry of metals",
+    "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis.",
+    "### Diagram: Alkali metals - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals - figure 1</text>\n</svg>\n```",
+    "### Diagram: Alkali metals - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals - figure 2</text>\n</svg>\n```",
+    "### Diagram: Alkali metals - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals - figure 3</text>\n</svg>\n```",
+    "### Diagram: Alkali metals - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals - figure 4</text>\n</svg>\n```",
+    "### Diagram: Alkali metals - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals - figure 5</text>\n</svg>\n```",
+    "**Extraction methods — classified by metal reactivity**\n\n| Reactivity class | Method | Example |\n|---|---|---|\n| High (K, Na, Ca) | Electrolysis of molten salt | Downs cell for Na |\n| Middle (Zn, Fe, Pb) | Carbon reduction | Blast furnace iron |\n| Low (Cu, Ag, Au) | Heating alone / native state | Roasting of cinnabar |",
+    "### Diagram: General principles of extraction of metals - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals - figure 1</text>\n</svg>\n```",
+    "### Diagram: General principles of extraction of metals - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals - figure 2</text>\n</svg>\n```",
+    "### Diagram: General principles of extraction of metals - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals - figure 3</text>\n</svg>\n```",
+    "### Diagram: General principles of extraction of metals - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals - figure 4</text>\n</svg>\n```",
+    "### Diagram: General principles of extraction of metals - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"General principles of extraction of metals - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">General principles of extraction of metals - figure 5</text>\n</svg>\n```",
+    "**Alkali metal compounds — solubility classified**\n\n| Compound | Solubility pattern | Note |\n|---|---|---|\n| Halides | Highly soluble | LiF the exception |\n| Hydroxides | Very soluble, strong base | KOH > NaOH |\n| Carbonates | Soluble (Li2CO3 low) | No thermal decomposition except Li |\n| Nitrates | Soluble | Decompose to nitrite + O2 |",
+    "### Diagram: Alkali metals general characteristics - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics - figure 1</text>\n</svg>\n```",
+    "### Diagram: Alkali metals general characteristics - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics - figure 2</text>\n</svg>\n```",
+    "### Diagram: Alkali metals general characteristics - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics - figure 3</text>\n</svg>\n```",
+    "### Diagram: Alkali metals general characteristics - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics - figure 4</text>\n</svg>\n```",
+    "### Diagram: Alkali metals general characteristics - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics - figure 5</text>\n</svg>\n```",
+    "**Group 2 compounds — solubility trends classified**\n\n| Compound | Trend down group | Reason |\n|---|---|---|\n| Hydroxide | Increases | Hydration energy dominates |\n| Sulphate | Decreases | Lattice energy dominates |\n| Carbonate | Decreases | Same lattice cause |\n| Thermal stability | Increases | Larger cation distorts less |",
+    "### Diagram: Alkaline earth metals general characteristics - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkaline earth metals general characteristics - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkaline earth metals general characteristics - figure 1</text>\n</svg>\n```",
+    "### Diagram: Alkaline earth metals general characteristics - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkaline earth metals general characteristics - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkaline earth metals general characteristics - figure 2</text>\n</svg>\n```",
+    "### Diagram: Alkaline earth metals general characteristics - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkaline earth metals general characteristics - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkaline earth metals general characteristics - figure 3</text>\n</svg>\n```",
+    "### Diagram: Alkaline earth metals general characteristics - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkaline earth metals general characteristics - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkaline earth metals general characteristics - figure 4</text>\n</svg>\n```",
+    "### Diagram: Alkaline earth metals general characteristics - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkaline earth metals general characteristics - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkaline earth metals general characteristics - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Softest Family\n\nThe alkali metals — Li, Na, K, Rb, Cs, Fr — are Group IA: one valence electron, desperate to lose it. Everything characteristic follows from that single fact: extreme reactivity, low densities, low melting points, flame colours, ionic chemistry only. This topic collects the group trends NEB asks every year.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Electronic structure and the losing electron\n\n- General configuration [NG]ns¹. The single s-electron is shielded by the noble-gas core and easily lost → +1 oxidation state, no other common state (unlike neighbouring groups).\n- Ionisation energy **decreases down the group** (Li 520 → Cs 376 kJ/mol): the valence shell grows farther from the nucleus with more shielding — so reactivity **increases** Li → Cs.\n\n### 2.2 Physical trends\n\n| Property | Trend down the group | Reason |\n|---|---|---|\n| Atomic/ionic radius | increases | new shell each period |\n| Density | increases (but Na, K < 1 g/mL) | mass grows faster than volume |\n| Melting point | decreases | metallic bond weakens as radius grows |\n| Ionisation energy | decreases | shielding + distance |\n| Electropositivity/reactivity | increases | easier electron loss |\n| Flame colour | Li crimson, Na golden-yellow, K lilac, Rb red-violet, Cs blue | emission lines |\n\n### 2.3 Chemical behaviour\n\n- **Soft, low-melting metals** — cut with a knife; mp Li 181 °C → Cs 28 °C (Cs melts in the hand, nearly).\n- **Vigorous reaction with water:** 2M + 2H₂O → 2MOH + H₂↑; Li fizzes, Na skates and burns, K ignites instantly, Rb/Cs explode — the hydroxides are the strongest bases known (KOH, NaOH).\n- **Reaction with oxygen:** Li → normal oxide Li₂O; Na → peroxide Na₂O₂; K → superoxide KO₂. (The famous exception to \"form normal oxides\".)\n- **With hydrogen:** 2M + H₂ → 2MH — ionic hydrides with H⁻.\n- All compounds are **ionic, colourless (unless anion coloured), water-soluble**; ions are hydrated heavily — Li⁺ most hydrated (smallest), which makes Li salts often the least soluble despite the smallest lattice.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Alkali metal** | Group IA element, [NG]ns¹ | Na: [Ne]3s¹ |\n| **Flame test** | Emission colour of excited metal vapour in a flame | Na golden-yellow |\n| **Superoxide** | Compound with O₂⁻ ion | KO₂ |\n| **Hydride (ionic)** | Salt-like compound with H⁻ | NaH |\n| **Electropositivity** | Tendency to lose electrons and form cations | Cs the most electropositive stable metal |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why sodium glows yellow in every flame test\n\n- The 3s electron, excited in the flame, falls back through the intense sodium D-lines (589.0/589.6 nm) — a transition with enormous oscillator strength. A pinprick of Na salt colours a whole Bunsen flame, which is why the sodium test must be looked *through cobalt glass* when testing potassium (the yellow masks the lilac).\n\n### 4.2 Why Li is the odd one out\n\n- Li⁺ is tiny and heavily hydrated; its salts (Li₂CO₃, LiF, Li₃PO₄) are **less soluble** than the Na/K analogues (opposite of the group trend). Li burns to the **normal oxide** Li₂O (not peroxide), forms the nitride Li₃N directly in air (no other alkali metal does), and its compounds show covalent character (Fajans: high charge density polarises anions).\n\n### 4.3 Why K is more reactive than Na despite similar size\n\n- Each step down adds a shell: the electron is farther out and better shielded, so the ionisation energy drops by ~70–80 kJ/mol per step. The water reaction's activation energy is paid by easier electron transfer — hence the escalation fizz → fire → explosion.",
+    "## 5. Comparison Tables\n\n**Group IA at a glance**\n\n| Metal | mp (°C) | Density (g/mL) | Flame | Water reaction | Oxide formed |\n|---|---|---|---|---|---|\n| Li | 181 | 0.53 | crimson | steady fizz | Li₂O (+ Li₃N in air) |\n| Na | 98 | 0.97 | golden-yellow | melts, burns | Na₂O₂ |\n| K | 63 | 0.86 | lilac | ignites | KO₂ |\n| Rb | 39 | 1.53 | red-violet | explodes | mixture |\n| Cs | 28 | 1.93 | blue | explodes violently | mixture |",
+    "## 6. Common Confusions\n\n**\"Low density\" does not mean light across the group:** Li, Na, K float on water (ρ < 1); Rb and Cs sink (1.53, 1.93). The trend is \"increases\", with the famous dip at Na/K.",
+    "**Flame colour vs radioactivity:** the colours are emission lines of the neutral atoms, not heat colour; the test identifies the element, not the temperature.",
+    "**Li's exceptions are not errors:** Li₂O (normal oxide), Li₃N (direct nitride), low solubility of Li salts — all follow from the tiny, heavily hydrated Li⁺ and its polarising power.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Describe the general characteristics of alkali metals: electronic configuration, trends in ionisation energy and reactivity, and their reaction with water.** — Alkali metals (Group IA: Li, Na, K, Rb, Cs, Fr) have the general outer configuration **ns¹** — one valence electron over a noble-gas core. The **ionisation energy decreases down the group** (Li 520 → Na 496 → K 419 → Cs 376 kJ/mol) because each element adds a shell, so the valence electron is farther from the nucleus and better shielded. Consequently **reactivity increases down the group**: with water, Li reacts steadily with effervescence, sodium melts and races about burning with a yellow flame, potassium ignites instantly with a lilac flame, and rubidium and caesium explode — all according to 2M + 2H₂O → 2MOH + H₂, forming the strongest known bases, the hydroxides MOH.",
+    "**NEB-style (2m): Give the flame colours of Li, Na, K and Cs, and explain the origin of the colour.** — **Lithium: crimson; sodium: golden-yellow; potassium: lilac; caesium: blue.** In the flame the s-electron of the vapourised metal atoms is excited to higher levels and, falling back, emits photons of characteristic wavelength — for sodium the intense 589 nm D-lines, which is why even traces of sodium colour the flame golden-yellow and why the potassium (lilac) test is viewed through cobalt glass to filter the sodium yellow.",
+    "**NEB-style (2m): What oxide does each of Li, Na and K form on burning in air, and what ion is present in the potassium product?** — **Lithium burns to the normal oxide Li₂O** (4Li + O₂ → 2Li₂O), **sodium to the peroxide Na₂O₂** (2Na + O₂ → Na₂O₂), and **potassium to the superoxide KO₂** (K + O₂ → KO₂). The potassium product contains the **superoxide ion O₂⁻**, with one unpaired electron — paramagnetic — and it is the basis of oxygen masks (KO₂ releases O₂ on absorbing CO₂/H₂O).",
+    "```svg Alkali metal oxides — Li2O, Na2O2, KO2/RbO2/CsO2\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"150\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"145\" y=\"100\" fill=\"#166534\">Li &#8594; Li&#8322;O</text><text x=\"145\" y=\"125\" fill=\"#374151\" font-size=\"12\">normal oxide (O&#178;&#8722;)</text><text x=\"145\" y=\"145\" fill=\"#374151\" font-size=\"12\">small Li&#8314; polarizes</text><rect x=\"250\" y=\"70\" width=\"150\" height=\"100\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"325\" y=\"100\" fill=\"#a16207\">Na &#8594; Na&#8322;O&#8322;</text><text x=\"325\" y=\"125\" fill=\"#374151\" font-size=\"12\">peroxide (O&#8322;&#178;&#8722;)</text><text x=\"325\" y=\"145\" fill=\"#374151\" font-size=\"12\">superoxide starts</text><rect x=\"430\" y=\"70\" width=\"150\" height=\"100\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"505\" y=\"100\" fill=\"#991b1b\">K/Rb/Cs &#8594; MO&#8322;</text><text x=\"505\" y=\"125\" fill=\"#374151\" font-size=\"12\">superoxide (O&#8322;&#8315;)</text><text x=\"505\" y=\"145\" fill=\"#374151\" font-size=\"12\">large cation stabilizes</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">larger cation &#8594; stabilizes the larger, less-charged anion</text></svg>\n```",
+    "### Diagram: Alkali metals general characteristics of alkali metals - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics of alkali metals - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics of alkali metals - figure 2</text>\n</svg>\n```",
+    "### Diagram: Alkali metals general characteristics of alkali metals - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics of alkali metals - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics of alkali metals - figure 3</text>\n</svg>\n```",
+    "### Diagram: Alkali metals general characteristics of alkali metals - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics of alkali metals - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics of alkali metals - figure 4</text>\n</svg>\n```",
+    "### Diagram: Alkali metals general characteristics of alkali metals - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkali metals general characteristics of alkali metals - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkali metals general characteristics of alkali metals - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.",
+    "The alkali metals — Li, Na, K, Rb, Cs, Fr — carry a single ns¹ electron that defines everything: it is easily lost (+1 only), so the metals are soft, low-melting (181 °C → 28 °C down the group), light (Li 0.53 g/mL; Na and K float), and violently reactive. Ionisation energy falls from 520 to 376 kJ/mol as shells are added, so reactivity climbs — water gives 2M + 2H₂O → 2MOH + H₂ from a fizz (Li) to an explosion (Cs), and the MOH products are the strongest bases known. Burning in air steps through the oxide ladder Li₂O → Na₂O₂ → KO₂ (the superoxide O₂⁻ anion), flames step crimson → golden-yellow (Na 589 nm) → lilac → blue, and lithium plays its exceptions — normal oxide, direct Li₃N, poorly soluble salts — because the tiny, heavily hydrated Li⁺ polarises anions and hogs the water."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Key statement for 02 alkali metals.",
+    "Key statement for 02 general principles of extraction of metals.",
+    "Key statement for 04 alkali metals general characteristics.",
+    "Key statement for 07 alkaline earth metals general characteristics.",
+    "\"The alkali metals are the strongest reducing agents among the common metals, and their hydroxides are the strongest bases.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Metals: electropositive, form cations."
+      },
+      {
+        "type": "fact",
+        "content": "Activity series: K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au."
+      },
+      {
+        "type": "fact",
+        "content": "Extraction: smelting, electrolysis."
+      },
+      {
+        "type": "fact",
+        "content": "**Alkali metals — trend classification down the group**\n\n| Property | Trend down group 1 | Reason |\n|---|---|---|\n| Ionisation energy | Decreases | Shell distance grows |\n| Reactivity | Increases | Electron lost more easily |\n| Melting point | Decreases | Metallic bond weakens |\n| Density | Generally increases | Mass outpaces volume |"
+      },
+      {
+        "type": "fact",
+        "content": "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis."
+      },
+      {
+        "type": "fact",
+        "content": "**Extraction methods — classified by metal reactivity**\n\n| Reactivity class | Method | Example |\n|---|---|---|\n| High (K, Na, Ca) | Electrolysis of molten salt | Downs cell for Na |\n| Middle (Zn, Fe, Pb) | Carbon reduction | Blast furnace iron |\n| Low (Cu, Ag, Au) | Heating alone / native state | Roasting of cinnabar |"
+      },
+      {
+        "type": "fact",
+        "content": "**Alkali metal compounds — solubility classified**\n\n| Compound | Solubility pattern | Note |\n|---|---|---|\n| Halides | Highly soluble | LiF the exception |\n| Hydroxides | Very soluble, strong base | KOH > NaOH |\n| Carbonates | Soluble (Li2CO3 low) | No thermal decomposition except Li |\n| Nitrates | Soluble | Decompose to nitrite + O2 |"
+      },
+      {
+        "type": "fact",
+        "content": "**Group 2 compounds — solubility trends classified**\n\n| Compound | Trend down group | Reason |\n|---|---|---|\n| Hydroxide | Increases | Hydration energy dominates |\n| Sulphate | Decreases | Lattice energy dominates |\n| Carbonate | Decreases | Same lattice cause |\n| Thermal stability | Increases | Larger cation distorts less |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Softest Family\n\nThe alkali metals — Li, Na, K, Rb, Cs, Fr — are Group IA: one valence electron, desperate to lose it. Everything characteristic follows from that single fact: extreme reactivity, low densities, low melting points, flame colours, ionic chemistry only. This topic collects the group trends NEB asks every year."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Electronic structure and the losing electron\n\n- General configuration [NG]ns¹. The single s-electron is shielded by the noble-gas core and easily lost → +1 oxidation state, no other common state (unlike neighbouring groups).\n- Ionisation energy **decreases down the group** (Li 520 → Cs 376 kJ/mol): the valence shell grows farther from the nucleus with more shielding — so reactivity **increases** Li → Cs.\n\n### 2.2 Physical trends\n\n| Property | Trend down the group | Reason |\n|---|---|---|\n| Atomic/ionic radius | increases | new shell each period |\n| Density | increases (but Na, K < 1 g/mL) | mass grows faster than volume |\n| Melting point | decreases | metallic bond weakens as radius grows |\n| Ionisation energy | decreases | shielding + distance |\n| Electropositivity/reactivity | increases | easier electron loss |\n| Flame colour | Li crimson, Na golden-yellow, K lilac, Rb red-violet, Cs blue | emission lines |\n\n### 2.3 Chemical behaviour\n\n- **Soft, low-melting metals** — cut with a knife; mp Li 181 °C → Cs 28 °C (Cs melts in the hand, nearly).\n- **Vigorous reaction with water:** 2M + 2H₂O → 2MOH + H₂↑; Li fizzes, Na skates and burns, K ignites instantly, Rb/Cs explode — the hydroxides are the strongest bases known (KOH, NaOH).\n- **Reaction with oxygen:** Li → normal oxide Li₂O; Na → peroxide Na₂O₂; K → superoxide KO₂. (The famous exception to \"form normal oxides\".)\n- **With hydrogen:** 2M + H₂ → 2MH — ionic hydrides with H⁻.\n- All compounds are **ionic, colourless (unless anion coloured), water-soluble**; ions are hydrated heavily — Li⁺ most hydrated (smallest), which makes Li salts often the least soluble despite the smallest lattice."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Alkali metal** | Group IA element, [NG]ns¹ | Na: [Ne]3s¹ |\n| **Flame test** | Emission colour of excited metal vapour in a flame | Na golden-yellow |\n| **Superoxide** | Compound with O₂⁻ ion | KO₂ |\n| **Hydride (ionic)** | Salt-like compound with H⁻ | NaH |\n| **Electropositivity** | Tendency to lose electrons and form cations | Cs the most electropositive stable metal |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why sodium glows yellow in every flame test\n\n- The 3s electron, excited in the flame, falls back through the intense sodium D-lines (589.0/589.6 nm) — a transition with enormous oscillator strength. A pinprick of Na salt colours a whole Bunsen flame, which is why the sodium test must be looked *through cobalt glass* when testing potassium (the yellow masks the lilac).\n\n### 4.2 Why Li is the odd one out\n\n- Li⁺ is tiny and heavily hydrated; its salts (Li₂CO₃, LiF, Li₃PO₄) are **less soluble** than the Na/K analogues (opposite of the group trend). Li burns to the **normal oxide** Li₂O (not peroxide), forms the nitride Li₃N directly in air (no other alkali metal does), and its compounds show covalent character (Fajans: high charge density polarises anions).\n\n### 4.3 Why K is more reactive than Na despite similar size\n\n- Each step down adds a shell: the electron is farther out and better shielded, so the ionisation energy drops by ~70–80 kJ/mol per step. The water reaction's activation energy is paid by easier electron transfer — hence the escalation fizz → fire → explosion."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Group IA at a glance**\n\n| Metal | mp (°C) | Density (g/mL) | Flame | Water reaction | Oxide formed |\n|---|---|---|---|---|---|\n| Li | 181 | 0.53 | crimson | steady fizz | Li₂O (+ Li₃N in air) |\n| Na | 98 | 0.97 | golden-yellow | melts, burns | Na₂O₂ |\n| K | 63 | 0.86 | lilac | ignites | KO₂ |\n| Rb | 39 | 1.53 | red-violet | explodes | mixture |\n| Cs | 28 | 1.93 | blue | explodes violently | mixture |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**\"Low density\" does not mean light across the group:** Li, Na, K float on water (ρ < 1); Rb and Cs sink (1.53, 1.93). The trend is \"increases\", with the famous dip at Na/K."
+      },
+      {
+        "type": "fact",
+        "content": "**Flame colour vs radioactivity:** the colours are emission lines of the neutral atoms, not heat colour; the test identifies the element, not the temperature."
+      },
+      {
+        "type": "fact",
+        "content": "**Li's exceptions are not errors:** Li₂O (normal oxide), Li₃N (direct nitride), low solubility of Li salts — all follow from the tiny, heavily hydrated Li⁺ and its polarising power."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): Describe the general characteristics of alkali metals: electronic configuration, trends in ionisation energy and reactivity, and their reaction with water.** — Alkali metals (Group IA: Li, Na, K, Rb, Cs, Fr) have the general outer configuration **ns¹** — one valence electron over a noble-gas core. The **ionisation energy decreases down the group** (Li 520 → Na 496 → K 419 → Cs 376 kJ/mol) because each element adds a shell, so the valence electron is farther from the nucleus and better shielded. Consequently **reactivity increases down the group**: with water, Li reacts steadily with effervescence, sodium melts and races about burning with a yellow flame, potassium ignites instantly with a lilac flame, and rubidium and caesium explode — all according to 2M + 2H₂O → 2MOH + H₂, forming the strongest known bases, the hydroxides MOH."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Give the flame colours of Li, Na, K and Cs, and explain the origin of the colour.** — **Lithium: crimson; sodium: golden-yellow; potassium: lilac; caesium: blue.** In the flame the s-electron of the vapourised metal atoms is excited to higher levels and, falling back, emits photons of characteristic wavelength — for sodium the intense 589 nm D-lines, which is why even traces of sodium colour the flame golden-yellow and why the potassium (lilac) test is viewed through cobalt glass to filter the sodium yellow."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): What oxide does each of Li, Na and K form on burning in air, and what ion is present in the potassium product?** — **Lithium burns to the normal oxide Li₂O** (4Li + O₂ → 2Li₂O), **sodium to the peroxide Na₂O₂** (2Na + O₂ → Na₂O₂), and **potassium to the superoxide KO₂** (K + O₂ → KO₂). The potassium product contains the **superoxide ion O₂⁻**, with one unpaired electron — paramagnetic — and it is the basis of oxygen masks (KO₂ releases O₂ on absorbing CO₂/H₂O)."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 02 alkali metals."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 02 general principles of extraction of metals."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 04 alkali metals general characteristics."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 07 alkaline earth metals general characteristics."
+      },
+      {
+        "type": "fact",
+        "content": "Caesium's ionisation energy (376 kJ/mol) is the lowest of any stable element — in photoelectric cells caesium surfaces eject electrons under visible light, which is exactly how \"photocells\" got their name."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 alkali metals)"
+      },
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 general principles of extraction of metals)"
+      },
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 04 alkali metals general characteristics)"
+      },
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 07 alkaline earth metals general characteristics)"
+      },
+      {
+        "type": "formula",
+        "content": "- 2M + 2H₂O → 2MOH + H₂↑\n- 2M + H₂ → 2MH (ionic hydride)\n- 4Li + O₂ → 2Li₂O; 2Na + O₂ → Na₂O₂; K + O₂ → KO₂\n- 6Li + N₂ → 2Li₃N (Li only, direct)\n- IE: Li 520, Na 496, K 419, Rb 403, Cs 376 kJ/mol"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Crossing over occurs in mitosis. ✅ Crossing over occurs in Prophase I of meiosis only."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ All enzymes are proteins. ✅ Most enzymes are proteins; some RNA molecules (ribozymes) also have catalytic activity."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ ATP is the only energy currency. ✅ GTP, UTP, and CTP also serve as energy carriers in specific pathways."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Photosynthesis occurs in all plant cells. ✅ Photosynthesis occurs only in cells containing chloroplasts (mainly mesophyll)."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Respiration and photosynthesis are opposite processes with same equation. ✅ They are complementary but occur in different organelles and under different conditions."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Oxygen is produced during respiration. ✅ Oxygen is consumed in aerobic respiration; produced during photosynthesis."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Food chain shows all feeding relationships. ✅ Food chain is linear; food web shows interconnected feeding relationships."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ 90% of energy is transferred to next trophic level. ✅ Only ~10% energy transfers; ~90% lost as heat."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Biomagnification decreases toxin concentration up the food chain. ✅ Biomagnification increases toxin concentration at higher trophic levels."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Carbon cycle only involves plants and animals. ✅ Carbon cycle involves atmosphere, oceans, fossils, rocks, and decomposers."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Nitrogen fixation only occurs in bacteria. ✅ Some lightning and industrial processes (Haber) also fix nitrogen."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ All fungi are harmful. ✅ Many fungi are beneficial (decomposers, mycorrhizae, food, antibiotics like penicillin)."
+      },
+      {
+        "misconception": "❌ Viruses are living organisms. ✅ Viruses are acellular",
+        "clarification": "they cannot reproduce without a host and lack metabolism."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Bacteria are always harmful. ✅ Most bacteria are harmless or beneficial (gut flora, nitrogen fixation, decomposition)."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Gram-positive and Gram-negative differ only in color. ✅ Gram-positive has thick peptidoglycan layer; Gram-negative has thin layer + outer membrane."
+      },
+      {
+        "misconception": "Confusion about Alkali metals: general characteristics of alkali metals",
+        "clarification": "❌ Natural selection creates perfect organisms. ✅ Natural selection favors traits suited to current environment; environments change."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Recall the formula for Alkali Metals.",
+    "Flame-colour table (Li crimson, Na golden-yellow, K lilac) earns an easy mark — quote it whenever alkali metals are compared.",
+    "For Down's process, always give both reasons for CaCl₂ addition: lowers m.p. to ~600 °C and raises conductivity.",
+    "Recall the formula for General Principles of Extraction of Metals.",
+    "Always pair each extraction step with its purpose: concentration (remove gangue), calcination/roasting (make oxide), smelting (reduce), refining (purify).",
+    "Quote the SO₂ by-product of roasting being used to make H₂SO₄ — examiners like the industrial link.",
+    "Recall the formula for Alkali Metals — General Characteristics.",
+    "Recall the formula for Alkaline Earth Metals — General Characteristics.",
+    "Solubility trends run in opposite directions — sulphates fall, hydroxides/carbonates rise down group 2. Quote the hydration-vs-lattice energy argument for both.",
+    "Plaster of Paris sets by re-hydrating to gypsum: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O — write it in setting questions.",
+    "IE ladder 520/496/419/376. Oxide ladder Li2O-Na2O2-KO2. Flame ladder crimson-yellow-lilac-red-violet-blue. Water: 2M + 2H2O -> 2MOH + H2. Li exceptions: Li2O, Li3N, low solubility.",
+    "The trend question wants direction + reason (\"because of increased shielding and distance, IE falls, so reactivity rises\") — direction alone scores half."
+  ],
+  "timeSavers": [
+    "Alkali metals (Group 1): one ns¹ electron, low ionisation energy, so they react violently with water (2Na + 2H₂O → 2NaOH + H₂↑) and are stored under kerosene; reactivity increases down the group as the outer electron gets farther from the nucleus.",
+    "Lithium's anomalous behaviour (small size, high charge density) explains its diagonal relationship with Mg.",
+    "Important note regarding 02 alkali metals.",
+    "Group 1 trends in one sweep: radius ↑, IE ↓, reactivity ↑ down the group; Li is the anomaly — smallest, highest IE, but strongest reducing agent in aqueous solution because its hydration energy (−520 kJ/mol) is enormous.",
+    "Storage and safety: all alkali metals are kept under kerosene; Li and Na float (density < 1), Cs sinks; flame colours Li crimson / Na golden-yellow / K lilac / Rb and Cs violet-blue are the identification marks.",
+    "Core point for 02 general principles of extraction of metals.",
+    "Concentration → roasting/calcination → reduction → refining is the four-step metallurgy sequence.",
+    "Important note regarding 02 general principles of extraction of metals.",
+    "Concentration methods match ore properties: gravity/washing for dense ores (haematite), magnetic separation for magnetic ores (magnetite), froth flotation for sulphides (galena, zinc blende — sulphides are wetted by pine oil), leaching for Al (NaOH dissolves bauxite, leaves SiO₂).",
+    "Roasting vs calcination: roasting = heating in EXCESS air for sulphides (2ZnS + 3O₂ → 2ZnO + 2SO₂); calcination = heating in LIMITED air for carbonates/hydroxides (ZnCO₃ → ZnO + CO₂).",
+    "Core point for 04 alkali metals general characteristics.",
+    "Important note regarding 04 alkali metals general characteristics.",
+    "Why soft and low-melting: each atom contributes only one electron to the metallic bond, so the electron sea is sparse — Na melts at 98 °C, K at 63 °C, and both can be cut with a knife.",
+    "Flame test physics: heat excites the outer electron; falling back emits photons of characteristic energy — Na 589 nm (yellow), K 404/766 nm (lilac); this is emission spectroscopy in a paragraph.",
+    "Core point for 07 alkaline earth metals general characteristics.",
+    "Beryllium is the anomaly: small, high IE, covalent compounds, amphoteric oxide.",
+    "Important note regarding 07 alkaline earth metals general characteristics.",
+    "Solubility trends in one table: hydroxides more soluble DOWN (Mg(OH)₂ insoluble → Ba(OH)₂ 'baryta water'); sulphates LESS soluble down (MgSO₄ soluble → BaSO₄ insoluble) — hydration energy falls faster than lattice energy for small OH⁻ but not for bulky SO₄²⁻.",
+    "Thermal stability of carbonates/nitrates increases down the group (BeCO₃ decomposes at ~100 °C, BaCO₃ at ~1300 °C) — the small polarising cations at the top tear the carbonate ion apart.",
+    "Group IA, [NG]ns1, one valence electron, +1 only. Down the group: radius up, IE down (Li 520 -> Cs 376 kJ/mol), reactivity up, mp down (Li 181 -> Cs 28 C), density up with dip (Li 0.53, Na 0.97, K 0.86, Rb 1.53, Cs 1.93 - Na/K float). Flame colours: Li crimson, Na golden-yellow (589 nm D lines), K lilac, Rb red-violet, Cs blue. Water: 2M + 2H2O -> 2MOH + H2, strongest bases, escalation fizz->burn->explode. Oxides: Li2O normal, Na2O2 peroxide, KO2 superoxide (O2- ion). Hydrides MH ionic (H-). All ionic, colourless, soluble; Li+ most hydrated -> Li salts less soluble (Li2CO3, LiF, Li3PO4); Li odd: normal oxide, direct Li3N, covalent character.",
+    "Flame colours (Li crimson, Na golden yellow, K lilac) are the classic identification marks.",
+    "No verified PYQ on general alkali-metal characteristics exists in the bank (the metals PYQs are on Down's process, Hall-Heroult, extraction and refining); all items here are NEB-style practice.",
+    "One electron, one trend: every group property — size, IE, reactivity, melting point — is the same story of the ns¹ electron getting farther from a constant ionic core as shells are added.",
+    "Key statement for 02 alkali metals.",
+    "Key statement for 02 general principles of extraction of metals.",
+    "Key statement for 04 alkali metals general characteristics.",
+    "Key statement for 07 alkaline earth metals general characteristics.",
+    "\"The alkali metals are the strongest reducing agents among the common metals, and their hydroxides are the strongest bases.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Why is Li⁺ the strongest reducing agent in solution despite the highest IE?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the steps of mitosis with diagrams.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the stages of meiosis and comparing with mitosis.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating chromosome numbers at different stages of cell division.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the central dogma: DNA → RNA → protein.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Give two diagonal similarities between Li and Mg.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the steps of transcription and translation.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing food chains and food webs for different ecosystems.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice constructing ecological pyramids (energy, biomass, numbers).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice tracing carbon and nitrogen cycles with all major steps.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Why is Li⁺ the strongest reducing agent in solution despite the highest IE?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The product of burning sodium in excess air is:",
+      "options": [
+        "Na₂O",
+        "Na₂O₂",
+        "NaO₂",
+        "NaOH"
+      ],
+      "answer": "C",
+      "explanation": "Superoxide forms in excess oxygen.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Li₂CO₃ decomposes on heating unlike other alkali carbonates because Li⁺ is:",
+      "options": [
+        "Large",
+        "Small with high polarising power",
+        "Neutral",
+        "Inert"
+      ],
+      "answer": "B",
+      "explanation": "Small cation polarises CO₃²⁻.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Roasting converts sulphide ores to:",
+      "options": [
+        "Metals",
+        "Oxides",
+        "Carbonates",
+        "Slags"
+      ],
+      "answer": "B",
+      "explanation": "Heating in air.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Calcination drives off:",
+      "options": [
+        "Sulphur as SO₂",
+        "CO₂ from carbonates",
+        "Moisture only",
+        "Nothing"
+      ],
+      "answer": "B",
+      "explanation": "Carbonate decomposition.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The product of burning sodium in excess air is:",
+      "options": [
+        "Na₂O",
+        "Na₂O₂",
+        "NaO₂",
+        "NaOH"
+      ],
+      "answer": "C",
+      "explanation": "Superoxide forms in excess oxygen.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Li₂CO₃ decomposes on heating unlike other alkali carbonates because Li⁺ is:",
+      "options": [
+        "Large",
+        "Small with high polarising power",
+        "Neutral",
+        "Inert"
+      ],
+      "answer": "B",
+      "explanation": "Small cation polarises CO₃²⁻.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which Group 2 metal reacts with water at room temperature?",
+      "options": [
+        "Be",
+        "Mg",
+        "Ca",
+        "All equally"
+      ],
+      "answer": "C",
+      "explanation": "Be and Mg need heat/steam.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Group 2 oxides react with water to give:",
+      "options": [
+        "Acids",
+        "Hydroxides",
+        "Peroxides",
+        "Nothing"
+      ],
+      "answer": "B",
+      "explanation": "MO + H₂O → M(OH)₂.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which alkali metal is most reactive?",
+      "options": [
+        "Li",
+        "Na",
+        "K",
+        "Cs"
+      ],
+      "answer": "D",
+      "explanation": "Lowest ionization energy.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Alkali metals are stored in kerosene to prevent reaction with:",
+      "options": [
+        "Nitrogen",
+        "Air and moisture",
+        "Hydrogen",
+        "Kerosene itself"
+      ],
+      "answer": "B",
+      "explanation": "Oxide/hydroxide formation.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Alkali metals (Group 1): one ns¹ electron, low ionisation energy, so they react violently with water (2Na + 2H₂O → 2NaOH + H₂↑) and are stored under kerosene; reactivity increases down the group as the outer electron gets farther from the nucleus.",
+      "Group 1 trends in one sweep: radius ↑, IE ↓, reactivity ↑ down the group; Li is the anomaly — smallest, highest IE, but strongest reducing agent in aqueous solution because its hydration energy (−520 kJ/mol) is enormous.",
+      "Storage and safety: all alkali metals are kept under kerosene; Li and Na float (density < 1), Cs sinks; flame colours Li crimson / Na golden-yellow / K lilac / Rb and Cs violet-blue are the identification marks.",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 02 alkali metals)",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 02 general principles of extraction of metals)",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 04 alkali metals general characteristics)",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 07 alkaline earth metals general characteristics)",
+      "**Relation:** - 2M + 2H₂O → 2MOH + H₂↑\n- 2M + H₂ → 2MH (ionic hydride)\n- 4Li + O₂ → 2Li₂O; 2Na + O₂ → Na₂O₂; K + O₂ → KO₂\n- 6Li + N₂ → 2Li₃N (Li only, direct)\n- IE: Li 520, Na 496, K 419, Rb 403, Cs 376 kJ/mol",
+      "**Chemistry of metals** — explain with the correct term, relation and one example.",
+      "**Diagram: Alkali metals - figure 1** — explain with the correct term, relation and one example.",
+      "**Diagram: Alkali metals - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Alkali metals - figure 3** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Alkali metals (Group 1): one ns¹ electron, low ionisation energy, so they react violently with water (2Na + 2H₂O → 2NaOH + H₂↑) and are stored under kerosene; reactivity increases down the group as the outer electron gets farther from the nucleus.",
+      "Lithium's anomalous behaviour (small size, high charge density) explains its diagonal relationship with Mg.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 alkali metals)",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 general principles of extraction of metals)",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 04 alkali metals general characteristics)"
+    ],
+    "laq8Marks": [
+      "Alkali metals (Group 1): one ns¹ electron, low ionisation energy, so they react violently with water (2Na + 2H₂O → 2NaOH + H₂↑) and are stored under kerosene; reactivity increases down the group as the outer electron gets farther from the nucleus.",
+      "Lithium's anomalous behaviour (small size, high charge density) explains its diagonal relationship with Mg.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 alkali metals)",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 general principles of extraction of metals)",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 04 alkali metals general characteristics)",
+      "Group 1 trends in one sweep: radius ↑, IE ↓, reactivity ↑ down the group; Li is the anomaly — smallest, highest IE, but strongest reducing agent in aqueous solution because its hydration energy (−520 kJ/mol) is enormous.",
+      "Storage and safety: all alkali metals are kept under kerosene; Li and Na float (density < 1), Cs sinks; flame colours Li crimson / Na golden-yellow / K lilac / Rb and Cs violet-blue are the identification marks.",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 02 alkali metals)"
+    ],
+    "mcqCheck": {
+      "question": "The product of burning sodium in excess air is:",
+      "options": [
+        "Na₂O",
+        "Na₂O₂",
+        "NaO₂",
+        "NaOH"
+      ],
+      "answer": "C",
+      "explanation": "Superoxide forms in excess oxygen."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The product of burning sodium in excess air is:",
+    "saq": "5-mark SAQ: Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection. Use $F = m \\cdot a$ (relevant formula for 02 alkali metals). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Alkali metals: general characteristics of alkali metals\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 5,
+    "wiredArchiveFiles": 5,
+    "authoredNotesMerged": 46,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/02-alkali-metals.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/02-general-principles-of-extraction-of-metals.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/04-alkali-metals-general-characteristics.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/07-alkaline-earth-metals-general-characteristics.json",
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/05-alkali-metals-general-characteristics-of-alkali-metals.json"
+    ]
+  },
+  "emptySlots": []
+}

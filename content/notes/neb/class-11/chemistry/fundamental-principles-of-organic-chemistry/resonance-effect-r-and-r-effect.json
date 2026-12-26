@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "fundamental-principles-of-organic-chemistry",
+  "unitTitle": "Fundamental Principles of Organic Chemistry",
+  "topicSlug": "resonance-effect-r-and-r-effect",
+  "topicTitle": "Resonance effect: +R and -R effect",
+  "syllabusOrder": 111,
+  "neb": {
+    "priorityScore": 71,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/07-resonance-effect-plus-r-and-minus-r-effect.json",
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/05-resonance-effect.json",
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/09-resonance-effect-r-and-r-effect.json"
+    ],
+    "noteArchives": [
+      "fundamental-principles-of-organic-chemistry/05-resonance-effect.json",
+      "fundamental-principles-of-organic-chemistry/07-resonance-effect-plus-r-and-minus-r-effect.json",
+      "fundamental-principles-of-organic-chemistry/09-resonance-effect-r-and-r-effect.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/fundamental-principles-of-organic-chemistry/topics/resonance-effect-r-and-r-effect",
+    "legendHref": "/legend/class-11-notes/chemistry/fundamental-principles-of-organic-chemistry/resonance-effect-r-and-r-effect",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/fundamental-principles-of-organic-chemistry/topics/resonance-effect-r-and-r-effect/exercises"
+  },
+  "notes": [
+    "Electronic effects: inductive, resonance, electromeric.",
+    "```svg +R donation vs −R withdrawal — where the ring gets rich or poor\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><circle cx=\"180\" cy=\"150\" r=\"55\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"38\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"180\" y=\"155\" text-anchor=\"middle\" fill=\"#1d4ed8\">ring</text><text x=\"180\" y=\"70\" text-anchor=\"middle\" fill=\"#166534\">&#8722;OH (+R)</text><path d=\"M180 82 C 180 95, 180 85, 180 92\" stroke=\"#166534\" stroke-width=\"0\"/><path d=\"M180 85 L 180 100\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M180 100 L 174 88 L 186 88 Z\" fill=\"#166534\"/><text x=\"180\" y=\"235\" text-anchor=\"middle\" fill=\"#166534\">o/p rich &#8594; fast substitution</text></g><g><circle cx=\"470\" cy=\"150\" r=\"55\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><circle cx=\"470\" cy=\"150\" r=\"38\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"470\" y=\"155\" text-anchor=\"middle\" fill=\"#1d4ed8\">ring</text><text x=\"470\" y=\"70\" text-anchor=\"middle\" fill=\"#991b1b\">&#8722;NO&#8322; (&#8722;R)</text><path d=\"M470 100 L 470 85\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><path d=\"M470 85 L 464 97 L 476 97 Z\" fill=\"#991b1b\"/><text x=\"470\" y=\"235\" text-anchor=\"middle\" fill=\"#991b1b\">o/p poor &#8594; meta products</text></g><text x=\"320\" y=\"285\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">resonance needs a &#960; path and coplanarity; it does not fade with distance</text></svg>\n```",
+    "Bond fission: homolytic (radicals), heterolytic (ions).",
+    "Reaction mechanisms: step-by-step electron movement.",
+    "Intermediates: carbocations, carbanions, free radicals.",
+    "### Deep dive — +R and −R through the π system\n\nThe resonance (mesomeric) effect transmits charge **through π systems**. **+R donors** push electrons into the ring: −OH, −OR, −NH₂, −NHR, −Cl, −SH — they make ortho/para positions electron-rich and activate electrophilic substitution (aniline is so activated it brominates in water without a catalyst). **−R withdrawers** pull electrons out: −NO₂, −CN, −CHO, −COOH, −SO₃H — they deplete ortho/para positions and deactivate (nitrobenzene needs fuming HNO₃/H₂SO₄ and gives meta). Compare with inductive: resonance is stronger when a π path exists, needs coplanarity, and does not decay with distance along the conjugated system. In phenol, +R from OH raises electron density so much that the ring attacks Br₂ three times at once — 2,4,6-tribromophenol instantly.",
+    "**+R donors vs −R withdrawers**\n\n| Class | Groups (strength order) | Ring effect | Substitution |\n|---|---|---|---|\n| +R donors | NH&#8322; &gt; OH &gt; OR &gt; halogens | o/p electron-rich, activated | Fast, o/p products |\n| &#8722;R withdrawers | NO&#8322; &gt; CN &gt; CHO &gt; COOH | o/p depleted, deactivated | Slow, meta products |\n| Halogens (special) | &#8722;I wins over +R | Deactivated but o/p-directing | Slow, o/p products |",
+    "## Principles of organic chemistry",
+    "Organic reactions are explained by electron movement: homolytic cleavage makes radicals, heterolytic makes ions (carbocations/electrophiles and carbanions/nucleophiles). Reaction types: substitution, addition (across double bonds), elimination, and rearrangement. Inductive (+/-I) and resonance (+/-R) effects stabilise intermediates, which explains Markovnikov addition, carbocation stability (3° > 2° > 1°), and why aromatic substitution prefers activating (ortho/para) groups. Steric hindrance and reaction conditions decide the product.",
+    "### Diagram: Resonance effect plus r and minus r - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect plus r and minus r - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect plus r and minus r - figure 2</text>\n</svg>\n```",
+    "### Diagram: Resonance effect plus r and minus r - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect plus r and minus r - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect plus r and minus r - figure 3</text>\n</svg>\n```",
+    "### Diagram: Resonance effect plus r and minus r - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect plus r and minus r - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect plus r and minus r - figure 4</text>\n</svg>\n```",
+    "### Diagram: Resonance effect plus r and minus r - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect plus r and minus r - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect plus r and minus r - figure 5</text>\n</svg>\n```",
+    "Resonance: delocalization of π electrons.",
+    "Inductive effect: electron withdrawal/donation through σ bonds.",
+    "Electrophiles: electron-seeking (e.g., NO₂⁺).",
+    "Nucleophiles: nucleus-seeking (e.g., OH⁻).",
+    "**Resonance — classified by contributing structures**\n\n| Aspect | Rule | Example |\n|---|---|---|\n| Validity | Only position of electrons moves | Atoms stay fixed |\n| Relative weight | More covalent bonds, less charge wins | Neutral form dominates |\n| Energy | Resonance hybrid is stabilised | Benzene's extra stability |\n| Types | +R donating and -R withdrawing | -OH vs -NO2 on a ring |",
+    "### Diagram: Resonance effect - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect - figure 1</text>\n</svg>\n```",
+    "### Diagram: Resonance effect - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect - figure 2</text>\n</svg>\n```",
+    "### Diagram: Resonance effect - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect - figure 3</text>\n</svg>\n```",
+    "### Diagram: Resonance effect - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect - figure 4</text>\n</svg>\n```",
+    "### Diagram: Resonance effect - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — When One Structure Is Not Enough\n\nSome molecules refuse to be drawn once. **Benzene** has no ordinary alternating bonds; **ozone** has two identical bonds that single-bond/double-bond pictures cannot both describe. **Resonance** solves this: the real molecule is a **hybrid** of several valid structures (**canonical forms**), differing only in electron placement. The **resonance (mesomeric, R) effect** extends this to substituents that donate (+R) or withdraw (−R) electrons through π systems.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Resonance — the concept\n\n- When a single Lewis structure cannot represent a molecule, the molecule is written as a **hybrid of two or more canonical structures** connected by double-headed arrows (↔).\n- **Rules:** only **electrons (π or lone pairs) move** — **atoms never move**; all canonical forms must have the same atom positions; the real structure is the **weighted hybrid**, more stable than any single form.\n- **Resonance energy:** the extra stabilisation of the hybrid over the best single structure — for benzene ≈ **150 kJ/mol**.\n\n### 2.2 NEB 2023's two classics\n\n- **Ozone:** ⁻O–O⁺=O ↔ O=O⁺–O⁻ — the two O–O bonds are **identical in reality** (intermediate between single and double).\n- **Benzene:** the two **Kekulé structures** (alternating double bonds swapped) ↔; all six C–C bonds are equivalent, each about 1.39 Å — between single (1.54 Å) and double (1.34 Å).\n\n### 2.3 The resonance (mesomeric) effect\n\n- Permanent electron displacement **through a π system** by substituents:\n  - **+R (electron-donating by resonance):** groups with **lone pairs** conjugated to the ring — **−OH, −OR, −NH₂, −NR₂, −Cl, −Br** (halogens donate by resonance though they withdraw inductively). They **increase** electron density at **ortho/para** positions.\n  - **−R (electron-withdrawing by resonance):** groups that **pull π-electrons** — **−NO₂, −CN, −CHO, −COOH, C=O**. They **decrease** electron density at ortho/para and leave the meta position relatively richer.\n\n### 2.4 Consequences\n\n- +R groups **activate** aromatic rings toward electrophilic substitution and direct **ortho/para**; −R groups **deactivate** and direct **meta**.\n- Resonance explains benzene's substitution-over-addition behaviour, carboxylate stability, and the colour of dyes (extended conjugation).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Resonance** | Real structure as a hybrid of canonical forms differing in electron placement | benzene's two Kekulé forms |\n| **Canonical structure** | One valid contributing Lewis structure | ⁻O–O⁺=O of ozone |\n| **Resonance energy** | Stabilisation of hybrid over best single form | benzene ≈ 150 kJ/mol |\n| **+R effect** | Electron donation into a π system via lone pairs | −OH, −NH₂, −OR |\n| **−R effect** | Electron withdrawal from a π system | −NO₂, −CN, −CHO |",
+    "## 4. Detailed Explanation\n\n### 4.1 Drawing canonical structures correctly\n\n- Move **electrons only**: a π pair or a lone pair shifts; a σ bond may become a π bond or vice versa; **charges appear where the electrons land**. Atoms, σ skeletons and total charge stay fixed. Arrows are **↔** (resonance), never ⇌ (equilibrium).\n\n### 4.2 Why the hybrid beats every contributor\n\n- Delocalising electrons over more atoms **lowers energy** — like spreading a load over more pillars. Benzene's hybrid gains ≈150 kJ/mol over cyclohexatriene, which is why it **substitutes rather than adds**: addition would destroy the delocalisation that pays the stabilisation.\n\n### 4.3 +R and −R at work on the ring\n\n- **Phenol:** oxygen's lone pair donates into the ring (+R) — the ortho/para carbons become electron-rich, so bromination happens instantly and selectively at those positions.\n- **Nitrobenzene:** −NO₂ pulls π-electrons (−R) — the ring is depleted at ortho/para, so substitution is slow and lands **meta**.",
+    "## 5. Comparison Tables\n\n**Resonance vs inductive effect**\n\n| Basis | Resonance (R) | Inductive (I) |\n|---|---|---|\n| electrons moved | π electrons / lone pairs | σ electrons |\n| pathway | conjugated π system | σ-bond chain |\n| distance behaviour | does not simply fade | fades in 3–4 bonds |\n| requirement | conjugation | any polar bond |\n| example group | −OH (+R), −NO₂ (−R) | −OH (−I), alkyl (+I) |\n\n**+R vs −R groups**\n\n| Basis | +R | −R |\n|---|---|---|\n| electron flow | into the π system | out of the π system |\n| source | lone pairs on the group | π acceptors (multiple bonds) |\n| examples | −OH, −OR, −NH₂, −NR₂, halogens | −NO₂, −CN, −CHO, −COOH, C=O |\n| ring effect | activates o/p positions | deactivates, directs meta |",
+    "## 6. Common Confusions\n\n**Resonance is not equilibrium:** the molecule does not flip between structures; it is **one hybrid** all the time. ⇌ is wrong; ↔ is right.",
+    "**Atoms never move in resonance:** only electrons shift — if you find yourself relocating an H or a group, you are drawing a different compound (a tautomer), not a canonical form.",
+    "**Halogens are two-faced:** −Cl withdraws by induction (−I) but donates by resonance (+R) — the combination makes it deactivating yet ortho/para-directing.",
+    "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): What is resonance? Draw resonance structures of ozone and benzene.** — **Resonance** is the representation of a molecule or ion that cannot be described by a **single Lewis structure** as a **hybrid of two or more canonical structures** which differ only in the **arrangement of electrons** (π electrons and lone pairs) while the **positions of the atoms remain fixed**; the real molecule is more stable than any single contributing structure, the difference being the **resonance energy**. **Ozone:** the central oxygen bears a formal positive charge and the two terminal oxygens share the negative charge and the double bond: **⁻O–O⁺=O ↔ O=O⁺–O⁻** — the two O–O bonds are equivalent in the real molecule. **Benzene:** the two **Kekulé structures** with alternating single and double bonds: the double bonds swap positions between the two forms; in the real molecule **all six C–C bonds are equal** (≈1.39 Å) and the π electrons are delocalised over the whole ring, stabilising it by ≈150 kJ/mol of resonance energy.",
+    "**NEB-style (2m): Explain the +R effect with an example.** — The **+R (electron-releasing resonance) effect** is the permanent displacement of π-electrons **toward** a conjugated system by a substituent that offers a **lone pair**. In **phenol**, the oxygen's lone pair overlaps with the benzene π system, **increasing electron density at the ortho and para positions**; the ring is thereby **activated** toward electrophilic substitution and directed to **ortho/para** products. Other +R groups: −OR, −NH₂, −NR₂ (and halogens, though they also withdraw inductively).",
+    "**NEB-style (2m): Explain the −R effect with an example.** — The **−R (electron-withdrawing resonance) effect** is the permanent displacement of π-electrons **away from** a conjugated system toward an electron-withdrawing group. In **nitrobenzene**, the **−NO₂ group** pulls π-electron density from the ring, **depleting the ortho and para positions**; the ring is **deactivated** toward electrophilic substitution and new groups enter the **meta** position. Other −R groups: −CN, −CHO, −COOH, and carbonyls generally.",
+    "```svg Resonance in benzene — two Kekule structures, one real molecule\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g stroke=\"#1d4ed8\" stroke-width=\"2\" fill=\"none\"><polygon points=\"170,80 220,110 220,160 170,190 120,160 120,110\"/><line x1=\"170\" y1=\"80\" x2=\"220\" y2=\"110\"/><line x1=\"170\" y1=\"190\" x2=\"120\" y2=\"160\"/><line x1=\"120\" y1=\"110\" x2=\"170\" y2=\"80\"/></g><text x=\"170\" y=\"235\" text-anchor=\"middle\" fill=\"#1d4ed8\">Kekule I</text><g stroke=\"#166534\" stroke-width=\"2\" fill=\"none\"><polygon points=\"470,80 520,110 520,160 470,190 420,160 420,110\"/><line x1=\"520\" y1=\"110\" x2=\"520\" y2=\"160\"/><line x1=\"420\" y1=\"110\" x2=\"420\" y2=\"160\"/><line x1=\"420\" y1=\"160\" x2=\"470\" y2=\"190\"/></g><text x=\"470\" y=\"235\" text-anchor=\"middle\" fill=\"#166534\">Kekule II</text><text x=\"320\" y=\"140\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"20\">&#8596;</text><text x=\"320\" y=\"260\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">real benzene is the resonance hybrid: all C&#8211;C bonds equal, 139 pm</text></svg>\n```",
+    "### Diagram: Resonance effect r and r effect - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect r and r effect - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect r and r effect - figure 2</text>\n</svg>\n```",
+    "### Diagram: Resonance effect r and r effect - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect r and r effect - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect r and r effect - figure 3</text>\n</svg>\n```",
+    "### Diagram: Resonance effect r and r effect - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect r and r effect - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect r and r effect - figure 4</text>\n</svg>\n```",
+    "### Diagram: Resonance effect r and r effect - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Resonance effect r and r effect - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Resonance effect r and r effect - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "**Resonance** exists where one Lewis structure is not enough: the molecule is a **hybrid of canonical forms** that differ only in electron placement — **electrons move, atoms never do** — and the hybrid is stabilised by the **resonance energy** (benzene ≈150 kJ/mol). The NEB 2023 classics: **ozone**, ⁻O–O⁺=O ↔ O=O⁺–O⁻, whose two bonds are really identical; and **benzene**, whose two Kekulé structures average to six equal 1.39 Å C–C bonds with delocalised π electrons — hence substitution over addition. The **resonance (mesomeric) effect** extends the idea to substituents: **+R groups** (−OH, −OR, −NH₂, halogens) donate lone-pair electrons into the ring, enriching and activating the **ortho/para** positions; **−R groups** (−NO₂, −CN, −CHO, −COOH) withdraw π-electrons, deactivating the ring and directing **meta**. Resonance travels through π systems; the inductive effect through σ bonds — together they map the electron geography of every aromatic and conjugated molecule."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Key statement for 07 resonance effect plus r and minus r effect.",
+    "Key statement for 05 resonance effect.",
+    "\"Resonance is the representation of a molecule as a hybrid of canonical structures differing only in electron arrangement; the resonance effect transmits electron donation (+R) or withdrawal (−R) through a conjugated pi system.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Electronic effects: inductive, resonance, electromeric."
+      },
+      {
+        "type": "fact",
+        "content": "Bond fission: homolytic (radicals), heterolytic (ions)."
+      },
+      {
+        "type": "fact",
+        "content": "Reaction mechanisms: step-by-step electron movement."
+      },
+      {
+        "type": "fact",
+        "content": "Intermediates: carbocations, carbanions, free radicals."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — +R and −R through the π system\n\nThe resonance (mesomeric) effect transmits charge **through π systems**. **+R donors** push electrons into the ring: −OH, −OR, −NH₂, −NHR, −Cl, −SH — they make ortho/para positions electron-rich and activate electrophilic substitution (aniline is so activated it brominates in water without a catalyst). **−R withdrawers** pull electrons out: −NO₂, −CN, −CHO, −COOH, −SO₃H — they deplete ortho/para positions and deactivate (nitrobenzene needs fuming HNO₃/H₂SO₄ and gives meta). Compare with inductive: resonance is stronger when a π path exists, needs coplanarity, and does not decay with distance along the conjugated system. In phenol, +R from OH raises electron density so much that the ring attacks Br₂ three times at once — 2,4,6-tribromophenol instantly."
+      },
+      {
+        "type": "fact",
+        "content": "**+R donors vs −R withdrawers**\n\n| Class | Groups (strength order) | Ring effect | Substitution |\n|---|---|---|---|\n| +R donors | NH&#8322; &gt; OH &gt; OR &gt; halogens | o/p electron-rich, activated | Fast, o/p products |\n| &#8722;R withdrawers | NO&#8322; &gt; CN &gt; CHO &gt; COOH | o/p depleted, deactivated | Slow, meta products |\n| Halogens (special) | &#8722;I wins over +R | Deactivated but o/p-directing | Slow, o/p products |"
+      },
+      {
+        "type": "fact",
+        "content": "## Principles of organic chemistry"
+      },
+      {
+        "type": "fact",
+        "content": "Organic reactions are explained by electron movement: homolytic cleavage makes radicals, heterolytic makes ions (carbocations/electrophiles and carbanions/nucleophiles). Reaction types: substitution, addition (across double bonds), elimination, and rearrangement. Inductive (+/-I) and resonance (+/-R) effects stabilise intermediates, which explains Markovnikov addition, carbocation stability (3° > 2° > 1°), and why aromatic substitution prefers activating (ortho/para) groups. Steric hindrance and reaction conditions decide the product."
+      },
+      {
+        "type": "fact",
+        "content": "Resonance: delocalization of π electrons."
+      },
+      {
+        "type": "fact",
+        "content": "Inductive effect: electron withdrawal/donation through σ bonds."
+      },
+      {
+        "type": "fact",
+        "content": "Electrophiles: electron-seeking (e.g., NO₂⁺)."
+      },
+      {
+        "type": "fact",
+        "content": "Nucleophiles: nucleus-seeking (e.g., OH⁻)."
+      },
+      {
+        "type": "fact",
+        "content": "**Resonance — classified by contributing structures**\n\n| Aspect | Rule | Example |\n|---|---|---|\n| Validity | Only position of electrons moves | Atoms stay fixed |\n| Relative weight | More covalent bonds, less charge wins | Neutral form dominates |\n| Energy | Resonance hybrid is stabilised | Benzene's extra stability |\n| Types | +R donating and -R withdrawing | -OH vs -NO2 on a ring |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — When One Structure Is Not Enough\n\nSome molecules refuse to be drawn once. **Benzene** has no ordinary alternating bonds; **ozone** has two identical bonds that single-bond/double-bond pictures cannot both describe. **Resonance** solves this: the real molecule is a **hybrid** of several valid structures (**canonical forms**), differing only in electron placement. The **resonance (mesomeric, R) effect** extends this to substituents that donate (+R) or withdraw (−R) electrons through π systems."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Resonance — the concept\n\n- When a single Lewis structure cannot represent a molecule, the molecule is written as a **hybrid of two or more canonical structures** connected by double-headed arrows (↔).\n- **Rules:** only **electrons (π or lone pairs) move** — **atoms never move**; all canonical forms must have the same atom positions; the real structure is the **weighted hybrid**, more stable than any single form.\n- **Resonance energy:** the extra stabilisation of the hybrid over the best single structure — for benzene ≈ **150 kJ/mol**.\n\n### 2.2 NEB 2023's two classics\n\n- **Ozone:** ⁻O–O⁺=O ↔ O=O⁺–O⁻ — the two O–O bonds are **identical in reality** (intermediate between single and double).\n- **Benzene:** the two **Kekulé structures** (alternating double bonds swapped) ↔; all six C–C bonds are equivalent, each about 1.39 Å — between single (1.54 Å) and double (1.34 Å).\n\n### 2.3 The resonance (mesomeric) effect\n\n- Permanent electron displacement **through a π system** by substituents:\n  - **+R (electron-donating by resonance):** groups with **lone pairs** conjugated to the ring — **−OH, −OR, −NH₂, −NR₂, −Cl, −Br** (halogens donate by resonance though they withdraw inductively). They **increase** electron density at **ortho/para** positions.\n  - **−R (electron-withdrawing by resonance):** groups that **pull π-electrons** — **−NO₂, −CN, −CHO, −COOH, C=O**. They **decrease** electron density at ortho/para and leave the meta position relatively richer.\n\n### 2.4 Consequences\n\n- +R groups **activate** aromatic rings toward electrophilic substitution and direct **ortho/para**; −R groups **deactivate** and direct **meta**.\n- Resonance explains benzene's substitution-over-addition behaviour, carboxylate stability, and the colour of dyes (extended conjugation)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Resonance** | Real structure as a hybrid of canonical forms differing in electron placement | benzene's two Kekulé forms |\n| **Canonical structure** | One valid contributing Lewis structure | ⁻O–O⁺=O of ozone |\n| **Resonance energy** | Stabilisation of hybrid over best single form | benzene ≈ 150 kJ/mol |\n| **+R effect** | Electron donation into a π system via lone pairs | −OH, −NH₂, −OR |\n| **−R effect** | Electron withdrawal from a π system | −NO₂, −CN, −CHO |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Drawing canonical structures correctly\n\n- Move **electrons only**: a π pair or a lone pair shifts; a σ bond may become a π bond or vice versa; **charges appear where the electrons land**. Atoms, σ skeletons and total charge stay fixed. Arrows are **↔** (resonance), never ⇌ (equilibrium).\n\n### 4.2 Why the hybrid beats every contributor\n\n- Delocalising electrons over more atoms **lowers energy** — like spreading a load over more pillars. Benzene's hybrid gains ≈150 kJ/mol over cyclohexatriene, which is why it **substitutes rather than adds**: addition would destroy the delocalisation that pays the stabilisation.\n\n### 4.3 +R and −R at work on the ring\n\n- **Phenol:** oxygen's lone pair donates into the ring (+R) — the ortho/para carbons become electron-rich, so bromination happens instantly and selectively at those positions.\n- **Nitrobenzene:** −NO₂ pulls π-electrons (−R) — the ring is depleted at ortho/para, so substitution is slow and lands **meta**."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Resonance vs inductive effect**\n\n| Basis | Resonance (R) | Inductive (I) |\n|---|---|---|\n| electrons moved | π electrons / lone pairs | σ electrons |\n| pathway | conjugated π system | σ-bond chain |\n| distance behaviour | does not simply fade | fades in 3–4 bonds |\n| requirement | conjugation | any polar bond |\n| example group | −OH (+R), −NO₂ (−R) | −OH (−I), alkyl (+I) |\n\n**+R vs −R groups**\n\n| Basis | +R | −R |\n|---|---|---|\n| electron flow | into the π system | out of the π system |\n| source | lone pairs on the group | π acceptors (multiple bonds) |\n| examples | −OH, −OR, −NH₂, −NR₂, halogens | −NO₂, −CN, −CHO, −COOH, C=O |\n| ring effect | activates o/p positions | deactivates, directs meta |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Resonance is not equilibrium:** the molecule does not flip between structures; it is **one hybrid** all the time. ⇌ is wrong; ↔ is right."
+      },
+      {
+        "type": "fact",
+        "content": "**Atoms never move in resonance:** only electrons shift — if you find yourself relocating an H or a group, you are drawing a different compound (a tautomer), not a canonical form."
+      },
+      {
+        "type": "fact",
+        "content": "**Halogens are two-faced:** −Cl withdraws by induction (−I) but donates by resonance (+R) — the combination makes it deactivating yet ortho/para-directing."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): What is resonance? Draw resonance structures of ozone and benzene.** — **Resonance** is the representation of a molecule or ion that cannot be described by a **single Lewis structure** as a **hybrid of two or more canonical structures** which differ only in the **arrangement of electrons** (π electrons and lone pairs) while the **positions of the atoms remain fixed**; the real molecule is more stable than any single contributing structure, the difference being the **resonance energy**. **Ozone:** the central oxygen bears a formal positive charge and the two terminal oxygens share the negative charge and the double bond: **⁻O–O⁺=O ↔ O=O⁺–O⁻** — the two O–O bonds are equivalent in the real molecule. **Benzene:** the two **Kekulé structures** with alternating single and double bonds: the double bonds swap positions between the two forms; in the real molecule **all six C–C bonds are equal** (≈1.39 Å) and the π electrons are delocalised over the whole ring, stabilising it by ≈150 kJ/mol of resonance energy."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Explain the +R effect with an example.** — The **+R (electron-releasing resonance) effect** is the permanent displacement of π-electrons **toward** a conjugated system by a substituent that offers a **lone pair**. In **phenol**, the oxygen's lone pair overlaps with the benzene π system, **increasing electron density at the ortho and para positions**; the ring is thereby **activated** toward electrophilic substitution and directed to **ortho/para** products. Other +R groups: −OR, −NH₂, −NR₂ (and halogens, though they also withdraw inductively)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Explain the −R effect with an example.** — The **−R (electron-withdrawing resonance) effect** is the permanent displacement of π-electrons **away from** a conjugated system toward an electron-withdrawing group. In **nitrobenzene**, the **−NO₂ group** pulls π-electron density from the ring, **depleting the ortho and para positions**; the ring is **deactivated** toward electrophilic substitution and new groups enter the **meta** position. Other −R groups: −CN, −CHO, −COOH, and carbonyls generally."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 07 resonance effect plus r and minus r effect."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 05 resonance effect."
+      },
+      {
+        "type": "fact",
+        "content": "Extended conjugation from resonance is the physics of colour: longer delocalised pi systems absorb visible light, which is why dyes and beta-carotene are chains of alternating bonds."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)"
+      },
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 05 resonance effect)"
+      },
+      {
+        "type": "formula",
+        "content": "- Ozone: ⁻O–O⁺=O ↔ O=O⁺–O⁻\n- Benzene: Kekulé I ↔ Kekulé II; all C–C = 1.39 Å\n- Resonance energy of benzene ≈ 150 kJ/mol\n- +R: −OH, −OR, −NH₂, −NR₂, −X; −R: −NO₂, −CN, −CHO, −COOH"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Crossing over occurs in mitosis. ✅ Crossing over occurs in Prophase I of meiosis only."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ All enzymes are proteins. ✅ Most enzymes are proteins; some RNA molecules (ribozymes) also have catalytic activity."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ ATP is the only energy currency. ✅ GTP, UTP, and CTP also serve as energy carriers in specific pathways."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Photosynthesis occurs in all plant cells. ✅ Photosynthesis occurs only in cells containing chloroplasts (mainly mesophyll)."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Respiration and photosynthesis are opposite processes with same equation. ✅ They are complementary but occur in different organelles and under different conditions."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Oxygen is produced during respiration. ✅ Oxygen is consumed in aerobic respiration; produced during photosynthesis."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Food chain shows all feeding relationships. ✅ Food chain is linear; food web shows interconnected feeding relationships."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ 90% of energy is transferred to next trophic level. ✅ Only ~10% energy transfers; ~90% lost as heat."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Biomagnification decreases toxin concentration up the food chain. ✅ Biomagnification increases toxin concentration at higher trophic levels."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Carbon cycle only involves plants and animals. ✅ Carbon cycle involves atmosphere, oceans, fossils, rocks, and decomposers."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Nitrogen fixation only occurs in bacteria. ✅ Some lightning and industrial processes (Haber) also fix nitrogen."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ All fungi are harmful. ✅ Many fungi are beneficial (decomposers, mycorrhizae, food, antibiotics like penicillin)."
+      },
+      {
+        "misconception": "❌ Viruses are living organisms. ✅ Viruses are acellular",
+        "clarification": "they cannot reproduce without a host and lack metabolism."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Bacteria are always harmful. ✅ Most bacteria are harmless or beneficial (gut flora, nitrogen fixation, decomposition)."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Gram-positive and Gram-negative differ only in color. ✅ Gram-positive has thick peptidoglycan layer; Gram-negative has thin layer + outer membrane."
+      },
+      {
+        "misconception": "Confusion about Resonance effect: +R and -R effect",
+        "clarification": "❌ Natural selection creates perfect organisms. ✅ Natural selection favors traits suited to current environment; environments change."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Recall the formula for Resonance Effect — +R and -R.",
+    "Resonance vs inductive: resonance acts through π bonds at long range and can alternate (+/−); induction acts through σ, weakening with distance — write both halves.",
+    "Orientation table: o/p directors –CH₃, –OH, –NH₂, halogens; m directors –NO₂, –SO₃H, –CHO, –COOH — memorise both columns.",
+    "Rank carbocation stability: benzyl/allyl (resonance) > 3° > 2° > 1° > methyl — resonance trumps substitution, quote the full ladder.",
+    "Check resonance validity: atoms never move, only electrons — if a drawn structure shifts an atom, it is not a resonance structure and scores zero.",
+    "Rules: electrons move, atoms don't; arrow <->. Ozone: -O-O+=O <-> O=O+-O-. Benzene: two Kekule forms. +R: OH, OR, NH2, halogens (o/p); -R: NO2, CN, CHO, COOH (meta). Resonance energy benzene ~150 kJ/mol.",
+    "In the NEB 2023 answer, draw both ozone and benzene structures with formal charges shown and state that all C-C bonds in benzene are equal — the equivalence statement carries marks."
+  ],
+  "timeSavers": [
+    "Core point for 07 resonance effect plus r and minus r effect.",
+    "Draw curved arrows from the lone pair into the ring — diagrammatic answers score.",
+    "Important note regarding 07 resonance effect plus r and minus r effect.",
+    "+R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para.",
+    "−R withdrawers (−NO₂, −CHO, −CN, −COOH) pull π density, depleting o/p and concentrating positive charge there — nitrobenzene nitrates ~10⁴ times SLOWER and gives the meta product.",
+    "Halobenzenes are the textbook conflict: −I deactivates (slower reactions) while +R from lone pairs directs ortho/para — both effects coexist and each is examined separately.",
+    "Core point for 05 resonance effect.",
+    "Important note regarding 05 resonance effect.",
+    "Resonance delocalisation always stabilises: the benzyl cation C₆H₅–CH₂⁺ spreads the charge over four positions and is far more stable than propyl cation — this is why toluene chlorinates at the ring, not the side chain, under FeCl₃.",
+    "Structure rules: resonance structures must have identical atom positions, identical σ skeleton, only π/lone-pair electrons move; the hybrid has fractional bond orders (benzene C–C = 1.5).",
+    "Resonance: molecule represented as hybrid of canonical structures differing only in electron placement (pi/lone pairs move; atoms fixed); real structure more stable; resonance energy benzene ~150 kJ/mol. Ozone: -O-O+=O <-> O=O+-O- (bonds identical). Benzene: two Kekule structures <-> (all C-C 1.39 A, substitution over addition). +R (donating via lone pair): -OH, -OR, -NH2, -NR2, halogens — increase o/p electron density, activate ring, o/p-directing. -R (withdrawing): -NO2, -CN, -CHO, -COOH, C=O — deplete o/p, deactivate, meta-directing. Resonance through pi system vs inductive through sigma; arrows <-> not <=>.",
+    "Halobenzenes: −I but +R → o,p-directing though deactivating — the special case.",
+    "Verified PYQ: NEB 2023 — define resonance and draw the resonance structures of ozone and benzene (assigned to this row).",
+    "Delocalisation is stabilisation: electrons spread over more atoms lower the energy — benzene's 150 kJ/mol of resonance energy is why it substitutes instead of adding.",
+    "Key statement for 07 resonance effect plus r and minus r effect.",
+    "Key statement for 05 resonance effect.",
+    "\"Resonance is the representation of a molecule as a hybrid of canonical structures differing only in electron arrangement; the resonance effect transmits electron donation (+R) or withdrawal (−R) through a conjugated pi system.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Draw +R delocalisation for anisole.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the steps of mitosis with diagrams.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the stages of meiosis and comparing with mitosis.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating chromosome numbers at different stages of cell division.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the central dogma: DNA → RNA → protein.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Give the directing influence of −OH in EAS.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the steps of transcription and translation.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing food chains and food webs for different ecosystems.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice constructing ecological pyramids (energy, biomass, numbers).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice tracing carbon and nitrogen cycles with all major steps.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Draw +R delocalisation for anisole.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Which group is +R?",
+      "options": [
+        "−NO₂",
+        "−NH₂",
+        "−CHO",
+        "−CN"
+      ],
+      "answer": "B",
+      "explanation": "Lone pair donation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "+R groups increase electron density at:",
+      "options": [
+        "Only ipso",
+        "Ortho and para",
+        "Meta",
+        "All equally"
+      ],
+      "answer": "B",
+      "explanation": "Conjugation pattern.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which group is +R?",
+      "options": [
+        "−NO₂",
+        "−NH₂",
+        "−CHO",
+        "−CN"
+      ],
+      "answer": "B",
+      "explanation": "Lone pair donation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "+R groups increase electron density at:",
+      "options": [
+        "Only ipso",
+        "Ortho and para",
+        "Meta",
+        "All equally"
+      ],
+      "answer": "B",
+      "explanation": "Conjugation pattern.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "−OH on benzene shows:",
+      "options": [
+        "−R",
+        "+R",
+        "Only −I",
+        "No effect"
+      ],
+      "answer": "B",
+      "explanation": "Lone pair donation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "−NO₂ is a ___ director.",
+      "options": [
+        "o,p",
+        "m",
+        "meta only by +R",
+        "No direction"
+      ],
+      "answer": "B",
+      "explanation": "−R, −I withdrawing.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Core point for 07 resonance effect plus r and minus r effect.",
+      "+R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para.",
+      "−R withdrawers (−NO₂, −CHO, −CN, −COOH) pull π density, depleting o/p and concentrating positive charge there — nitrobenzene nitrates ~10⁴ times SLOWER and gives the meta product.",
+      "Halobenzenes are the textbook conflict: −I deactivates (slower reactions) while +R from lone pairs directs ortho/para — both effects coexist and each is examined separately.",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 05 resonance effect)",
+      "**Relation:** - Ozone: ⁻O–O⁺=O ↔ O=O⁺–O⁻\n- Benzene: Kekulé I ↔ Kekulé II; all C–C = 1.39 Å\n- Resonance energy of benzene ≈ 150 kJ/mol\n- +R: −OH, −OR, −NH₂, −NR₂, −X; −R: −NO₂, −CN, −CHO, −COOH",
+      "**Deep dive — +R and −R through the π system** — explain with the correct term, relation and one example.",
+      "**Principles of organic chemistry** — explain with the correct term, relation and one example.",
+      "**Diagram: Resonance effect plus r and minus r - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Resonance effect plus r and minus r - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Resonance effect plus r and minus r - figure 4** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Core point for 07 resonance effect plus r and minus r effect.",
+      "Draw curved arrows from the lone pair into the ring — diagrammatic answers score.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 05 resonance effect)",
+      "**Key relation:** - Ozone: ⁻O–O⁺=O ↔ O=O⁺–O⁻\n- Benzene: Kekulé I ↔ Kekulé II; all C–C = 1.39 Å\n- Resonance energy of benzene ≈ 150 kJ/mol\n- +R: −OH, −OR, −NH₂, −NR₂, −X; −R: −NO₂, −CN, −CHO, −COOH"
+    ],
+    "laq8Marks": [
+      "Core point for 07 resonance effect plus r and minus r effect.",
+      "Draw curved arrows from the lone pair into the ring — diagrammatic answers score.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect)",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 05 resonance effect)",
+      "**Key relation:** - Ozone: ⁻O–O⁺=O ↔ O=O⁺–O⁻\n- Benzene: Kekulé I ↔ Kekulé II; all C–C = 1.39 Å\n- Resonance energy of benzene ≈ 150 kJ/mol\n- +R: −OH, −OR, −NH₂, −NR₂, −X; −R: −NO₂, −CN, −CHO, −COOH",
+      "+R donors (−OH, −NH₂, −OCH₃, halogens) push lone-pair density into the π system, concentrating negative charge at ortho/para — phenol nitrates 20× faster than benzene, mainly para.",
+      "−R withdrawers (−NO₂, −CHO, −CN, −COOH) pull π density, depleting o/p and concentrating positive charge there — nitrobenzene nitrates ~10⁴ times SLOWER and gives the meta product.",
+      "Halobenzenes are the textbook conflict: −I deactivates (slower reactions) while +R from lone pairs directs ortho/para — both effects coexist and each is examined separately."
+    ],
+    "mcqCheck": {
+      "question": "Which group is +R?",
+      "options": [
+        "−NO₂",
+        "−NH₂",
+        "−CHO",
+        "−CN"
+      ],
+      "answer": "B",
+      "explanation": "Lone pair donation."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Which group is +R?",
+    "saq": "5-mark SAQ: **Resonance** exists where one Lewis structure is not enough: the molecule is a **hybrid of canonical forms** that differ only in electron placement — **electrons move, atoms never do** — and the hybrid is stabilised by the **resonance energy** (benzene ≈150 kJ/mol). The NEB 2023 classics: **ozone**, ⁻O–O⁺=O ↔ O=O⁺–O⁻, whose two bonds are really identical; and **benzene**, whose two Kekulé structures average to six equal 1.39 Å C–C bonds with delocalised π electrons — hence substitution over addition. The **resonance (mesomeric) effect** extends the idea to substituents: **+R groups** (−OH, −OR, −NH₂, halogens) donate lone-pair electrons into the ring, enriching and activating the **ortho/para** positions; **−R groups** (−NO₂, −CN, −CHO, −COOH) withdraw π-electrons, deactivating the ring and directing **meta**. Resonance travels through π systems; the inductive effect through σ bonds — together they map the electron geography of every aromatic and conjugated molecule. Use $F = m \\cdot a$ (relevant formula for 07 resonance effect plus r and minus r effect). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Resonance effect: +R and -R effect\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 39,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/07-resonance-effect-plus-r-and-minus-r-effect.json",
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/05-resonance-effect.json",
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/09-resonance-effect-r-and-r-effect.json"
+    ]
+  },
+  "emptySlots": []
+}

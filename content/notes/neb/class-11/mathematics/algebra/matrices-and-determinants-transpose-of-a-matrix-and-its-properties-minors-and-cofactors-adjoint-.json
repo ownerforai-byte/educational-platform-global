@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "algebra",
+  "unitTitle": "Algebra",
+  "topicSlug": "matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-",
+  "topicTitle": "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+  "syllabusOrder": 6,
+  "neb": {
+    "priorityScore": 93,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 44,
+    "estimatedUnitMarks": 21,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Algebra",
+    "contentAreaMarks": 21,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/algebra/03-matrices-and-determinants-transpose-properties-inverse.json",
+      "content/notes/concepts/class-11/mathematics/algebra/06-matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-.json"
+    ],
+    "noteArchives": [
+      "algebra/06-matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-.json",
+      "algebra/03-matrices-and-determinants-transpose-properties-inverse.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/algebra/topics/matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-",
+    "legendHref": "/legend/class-11-notes/mathematics/algebra/matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/algebra/topics/matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Rectangular Arrays With Algebra\n\nA **matrix** is a rectangular array; its algebra (transpose, sums, products) and the determinant machinery turn linear systems into single computations. The theorems: transpose laws, matrix multiplication's non-commutativity, invertibility via |A| ≠ 0, and **A⁻¹ = adj A/|A|**.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Matrix basics and algebra\n\n- Order m × n; equality needs equal orders and matching entries. **Addition** entrywise (same orders only); **scalar multiplication** distributes.\n- **Transpose:** Aᵀ swaps rows and columns. **Theorems:** (Aᵀ)ᵀ = A; **(A + B)ᵀ = Aᵀ + Bᵀ**; **(AB)ᵀ = BᵀAᵀ** (reversal law); (kA)ᵀ = kAᵀ.\n\n### 2.2 Multiplication and its laws\n\n- **(AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ** — row of A dotted into column of B; defined only when cols(A) = rows(B).\n- Associative: (AB)C = A(BC); distributive: A(B + C) = AB + AC; **not commutative**: AB ≠ BA in general (even when both are defined).\n- **Identity I** and **zero matrix O** act as neutral/absorbing elements; AB = O does **not** imply A = O or B = O (zero divisors exist).\n\n### 2.3 Determinants\n\n- **2×2:** |A| = ad − bc. **3×3:** cofactor expansion along any row or column.\n- **Theorems:** |Aᵀ| = |A|; |AB| = |A||B|; swapping two rows flips the sign; a zero row ⟹ |A| = 0; identical rows ⟹ |A| = 0.\n\n### 2.4 Inverse (the theorem)\n\n- **A is invertible ⟺ |A| ≠ 0** (non-singular). **A⁻¹ = adj A/|A|**, where adj A is the transpose of the cofactor matrix.\n- **Theorems:** AA⁻¹ = A⁻¹A = I; (AB)⁻¹ = **B⁻¹A⁻¹** (reversal); (A⁻¹)⁻¹ = A; (Aᵀ)⁻¹ = (A⁻¹)ᵀ; |A⁻¹| = 1/|A|.\n- **Solving AX = B:** X = A⁻¹B — unique exactly when |A| ≠ 0.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Transpose** | Rows ↔ columns | (AB)ᵀ = BᵀAᵀ |\n| **Non-singular** | |A| ≠ 0 — invertible | rotation matrices |\n| **Adjoint** | Transpose of the cofactor matrix | adj A feeds A⁻¹ |\n| **Singular** | |A| = 0 — no inverse | projection matrices |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why multiplication reverses order\n\n- (AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹ both reflect the same fact: to undo \"apply A then B\" you must undo B first, then A — socks before shoes, shoes off before socks.\n\n### 4.2 The determinant as an area/volume scale\n\n- |A| scales areas (2D) or volumes (3D) under the map x ↦ Ax; |A| = 0 collapses space — which is exactly why no inverse can restore it.\n\n### 4.3 AB = O with A, B ≠ O\n\n- Multiplication by a singular matrix can annihilate information: non-zero factors with zero product exist, so matrix algebra has no cancellation law.",
+    "## 5. Comparison Tables\n\n**Scalar vs matrix algebra**\n\n| Law | Scalars | Matrices |\n|---|---|---|\n| commutative product | yes | **no** |\n| AB = 0 ⟹ A = 0 or B = 0 | yes | **no** |\n| (AB)⁻¹ | 1/(ab) = (1/a)(1/b) | B⁻¹A⁻¹ (order reverses) |\n| cancellation | yes | only if invertible |",
+    "## 6. Common Confusions\n\n**Multiplication order:** AB needs cols(A) = rows(B); reversing kills the definition, not just the value.",
+    "**(AB)⁻¹ = B⁻¹A⁻¹, not A⁻¹B⁻¹:** the reversal law — the transpose version (AB)ᵀ = BᵀAᵀ is its twin.",
+    "**adj A is the transpose of cofactors:** forgetting the transpose is the classic inverse-computation error.",
+    "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): If A = [[2, 1], [3, 4]], find det(A) and A⁻¹. (3m)** — **Determinant:** |A| = (2)(4) − (1)(3) = 8 − 3 = **5** ≠ 0 ⟹ invertible. **Cofactors:** C₁₁ = 4, C₁₂ = −3, C₂₁ = −1, C₂₂ = 2; cofactor matrix [[4, −3], [−1, 2]]; **adj A = transpose = [[4, −1], [−3, 2]]**. **A⁻¹ = adj A/|A| = (1/5)[[4, −1], [−3, 2]].** Check: A·A⁻¹ = (1/5)[[8−3, −2+2], [12−12, −3+8]] = (1/5)[[5, 0], [0, 5]] = I ✓.",
+    "**NEB-style (2m): Show that (AB)ᵀ = BᵀAᵀ for A = [[1, 2], [0, 1]], B = [[1, 0], [3, 1]].** — AB = [[1+6, 0+2], [3, 1]] = [[7, 2], [3, 1]] ⟹ (AB)ᵀ = [[7, 3], [2, 1]]. BᵀAᵀ = [[1, 3], [0, 1]]·[[1, 0], [2, 1]] = [[1+6, 3], [2, 1]] = [[7, 3], [2, 1]] ✓ — equal, as the reversal law demands.",
+    "**NEB-style (3m): Solve the system x + y = 5, 2x − y = 1 by the inverse-matrix method.** — **AX = B** with A = [[1, 1], [2, −1]], X = [x, y]ᵀ, B = [5, 1]ᵀ. |A| = (1)(−1) − (1)(2) = −3 ≠ 0. adj A = [[−1, −1], [−2, 1]]. **X = A⁻¹B = (1/−3)[[−1, −1], [−2, 1]]·[5, 1]ᵀ = (1/−3)[−6, −9]ᵀ = [2, 3]ᵀ** ⟹ **x = 2, y = 3**. Check: 2 + 3 = 5 ✓, 4 − 3 = 1 ✓.",
+    "## Algebra",
+    "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules.",
+    "## Diagrams",
+    "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)",
+    "### Diagram: Matrices and determinants transpose properties inverse - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Matrices and determinants transpose properties inverse - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Matrices and determinants transpose properties inverse - figure 2</text>\n</svg>\n```",
+    "### Diagram: Matrices and determinants transpose properties inverse - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Matrices and determinants transpose properties inverse - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Matrices and determinants transpose properties inverse - figure 3</text>\n</svg>\n```",
+    "### Diagram: Matrices and determinants transpose properties inverse - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Matrices and determinants transpose properties inverse - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Matrices and determinants transpose properties inverse - figure 4</text>\n</svg>\n```",
+    "### Diagram: Matrices and determinants transpose properties inverse - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Matrices and determinants transpose properties inverse - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Matrices and determinants transpose properties inverse - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Determinant's Inner Machinery\n\n**Minors, cofactors and the adjoint** are the moving parts inside every determinant: the expansion theorem, the product rule |AB| = |A||B|, and the inverse formula A⁻¹ = adj A/|A|. This topic builds them carefully for 3×3 and beyond.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Minors and cofactors\n\n- **Minor Mᵢⱼ:** the determinant of the submatrix left after deleting row i and column j.\n- **Cofactor:** **Cᵢⱼ = (−1)^(i+j) Mᵢⱼ** — the checkerboard sign pattern (+ − + / − + − / + − +).\n- **Theorem (Laplace expansion):** |A| = Σⱼ aᵢⱼCᵢⱼ along **any** row or column — all choices give the same value; pick the row with the most zeros.\n\n### 2.2 Adjoint\n\n- **adj A** = transpose of the cofactor matrix: (adj A)ᵢⱼ = Cⱼᵢ.\n- **Theorem (the adjoint identity):** **A·adj A = adj A·A = |A|·I** — the master identity from which the inverse formula falls out: A⁻¹ = adj A/|A| when |A| ≠ 0.\n\n### 2.3 Determinant theorems\n\n- |Aᵀ| = |A|; **|AB| = |A||B|**; |kA| = kⁿ|A| for n×n; row swap flips sign; adding a multiple of one row to another changes nothing; identical/zero rows ⟹ 0.\n- **Cramer's rule:** for AX = B with |A| ≠ 0, xᵢ = |Aᵢ|/|A| where Aᵢ replaces column i by B.\n\n### 2.4 Singularity\n\n- |A| = 0 ⟺ rows are linearly dependent ⟺ A has no inverse ⟺ AX = 0 has non-trivial solutions — one condition, four faces.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Minor** | Determinant of the delete-row/delete-column submatrix | M₁₁ of a 3×3 |\n| **Cofactor** | Signed minor: (−1)^(i+j)Mᵢⱼ | checkerboard signs |\n| **Adjoint** | Transpose of the cofactor matrix | A·adj A = |A|I |\n| **Cramer's rule** | xᵢ = |Aᵢ|/|A| | determinant ratios |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the checkerboard sign\n\n- The sign (−1)^(i+j) compensates for the row/column swaps hidden in the submatrix; without it, expansions along different rows would disagree.\n\n### 4.2 The adjoint identity as the keystone\n\n- A·adj A = |A|I is simultaneously: the inverse formula (divide by |A|), the reason singular matrices have no inverse (division by zero), and a fast check on adj computations.\n\n### 4.3 Expansion strategy\n\n- Create zeros first (row operations that don't change |A|), then expand along the zero-rich row — the 3×3 slog becomes a 2×2 snap.",
+    "## 5. Comparison Tables\n\n**Cofactor bookkeeping for 3×3**\n\n| Position | Sign | Role |\n|---|---|---|\n| (1,1), (1,3), (2,2), (3,1), (3,3) | + | M as is |\n| (1,2), (2,1), (2,3), (3,2) | − | negate the minor |\n| adj A | transpose | (adj A)ᵢⱼ = Cⱼᵢ |",
+    "## 6. Common Confusions\n\n**Sign pattern starts with + at (1,1):** (−1)^(1+1) = +1; the alternating pattern is + − + / − + − / + − +.",
+    "**adj A transposes the cofactor matrix:** using cofactors untransposed poisons every inverse computation.",
+    "**|kA| = kⁿ|A|:** the scalar crosses each of n rows — for 3×3, |2A| = 8|A|, not 2|A|.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Find the cofactors of all entries of A = [[1, 2, 3], [4, 5, 6], [7, 8, 10]] and hence |A|.** — C₁₁ = +(5·10 − 6·8) = 2; C₁₂ = −(4·10 − 6·7) = −(40−42) = 2; C₁₃ = +(4·8 − 5·7) = −3; C₂₁ = −(2·10 − 3·8) = −(20−24) = 4; C₂₂ = +(1·10 − 3·7) = −11; C₂₃ = −(1·8 − 2·7) = 6; C₃₁ = +(2·6 − 3·5) = −3; C₃₂ = −(1·6 − 3·4) = 6; C₃₃ = +(1·5 − 2·4) = −3. **|A| = a₁₁C₁₁ + a₁₂C₁₂ + a₁₃C₁₃ = 2 + 4 − 9 = −3** (expanding along row 1). Any row/column gives −3 — the expansion theorem's consistency.",
+    "**NEB-style (3m): Verify A·adj A = |A|I for A = [[2, 1], [3, 4]].** — Cofactors: C₁₁ = 4, C₁₂ = −3, C₂₁ = −1, C₂₂ = 2 ⟹ adj A = [[4, −1], [−3, 2]]. A·adj A = [[2·4 + 1·(−3), 2·(−1) + 1·2], [3·4 + 4·(−3), 3·(−1) + 4·2]] = [[5, 0], [0, 5]] = **5I = |A|I** ✓ — the master identity, and the reason A⁻¹ = adj A/|A| works.",
+    "**NEB-style (3m): Solve by Cramer's rule: 2x + 3y = 8, x − y = −1.** — |A| = 2(−1) − 3(1) = −5. |A₁| (replace column 1 by B) = 8(−1) − 3(−1) = −5 ⟹ x = −5/−5 = **1**. |A₂| = 2(−1) − 8(1) = −10 ⟹ y = −10/−5 = **2**. Check: 2 + 6 = 8 ✓, 1 − 2 = −1 ✓.",
+    "```svg Cramer's rule: ratios of determinants\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"70\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"170\" y=\"105\" fill=\"#1d4ed8\">D = |A|</text><rect x=\"280\" y=\"70\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"340\" y=\"105\" fill=\"#a16207\">Dx, Dy</text><text x=\"520\" y=\"95\" fill=\"#166534\">x = Dx/D</text><text x=\"520\" y=\"125\" fill=\"#166534\">y = Dy/D</text><path d=\"M230 100 L 275 100\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M400 100 L 445 100\" stroke=\"#374151\" stroke-width=\"2\"/></g></svg>\n```",
+    "### Diagram: Matrices and determinants transpose of a matrix - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Matrices and determinants transpose of a matrix - figure 3 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Matrices and determinants transpose of a matrix - figure 3</text>\n</svg>\n```",
+    "### Diagram: Matrices and determinants transpose of a matrix - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Matrices and determinants transpose of a matrix - figure 4 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Matrices and determinants transpose of a matrix - figure 4</text>\n</svg>\n```",
+    "### Diagram: Matrices and determinants transpose of a matrix - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Matrices and determinants transpose of a matrix - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Matrices and determinants transpose of a matrix - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Matrices bring algebra to arrays. **Transpose** swaps rows and columns and obeys (Aᵀ)ᵀ = A, (A+B)ᵀ = Aᵀ+Bᵀ and the **reversal law (AB)ᵀ = BᵀAᵀ**; **multiplication** (AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ is associative and distributive but **never commutative**, and AB = O tolerates non-zero factors. **Determinants** — ad − bc in 2×2, cofactor expansion in 3×3 — satisfy |Aᵀ| = |A| and **|AB| = |A||B|**, with zero/equal rows forcing zero. The **inverse theorem**: A⁻¹ exists ⟺ |A| ≠ 0, computed as **adj A/|A|** (adj = transposed cofactors — NEB 2023: A = [[2,1],[3,4]] gives |A| = 5 and A⁻¹ = (1/5)[[4,−1],[−3,2]], verified by AA⁻¹ = I). Inverses reverse order too: **(AB)⁻¹ = B⁻¹A⁻¹** — socks-before-shoes logic. Linear systems become **X = A⁻¹B**, unique exactly when the determinant stands guard ≠ 0 (x = 2, y = 3 for the sample system).",
+    "Determinants have anatomy. The **minor** Mᵢⱼ deletes row i and column j; the **cofactor** Cᵢⱼ = (−1)^(i+j)Mᵢⱼ stamps the checkerboard sign (+−+/−+−/++- pattern starting + at (1,1)); and the **Laplace expansion** |A| = Σ aᵢⱼCᵢⱼ works along any row or column — all choices agree (the 3×3 with cofactors 2, 2, −3, … expands to −3 along row 1 and column 1 alike). The **adjoint** transposes the cofactor matrix and satisfies the keystone identity **A·adj A = |A|·I**, verified directly for [[2,1],[3,4]] — from which **A⁻¹ = adj A/|A|** follows, and whose failure at |A| = 0 is exactly singularity. Supporting theorems: |Aᵀ| = |A|, **|AB| = |A||B|**, |kA| = kⁿ|A|, row-swap sign flips, row-addition neutrality. **Cramer's rule** xᵢ = |Aᵢ|/|A| solves systems as volume ratios (x = 1, y = 2 for the sample pair). Sign, transpose, identity: the three places errors and marks live."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"A is invertible iff |A| != 0; A^-1 = adj A/|A|; (AB)^-1 = B^-1 A^-1; (AB)^T = B^T A^T.\"",
+    "\"C_ij = (-1)^(i+j) M_ij; |A| = sum a_ij C_ij along any row or column; A adj A = |A| I; A^-1 = adj A/|A|.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Rectangular Arrays With Algebra\n\nA **matrix** is a rectangular array; its algebra (transpose, sums, products) and the determinant machinery turn linear systems into single computations. The theorems: transpose laws, matrix multiplication's non-commutativity, invertibility via |A| ≠ 0, and **A⁻¹ = adj A/|A|**."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Matrix basics and algebra\n\n- Order m × n; equality needs equal orders and matching entries. **Addition** entrywise (same orders only); **scalar multiplication** distributes.\n- **Transpose:** Aᵀ swaps rows and columns. **Theorems:** (Aᵀ)ᵀ = A; **(A + B)ᵀ = Aᵀ + Bᵀ**; **(AB)ᵀ = BᵀAᵀ** (reversal law); (kA)ᵀ = kAᵀ.\n\n### 2.2 Multiplication and its laws\n\n- **(AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ** — row of A dotted into column of B; defined only when cols(A) = rows(B).\n- Associative: (AB)C = A(BC); distributive: A(B + C) = AB + AC; **not commutative**: AB ≠ BA in general (even when both are defined).\n- **Identity I** and **zero matrix O** act as neutral/absorbing elements; AB = O does **not** imply A = O or B = O (zero divisors exist).\n\n### 2.3 Determinants\n\n- **2×2:** |A| = ad − bc. **3×3:** cofactor expansion along any row or column.\n- **Theorems:** |Aᵀ| = |A|; |AB| = |A||B|; swapping two rows flips the sign; a zero row ⟹ |A| = 0; identical rows ⟹ |A| = 0.\n\n### 2.4 Inverse (the theorem)\n\n- **A is invertible ⟺ |A| ≠ 0** (non-singular). **A⁻¹ = adj A/|A|**, where adj A is the transpose of the cofactor matrix.\n- **Theorems:** AA⁻¹ = A⁻¹A = I; (AB)⁻¹ = **B⁻¹A⁻¹** (reversal); (A⁻¹)⁻¹ = A; (Aᵀ)⁻¹ = (A⁻¹)ᵀ; |A⁻¹| = 1/|A|.\n- **Solving AX = B:** X = A⁻¹B — unique exactly when |A| ≠ 0."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Transpose** | Rows ↔ columns | (AB)ᵀ = BᵀAᵀ |\n| **Non-singular** | |A| ≠ 0 — invertible | rotation matrices |\n| **Adjoint** | Transpose of the cofactor matrix | adj A feeds A⁻¹ |\n| **Singular** | |A| = 0 — no inverse | projection matrices |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why multiplication reverses order\n\n- (AB)ᵀ = BᵀAᵀ and (AB)⁻¹ = B⁻¹A⁻¹ both reflect the same fact: to undo \"apply A then B\" you must undo B first, then A — socks before shoes, shoes off before socks.\n\n### 4.2 The determinant as an area/volume scale\n\n- |A| scales areas (2D) or volumes (3D) under the map x ↦ Ax; |A| = 0 collapses space — which is exactly why no inverse can restore it.\n\n### 4.3 AB = O with A, B ≠ O\n\n- Multiplication by a singular matrix can annihilate information: non-zero factors with zero product exist, so matrix algebra has no cancellation law."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Scalar vs matrix algebra**\n\n| Law | Scalars | Matrices |\n|---|---|---|\n| commutative product | yes | **no** |\n| AB = 0 ⟹ A = 0 or B = 0 | yes | **no** |\n| (AB)⁻¹ | 1/(ab) = (1/a)(1/b) | B⁻¹A⁻¹ (order reverses) |\n| cancellation | yes | only if invertible |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Multiplication order:** AB needs cols(A) = rows(B); reversing kills the definition, not just the value."
+      },
+      {
+        "type": "fact",
+        "content": "**(AB)⁻¹ = B⁻¹A⁻¹, not A⁻¹B⁻¹:** the reversal law — the transpose version (AB)ᵀ = BᵀAᵀ is its twin."
+      },
+      {
+        "type": "fact",
+        "content": "**adj A is the transpose of cofactors:** forgetting the transpose is the classic inverse-computation error."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): If A = [[2, 1], [3, 4]], find det(A) and A⁻¹. (3m)** — **Determinant:** |A| = (2)(4) − (1)(3) = 8 − 3 = **5** ≠ 0 ⟹ invertible. **Cofactors:** C₁₁ = 4, C₁₂ = −3, C₂₁ = −1, C₂₂ = 2; cofactor matrix [[4, −3], [−1, 2]]; **adj A = transpose = [[4, −1], [−3, 2]]**. **A⁻¹ = adj A/|A| = (1/5)[[4, −1], [−3, 2]].** Check: A·A⁻¹ = (1/5)[[8−3, −2+2], [12−12, −3+8]] = (1/5)[[5, 0], [0, 5]] = I ✓."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Show that (AB)ᵀ = BᵀAᵀ for A = [[1, 2], [0, 1]], B = [[1, 0], [3, 1]].** — AB = [[1+6, 0+2], [3, 1]] = [[7, 2], [3, 1]] ⟹ (AB)ᵀ = [[7, 3], [2, 1]]. BᵀAᵀ = [[1, 3], [0, 1]]·[[1, 0], [2, 1]] = [[1+6, 3], [2, 1]] = [[7, 3], [2, 1]] ✓ — equal, as the reversal law demands."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Solve the system x + y = 5, 2x − y = 1 by the inverse-matrix method.** — **AX = B** with A = [[1, 1], [2, −1]], X = [x, y]ᵀ, B = [5, 1]ᵀ. |A| = (1)(−1) − (1)(2) = −3 ≠ 0. adj A = [[−1, −1], [−2, 1]]. **X = A⁻¹B = (1/−3)[[−1, −1], [−2, 1]]·[5, 1]ᵀ = (1/−3)[−6, −9]ᵀ = [2, 3]ᵀ** ⟹ **x = 2, y = 3**. Check: 2 + 3 = 5 ✓, 4 − 3 = 1 ✓."
+      },
+      {
+        "type": "fact",
+        "content": "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Determinant's Inner Machinery\n\n**Minors, cofactors and the adjoint** are the moving parts inside every determinant: the expansion theorem, the product rule |AB| = |A||B|, and the inverse formula A⁻¹ = adj A/|A|. This topic builds them carefully for 3×3 and beyond."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Minors and cofactors\n\n- **Minor Mᵢⱼ:** the determinant of the submatrix left after deleting row i and column j.\n- **Cofactor:** **Cᵢⱼ = (−1)^(i+j) Mᵢⱼ** — the checkerboard sign pattern (+ − + / − + − / + − +).\n- **Theorem (Laplace expansion):** |A| = Σⱼ aᵢⱼCᵢⱼ along **any** row or column — all choices give the same value; pick the row with the most zeros.\n\n### 2.2 Adjoint\n\n- **adj A** = transpose of the cofactor matrix: (adj A)ᵢⱼ = Cⱼᵢ.\n- **Theorem (the adjoint identity):** **A·adj A = adj A·A = |A|·I** — the master identity from which the inverse formula falls out: A⁻¹ = adj A/|A| when |A| ≠ 0.\n\n### 2.3 Determinant theorems\n\n- |Aᵀ| = |A|; **|AB| = |A||B|**; |kA| = kⁿ|A| for n×n; row swap flips sign; adding a multiple of one row to another changes nothing; identical/zero rows ⟹ 0.\n- **Cramer's rule:** for AX = B with |A| ≠ 0, xᵢ = |Aᵢ|/|A| where Aᵢ replaces column i by B.\n\n### 2.4 Singularity\n\n- |A| = 0 ⟺ rows are linearly dependent ⟺ A has no inverse ⟺ AX = 0 has non-trivial solutions — one condition, four faces."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why the checkerboard sign\n\n- The sign (−1)^(i+j) compensates for the row/column swaps hidden in the submatrix; without it, expansions along different rows would disagree.\n\n### 4.2 The adjoint identity as the keystone\n\n- A·adj A = |A|I is simultaneously: the inverse formula (divide by |A|), the reason singular matrices have no inverse (division by zero), and a fast check on adj computations.\n\n### 4.3 Expansion strategy\n\n- Create zeros first (row operations that don't change |A|), then expand along the zero-rich row — the 3×3 slog becomes a 2×2 snap."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Cofactor bookkeeping for 3×3**\n\n| Position | Sign | Role |\n|---|---|---|\n| (1,1), (1,3), (2,2), (3,1), (3,3) | + | M as is |\n| (1,2), (2,1), (2,3), (3,2) | − | negate the minor |\n| adj A | transpose | (adj A)ᵢⱼ = Cⱼᵢ |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Sign pattern starts with + at (1,1):** (−1)^(1+1) = +1; the alternating pattern is + − + / − + − / + − +."
+      },
+      {
+        "type": "fact",
+        "content": "**adj A transposes the cofactor matrix:** using cofactors untransposed poisons every inverse computation."
+      },
+      {
+        "type": "fact",
+        "content": "**|kA| = kⁿ|A|:** the scalar crosses each of n rows — for 3×3, |2A| = 8|A|, not 2|A|."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): Find the cofactors of all entries of A = [[1, 2, 3], [4, 5, 6], [7, 8, 10]] and hence |A|.** — C₁₁ = +(5·10 − 6·8) = 2; C₁₂ = −(4·10 − 6·7) = −(40−42) = 2; C₁₃ = +(4·8 − 5·7) = −3; C₂₁ = −(2·10 − 3·8) = −(20−24) = 4; C₂₂ = +(1·10 − 3·7) = −11; C₂₃ = −(1·8 − 2·7) = 6; C₃₁ = +(2·6 − 3·5) = −3; C₃₂ = −(1·6 − 3·4) = 6; C₃₃ = +(1·5 − 2·4) = −3. **|A| = a₁₁C₁₁ + a₁₂C₁₂ + a₁₃C₁₃ = 2 + 4 − 9 = −3** (expanding along row 1). Any row/column gives −3 — the expansion theorem's consistency."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Verify A·adj A = |A|I for A = [[2, 1], [3, 4]].** — Cofactors: C₁₁ = 4, C₁₂ = −3, C₂₁ = −1, C₂₂ = 2 ⟹ adj A = [[4, −1], [−3, 2]]. A·adj A = [[2·4 + 1·(−3), 2·(−1) + 1·2], [3·4 + 4·(−3), 3·(−1) + 4·2]] = [[5, 0], [0, 5]] = **5I = |A|I** ✓ — the master identity, and the reason A⁻¹ = adj A/|A| works."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Solve by Cramer's rule: 2x + 3y = 8, x − y = −1.** — |A| = 2(−1) − 3(1) = −5. |A₁| (replace column 1 by B) = 8(−1) − 3(−1) = −5 ⟹ x = −5/−5 = **1**. |A₂| = 2(−1) − 8(1) = −10 ⟹ y = −10/−5 = **2**. Check: 2 + 6 = 8 ✓, 1 − 2 = −1 ✓."
+      },
+      {
+        "type": "fact",
+        "content": "Computer graphics composes transforms as matrix products - and un-composes them in reverse order, the reversal law on screen."
+      },
+      {
+        "type": "fact",
+        "content": "Cramer's rule is why determinants predate matrices historically: each unknown is a ratio of two volumes."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "(AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|"
+      },
+      {
+        "type": "formula",
+        "content": "2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]]"
+      },
+      {
+        "type": "formula",
+        "content": "A⁻¹ = adj A/|A|; AA⁻¹ = I; |A⁻¹| = 1/|A|; AX = B ⟹ X = A⁻¹B"
+      },
+      {
+        "type": "formula",
+        "content": "Cᵢⱼ = (−1)^(i+j)Mᵢⱼ; |A| = Σⱼ aᵢⱼCᵢⱼ (any row/column)"
+      },
+      {
+        "type": "formula",
+        "content": "adj A = Cᵀ; A·adj A = |A|·I; A⁻¹ = adj A/|A|"
+      },
+      {
+        "type": "formula",
+        "content": "|AB| = |A||B|; |kA| = kⁿ|A|; Cramer: xᵢ = |Aᵢ|/|A|"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+        "clarification": "x (AB)^T = A^T B^T. x (AB)^T = B^T A^T (order reverses!)."
+      },
+      {
+        "misconception": "Confusion about Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+        "clarification": "x Every matrix has an inverse. x Only square, non-singular matrices."
+      },
+      {
+        "misconception": "Confusion about Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+        "clarification": "x AB = BA always. x Matrix multiplication is NOT commutative."
+      },
+      {
+        "misconception": "Confusion about Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      },
+      {
+        "misconception": "❌ skip the key fact → ✅ transpose (ab)ᵀ = bᵀaᵀ. inverse",
+        "clarification": "a⁻¹ = adj(a)/det(a) (2×2 — [d −b; −c a]/(ad−bc)).."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "2x2 inverse: swap diagonal, negate off-diagonal, divide by |A|. |AB| = |A||B|. Solve AX = B: find |A|, adj A, multiply. Transpose and inverse: reverse the order.",
+    "Always verify A A^-1 = I after computing an inverse - the check is quick and catches transpose/cofactor slips.",
+    "Sign checkerboard from + at (1,1). Expand along zeros. adj = transpose of cofactors. |kA| = k^n |A|. Cramer: replace one column at a time.",
+    "In cofactor questions, write the sign and the minor separately before multiplying - merging them is where sign errors breed."
+  ],
+  "timeSavers": [
+    "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0.",
+    "A skew-symmetric matrix can also be symmetric only in the trivial case A = 0, since A = A^T = -A^T forces every entry to be zero.",
+    "Interchanging any two rows, or any two columns, of a matrix changes the sign of its determinant.",
+    "Multiplying one whole row of an n x n matrix by k multiplies its determinant by k, not by k^n.",
+    "The determinant of an odd-order skew-symmetric matrix is zero, even though the matrix itself need not be zero.",
+    "If |A| = 5 for a 3x3 matrix then |adj A| = 5^2 = 25, not 5, because the exponent is n - 1.",
+    "Verified PYQ: NEB 2023 (det and inverse of [[2,1],[3,4]]) - assigned to this row. Other items are NEB-style practice.",
+    "Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left.",
+    "Minor M_ij: determinant after deleting row i, column j. Cofactor C_ij = (-1)^(i+j) M_ij (checkerboard + - + / - + - / + - +). Laplace expansion: |A| = sum a_ij C_ij along any row or column - all agree; choose the zero-rich row. Adjoint: transpose of the cofactor matrix, (adj A)_ij = C_ji. Master identity: A adj A = adj A A = |A| I, giving A^-1 = adj A/|A| for |A| != 0. Determinant theorems: |A^T| = |A|; |AB| = |A||B|; |kA| = k^n |A|; row swap flips sign; row-addition changes nothing; zero/equal rows give 0. Cramer's rule: x_i = |A_i|/|A|. |A| = 0 iff rows dependent iff no inverse iff AX = 0 has non-trivial solutions.",
+    "Matrix multiplication is not commutative (AB ≠ BA in general) — but it IS associative and distributive.",
+    "Solving Ax = B needs det A ≠ 0; for 2×2 use the inverse or Cramer's rule consistently.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "The adjoint identity A adj A = |A| I is the keystone: it is the inverse formula, the singularity obstruction, and a free check on adj computations all at once.",
+    "\"A is invertible iff |A| != 0; A^-1 = adj A/|A|; (AB)^-1 = B^-1 A^-1; (AB)^T = B^T A^T.\"",
+    "\"C_ij = (-1)^(i+j) M_ij; |A| = sum a_ij C_ij along any row or column; A adj A = |A| I; A^-1 = adj A/|A|.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2023 (verified PYQ): If A = [[2, 1], [3, 4]], find det(A) and A⁻¹. (3m)** — **Determinant:** |A| = (2)(4) − (1)(3) = 8 − 3 = **5 ≠ 0** ⟹ A is non-singular and invertible. **Cofactors:** C₁₁ = +4, C₁₂ = −3, C₂₁ = −1, C₂₂ = +2 ⟹ cofactor matrix [[4, −3], [−1, 2]]; **adj A = its transpose = [[4, −1], [−3, 2]]**. **Inverse:** A⁻¹ = adj A/|A| = **(1/5)[[4, −1], [−3, 2]]**. (2×2 shortcut: swap the diagonal entries, negate the off-diagonal ones, divide by |A| — same result.) **Verification:** AA⁻¹ = (1/5)[[2·4 + 1·(−3), 2·(−1) + 1·2], [3·4 + 4·(−3), 3·(−1) + 4·2]] = (1/5)[[5, 0], [0, 5]] = **I** ✓.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Verify the reversal law (AB)ᵀ = BᵀAᵀ for A = [[1, 2], [0, 1]] and B = [[1, 0], [3, 1]].** — **Left side:** AB = [[1·1 + 2·3, 1·0 + 2·1], [0·1 + 1·3, 0·0 + 1·1]] = [[7, 2], [3, 1]]; its transpose: **(AB)ᵀ = [[7, 3], [2, 1]]**. **Right side:** Bᵀ = [[1, 3], [0, 1]], Aᵀ = [[1, 0], [2, 1]]; BᵀAᵀ = [[1·1 + 3·2, 1·0 + 3·1], [0·1 + 1·2, 0·0 + 1·1]] = **[[7, 3], [2, 1]]**. Both sides agree ✓ — the reversal law holds: transposing a product reverses the order of the factors, never preserves it.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Solve the system x + y = 5, 2x − y = 1 by the matrix (inverse) method.** — **Matrix form:** A = [[1, 1], [2, −1]], X = [x, y]ᵀ, B = [5, 1]ᵀ, so **AX = B**. **Determinant:** |A| = (1)(−1) − (1)(2) = −3 ≠ 0 ⟹ unique solution exists. **Adjoint:** cofactor matrix [[−1, −2], [−1, 1]] ⟹ **adj A = [[−1, −1], [−2, 1]]**. **Solution:** X = A⁻¹B = (1/−3)[[−1, −1], [−2, 1]]·[5, 1]ᵀ = (1/−3)[(−5 − 1), (−10 + 1)]ᵀ = (1/−3)[−6, −9]ᵀ = **[2, 3]ᵀ**. **Answer: x = 2, y = 3.** **Check in both equations:** 2 + 3 = 5 ✓ and 2(2) − 3 = 1 ✓ — the inverse method's uniqueness guarantee means no other solution can exist.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Find all cofactors of A = [[1, 2, 3], [4, 5, 6], [7, 8, 10]] and evaluate |A| by expansion.** — **Cofactors (sign × minor):** C₁₁ = +(5·10 − 6·8) = +2; C₁₂ = −(4·10 − 6·7) = −(−2) = +2; C₁₃ = +(4·8 − 5·7) = −3; C₂₁ = −(2·10 − 3·8) = +4; C₂₂ = +(1·10 − 3·7) = −11; C₂₃ = −(1·8 − 2·7) = +6; C₃₁ = +(2·6 − 3·5) = −3; C₃₂ = −(1·6 − 3·4) = +6; C₃₃ = +(1·5 − 2·4) = −3. **Expansion along row 1:** |A| = a₁₁C₁₁ + a₁₂C₁₂ + a₁₃C₁₃ = (1)(2) + (2)(2) + (3)(−3) = 2 + 4 − 9 = **−3**. **Consistency check along column 1:** (1)(2) + (4)(4) + (7)(−3) = 2 + 16 − 21 = −3 ✓ — the Laplace theorem guarantees every row/column choice yields the same determinant.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Verify the adjoint identity A·adj A = |A|·I for A = [[2, 1], [3, 4]].** — **Cofactors:** C₁₁ = +4, C₁₂ = −3, C₂₁ = −1, C₂₂ = +2 ⟹ cofactor matrix [[4, −3], [−1, 2]] ⟹ **adj A = transpose = [[4, −1], [−3, 2]]**. **Product:** A·adj A = [[2·4 + 1·(−3), 2·(−1) + 1·2], [3·4 + 4·(−3), 3·(−1) + 4·2]] = [[8 − 3, −2 + 2], [12 − 12, −3 + 8]] = **[[5, 0], [0, 5]]**. **Compare:** |A| = 8 − 3 = 5, and |A|·I = 5I = [[5, 0], [0, 5]] ✓ — the identity holds. **Why it matters:** dividing the identity by |A| gives A⁻¹ = adj A/|A| = (1/5)[[4, −1], [−3, 2]]; and when |A| = 0 the equation A·adj A = 0 admits no inverse — singularity in one line.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Solve the system 2x + 3y = 8, x − y = −1 using Cramer's rule.** — **Coefficient determinant:** |A| = |2 3; 1 −1| = (2)(−1) − (3)(1) = −5 ≠ 0 ⟹ Cramer applies. **x-determinant** (replace column 1 with B = [8, −1]): |A₁| = |8 3; −1 −1| = (8)(−1) − (3)(−1) = −8 + 3 = −5 ⟹ **x = |A₁|/|A| = −5/−5 = 1**. **y-determinant** (replace column 2): |A₂| = |2 8; 1 −1| = (2)(−1) − (8)(1) = −10 ⟹ **y = −10/−5 = 2**. **Verification:** 2(1) + 3(2) = 8 ✓ and 1 − 2 = −1 ✓. Cramer's rule works because each unknown is the ratio of two \"volumes\": the numerator measures how far B tilts the corresponding column.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "If A = [[2,3],[1,4]], then the determinant |A| is",
+      "options": [
+        "5",
+        "-5",
+        "11",
+        "1"
+      ],
+      "answer": "A",
+      "explanation": "|A| = ad - bc = 2(4) - 3(1) = 8 - 3 = 5. The value 11 comes from wrongly adding ad + bc.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "(AB)^T is equal to",
+      "options": [
+        "A^T B^T",
+        "B^T A^T",
+        "AB",
+        "BA"
+      ],
+      "answer": "B",
+      "explanation": "Transposition reverses the order of a product, because ((AB)^T)_ij = (AB)_ji = sum over k of B_jk A_ki, which is the ij entry of B^T A^T.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The inverse of the matrix A = [[1,2],[3,5]] is",
+      "options": [
+        "[[5,-2],[-3,1]]",
+        "[[-5,2],[3,-1]]",
+        "[[5,2],[3,-1]]",
+        "[[-5,-2],[-3,-1]]"
+      ],
+      "answer": "B",
+      "explanation": "|A| = 1(5) - 2(3) = -1 and adj A = [[5,-2],[-3,1]], so A^-1 = (1/-1) adj A = [[-5,2],[3,-1]]. Multiplying A by this gives the identity matrix.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If A is a 3x3 matrix with |A| = 5, then |adj A| equals",
+      "options": [
+        "25",
+        "5",
+        "15",
+        "125"
+      ],
+      "answer": "A",
+      "explanation": "The general rule is |adj A| = |A|^(n-1) for an n x n matrix, so with n = 3 this is 5^2 = 25 and not 5 or 5^3.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A square matrix A has an inverse if and only if",
+      "options": [
+        "|A| = 0",
+        "|A| != 0",
+        "A is symmetric",
+        "A is diagonal"
+      ],
+      "answer": "B",
+      "explanation": "A^-1 = (1/|A|) adj(A) requires a non-zero determinant. When |A| = 0 the matrix is singular and the division is impossible, while symmetry or diagonality says nothing about the determinant.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "AB is defined when:",
+      "options": [
+        "Both square",
+        "columns(A) = rows(B)",
+        "rows(A) = rows(B)",
+        "Always"
+      ],
+      "answer": "B",
+      "explanation": "Inner dimensions must match.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A square matrix with det = 0 is:",
+      "options": [
+        "Invertible",
+        "Singular",
+        "Symmetric",
+        "Orthogonal"
+      ],
+      "answer": "B",
+      "explanation": "Zero determinant → no inverse.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "(AB)ᵀ equals:",
+      "options": [
+        "AᵀBᵀ",
+        "BᵀAᵀ",
+        "AB",
+        "BA"
+      ],
+      "answer": "B",
+      "explanation": "Transpose reverses the product order.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0.",
+      "Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left.",
+      "**Relation:** (AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|",
+      "**Relation:** 2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]]",
+      "**Relation:** A⁻¹ = adj A/|A|; AA⁻¹ = I; |A⁻¹| = 1/|A|; AX = B ⟹ X = A⁻¹B",
+      "**Relation:** Cᵢⱼ = (−1)^(i+j)Mᵢⱼ; |A| = Σⱼ aᵢⱼCᵢⱼ (any row/column)",
+      "**Relation:** adj A = Cᵀ; A·adj A = |A|·I; A⁻¹ = adj A/|A|",
+      "**Relation:** |AB| = |A||B|; |kA| = kⁿ|A|; Cramer: xᵢ = |Aᵢ|/|A|",
+      "**1. Topic Introduction — Rectangular Arrays With Algebra** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0.",
+      "A skew-symmetric matrix can also be symmetric only in the trivial case A = 0, since A = A^T = -A^T forces every entry to be zero.",
+      "Interchanging any two rows, or any two columns, of a matrix changes the sign of its determinant.",
+      "Multiplying one whole row of an n x n matrix by k multiplies its determinant by k, not by k^n.",
+      "The determinant of an odd-order skew-symmetric matrix is zero, even though the matrix itself need not be zero."
+    ],
+    "laq8Marks": [
+      "Matrix: rectangular array, order m x n; addition entrywise for equal orders. Transpose theorems: (A^T)^T = A; (A + B)^T = A^T + B^T; (AB)^T = B^T A^T (reversal); (kA)^T = kA^T. Multiplication: (AB)_ij = sum_k a_ik b_kj, needs cols(A) = rows(B); associative, distributive, NOT commutative; AB = O does not force A = O or B = O. Determinants: 2x2 ad - bc; |A^T| = |A|; |AB| = |A||B|; row swap flips sign; zero or equal rows give 0. Inverse theorem: A invertible iff |A| != 0; A^-1 = adj A/|A| with adj A = transpose of cofactor matrix; (AB)^-1 = B^-1 A^-1; (A^-1)^-1 = A; |A^-1| = 1/|A|. Solving AX = B: X = A^-1 B, unique iff |A| != 0.",
+      "A skew-symmetric matrix can also be symmetric only in the trivial case A = 0, since A = A^T = -A^T forces every entry to be zero.",
+      "Interchanging any two rows, or any two columns, of a matrix changes the sign of its determinant.",
+      "Multiplying one whole row of an n x n matrix by k multiplies its determinant by k, not by k^n.",
+      "The determinant of an odd-order skew-symmetric matrix is zero, even though the matrix itself need not be zero.",
+      "Reversal laws share one reason: undoing \"A then B\" means undoing B first - transpose and inverse both read right to left.",
+      "**Relation:** (AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|",
+      "**Relation:** 2×2: A⁻¹ = (1/(ad−bc))[[d, −b], [−c, a]]"
+    ],
+    "mcqCheck": {
+      "question": "If A = [[2,3],[1,4]], then the determinant |A| is",
+      "options": [
+        "5",
+        "-5",
+        "11",
+        "1"
+      ],
+      "answer": "A",
+      "explanation": "|A| = ad - bc = 2(4) - 3(1) = 8 - 3 = 5. The value 11 comes from wrongly adding ad + bc."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: If A = [[2,3],[1,4]], then the determinant |A| is",
+    "saq": "5-mark SAQ: Matrices bring algebra to arrays. **Transpose** swaps rows and columns and obeys (Aᵀ)ᵀ = A, (A+B)ᵀ = Aᵀ+Bᵀ and the **reversal law (AB)ᵀ = BᵀAᵀ**; **multiplication** (AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ is associative and distributive but **never commutative**, and AB = O tolerates non-zero factors. **Determinants** — ad − bc in 2×2, cofactor expansion in 3×3 — satisfy |Aᵀ| = |A| and **|AB| = |A||B|**, with zero/equal rows forcing zero. The **inverse theorem**: A⁻¹ exists ⟺ |A| ≠ 0, computed as **adj A/|A|** (adj = transposed cofactors — NEB 2023: A = [[2,1],[3,4]] gives |A| = 5 and A⁻¹ = (1/5)[[4,−1],[−3,2]], verified by AA⁻¹ = I). Inverses reverse order too: **(AB)⁻¹ = B⁻¹A⁻¹** — socks-before-shoes logic. Linear systems become **X = A⁻¹B**, unique exactly when the determinant stands guard ≠ 0 (x = 2, y = 3 for the sample system). Use (AB)ᵀ = BᵀAᵀ; (AB)⁻¹ = B⁻¹A⁻¹; |AB| = |A||B|. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 34,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/algebra/03-matrices-and-determinants-transpose-properties-inverse.json",
+      "content/notes/concepts/class-11/mathematics/algebra/06-matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-.json"
+    ]
+  },
+  "emptySlots": []
+}

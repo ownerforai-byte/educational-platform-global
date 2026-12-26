@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "recent-trends-in-physics",
+  "unitTitle": "Recent Trends in Physics",
+  "topicSlug": "particle-physics-particles-and-antiparticles-quarks-baryons-and-mesons-and-leptons-neutrinos",
+  "topicTitle": "Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)",
+  "syllabusOrder": 115,
+  "neb": {
+    "priorityScore": 61,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Modern Physics",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 42,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/recent-trends-in-physics/01-particles-and-antiparticles-quarks-and-leptons.json",
+      "content/notes/concepts/class-11/physics/recent-trends-in-physics/01-particle-physics-particles-and-antiparticles-quarks-baryons-and-mesons-and-leptons-neutrinos.json"
+    ],
+    "noteArchives": [
+      "recent-trends-in-physics/01-particle-physics-particles-and-antiparticles-quarks-baryons-and-mesons-and-leptons-neutrinos.json",
+      "recent-trends-in-physics/01-particles-and-antiparticles-quarks-and-leptons.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/recent-trends-in-physics/topics/particle-physics-particles-and-antiparticles-quarks-baryons-and-mesons-and-leptons-neutrinos",
+    "legendHref": "/legend/class-11-notes/physics/recent-trends-in-physics/particle-physics-particles-and-antiparticles-quarks-baryons-and-mesons-and-leptons-neutrinos",
+    "exercisesHref": "/class-11-notes/physics/chapters/recent-trends-in-physics/topics/particle-physics-particles-and-antiparticles-quarks-baryons-and-mesons-and-leptons-neutrinos/exercises"
+  },
+  "notes": [
+    "**Elementary particles:** Particles with no known internal structure or substructure. They are the fundamental constituents of matter and radiation under the Standard Model of particle physics. Elementary particles fall into two classes: fermions (matter) and bosons (force carriers).",
+    "### Deep dive: the particle zoo in one table\n\nMatter is built from fermions (quarks and leptons, spin &#189;) and forces are carried by bosons (spin 1). Quarks feel the strong force and carry fractional charges (+&#8532; or &#8722;&#8531;); leptons do not feel the strong force. For every particle there is an antiparticle with the same mass and opposite charge &#8212; the positron was the first seen (1932), and the antiproton followed in 1955. Baryons (proton, neutron) are quark triplets; mesons are quark&#8211;antiquark pairs. The Standard Model needs only 12 matter fermions plus force carriers, and the 2015 Nobel Prize confirmed that even neutrinos oscillate between flavours, so they must have mass.",
+    "**The first-generation matter particles**\n\n| Particle | Type | Charge | Rest energy |\n|---|---|---|---|\n| up (u) | quark | +&#8532; e | &#8776; 2.2 MeV |\n| down (d) | quark | &#8722;&#8531; e | &#8776; 4.7 MeV |\n| electron (e&#8315;) | lepton | &#8722;1 e | 0.511 MeV |\n| neutrino (&#957;) | lepton | 0 | &lt; 1 eV |\n| proton = uud | baryon | +1 e | 938.3 MeV |\n| neutron = udd | baryon | 0 | 939.6 MeV |",
+    "**Particles vs antiparticles**\n\n| Property | Particle | Antiparticle |\n|---|---|---|\n| Mass | same | same |\n| Charge | +Q | &#8722;Q |\n| Lepton/baryon number | +1 | &#8722;1 |\n| Example | e&#8315;, p | e&#8314;, p&#772; (antiproton) |\n| Together | annihilate to &#947; | pair-create from &#947; |",
+    "```svg Matter map — quarks build baryons, leptons stand alone\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"150\" cy=\"90\" r=\"16\" fill=\"#fecaca\" stroke=\"#991b1b\"/><circle cx=\"180\" cy=\"110\" r=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><circle cx=\"150\" cy=\"130\" r=\"16\" fill=\"#fecaca\" stroke=\"#991b1b\"/><text x=\"165\" y=\"170\" fill=\"#374151\">proton = uud</text><circle cx=\"430\" cy=\"90\" r=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><circle cx=\"460\" cy=\"110\" r=\"16\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><circle cx=\"430\" cy=\"130\" r=\"16\" fill=\"#fecaca\" stroke=\"#991b1b\"/><text x=\"445\" y=\"170\" fill=\"#374151\">neutron = udd</text><circle cx=\"590\" cy=\"110\" r=\"12\" fill=\"#dcfce7\" stroke=\"#166534\"/><text x=\"590\" y=\"150\" fill=\"#166534\">e&#8315; lepton</text></g><text x=\"320\" y=\"40\" text-anchor=\"middle\" fill=\"#374151\">red = up quark (+&#8532;), blue = down quark (&#8722;&#8531;)</text><text x=\"320\" y=\"235\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">every particle has an antiparticle: same mass, opposite charge</text></svg>\n```",
+    "**Fermions (spin-$\\frac{1}{2}$):** Obey the Pauli exclusion principle. They include quarks and leptons. Quarks combine to form hadrons (baryons, mesons); leptons do not participate in the strong interaction. There are three generations of each.",
+    "**Bosons (integer spin):** Do NOT obey the exclusion principle; they can occupy the same quantum state (lasers, BEC). Force-carrying bosons: photon ($\\\\\\gamma$, EM), gluon ($g$, strong), $W^\\\\\\pm/Z^0$ (weak), and the Higgs boson ($H^0$, scalar, spin-0).",
+    "**Quarks:** Six flavors: up ($u$), down ($d$), charm ($c$), strange ($s$), top ($t$), bottom ($b$). Charges in units of $e$: $u,c,t$ have $+2/3$; $d,s,b$ have $-1/3$. They combine via the strong force (color charge) into color-neutral bound states: baryons ($qqq$, e.g., proton $=udd$, neutron $=udd$) and mesons ($q\\bar{q}$, e.g., $p = u\\bar{d}$, $K^+ = u\\bar{s}$).",
+    "**Leptons:** Six flavors: electron ($e^-$), muon ($\\\\\\mu^-$), tau ($\\tau^-$), electron neutrino ($\\nu_e$), muon neutrino ($\\nu_\\\\\\mu$), tau neutrino ($\\nu_\\tau$). Electron and its neutrino form one generation; muon and its neutrino another; tau and its neutrino the third. Unlike quarks, leptons do not experience the strong force.",
+    "**Antiparticles:** Every elementary particle has a corresponding antiparticle with the same mass (or, for the neutrino, at most a very slightly different one) but opposite quantum numbers (charge, baryon number, lepton number, strangeness, charm, bottomness, topness). The positron $e^+ = (e^-)^c$ has charge $+e$.",
+    "**Conservation laws in particle reactions:** For any reaction to occur, the following must be conserved: (1) Energy, (2) Momentum, (3) Electric charge, (4) Baryon number $B$ (in strong/EM interactions), (5) Lepton number $L$ (in EM/weak), (6) Strangeness, charm, bottomness, topness in strong interactions, (7) Color charge.",
+    "**Higgs mechanism:** The Higgs field permeates all space. Particles that interact more strongly with it (top quark, $W/Z$ bosons) are heavier; those that interact weakly (electron, photon) are lighter. The Higgs boson is the quantum excitation of this field, discovered at CERN in 2012.",
+    "**Neutrino oscillations:** The 2015 Nobel Prize in Physics was awarded to Kajita and McDonald for discovering that neutrinos have mass and change flavor (oscillate) during propagation. This required extending the Standard Model beyond its minimal form.",
+    "```svg Annihilation and pair creation — the two-way street\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M110 120 L 290 120\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"200\" y=\"105\" fill=\"#a16207\">&#947; &#8805; 1.022 MeV</text><path d=\"M290 120 L 400 60\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M290 120 L 400 180\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"430\" y=\"58\" fill=\"#1d4ed8\">e&#8315;</text><text x=\"430\" y=\"190\" fill=\"#166534\">e&#8314;</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">reverse: e&#8315;e&#8314; annihilation &#8594; two 0.511 MeV &#947; back-to-back</text></svg>\n```",
+    "## Recent trends",
+    "Modern physics branches beyond classical mechanics: quantum mechanics describes particles as probabilities, semiconductor electronics power chips, lasers use stimulated emission, superconductors carry current without resistance, and nanotechnology works at the molecule scale. These trends underpin medical imaging (MRI, PET), renewable energy (solar cells), and computing.",
+    "### Diagram: Particles and antiparticles quarks and leptons - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Particles and antiparticles quarks and leptons - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Particles and antiparticles quarks and leptons - figure 3</text>\n</svg>\n```",
+    "### Diagram: Particles and antiparticles quarks and leptons - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Particles and antiparticles quarks and leptons - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Particles and antiparticles quarks and leptons - figure 4</text>\n</svg>\n```",
+    "### Diagram: Particles and antiparticles quarks and leptons - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Particles and antiparticles quarks and leptons - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Particles and antiparticles quarks and leptons - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Periodic Table of Matter Itself\n\nAtoms are not elementary: protons and neutrons are built from **quarks**, and a whole zoo of particles — baryons, mesons, leptons, neutrinos — populates the Standard Model. Every particle has an **antiparticle**; matter is the survivor of an almost perfect matter–antimatter cancellation.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Particles and antiparticles\n\nEvery particle has an **antiparticle** with the same mass but opposite charge (and opposite quantum numbers): electron–positron, proton–antiproton, neutron–antineutron, photon (its own antiparticle). Particle–antiparticle pairs can be created from energy (≥ 2mc²) and annihilate into photons.\n\n### 2.2 The quark model\n\n- **Quarks** come in six \"flavours\": up (u, +⅔e), down (d, −⅓e), strange, charm, bottom, top. No free quark is ever observed — **confinement**.\n- **Baryons** (protons, neutrons) = 3 quarks: proton = uud (+e), neutron = udd (0).\n- **Mesons** = quark–antiquark pairs (e.g. pions) — unstable, mediating the nuclear force.\n- **Leptons** are truly elementary, feeling no strong force: electron, muon, tau, and their **neutrinos** (ν) — nearly massless, chargeless, passing through matter almost untouched (~10¹⁴ solar neutrinos cross you each second).\n\n### 2.3 The families\n\n| Family | Members | Composition | Examples |\n|---|---|---|---|\n| Baryons | 3 quarks | Composite | proton (uud), neutron (udd) |\n| Mesons | quark + antiquark | Composite | pion, kaon |\n| Leptons | elementary | — | e, μ, τ, ν_e, ν_μ, ν_τ |\n\nBaryons and mesons together are **hadrons** — particles feeling the strong force.\n\n### 2.4 Worked reasoning\n\n**Q (NEB-style):** Show that a proton's charge follows from its quark content.\nProton = uud: (+⅔e) + (+⅔e) + (−⅓e) = +e ✓. Neutron = udd: (+⅔e) + (−⅓e) + (−⅓e) = 0 ✓.\n\n**Q (NEB-style):** Why are neutrinos so hard to detect?\nThey carry no charge and almost no mass, and feel neither the strong nor the electromagnetic force — only the weak force. A neutrino can traverse light-years of lead with little chance of interaction.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 110:** pair creation/annihilation is the particle–antiparticle machinery.\n- **To Topic 109:** quark binding energy underlies nuclear mass and stability.\n- **To Topic 116:** the Big Bang produced the particle families in the first seconds.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the classification tables, quark-charge arithmetic and antiparticle definitions as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Define antiparticle with examples (2m).\n2. Distinguish baryons, mesons and leptons (3m).\n3. Quark composition of proton and neutron (2m).\n\n### 4.3 Common examination mistakes\n\n1. Calling electrons baryons — leptons are elementary and feel no strong force.\n2. Forgetting quark charges (u +⅔e, d −⅓e).\n3. Saying neutrinos are charged — they are neutral and nearly massless.",
+    "```svg Baryons are triplets; mesons are quark–antiquark pairs\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"180\" cy=\"90\" r=\"14\" fill=\"#fecaca\" stroke=\"#991b1b\"/><circle cx=\"210\" cy=\"110\" r=\"14\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><circle cx=\"180\" cy=\"130\" r=\"14\" fill=\"#fecaca\" stroke=\"#991b1b\"/><text x=\"195\" y=\"170\" fill=\"#374151\">baryon: q q q</text><circle cx=\"440\" cy=\"90\" r=\"14\" fill=\"#fecaca\" stroke=\"#991b1b\"/><circle cx=\"470\" cy=\"110\" r=\"14\" fill=\"#fbcfe8\" stroke=\"#991b1b\"/><text x=\"455\" y=\"170\" fill=\"#374151\">meson: q q&#772;</text><text x=\"320\" y=\"50\" fill=\"#6b7280\">leptons (e, &#957;) never feel the strong force</text></g></svg>\n```",
+    "### Diagram: Particle physics particles and antiparticles quarks baryons - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Particle physics particles and antiparticles quarks baryons - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Particle physics particles and antiparticles quarks baryons - figure 2</text>\n</svg>\n```",
+    "### Diagram: Particle physics particles and antiparticles quarks baryons - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Particle physics particles and antiparticles quarks baryons - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Particle physics particles and antiparticles quarks baryons - figure 3</text>\n</svg>\n```",
+    "### Diagram: Particle physics particles and antiparticles quarks baryons - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Particle physics particles and antiparticles quarks baryons - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Particle physics particles and antiparticles quarks baryons - figure 4</text>\n</svg>\n```",
+    "### Diagram: Particle physics particles and antiparticles quarks baryons - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Particle physics particles and antiparticles quarks baryons - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Particle physics particles and antiparticles quarks baryons - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Every particle has an **antiparticle** — same mass, opposite charge — created in pairs from energy (≥ 2mc²) and annihilating into photons. Matter's building blocks: **quarks** (six flavours; u +⅔e, d −⅓e), which never appear free (**confinement**). **Baryons** = 3 quarks (proton uud = +e; neutron udd = 0); **mesons** = quark–antiquark pairs (pions); both are **hadrons** feeling the strong force. **Leptons** — electron, muon, tau and their **neutrinos** — are elementary, and neutrinos are neutral, nearly massless, and so weakly interacting that 10¹⁴ pass through you each second unnoticed."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Hadrons (baryons and mesons) feel the strong force; leptons do not.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Elementary particles:** Particles with no known internal structure or substructure. They are the fundamental constituents of matter and radiation under the Standard Model of particle physics. Elementary particles fall into two classes: fermions (matter) and bosons (force carriers)."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: the particle zoo in one table\n\nMatter is built from fermions (quarks and leptons, spin &#189;) and forces are carried by bosons (spin 1). Quarks feel the strong force and carry fractional charges (+&#8532; or &#8722;&#8531;); leptons do not feel the strong force. For every particle there is an antiparticle with the same mass and opposite charge &#8212; the positron was the first seen (1932), and the antiproton followed in 1955. Baryons (proton, neutron) are quark triplets; mesons are quark&#8211;antiquark pairs. The Standard Model needs only 12 matter fermions plus force carriers, and the 2015 Nobel Prize confirmed that even neutrinos oscillate between flavours, so they must have mass."
+      },
+      {
+        "type": "fact",
+        "content": "**The first-generation matter particles**\n\n| Particle | Type | Charge | Rest energy |\n|---|---|---|---|\n| up (u) | quark | +&#8532; e | &#8776; 2.2 MeV |\n| down (d) | quark | &#8722;&#8531; e | &#8776; 4.7 MeV |\n| electron (e&#8315;) | lepton | &#8722;1 e | 0.511 MeV |\n| neutrino (&#957;) | lepton | 0 | &lt; 1 eV |\n| proton = uud | baryon | +1 e | 938.3 MeV |\n| neutron = udd | baryon | 0 | 939.6 MeV |"
+      },
+      {
+        "type": "fact",
+        "content": "**Particles vs antiparticles**\n\n| Property | Particle | Antiparticle |\n|---|---|---|\n| Mass | same | same |\n| Charge | +Q | &#8722;Q |\n| Lepton/baryon number | +1 | &#8722;1 |\n| Example | e&#8315;, p | e&#8314;, p&#772; (antiproton) |\n| Together | annihilate to &#947; | pair-create from &#947; |"
+      },
+      {
+        "type": "fact",
+        "content": "**Bosons (integer spin):** Do NOT obey the exclusion principle; they can occupy the same quantum state (lasers, BEC). Force-carrying bosons: photon ($\\\\\\gamma$, EM), gluon ($g$, strong), $W^\\\\\\pm/Z^0$ (weak), and the Higgs boson ($H^0$, scalar, spin-0)."
+      },
+      {
+        "type": "fact",
+        "content": "**Quarks:** Six flavors: up ($u$), down ($d$), charm ($c$), strange ($s$), top ($t$), bottom ($b$). Charges in units of $e$: $u,c,t$ have $+2/3$; $d,s,b$ have $-1/3$. They combine via the strong force (color charge) into color-neutral bound states: baryons ($qqq$, e.g., proton $=udd$, neutron $=udd$) and mesons ($q\\bar{q}$, e.g., $p = u\\bar{d}$, $K^+ = u\\bar{s}$)."
+      },
+      {
+        "type": "fact",
+        "content": "**Leptons:** Six flavors: electron ($e^-$), muon ($\\\\\\mu^-$), tau ($\\tau^-$), electron neutrino ($\\nu_e$), muon neutrino ($\\nu_\\\\\\mu$), tau neutrino ($\\nu_\\tau$). Electron and its neutrino form one generation; muon and its neutrino another; tau and its neutrino the third. Unlike quarks, leptons do not experience the strong force."
+      },
+      {
+        "type": "fact",
+        "content": "**Antiparticles:** Every elementary particle has a corresponding antiparticle with the same mass (or, for the neutrino, at most a very slightly different one) but opposite quantum numbers (charge, baryon number, lepton number, strangeness, charm, bottomness, topness). The positron $e^+ = (e^-)^c$ has charge $+e$."
+      },
+      {
+        "type": "fact",
+        "content": "**Conservation laws in particle reactions:** For any reaction to occur, the following must be conserved: (1) Energy, (2) Momentum, (3) Electric charge, (4) Baryon number $B$ (in strong/EM interactions), (5) Lepton number $L$ (in EM/weak), (6) Strangeness, charm, bottomness, topness in strong interactions, (7) Color charge."
+      },
+      {
+        "type": "fact",
+        "content": "**Higgs mechanism:** The Higgs field permeates all space. Particles that interact more strongly with it (top quark, $W/Z$ bosons) are heavier; those that interact weakly (electron, photon) are lighter. The Higgs boson is the quantum excitation of this field, discovered at CERN in 2012."
+      },
+      {
+        "type": "fact",
+        "content": "**Neutrino oscillations:** The 2015 Nobel Prize in Physics was awarded to Kajita and McDonald for discovering that neutrinos have mass and change flavor (oscillate) during propagation. This required extending the Standard Model beyond its minimal form."
+      },
+      {
+        "type": "fact",
+        "content": "Modern physics branches beyond classical mechanics: quantum mechanics describes particles as probabilities, semiconductor electronics power chips, lasers use stimulated emission, superconductors carry current without resistance, and nanotechnology works at the molecule scale. These trends underpin medical imaging (MRI, PET), renewable energy (solar cells), and computing."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Periodic Table of Matter Itself\n\nAtoms are not elementary: protons and neutrons are built from **quarks**, and a whole zoo of particles — baryons, mesons, leptons, neutrinos — populates the Standard Model. Every particle has an **antiparticle**; matter is the survivor of an almost perfect matter–antimatter cancellation."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Particles and antiparticles\n\nEvery particle has an **antiparticle** with the same mass but opposite charge (and opposite quantum numbers): electron–positron, proton–antiproton, neutron–antineutron, photon (its own antiparticle). Particle–antiparticle pairs can be created from energy (≥ 2mc²) and annihilate into photons.\n\n### 2.2 The quark model\n\n- **Quarks** come in six \"flavours\": up (u, +⅔e), down (d, −⅓e), strange, charm, bottom, top. No free quark is ever observed — **confinement**.\n- **Baryons** (protons, neutrons) = 3 quarks: proton = uud (+e), neutron = udd (0).\n- **Mesons** = quark–antiquark pairs (e.g. pions) — unstable, mediating the nuclear force.\n- **Leptons** are truly elementary, feeling no strong force: electron, muon, tau, and their **neutrinos** (ν) — nearly massless, chargeless, passing through matter almost untouched (~10¹⁴ solar neutrinos cross you each second).\n\n### 2.3 The families\n\n| Family | Members | Composition | Examples |\n|---|---|---|---|\n| Baryons | 3 quarks | Composite | proton (uud), neutron (udd) |\n| Mesons | quark + antiquark | Composite | pion, kaon |\n| Leptons | elementary | — | e, μ, τ, ν_e, ν_μ, ν_τ |\n\nBaryons and mesons together are **hadrons** — particles feeling the strong force.\n\n### 2.4 Worked reasoning\n\n**Q (NEB-style):** Show that a proton's charge follows from its quark content.\nProton = uud: (+⅔e) + (+⅔e) + (−⅓e) = +e ✓. Neutron = udd: (+⅔e) + (−⅓e) + (−⅓e) = 0 ✓.\n\n**Q (NEB-style):** Why are neutrinos so hard to detect?\nThey carry no charge and almost no mass, and feel neither the strong nor the electromagnetic force — only the weak force. A neutrino can traverse light-years of lead with little chance of interaction."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 110:** pair creation/annihilation is the particle–antiparticle machinery.\n- **To Topic 109:** quark binding energy underlies nuclear mass and stability.\n- **To Topic 116:** the Big Bang produced the particle families in the first seconds."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the classification tables, quark-charge arithmetic and antiparticle definitions as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Define antiparticle with examples (2m).\n2. Distinguish baryons, mesons and leptons (3m).\n3. Quark composition of proton and neutron (2m).\n\n### 4.3 Common examination mistakes\n\n1. Calling electrons baryons — leptons are elementary and feel no strong force.\n2. Forgetting quark charges (u +⅔e, d −⅓e).\n3. Saying neutrinos are charged — they are neutral and nearly massless."
+      },
+      {
+        "type": "fact",
+        "content": "Fact (Historical): The quark model was proposed by Murray Gell-Mann and George Zweig in 1964 to explain the \"particle zoo\". Gell-Mann named them \"quarks\" after the line \"Three quarks for Muster Mark\" in James Joyce's novel Finnegans Wake."
+      },
+      {
+        "type": "fact",
+        "content": "Fact (Application): PET scans create $^{64}\\text{Cu}$ or $^{18}\\text{F}$ radioisotopes that decay by positron ($e^+$) emission. The emitted $e^+$ annihilates with a tissue electron, producing two $511\\\\\\,\\text{keV}$ gamma photons detected in coincidence - a medical application of antiparticle physics."
+      },
+      {
+        "type": "fact",
+        "content": "Fact (Exam tip): For NEB particle-physics questions, know: (1) proton $= uud$, neutron $= udd$, pion $= q\\bar{q}$; (2) $m_p = 938\\\\\\,\\text{MeV}$; (3) top quark is the heaviest; (4) neutrinos oscillate and have mass."
+      },
+      {
+        "type": "fact",
+        "content": "Fact (Connection): The total mass of ordinary (baryonic) matter in the universe is only $\\\\\\sim 5\\\\\\%$ of the cosmic energy budget. Dark matter ($\\\\\\sim 27\\\\\\%$) and dark energy ($\\\\\\sim 68\\\\\\%$) dominate - this is from the Planck satellite CMB measurements. Standard Model particles are a tiny fraction."
+      },
+      {
+        "type": "fact",
+        "content": "Fact (Everyday): The cosmic microwave background (CMB) radiation we observe today - relic radiation from 380,000 years after the Big Bang - tells us the early universe was a hot quark-gluon plasma where quarks and gluons moved freely before confinement set in."
+      },
+      {
+        "type": "fact",
+        "content": "Fact (Scale): The Planck mass $m_P = \\\\\\sqrt{\\\\\\hbar c / G} \\\\\\approx 21.2\\\\\\,\\\\\\mu\\text{g}$ is the scale where quantum gravity dominates. All particles in the Standard Model have $m \\\\\\ll m_P$. The hierarchy problem - why $m_H \\\\\\ll m_P$ - is a major unsolved question in physics."
+      },
+      {
+        "type": "fact",
+        "content": "Fact (Origin): The Standard Model's $3 \\times 3$ structure (three generations of quarks and leptons) is not predicted by the theory - it's an experimental input. Why three generations? Each generation mirrors the first with increasing mass: $(u,d,s,c,b,t)$ and $(e, \\nu_e, \\\\\\mu, \\nu_\\\\\\mu, \\tau, \\nu_\\tau)$."
+      },
+      {
+        "type": "fact",
+        "content": "About 10¹⁴ solar neutrinos pass through your body every second without a single interaction."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Fermions (spin-$\\frac{1}{2}$):** Obey the Pauli exclusion principle. They include quarks and leptons. Quarks combine to form hadrons (baryons, mesons); leptons do not participate in the strong interaction. There are three generations of each."
+      },
+      {
+        "type": "formula",
+        "content": "- q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion",
+        "clarification": "The proton is made of three quarks ($uud$), but its mass is $938\\\\\\,\\text{MeV}/c^2$ while the sum of quark masses is only $\\\\\\sim 10\\\\\\,\\text{MeV}/c^2$. The missing mass (99%) comes from the strong-field interaction energy within the proton - mass is NOT just the sum of parts."
+      },
+      {
+        "misconception": "Confusion",
+        "clarification": "There are only TWO stable hadrons found in nature — protons and electrons. Free neutrons decay ($\\tau_{1/2} \\\\\\approx 14.6\\\\\\,\\text{min}$). Free quarks are never found - color confinement means they only exist inside composite particles."
+      },
+      {
+        "misconception": "Confusion",
+        "clarification": "A neutrino has almost no mass, but NOT zero mass. Oscillation experiments show $\\\\\\Delta m^2 \\neq 0$, so neutrinos must have mass. The absolute mass is unknown but $< 2\\\\\\,\\text{eV}$ (normal hierarchy)."
+      },
+      {
+        "misconception": "Confusion",
+        "clarification": "Antimatter is NOT just a sci-fi plot device. Positron emission tomography (PET) uses $e^+e^-$ annihilation ($\\\\\\gamma$-pair detection). Antiprotons are stored in the AMS-02 detector on the ISS to study cosmic rays."
+      },
+      {
+        "misconception": "Confusion",
+        "clarification": "Not all particles with the same quantum numbers can annihilate. An electron and proton (both fermions, opposite charge) can form positroniumium but cannot annihilate into pure photons - charge conservation forbids $e^- + p \\rightarrow \\\\\\gamma + \\\\\\gamma$, so they form Hydrogen instead."
+      },
+      {
+        "misconception": "Confusion",
+        "clarification": "Top quark ($t$) and bottom quark ($b$) are also called truth ($t$) and beauty ($b$) in older literature. The IUPAP standard names (top/bottom) are now universally used. Charmonium ($c\\bar{c}$) and bottomonium ($b\\bar{b}$) are real quarkonium states."
+      },
+      {
+        "misconception": "Confusion",
+        "clarification": "Color charge is an abstract SU(3) gauge charge analogous to electric charge, but with THREE types (+red, +green, +blue) instead of two. It's called \"color\" because it produces a color-force law analogous to electromagnetism - not because quarks have visible color."
+      },
+      {
+        "misconception": "Confusion",
+        "clarification": "The Standard Model explains 3 of 4 fundamental forces (EM, strong, weak) but NOT gravity. Neutrino masses require a BSM (Beyond Standard Model) extension (e.g., Majorana masses, seesaw mechanism)."
+      },
+      {
+        "misconception": "Confusion about Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)",
+        "clarification": "**Baryons = 3 quarks; mesons = quark + antiquark; leptons = elementary.**"
+      },
+      {
+        "misconception": "**No free quark has ever been isolated**",
+        "clarification": "confinement holds them inside hadrons."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"3 quarks = baryon; quark + antiquark = meson; elementary = lepton.\"",
+    "Baryon vs meson quark-count (3 vs q q̄) is the standard classification question.",
+    "Show the charge arithmetic for uud and udd — quick marks."
+  ],
+  "timeSavers": [
+    "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting.",
+    "Annihilation converts full rest mass to energy — pair production is its reverse; both conserve charge.",
+    "Matter–antimatter annihilation; quark composition of hadrons.",
+    "Leptons are fundamental; quarks build baryons/mesons.",
+    "**Every particle has an antiparticle** — same mass, opposite charge; the photon is its own antiparticle.",
+    "No verified PYQ; NEB-style practice (classification 3m, quark arithmetic 2m).",
+    "\"Hadrons (baryons and mesons) feel the strong force; leptons do not.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Question bank: particles + quarks + leptons.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Distinguish baryons, mesons and leptons with examples.** — Baryons: 3 quarks (proton uud, neutron udd). Mesons: quark–antiquark pairs (pions). Leptons: elementary, no strong force (electron, neutrinos). Baryons + mesons = hadrons.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "A proton consists of:",
+      "options": [
+        "2 up + 1 down quarks",
+        "3 up quarks",
+        "1 quark",
+        "Leptons"
+      ],
+      "answer": "A",
+      "explanation": "uud — charge +1.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Neutrinos are:",
+      "options": [
+        "Charged",
+        "Nearly massless leptons",
+        "Baryons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Weakly interacting.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A proton consists of:",
+      "options": [
+        "2 up + 1 down quarks",
+        "3 up quarks",
+        "1 quark",
+        "Leptons"
+      ],
+      "answer": "A",
+      "explanation": "uud — charge +1.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Neutrinos are:",
+      "options": [
+        "Charged",
+        "Nearly massless leptons",
+        "Baryons",
+        "Photons"
+      ],
+      "answer": "B",
+      "explanation": "Weakly interacting.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Particle Physics is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting.",
+      "**Every particle has an antiparticle** — same mass, opposite charge; the photon is its own antiparticle.",
+      "**Relation:** - q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²",
+      "**Deep dive: the particle zoo in one table** — explain with the correct term, relation and one example.",
+      "**Recent trends** — explain with the correct term, relation and one example.",
+      "**Diagram: Particles and antiparticles quarks and leptons - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Particles and antiparticles quarks and leptons - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Particles and antiparticles quarks and leptons - figure 5** — explain with the correct term, relation and one example.",
+      "**1. Topic Introduction — The Periodic Table of Matter Itself** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting.",
+      "Annihilation converts full rest mass to energy — pair production is its reverse; both conserve charge.",
+      "**Key relation:** - q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²",
+      "**Every particle has an antiparticle** — same mass, opposite charge; the photon is its own antiparticle.",
+      "**Relation:** - q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²"
+    ],
+    "laq8Marks": [
+      "u (+⅔e), d (−⅓e); proton uud, neutron udd; neutrinos weakly interacting.",
+      "Annihilation converts full rest mass to energy — pair production is its reverse; both conserve charge.",
+      "**Key relation:** - q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²",
+      "**Every particle has an antiparticle** — same mass, opposite charge; the photon is its own antiparticle.",
+      "**Relation:** - q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc²",
+      "**Deep dive: the particle zoo in one table** — explain with the correct term, relation and one example.",
+      "**Recent trends** — explain with the correct term, relation and one example.",
+      "**Diagram: Particles and antiparticles quarks and leptons - figure 3** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "A proton consists of:",
+      "options": [
+        "2 up + 1 down quarks",
+        "3 up quarks",
+        "1 quark",
+        "Leptons"
+      ],
+      "answer": "A",
+      "explanation": "uud — charge +1."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: A proton consists of:",
+    "saq": "5-mark SAQ: Every particle has an **antiparticle** — same mass, opposite charge — created in pairs from energy (≥ 2mc²) and annihilating into photons. Matter's building blocks: **quarks** (six flavours; u +⅔e, d −⅓e), which never appear free (**confinement**). **Baryons** = 3 quarks (proton uud = +e; neutron udd = 0); **mesons** = quark–antiquark pairs (pions); both are **hadrons** feeling the strong force. **Leptons** — electron, muon, tau and their **neutrinos** — are elementary, and neutrinos are neutral, nearly massless, and so weakly interacting that 10¹⁴ pass through you each second unnoticed. Use - q_u = +⅔e; q_d = −⅓e\n- Proton = uud (+e); Neutron = udd (0)\n- Pair threshold: 2mc². Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Particle physics: particles and antiparticles, quarks (baryons and mesons) and leptons (neutrinos)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 28,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/recent-trends-in-physics/01-particles-and-antiparticles-quarks-and-leptons.json",
+      "content/notes/concepts/class-11/physics/recent-trends-in-physics/01-particle-physics-particles-and-antiparticles-quarks-baryons-and-mesons-and-leptons-neutrinos.json"
+    ]
+  },
+  "emptySlots": []
+}

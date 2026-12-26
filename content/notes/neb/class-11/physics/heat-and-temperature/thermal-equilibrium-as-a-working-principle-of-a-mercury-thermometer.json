@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "heat-and-temperature",
+  "unitTitle": "Heat and Temperature",
+  "topicSlug": "thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer",
+  "topicTitle": "Thermal equilibrium as a working principle of a mercury thermometer",
+  "syllabusOrder": 45,
+  "neb": {
+    "priorityScore": 46,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Heat and Thermodynamics",
+    "contentAreaMarks": 15,
+    "relevance": 70,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/heat-and-temperature/03-thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer.json"
+    ],
+    "noteArchives": [
+      "heat-and-temperature/03-thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/heat-and-temperature/topics/thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer",
+    "legendHref": "/legend/class-11-notes/physics/heat-and-temperature/thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer",
+    "exercisesHref": "/class-11-notes/physics/chapters/heat-and-temperature/topics/thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Reading Temperature by Equilibrium\n\nA mercury thermometer does not \"measure\" temperature directly — it *joins* the body it touches, reaches thermal equilibrium with it, and then displays its own temperature. The zeroth law guarantees that this shared temperature equals the body's. The scale calibration then converts mercury length to degrees.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Working principle\n\n1. **Thermal contact:** the bulb is placed in contact with the body; heat flows between them until **thermal equilibrium** (zeroth law: the thermometer then reads the body's temperature).\n2. **Thermometric property:** mercury expands **uniformly** with temperature — its length in a fine capillary is the thermometric property. (Other choices: electrical resistance, gas pressure, thermo-emf.)\n3. **Scale calibration:** two fixed points — ice point (0 °C) and steam point (100 °C) at normal pressure — divided into equal divisions on the assumption of uniform expansion.\n\n### 2.2 Properties that make mercury suitable\n\n- Uniform expansion over a wide range (−39 °C to 357 °C — liquid across the whole Celsius range).\n- Opaque and shiny — easily read.\n- Does not wet glass (clean meniscus).\n- Good thermal conductor — quick equilibrium; small specific heat capacity — responds fast with minimal heat drain.\n- Low vapour pressure at high temperatures.\n\n**Why not water?** Water wets glass, expands non-uniformly (anomalous below 4 °C), and freezes at 0 °C.\n\n### 2.3 Non-ideal thermometer calibration (NEB 2023)\n\nA real thermometer may read $R_1$ at the ice point (true 0 °C) and $R_2$ at the steam point (true 100 °C). Assuming linear behaviour between the fixed points, the true temperature $T$ maps to reading $R$:\n$$R = R_1 + \\frac{R_2 - R_1}{100}\\,T \\quad\\Longleftrightarrow\\quad T = \\frac{100(R - R_1)}{R_2 - R_1}$$\n\n### 2.4 Worked numerical (NEB 2023)\n\n**Q (3m, 2023):** A thermometer reads −5 °C when placed in ice water and 105 °C in boiling water. What reading does it give when placed in a liquid at 40 °C?\n- Scale factor: $\\dfrac{105 - (-5)}{100} = \\dfrac{110}{100} = 1.1$ °C reading per °C true\n- $R = -5 + 1.1 \\times 40 = -5 + 44 = \\boxed{39\\ °C}$",
+    "## 3. Conceptual Relationships\n\n- **To Topic 44:** the zeroth law is the logical foundation of the reading.\n- **To Thermal expansion (Unit 10):** mercury's expansion coefficient sets the scale spacing.\n- **To Temperature scales:** the same fixed-point logic builds kelvin and Fahrenheit scales.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Heat | Thermometer | A thermometer reads −5 °C when placed in ice water and 105 °C in boiling water. What reading does it give when placed in a liquid at 40 °C? | 3 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Explain the working principle of a mercury thermometer (3m).\n2. Why is mercury preferred over water? (2m)\n3. Reverse numerical: true temperature from a faulty reading (3m).\n\n### 4.3 Common examination mistakes\n\n1. Dividing by 110 instead of 100 for the scale factor — the *true* range is 100 °C.\n2. Forgetting the offset (−5) when computing the reading.\n3. Saying the thermometer \"measures heat\" — it reads its own equilibrium temperature.",
+    "**Thermometry — scales classified**\n\n| Scale | Fixed points | Relation |\n|---|---|---|\n| Celsius | 0 and 100 | C/100 |\n| Fahrenheit | 32 and 212 | (F - 32)/180 |\n| Kelvin | 273.15 and 373.15 | K = C + 273.15 |",
+    "## Heat and temperature",
+    "Temperature measures average kinetic energy; heat is energy transferred because of a temperature difference. They are different: a sparkler and a bathtub at the same temperature hold very different heat. Celsius and Kelvin scales relate as K = °C + 273. Matter expands when heated; heat flows from hot to cold by conduction, convection and radiation until equilibrium.",
+    "## Diagrams",
+    "### Diagram: Thermal equilibrium as a working principle of - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal equilibrium as a working principle of - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal equilibrium as a working principle of - figure 1</text>\n</svg>\n```",
+    "### Diagram: Thermal equilibrium as a working principle of - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal equilibrium as a working principle of - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal equilibrium as a working principle of - figure 2</text>\n</svg>\n```",
+    "### Diagram: Thermal equilibrium as a working principle of - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal equilibrium as a working principle of - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal equilibrium as a working principle of - figure 3</text>\n</svg>\n```",
+    "### Diagram: Thermal equilibrium as a working principle of - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal equilibrium as a working principle of - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal equilibrium as a working principle of - figure 4</text>\n</svg>\n```",
+    "### Diagram: Thermal equilibrium as a working principle of - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Thermal equilibrium as a working principle of - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Thermal equilibrium as a working principle of - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "A mercury thermometer works by **thermal equilibrium**: bulb in contact with the body, heat flows until temperatures match, and the zeroth law guarantees the thermometer's temperature then equals the body's. Mercury's **uniform expansion** in a capillary is the thermometric property, calibrated at the ice and steam points (0 °C, 100 °C). Mercury is chosen for its wide liquid range (−39 to 357 °C), opacity, non-wetting and low specific heat. A faulty thermometer is rescued by linear interpolation: reading $R = R_1 + \\frac{(R_2-R_1)T}{100}$ — for one reading −5 °C at ice and 105 °C at steam, true 40 °C shows as 39 °C (NEB 2023)."
+  ],
+  "specificConditions": [
+    "Thermal Equilibrium Condition: The thermometer must be in good thermal contact with the body and left undisturbed until the mercury column becomes steady (no further change in level).",
+    "Uniform Bore Assumption: The capillary tube must have uniform cross-section so that equal temperature changes produce equal changes in mercury column length.",
+    "No Heat Loss: The thermometer should not exchange significant heat with the surroundings during measurement — ideally it measures only the body's temperature.",
+    "Range Limitation: Mercury thermometers are suitable for approximately -39°C to 357°C. Outside this range, mercury freezes or boils."
+  ],
+  "importantStatements": [
+    "\"A thermometer measures its own temperature at equilibrium, which the zeroth law equates with the body's.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Reading Temperature by Equilibrium\n\nA mercury thermometer does not \"measure\" temperature directly — it *joins* the body it touches, reaches thermal equilibrium with it, and then displays its own temperature. The zeroth law guarantees that this shared temperature equals the body's. The scale calibration then converts mercury length to degrees."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 44:** the zeroth law is the logical foundation of the reading.\n- **To Thermal expansion (Unit 10):** mercury's expansion coefficient sets the scale spacing.\n- **To Temperature scales:** the same fixed-point logic builds kelvin and Fahrenheit scales."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Heat | Thermometer | A thermometer reads −5 °C when placed in ice water and 105 °C in boiling water. What reading does it give when placed in a liquid at 40 °C? | 3 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Explain the working principle of a mercury thermometer (3m).\n2. Why is mercury preferred over water? (2m)\n3. Reverse numerical: true temperature from a faulty reading (3m).\n\n### 4.3 Common examination mistakes\n\n1. Dividing by 110 instead of 100 for the scale factor — the *true* range is 100 °C.\n2. Forgetting the offset (−5) when computing the reading.\n3. Saying the thermometer \"measures heat\" — it reads its own equilibrium temperature."
+      },
+      {
+        "type": "fact",
+        "content": "**Thermometry — scales classified**\n\n| Scale | Fixed points | Relation |\n|---|---|---|\n| Celsius | 0 and 100 | C/100 |\n| Fahrenheit | 32 and 212 | (F - 32)/180 |\n| Kelvin | 273.15 and 373.15 | K = C + 273.15 |"
+      },
+      {
+        "type": "fact",
+        "content": "Temperature measures average kinetic energy; heat is energy transferred because of a temperature difference. They are different: a sparkler and a bathtub at the same temperature hold very different heat. Celsius and Kelvin scales relate as K = °C + 273. Matter expands when heated; heat flows from hot to cold by conduction, convection and radiation until equilibrium."
+      },
+      {
+        "type": "fact",
+        "content": "Mercury is liquid from −39 °C to 357 °C — spanning every ordinary temperature; alcohol thermometers extend to −115 °C."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Working principle\n\n1. **Thermal contact:** the bulb is placed in contact with the body; heat flows between them until **thermal equilibrium** (zeroth law: the thermometer then reads the body's temperature).\n2. **Thermometric property:** mercury expands **uniformly** with temperature — its length in a fine capillary is the thermometric property. (Other choices: electrical resistance, gas pressure, thermo-emf.)\n3. **Scale calibration:** two fixed points — ice point (0 °C) and steam point (100 °C) at normal pressure — divided into equal divisions on the assumption of uniform expansion.\n\n### 2.2 Properties that make mercury suitable\n\n- Uniform expansion over a wide range (−39 °C to 357 °C — liquid across the whole Celsius range).\n- Opaque and shiny — easily read.\n- Does not wet glass (clean meniscus).\n- Good thermal conductor — quick equilibrium; small specific heat capacity — responds fast with minimal heat drain.\n- Low vapour pressure at high temperatures.\n\n**Why not water?** Water wets glass, expands non-uniformly (anomalous below 4 °C), and freezes at 0 °C.\n\n### 2.3 Non-ideal thermometer calibration (NEB 2023)\n\nA real thermometer may read $R_1$ at the ice point (true 0 °C) and $R_2$ at the steam point (true 100 °C). Assuming linear behaviour between the fixed points, the true temperature $T$ maps to reading $R$:\n$$R = R_1 + \\frac{R_2 - R_1}{100}\\,T \\quad\\Longleftrightarrow\\quad T = \\frac{100(R - R_1)}{R_2 - R_1}$$\n\n### 2.4 Worked numerical (NEB 2023)\n\n**Q (3m, 2023):** A thermometer reads −5 °C when placed in ice water and 105 °C in boiling water. What reading does it give when placed in a liquid at 40 °C?\n- Scale factor: $\\dfrac{105 - (-5)}{100} = \\dfrac{110}{100} = 1.1$ °C reading per °C true\n- $R = -5 + 1.1 \\times 40 = -5 + 44 = \\boxed{39\\ °C}$"
+      },
+      {
+        "type": "formula",
+        "content": "- R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**The thermometer reads its own temperature**",
+        "clarification": "trusted only because equilibrium makes it equal to the body's."
+      },
+      {
+        "misconception": "Confusion about Thermal equilibrium as a working principle of a mercury thermometer",
+        "clarification": "**True range is 100 °C** even when the faulty scale spans 110 reading-degrees."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Scale factor = (R₂−R₁)/100; then R = R₁ + factor × T.\"",
+    "The 2023 numerical is the pattern: two fixed points, linear map, one substitution."
+  ],
+  "timeSavers": [
+    "Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+    "Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C.",
+    "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry.",
+    "Verified PYQ: faulty-thermometer numerical (2023, 3m).",
+    "**Linear interpolation between fixed points** rescues any faulty thermometer — the 2023 numerical pattern.",
+    "\"A thermometer measures its own temperature at equilibrium, which the zeroth law equates with the body's.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A faulty thermometer reads 4 °C in melting ice and 98 °C in steam. What is the true temperature when it reads 60 °C?** — T = 100(60−4)/(98−4) = 5600/94 = 59.6 °C.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "A mercury thermometer works on the principle of:",
+      "options": [
+        "Thermal conduction",
+        "Thermal equilibrium and expansion",
+        "Thermal radiation",
+        "Thermal convection"
+      ],
+      "answer": "B",
+      "explanation": "Mercury reaches thermal equilibrium with the body and expands, moving the column.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The zeroth law of thermodynamics establishes:",
+      "options": [
+        "Energy conservation",
+        "Temperature as measurable",
+        "Entropy increases",
+        "Heat flows hot to cold"
+      ],
+      "answer": "B",
+      "explanation": "Zeroth law establishes that temperature is a valid, transitive measurable property.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Mercury is preferred in thermometers because:",
+      "options": [
+        "It wets glass",
+        "Uniform expansion",
+        "Expands when cooled",
+        "Freezes at 0°C"
+      ],
+      "answer": "B",
+      "explanation": "Mercury has uniform thermal expansion, doesn't wet glass, and has a wide liquid range.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two fixed points for calibrating a Celsius thermometer:",
+      "options": [
+        "0°C and 50°C",
+        "0°C and 100°C",
+        "32°F and 212°F",
+        "-273°C and 100°C"
+      ],
+      "answer": "B",
+      "explanation": "Ice point (0°C) and steam point (100°C) are the two fixed points.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Parallax error in thermometer reading:",
+      "options": [
+        "Reading from an angle",
+        "Mercury sticking to glass",
+        "Thermometer too short",
+        "Wrong scale"
+      ],
+      "answer": "A",
+      "explanation": "Parallax error occurs when the scale is viewed from an angle instead of at eye level.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+      "Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C.",
+      "**Linear interpolation between fixed points** rescues any faulty thermometer — the 2023 numerical pattern.",
+      "Thermal Equilibrium Condition: The thermometer must be in good thermal contact with the body and left undisturbed until the mercury column becomes steady (no further change in level).",
+      "Uniform Bore Assumption: The capillary tube must have uniform cross-section so that equal temperature changes produce equal changes in mercury column length.",
+      "No Heat Loss: The thermometer should not exchange significant heat with the surroundings during measurement — ideally it measures only the body's temperature.",
+      "Range Limitation: Mercury thermometers are suitable for approximately -39°C to 357°C. Outside this range, mercury freezes or boils.",
+      "**Relation:** - R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)",
+      "**1. Topic Introduction — Reading Temperature by Equilibrium** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+      "Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C.",
+      "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry.",
+      "**Key relation:** - R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)",
+      "**Linear interpolation between fixed points** rescues any faulty thermometer — the 2023 numerical pattern."
+    ],
+    "laq8Marks": [
+      "Principle: thermal contact → equilibrium → mercury length = thermometric property.",
+      "Faulty scale: R = R₁ + (R₂−R₁)T/100; NEB 2023: −5, 105 → 39 °C at true 40 °C.",
+      "Mercury thermometer works because thermal equilibrium transfers the body's temperature to the bulb — link Zeroth law to thermometry.",
+      "**Key relation:** - R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁)",
+      "**Linear interpolation between fixed points** rescues any faulty thermometer — the 2023 numerical pattern.",
+      "Thermal Equilibrium Condition: The thermometer must be in good thermal contact with the body and left undisturbed until the mercury column becomes steady (no further change in level).",
+      "Uniform Bore Assumption: The capillary tube must have uniform cross-section so that equal temperature changes produce equal changes in mercury column length.",
+      "No Heat Loss: The thermometer should not exchange significant heat with the surroundings during measurement — ideally it measures only the body's temperature."
+    ],
+    "mcqCheck": {
+      "question": "A mercury thermometer works on the principle of:",
+      "options": [
+        "Thermal conduction",
+        "Thermal equilibrium and expansion",
+        "Thermal radiation",
+        "Thermal convection"
+      ],
+      "answer": "B",
+      "explanation": "Mercury reaches thermal equilibrium with the body and expands, moving the column."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: A mercury thermometer works on the principle of:",
+    "saq": "5-mark SAQ: A mercury thermometer works by **thermal equilibrium**: bulb in contact with the body, heat flows until temperatures match, and the zeroth law guarantees the thermometer's temperature then equals the body's. Mercury's **uniform expansion** in a capillary is the thermometric property, calibrated at the ice and steam points (0 °C, 100 °C). Mercury is chosen for its wide liquid range (−39 to 357 °C), opacity, non-wetting and low specific heat. A faulty thermometer is rescued by linear interpolation: reading $R = R_1 + \\frac{(R_2-R_1)T}{100}$ — for one reading −5 °C at ice and 105 °C at steam, true 40 °C shows as 39 °C (NEB 2023). Use - R = R₁ + (R₂ − R₁)T/100\n- T = 100(R − R₁)/(R₂ − R₁). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Thermal equilibrium as a working principle of a mercury thermometer\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 13,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/heat-and-temperature/03-thermal-equilibrium-as-a-working-principle-of-a-mercury-thermometer.json"
+    ]
+  },
+  "emptySlots": []
+}

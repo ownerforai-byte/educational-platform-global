@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "aromatic-hydrocarbons",
+  "unitTitle": "Aromatic Hydrocarbons",
+  "topicSlug": "huckel-s-rule-of-aromaticity",
+  "topicTitle": "Huckel's rule of aromaticity",
+  "syllabusOrder": 122,
+  "neb": {
+    "priorityScore": 61,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/aromatic-hydrocarbons/02-huckel-s-rule-of-aromaticity.json"
+    ],
+    "noteArchives": [
+      "aromatic-hydrocarbons/02-huckel-s-rule-of-aromaticity.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/aromatic-hydrocarbons/topics/huckel-s-rule-of-aromaticity",
+    "legendHref": "/legend/class-11-notes/chemistry/aromatic-hydrocarbons/huckel-s-rule-of-aromaticity",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/aromatic-hydrocarbons/topics/huckel-s-rule-of-aromaticity/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Hückel's Rule: The Count That Decides\n\nHückel's rule is the aromaticity test: **a planar, cyclic, fully conjugated system is aromatic if its π-electron count is 4n + 2** (n = 0, 1, 2, ...), and antiaromatic if 4n. Benzene's six π electrons (4·1 + 2) pass; the rule extends the verdict beyond benzene to ions and heterocycles.",
+    "## 2. Theorem Mirror\n\n- **Statement:** planarity + cyclic conjugation + 4n + 2 π electrons ⟹ aromatic stabilisation.\n- **Benzene:** six sp² carbons each donate one p electron ⟹ 6 π = 4(1) + 2 ✓.\n- **Extension to ions:** cyclopentadienyl *anion* C₅H₅⁻ — six π electrons (two from the negative carbon's lone pair) ⟹ aromatic; cycloheptatrienyl *cation* (tropylium) C₇H₇⁺ — six π electrons (one carbon's empty p orbital) ⟹ aromatic.\n- **Heterocycles:** pyridine — the nitrogen's lone pair sits in an sp² orbital *outside* the π system; six ring π electrons ⟹ aromatic. Pyrrole — the nitrogen's lone pair *is* the π system's sixth pair... contributing two electrons; four from the two double bonds + 2 = 6 ⟹ aromatic.",
+    "## 3. Deep Conceptual — Where the Electrons Come From Is the Whole Game\n\n- The count is not \"count the double bonds\" — it is \"count the electrons in the cyclic p system.\" A lone pair may contribute two (pyrrole's NH), zero (pyridine's N lone pair locked in sp² outside), or the charge may supply them (C₅H₅⁻) or remove them (tropylium's C⁺ contributes an *empty* p orbital — zero electrons but completing the conjugation).\n- **Why 4n + 2 and not 4n:** filling the delocalised π molecular orbitals — for a cyclic system, the orbitals close into pairs above and below the non-bonding level; 4n + 2 electrons exactly fill the bonding set with a closed shell, while 4n leaves a degenerate half-filled pair — the open shell that *costs* energy (antiaromaticity). The rule is Hückel molecular-orbital theory compressed into one integer.",
+    "### Deep dive — counting π electrons correctly\n\nHückel's rule (4n + 2 π electrons, n = 0, 1, 2, …) is easy to state and easy to get wrong, because the electron count depends on how each ring atom contributes:\n\n- A neutral sp² carbon in a double bond contributes **1 π electron**.\n- A carbocation carbon (empty p orbital) contributes **0**; a carbanion carbon (lone pair in p) contributes **2**.\n- A heteroatom (O, N, S) contributes its **lone pair only if that pair sits in a p orbital** and is not already used inside the ring σ framework: pyridine's N lone pair is in an sp² orbital in the ring plane, so pyridine is aromatic on its 6 ring electrons alone; pyrrole's N lone pair *is* the π system, so it also counts 6.\n\nWork the count twice for every charged species — the exam favourite is cyclopentadiene versus cyclopentadienyl anion versus cyclopentadienyl cation (non-aromatic 4 / aromatic 6 / anti-aromatic 4). Note also that 4n+2 counts *π* electrons, not atoms: naphthalene has 10 ring carbons but 10 π electrons, still 4n+2 with n = 2.",
+    "**π-electron contribution of common ring atoms**\n\n| Ring atom / fragment | Hybridisation | π electrons contributed | Example |\n|---|---|---|---|\n| sp² carbon in C=C | sp² | 1 | benzene (6 × 1 = 6) |\n| Carbocation carbon (C⁺) | sp², empty p | 0 | tropylium C₇H₇⁺: 7 sp² C but 6 π e⁻ total |\n| Carbanion carbon (C⁻) | sp², lone pair in p | 2 | C₅H₅⁻ → 4 + 2 = 6 |\n| Pyridine N | sp², lone pair in ring plane | 1 (from the C=N pair) | pyridine = 6 |\n| Pyrrole N–H | sp², lone pair in p | 2 | pyrrole = 4 + 2 = 6 |\n| sp³ carbon | sp³ (no p orbital) | 0 and breaks conjugation | cyclopentadiene = non-aromatic |",
+    "## 4. Deep Conceptual — The Rule's Counterexamples Are Its Credentials\n\n- **Cyclobutadiene:** 4 π = 4n, forced planar ⟹ antiaromatic — rectangular, with alternating long/short bonds, desperately trying to localise.\n- **Cyclooctatetraene:** 8 π = 4n, but puckers into a tub ⟹ non-aromatic, behaves like four isolated double bonds. The molecule *chooses* non-aromaticity over antiaromaticity — proof that the 4n planar state is genuinely destabilised.\n- **The rule needs all three preconditions:** a 4n + 2 count on a *non-planar* or *non-conjugated* ring is not aromatic — the count alone is never sufficient.",
+    "## 5. Worked Example Types\n\n- **Type A — state and apply:** quote the rule, count, verdict (the verified PYQ pattern).\n- **Type B — ion counting:** C₅H₅⁻, C₇H₇⁺, C₃H₃⁺ (2 π, aromatic).\n- **Type C — heterocycle counting:** pyridine vs pyrrole lone-pair disposition.\n- **Type D — counterexample diagnosis:** 4n planar (antiaromatic) vs puckered (non-aromatic).",
+    "```svg Hückel ladder — 2, 6 and 10 π-electron rings are aromatic; 4 and 8 are anti-aromatic\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"16\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><g stroke=\"#1d4ed8\" stroke-width=\"3\" fill=\"none\"><circle cx=\"90\" cy=\"110\" r=\"38\"/><circle cx=\"240\" cy=\"110\" r=\"38\"/><circle cx=\"390\" cy=\"110\" r=\"38\"/><circle cx=\"540\" cy=\"110\" r=\"38\"/></g><g font-size=\"15\" fill=\"#111827\" text-anchor=\"middle\"><text x=\"90\" y=\"115\">2e&#8722;</text><text x=\"240\" y=\"115\">4e&#8722;</text><text x=\"390\" y=\"115\">6e&#8722;</text><text x=\"540\" y=\"115\">8e&#8722;</text></g><g font-size=\"14\" text-anchor=\"middle\"><text x=\"90\" y=\"185\" fill=\"#166534\">aromatic (n=0)</text><text x=\"240\" y=\"185\" fill=\"#991b1b\">anti-aromatic (n=1)</text><text x=\"390\" y=\"185\" fill=\"#166534\">aromatic (n=1)</text><text x=\"540\" y=\"185\" fill=\"#991b1b\">anti-aromatic (n=2)</text></g><g font-size=\"13\" fill=\"#374151\" text-anchor=\"middle\"><text x=\"90\" y=\"205\">C&#8323;H&#8323;&#8314;</text><text x=\"240\" y=\"205\">cyclobutadiene</text><text x=\"390\" y=\"205\">benzene, C&#8325;H&#8325;&#8722;, pyrrole</text><text x=\"540\" y=\"205\">C&#8328;H&#8328;&#178;&#8722; (if planar)</text></g><text x=\"320\" y=\"260\" text-anchor=\"middle\" fill=\"#111827\" font-size=\"16\">rule: 4n + 2 π electrons in a planar, fully conjugated ring &#8594; aromatic</text><text x=\"320\" y=\"286\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"14\">4n &#8594; anti-aromatic (destabilised); any broken loop &#8594; non-aromatic</text><text x=\"320\" y=\"330\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"14\">cyclooctatetraene avoids anti-aromaticity by folding into a tub — non-planar, non-aromatic</text></svg>\n```",
+    "## 6. Common Confusions\n\n**\"Pyridine's lone pair counts\":** it does not — it occupies the sp² orbital in the ring plane, orthogonal to the π system; the ring's six π electrons come from the five C–H carbons and the N's one p electron. **\"4n + 2 is enough\":** planarity and conjugation are co-requirements — the rule is a conjunction, not a single test.",
+    "## Aromatic hydrocarbons",
+    "Benzene (C6H6) is aromatic: planar, cyclic, fully conjugated with 6π electrons satisfying Hückel's 4n+2 rule, drawn as a hexagon with alternating double bonds or a circle. Aromatics prefer substitution over addition (it keeps the stable ring). Electrophilic substitution (nitration, halogenation, sulphonation, Friedel-Crafts) proceeds via a Wheland intermediate; activating groups (-OH, -CH3) direct ortho/para, deactivating groups (-NO2, -COOH) direct meta.",
+    "### Diagram: Huckel s rule of aromaticity - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Huckel s rule of aromaticity - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Huckel s rule of aromaticity - figure 2</text>\n</svg>\n```",
+    "### Diagram: Huckel s rule of aromaticity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Huckel s rule of aromaticity - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Huckel s rule of aromaticity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Huckel s rule of aromaticity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Huckel s rule of aromaticity - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Huckel s rule of aromaticity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Huckel s rule of aromaticity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Huckel s rule of aromaticity - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Huckel s rule of aromaticity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Hückel's rule is a conjunction — planar, cyclic, conjugated, and 4n + 2 π electrons — with 4n marking antiaromaticity. The counting discipline is the skill: lone pairs contribute two only when they sit in the p system (pyrrole) and zero when locked in-plane (pyridine); a charge supplies two (C₅H₅⁻) or supplies a vacancy (C₇H₇⁺), both reaching the magic six. The rule's MO origin is the closed shell at 4n + 2, and its credentials are the counterexamples — cyclobutadiene's forced antiaromaticity and cyclooctatetraene's tub-shaped escape."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The rule is a conjunction: planarity AND cyclic conjugation AND 4n + 2 - no single clause decides."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Hückel's Rule: The Count That Decides\n\nHückel's rule is the aromaticity test: **a planar, cyclic, fully conjugated system is aromatic if its π-electron count is 4n + 2** (n = 0, 1, 2, ...), and antiaromatic if 4n. Benzene's six π electrons (4·1 + 2) pass; the rule extends the verdict beyond benzene to ions and heterocycles."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Theorem Mirror\n\n- **Statement:** planarity + cyclic conjugation + 4n + 2 π electrons ⟹ aromatic stabilisation.\n- **Benzene:** six sp² carbons each donate one p electron ⟹ 6 π = 4(1) + 2 ✓.\n- **Extension to ions:** cyclopentadienyl *anion* C₅H₅⁻ — six π electrons (two from the negative carbon's lone pair) ⟹ aromatic; cycloheptatrienyl *cation* (tropylium) C₇H₇⁺ — six π electrons (one carbon's empty p orbital) ⟹ aromatic.\n- **Heterocycles:** pyridine — the nitrogen's lone pair sits in an sp² orbital *outside* the π system; six ring π electrons ⟹ aromatic. Pyrrole — the nitrogen's lone pair *is* the π system's sixth pair... contributing two electrons; four from the two double bonds + 2 = 6 ⟹ aromatic."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Deep Conceptual — Where the Electrons Come From Is the Whole Game\n\n- The count is not \"count the double bonds\" — it is \"count the electrons in the cyclic p system.\" A lone pair may contribute two (pyrrole's NH), zero (pyridine's N lone pair locked in sp² outside), or the charge may supply them (C₅H₅⁻) or remove them (tropylium's C⁺ contributes an *empty* p orbital — zero electrons but completing the conjugation).\n- **Why 4n + 2 and not 4n:** filling the delocalised π molecular orbitals — for a cyclic system, the orbitals close into pairs above and below the non-bonding level; 4n + 2 electrons exactly fill the bonding set with a closed shell, while 4n leaves a degenerate half-filled pair — the open shell that *costs* energy (antiaromaticity). The rule is Hückel molecular-orbital theory compressed into one integer."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — counting π electrons correctly\n\nHückel's rule (4n + 2 π electrons, n = 0, 1, 2, …) is easy to state and easy to get wrong, because the electron count depends on how each ring atom contributes:\n\n- A neutral sp² carbon in a double bond contributes **1 π electron**.\n- A carbocation carbon (empty p orbital) contributes **0**; a carbanion carbon (lone pair in p) contributes **2**.\n- A heteroatom (O, N, S) contributes its **lone pair only if that pair sits in a p orbital** and is not already used inside the ring σ framework: pyridine's N lone pair is in an sp² orbital in the ring plane, so pyridine is aromatic on its 6 ring electrons alone; pyrrole's N lone pair *is* the π system, so it also counts 6.\n\nWork the count twice for every charged species — the exam favourite is cyclopentadiene versus cyclopentadienyl anion versus cyclopentadienyl cation (non-aromatic 4 / aromatic 6 / anti-aromatic 4). Note also that 4n+2 counts *π* electrons, not atoms: naphthalene has 10 ring carbons but 10 π electrons, still 4n+2 with n = 2."
+      },
+      {
+        "type": "fact",
+        "content": "**π-electron contribution of common ring atoms**\n\n| Ring atom / fragment | Hybridisation | π electrons contributed | Example |\n|---|---|---|---|\n| sp² carbon in C=C | sp² | 1 | benzene (6 × 1 = 6) |\n| Carbocation carbon (C⁺) | sp², empty p | 0 | tropylium C₇H₇⁺: 7 sp² C but 6 π e⁻ total |\n| Carbanion carbon (C⁻) | sp², lone pair in p | 2 | C₅H₅⁻ → 4 + 2 = 6 |\n| Pyridine N | sp², lone pair in ring plane | 1 (from the C=N pair) | pyridine = 6 |\n| Pyrrole N–H | sp², lone pair in p | 2 | pyrrole = 4 + 2 = 6 |\n| sp³ carbon | sp³ (no p orbital) | 0 and breaks conjugation | cyclopentadiene = non-aromatic |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Deep Conceptual — The Rule's Counterexamples Are Its Credentials\n\n- **Cyclobutadiene:** 4 π = 4n, forced planar ⟹ antiaromatic — rectangular, with alternating long/short bonds, desperately trying to localise.\n- **Cyclooctatetraene:** 8 π = 4n, but puckers into a tub ⟹ non-aromatic, behaves like four isolated double bonds. The molecule *chooses* non-aromaticity over antiaromaticity — proof that the 4n planar state is genuinely destabilised.\n- **The rule needs all three preconditions:** a 4n + 2 count on a *non-planar* or *non-conjugated* ring is not aromatic — the count alone is never sufficient."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Worked Example Types\n\n- **Type A — state and apply:** quote the rule, count, verdict (the verified PYQ pattern).\n- **Type B — ion counting:** C₅H₅⁻, C₇H₇⁺, C₃H₃⁺ (2 π, aromatic).\n- **Type C — heterocycle counting:** pyridine vs pyrrole lone-pair disposition.\n- **Type D — counterexample diagnosis:** 4n planar (antiaromatic) vs puckered (non-aromatic)."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**\"Pyridine's lone pair counts\":** it does not — it occupies the sp² orbital in the ring plane, orthogonal to the π system; the ring's six π electrons come from the five C–H carbons and the N's one p electron. **\"4n + 2 is enough\":** planarity and conjugation are co-requirements — the rule is a conjunction, not a single test."
+      },
+      {
+        "type": "fact",
+        "content": "Benzene (C6H6) is aromatic: planar, cyclic, fully conjugated with 6π electrons satisfying Hückel's 4n+2 rule, drawn as a hexagon with alternating double bonds or a circle. Aromatics prefer substitution over addition (it keeps the stable ring). Electrophilic substitution (nitration, halogenation, sulphonation, Friedel-Crafts) proceeds via a Wheland intermediate; activating groups (-OH, -CH3) direct ortho/para, deactivating groups (-NO2, -COOH) direct meta."
+      },
+      {
+        "type": "fact",
+        "content": "Cyclooctatetraene puckers to escape antiaromaticity - the 4n planar state is measurably destabilised."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Any ring with alternating double bonds is aromatic. ✅ It must also be planar and hold (4n + 2) π electrons",
+        "clarification": "cyclobutadiene has alternation but is antiaromatic."
+      },
+      {
+        "misconception": "❌ Cyclooctatetraene is antiaromatic. ✅ It escapes antiaromaticity by puckering out of planarity",
+        "clarification": "a non-aromatic tub, not an antiaromatic ring."
+      },
+      {
+        "misconception": "❌ Hückel's rule applies to charged species only in theory. ✅ It applies directly",
+        "clarification": "cyclopentadienyl anion (6 π e⁻) is aromatic, cyclopropenyl cation (2 π e⁻) is aromatic."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "For heterocycles, ask first: is the lone pair in the ring plane (excluded) or perpendicular (included)?",
+    "Write the rule as one sentence with all three conditions - quoting only 4n + 2 loses the condition marks."
+  ],
+  "timeSavers": [
+    "Huckel: planar + cyclic conjugated + 4n+2 pi electrons = aromatic; 4n = antiaromatic. Benzene 6 = 4(1)+2. Ions: C5H5- counts 6 (lone pair joins), tropylium C7H7+ counts 6 (empty p orbital completes). Pyridine: N lone pair outside the pi system, ring count 6; pyrrole: N lone pair inside, count 4+2 = 6. 4n+2 fills the bonding MO shell exactly (closed shell); 4n leaves a degenerate open shell - the MO origin of the rule.",
+    "Ions count too — charged rings can be aromatic; quote the two ionic examples.",
+    "Verified PYQ recorded here: NEB 2024 (3m) State Huckel's rule; explain why benzene is aromatic.",
+    "Count electrons in the cyclic p system - not double bonds: a lone pair can contribute 2, 0, or be replaced by a vacancy.",
+    "The rule is a conjunction: planarity AND cyclic conjugation AND 4n + 2 - no single clause decides."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2024 (3m): State Hückel's rule. Explain why benzene is aromatic.** — **Rule:** a cyclic, planar, fully conjugated system is aromatic if it contains (4n + 2) π electrons, where n is a non-negative integer; systems with 4n π electrons under the same conditions are antiaromatic. **Application to benzene:** (1) cyclic — a six-membered ring; (2) planar — all six carbons are sp² hybridised, holding the ring flat; (3) fully conjugated — each carbon contributes one p orbital with one electron, six overlapping p orbitals in continuous loop; (4) count — 6 π electrons = 4(1) + 2 ✓. All conditions met ⟹ benzene is aromatic, with a closed-shell delocalised π system and ~150 kJ/mol stabilisation. **Deep point:** the answer's structure *is* the rule's structure — three conditions plus the count; each earns its mark, and the conclusion needs all four lines.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): Show that the cyclopentadienyl anion is aromatic while cyclopentadiene itself is not.** — **Cyclopentadiene (C₅H₆):** two double bonds and one sp³ CH₂ carbon — the sp³ carbon breaks the conjugation loop (no p orbital) ⟹ non-aromatic, despite 4 π electrons present. **Cyclopentadienyl anion (C₅H₅⁻):** deprotonation re-hybridises that carbon to sp² — its lone pair (2 electrons) now occupies a p orbital joining the loop; total = 4 (two double bonds) + 2 (lone pair) = **6 π = 4(1) + 2** ⟹ aromatic, planar, stabilised. **Evidence:** cyclopentadiene has pKa ≈ 16 (acidic for a hydrocarbon!) because losing H⁺ buys aromaticity — the anion's extra stability is measured in the acidity. **Deep point:** the same five carbons, one proton apart, span non-aromatic to aromatic — the sp³ interruption and the lone-pair donation are the two moving parts, and the acidity anomaly is the experimental receipt.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): Explain why both pyridine and pyrrole are aromatic, given that their nitrogen lone pairs play different roles.** — **Pyridine (C₅H₅N):** nitrogen is sp²; its lone pair occupies the sp² orbital lying *in the ring plane* — orthogonal to the p system, unavailable for π counting. The π system: five carbons (one p electron each) + nitrogen's p electron (its third sp² orbital holds it) = **6 π** ⟹ aromatic; the lone pair is what makes pyridine a *base*, untouched by aromaticity. **Pyrrole (C₄H₅N):** nitrogen is sp² but its lone pair occupies the *p* orbital perpendicular to the ring — it is the π system's supply; count = 4 (two C=C) + 2 (lone pair) = **6 π** ⟹ aromatic; the lone pair is *committed*, which is why pyrrole is barely basic. **Deep point:** both reach 6 by different bookkeeping — the test question is always \"where does the lone pair live?\", and the baseities (pyridine pKb small, pyrrole almost neutral) are the experimental proof of the bookkeeping.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): The cycloheptatrienyl cation (tropylium ion) is aromatic but cycloheptatriene is not. Explain, and state what happens to cycloheptatriene's CH₂ group.** — **Cycloheptatriene:** three C=C (6 π electrons) plus one sp³ CH₂ carbon — the sp³ carbon has no p orbital, breaking the cyclic conjugation ⟹ non-aromatic. **Tropylium (C₇H₇⁺):** loss of hydride-like H⁻ leaves that carbon with an *empty p orbital* — no electrons from it, but the orbital completes the seven-centre conjugation loop; the π count stays 6 = 4(1) + 2 ⟹ aromatic, with the positive charge delocalised over all seven carbons. **Stability evidence:** the tropylium ion is robust enough to be detected in mass spectrometry and to form isolable salts (e.g. tropylium bromide). **Deep point:** the cation shows the rule's third counting mode — a *vacancy* contributes zero electrons but completes the conjugation; between lone-pair donation (anion), vacancy (cation) and in-plane exclusion (pyridine), the p-system inventory has exactly three moves, and every aromaticity question is one of them.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Cyclopentadienyl anion is aromatic because it has:",
+      "options": [
+        "4 π e⁻",
+        "6 π e⁻",
+        "8 π e⁻",
+        "No charge"
+      ],
+      "answer": "B",
+      "explanation": "4n+2 with n=1.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Cyclobutadiene is:",
+      "options": [
+        "Aromatic",
+        "Anti-aromatic",
+        "Aliphatic",
+        "Ionic"
+      ],
+      "answer": "B",
+      "explanation": "4π electrons.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Huckel: planar + cyclic conjugated + 4n+2 pi electrons = aromatic; 4n = antiaromatic. Benzene 6 = 4(1)+2. Ions: C5H5- counts 6 (lone pair joins), tropylium C7H7+ counts 6 (empty p orbital completes). Pyridine: N lone pair outside the pi system, ring count 6; pyrrole: N lone pair inside, count 4+2 = 6. 4n+2 fills the bonding MO shell exactly (closed shell); 4n leaves a degenerate open shell - the MO origin of the rule.",
+      "Count electrons in the cyclic p system - not double bonds: a lone pair can contribute 2, 0, or be replaced by a vacancy.",
+      "**Relation:** - Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic)",
+      "**1. Topic Introduction — Hückel's Rule: The Count That Decides** — explain with the correct term, relation and one example.",
+      "**2. Theorem Mirror** — explain with the correct term, relation and one example.",
+      "**3. Deep Conceptual — Where the Electrons Come From Is the Whole Game** — explain with the correct term, relation and one example.",
+      "**Deep dive — counting π electrons correctly** — explain with the correct term, relation and one example.",
+      "**4. Deep Conceptual — The Rule's Counterexamples Are Its Credentials** — explain with the correct term, relation and one example.",
+      "**5. Worked Example Types** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**Aromatic hydrocarbons** — explain with the correct term, relation and one example.",
+      "**Diagram: Huckel s rule of aromaticity - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Huckel: planar + cyclic conjugated + 4n+2 pi electrons = aromatic; 4n = antiaromatic. Benzene 6 = 4(1)+2. Ions: C5H5- counts 6 (lone pair joins), tropylium C7H7+ counts 6 (empty p orbital completes). Pyridine: N lone pair outside the pi system, ring count 6; pyrrole: N lone pair inside, count 4+2 = 6. 4n+2 fills the bonding MO shell exactly (closed shell); 4n leaves a degenerate open shell - the MO origin of the rule.",
+      "Ions count too — charged rings can be aromatic; quote the two ionic examples.",
+      "**Key relation:** - Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic)",
+      "Count electrons in the cyclic p system - not double bonds: a lone pair can contribute 2, 0, or be replaced by a vacancy.",
+      "**Relation:** - Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic)"
+    ],
+    "laq8Marks": [
+      "Huckel: planar + cyclic conjugated + 4n+2 pi electrons = aromatic; 4n = antiaromatic. Benzene 6 = 4(1)+2. Ions: C5H5- counts 6 (lone pair joins), tropylium C7H7+ counts 6 (empty p orbital completes). Pyridine: N lone pair outside the pi system, ring count 6; pyrrole: N lone pair inside, count 4+2 = 6. 4n+2 fills the bonding MO shell exactly (closed shell); 4n leaves a degenerate open shell - the MO origin of the rule.",
+      "Ions count too — charged rings can be aromatic; quote the two ionic examples.",
+      "**Key relation:** - Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic)",
+      "Count electrons in the cyclic p system - not double bonds: a lone pair can contribute 2, 0, or be replaced by a vacancy.",
+      "**Relation:** - Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic)",
+      "**1. Topic Introduction — Hückel's Rule: The Count That Decides** — explain with the correct term, relation and one example.",
+      "**2. Theorem Mirror** — explain with the correct term, relation and one example.",
+      "**3. Deep Conceptual — Where the Electrons Come From Is the Whole Game** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Cyclopentadienyl anion is aromatic because it has:",
+      "options": [
+        "4 π e⁻",
+        "6 π e⁻",
+        "8 π e⁻",
+        "No charge"
+      ],
+      "answer": "B",
+      "explanation": "4n+2 with n=1."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Cyclopentadienyl anion is aromatic because it has:",
+    "saq": "5-mark SAQ: Hückel's rule is a conjunction — planar, cyclic, conjugated, and 4n + 2 π electrons — with 4n marking antiaromaticity. The counting discipline is the skill: lone pairs contribute two only when they sit in the p system (pyrrole) and zero when locked in-plane (pyridine); a charge supplies two (C₅H₅⁻) or supplies a vacancy (C₇H₇⁺), both reaching the magic six. The rule's MO origin is the closed shell at 4n + 2, and its credentials are the counterexamples — cyclobutadiene's forced antiaromaticity and cyclooctatetraene's tub-shaped escape. Use - Aromatic ⟺ planar cyclic conjugated with π = 4n + 2\n- Benzene 6; C₅H₅⁻ 6; C₇H₇⁺ 6; pyridine 6; pyrrole 6; cyclobutadiene 4 (antiaromatic). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Huckel's rule of aromaticity\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 15,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/aromatic-hydrocarbons/02-huckel-s-rule-of-aromaticity.json"
+    ]
+  },
+  "emptySlots": []
+}

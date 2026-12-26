@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "vectors",
+  "unitTitle": "Vectors",
+  "topicSlug": "linear-combination-of-vectors-linearly-dependent-and-independent-vectors",
+  "topicTitle": "Linear combination of vectors, linearly dependent and independent vectors",
+  "syllabusOrder": 15,
+  "neb": {
+    "priorityScore": 35,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 12,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Vectors",
+    "contentAreaMarks": 6,
+    "relevance": 100,
+    "pyqEvidenceScore": 70,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/vectors/02-linear-combination-vectors.json",
+      "content/notes/concepts/class-11/mathematics/vectors/02-linear-combination-of-vectors-linearly-dependent-and-independent-vectors.json"
+    ],
+    "noteArchives": [
+      "vectors/02-linear-combination-of-vectors-linearly-dependent-and-independent-vectors.json",
+      "vectors/02-linear-combination-vectors.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/vectors/topics/linear-combination-of-vectors-linearly-dependent-and-independent-vectors",
+    "legendHref": "/legend/class-11-notes/mathematics/vectors/linear-combination-of-vectors-linearly-dependent-and-independent-vectors",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/vectors/topics/linear-combination-of-vectors-linearly-dependent-and-independent-vectors/exercises"
+  },
+  "notes": [
+    "**Definition.** Given vectors v₁, …, vₙ and scalars x₁, …, xₙ, the vector r = x₁v₁ + … + xₙvₙ is a linear combination of them.",
+    "**Span.** The set of all linear combinations of v₁, …, vₙ is their span. In ℝ² two non-collinear vectors span the whole plane; in ℝ³ three non-coplanar vectors span all of space.",
+    "**Worked example.** Write (7, 1) as a combination of a = (1, 1) and b = (2, −1): x + 2y = 7 and x − y = 1 give y = 2, x = 3, so (7, 1) = 3a + 2b.",
+    "**Coefficient system.** Equating components turns r = x₁v₁ + … + xₙvₙ into a system of linear equations; solve by elimination, substitution, or Cramer's rule.",
+    "**Existence.** A solution exists iff r lies in the span. Geometrically, if a and b span a plane and r has a component out of that plane, no coefficients exist.",
+    "**Uniqueness.** Coefficients are unique exactly when the vectors are linearly independent; with dependent vectors, infinitely many coefficient sets produce the same r.",
+    "**Linear independence.** v₁, …, vₙ are independent when x₁v₁ + … + xₙvₙ = 0 forces every xᵢ = 0; otherwise one vector is a combination of the others.",
+    "**Basis.** An independent set that spans the space is a basis. In ℝ³ the standard basis is i, j, k, and (x, y, z) = xi + yj + zk with unique coefficients.",
+    "**Determinant test.** For three vectors in ℝ³, independence is equivalent to the determinant of the matrix with those vectors as rows (or columns) being non-zero; zero determinant means coplanar and dependent.",
+    "**Affine combinations.** When the coefficients sum to 1, the combination stays in the plane (or line) through the points; p = (1 − t)a + t b traces the segment AB as t runs from 0 to 1.",
+    "**Vector equation of a line.** r = a + t d is an affine combination of a point and a direction; the plane through a with directions d₁, d₂ is r = a + s d₁ + t d₂.",
+    "**Exam caution.** Do not assume a basis: check independence first. Three vectors with scalar triple product zero are coplanar, so they cannot represent every vector of ℝ³.",
+    "**Linear combinations — the classified verdicts**\n\n| Verdict | Condition | Geometric meaning |\n|---|---|---|\n| Expressible | c = alpha a + beta b solves | c lies in the span of a, b |\n| Unique coefficients | a, b non-collinear | One and only one representation |\n| Redundant pair | a, b collinear | Span is a line; many or no representations |\n| Basis use | Non-collinear, non-zero pair | Every plane vector decomposes on it |",
+    "## Vectors in mathematics",
+    "Vectors have magnitude and direction and add triangle-law style. Dot product a·b = |a||b| cos θ measures parallel overlap (zero for perpendicular vectors); cross product |a×b| = |a||b| sin θ gives an area-related perpendicular result. Components make operations easy, and applications include lines and planes, work, and direction cosines.",
+    "### Diagram: Linear combination vectors - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination vectors - figure 1 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination vectors - figure 1</text>\n</svg>\n```",
+    "### Diagram: Linear combination vectors - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination vectors - figure 2 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination vectors - figure 2</text>\n</svg>\n```",
+    "### Diagram: Linear combination vectors - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination vectors - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination vectors - figure 3</text>\n</svg>\n```",
+    "### Diagram: Linear combination vectors - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination vectors - figure 4 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination vectors - figure 4</text>\n</svg>\n```",
+    "### Diagram: Linear combination vectors - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination vectors - figure 5 method order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">read</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">question</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">plan</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">method</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">solve</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">steps</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">verify</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination vectors - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Building Vectors From a Basis\n\nAny vector in a plane can be rebuilt from **two** independent directions; in space, from **three**. The theorems: **linear combination**, and the tests for **linear dependence and independence** — the algebra that decides when a set of vectors genuinely spans a space.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Linear combination\n\n- **Definition:** v is a linear combination of a₁, a₂, …, aₙ if **v = c₁a₁ + c₂a₂ + ⋯ + cₙaₙ** for scalars cᵢ.\n- The standard basis î, ĵ, k̂ rebuilds any vector: a = a₁î + a₂ĵ + a₃k̂ — the coefficients *are* the components.\n\n### 2.2 Linear dependence and independence\n\n- **Definition:** vectors are **linearly dependent** if some non-trivial combination c₁a₁ + ⋯ + cₙaₙ = **0** exists (some cᵢ ≠ 0); otherwise **linearly independent**.\n- **Theorem:** two vectors are dependent ⟺ one is a scalar multiple of the other ⟺ they are parallel (collinear as free vectors).\n- **Theorem:** three vectors are dependent ⟺ they are **coplanar**.\n- **Theorem:** any set containing the zero vector is dependent (take the zero's coefficient non-zero, others zero).\n\n### 2.3 The determinant test\n\n- For three vectors a, b, c in components: they are independent ⟺ the determinant of the 3×3 matrix of components is **non-zero**; dependent ⟺ the determinant is zero (equivalently the scalar triple product [a b c] = 0).\n\n### 2.4 Why independence matters\n\n- Independent vectors give **unique** coordinates: if a, b, c are independent and x = αa + βb + γc, the coefficients α, β, γ are forced. Dependent sets admit many representations — ambiguity.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Linear combination** | c₁a₁ + ⋯ + cₙaₙ with scalars cᵢ | 3î + ĵ from î, ĵ |\n| **Linearly dependent** | A non-trivial combination equals 0 | a and 2a |\n| **Linearly independent** | Only the trivial combination gives 0 | î, ĵ, k̂ |\n| **Basis** | An independent set that spans the space | {î, ĵ, k̂} for 3D |",
+    "## 4. Detailed Explanation\n\n### 4.1 Dependence = redundancy\n\n- A dependent vector adds no new direction: it already lives in the span of the others. Independence is the precise statement of \"every vector pulls its own weight\".\n\n### 4.2 Counting directions\n\n- In 2D, at most 2 independent vectors; in 3D, at most 3. Any fourth vector is automatically a combination of a spanning independent trio — that is what \"dimension\" means.\n\n### 4.3 The determinant as a volume\n\n- |[a b c]| is the volume of the parallelepiped spanned by a, b, c. Dependence (det = 0) means the box is flattened — the vectors share a plane (or line).",
+    "## 5. Comparison Tables\n\n**Dependence tests**\n\n| Vectors | Test | Dependent when |\n|---|---|---|\n| two, a and b | b = λa? | parallel |\n| three, a b c | [a b c] = 0? | coplanar |\n| any set | contains 0? | always |",
+    "## 6. Common Confusions\n\n**Dependence needs a non-trivial combination:** c₁ = c₂ = 0 always works — the definition demands some cᵢ ≠ 0.",
+    "**Parallel ≠ dependent for two vectors? No — they are the same thing:** parallel (non-zero) vectors are exactly the dependent pairs.",
+    "**Coplanar is dependence for three, not for two:** two vectors are always coplanar (any two directions define a plane); dependence for pairs is parallelism.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Show that the vectors 2î + ĵ − k̂, î − 3ĵ + 2k̂ and 7î − ĵ − k̂ are linearly dependent or independent.** — Compute the determinant of components: | 2 1 −1; 1 −3 2; 7 −1 −1 | = 2[(−3)(−1) − (2)(−1)] − 1[(1)(−1) − (2)(7)] + (−1)[(1)(−1) − (−3)(7)] = 2[3 + 2] − 1[−1 − 14] − 1[−1 + 21] = 10 + 15 − 20 = **5 ≠ 0**. The determinant is non-zero, so the vectors are **linearly independent** — they span space, and no one of them is a combination of the other two.",
+    "**NEB-style (2m): For what value of k are the vectors î + ĵ + k̂, 2î + ĵ + 3k̂ and î + k̂ + k k̂...** — generic determinant-equals-zero exercise: set the component determinant to zero and solve for the parameter; the resulting k makes the third vector a combination of the first two (coplanar family).",
+    "**NEB-style (2m): Prove that any three vectors including the zero vector are linearly dependent.** — Let the set be {0, b, c}. Choose coefficients c₁ = 1 (on 0), c₂ = 0, c₃ = 0: the combination **1·0 + 0·b + 0·c = 0** is non-trivial (c₁ ≠ 0), so dependence is witnessed immediately — no geometry needed.",
+    "```svg Dependent vectors lie in a plane; independent span space\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 160 L 300 120\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M120 160 L 300 200\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"210\" y=\"220\" fill=\"#374151\">dependent: one is a mix</text><path d=\"M400 160 L 540 130\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M400 160 L 540 190\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M400 160 L 480 60\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"480\" y=\"220\" fill=\"#374151\">independent: full 3-D span</text></g></svg>\n```",
+    "### Diagram: Linear combination of vectors linearly dependent and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination of vectors linearly dependent and - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination of vectors linearly dependent and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Linear combination of vectors linearly dependent and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination of vectors linearly dependent and - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination of vectors linearly dependent and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Linear combination of vectors linearly dependent and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination of vectors linearly dependent and - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination of vectors linearly dependent and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Linear combination of vectors linearly dependent and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Linear combination of vectors linearly dependent and - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Linear combination of vectors linearly dependent and - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "A linear combination of vectors v₁, …, vₙ is any sum x₁v₁ + … + xₙvₙ with real coefficients. Two non-collinear vectors span a plane, three non-coplanar vectors span space; solving for the coefficients is solving a linear system, and uniqueness is exactly linear independence.",
+    "A **linear combination** rebuilds vectors from chosen directions: v = c₁a₁ + ⋯ + cₙaₙ, with the standard basis î, ĵ, k̂ returning the components themselves. Vectors are **linearly dependent** when a non-trivial combination vanishes — for two vectors that means parallelism (one is a multiple of the other), for three it means **coplanarity**, and any set containing **0** is dependent outright. The working test for three space vectors is the **component determinant**: non-zero ⟹ independent (the parallelepiped has genuine volume), zero ⟹ dependent (the box is flattened). Independence buys uniqueness of coordinates; that is why {î, ĵ, k̂} — and any independent trio — can serve as a basis of space."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "A vector lies in the span of v₁, …, vₙ exactly when the coefficient system is consistent.",
+    "Coefficients in a basis are unique.",
+    "Three vectors in ℝ³ are independent iff their scalar triple product is non-zero.",
+    "\"Vectors are linearly dependent iff a non-trivial combination equals the zero vector; for three space vectors this is equivalent to coplanarity.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Definition.** Given vectors v₁, …, vₙ and scalars x₁, …, xₙ, the vector r = x₁v₁ + … + xₙvₙ is a linear combination of them."
+      },
+      {
+        "type": "fact",
+        "content": "**Span.** The set of all linear combinations of v₁, …, vₙ is their span. In ℝ² two non-collinear vectors span the whole plane; in ℝ³ three non-coplanar vectors span all of space."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example.** Write (7, 1) as a combination of a = (1, 1) and b = (2, −1): x + 2y = 7 and x − y = 1 give y = 2, x = 3, so (7, 1) = 3a + 2b."
+      },
+      {
+        "type": "fact",
+        "content": "**Coefficient system.** Equating components turns r = x₁v₁ + … + xₙvₙ into a system of linear equations; solve by elimination, substitution, or Cramer's rule."
+      },
+      {
+        "type": "fact",
+        "content": "**Existence.** A solution exists iff r lies in the span. Geometrically, if a and b span a plane and r has a component out of that plane, no coefficients exist."
+      },
+      {
+        "type": "fact",
+        "content": "**Uniqueness.** Coefficients are unique exactly when the vectors are linearly independent; with dependent vectors, infinitely many coefficient sets produce the same r."
+      },
+      {
+        "type": "fact",
+        "content": "**Linear independence.** v₁, …, vₙ are independent when x₁v₁ + … + xₙvₙ = 0 forces every xᵢ = 0; otherwise one vector is a combination of the others."
+      },
+      {
+        "type": "fact",
+        "content": "**Basis.** An independent set that spans the space is a basis. In ℝ³ the standard basis is i, j, k, and (x, y, z) = xi + yj + zk with unique coefficients."
+      },
+      {
+        "type": "fact",
+        "content": "**Determinant test.** For three vectors in ℝ³, independence is equivalent to the determinant of the matrix with those vectors as rows (or columns) being non-zero; zero determinant means coplanar and dependent."
+      },
+      {
+        "type": "fact",
+        "content": "**Affine combinations.** When the coefficients sum to 1, the combination stays in the plane (or line) through the points; p = (1 − t)a + t b traces the segment AB as t runs from 0 to 1."
+      },
+      {
+        "type": "fact",
+        "content": "**Vector equation of a line.** r = a + t d is an affine combination of a point and a direction; the plane through a with directions d₁, d₂ is r = a + s d₁ + t d₂."
+      },
+      {
+        "type": "fact",
+        "content": "**Exam caution.** Do not assume a basis: check independence first. Three vectors with scalar triple product zero are coplanar, so they cannot represent every vector of ℝ³."
+      },
+      {
+        "type": "fact",
+        "content": "**Linear combinations — the classified verdicts**\n\n| Verdict | Condition | Geometric meaning |\n|---|---|---|\n| Expressible | c = alpha a + beta b solves | c lies in the span of a, b |\n| Unique coefficients | a, b non-collinear | One and only one representation |\n| Redundant pair | a, b collinear | Span is a line; many or no representations |\n| Basis use | Non-collinear, non-zero pair | Every plane vector decomposes on it |"
+      },
+      {
+        "type": "fact",
+        "content": "Vectors have magnitude and direction and add triangle-law style. Dot product a·b = |a||b| cos θ measures parallel overlap (zero for perpendicular vectors); cross product |a×b| = |a||b| sin θ gives an area-related perpendicular result. Components make operations easy, and applications include lines and planes, work, and direction cosines."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Building Vectors From a Basis\n\nAny vector in a plane can be rebuilt from **two** independent directions; in space, from **three**. The theorems: **linear combination**, and the tests for **linear dependence and independence** — the algebra that decides when a set of vectors genuinely spans a space."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Linear combination\n\n- **Definition:** v is a linear combination of a₁, a₂, …, aₙ if **v = c₁a₁ + c₂a₂ + ⋯ + cₙaₙ** for scalars cᵢ.\n- The standard basis î, ĵ, k̂ rebuilds any vector: a = a₁î + a₂ĵ + a₃k̂ — the coefficients *are* the components.\n\n### 2.2 Linear dependence and independence\n\n- **Definition:** vectors are **linearly dependent** if some non-trivial combination c₁a₁ + ⋯ + cₙaₙ = **0** exists (some cᵢ ≠ 0); otherwise **linearly independent**.\n- **Theorem:** two vectors are dependent ⟺ one is a scalar multiple of the other ⟺ they are parallel (collinear as free vectors).\n- **Theorem:** three vectors are dependent ⟺ they are **coplanar**.\n- **Theorem:** any set containing the zero vector is dependent (take the zero's coefficient non-zero, others zero).\n\n### 2.3 The determinant test\n\n- For three vectors a, b, c in components: they are independent ⟺ the determinant of the 3×3 matrix of components is **non-zero**; dependent ⟺ the determinant is zero (equivalently the scalar triple product [a b c] = 0).\n\n### 2.4 Why independence matters\n\n- Independent vectors give **unique** coordinates: if a, b, c are independent and x = αa + βb + γc, the coefficients α, β, γ are forced. Dependent sets admit many representations — ambiguity."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Linear combination** | c₁a₁ + ⋯ + cₙaₙ with scalars cᵢ | 3î + ĵ from î, ĵ |\n| **Linearly dependent** | A non-trivial combination equals 0 | a and 2a |\n| **Linearly independent** | Only the trivial combination gives 0 | î, ĵ, k̂ |\n| **Basis** | An independent set that spans the space | {î, ĵ, k̂} for 3D |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Dependence = redundancy\n\n- A dependent vector adds no new direction: it already lives in the span of the others. Independence is the precise statement of \"every vector pulls its own weight\".\n\n### 4.2 Counting directions\n\n- In 2D, at most 2 independent vectors; in 3D, at most 3. Any fourth vector is automatically a combination of a spanning independent trio — that is what \"dimension\" means.\n\n### 4.3 The determinant as a volume\n\n- |[a b c]| is the volume of the parallelepiped spanned by a, b, c. Dependence (det = 0) means the box is flattened — the vectors share a plane (or line)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Dependence tests**\n\n| Vectors | Test | Dependent when |\n|---|---|---|\n| two, a and b | b = λa? | parallel |\n| three, a b c | [a b c] = 0? | coplanar |\n| any set | contains 0? | always |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Dependence needs a non-trivial combination:** c₁ = c₂ = 0 always works — the definition demands some cᵢ ≠ 0."
+      },
+      {
+        "type": "fact",
+        "content": "**Parallel ≠ dependent for two vectors? No — they are the same thing:** parallel (non-zero) vectors are exactly the dependent pairs."
+      },
+      {
+        "type": "fact",
+        "content": "**Coplanar is dependence for three, not for two:** two vectors are always coplanar (any two directions define a plane); dependence for pairs is parallelism."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): Show that the vectors 2î + ĵ − k̂, î − 3ĵ + 2k̂ and 7î − ĵ − k̂ are linearly dependent or independent.** — Compute the determinant of components: | 2 1 −1; 1 −3 2; 7 −1 −1 | = 2[(−3)(−1) − (2)(−1)] − 1[(1)(−1) − (2)(7)] + (−1)[(1)(−1) − (−3)(7)] = 2[3 + 2] − 1[−1 − 14] − 1[−1 + 21] = 10 + 15 − 20 = **5 ≠ 0**. The determinant is non-zero, so the vectors are **linearly independent** — they span space, and no one of them is a combination of the other two."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): For what value of k are the vectors î + ĵ + k̂, 2î + ĵ + 3k̂ and î + k̂ + k k̂...** — generic determinant-equals-zero exercise: set the component determinant to zero and solve for the parameter; the resulting k makes the third vector a combination of the first two (coplanar family)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Prove that any three vectors including the zero vector are linearly dependent.** — Let the set be {0, b, c}. Choose coefficients c₁ = 1 (on 0), c₂ = 0, c₃ = 0: the combination **1·0 + 0·b + 0·c = 0** is non-trivial (c₁ ≠ 0), so dependence is witnessed immediately — no geometry needed."
+      },
+      {
+        "type": "fact",
+        "content": "Every vector space has a basis, and all bases of a given space have the same number of elements."
+      },
+      {
+        "type": "fact",
+        "content": "The dimension of ℝ³ is 3, so four vectors in ℝ³ are always dependent."
+      },
+      {
+        "type": "fact",
+        "content": "In 3D no set of four vectors can be independent — the fourth is always a combination of an independent trio; that is the meaning of dimension three."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "r = x₁v₁ + x₂v₂ + … + xₙvₙ"
+      },
+      {
+        "type": "formula",
+        "content": "span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }"
+      },
+      {
+        "type": "formula",
+        "content": "independence ⇔ Σ xᵢvᵢ = 0 ⇒ xᵢ = 0 for all i"
+      },
+      {
+        "type": "formula",
+        "content": "det[v₁ v₂ v₃] ≠ 0 ⇔ {v₁, v₂, v₃} is a basis of ℝ³"
+      },
+      {
+        "type": "formula",
+        "content": "p = (1 − t)a + t b,  0 ≤ t ≤ 1  (segment AB)"
+      },
+      {
+        "type": "formula",
+        "content": "v = c₁a₁ + c₂a₂ + ⋯ + cₙaₙ"
+      },
+      {
+        "type": "formula",
+        "content": "a, b dependent ⟺ b = λa; a, b, c dependent ⟺ [a b c] = 0"
+      },
+      {
+        "type": "formula",
+        "content": "Independence ⟺ det(a₁ a₂ a₃; b₁ b₂ b₃; c₁ c₂ c₃) ≠ 0"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Linear combination of vectors, linearly dependent and independent vectors",
+        "clarification": "Thinking any two vectors span ℝ²; parallel vectors span only a line."
+      },
+      {
+        "misconception": "Confusion about Linear combination of vectors, linearly dependent and independent vectors",
+        "clarification": "Assuming a representation is unique without first proving the vectors are independent."
+      },
+      {
+        "misconception": "Confusion about Linear combination of vectors, linearly dependent and independent vectors",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Linear combination of vectors, linearly dependent and independent vectors",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      },
+      {
+        "misconception": "Confusion about Linear combination of vectors, linearly dependent and independent vectors",
+        "clarification": "❌ skip the key fact → ✅ vectors have magnitude + direction; a = aî + bĵ + c k̂. |a| = √(a²+b²+c²).."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Put the vectors as COLUMNS of a matrix and row-reduce the augmented system [v₁ … vₙ | r].",
+    "For two 2-D vectors, a non-zero determinant x₁y₂ − x₂y₁ immediately proves they span the plane.",
+    "If coefficients must sum to 1, add that equation to the system before solving.",
+    "Write the coefficient equations explicitly before solving; method marks attach to that step.",
+    "State whether the representation is unique, and justify it with independence.",
+    "Two vectors: check one = multiple of the other. Three: compute the component determinant. Zero vector in the set: dependent, done. Parameter questions: set det = 0 and solve.",
+    "Show the determinant expansion line by line — the sign errors live in the cofactor signs, and the method mark needs the working."
+  ],
+  "timeSavers": [
+    "Linear combination",
+    "Span",
+    "Linear independence",
+    "Basis",
+    "Affine combination",
+    "The section formula is an affine combination: coefficients n/(m+n) and m/(m+n) sum to 1.",
+    "Centroids use equal weights: the centroid of a triangle with vertices a, b, c is (a + b + c)/3.",
+    "Independence controls uniqueness, not existence; a spanning set controls existence.",
+    "A set containing the zero vector is automatically dependent.",
+    "In ℝⁿ no more than n vectors can be linearly independent.",
+    "Linear dependence",
+    "Linear combination: v = c1 a1 + ... + cn an. Dependent: some non-trivial combination equals 0; independent: only the trivial one. Two vectors dependent <=> parallel (one is a scalar multiple). Three vectors dependent <=> coplanar. Any set containing the zero vector is dependent. Determinant test: three vectors in components are independent iff the 3x3 determinant of components is non-zero (equivalently scalar triple product non-zero). Independent sets give unique coefficients; the standard basis i, j, k rebuilds every vector as a1 i + a2 j + a3 k.",
+    "Dependence test for 2D: determinant of components; for 3D: scalar triple product — mechanical checks.",
+    "Basis = spanning + independent; î, ĵ, k̂ is the standard basis of ℝ³.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "Dependence is redundancy: a dependent vector adds no new direction, and the determinant/volume test detects the flattening geometrically.",
+    "A vector lies in the span of v₁, …, vₙ exactly when the coefficient system is consistent.",
+    "Coefficients in a basis are unique.",
+    "Three vectors in ℝ³ are independent iff their scalar triple product is non-zero.",
+    "\"Vectors are linearly dependent iff a non-trivial combination equals the zero vector; for three space vectors this is equivalent to coplanarity.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Write (5, 3) as a linear combination of (1, 1) and (3, 1).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Determine whether (1, 2, 3), (0, 1, 2) and (0, 0, 1) form a basis of ℝ³.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Find t so that the point (1 − t)(2, 1) + t(6, 5) is the midpoint of the segment.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Show whether the vectors a = 2î + ĵ − k̂, b = î − 3ĵ + 2k̂, c = 7î − ĵ − k̂ are linearly dependent or independent.** — **Test:** three space vectors are independent iff the determinant of their components is non-zero. det = |2 1 −1; 1 −3 2; 7 −1 −1| = 2[(−3)(−1) − (2)(−1)] − 1[(1)(−1) − (2)(7)] + (−1)[(1)(−1) − (−3)(7)] = 2(3 + 2) − 1(−1 − 14) − 1(−1 + 21) = 10 + 15 − 20 = **5 ≠ 0**. **Conclusion:** the vectors are **linearly independent** — none is a combination of the other two, they are not coplanar, and they span all of 3D space (every vector has unique coordinates in this basis).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Prove that any set of vectors containing the zero vector is linearly dependent.** — Let the set contain **0** together with any other vectors a₁, …, aₙ. Form the combination with coefficient **1 on the zero vector and 0 on every other vector**: 1·0 + 0·a₁ + ⋯ + 0·aₙ = **0**. This combination is **non-trivial** (the zero's coefficient is 1 ≠ 0), which is precisely the definition of linear dependence. Hence any set containing 0 is dependent — no geometric argument is needed, the definition does all the work.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Show that the vectors î + ĵ, ĵ + k̂ and k̂ + î are linearly independent.** — Determinant of components: det = |1 1 0; 0 1 1; 1 0 1| = 1[(1)(1) − (1)(0)] − 1[(0)(1) − (1)(1)] + 0[(0)(0) − (1)(1)] = 1(1) − 1(−1) + 0 = **2 ≠ 0**. Non-zero determinant ⟹ **linearly independent**. Geometric reading: each pair spans a coordinate plane and the trio points out of every plane — they form a (non-orthogonal) basis of space with volume |[a b c]| = 2.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The vectors (1, 2) and (2, 4) span",
+      "options": [
+        "all of ℝ²",
+        "a line through the origin",
+        "a plane in ℝ³",
+        "only the zero vector"
+      ],
+      "answer": "B",
+      "explanation": "The second is twice the first, so they are dependent and span only one direction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Coefficients in the representation r = x₁v₁ + … + xₙvₙ are unique when",
+      "options": [
+        "the vectors span",
+        "the vectors are independent",
+        "r is the zero vector",
+        "n > 3"
+      ],
+      "answer": "B",
+      "explanation": "Independence makes the only representation of zero trivial, which forces uniqueness for every r in the span.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two non-zero vectors are linearly dependent iff they are:",
+      "options": [
+        "Perpendicular",
+        "Parallel",
+        "Unit",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "One is a scalar multiple of the other.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Three vectors are coplanar when their scalar triple product is:",
+      "options": [
+        "1",
+        "0",
+        "Max",
+        "Negative"
+      ],
+      "answer": "B",
+      "explanation": "Zero volume of the parallelepiped.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In ℝ², any three vectors are:",
+      "options": [
+        "Independent",
+        "Dependent",
+        "Unit",
+        "Orthogonal"
+      ],
+      "answer": "B",
+      "explanation": "More vectors than the dimension → dependent.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Linear combination",
+      "Span",
+      "Linear independence",
+      "Basis",
+      "Affine combination",
+      "Linear dependence",
+      "**Relation:** r = x₁v₁ + x₂v₂ + … + xₙvₙ",
+      "**Relation:** span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }",
+      "**Relation:** independence ⇔ Σ xᵢvᵢ = 0 ⇒ xᵢ = 0 for all i",
+      "**Relation:** det[v₁ v₂ v₃] ≠ 0 ⇔ {v₁, v₂, v₃} is a basis of ℝ³",
+      "**Relation:** p = (1 − t)a + t b,  0 ≤ t ≤ 1  (segment AB)",
+      "**Relation:** v = c₁a₁ + c₂a₂ + ⋯ + cₙaₙ"
+    ],
+    "saq5Marks": [
+      "Linear combination",
+      "Span",
+      "Linear independence",
+      "Basis",
+      "Affine combination"
+    ],
+    "laq8Marks": [
+      "Linear combination",
+      "Span",
+      "Linear independence",
+      "Basis",
+      "Affine combination",
+      "Linear dependence",
+      "**Relation:** r = x₁v₁ + x₂v₂ + … + xₙvₙ",
+      "**Relation:** span{v₁, …, vₙ} = { Σ xᵢvᵢ : xᵢ ∈ ℝ }"
+    ],
+    "mcqCheck": {
+      "question": "The vectors (1, 2) and (2, 4) span",
+      "options": [
+        "all of ℝ²",
+        "a line through the origin",
+        "a plane in ℝ³",
+        "only the zero vector"
+      ],
+      "answer": "B",
+      "explanation": "The second is twice the first, so they are dependent and span only one direction."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The vectors (1, 2) and (2, 4) span",
+    "saq": "5-mark SAQ: A linear combination of vectors v₁, …, vₙ is any sum x₁v₁ + … + xₙvₙ with real coefficients. Two non-collinear vectors span a plane, three non-coplanar vectors span space; solving for the coefficients is solving a linear system, and uniqueness is exactly linear independence. Use r = x₁v₁ + x₂v₂ + … + xₙvₙ. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Linear combination of vectors, linearly dependent and independent vectors\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 36,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/vectors/02-linear-combination-vectors.json",
+      "content/notes/concepts/class-11/mathematics/vectors/02-linear-combination-of-vectors-linearly-dependent-and-independent-vectors.json"
+    ]
+  },
+  "emptySlots": []
+}

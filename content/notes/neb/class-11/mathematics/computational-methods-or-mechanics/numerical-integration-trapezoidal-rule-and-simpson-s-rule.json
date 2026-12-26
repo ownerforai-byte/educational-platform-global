@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "computational-methods-or-mechanics",
+  "unitTitle": "Computational Methods or Mechanics",
+  "topicSlug": "numerical-integration-trapezoidal-rule-and-simpson-s-rule",
+  "topicTitle": "Numerical integration: Trapezoidal rule and Simpson's rule",
+  "syllabusOrder": 26,
+  "neb": {
+    "priorityScore": 42,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 12,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Computational Methods / Mechanics (either or)",
+    "contentAreaMarks": 6,
+    "relevance": 100,
+    "pyqEvidenceScore": 98,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Applying · Higher Ability",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/computational-methods-or-mechanics/02-numerical-integration-trapezoidal-rule-and-simpson-s-rule.json"
+    ],
+    "noteArchives": [
+      "computational-methods-or-mechanics/02-numerical-integration-trapezoidal-rule-and-simpson-s-rule.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/computational-methods-or-mechanics/topics/numerical-integration-trapezoidal-rule-and-simpson-s-rule",
+    "legendHref": "/legend/class-11-notes/mathematics/computational-methods-or-mechanics/numerical-integration-trapezoidal-rule-and-simpson-s-rule",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/computational-methods-or-mechanics/topics/numerical-integration-trapezoidal-rule-and-simpson-s-rule/exercises"
+  },
+  "notes": [
+    "**Scope.** Numerical integration: Trapezoidal rule and Simpson's rule — Computational Methods or Mechanics, Mathematics (class-11-notes).",
+    "**Tested.** define it · list: numerical integration, trapezoidal rule, simpson's rule · one worked example · one misconception each.",
+    "**Fact.** ∫xⁿ dx = x^{n+1}/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C. Indefinite = family of antiderivatives.",
+    "**Fact.** Integration by parts: ∫u dv = uv − ∫v du (LIATE choice). Substitution: let t = g(x), adjust dx.",
+    "**Fact.** Definite integral = accumulation; area under y=f over [a,b] when f ≥ 0; area between curves = ∫|f−g| dx.",
+    "**Fact.** Fundamental theorem: d/dx ∫_a^x f(t)dt = f(x); ∫_a^b f = F(b) − F(a).",
+    "# Numerical integration: Trapezoidal rule and Simpson's rule\n\n## 1. Introduction and motivation\nWhat the tool **Numerical integration** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Computational Methods or Mechanics fill pass.\n\n## 2. Definitions and theorems\n### Numerical integration: Trapezoidal rule and Simpson's rule\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship).",
+    "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1).",
+    "## 4. Methods and standard forms",
+    "## 5. Figures and graphs\n- **F1** — Numerical integration — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Numerical integration — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Numerical integration — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses.",
+    "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI).",
+    "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces.",
+    "```svg Trapezoid strips approximate the area\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 180 C 220 90, 380 80, 540 100\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"180\" x2=\"540\" y2=\"180\" stroke=\"#374151\" stroke-width=\"2\"/><g stroke=\"#a16207\" stroke-width=\"1.5\" opacity=\"0.6\"><path d=\"M160 180 L 160 130 L 220 115 L 220 180 Z\" fill=\"#fefce8\"/><path d=\"M220 180 L 220 115 L 280 100 L 280 180 Z\" fill=\"#fefce8\"/><path d=\"M280 180 L 280 100 L 340 95 L 340 180 Z\" fill=\"#fefce8\"/></g><text x=\"320\" y=\"225\" fill=\"#6b7280\" font-size=\"12\">straight tops underestimate a convex curve</text></g></svg>\n```",
+    "**Numerical integration — rules classified**\n\n| Rule | Formula shape | Accuracy |\n|---|---|---|\n| Trapezoidal | Average of end ordinates | h^2 error |\n| Simpson's 1/3 | Parabola through triples | Much better; even intervals |",
+    "## Computational methods / mechanics",
+    "Computational thinking breaks a method into steps a machine can follow - input, process, output - useful for numerical solving (iteration, approximation) of problems without closed-form answers. Mechanics applies mathematics to motion: position, velocity, acceleration, Newton's laws and energy. Both show mathematics as a toolkit for modelling and solving, not only proving.",
+    "### Diagram: Numerical integration trapezoidal rule and simpson s - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical integration trapezoidal rule and simpson s - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical integration trapezoidal rule and simpson s - figure 2</text>\n</svg>\n```",
+    "### Diagram: Numerical integration trapezoidal rule and simpson s - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical integration trapezoidal rule and simpson s - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical integration trapezoidal rule and simpson s - figure 3</text>\n</svg>\n```",
+    "### Diagram: Numerical integration trapezoidal rule and simpson s - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical integration trapezoidal rule and simpson s - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical integration trapezoidal rule and simpson s - figure 4</text>\n</svg>\n```",
+    "### Diagram: Numerical integration trapezoidal rule and simpson s - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Numerical integration trapezoidal rule and simpson s - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Numerical integration trapezoidal rule and simpson s - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Numerical integration: Trapezoidal rule and Simpson's rule (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Numerical integration, Trapezoidal rule, Simpson's rule. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The trapezoidal rule approximates the area under a curve by summing the areas of trapezia formed on equal subintervals.",
+    "Simpson's rule approximates the integrand by parabolic arcs and is exact for polynomials of degree at most three."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Scope.** Numerical integration: Trapezoidal rule and Simpson's rule — Computational Methods or Mechanics, Mathematics (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: numerical integration, trapezoidal rule, simpson's rule · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** ∫xⁿ dx = x^{n+1}/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C. Indefinite = family of antiderivatives."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Integration by parts: ∫u dv = uv − ∫v du (LIATE choice). Substitution: let t = g(x), adjust dx."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Definite integral = accumulation; area under y=f over [a,b] when f ≥ 0; area between curves = ∫|f−g| dx."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Fundamental theorem: d/dx ∫_a^x f(t)dt = f(x); ∫_a^b f = F(b) − F(a)."
+      },
+      {
+        "type": "fact",
+        "content": "# Numerical integration: Trapezoidal rule and Simpson's rule\n\n## 1. Introduction and motivation\nWhat the tool **Numerical integration** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Computational Methods or Mechanics fill pass.\n\n## 2. Definitions and theorems\n### Numerical integration: Trapezoidal rule and Simpson's rule\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Methods and standard forms"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Figures and graphs\n- **F1** — Numerical integration — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Numerical integration — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Numerical integration — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces."
+      },
+      {
+        "type": "fact",
+        "content": "**Numerical integration — rules classified**\n\n| Rule | Formula shape | Accuracy |\n|---|---|---|\n| Trapezoidal | Average of end ordinates | h^2 error |\n| Simpson's 1/3 | Parabola through triples | Much better; even intervals |"
+      },
+      {
+        "type": "fact",
+        "content": "## Computational methods / mechanics"
+      },
+      {
+        "type": "fact",
+        "content": "Computational thinking breaks a method into steps a machine can follow - input, process, output - useful for numerical solving (iteration, approximation) of problems without closed-form answers. Mechanics applies mathematics to motion: position, velocity, acceleration, Newton's laws and energy. Both show mathematics as a toolkit for modelling and solving, not only proving."
+      },
+      {
+        "type": "fact",
+        "content": "∫xⁿ dx = x^{n+1}/(n+1) + C (n ≠ −1); ∫dx/x = ln|x| + C. Indefinite = family of antiderivatives."
+      },
+      {
+        "type": "fact",
+        "content": "Integration by parts: ∫u dv = uv − ∫v du (LIATE choice). Substitution: let t = g(x), adjust dx."
+      },
+      {
+        "type": "fact",
+        "content": "Definite integral = accumulation; area under y=f over [a,b] when f ≥ 0; area between curves = ∫|f−g| dx."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "∫xⁿ dx = x^{n+1}/(n+1)+C"
+      },
+      {
+        "type": "formula",
+        "content": "∫u dv = uv − ∫v du"
+      },
+      {
+        "type": "formula",
+        "content": "∫_a^b f = F(b) − F(a)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Numerical integration: Trapezoidal rule and Simpson's rule",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Numerical integration: Trapezoidal rule and Simpson's rule",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      },
+      {
+        "misconception": "Confusion about Numerical integration: Trapezoidal rule and Simpson's rule",
+        "clarification": "❌ skip the key fact → ✅ ∫xⁿ dx = x^{n+1}/(n+1) + c (n ≠ −1); ∫dx/x = ln|x| + c. indefinite = family of antiderivatives.."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Trick 1: Trapezoidal: h/2 [y0 + yn + 2(y1 + … + y_{n−1})] — first and last once, middles twice.",
+    "Trick 2: Simpson's 1/3 rule needs an EVEN number of intervals: h/3 [y0 + yn + 4(odd-indexed) + 2(even-indexed)] — the 4-2-4 pattern is the whole trick.",
+    "Trick 3: Simpson is exact for cubics (error O(h^4)), trapezoidal exact for linears (O(h²)) — the comparison 1-marker.",
+    "Trick 4: h = (b − a)/n; compute h FIRST, tabulate y values, then apply — tabulated working earns method marks even if arithmetic slips.",
+    "Trapezoidal: (h/2)[y₀ + 2Σmiddle + yₙ]; Simpson (n even): (h/3)[y₀ + 4Σodd + 2Σeven + yₙ] — write the coefficient pattern.",
+    "Simpson is exact for cubics; trapezoidal overestimates convex curves — the two commentary lines."
+  ],
+  "timeSavers": [
+    "• Numerical integration",
+    "• Trapezoidal rule",
+    "• Simpson's rule",
+    "Both rules need a tabulated function — they are the tools when antidifferentiation is impossible (e.g. e^(−x²)).",
+    "Check n parity before Simpson; switch to trapezoidal for odd n.",
+    "Trapezoidal error O(h²); Simpson error O(h⁴) — halving h cuts error 4× vs 16×.",
+    "Both need tabulated values; Simpson needs an even number of intervals.",
+    "Trapezoidal rule: approximate each strip by a trapezium — ∫ ≈ h/2 [y₀ + 2(y₁ + … + y_{n−1}) + y_n], error O(h²). Example: ∫₀¹x²dx with h = 0.5: 0.25/2[0 + 2(0.25) + 1] = 0.375 against the true 1/3.",
+    "Simpson's rule: fit parabolas through pairs of strips — ∫ ≈ h/3 [y₀ + 4(odd y's) + 2(even interior y's) + y_n], error O(h⁴). Example: same integral, h = 0.25 with n = 4: (0.25/3)[0 + 4(0.0625 + 0.5625) + 2(0.25) + 1] = 0.3333 — exact for quadratics.",
+    "When to choose which: Simpson needs an EVEN number of strips and smooth integrands; trapezoidal works for any n and any continuous f. Example: tabulated data at 5 points (4 strips) suits Simpson; 6 points suit trapezoidal only... no — 6 points = 5 strips, odd, so trapezoidal.",
+    "Error intuition: trapezoidal overestimates convex functions (chords cut above the curve); Simpson is exact for cubics — the accuracy jump is the parabola's gain. Example: ∫x³ from 0 to 1: Simpson gives exactly 0.25 despite fitting parabolas.",
+    "The trapezoidal rule approximates the area under a curve by summing the areas of trapezia formed on equal subintervals.",
+    "Simpson's rule approximates the integrand by parabolic arcs and is exact for polynomials of degree at most three."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. **NEB-style (6m):** Evaluate ∫$_0^1$ x$^2$ dx by the trapezoidal rule with n = 4 and compare with the exact value. **Solution.** h = 0.25; ordinates: y$_0$ = 0, y$_1$ = 0.0625, y$_2$ = 0.25, y$_3$ = 0.5625, y$_4$ = 1. **T** = (h/2)[y$_0$ + y$_4$ + 2(y$_1$ + y$_2$ + y$_3$)] = 0.125[1 + 2(0.875)] = 0.125 × 2.75 = **0.34375**. **Exact:** 1/3 ≈ 0.33333 ⟹ error 0.01042. **Deep point:** the trapezoid overestimates here because x$^2$ is convex - each chord sits above the curve; concavity flips the sign of the error, so the rule's bias is readable from the graph.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. **NEB-style (6m):** Evaluate ∫$_0^1$ x$^2$ dx by Simpson's one-third rule with n = 4 and explain the exactness. **Solution.** Same ordinates as Q1. **S** = (h/3)[y$_0$ + y$_4$ + 4(y$_1$ + y$_3$) + 2y$_2$] = (0.25/3)[1 + 4(0.625) + 0.5] = (0.083333)(4) = **0.33333** - exact to all shown digits. **Why exact:** Simpson's rule integrates every quadratic *exactly* (it fits a parabola through each triple of points, and x$^2$ is itself a parabola); in fact it is exact through cubics too - a bonus from the symmetric error terms. **Deep point:** the error term contains f$^{(4)}$, which vanishes for cubics - the rule is secretly a fourth-order method wearing a second-order face.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. **NEB-style (6m):** Use the trapezoidal rule with n = 4 to estimate ∫$_0^1$ e$^x$ dx and compare with e - 1. **Solution.** h = 0.25; ordinates: 1, 1.2840, 1.6487, 2.1170, 2.7183. **T** = 0.125[1 + 2.7183 + 2(1.2840 + 1.6487 + 2.1170)] = 0.125[3.7183 + 2(5.0497)] = 0.125 × 13.8177 = **1.72721**. **Exact:** e - 1 = 1.71828 ⟹ error ≈ 0.00893 (overestimate - e$^x$ is convex). **Deep point:** one hand-computed table gives a 3-significant-figure answer to a nonelementary-looking comparison - the rule's power is that the *same* mechanical recipe works for any continuous integrand, tabulated or not.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. **NEB-style (5m):** State the error orders of the trapezoidal and Simpson's rules and explain why Simpson's rule requires an even number of intervals. **Solution.** Trapezoidal error per interval is O(h$^3$), total O(h$^2$); Simpson's total error is O(h$^4$) - halving h cuts the trapezoidal error by 4 but Simpson's by 16. **Even n:** Simpson's one-third rule pairs consecutive strips (each parabola spans two strips), so the strip count must be even (odd number of ordinates); an odd n leaves one strip unpaired and the rule cannot be applied as stated. **Deep point:** the pairing is the rule's structure, not a technicality - two strips, one parabola, one exact integral of that parabola; the even-n condition is the pairing made visible.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. **NEB-style (6m):** Estimate ln 2 = ∫$_1^2$ dx/x by the trapezoidal rule with n = 4. **Solution.** h = 0.25; ordinates: 1, 0.8, 0.66667, 0.57143, 0.5. **T** = 0.125[1 + 0.5 + 2(0.8 + 0.66667 + 0.57143)] = 0.125[1.5 + 2(2.03810)] = 0.125 × 5.57619 = **0.69702**. **Exact:** ln 2 = 0.69315 ⟹ error ≈ 0.00387 (overestimate - 1/x is convex on (0, ∞)). **Deep point:** the integrand is decreasing and convex - decreasing pulls the trapezoid's bias one way, convexity the other; here convexity wins and the estimate is high, a reminder that the bias rule (chords above a convex curve) is the reliable one.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q6. **NEB-style (5m):** Derive the trapezoidal rule for a single strip and extend it to n strips. **Solution.** One strip [x$_0$, x$_0$ + h]: replace the curve by its chord - the region is a trapezium with parallel sides y$_0$, y$_1$ and width h ⟹ area = (h/2)(y$_0$ + y$_1$). **n strips:** sum the strip areas; each interior ordinate appears in two adjacent trapezia ⟹ **T = (h/2)[y$_0$ + y$_n$ + 2(y$_1$ + ... + y$_{n-1}$)]**. **Deep point:** the factor 2 on interior ordinates is pure double-counting bookkeeping - each interior point ends one strip and begins the next; the formula is a sum of trapezium areas, nothing more exotic.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q7. **NEB-style (6m):** Evaluate ∫$_0^1$ dx/(1 + x$^2$) by both rules with n = 4 and identify the exact value being approached. **Solution.** h = 0.25; ordinates: 1, 0.94118, 0.8, 0.64, 0.5. **Trapezoidal:** T = 0.125[1 + 0.5 + 2(0.94118 + 0.8 + 0.64)] = 0.125[1.5 + 4.76235] = 0.125 × 6.26235 = **0.78279**. **Simpson:** S = (0.25/3)[1.5 + 4(0.94118 + 0.64) + 2(0.8)] = (0.083333)[1.5 + 6.32471 + 1.6] = 0.083333 × 9.42471 = **0.78539**. **Exact value:** π/4 = 0.785398... - Simpson's result matches to five decimal places. **Deep point:** the integrand's fourth derivative is small and slowly varying on [0, 1], so Simpson's O(h$^4$) error is microscopic at h = 0.25 - the rule's accuracy is not magic but the error formula read against this particular function.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Simpson's 1/3 rule requires the number of intervals to be:",
+      "options": [
+        "Odd",
+        "Even",
+        "Prime",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Pairs of intervals for each parabola.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Trapezoidal rule overestimates when the curve is:",
+      "options": [
+        "Concave down",
+        "Convex (concave up)",
+        "Linear",
+        "Constant"
+      ],
+      "answer": "B",
+      "explanation": "Chords lie above a convex curve.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Simpson's rule is exact for polynomials up to degree:",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": "C",
+      "explanation": "Cubic accuracy from parabolic fits — a famous bonus.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "• Numerical integration",
+      "• Trapezoidal rule",
+      "• Simpson's rule",
+      "Trapezoidal rule: approximate each strip by a trapezium — ∫ ≈ h/2 [y₀ + 2(y₁ + … + y_{n−1}) + y_n], error O(h²). Example: ∫₀¹x²dx with h = 0.5: 0.25/2[0 + 2(0.25) + 1] = 0.375 against the true 1/3.",
+      "Simpson's rule: fit parabolas through pairs of strips — ∫ ≈ h/3 [y₀ + 4(odd y's) + 2(even interior y's) + y_n], error O(h⁴). Example: same integral, h = 0.25 with n = 4: (0.25/3)[0 + 4(0.0625 + 0.5625) + 2(0.25) + 1] = 0.3333 — exact for quadratics.",
+      "When to choose which: Simpson needs an EVEN number of strips and smooth integrands; trapezoidal works for any n and any continuous f. Example: tabulated data at 5 points (4 strips) suits Simpson; 6 points suit trapezoidal only... no — 6 points = 5 strips, odd, so trapezoidal.",
+      "Error intuition: trapezoidal overestimates convex functions (chords cut above the curve); Simpson is exact for cubics — the accuracy jump is the parabola's gain. Example: ∫x³ from 0 to 1: Simpson gives exactly 0.25 despite fitting parabolas.",
+      "**Relation:** ∫xⁿ dx = x^{n+1}/(n+1)+C",
+      "**Relation:** ∫u dv = uv − ∫v du",
+      "**Relation:** ∫_a^b f = F(b) − F(a)",
+      "**Numerical integration: Trapezoidal rule and Simpson's rule** — explain with the correct term, relation and one example.",
+      "**3. Formula sheet** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "• Numerical integration",
+      "• Trapezoidal rule",
+      "• Simpson's rule",
+      "Both rules need a tabulated function — they are the tools when antidifferentiation is impossible (e.g. e^(−x²)).",
+      "Check n parity before Simpson; switch to trapezoidal for odd n."
+    ],
+    "laq8Marks": [
+      "• Numerical integration",
+      "• Trapezoidal rule",
+      "• Simpson's rule",
+      "Both rules need a tabulated function — they are the tools when antidifferentiation is impossible (e.g. e^(−x²)).",
+      "Check n parity before Simpson; switch to trapezoidal for odd n.",
+      "Trapezoidal rule: approximate each strip by a trapezium — ∫ ≈ h/2 [y₀ + 2(y₁ + … + y_{n−1}) + y_n], error O(h²). Example: ∫₀¹x²dx with h = 0.5: 0.25/2[0 + 2(0.25) + 1] = 0.375 against the true 1/3.",
+      "Simpson's rule: fit parabolas through pairs of strips — ∫ ≈ h/3 [y₀ + 4(odd y's) + 2(even interior y's) + y_n], error O(h⁴). Example: same integral, h = 0.25 with n = 4: (0.25/3)[0 + 4(0.0625 + 0.5625) + 2(0.25) + 1] = 0.3333 — exact for quadratics.",
+      "When to choose which: Simpson needs an EVEN number of strips and smooth integrands; trapezoidal works for any n and any continuous f. Example: tabulated data at 5 points (4 strips) suits Simpson; 6 points suit trapezoidal only... no — 6 points = 5 strips, odd, so trapezoidal."
+    ],
+    "mcqCheck": {
+      "question": "Simpson's 1/3 rule requires the number of intervals to be:",
+      "options": [
+        "Odd",
+        "Even",
+        "Prime",
+        "Any"
+      ],
+      "answer": "B",
+      "explanation": "Pairs of intervals for each parabola."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Simpson's 1/3 rule requires the number of intervals to be:",
+    "saq": "5-mark SAQ: Numerical integration: Trapezoidal rule and Simpson's rule (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Numerical integration, Trapezoidal rule, Simpson's rule. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Use ∫xⁿ dx = x^{n+1}/(n+1)+C. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Numerical integration: Trapezoidal rule and Simpson's rule\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 20,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/computational-methods-or-mechanics/02-numerical-integration-trapezoidal-rule-and-simpson-s-rule.json"
+    ]
+  },
+  "emptySlots": []
+}

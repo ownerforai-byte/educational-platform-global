@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "states-of-matter",
+  "unitTitle": "States of Matter",
+  "topicSlug": "introduction-to-unit-crystal-lattice-and-unit-cell",
+  "topicTitle": "Introduction to unit crystal lattice and unit cell",
+  "syllabusOrder": 51,
+  "neb": {
+    "priorityScore": 66,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Physical Chemistry",
+    "contentAreaMarks": 28,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Remembering · Understanding",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/states-of-matter/09-unit-crystal-lattice-and-unit-cell.json",
+      "content/notes/concepts/class-11/chemistry/states-of-matter/09-introduction-to-unit-crystal-lattice-and-unit-cell.json"
+    ],
+    "noteArchives": [
+      "states-of-matter/09-introduction-to-unit-crystal-lattice-and-unit-cell.json",
+      "states-of-matter/09-unit-crystal-lattice-and-unit-cell.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/states-of-matter/topics/introduction-to-unit-crystal-lattice-and-unit-cell",
+    "legendHref": "/legend/class-11-notes/chemistry/states-of-matter/introduction-to-unit-crystal-lattice-and-unit-cell",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/states-of-matter/topics/introduction-to-unit-crystal-lattice-and-unit-cell/exercises"
+  },
+  "notes": [
+    "### 1. Meaning",
+    "A **crystal lattice** is the regular three-dimensional arrangement of points (lattice points) in space at which the constituent particles of a crystal lie. A **unit cell** is the smallest repeating portion of that lattice which, when repeated in three dimensions, generates the whole crystal — it is the building block or 'brick' of the crystal. Lattice + the atoms/ions/molecules at its points = the crystal structure.",
+    "### 2. Lattice parameters and crystal systems",
+    "```svg Corner and face sharing — how the census works\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><rect x=\"100\" y=\"80\" width=\"110\" height=\"110\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><g fill=\"#1d4ed8\"><circle cx=\"100\" cy=\"80\" r=\"9\"/><circle cx=\"210\" cy=\"80\" r=\"9\"/><circle cx=\"100\" cy=\"190\" r=\"9\"/><circle cx=\"210\" cy=\"190\" r=\"9\"/></g><text x=\"155\" y=\"225\" text-anchor=\"middle\" fill=\"#111827\">SC: 8 &#215; 1/8 = 1</text></g><g><rect x=\"300\" y=\"80\" width=\"110\" height=\"110\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2\"/><g fill=\"#a16207\"><circle cx=\"300\" cy=\"80\" r=\"8\"/><circle cx=\"410\" cy=\"80\" r=\"8\"/><circle cx=\"300\" cy=\"190\" r=\"8\"/><circle cx=\"410\" cy=\"190\" r=\"8\"/><circle cx=\"355\" cy=\"135\" r=\"8\"/></g><text x=\"355\" y=\"225\" text-anchor=\"middle\" fill=\"#111827\">FCC: 8&#215;1/8 + 6&#215;1/2 = 4</text></g><g><rect x=\"500\" y=\"80\" width=\"110\" height=\"110\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2\"/><g fill=\"#166534\"><circle cx=\"500\" cy=\"80\" r=\"8\"/><circle cx=\"610\" cy=\"80\" r=\"8\"/><circle cx=\"500\" cy=\"190\" r=\"8\"/><circle cx=\"610\" cy=\"190\" r=\"8\"/><circle cx=\"555\" cy=\"135\" r=\"9\"/></g><text x=\"555\" y=\"225\" text-anchor=\"middle\" fill=\"#111827\">BCC: +1 body = 2</text></g><text x=\"320\" y=\"270\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">corner = 1/8, face = 1/2, edge = 1/4 — the arithmetic behind every census</text></svg>\n```",
+    "A unit cell is described by six parameters: the three edge lengths a, b, c and the three interaxial angles α, β, γ. Depending on their relative values, crystals fall into **7 crystal systems** (cubic, tetragonal, orthorhombic, monoclinic, triclinic, hexagonal and rhombohedral) which give **14 Bravais lattices** when the four possible cell centreings are included.",
+    "### 3. Types of unit cell",
+    "### Deep dive — counting particles per cell: the shared-corner arithmetic\n\nA unit cell is the smallest repeating block; stacking it in 3D rebuilds the whole crystal. Particles on boundaries are shared: **corner = 1/8**, **face-centre = 1/2**, **edge = 1/4**, body-centre = 1 (all its own). Counting gives: primitive (simple) cubic = 8 × 1/8 = **1 particle**; body-centred cubic (BCC) = 8 × 1/8 + 1 = **2**; face-centred cubic (FCC) = 8 × 1/8 + 6 × 1/2 = **4**. Coordination numbers follow: 6 (SC), 8 (BCC), 12 (FCC) — FCC and HCP are the closest-packed arrangements with 74% packing efficiency. Six lattice parameters (three edge lengths a, b, c and three angles α, β, γ) generate the seven crystal systems, cubic being the most symmetric (a = b = c, all 90°).",
+    "**Unit-cell census — particles per cell and coordination**\n\n| Cell type | Contribution arithmetic | Particles/cell | Coordination no. |\n|---|---|---|---|\n| Simple cubic | 8 corners &#215; 1/8 | 1 | 6 |\n| Body-centred (BCC) | 8&#215;1/8 + 1 body | 2 | 8 |\n| Face-centred (FCC) | 8&#215;1/8 + 6&#215;1/2 | 4 | 12 |\n| Hexagonal close-packed | hcp stacking | 6 (conventional) | 12 |",
+    "• **Primitive (simple) cell:** particles only at the eight corners.",
+    "• **Body-centred cell (BCC):** corners + one particle at the body centre.",
+    "• **Face-centred cell (FCC):** corners + one particle at the centre of each of the six faces.",
+    "• **End/base-centred cell:** corners + particles at the centres of two opposite faces.",
+    "### 4. Share of each particle and atoms per cell",
+    "Because a cell shares its particles with neighbours: a corner particle contributes 1/8, one on an edge 1/4, one on a face 1/2 and one at the body centre 1. Hence the effective number of atoms per unit cell, Z, is 1 for simple cubic, 2 for BCC and 4 for FCC.",
+    "### 5. Geometry of the three cubic cells",
+    "• Simple cubic: coordination number 6, a = 2r, packing efficiency 52.4% (polonium, rarely found).",
+    "• Body-centred cubic: coordination number 8, √3a = 4r, packing efficiency 68% (Na, K, Fe, Cr, W).",
+    "• Face-centred cubic (cubic close-packed): coordination number 12, √2a = 4r, packing efficiency 74% (Cu, Ag, Au, Al, Pb) — the densest possible packing of spheres.",
+    "Density of a crystal follows from the cell contents: $\\rho=\\frac{ZM}{a^{3}N_{A}}$ where M is the molar mass and a the edge length.",
+    "### 6. Meaning and applications of the unit cell",
+    "The unit cell turns the microscopic structure into measurable quantities: from the edge length (measured by X-ray diffraction) and the cell contents, the **density** and the **Avogadro constant** can be determined; the cell also explains why FCC metals (Cu, Al) are soft and ductile while BCC metals (Fe, W) are stronger, why some crystals cleave along definite planes, and how doping works — substitutional or interstitial foreign atoms in the silicon lattice create n-type and p-type semiconductors.",
+    "Other applications: identification and purity testing of minerals, alloys and pharmaceutical polymorphs by X-ray diffraction; design of alloys and ceramics; gemstone identification; and understanding of ionic conductivity and diffusion in solids.",
+    "### 7. Limitations",
+    "The ideal lattice model is an idealisation: real crystals contain point defects (Schottky and Frenkel defects, vacancies, interstitials) and extended defects (dislocations, grain boundaries) that control important properties such as ionic conductivity, mechanical strength and colour, but are absent from the perfect-cell picture. The hard-sphere model treats atoms as rigid touching spheres, whereas electron density is diffuse and atoms are not hard spheres, so packing-efficiency values are approximate. The model describes only periodic structures — quasicrystals and modulated structures have no single repeating cell, and in solid solutions or alloys the cell parameters vary continuously with composition rather than having a fixed value for a 'unit cell'. Finally, the unit cell gives no direct information about bonding or electronic band structure.",
+    "## States of matter",
+    "Solids hold particles in fixed positions (definite shape and volume), liquids flow while keeping volume, gases fill any container. Kinetic theory explains this by particle energy versus attraction. Gas laws: PV = nRT; Boyle, Charles and Dalton's law follow. Real gases deviate at high pressure because particles have volume and attractions. Vapour pressure rises with temperature until it equals atmospheric pressure - the boiling point. Changes of state absorb or release latent heat.",
+    "### Diagram: Introduction to unit crystal lattice and unit - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to unit crystal lattice and unit - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to unit crystal lattice and unit - figure 2</text>\n</svg>\n```",
+    "### Diagram: Introduction to unit crystal lattice and unit - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to unit crystal lattice and unit - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to unit crystal lattice and unit - figure 3</text>\n</svg>\n```",
+    "### Diagram: Introduction to unit crystal lattice and unit - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to unit crystal lattice and unit - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to unit crystal lattice and unit - figure 4</text>\n</svg>\n```",
+    "### Diagram: Introduction to unit crystal lattice and unit - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to unit crystal lattice and unit - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to unit crystal lattice and unit - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Address System of Solids\n\nCrystalline solids are not random piles of atoms: they are **three-dimensional ordered arrays** whose every particle sits at a mathematically defined address. Two ideas describe that order completely — the **crystal lattice** (the infinite scaffolding of points) and the **unit cell** (the smallest repeating box from which the whole crystal can be rebuilt by stacking). Every crystal property — shape, cleavage, anisotropy — traces back to this geometry.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Crystalline vs amorphous solids (the backdrop)\n\n| Property | Crystalline | Amorphous |\n|---|---|---|\n| Particle arrangement | Long-range regular repeating pattern | Short-range order only, random |\n| Melting | Sharp melting point | Softens over a range (glass) |\n| Anisotropy | Anisotropic (properties vary with direction) | Isotropic (same in all directions) |\n| Examples | NaCl, diamond, CuSO₄ | Glass, plastic, rubber |\n\n### 2.2 Crystal lattice\n\n- A **crystal lattice** is a regular three-dimensional arrangement of points in space, each point representing one particle (atom, ion or molecule) of the crystal.\n- Each lattice point has **identical surroundings** — walking from any point in the same direction meets the same pattern at the same spacing.\n- The smallest repeat distance along each axis and the angles between axes define the **lattice parameters** (a, b, c, α, β, γ).\n\n### 2.3 Unit cell\n\n- The **unit cell** is the smallest three-dimensional portion of a crystal lattice which, when repeated in all three directions, generates the entire lattice.\n- It is the \"brick\" of the crystal wall: one brick, translated endlessly, builds the whole structure.\n- **Types of unit cells:** primitive (simple) — particles only at the corners; and centred — additional particles at body centre (body-centred) or face centres (face-centred).\n- **Seven crystal systems** are distinguished by lattice parameters: cubic, tetragonal, orthorhombic, monoclinic, hexagonal, rhombohedral (trigonal), triclinic.\n\n### 2.4 Coordination number\n\n- The **coordination number** of a particle = the number of nearest neighbours touching it. In a simple cubic lattice each particle touches 6 neighbours (4 in its plane, 1 above, 1 below).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Crystal lattice** | Regular 3-D array of points representing particle positions | NaCl lattice |\n| **Unit cell** | Smallest repeating volume generating the lattice | Cubic cell of NaCl |\n| **Lattice point** | One position in the lattice holding a particle | Corner of unit cell |\n| **Primitive cell** | Unit cell with particles only at corners | Simple cubic |\n| **Coordination number** | Number of nearest neighbours of a particle | 6 in simple cubic |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the unit cell is the crystal's \"DNA\"\n\n- Take one unit cell, translate it along a, b and c by its own dimensions millions of times, and the entire crystal appears — edges, faces, cleavage planes and all. That is why crystallographers describe a whole crystal by one cell: the cell carries the full symmetry information.\n- Cell dimensions are measured by **X-ray diffraction** (Bragg's law nλ = 2d sinθ): the spacing d between lattice planes is read from diffraction angles.\n\n### 4.2 Counting particles in a cubic unit cell\n\n- **Corner particle:** shared by 8 cells → contributes 1/8.\n- **Face-centre particle:** shared by 2 cells → contributes 1/2.\n- **Body-centre particle:** belongs wholly to one cell → contributes 1.\n- Simple cubic: 8 × 1/8 = **1 particle** per cell.\n- Body-centred cubic (bcc): 8 × 1/8 + 1 = **2 particles**.\n- Face-centred cubic (fcc): 8 × 1/8 + 6 × 1/2 = **4 particles**.\n\n### 4.3 Relation between edge length and radius (cubic cells)\n\n- Simple cubic: atoms touch along the edge → **r = a/2**.\n- bcc: atoms touch along the body diagonal √3a → **r = √3a/4**.\n- fcc: atoms touch along the face diagonal √2a → **r = a/(2√2)**.",
+    "## 5. Comparison Tables\n\n**Primitive vs centred unit cells**\n\n| Basis | Primitive (simple) | Body-centred | Face-centred |\n|---|---|---|---|\n| Particle positions | 8 corners only | 8 corners + body centre | 8 corners + 6 face centres |\n| Particles per cell | 1 | 2 | 4 |\n| Touching direction | along edge | along body diagonal | along face diagonal |\n| r–a relation | r = a/2 | r = √3a/4 | r = a/(2√2) |\n| Example | Po | CsCl-type (bcc arrangement) | Cu, Ag, NaCl-type |\n\n**Seven crystal systems (essentials)**\n\n| System | Axes | Angles | Example |\n|---|---|---|---|\n| Cubic | a = b = c | α = β = γ = 90° | NaCl, diamond |\n| Tetragonal | a = b ≠ c | all 90° | SnO₂, TiO₂ |\n| Orthorhombic | a ≠ b ≠ c | all 90° | sulphur, KNO₃ |\n| Monoclinic | a ≠ b ≠ c | α = γ = 90°, β ≠ 90° | gypsum, monoclinic S |\n| Hexagonal | a = b ≠ c | α = β = 90°, γ = 120° | graphite, ZnO |\n| Rhombohedral | a = b = c | α = β = γ ≠ 90° | calcite, NaNO₃ |\n| Triclinic | a ≠ b ≠ c | all ≠ 90° | K₂Cr₂O₇, CuSO₄·5H₂O |",
+    "```svg Corner, face and body sharing — how unit-cell counts arise\n<svg viewBox=\"0 0 640 320\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"320\" fill=\"#ffffff\"/><g stroke=\"#111827\" stroke-width=\"2\" fill=\"none\"><rect x=\"70\" y=\"70\" width=\"120\" height=\"120\"/></g><g fill=\"#1d4ed8\"><circle cx=\"70\" cy=\"70\" r=\"8\"/><circle cx=\"190\" cy=\"70\" r=\"8\"/><circle cx=\"70\" cy=\"190\" r=\"8\"/><circle cx=\"190\" cy=\"190\" r=\"8\"/></g><text x=\"130\" y=\"240\" text-anchor=\"middle\" fill=\"#111827\">corners: 8 cells share each &#8594; 1/8</text><text x=\"130\" y=\"262\" text-anchor=\"middle\" fill=\"#6b7280\">4 visible here, 4 hidden behind</text><g stroke=\"#111827\" stroke-width=\"2\" fill=\"none\"><rect x=\"330\" y=\"70\" width=\"120\" height=\"120\"/></g><circle cx=\"390\" cy=\"70\" r=\"8\" fill=\"#1d4ed8\"/><circle cx=\"390\" cy=\"130\" r=\"8\" fill=\"#166534\"/><text x=\"390\" y=\"240\" text-anchor=\"middle\" fill=\"#111827\">face centre: 2 cells share &#8594; 1/2</text><text x=\"390\" y=\"262\" text-anchor=\"middle\" fill=\"#6b7280\">green = face-centre particle</text><g stroke=\"#111827\" stroke-width=\"2\" fill=\"none\"><rect x=\"510\" y=\"70\" width=\"90\" height=\"90\"/></g><circle cx=\"555\" cy=\"115\" r=\"8\" fill=\"#991b1b\"/><text x=\"555\" y=\"240\" text-anchor=\"middle\" fill=\"#111827\">body centre: wholly inside &#8594; 1</text><text x=\"555\" y=\"262\" text-anchor=\"middle\" fill=\"#6b7280\">red = body-centre particle</text><text x=\"320\" y=\"300\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"14\">Z: simple = 1, bcc = 2, fcc = 4 — the counts behind every packing and density problem</text></svg>\n```",
+    "### Deep dive — lattice, unit cell and the counting that follows\n\nThe **crystal lattice** is the infinite three-dimensional array of points; the **unit cell** is the smallest block which, stacked by translation, rebuilds the whole lattice. A unit cell is described by six parameters — edge lengths a, b, c and the angles α, β, γ — giving the seven crystal systems (cubic, tetragonal, orthorhombic, monoclinic, triclinic, hexagonal, rhombohedral).\n\nParticle counting per unit cell is pure geometry: a corner particle is shared by 8 cells (1/8 each), a face-centre by 2 (1/2), an edge-centre by 4 (1/4), a body-centre by 1. Hence: simple cubic Z = 8 × ⅛ = 1; body-centred cubic Z = 1 + 8 × ⅛ = 2; face-centred cubic Z = 8 × ⅛ + 6 × ½ = 4. Coordination numbers follow: 6 (simple), 8 (bcc), 12 (fcc and hcp). These counts feed every packing-efficiency and density numerical in the chapter.",
+    "**Unit-cell counting and the three cubic cells**\n\n| Position of particle | Share belonging to one cell | Simple cubic | Body-centred | Face-centred |\n|---|---|---|---|---|\n| Corner | 1/8 | 8 × 1/8 = 1 | 8 × 1/8 = 1 | 8 × 1/8 = 1 |\n| Face centre | 1/2 | — | — | 6 × 1/2 = 3 |\n| Body centre | 1 | — | 1 | — |\n| Total Z | — | 1 | 2 | 4 |\n| Coordination number | — | 6 | 8 | 12 |",
+    "## 6. Common Confusions\n\n**Lattice vs unit cell:** the lattice is the infinite pattern of points; the unit cell is one repeat box of it. Saying \"the unit cell is the lattice\" loses the mark — one is the map, the other one tile of the map.",
+    "**Lattice points are positions, not atoms:** a lattice point marks where a particle *sits*; the particle may be an atom, a molecule or a whole ion pair. Do not write \"lattice points are atoms\".",
+    "**Shared particles are not counted whole:** a corner atom belongs to eight neighbouring cells, so only 1/8 of it lies in any one cell — counting it as 1 gives impossible particle counts.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Define crystal lattice and unit cell. How are they related?** — A **crystal lattice** is the regular three-dimensional arrangement of points in space such that each point has identical surroundings, each point representing the position of one particle of the crystal. A **unit cell** is the smallest three-dimensional portion of that lattice which, when repeated again and again in the three directions of the lattice, generates the complete crystal. **Relation:** the unit cell is the building block — the crystal is the unit cell translated millions of times along the three axes, just as a wall is built by stacking identical bricks; hence the geometry of one cell (edge lengths a, b, c and angles α, β, γ) determines the entire crystal's shape and symmetry.",
+    "**NEB-style (2m): Calculate the number of particles per unit cell in simple cubic, body-centred and face-centred cubic cells.** — **Simple cubic:** 8 corner particles × 1/8 = **1**. **Body-centred:** 8 × 1/8 (corners) + 1 (body centre, wholly inside) = **2**. **Face-centred:** 8 × 1/8 + 6 face centres × 1/2 = 1 + 3 = **4**. The fractional contributions arise because corner particles are shared by 8 cells and face-centre particles by 2.",
+    "**NEB-style (2m): Distinguish crystalline and amorphous solids with two points and one example each.** — **(1) Order:** crystalline solids have long-range repeating order (NaCl, diamond); amorphous solids have only short-range order (glass, rubber). **(2) Melting:** crystalline solids melt sharply at a fixed temperature; amorphous solids soften gradually over a range. **Bonus:** crystalline solids are anisotropic, amorphous isotropic."
+  ],
+  "summary": [
+    "Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these.",
+    "A **crystal lattice** is the infinite, perfectly regular three-dimensional array of points — identical surroundings at every point — on which a crystalline solid is built, while the **unit cell** is its smallest repeating box: translate that one box (with lattice parameters a, b, c and angles α, β, γ) millions of times along the three axes and the whole crystal appears, which is why the cell is called the crystal's DNA. Counting particles uses sharing fractions — corner 1/8, face centre 1/2, body centre 1 — giving **1, 2 and 4 particles per cell** for simple cubic, body-centred and face-centred cubic lattices, with radius–edge relations r = a/2, √3a/4 and a/(2√2) respectively and coordination number 6 in the simple cube. The **seven crystal systems** (cubic, tetragonal, orthorhombic, monoclinic, hexagonal, rhombohedral, triclinic) classify all crystals by their parameters, and X-ray diffraction via **Bragg's law nλ = 2d sinθ** measures the cell dimensions themselves. The backdrop contrast: crystalline solids show sharp melting points and anisotropy; amorphous solids soften over a range and are isotropic."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"A unit cell is the smallest portion of the crystal lattice which, when repeated in three dimensions, generates the entire lattice.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "A **crystal lattice** is the regular three-dimensional arrangement of points (lattice points) in space at which the constituent particles of a crystal lie. A **unit cell** is the smallest repeating portion of that lattice which, when repeated in three dimensions, generates the whole crystal — it is the building block or 'brick' of the crystal. Lattice + the atoms/ions/molecules at its points = the crystal structure."
+      },
+      {
+        "type": "fact",
+        "content": "### 2. Lattice parameters and crystal systems"
+      },
+      {
+        "type": "fact",
+        "content": "A unit cell is described by six parameters: the three edge lengths a, b, c and the three interaxial angles α, β, γ. Depending on their relative values, crystals fall into **7 crystal systems** (cubic, tetragonal, orthorhombic, monoclinic, triclinic, hexagonal and rhombohedral) which give **14 Bravais lattices** when the four possible cell centreings are included."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — counting particles per cell: the shared-corner arithmetic\n\nA unit cell is the smallest repeating block; stacking it in 3D rebuilds the whole crystal. Particles on boundaries are shared: **corner = 1/8**, **face-centre = 1/2**, **edge = 1/4**, body-centre = 1 (all its own). Counting gives: primitive (simple) cubic = 8 × 1/8 = **1 particle**; body-centred cubic (BCC) = 8 × 1/8 + 1 = **2**; face-centred cubic (FCC) = 8 × 1/8 + 6 × 1/2 = **4**. Coordination numbers follow: 6 (SC), 8 (BCC), 12 (FCC) — FCC and HCP are the closest-packed arrangements with 74% packing efficiency. Six lattice parameters (three edge lengths a, b, c and three angles α, β, γ) generate the seven crystal systems, cubic being the most symmetric (a = b = c, all 90°)."
+      },
+      {
+        "type": "fact",
+        "content": "**Unit-cell census — particles per cell and coordination**\n\n| Cell type | Contribution arithmetic | Particles/cell | Coordination no. |\n|---|---|---|---|\n| Simple cubic | 8 corners &#215; 1/8 | 1 | 6 |\n| Body-centred (BCC) | 8&#215;1/8 + 1 body | 2 | 8 |\n| Face-centred (FCC) | 8&#215;1/8 + 6&#215;1/2 | 4 | 12 |\n| Hexagonal close-packed | hcp stacking | 6 (conventional) | 12 |"
+      },
+      {
+        "type": "fact",
+        "content": "• **Primitive (simple) cell:** particles only at the eight corners."
+      },
+      {
+        "type": "fact",
+        "content": "• **Body-centred cell (BCC):** corners + one particle at the body centre."
+      },
+      {
+        "type": "fact",
+        "content": "• **Face-centred cell (FCC):** corners + one particle at the centre of each of the six faces."
+      },
+      {
+        "type": "fact",
+        "content": "• **End/base-centred cell:** corners + particles at the centres of two opposite faces."
+      },
+      {
+        "type": "fact",
+        "content": "### 4. Share of each particle and atoms per cell"
+      },
+      {
+        "type": "fact",
+        "content": "Because a cell shares its particles with neighbours: a corner particle contributes 1/8, one on an edge 1/4, one on a face 1/2 and one at the body centre 1. Hence the effective number of atoms per unit cell, Z, is 1 for simple cubic, 2 for BCC and 4 for FCC."
+      },
+      {
+        "type": "fact",
+        "content": "### 5. Geometry of the three cubic cells"
+      },
+      {
+        "type": "fact",
+        "content": "• Simple cubic: coordination number 6, a = 2r, packing efficiency 52.4% (polonium, rarely found)."
+      },
+      {
+        "type": "fact",
+        "content": "• Body-centred cubic: coordination number 8, √3a = 4r, packing efficiency 68% (Na, K, Fe, Cr, W)."
+      },
+      {
+        "type": "fact",
+        "content": "• Face-centred cubic (cubic close-packed): coordination number 12, √2a = 4r, packing efficiency 74% (Cu, Ag, Au, Al, Pb) — the densest possible packing of spheres."
+      },
+      {
+        "type": "fact",
+        "content": "### 6. Meaning and applications of the unit cell"
+      },
+      {
+        "type": "fact",
+        "content": "The unit cell turns the microscopic structure into measurable quantities: from the edge length (measured by X-ray diffraction) and the cell contents, the **density** and the **Avogadro constant** can be determined; the cell also explains why FCC metals (Cu, Al) are soft and ductile while BCC metals (Fe, W) are stronger, why some crystals cleave along definite planes, and how doping works — substitutional or interstitial foreign atoms in the silicon lattice create n-type and p-type semiconductors."
+      },
+      {
+        "type": "fact",
+        "content": "Other applications: identification and purity testing of minerals, alloys and pharmaceutical polymorphs by X-ray diffraction; design of alloys and ceramics; gemstone identification; and understanding of ionic conductivity and diffusion in solids."
+      },
+      {
+        "type": "fact",
+        "content": "The ideal lattice model is an idealisation: real crystals contain point defects (Schottky and Frenkel defects, vacancies, interstitials) and extended defects (dislocations, grain boundaries) that control important properties such as ionic conductivity, mechanical strength and colour, but are absent from the perfect-cell picture. The hard-sphere model treats atoms as rigid touching spheres, whereas electron density is diffuse and atoms are not hard spheres, so packing-efficiency values are approximate. The model describes only periodic structures — quasicrystals and modulated structures have no single repeating cell, and in solid solutions or alloys the cell parameters vary continuously with composition rather than having a fixed value for a 'unit cell'. Finally, the unit cell gives no direct information about bonding or electronic band structure."
+      },
+      {
+        "type": "fact",
+        "content": "Solids hold particles in fixed positions (definite shape and volume), liquids flow while keeping volume, gases fill any container. Kinetic theory explains this by particle energy versus attraction. Gas laws: PV = nRT; Boyle, Charles and Dalton's law follow. Real gases deviate at high pressure because particles have volume and attractions. Vapour pressure rises with temperature until it equals atmospheric pressure - the boiling point. Changes of state absorb or release latent heat."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Address System of Solids\n\nCrystalline solids are not random piles of atoms: they are **three-dimensional ordered arrays** whose every particle sits at a mathematically defined address. Two ideas describe that order completely — the **crystal lattice** (the infinite scaffolding of points) and the **unit cell** (the smallest repeating box from which the whole crystal can be rebuilt by stacking). Every crystal property — shape, cleavage, anisotropy — traces back to this geometry."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Crystalline vs amorphous solids (the backdrop)\n\n| Property | Crystalline | Amorphous |\n|---|---|---|\n| Particle arrangement | Long-range regular repeating pattern | Short-range order only, random |\n| Melting | Sharp melting point | Softens over a range (glass) |\n| Anisotropy | Anisotropic (properties vary with direction) | Isotropic (same in all directions) |\n| Examples | NaCl, diamond, CuSO₄ | Glass, plastic, rubber |\n\n### 2.2 Crystal lattice\n\n- A **crystal lattice** is a regular three-dimensional arrangement of points in space, each point representing one particle (atom, ion or molecule) of the crystal.\n- Each lattice point has **identical surroundings** — walking from any point in the same direction meets the same pattern at the same spacing.\n- The smallest repeat distance along each axis and the angles between axes define the **lattice parameters** (a, b, c, α, β, γ).\n\n### 2.3 Unit cell\n\n- The **unit cell** is the smallest three-dimensional portion of a crystal lattice which, when repeated in all three directions, generates the entire lattice.\n- It is the \"brick\" of the crystal wall: one brick, translated endlessly, builds the whole structure.\n- **Types of unit cells:** primitive (simple) — particles only at the corners; and centred — additional particles at body centre (body-centred) or face centres (face-centred).\n- **Seven crystal systems** are distinguished by lattice parameters: cubic, tetragonal, orthorhombic, monoclinic, hexagonal, rhombohedral (trigonal), triclinic.\n\n### 2.4 Coordination number\n\n- The **coordination number** of a particle = the number of nearest neighbours touching it. In a simple cubic lattice each particle touches 6 neighbours (4 in its plane, 1 above, 1 below)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Crystal lattice** | Regular 3-D array of points representing particle positions | NaCl lattice |\n| **Unit cell** | Smallest repeating volume generating the lattice | Cubic cell of NaCl |\n| **Lattice point** | One position in the lattice holding a particle | Corner of unit cell |\n| **Primitive cell** | Unit cell with particles only at corners | Simple cubic |\n| **Coordination number** | Number of nearest neighbours of a particle | 6 in simple cubic |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why the unit cell is the crystal's \"DNA\"\n\n- Take one unit cell, translate it along a, b and c by its own dimensions millions of times, and the entire crystal appears — edges, faces, cleavage planes and all. That is why crystallographers describe a whole crystal by one cell: the cell carries the full symmetry information.\n- Cell dimensions are measured by **X-ray diffraction** (Bragg's law nλ = 2d sinθ): the spacing d between lattice planes is read from diffraction angles.\n\n### 4.2 Counting particles in a cubic unit cell\n\n- **Corner particle:** shared by 8 cells → contributes 1/8.\n- **Face-centre particle:** shared by 2 cells → contributes 1/2.\n- **Body-centre particle:** belongs wholly to one cell → contributes 1.\n- Simple cubic: 8 × 1/8 = **1 particle** per cell.\n- Body-centred cubic (bcc): 8 × 1/8 + 1 = **2 particles**.\n- Face-centred cubic (fcc): 8 × 1/8 + 6 × 1/2 = **4 particles**.\n\n### 4.3 Relation between edge length and radius (cubic cells)\n\n- Simple cubic: atoms touch along the edge → **r = a/2**.\n- bcc: atoms touch along the body diagonal √3a → **r = √3a/4**.\n- fcc: atoms touch along the face diagonal √2a → **r = a/(2√2)**."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Primitive vs centred unit cells**\n\n| Basis | Primitive (simple) | Body-centred | Face-centred |\n|---|---|---|---|\n| Particle positions | 8 corners only | 8 corners + body centre | 8 corners + 6 face centres |\n| Particles per cell | 1 | 2 | 4 |\n| Touching direction | along edge | along body diagonal | along face diagonal |\n| r–a relation | r = a/2 | r = √3a/4 | r = a/(2√2) |\n| Example | Po | CsCl-type (bcc arrangement) | Cu, Ag, NaCl-type |\n\n**Seven crystal systems (essentials)**\n\n| System | Axes | Angles | Example |\n|---|---|---|---|\n| Cubic | a = b = c | α = β = γ = 90° | NaCl, diamond |\n| Tetragonal | a = b ≠ c | all 90° | SnO₂, TiO₂ |\n| Orthorhombic | a ≠ b ≠ c | all 90° | sulphur, KNO₃ |\n| Monoclinic | a ≠ b ≠ c | α = γ = 90°, β ≠ 90° | gypsum, monoclinic S |\n| Hexagonal | a = b ≠ c | α = β = 90°, γ = 120° | graphite, ZnO |\n| Rhombohedral | a = b = c | α = β = γ ≠ 90° | calcite, NaNO₃ |\n| Triclinic | a ≠ b ≠ c | all ≠ 90° | K₂Cr₂O₇, CuSO₄·5H₂O |"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — lattice, unit cell and the counting that follows\n\nThe **crystal lattice** is the infinite three-dimensional array of points; the **unit cell** is the smallest block which, stacked by translation, rebuilds the whole lattice. A unit cell is described by six parameters — edge lengths a, b, c and the angles α, β, γ — giving the seven crystal systems (cubic, tetragonal, orthorhombic, monoclinic, triclinic, hexagonal, rhombohedral).\n\nParticle counting per unit cell is pure geometry: a corner particle is shared by 8 cells (1/8 each), a face-centre by 2 (1/2), an edge-centre by 4 (1/4), a body-centre by 1. Hence: simple cubic Z = 8 × ⅛ = 1; body-centred cubic Z = 1 + 8 × ⅛ = 2; face-centred cubic Z = 8 × ⅛ + 6 × ½ = 4. Coordination numbers follow: 6 (simple), 8 (bcc), 12 (fcc and hcp). These counts feed every packing-efficiency and density numerical in the chapter."
+      },
+      {
+        "type": "fact",
+        "content": "**Unit-cell counting and the three cubic cells**\n\n| Position of particle | Share belonging to one cell | Simple cubic | Body-centred | Face-centred |\n|---|---|---|---|---|\n| Corner | 1/8 | 8 × 1/8 = 1 | 8 × 1/8 = 1 | 8 × 1/8 = 1 |\n| Face centre | 1/2 | — | — | 6 × 1/2 = 3 |\n| Body centre | 1 | — | 1 | — |\n| Total Z | — | 1 | 2 | 4 |\n| Coordination number | — | 6 | 8 | 12 |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Lattice vs unit cell:** the lattice is the infinite pattern of points; the unit cell is one repeat box of it. Saying \"the unit cell is the lattice\" loses the mark — one is the map, the other one tile of the map."
+      },
+      {
+        "type": "fact",
+        "content": "**Lattice points are positions, not atoms:** a lattice point marks where a particle *sits*; the particle may be an atom, a molecule or a whole ion pair. Do not write \"lattice points are atoms\"."
+      },
+      {
+        "type": "fact",
+        "content": "**Shared particles are not counted whole:** a corner atom belongs to eight neighbouring cells, so only 1/8 of it lies in any one cell — counting it as 1 gives impossible particle counts."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): Define crystal lattice and unit cell. How are they related?** — A **crystal lattice** is the regular three-dimensional arrangement of points in space such that each point has identical surroundings, each point representing the position of one particle of the crystal. A **unit cell** is the smallest three-dimensional portion of that lattice which, when repeated again and again in the three directions of the lattice, generates the complete crystal. **Relation:** the unit cell is the building block — the crystal is the unit cell translated millions of times along the three axes, just as a wall is built by stacking identical bricks; hence the geometry of one cell (edge lengths a, b, c and angles α, β, γ) determines the entire crystal's shape and symmetry."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Calculate the number of particles per unit cell in simple cubic, body-centred and face-centred cubic cells.** — **Simple cubic:** 8 corner particles × 1/8 = **1**. **Body-centred:** 8 × 1/8 (corners) + 1 (body centre, wholly inside) = **2**. **Face-centred:** 8 × 1/8 + 6 face centres × 1/2 = 1 + 3 = **4**. The fractional contributions arise because corner particles are shared by 8 cells and face-centre particles by 2."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Distinguish crystalline and amorphous solids with two points and one example each.** — **(1) Order:** crystalline solids have long-range repeating order (NaCl, diamond); amorphous solids have only short-range order (glass, rubber). **(2) Melting:** crystalline solids melt sharply at a fixed temperature; amorphous solids soften gradually over a range. **Bonus:** crystalline solids are anisotropic, amorphous isotropic."
+      },
+      {
+        "type": "fact",
+        "content": "Seven crystal systems combine with four centering types to give 14 Bravais lattices."
+      },
+      {
+        "type": "fact",
+        "content": "Coordination numbers: simple cubic 6, BCC 8, FCC (and HCP) 12."
+      },
+      {
+        "type": "fact",
+        "content": "Polonium is the standard 'real-life' example of a simple cubic metal; NaCl crystallises in a face-centred cubic array of ions."
+      },
+      {
+        "type": "fact",
+        "content": "answer pattern for \"Introduction to unit crystal lattice and unit cell\": define → method → result. Structure earns the marks on 6–10 mark questions."
+      },
+      {
+        "type": "fact",
+        "content": "Bragg's law (nλ = 2d sinθ), published 1915, won the Nobel Prize for father and son Bragg and remains the basis of every modern crystal-structure determination, from table salt to protein crystals."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Density of a crystal follows from the cell contents: $\\rho=\\frac{ZM}{a^{3}N_{A}}$ where M is the molar mass and a the edge length."
+      },
+      {
+        "type": "formula",
+        "content": "$$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$"
+      },
+      {
+        "type": "formula",
+        "content": "$$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$"
+      },
+      {
+        "type": "formula",
+        "content": "$$\\rho=\\frac{ZM}{a^{3}N_{A}},\\qquad n\\lambda=2d\\sin\\theta\\ (\\text{Bragg})$$"
+      },
+      {
+        "type": "formula",
+        "content": "- Particles per cell: simple cubic = 8 × 1/8 = 1\n- bcc = 8 × 1/8 + 1 = 2\n- fcc = 8 × 1/8 + 6 × 1/2 = 4\n- simple cubic: r = a/2\n- bcc: r = √3a/4\n- fcc: r = a/(2√2)\n- Bragg's law: nλ = 2d sinθ"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Introduction to unit crystal lattice and unit cell",
+        "clarification": "❌ A unit cell is the same as a crystal lattice. ✅ The lattice is the array of points; the unit cell is the smallest repeating block of that lattice with its contents."
+      },
+      {
+        "misconception": "Confusion about Introduction to unit crystal lattice and unit cell",
+        "clarification": "❌ A corner atom belongs entirely to one unit cell. ✅ It is shared by eight cells, so it contributes only 1/8."
+      },
+      {
+        "misconception": "Confusion about Introduction to unit crystal lattice and unit cell",
+        "clarification": "❌ BCC and FCC have the same number of atoms per cell. ✅ BCC has Z = 2, FCC has Z = 4 and simple cubic Z = 1."
+      },
+      {
+        "misconception": "Confusion about Introduction to unit crystal lattice and unit cell",
+        "clarification": "❌ The closest packing of equal spheres reaches 100%. ✅ The maximum (FCC/HCP) is 74%; simple cubic reaches only 52.4%."
+      },
+      {
+        "misconception": "Confusion about Introduction to unit crystal lattice and unit cell",
+        "clarification": "❌ Unit cell dimensions cannot be measured. ✅ They are measured routinely from X-ray diffraction patterns using Bragg's law."
+      },
+      {
+        "misconception": "Confusion about Introduction to unit crystal lattice and unit cell",
+        "clarification": "❌ Unit cell = crystal. ✅ The unit cell is the smallest REPEATING unit; the crystal is its 3D multiplication."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Count particles: corners 1/8, faces 1/2, body 1 — simple 1, bcc 2, fcc 4. Radius drill: edge a/2, body diagonal root3a/4, face diagonal a/(2root2). Seven systems mnemonic: \"Cubic Tetra Ortho Mono Hexa Rhombo Tri\". Sharp melting point = crystalline; softening range = amorphous.",
+    "Lattice vs unit cell distinction + six parameters is the complete answer.",
+    "For \"define and relate\" questions, define both terms separately (1 mark each) and give the translation relation explicitly (1 mark) — merging the two definitions loses a mark."
+  ],
+  "timeSavers": [
+    "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+    "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order.",
+    "Seven crystal systems (cubic, tetragonal, orthorhombic, hexagonal, monoclinic, triclinic, rhombohedral) — name them.",
+    "Quote the sharing fractions (1/8, 1/4, 1/2, 1) and Z values 1, 2, 4 — these are the most frequently asked points.",
+    "Use consistent units in the density formula: a³ in cm³ with N_A per mole gives g cm⁻³.",
+    "For any structural question, identify the lattice type first, then the values Z, r and packing efficiency follow.",
+    "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain.",
+    "Crystal lattice: regular 3-D array of points, identical surroundings at every point. Unit cell: smallest repeating volume; crystal = cell translated along a, b, c. Lattice parameters: a, b, c, alpha, beta, gamma. Primitive cell = corners only; bcc adds body centre; fcc adds 6 face centres. Particles per cell: simple 1 (8 x 1/8), bcc 2 (+1), fcc 4 (+6 x 1/2). Corner shared by 8 cells (1/8), face centre by 2 (1/2), body centre whole (1). r-a relations: simple r = a/2, bcc r = root3 a/4, fcc r = a/(2 root2). Coordination number 6 in simple cubic. Seven crystal systems: cubic, tetragonal, orthorhombic, monoclinic, hexagonal, rhombohedral, triclinic. Crystalline: sharp mp, anisotropic; amorphous: softening range, isotropic. Cell dimensions measured by X-ray diffraction (Bragg n lambda = 2d sin theta).",
+    "No verified PYQ on crystal lattice/unit cell exists in the current bank (NEB 2022 ozone, NEB 2021 Ostwald, NEB 2023 He diving, NEB 2024 oxoacids are assigned elsewhere); all items above are NEB-style practice.",
+    "\"A unit cell is the smallest portion of the crystal lattice which, when repeated in three dimensions, generates the entire lattice.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Define the unit cell and explain how it generates the whole crystal lattice.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "State the difference between crystal lattice and unit cell with the NaCl example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Sketch (describe) a simple cubic unit cell and count the atoms belonging to it.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Define crystal lattice and unit cell. How are they related?** — **Crystal lattice:** the regular three-dimensional arrangement of points in space in which each point has identical surroundings, every point representing the site of one particle (atom, ion or molecule) of the crystal; for example the sodium chloride lattice. **Unit cell:** the smallest three-dimensional portion of the crystal lattice which, when repeated again and again in the three directions of the lattice, produces the complete crystal lattice; its size and shape are fixed by the lattice parameters a, b, c and the angles α, β, γ. **Relation:** the unit cell is the fundamental building block of the lattice — repeating (translating) one unit cell along the three crystallographic axes builds the entire crystal, exactly as stacking identical bricks builds a wall; therefore the geometry of a single unit cell determines the external shape, symmetry and properties of the whole crystal.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Calculate the number of particles per unit cell in simple cubic, body-centred cubic and face-centred cubic unit cells.** — **Simple cubic:** there are 8 particles at the corners, each shared by 8 unit cells, so each contributes 1/8; total = 8 × 1/8 = **1 particle**. **Body-centred cubic:** 8 corners × 1/8 = 1, plus one particle at the body centre belonging wholly to the cell; total = **2 particles**. **Face-centred cubic:** 8 corners × 1/8 = 1, plus 6 particles at the face centres each shared by 2 cells contributing 1/2 each = 3; total = 1 + 3 = **4 particles**.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Distinguish between crystalline and amorphous solids with two points and one example each.** — **(1) Arrangement:** crystalline solids possess a long-range, regularly repeating three-dimensional pattern of particles — e.g. NaCl, diamond, CuSO₄ — while amorphous solids have only short-range order with an irregular arrangement — e.g. glass, rubber, plastic. **(2) Melting behaviour:** crystalline solids melt sharply at a definite temperature because the whole lattice breaks down at once, whereas amorphous solids soften gradually over a range of temperature. Additionally, crystalline solids are anisotropic (physical properties differ with direction) while amorphous solids are isotropic.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The number of crystal systems is:",
+      "options": [
+        "5",
+        "7",
+        "14",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "Seven systems.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A primitive unit cell has lattice points:",
+      "options": [
+        "At faces",
+        "Only at corners",
+        "At body centre",
+        "Everywhere"
+      ],
+      "answer": "B",
+      "explanation": "Corners only.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The smallest repeating unit of a crystal lattice is called:",
+      "options": [
+        "Lattice point",
+        "Unit cell",
+        "Space lattice",
+        "Crystal system"
+      ],
+      "answer": "B",
+      "explanation": "One box, translated, builds the whole crystal.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Each corner particle of a cubic unit cell is shared by:",
+      "options": [
+        "2 cells",
+        "4 cells",
+        "8 cells",
+        "6 cells"
+      ],
+      "answer": "C",
+      "explanation": "Contribution 1/8 per corner.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Number of particles per unit cell in fcc is:",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "6"
+      ],
+      "answer": "C",
+      "explanation": "8 x 1/8 + 6 x 1/2 = 4.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The relation between edge length a and radius r in bcc is:",
+      "options": [
+        "r = a/2",
+        "r = a/4",
+        "r = root3 a/4",
+        "r = a/(2 root2)"
+      ],
+      "answer": "C",
+      "explanation": "Atoms touch along the body diagonal.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A crystalline solid is characterised by:",
+      "options": [
+        "Sharp melting point",
+        "Softening over a range",
+        "Isotropy",
+        "Random arrangement"
+      ],
+      "answer": "A",
+      "explanation": "The lattice breaks at one temperature.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which of the following is an amorphous solid?",
+      "options": [
+        "NaCl",
+        "Diamond",
+        "Glass",
+        "Copper sulphate"
+      ],
+      "answer": "C",
+      "explanation": "Short-range order only.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The number of crystal systems is:",
+      "options": [
+        "4",
+        "7",
+        "14",
+        "6"
+      ],
+      "answer": "B",
+      "explanation": "Seven systems; 14 is the number of Bravais lattices.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Coordination number in a simple cubic lattice is:",
+      "options": [
+        "4",
+        "6",
+        "8",
+        "12"
+      ],
+      "answer": "B",
+      "explanation": "4 in-plane + 1 above + 1 below.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Cell dimensions of a crystal are measured by:",
+      "options": [
+        "Polarimetry",
+        "X-ray diffraction",
+        "Titration",
+        "Spectrophotometry"
+      ],
+      "answer": "B",
+      "explanation": "Bragg's law gives interplanar spacing.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+      "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order.",
+      "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain.",
+      "**Relation:** $$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+      "**Relation:** $$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$",
+      "**Relation:** $$\\rho=\\frac{ZM}{a^{3}N_{A}},\\qquad n\\lambda=2d\\sin\\theta\\ (\\text{Bragg})$$",
+      "**Relation:** - Particles per cell: simple cubic = 8 × 1/8 = 1\n- bcc = 8 × 1/8 + 1 = 2\n- fcc = 8 × 1/8 + 6 × 1/2 = 4\n- simple cubic: r = a/2\n- bcc: r = √3a/4\n- fcc: r = a/(2√2)\n- Bragg's law: nλ = 2d sinθ",
+      "**1. Meaning** — explain with the correct term, relation and one example.",
+      "**2. Lattice parameters and crystal systems** — explain with the correct term, relation and one example.",
+      "**3. Types of unit cell** — explain with the correct term, relation and one example.",
+      "**Deep dive — counting particles per cell: the shared-corner arithmetic** — explain with the correct term, relation and one example.",
+      "**4. Share of each particle and atoms per cell** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+      "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order.",
+      "Seven crystal systems (cubic, tetragonal, orthorhombic, hexagonal, monoclinic, triclinic, rhombohedral) — name them.",
+      "**Key relation:** $$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+      "**Key relation:** $$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$"
+    ],
+    "laq8Marks": [
+      "Crystal lattice = infinite array of points where each point has identical surroundings; the unit cell is the smallest repeating block — stack enough unit cells and you rebuild the whole crystal.",
+      "Unit-cell efficiency by packing: simple cubic shares 8 corners (1 atom/cell), body-centred adds 1 centre (2 atoms), face-centred adds 6 faces (4 atoms) — packing efficiency rises 52 % → 68 % → 74 % in the same order.",
+      "Seven crystal systems (cubic, tetragonal, orthorhombic, hexagonal, monoclinic, triclinic, rhombohedral) — name them.",
+      "**Key relation:** $$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+      "**Key relation:** $$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$",
+      "The unit cell is the crystal's DNA: one box carries the complete symmetry information of an infinite structure, which is why X-ray crystallography can describe a mountain of quartz from a measurement on a grain.",
+      "**Relation:** $$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$",
+      "**Relation:** $$\\text{SC: }a=2r,\\ Z=1,\\ 52.4\\%;\\quad \\text{BCC: }\\sqrt{3}a=4r,\\ Z=2,\\ 68\\%;\\quad \\text{FCC: }\\sqrt{2}a=4r,\\ Z=4,\\ 74\\%$$"
+    ],
+    "mcqCheck": {
+      "question": "The number of crystal systems is:",
+      "options": [
+        "5",
+        "7",
+        "14",
+        "4"
+      ],
+      "answer": "B",
+      "explanation": "Seven systems."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The number of crystal systems is:",
+    "saq": "5-mark SAQ: Introduction to unit crystal lattice and unit cell (States of Matter, Chemistry, class-11-notes) covers Introduction to unit crystal lattice, unit cell. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Use $$\\text{Particles per cell: corner }\\frac{1}{8},\\ \\text{edge }\\frac{1}{4},\\ \\text{face }\\frac{1}{2},\\ \\text{body }1$$. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Introduction to unit crystal lattice and unit cell\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 44,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/states-of-matter/09-unit-crystal-lattice-and-unit-cell.json",
+      "content/notes/concepts/class-11/chemistry/states-of-matter/09-introduction-to-unit-crystal-lattice-and-unit-cell.json"
+    ]
+  },
+  "emptySlots": []
+}

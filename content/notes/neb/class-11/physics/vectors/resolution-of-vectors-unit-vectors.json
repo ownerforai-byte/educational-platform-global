@@ -1,0 +1,1030 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "vectors",
+  "unitTitle": "Vectors",
+  "topicSlug": "resolution-of-vectors-unit-vectors",
+  "topicTitle": "Resolution of vectors; unit vectors",
+  "syllabusOrder": 4,
+  "neb": {
+    "priorityScore": 58,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 4,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/vectors/04-law-of-parallelogram-of-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/10-multiplication-of-vectors-scalar-dot-product.json",
+      "content/notes/concepts/class-11/physics/vectors/08-types-of-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/07-resolution-of-vectors-finding-components.json",
+      "content/notes/concepts/class-11/physics/vectors/02-resolution-unit-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/11-multiplication-of-vectors-vector-cross-product.json",
+      "content/notes/concepts/class-11/physics/vectors/02-resolution-of-vectors-unit-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/02-addition-of-vectors-same-and-opposite-directions--2.json",
+      "content/notes/concepts/class-11/physics/vectors/07-resolution-of-vectors-finding-components--2.json",
+      "content/notes/concepts/class-11/physics/vectors/08-types-of-vectors--2.json",
+      "content/notes/concepts/class-11/physics/vectors/02-addition-of-vectors-same-and-opposite-directions.json"
+    ],
+    "noteArchives": [
+      "vectors/02-addition-of-vectors-same-and-opposite-directions--2.json",
+      "vectors/07-resolution-of-vectors-finding-components--2.json",
+      "vectors/08-types-of-vectors--2.json",
+      "vectors/02-addition-of-vectors-same-and-opposite-directions.json",
+      "vectors/02-resolution-of-vectors-unit-vectors.json",
+      "vectors/06-resolution-of-a-vector.json",
+      "vectors/07-resolution-of-vectors-finding-components.json",
+      "vectors/08-types-of-vectors.json",
+      "vectors/11-multiplication-of-vectors-vector-cross-product.json",
+      "vectors/02-resolution-unit-vectors-2.json",
+      "vectors/10-multiplication-of-vectors-scalar-dot-product.json",
+      "vectors/04-law-of-parallelogram-of-vectors.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/vectors/topics/resolution-of-vectors-unit-vectors",
+    "legendHref": "/legend/class-11-notes/physics/vectors/resolution-of-vectors-unit-vectors",
+    "exercisesHref": "/class-11-notes/physics/chapters/vectors/topics/resolution-of-vectors-unit-vectors/exercises"
+  },
+  "notes": [
+    "**Statement**: If two vectors acting at a point are represented in magnitude and direction by the two adjacent sides of a parallelogram drawn from that point, their resultant is represented in magnitude and direction by the diagonal of the parallelogram passing through the same point.",
+    "**Resultant magnitude and direction — special angles**\n\n| Angle between P and Q | Resultant R | Direction of R |\n|---|---|---|\n| 0° (same direction) | $R = P + Q$ (maximum) | along P and Q |\n| 90° (perpendicular) | $R = \\sqrt{P^2 + Q^2}$ | $\\tan\\alpha = Q/P$ with P |\n| 180° (opposite) | $R = |P - Q|$ (minimum) | along the larger vector |\n| 120° with P = Q | $R = P$ (equilateral case) | bisects the angle |\n| General angle θ | $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$ | $\\tan\\alpha = \\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}$ |",
+    "**Common NEB traps with the parallelogram law**\n\n| Trap | Why it is wrong | Correct approach |\n|---|---|---|\n| Adding magnitudes directly | vectors carry direction; 3 N + 4 N is not always 7 N | use $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ |\n| Ignoring the angle unit | cos(30 rad) ≠ cos(30°) | keep the calculator in degree mode for NEB |\n| Using the wrong diagonal | the diagonal of the *other* parallelogram gives $\\vec{P} - \\vec{Q}$ | resultant = diagonal through the common tail |\n| Assuming R bisects the angle | only true when P = Q | use $\\tan\\alpha = Q\\sin\\theta/(P+Q\\cos\\theta)$ |",
+    "### Deep dive: why the parallelogram law is the addition law\n\nThe parallelogram law is not a separate rule to memorise — it is the *definition* of vector addition made geometric. Placing $\\vec{P}$ and $\\vec{Q}$ tail-to-tail and completing the parallelogram forces the diagonal to carry both magnitudes and directions simultaneously, which is exactly what a physical resultant must do. Two forces of 3 N and 4 N acting at 90° give $R = \\sqrt{3^2 + 4^2} = 5$ N — the diagonal of a 3-by-4 rectangle. The same law then predicts every intermediate angle: at 0° the resultant is $P + Q$ (maximum), at 180° it is $|P - Q|$ (minimum), and the resultant always lies between these extremes. NEB papers love the special case $P = Q$ at angle $\\theta$: then $R = 2P\\cos(\\theta/2)$ and the resultant bisects the angle between them — a result worth memorising because it recurs in equilibrium and relative-velocity questions.",
+    "```svg Parallelogram law — P and Q from a common tail, resultant diagonal\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#374151\" stroke-width=\"2\" fill=\"none\"><path d=\"M120 200 L 320 200\"/><path d=\"M120 200 L 220 90\"/><path d=\"M320 200 L 420 90\"/><path d=\"M220 90 L 420 90\"/></g><path d=\"M120 200 L 420 90\" stroke=\"#991b1b\" stroke-width=\"3\"/><path d=\"M420 90 L 400 102 L 404 84 Z\" fill=\"#991b1b\"/><text x=\"225\" y=\"225\" fill=\"#1d4ed8\">P</text><text x=\"150\" y=\"140\" fill=\"#166534\">Q</text><text x=\"290\" y=\"130\" fill=\"#991b1b\">R (resultant)</text><text x=\"135\" y=\"220\" fill=\"#6b7280\" font-size=\"12\">θ</text><text x=\"320\" y=\"260\" text-anchor=\"middle\" fill=\"#374151\">R = &#8730;(P&#178; + Q&#178; + 2PQ cos θ), diagonal through the common tail</text></svg>\n```",
+    "**Setup**: let $\\vec{P}$ and $\\vec{Q}$ be two vectors acting at point $A$, represented by adjacent sides $\\vec{AB}$ and $\\vec{AD}$ of parallelogram $ABCD$. The diagonal $\\vec{AC}$ represents the resultant $\\vec{R}$. The angle between $\\vec{P}$ and $\\vec{Q}$ is $\\theta$.",
+    "**Derivation of magnitude**: draw $CE$ perpendicular to $AB$ extended. In right triangle $BCE$: $CE = Q\\sin\\theta$ and $BE = Q\\cos\\theta$. Then $AE = AB + BE = P + Q\\cos\\theta$.",
+    "In right triangle $ACE$: $AC^2 = AE^2 + CE^2 = (P+Q\\cos\\theta)^2 + (Q\\sin\\theta)^2 = P^2 + 2PQ\\cos\\theta + Q^2\\cos^2\\theta + Q^2\\sin^2\\theta$.",
+    "**Simplifying with $\\sin^2\\theta + \\cos^2\\theta = 1$**: $R^2 = P^2 + Q^2 + 2PQ\\cos\\theta$, so $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$.",
+    "**Derivation of direction**: in triangle $ACE$, $\\tan\\alpha = \\dfrac{CE}{AE} = \\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}$, giving $\\alpha = \\tan^{-1}\\!\\left(\\dfrac{Q\\sin\\theta}{P+Q\\cos\\theta}\\right)$, where $\\alpha$ is the angle between $\\vec{R}$ and $\\vec{P}$.",
+    "**Special case $\\theta = 0°$**: $R = \\sqrt{P^2+Q^2+2PQ} = P+Q$, $\\alpha = 0°$. Maximum resultant — vectors reinforce each other completely.",
+    "**Special case $\\theta = 90°$**: $R = \\sqrt{P^2+Q^2}$, $\\alpha = \\tan^{-1}(Q/P)$. The Pythagorean result — the most frequently tested case.",
+    "**Special case $\\theta = 180°$**: $R = \\sqrt{P^2+Q^2-2PQ} = |P-Q|$, $\\alpha = 0°$ or $180°$. Minimum resultant — vectors oppose each other.",
+    "**Special case $P = Q$**: $R = 2P\\cos(\\theta/2)$ and $\\alpha = \\theta/2$. The resultant bisects the angle between two equal vectors. This is a key result for equilibrium problems.",
+    "**Special case $P = Q$ and $R = P$**: this occurs when $\\theta = 120°$, since $R = 2P\\cos(60°) = 2P(1/2) = P$. Three equal forces at 120° to each other are in equilibrium.",
+    "**Equivalence to triangle law**: the parallelogram and triangle laws are mathematically equivalent. The diagonal $AC$ of the parallelogram is also the third side of triangle $ABC$, confirming both methods yield identical results.",
+    "**Diagonals of a parallelogram**: the two diagonals represent $\\vec{P}+\\vec{Q}$ and $\\vec{P}-\\vec{Q}$. Their magnitudes satisfy: $|\\vec{P}+\\vec{Q}|^2 + |\\vec{P}-\\vec{Q}|^2 = 2(P^2+Q^2)$ — this is the **parallelogram law of geometry**.",
+    "The parallelogram law is the foundation of **statics** — the branch of mechanics dealing with forces in equilibrium. Every force analysis in engineering begins with constructing a parallelogram of forces.",
+    "**Graphical method**: to find the resultant graphically, draw the two vectors to scale from a common point, complete the parallelogram, and measure the diagonal. This is how structural engineers historically solved problems before calculators.",
+    "The parallelogram law applies to all vector quantities equally: forces, velocities, displacements, accelerations, electric fields, magnetic fields, and momenta. The mathematical form is universal.",
+    "**Verification experiment**: suspend two spring balances from a ring, attach a third balance downward. The readings on the two upper balances (vectors $\\vec{P}$ and $\\vec{Q}$) and the lower balance (weight $\\vec{W}$) should satisfy the parallelogram law with $\\vec{R} = -\\vec{W}$.",
+    "In the parallelogram construction, the angle $\\theta$ must be measured between the vectors when they are **tail-to-tail** (at the common origin point), not the interior angle of the parallelogram.",
+    "The parallelogram law was formalized by **Isaac Newton** in his *Principia* (1687) as the 'parallelogram of forces', making it one of the foundational principles of classical mechanics.",
+    "If $\\vec{P} \\perp \\vec{Q}$, the parallelogram becomes a **rectangle**, and the diagonal is easily found using Pythagoras: $R = \\sqrt{P^2+Q^2}$. This simplification is heavily tested.",
+    "**Parallelogram law with unequal sides**: when $P \\neq Q$, the diagonal does not bisect the angle. The angle $\\alpha$ from $\\vec{P}$ is $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P+Q\\cos\\theta}\\right)$, which equals $\\theta/2$ only when $P = Q$.",
+    "**The second diagonal**: the diagonal from B to D (the other diagonal) represents $\\vec{P}-\\vec{Q}$ (or $\\vec{Q}-\\vec{P}$ depending on orientation). Its magnitude is $d_2 = \\sqrt{P^2+Q^2-2PQ\\cos\\theta}$.",
+    "**Sum of squares of diagonals**: $d_1^2 + d_2^2 = (P^2+Q^2+2PQ\\cos\\theta) + (P^2+Q^2-2PQ\\cos\\theta) = 2(P^2+Q^2)$. This identity is useful in many geometry and physics problems.",
+    "**When the resultant equals one component**: if $R = P$, then $P^2 = P^2+Q^2+2PQ\\cos\\theta$, giving $\\cos\\theta = -Q/(2P)$. This requires $Q \\leq 2P$. A special case: if $P = Q$ and $R = P$, then $\\theta = 120°$.",
+    "**Graphical precision**: the graphical method is limited by drawing accuracy. For NEB exams, analytical methods using the formula are preferred. Graphical methods are for verification and intuition only.",
+    "**Statement**: When two non-zero vectors are represented by two sides of a triangle taken in the same order (head-to-tail), their resultant is represented by the third side of the triangle taken in the opposite order.",
+    "**Setup for derivation**: let $\\vec{P}$ and $\\vec{Q}$ act at point $A$, represented by sides $\\vec{AB} = \\vec{P}$ and $\\vec{BC} = \\vec{Q}$ of triangle $ABC$. The resultant is $\\vec{AC} = \\vec{R}$ (the third side taken from $A$ to $C$, opposite to the order $B$ to $C$). Let $\\theta$ be the angle between $\\vec{P}$ and $\\vec{Q}$ when placed tail-to-tail.",
+    "**Geometric construction**: from $C$ drop a perpendicular $CD$ to the line $AB$ extended. In right triangle $BCD$: $CD = BC\\sin\\theta = Q\\sin\\theta$ and $BD = BC\\cos\\theta = Q\\cos\\theta$.",
+    "**Applying Pythagoras to triangle $ACD$**: $AC^2 = AD^2 + CD^2 = (AB + BD)^2 + CD^2 = (P + Q\\cos\\theta)^2 + (Q\\sin\\theta)^2$.",
+    "**Expanding**: $R^2 = P^2 + 2PQ\\cos\\theta + Q^2\\cos^2\\theta + Q^2\\sin^2\\theta = P^2 + Q^2 + 2PQ\\cos\\theta(\\cos^2\\theta + \\sin^2\\theta)$.",
+    "**Using $\\sin^2\\theta + \\cos^2\\theta = 1$**: we get the fundamental result $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$.",
+    "**Direction of resultant**: in right triangle $ADC$, $\\tan\\alpha = \\dfrac{CD}{AD} = \\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}$, so $\\alpha = \\tan^{-1}\\!\\left(\\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$, where $\\alpha$ is the angle between $\\vec{R}$ and $\\vec{P}$.",
+    "**Special case $\\theta = 0°$** (same direction): $R = \\sqrt{P^2+Q^2+2PQ} = P+Q$, $\\alpha = 0°$. The vectors add algebraically — maximum resultant.",
+    "**Special case $\\theta = 90°$** (perpendicular): $R = \\sqrt{P^2+Q^2}$, $\\tan\\alpha = Q/P$. This is the Pythagorean result — the most tested case in NEB.",
+    "**Special case $\\theta = 180°$** (opposite direction): $R = \\sqrt{P^2+Q^2-2PQ} = |P-Q|$, $\\alpha = 0°$ or $180°$. The resultant acts along the larger vector — minimum resultant.",
+    "**Special case $P = Q$**: $R = \\sqrt{2P^2(1+\\cos\\theta)} = 2P\\cos(\\theta/2)$ and $\\alpha = \\theta/2$. The resultant bisects the angle between two equal vectors.",
+    "**Minimum and maximum resultant**: $R_{max} = P + Q$ (when $\\theta = 0°$) and $R_{min} = |P - Q|$ (when $\\theta = 180°$). For any angle, $|P - Q| \\leq R \\leq P + Q$.",
+    "**Lami's theorem connection**: for three forces in equilibrium, each force is proportional to the sine of the angle between the other two: $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$. This follows from the triangle law applied to the force triangle.",
+    "The triangle law is equivalent to the parallelogram law — the diagonal of the parallelogram is the third side of the triangle formed by completing half the parallelogram. Both yield identical results.",
+    "**Graphical construction steps**: (1) Draw $\\vec{P}$ to scale from a point. (2) From the head of $\\vec{P}$, draw $\\vec{Q}$ at angle $\\theta$. (3) The resultant $\\vec{R}$ is the line from the tail of $\\vec{P}$ to the head of $\\vec{Q}$. (4) Measure length and angle.",
+    "**Application to equilibrium**: if three vectors form a closed triangle when placed head-to-tail, their resultant is zero and the system is in equilibrium. This is the **triangle of forces** condition.",
+    "The triangle law works for ANY vector quantities — forces, velocities, displacements, accelerations, electric fields. The mathematical structure is identical regardless of the physical nature of the vectors.",
+    "When $\\theta = 120°$ and $P = Q$, the resultant equals each component: $R = \\sqrt{P^2+P^2+2P^2(-1/2)} = \\sqrt{P^2} = P$. This is a neat result often tested in NEB exams.",
+    "The derivation assumes a Euclidean (flat) plane. In curved spaces (general relativity), vector addition follows different rules, but for all Class 11 physics, the flat-plane derivation is exact.",
+    "**Law of sines for vectors**: from the triangle formed by $\\vec{P}$, $\\vec{Q}$, $\\vec{R}$, the sine rule gives $\\frac{P}{\\sin\\beta} = \\frac{Q}{\\sin\\alpha} = \\frac{R}{\\sin\\theta}$ where $\\alpha$ and $\\beta$ are the angles opposite $\\vec{Q}$ and $\\vec{P}$ respectively.",
+    "**Finding the unknown angle**: if three sides of the triangle are known (magnitudes of $\\vec{P}$, $\\vec{Q}$, $\\vec{R}$), the angle between $\\vec{P}$ and $\\vec{Q}$ is $\\theta = \\cos^{-1}\\!\\left(\\frac{R^2-P^2-Q^2}{2PQ}\\right)$.",
+    "**Application to navigation**: a ship sailing 30 km on a bearing of 60° then 40 km on a bearing of 150° — the resultant displacement is found using the triangle law with the exterior angle being the change in bearing.",
+    "**Three concurrent forces in equilibrium**: if three forces $\\vec{F}_1$, $\\vec{F}_2$, $\\vec{F}_3$ act at a point in equilibrium, they form a closed triangle when drawn head-to-tail. Each side represents the magnitude, and each angle inside the triangle relates to the angle between the corresponding force directions.",
+    "**Minimum force to maintain equilibrium**: when a weight $W$ is suspended by two strings making angles $\\alpha$ and $\\beta$ with the horizontal, the tensions can be found from the force triangle. The tension is minimum when the strings are perpendicular to each other.",
+    "**Statement**: If a number of vectors are represented in magnitude and direction by the sides of a polygon taken in the same order (head-to-tail), their resultant is represented in magnitude and direction by the closing side of the polygon taken in the opposite order.",
+    "**Mathematical form**: for $n$ vectors $\\vec{A_1}, \\vec{A_2}, \\ldots, \\vec{A_n}$ placed head-to-tail: $\\vec{R} = \\vec{A_1} + \\vec{A_2} + \\vec{A_3} + \\cdots + \\vec{A_n}$. The closing side (from the tail of the first to the head of the last) represents $\\vec{R}$.",
+    "**Derivation from triangle law**: applying the triangle law successively: $\\vec{OB} = \\vec{A_1} + \\vec{A_2}$, then $\\vec{OC} = \\vec{OB} + \\vec{A_3} = \\vec{A_1} + \\vec{A_2} + \\vec{A_3}$, continuing until $\\vec{R} = \\vec{A_1} + \\vec{A_2} + \\cdots + \\vec{A_n}$. Each step uses the triangle law.",
+    "**Closed polygon ($\\vec{R} = \\vec{0}$)**: if the polygon closes (the last head meets the first tail), the resultant is zero and the system is in equilibrium. This is the **polygon of forces** condition for equilibrium.",
+    "**For three vectors in equilibrium**: the vectors form a closed triangle. This is the **triangle of forces** theorem: if three forces keep a particle in equilibrium, they can be represented by the sides of a triangle taken in order.",
+    "**Lami's theorem** (special case for three forces): if three forces $\\vec{F_1}, \\vec{F_2}, \\vec{F_3}$ act at a point in equilibrium: $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$, where $\\alpha, \\beta, \\gamma$ are the angles opposite to each force respectively.",
+    "**Any number of vectors**: the polygon law generalizes to any number of coplanar vectors. For 4 vectors, you get a quadrilateral; for 5, a pentagon; and so on. The closing side is always the resultant."
+  ],
+  "summary": [
+    "Triangle, parallelogram and polygon laws of vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Scalar and vector products is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Resolution of vectors; unit vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Resolution of Vectors and Unit Vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Multiplication of Vectors — Vector (Cross) Product covers essential principles and applications.",
+    "Addition of Vectors — Same and Opposite Directions covers essential principles and applications.",
+    "Resolution of Vectors — Finding Components covers essential principles and applications.",
+    "Types of Vectors covers essential principles and applications.",
+    "Dimensions are the grammar of physics: every quantity reduces to powers of M, L, T — force $MLT^{-2}$, work $ML^2T^{-2}$, power $ML^2T^{-3}$, pressure $ML^{-1}T^{-2}$. The **principle of homogeneity** demands the same dimensions in every term of a correct equation, which powers the four uses of dimensional analysis: verifying equations ($s = ut + \\frac{1}{2}at^2$ and $v^2 = u^2 + 2as$ both check out), deriving relations ($T = k\\sqrt{l/g}$ for the pendulum), converting units ($n_2 = n_1(M_1/M_2)^a(L_1/L_2)^b(T_1/T_2)^c$, e.g. 5 kg = 5000 g), and finding the units of constants. Its limits: dimensionless constants stay hidden, added terms of different dimensions and transcendental functions cannot be handled, and identical dimensions (work vs torque) are indistinguishable."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The law of parallelogram of vectors states that the diagonal of the parallelogram formed on two vectors represents their resultant in magnitude and direction.",
+    "The polygon law generalises vector addition: consecutive sides represent vectors and the closing side represents their resultant.",
+    "The scalar product of two vectors is the product of their magnitudes and the cosine of the angle between them.",
+    "The dot product is commutative and distributive, and its square equals the square of the vector's magnitude when taken with itself.",
+    "A zero vector has magnitude zero and no direction. It is the resultant of two equal and opposite vectors. Adding it to a vector leaves that vector unchanged.",
+    "A unit vector has magnitude 1 and points in a chosen direction. If A is a non-zero vector, the unit vector along it is Â = A / |A|. The symbols î, ĵ and k̂ are unit vectors along the coordinate axes.",
+    "Equal vectors have the same magnitude and the same direction. They need not act at the same point. A negative of a vector has the same magnitude and the opposite direction. Multiplying by −1 produces it.",
+    "When several vectors lie in one plane, resolve each one into x and y components, then add the components separately. Components along the same line add as ordinary signed numbers.",
+    "R_x is the sum of every F cosθ, with a minus sign if that component points along the negative axis. R_y is the sum of every F sinθ, with the same care about signs.",
+    "The resultant magnitude is sqrt(R_x^2 + R_y^2). The angle with the +x-axis satisfies tanα = |R_y / R_x|, and the quadrant follows the signs of R_x and R_y.",
+    "The rectangular components of a vector equal the vector's magnitude times the cosine of the angles it makes with the respective axes.",
+    "The vector product a×b has magnitude |a||b|sin θ and direction given by the right-hand rule, perpendicular to both factors."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "definition",
+        "content": "**Statement**: If two vectors acting at a point are represented in magnitude and direction by the two adjacent sides of a parallelogram drawn from that point, their resultant is represented in magnitude and direction by the diagonal of the parallelogram passing through the same point."
+      },
+      {
+        "type": "definition",
+        "content": "**Derivation of magnitude**: draw $CE$ perpendicular to $AB$ extended. In right triangle $BCE$: $CE = Q\\sin\\theta$ and $BE = Q\\cos\\theta$. Then $AE = AB + BE = P + Q\\cos\\theta$."
+      },
+      {
+        "type": "fact",
+        "content": "In right triangle $ACE$: $AC^2 = AE^2 + CE^2 = (P+Q\\cos\\theta)^2 + (Q\\sin\\theta)^2 = P^2 + 2PQ\\cos\\theta + Q^2\\cos^2\\theta + Q^2\\sin^2\\theta$."
+      },
+      {
+        "type": "definition",
+        "content": "**Special case $P = Q$**: $R = 2P\\cos(\\theta/2)$ and $\\alpha = \\theta/2$. The resultant bisects the angle between two equal vectors. This is a key result for equilibrium problems."
+      },
+      {
+        "type": "definition",
+        "content": "**Special case $P = Q$ and $R = P$**: this occurs when $\\theta = 120°$, since $R = 2P\\cos(60°) = 2P(1/2) = P$. Three equal forces at 120° to each other are in equilibrium."
+      },
+      {
+        "type": "definition",
+        "content": "**Equivalence to triangle law**: the parallelogram and triangle laws are mathematically equivalent. The diagonal $AC$ of the parallelogram is also the third side of triangle $ABC$, confirming both methods yield identical results."
+      },
+      {
+        "type": "fact",
+        "content": "The parallelogram law is the foundation of **statics** — the branch of mechanics dealing with forces in equilibrium. Every force analysis in engineering begins with constructing a parallelogram of forces."
+      },
+      {
+        "type": "definition",
+        "content": "**Graphical method**: to find the resultant graphically, draw the two vectors to scale from a common point, complete the parallelogram, and measure the diagonal. This is how structural engineers historically solved problems before calculators."
+      },
+      {
+        "type": "fact",
+        "content": "The parallelogram law applies to all vector quantities equally: forces, velocities, displacements, accelerations, electric fields, magnetic fields, and momenta. The mathematical form is universal."
+      },
+      {
+        "type": "fact",
+        "content": "In the parallelogram construction, the angle $\\theta$ must be measured between the vectors when they are **tail-to-tail** (at the common origin point), not the interior angle of the parallelogram."
+      },
+      {
+        "type": "fact",
+        "content": "The parallelogram law was formalized by **Isaac Newton** in his *Principia* (1687) as the 'parallelogram of forces', making it one of the foundational principles of classical mechanics."
+      },
+      {
+        "type": "definition",
+        "content": "**Sum of squares of diagonals**: $d_1^2 + d_2^2 = (P^2+Q^2+2PQ\\cos\\theta) + (P^2+Q^2-2PQ\\cos\\theta) = 2(P^2+Q^2)$. This identity is useful in many geometry and physics problems."
+      },
+      {
+        "type": "definition",
+        "content": "**When the resultant equals one component**: if $R = P$, then $P^2 = P^2+Q^2+2PQ\\cos\\theta$, giving $\\cos\\theta = -Q/(2P)$. This requires $Q \\leq 2P$. A special case: if $P = Q$ and $R = P$, then $\\theta = 120°$."
+      },
+      {
+        "type": "definition",
+        "content": "**Graphical precision**: the graphical method is limited by drawing accuracy. For NEB exams, analytical methods using the formula are preferred. Graphical methods are for verification and intuition only."
+      },
+      {
+        "type": "definition",
+        "content": "**Statement**: When two non-zero vectors are represented by two sides of a triangle taken in the same order (head-to-tail), their resultant is represented by the third side of the triangle taken in the opposite order."
+      },
+      {
+        "type": "definition",
+        "content": "**Geometric construction**: from $C$ drop a perpendicular $CD$ to the line $AB$ extended. In right triangle $BCD$: $CD = BC\\sin\\theta = Q\\sin\\theta$ and $BD = BC\\cos\\theta = Q\\cos\\theta$."
+      },
+      {
+        "type": "definition",
+        "content": "**Applying Pythagoras to triangle $ACD$**: $AC^2 = AD^2 + CD^2 = (AB + BD)^2 + CD^2 = (P + Q\\cos\\theta)^2 + (Q\\sin\\theta)^2$."
+      },
+      {
+        "type": "definition",
+        "content": "**Expanding**: $R^2 = P^2 + 2PQ\\cos\\theta + Q^2\\cos^2\\theta + Q^2\\sin^2\\theta = P^2 + Q^2 + 2PQ\\cos\\theta(\\cos^2\\theta + \\sin^2\\theta)$."
+      },
+      {
+        "type": "definition",
+        "content": "**Minimum and maximum resultant**: $R_{max} = P + Q$ (when $\\theta = 0°$) and $R_{min} = |P - Q|$ (when $\\theta = 180°$). For any angle, $|P - Q| \\leq R \\leq P + Q$."
+      },
+      {
+        "type": "fact",
+        "content": "The triangle law is equivalent to the parallelogram law — the diagonal of the parallelogram is the third side of the triangle formed by completing half the parallelogram. Both yield identical results."
+      },
+      {
+        "type": "definition",
+        "content": "**Application to equilibrium**: if three vectors form a closed triangle when placed head-to-tail, their resultant is zero and the system is in equilibrium. This is the **triangle of forces** condition."
+      },
+      {
+        "type": "fact",
+        "content": "The triangle law works for ANY vector quantities — forces, velocities, displacements, accelerations, electric fields. The mathematical structure is identical regardless of the physical nature of the vectors."
+      },
+      {
+        "type": "fact",
+        "content": "The derivation assumes a Euclidean (flat) plane. In curved spaces (general relativity), vector addition follows different rules, but for all Class 11 physics, the flat-plane derivation is exact."
+      },
+      {
+        "type": "definition",
+        "content": "**Application to navigation**: a ship sailing 30 km on a bearing of 60° then 40 km on a bearing of 150° — the resultant displacement is found using the triangle law with the exterior angle being the change in bearing."
+      },
+      {
+        "type": "definition",
+        "content": "**Minimum force to maintain equilibrium**: when a weight $W$ is suspended by two strings making angles $\\alpha$ and $\\beta$ with the horizontal, the tensions can be found from the force triangle. The tension is minimum when the strings are perpendicular to each other."
+      },
+      {
+        "type": "definition",
+        "content": "**Statement**: If a number of vectors are represented in magnitude and direction by the sides of a polygon taken in the same order (head-to-tail), their resultant is represented in magnitude and direction by the closing side of the polygon taken in the opposite order."
+      },
+      {
+        "type": "definition",
+        "content": "**For three vectors in equilibrium**: the vectors form a closed triangle. This is the **triangle of forces** theorem: if three forces keep a particle in equilibrium, they can be represented by the sides of a triangle taken in order."
+      },
+      {
+        "type": "definition",
+        "content": "**Any number of vectors**: the polygon law generalizes to any number of coplanar vectors. For 4 vectors, you get a quadrilateral; for 5, a pentagon; and so on. The closing side is always the resultant."
+      },
+      {
+        "type": "definition",
+        "content": "**Graphical construction**: (1) Draw the first vector to scale. (2) From its head, draw the second vector to scale at the correct angle. (3) Continue for all vectors. (4) The closing side from the start to the end is the resultant. (5) Measure its length and angle."
+      },
+      {
+        "type": "fact",
+        "content": "The polygon law is essential in **structural analysis** of trusses and frames. Each joint is treated as a point where multiple force vectors meet, and the polygon must close for static equilibrium."
+      },
+      {
+        "type": "definition",
+        "content": "**Real-world application**: surveyors use the polygon method (called the 'traverse method') to check the accuracy of measured angles and distances. Any closure error indicates measurement mistakes."
+      },
+      {
+        "type": "fact",
+        "content": "For a regular polygon with $n$ equal forces acting along its sides, the resultant is zero if the forces are arranged symmetrically. This is because the vectors are equally spaced in direction around the circle."
+      },
+      {
+        "type": "definition",
+        "content": "**Special case — three equal forces**: three equal forces in equilibrium must be at 120° to each other. This follows from the force triangle being equilateral, which requires all angles to be 60° (exterior angles of 120°)."
+      },
+      {
+        "type": "fact",
+        "content": "The polygon law applies to **non-coplanar vectors** as well — in 3D, the polygon becomes a spatial polygon. The component method ($R_x, R_y, R_z$) is preferred for 3D problems."
+      },
+      {
+        "type": "fact",
+        "content": "In **electrostatics**, the polygon law is used to find the net electric field at a point due to multiple charges. Each field vector is drawn head-to-tail, and the resultant gives the total field."
+      },
+      {
+        "type": "fact",
+        "content": "When the polygon does not close, the **closing side** (from endpoint back to starting point) represents the **equilibrant** — the force needed to bring the system into equilibrium. The equilibrant is equal in magnitude but opposite in direction to the resultant."
+      },
+      {
+        "type": "definition",
+        "content": "**Regular polygon equilibrium**: $n$ equal forces acting along the sides of a regular $n$-gon in order have a zero resultant. The vectors are equally spaced by angle $2\\pi/n$ around the circle, and their sum cancels by symmetry."
+      },
+      {
+        "type": "fact",
+        "content": "A vector has magnitude and direction (displacement, velocity, force); a scalar has magnitude only (mass, time). Vectors add by the triangle, parallelogram or polygon law. Any vector splits into perpendicular components (Ax = A cos θ, Ay = A sin θ) which is how projectile problems are solved. The scalar (dot) product gives work; the vector (cross) product gives torque and magnetic force."
+      },
+      {
+        "type": "fact",
+        "content": "**Dot product behaviour across angles**\n\n| Angle θ | cos θ | a·b | Meaning |\n|---|---|---|---|\n| 0° | 1 | $+ab$ (maximum) | fully aligned |\n| 90° | 0 | 0 | perpendicular — no work done |\n| 180° | &#8722;1 | $−ab$ (minimum) | fully opposed |\n| 60° | 0.5 | $0.5ab$ | partially aligned |\n| 120° | &#8722;0.5 | $−0.5ab$ | partially opposed |"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Vector addition (Wikimedia Commons)\n\n![Vector addition (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Vector_addition.svg)"
+      },
+      {
+        "type": "definition",
+        "content": "**Non-coplanar (skew) vectors**: vectors that do not lie in the same plane. Three vectors are non-coplanar if they span 3D space. The minimum number of non-coplanar vectors needed to span 3D is three."
+      },
+      {
+        "type": "definition",
+        "content": "**Collinear vectors**: vectors lying along the same line, regardless of direction. They are either parallel or anti-parallel. Collinear vectors add algebraically with appropriate signs."
+      },
+      {
+        "type": "definition",
+        "content": "**Axial vector (pseudovector)**: vectors representing quantities like angular velocity, torque, and magnetic field. They change sign under reflection (mirror inversion). In contrast, **polar vectors** (force, velocity) follow normal vector addition."
+      },
+      {
+        "type": "definition",
+        "content": "**Free vector**: a vector that can be translated parallel to itself without changing its physical meaning. Examples: velocity, force. In contrast, a **bound (localized) vector** is tied to a specific point (e.g., moment of a force about a point)."
+      },
+      {
+        "type": "definition",
+        "content": "**Practical applications**: in physics, identifying the type of vector helps in selecting the correct operation. Force is a polar vector (adds via parallelogram law), torque is an axial vector (different rules for reflection)."
+      },
+      {
+        "type": "definition",
+        "content": "**Contravariant vs covariant vectors**: in advanced vector analysis, vectors are classified by how their components transform under coordinate changes. Contravariant components transform opposite to basis vectors; covariant components transform the same way. This distinction is crucial in tensor analysis and general relativity."
+      },
+      {
+        "type": "definition",
+        "content": "**Linear dependence and independence**: a set of vectors is linearly independent if no vector in the set can be written as a linear combination of the others. In 3D, at most 3 vectors can be linearly independent. Four or more vectors in 3D are always linearly dependent."
+      },
+      {
+        "type": "fact",
+        "content": "**Component formulas — angle measured from x-axis vs y-axis**\n\n| Angle measured from | Component along that axis | Component along the other axis |\n|---|---|---|\n| x-axis (θ) | $F_x = F\\cos\\theta$ | $F_y = F\\sin\\theta$ |\n| y-axis (φ) | $F_y = F\\cos\\phi$ | $F_x = F\\sin\\phi$ |\n| Slope (θ to slope) | $F_{\\parallel} = F\\cos\\theta$ | $F_{\\perp} = F\\sin\\theta$ |\n| Relation between θ and φ | $\\theta + \\phi = 90°$ | $\\cos\\theta = \\sin\\phi$ |"
+      },
+      {
+        "type": "fact",
+        "content": "**Worked component values worth memorising**\n\n| Vector | Angle | x-component | y-component |\n|---|---|---|---|\n| 10 N | 30° from x-axis | 8.66 N | 5.0 N |\n| 10 N | 30° from y-axis | 5.0 N | 8.66 N |\n| 10 N | 45° from x-axis | 7.07 N | 7.07 N |\n| 10 N | 60° from x-axis | 5.0 N | 8.66 N |\n| 10 N | 0° from x-axis | 10 N | 0 |"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: choosing the reference axis wisely\n\nThe component formulas only give correct answers when the angle is measured from the axis along which you want the cosine component. The classic NEB error is using $F\\cos 30°$ for the y-component when the 30° was measured from the y-axis — there the y-component is $F\\cos 30°$ and the x-component is $F\\sin 30°$. A safe habit: sketch the axes, mark the angle at the axis you measured from, and remember *cosine goes with the angle's own axis, sine with the other*. When a vector is specified relative to a slope rather than the horizontal, resolve along and perpendicular to the slope instead — the algebra almost always shortens."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Resultant magnitude and direction — special angles**\n\n| Angle between P and Q | Resultant R | Direction of R |\n|---|---|---|\n| 0° (same direction) | $R = P + Q$ (maximum) | along P and Q |\n| 90° (perpendicular) | $R = \\sqrt{P^2 + Q^2}$ | $\\tan\\alpha = Q/P$ with P |\n| 180° (opposite) | $R = |P - Q|$ (minimum) | along the larger vector |\n| 120° with P = Q | $R = P$ (equilateral case) | bisects the angle |\n| General angle θ | $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$ | $\\tan\\alpha = \\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}$ |"
+      },
+      {
+        "type": "formula",
+        "content": "**Common NEB traps with the parallelogram law**\n\n| Trap | Why it is wrong | Correct approach |\n|---|---|---|\n| Adding magnitudes directly | vectors carry direction; 3 N + 4 N is not always 7 N | use $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ |\n| Ignoring the angle unit | cos(30 rad) ≠ cos(30°) | keep the calculator in degree mode for NEB |\n| Using the wrong diagonal | the diagonal of the *other* parallelogram gives $\\vec{P} - \\vec{Q}$ | resultant = diagonal through the common tail |\n| Assuming R bisects the angle | only true when P = Q | use $\\tan\\alpha = Q\\sin\\theta/(P+Q\\cos\\theta)$ |"
+      },
+      {
+        "type": "formula",
+        "content": "### Deep dive: why the parallelogram law is the addition law\n\nThe parallelogram law is not a separate rule to memorise — it is the *definition* of vector addition made geometric. Placing $\\vec{P}$ and $\\vec{Q}$ tail-to-tail and completing the parallelogram forces the diagonal to carry both magnitudes and directions simultaneously, which is exactly what a physical resultant must do. Two forces of 3 N and 4 N acting at 90° give $R = \\sqrt{3^2 + 4^2} = 5$ N — the diagonal of a 3-by-4 rectangle. The same law then predicts every intermediate angle: at 0° the resultant is $P + Q$ (maximum), at 180° it is $|P - Q|$ (minimum), and the resultant always lies between these extremes. NEB papers love the special case $P = Q$ at angle $\\theta$: then $R = 2P\\cos(\\theta/2)$ and the resultant bisects the angle between them — a result worth memorising because it recurs in equilibrium and relative-velocity questions."
+      },
+      {
+        "type": "formula",
+        "content": "**Setup**: let $\\vec{P}$ and $\\vec{Q}$ be two vectors acting at point $A$, represented by adjacent sides $\\vec{AB}$ and $\\vec{AD}$ of parallelogram $ABCD$. The diagonal $\\vec{AC}$ represents the resultant $\\vec{R}$. The angle between $\\vec{P}$ and $\\vec{Q}$ is $\\theta$."
+      },
+      {
+        "type": "formula",
+        "content": "**Simplifying with $\\sin^2\\theta + \\cos^2\\theta = 1$**: $R^2 = P^2 + Q^2 + 2PQ\\cos\\theta$, so $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Derivation of direction**: in triangle $ACE$, $\\tan\\alpha = \\dfrac{CE}{AE} = \\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}$, giving $\\alpha = \\tan^{-1}\\!\\left(\\dfrac{Q\\sin\\theta}{P+Q\\cos\\theta}\\right)$, where $\\alpha$ is the angle between $\\vec{R}$ and $\\vec{P}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Special case $\\theta = 0°$**: $R = \\sqrt{P^2+Q^2+2PQ} = P+Q$, $\\alpha = 0°$. Maximum resultant — vectors reinforce each other completely."
+      },
+      {
+        "type": "formula",
+        "content": "**Special case $\\theta = 90°$**: $R = \\sqrt{P^2+Q^2}$, $\\alpha = \\tan^{-1}(Q/P)$. The Pythagorean result — the most frequently tested case."
+      },
+      {
+        "type": "formula",
+        "content": "**Special case $\\theta = 180°$**: $R = \\sqrt{P^2+Q^2-2PQ} = |P-Q|$, $\\alpha = 0°$ or $180°$. Minimum resultant — vectors oppose each other."
+      },
+      {
+        "type": "formula",
+        "content": "**Diagonals of a parallelogram**: the two diagonals represent $\\vec{P}+\\vec{Q}$ and $\\vec{P}-\\vec{Q}$. Their magnitudes satisfy: $|\\vec{P}+\\vec{Q}|^2 + |\\vec{P}-\\vec{Q}|^2 = 2(P^2+Q^2)$ — this is the **parallelogram law of geometry**."
+      },
+      {
+        "type": "formula",
+        "content": "**Verification experiment**: suspend two spring balances from a ring, attach a third balance downward. The readings on the two upper balances (vectors $\\vec{P}$ and $\\vec{Q}$) and the lower balance (weight $\\vec{W}$) should satisfy the parallelogram law with $\\vec{R} = -\\vec{W}$."
+      },
+      {
+        "type": "formula",
+        "content": "If $\\vec{P} \\perp \\vec{Q}$, the parallelogram becomes a **rectangle**, and the diagonal is easily found using Pythagoras: $R = \\sqrt{P^2+Q^2}$. This simplification is heavily tested."
+      },
+      {
+        "type": "formula",
+        "content": "**Parallelogram law with unequal sides**: when $P \\neq Q$, the diagonal does not bisect the angle. The angle $\\alpha$ from $\\vec{P}$ is $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P+Q\\cos\\theta}\\right)$, which equals $\\theta/2$ only when $P = Q$."
+      },
+      {
+        "type": "formula",
+        "content": "**The second diagonal**: the diagonal from B to D (the other diagonal) represents $\\vec{P}-\\vec{Q}$ (or $\\vec{Q}-\\vec{P}$ depending on orientation). Its magnitude is $d_2 = \\sqrt{P^2+Q^2-2PQ\\cos\\theta}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Setup for derivation**: let $\\vec{P}$ and $\\vec{Q}$ act at point $A$, represented by sides $\\vec{AB} = \\vec{P}$ and $\\vec{BC} = \\vec{Q}$ of triangle $ABC$. The resultant is $\\vec{AC} = \\vec{R}$ (the third side taken from $A$ to $C$, opposite to the order $B$ to $C$). Let $\\theta$ be the angle between $\\vec{P}$ and $\\vec{Q}$ when placed tail-to-tail."
+      },
+      {
+        "type": "formula",
+        "content": "**Using $\\sin^2\\theta + \\cos^2\\theta = 1$**: we get the fundamental result $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Direction of resultant**: in right triangle $ADC$, $\\tan\\alpha = \\dfrac{CD}{AD} = \\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}$, so $\\alpha = \\tan^{-1}\\!\\left(\\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$, where $\\alpha$ is the angle between $\\vec{R}$ and $\\vec{P}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Special case $\\theta = 0°$** (same direction): $R = \\sqrt{P^2+Q^2+2PQ} = P+Q$, $\\alpha = 0°$. The vectors add algebraically — maximum resultant."
+      },
+      {
+        "type": "formula",
+        "content": "**Special case $\\theta = 90°$** (perpendicular): $R = \\sqrt{P^2+Q^2}$, $\\tan\\alpha = Q/P$. This is the Pythagorean result — the most tested case in NEB."
+      },
+      {
+        "type": "formula",
+        "content": "**Special case $\\theta = 180°$** (opposite direction): $R = \\sqrt{P^2+Q^2-2PQ} = |P-Q|$, $\\alpha = 0°$ or $180°$. The resultant acts along the larger vector — minimum resultant."
+      },
+      {
+        "type": "formula",
+        "content": "**Special case $P = Q$**: $R = \\sqrt{2P^2(1+\\cos\\theta)} = 2P\\cos(\\theta/2)$ and $\\alpha = \\theta/2$. The resultant bisects the angle between two equal vectors."
+      },
+      {
+        "type": "formula",
+        "content": "**Lami's theorem connection**: for three forces in equilibrium, each force is proportional to the sine of the angle between the other two: $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$. This follows from the triangle law applied to the force triangle."
+      },
+      {
+        "type": "formula",
+        "content": "**Graphical construction steps**: (1) Draw $\\vec{P}$ to scale from a point. (2) From the head of $\\vec{P}$, draw $\\vec{Q}$ at angle $\\theta$. (3) The resultant $\\vec{R}$ is the line from the tail of $\\vec{P}$ to the head of $\\vec{Q}$. (4) Measure length and angle."
+      },
+      {
+        "type": "formula",
+        "content": "When $\\theta = 120°$ and $P = Q$, the resultant equals each component: $R = \\sqrt{P^2+P^2+2P^2(-1/2)} = \\sqrt{P^2} = P$. This is a neat result often tested in NEB exams."
+      },
+      {
+        "type": "formula",
+        "content": "**Law of sines for vectors**: from the triangle formed by $\\vec{P}$, $\\vec{Q}$, $\\vec{R}$, the sine rule gives $\\frac{P}{\\sin\\beta} = \\frac{Q}{\\sin\\alpha} = \\frac{R}{\\sin\\theta}$ where $\\alpha$ and $\\beta$ are the angles opposite $\\vec{Q}$ and $\\vec{P}$ respectively."
+      },
+      {
+        "type": "formula",
+        "content": "**Finding the unknown angle**: if three sides of the triangle are known (magnitudes of $\\vec{P}$, $\\vec{Q}$, $\\vec{R}$), the angle between $\\vec{P}$ and $\\vec{Q}$ is $\\theta = \\cos^{-1}\\!\\left(\\frac{R^2-P^2-Q^2}{2PQ}\\right)$."
+      },
+      {
+        "type": "formula",
+        "content": "**Three concurrent forces in equilibrium**: if three forces $\\vec{F}_1$, $\\vec{F}_2$, $\\vec{F}_3$ act at a point in equilibrium, they form a closed triangle when drawn head-to-tail. Each side represents the magnitude, and each angle inside the triangle relates to the angle between the corresponding force directions."
+      },
+      {
+        "type": "formula",
+        "content": "**Mathematical form**: for $n$ vectors $\\vec{A_1}, \\vec{A_2}, \\ldots, \\vec{A_n}$ placed head-to-tail: $\\vec{R} = \\vec{A_1} + \\vec{A_2} + \\vec{A_3} + \\cdots + \\vec{A_n}$. The closing side (from the tail of the first to the head of the last) represents $\\vec{R}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Derivation from triangle law**: applying the triangle law successively: $\\vec{OB} = \\vec{A_1} + \\vec{A_2}$, then $\\vec{OC} = \\vec{OB} + \\vec{A_3} = \\vec{A_1} + \\vec{A_2} + \\vec{A_3}$, continuing until $\\vec{R} = \\vec{A_1} + \\vec{A_2} + \\cdots + \\vec{A_n}$. Each step uses the triangle law."
+      },
+      {
+        "type": "formula",
+        "content": "**Closed polygon ($\\vec{R} = \\vec{0}$)**: if the polygon closes (the last head meets the first tail), the resultant is zero and the system is in equilibrium. This is the **polygon of forces** condition for equilibrium."
+      }
+    ],
+    "definitions": [
+      {
+        "type": "definition",
+        "content": "**Statement**: If two vectors acting at a point are represented in magnitude and direction by the two adjacent sides of a parallelogram drawn from that point, their resultant is represented in magnitude and direction by the diagonal of the parallelogram passing through the same point."
+      },
+      {
+        "type": "definition",
+        "content": "**Derivation of magnitude**: draw $CE$ perpendicular to $AB$ extended. In right triangle $BCE$: $CE = Q\\sin\\theta$ and $BE = Q\\cos\\theta$. Then $AE = AB + BE = P + Q\\cos\\theta$."
+      },
+      {
+        "type": "definition",
+        "content": "**Special case $P = Q$**: $R = 2P\\cos(\\theta/2)$ and $\\alpha = \\theta/2$. The resultant bisects the angle between two equal vectors. This is a key result for equilibrium problems."
+      },
+      {
+        "type": "definition",
+        "content": "**Special case $P = Q$ and $R = P$**: this occurs when $\\theta = 120°$, since $R = 2P\\cos(60°) = 2P(1/2) = P$. Three equal forces at 120° to each other are in equilibrium."
+      },
+      {
+        "type": "definition",
+        "content": "**Equivalence to triangle law**: the parallelogram and triangle laws are mathematically equivalent. The diagonal $AC$ of the parallelogram is also the third side of triangle $ABC$, confirming both methods yield identical results."
+      },
+      {
+        "type": "definition",
+        "content": "**Graphical method**: to find the resultant graphically, draw the two vectors to scale from a common point, complete the parallelogram, and measure the diagonal. This is how structural engineers historically solved problems before calculators."
+      },
+      {
+        "type": "definition",
+        "content": "**Sum of squares of diagonals**: $d_1^2 + d_2^2 = (P^2+Q^2+2PQ\\cos\\theta) + (P^2+Q^2-2PQ\\cos\\theta) = 2(P^2+Q^2)$. This identity is useful in many geometry and physics problems."
+      },
+      {
+        "type": "definition",
+        "content": "**When the resultant equals one component**: if $R = P$, then $P^2 = P^2+Q^2+2PQ\\cos\\theta$, giving $\\cos\\theta = -Q/(2P)$. This requires $Q \\leq 2P$. A special case: if $P = Q$ and $R = P$, then $\\theta = 120°$."
+      },
+      {
+        "type": "definition",
+        "content": "**Graphical precision**: the graphical method is limited by drawing accuracy. For NEB exams, analytical methods using the formula are preferred. Graphical methods are for verification and intuition only."
+      },
+      {
+        "type": "definition",
+        "content": "**Statement**: When two non-zero vectors are represented by two sides of a triangle taken in the same order (head-to-tail), their resultant is represented by the third side of the triangle taken in the opposite order."
+      },
+      {
+        "type": "definition",
+        "content": "**Geometric construction**: from $C$ drop a perpendicular $CD$ to the line $AB$ extended. In right triangle $BCD$: $CD = BC\\sin\\theta = Q\\sin\\theta$ and $BD = BC\\cos\\theta = Q\\cos\\theta$."
+      },
+      {
+        "type": "definition",
+        "content": "**Applying Pythagoras to triangle $ACD$**: $AC^2 = AD^2 + CD^2 = (AB + BD)^2 + CD^2 = (P + Q\\cos\\theta)^2 + (Q\\sin\\theta)^2$."
+      },
+      {
+        "type": "definition",
+        "content": "**Expanding**: $R^2 = P^2 + 2PQ\\cos\\theta + Q^2\\cos^2\\theta + Q^2\\sin^2\\theta = P^2 + Q^2 + 2PQ\\cos\\theta(\\cos^2\\theta + \\sin^2\\theta)$."
+      },
+      {
+        "type": "definition",
+        "content": "**Minimum and maximum resultant**: $R_{max} = P + Q$ (when $\\theta = 0°$) and $R_{min} = |P - Q|$ (when $\\theta = 180°$). For any angle, $|P - Q| \\leq R \\leq P + Q$."
+      },
+      {
+        "type": "definition",
+        "content": "**Application to equilibrium**: if three vectors form a closed triangle when placed head-to-tail, their resultant is zero and the system is in equilibrium. This is the **triangle of forces** condition."
+      },
+      {
+        "type": "definition",
+        "content": "**Application to navigation**: a ship sailing 30 km on a bearing of 60° then 40 km on a bearing of 150° — the resultant displacement is found using the triangle law with the exterior angle being the change in bearing."
+      },
+      {
+        "type": "definition",
+        "content": "**Minimum force to maintain equilibrium**: when a weight $W$ is suspended by two strings making angles $\\alpha$ and $\\beta$ with the horizontal, the tensions can be found from the force triangle. The tension is minimum when the strings are perpendicular to each other."
+      },
+      {
+        "type": "definition",
+        "content": "**Statement**: If a number of vectors are represented in magnitude and direction by the sides of a polygon taken in the same order (head-to-tail), their resultant is represented in magnitude and direction by the closing side of the polygon taken in the opposite order."
+      },
+      {
+        "type": "definition",
+        "content": "**For three vectors in equilibrium**: the vectors form a closed triangle. This is the **triangle of forces** theorem: if three forces keep a particle in equilibrium, they can be represented by the sides of a triangle taken in order."
+      },
+      {
+        "type": "definition",
+        "content": "**Any number of vectors**: the polygon law generalizes to any number of coplanar vectors. For 4 vectors, you get a quadrilateral; for 5, a pentagon; and so on. The closing side is always the resultant."
+      },
+      {
+        "type": "definition",
+        "content": "**Graphical construction**: (1) Draw the first vector to scale. (2) From its head, draw the second vector to scale at the correct angle. (3) Continue for all vectors. (4) The closing side from the start to the end is the resultant. (5) Measure its length and angle."
+      },
+      {
+        "type": "definition",
+        "content": "**Real-world application**: surveyors use the polygon method (called the 'traverse method') to check the accuracy of measured angles and distances. Any closure error indicates measurement mistakes."
+      },
+      {
+        "type": "definition",
+        "content": "**Special case — three equal forces**: three equal forces in equilibrium must be at 120° to each other. This follows from the force triangle being equilateral, which requires all angles to be 60° (exterior angles of 120°)."
+      },
+      {
+        "type": "definition",
+        "content": "**Regular polygon equilibrium**: $n$ equal forces acting along the sides of a regular $n$-gon in order have a zero resultant. The vectors are equally spaced by angle $2\\pi/n$ around the circle, and their sum cancels by symmetry."
+      },
+      {
+        "type": "definition",
+        "content": "**Non-coplanar (skew) vectors**: vectors that do not lie in the same plane. Three vectors are non-coplanar if they span 3D space. The minimum number of non-coplanar vectors needed to span 3D is three."
+      }
+    ],
+    "confusions": [
+      {
+        "misconception": "The parallelogram law gives a different result from the triangle law",
+        "clarification": "They give identical results. The triangle is simply half the parallelogram. The diagonal of the parallelogram is the third side of the triangle."
+      },
+      {
+        "misconception": "The angle in the formula is the interior angle of the parallelogram",
+        "clarification": "The angle $\\theta$ in $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ is the angle between the two vectors when placed tail-to-tail, which equals the interior angle at the common vertex."
+      },
+      {
+        "misconception": "Only forces obey the parallelogram law",
+        "clarification": "All vectors obey it — velocity, displacement, acceleration, electric field, magnetic field, momentum. Any quantity with magnitude and direction that follows vector addition rules obeys this law."
+      },
+      {
+        "misconception": "The resultant is always the longer diagonal",
+        "clarification": "No. The resultant is specifically the diagonal drawn from the common origin point (where the two vectors start). The other diagonal represents $\\vec{P}-\\vec{Q}$."
+      },
+      {
+        "misconception": "If $\\theta = 90°$, the parallelogram becomes a square",
+        "clarification": "It becomes a **rectangle**, not necessarily a square. It is a square only if $P = Q$ as well."
+      },
+      {
+        "misconception": "The direction formula changes between the two laws",
+        "clarification": "The direction formula $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$ is identical for both the triangle and parallelogram laws, since they are geometrically equivalent."
+      },
+      {
+        "misconception": "You need to draw a full parallelogram to use the law",
+        "clarification": "No. You can use just the triangle (half the parallelogram) for calculations. The full parallelogram is helpful for visualization but not required for computation."
+      },
+      {
+        "misconception": "The parallelogram law and triangle law are different",
+        "clarification": "They are mathematically identical. The triangle is exactly half the parallelogram. Both give the same $R$ and $\\alpha$."
+      },
+      {
+        "misconception": "The parallelogram law fails for three or more vectors",
+        "clarification": "It extends naturally — for three vectors, first find $\\vec{R}_{12} = \\vec{P}+\\vec{Q}$ using the parallelogram, then combine $\\vec{R}_{12}$ with $\\vec{R}$ using the law again. Or use the polygon law for 3+ vectors directly."
+      },
+      {
+        "misconception": "The angle $\\theta$ in the formula is the angle inside the triangle",
+        "clarification": "$\\theta$ is the angle between the two vectors when placed tail-to-tail, NOT the interior angle of the triangle. If the interior angle is $\\phi$, then $\\theta = 180° - \\phi$."
+      },
+      {
+        "misconception": "The resultant always points between the two vectors",
+        "clarification": "This is only true for $0° < \\theta < 180°$. When vectors are opposite ($\\theta=180°$), the resultant lies along the larger vector, not between them."
+      },
+      {
+        "misconception": "Triangle law only works for forces",
+        "clarification": "Triangle law applies to ALL vectors — displacement, velocity, acceleration, electric field, magnetic field, momentum. Any quantity that is a vector obeys this law."
+      },
+      {
+        "misconception": "If the triangle doesn't close, the vectors are wrong",
+        "clarification": "An open triangle means the resultant is the closing side. The triangle law says the resultant IS the third side taken in the opposite order — the triangle is open by design."
+      },
+      {
+        "misconception": "The direction formula $\\tan\\alpha = Q\\sin\\theta/(P+Q\\cos\\theta)$ is only for the triangle law",
+        "clarification": "This formula is actually derived from the triangle law but is identical to the one from the parallelogram law. Both methods give the same $\\alpha$."
+      },
+      {
+        "misconception": "A zero resultant means the triangle has no area",
+        "clarification": "A zero resultant means the two vectors are equal and opposite ($P=Q$, $\\theta=180°$), forming a degenerate triangle (a line segment), not a triangle with zero area in the usual sense."
+      },
+      {
+        "misconception": "You can use the triangle law for more than two vectors directly",
+        "clarification": "The triangle law is specifically for two vectors. For three or more, you apply it successively or use the polygon law. $\\vec{A}+\\vec{B}+\\vec{C}$ requires two applications of the triangle law."
+      },
+      {
+        "misconception": "The order of vectors in the triangle matters for the resultant's direction",
+        "clarification": "The triangle law is commutative — $\\vec{P}+\\vec{Q} = \\vec{Q}+\\vec{P}$. Swapping the order just reflects the triangle but gives the same resultant vector."
+      },
+      {
+        "misconception": "The interior angles of the force triangle are the same as the angles between the force vectors",
+        "clarification": "No. The interior angle of the triangle at a vertex equals $180°$ minus the angle between the two forces meeting at that point (when drawn head-to-tail)."
+      },
+      {
+        "misconception": "If three vectors form a triangle, they are automatically in equilibrium",
+        "clarification": "Only if they are drawn head-to-tail AND the polygon closes (head of last meets tail of first). If they simply form a geometric triangle but are all pointing in the same rotational direction around the triangle, their resultant is not zero."
+      },
+      {
+        "misconception": "The polygon law is a different law from the triangle and parallelogram laws",
+        "clarification": "It is the generalization of both. The triangle law is the polygon law for 2 vectors; the polygon law extends this to any number of vectors."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Memorise the four special-angle results — most MCQs use 0°, 90°, 120° or 180°.",
+    "For the direction angle, tan α = (b sin θ)/(a + b cos θ) — quote it rather than deriving.",
+    "Always draw the triangle/parallelogram sketch — the diagram carries method marks.",
+    "Practice previous year questions on Triangle, parallelogram and polygon laws of vectors",
+    "Learn the derivations for Triangle, parallelogram and polygon laws of vectors thoroughly",
+    "Review common mistakes related to Triangle, parallelogram and polygon laws of vectors",
+    "Perpendicularity tests are component arithmetic (a·b = 0) — check this before computing any angle; hidden perpendicularity is a favourite MCQ.",
+    "For |a+b| given, recover a·b via |a+b|² = |a|² + |b|² + 2a·b — the reverse-use of the expansion.",
+    "State both magnitude and direction for cross products — direction is half the answer.",
+    "Practice previous year questions on Scalar and vector products",
+    "Learn the derivations for Scalar and vector products thoroughly",
+    "Review common mistakes related to Scalar and vector products",
+    "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+    "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine.",
+    "Exam Tip 1: Focus on numerical problems from Resolution of vectors; unit vectors",
+    "Exam Tip 2: Practice previous year questions on Resolution of vectors; unit vectors",
+    "Exam Tip 4: Learn the derivations for Resolution of vectors; unit vectors thoroughly",
+    "Exam Tip 5: Review common mistakes related to Resolution of vectors; unit vectors",
+    "Recognise 3-4-5, 5-12-13, 8-15-17 triangles and 37°/53° angles — instant components without a calculator.",
+    "Check resolution: components must be smaller than the vector — a component exceeding |a| signals a swapped sin/cos.",
+    "Convert between angle form and component form: aₓ = a cos θ, a_y = a sin θ; invert with atan2(a_y, a_x) — keeping quadrant in mind.",
+    "Add vectors component-wise, never by magnitudes — |a + b| ≠ |a| + |b| except when parallel.",
+    "Component method beats geometry for multi-force problems — say why in your answer.",
+    "Practice previous year questions on Resolution of Vectors and Unit Vectors",
+    "Learn the derivations for Resolution of Vectors and Unit Vectors thoroughly",
+    "Review common mistakes related to Resolution of Vectors and Unit Vectors",
+    "Recall the formula for Multiplication of Vectors — Vector (Cross) Product.",
+    "Unit vectors give direction algebraically: â = (cos θ, sin θ) in 2D — components ARE the direction cosines.",
+    "Resolution check: |a|² = aₓ² + a_y² — verify every resolution by the Pythagorean identity before using it.",
+    "Recall the formula for Addition of Vectors — Same and Opposite Directions."
+  ],
+  "timeSavers": [
+    "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws).",
+    "Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ).",
+    "Special cases: θ = 0° → A + B; 90° → √(A² + B²); 180° → |A − B|.",
+    "Polygon law: head-to-tail for many vectors; a closed polygon means zero resultant (equilibrium).",
+    "Resultant of two equal vectors at θ bisects the angle — a handy shortcut.",
+    "Vector addition: triangle and parallelogram laws.",
+    "Parallelogram law: R = √(A² + B² + 2AB cos θ) with the included angle — 3 N and 4 N at 90° give 5 N; the diagonal's direction is tan⁻¹(Q sin θ/(P + Q cos θ)) off the P axis.",
+    "All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagonal is asked saves confusion.",
+    "Special angles: θ = 0 → a+b; θ = 90° → √(a²+b²); θ = 180° → |a−b|; θ = 120° with a = b → R = a — the four anchor cases.",
+    "Dot product A·B = AB cos θ is a scalar: work W = F·d, power P = F·v — it measures how much of one vector lies along the other.",
+    "Cross product A×B = AB sin θ n̂ is a vector perpendicular to both, direction by the right-hand rule: torque τ = r×F, magnetic force F = qv×B.",
+    "Component forms: A·B = AₓBₓ + A_yB_y + A_zB_z; the cross product's components come from the 3×3 determinant — î(aybz − azby) − ĵ(axbz − azbx) + k̂(axby − aybx).",
+    "Right-hand rule for cross-product direction — describe it in words in exam answers.",
+    "Dot: AB cosθ (scalar); cross: AB sinθ n̂ (vector).",
+    "Applications: work (dot), torque (cross).",
+    "Two products, two geometries: the dot product (scalar, cos θ) measures ALIGNMENT; the cross product (vector, sin θ) measures PERPENDICULARITY — choosing between them is the first step of any problem.",
+    "The dot product's sign classifies the angle instantly: positive acute, zero perpendicular, negative obtuse — no arccos needed for classification questions.",
+    "A unit vector has magnitude 1 and carries only direction: â = A/|A| — 10 N at 53° is 10 × (0.6î + 0.8ĵ); the hat notation strips the magnitude for pure direction.",
+    "Convert units before substituting: position vectors in cm and displacement in m must be reconciled before subtracting — (400, 300) cm is (4, 3) m.",
+    "Quote the unit with the result: unit vectors carry no unit (they are pure direction), but any vector built from them inherits the physical unit — F = 10(0.6î + 0.8ĵ) N.",
+    "Parallelogram resultant: R = √(A² + B² + 2AB cos θ) — for unit vectors the formula reduces to 2 cos(θ/2), since |A| = |B| = 1.",
+    "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+    "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers.",
+    "Resolve every vector before adding: mixing a 30° vector's full magnitude with another's component is the commonest route to a wrong resultant.",
+    "Add the x-components and the y-components separately — opposite directions cancel through the signs, never through extra reasoning.",
+    "Then find R and the angle: R = √(Rₓ² + R_y²) and θ = tan⁻¹(R_y/Rₓ), corrected into the quadrant the signs demand.",
+    "Choosing smart axes (along incline) simplifies problems — mention axis choice in solutions.",
+    "Resolution: A cosθ and A sinθ components.",
+    "Component method for equilibrium problems.",
+    "Resolution splits a vector into perpendicular components that act independently — horizontal and vertical motions are separable, which is the foundation of 2D kinematics."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Triangle, parallelogram and polygon laws of vectors.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Triangle, parallelogram and polygon laws of vectors.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Triangle, parallelogram and polygon laws of vectors.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Triangle, parallelogram and polygon laws of vectors?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Scalar and vector products.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Scalar and vector products.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Scalar and vector products.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Scalar and vector products?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Resolution of vectors; unit vectors.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Resolution of vectors; unit vectors.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Resolution of vectors; unit vectors.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Resolution of vectors; unit vectors?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Resolution of vectors; unit vectors with suitable example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Resolution of vectors; unit vectors.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "If |A + B| = |A − B|, then A and B are:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Antiparallel",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "Cosθ = 0.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A unit vector has magnitude:",
+      "options": [
+        "0",
+        "1",
+        "Varies",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Pure direction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Triangle, parallelogram and polygon laws of vectors is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A×A equals:",
+      "options": [
+        "A²",
+        "0",
+        "A",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "sin0 = 0.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Work is an example of:",
+      "options": [
+        "Cross product",
+        "Dot product",
+        "Tensor",
+        "Gradient"
+      ],
+      "answer": "B",
+      "explanation": "F·d scalar.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Scalar and vector products is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If |A + B| = |A − B|, then A and B are:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Antiparallel",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "Cosθ = 0.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A unit vector has magnitude:",
+      "options": [
+        "0",
+        "1",
+        "Varies",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Pure direction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Resolution of vectors; unit vectors is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The y-component of A at angle θ to x-axis is:",
+      "options": [
+        "A cosθ",
+        "A sinθ",
+        "A tanθ",
+        "A/θ"
+      ],
+      "answer": "B",
+      "explanation": "Opposite side.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Maximum component of a vector is along:",
+      "options": [
+        "45°",
+        "Its own direction",
+        "90° to it",
+        "Any direction"
+      ],
+      "answer": "B",
+      "explanation": "cos0 = 1.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Resolution of vectors; unit vectors is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws).",
+      "Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ).",
+      "Special cases: θ = 0° → A + B; 90° → √(A² + B²); 180° → |A − B|.",
+      "Polygon law: head-to-tail for many vectors; a closed polygon means zero resultant (equilibrium).",
+      "All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagonal is asked saves confusion.",
+      "Special angles: θ = 0 → a+b; θ = 90° → √(a²+b²); θ = 180° → |a−b|; θ = 120° with a = b → R = a — the four anchor cases.",
+      "**Relation:** Triangle law: resultant = third side of head-to-tail triangle",
+      "**Relation:** Parallelogram law: R = √(a² + b² + 2ab cos θ), direction tan α = b sin θ/(a + b cos θ)",
+      "**Relation:** Polygon law: for many vectors, the closing side of the polygon is the resultant",
+      "**Relation:** Dot in components: a·b = a₁b₁ + a₂b₂ + a₃b₃ — (2,3,1)·(1,0,4) = 2 + 0 + 4 = 6; zero result means perpendicular vectors.",
+      "**Relation:** Cross magnitude: |a×b| = ab sin θ — area of the parallelogram the two vectors span; a×a = 0 because sin 0° = 0 (no parallelogram, no area).",
+      "**Relation:** Magnitude check: |a| = √(a² + b² + c²) — needed before any unit vector or cross product; (2,3,6) has magnitude 7 exactly."
+    ],
+    "saq5Marks": [
+      "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws).",
+      "Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ).",
+      "Special cases: θ = 0° → A + B; 90° → √(A² + B²); 180° → |A − B|.",
+      "Polygon law: head-to-tail for many vectors; a closed polygon means zero resultant (equilibrium).",
+      "Resultant of two equal vectors at θ bisects the angle — a handy shortcut."
+    ],
+    "laq8Marks": [
+      "Scalars add arithmetically; vectors add geometrically (triangle/parallelogram/polygon laws).",
+      "Parallelogram law: R = √(A² + B² + 2AB cos θ); tan α = B sin θ/(A + B cos θ).",
+      "Special cases: θ = 0° → A + B; 90° → √(A² + B²); 180° → |A − B|.",
+      "Polygon law: head-to-tail for many vectors; a closed polygon means zero resultant (equilibrium).",
+      "Resultant of two equal vectors at θ bisects the angle — a handy shortcut.",
+      "All three laws are equivalent statements of vector addition — the parallelogram's two diagonals are R and (a − b); recognising which diagonal is asked saves confusion.",
+      "Special angles: θ = 0 → a+b; θ = 90° → √(a²+b²); θ = 180° → |a−b|; θ = 120° with a = b → R = a — the four anchor cases.",
+      "**Relation:** Triangle law: resultant = third side of head-to-tail triangle"
+    ],
+    "mcqCheck": {
+      "question": "If |A + B| = |A − B|, then A and B are:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Antiparallel",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "Cosθ = 0."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: If |A + B| = |A − B|, then A and B are:",
+    "saq": "5-mark SAQ: Triangle, parallelogram and polygon laws of vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Triangle law: resultant = third side of head-to-tail triangle. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Resolution of vectors; unit vectors\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 11,
+    "wiredArchiveFiles": 12,
+    "authoredNotesMerged": 281,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/vectors/04-law-of-parallelogram-of-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/10-multiplication-of-vectors-scalar-dot-product.json",
+      "content/notes/concepts/class-11/physics/vectors/08-types-of-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/07-resolution-of-vectors-finding-components.json",
+      "content/notes/concepts/class-11/physics/vectors/02-resolution-unit-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/11-multiplication-of-vectors-vector-cross-product.json",
+      "content/notes/concepts/class-11/physics/vectors/02-resolution-of-vectors-unit-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/02-addition-of-vectors-same-and-opposite-directions--2.json",
+      "content/notes/concepts/class-11/physics/vectors/07-resolution-of-vectors-finding-components--2.json",
+      "content/notes/concepts/class-11/physics/vectors/08-types-of-vectors--2.json",
+      "content/notes/concepts/class-11/physics/vectors/02-addition-of-vectors-same-and-opposite-directions.json"
+    ]
+  },
+  "emptySlots": []
+}

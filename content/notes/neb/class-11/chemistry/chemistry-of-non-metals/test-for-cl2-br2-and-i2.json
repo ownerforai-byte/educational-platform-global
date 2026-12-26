@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "chemistry-of-non-metals",
+  "unitTitle": "Chemistry of Non-metals",
+  "topicSlug": "test-for-cl2-br2-and-i2",
+  "topicTitle": "Test for Cl2, Br2 and I2",
+  "syllabusOrder": 68,
+  "neb": {
+    "priorityScore": 98,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 21,
+    "estimatedUnitMarks": 12,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Inorganic Chemistry",
+    "contentAreaMarks": 20,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/12-test-for-cl2-br2-and-i2.json"
+    ],
+    "noteArchives": [
+      "chemistry-of-non-metals/12-test-for-cl2-br2-and-i2.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/chemistry-of-non-metals/topics/test-for-cl2-br2-and-i2",
+    "legendHref": "/legend/class-11-notes/chemistry/chemistry-of-non-metals/test-for-cl2-br2-and-i2",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/chemistry-of-non-metals/topics/test-for-cl2-br2-and-i2/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Three Gases, Three Signatures\n\nCl₂, Br₂ and I₂ announce themselves in tests: colours, bleaching, displacement, starch, and the classic chlorine + ammonia white fumes. This topic collects the identification chemistry in one place.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Physical identification\n\n| Gas/Vapour | Appearance | Give-away |\n|---|---|---|\n| Cl₂ | greenish-yellow gas | pungent, bleaches moist litmus |\n| Br₂ | red-brown vapour (from liquid) | stains skin/litmus brown |\n| I₂ | violet vapour from black solid | sublimes to violet crystals |\n\n### 2.2 Chemical tests\n\n- **Cl₂:**\n  1. Moist blue litmus → bleached (first red, then white).\n  2. Excess NH₃ → dense white fumes of NH₄Cl: 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂.\n  3. Passed into KI solution → I₂ liberated (blue-black with starch).\n- **Br₂:**\n  1. Vapour turns moist blue litmus red then bleaches slowly (weaker than Cl₂).\n  2. Starch test negative (no blue) — distinguishes from I₂.\n  3. In water: orange colour; in KI solution, I₂ displaced (Br₂ + 2KI → 2KBr + I₂).\n  4. With NaOH (colourless) then acidified — orange returns.\n- **I₂:**\n  1. **Starch test:** deep blue-black adsorption complex — the definitive test; disappears on heating, returns on cooling.\n  2. Violet vapour; sublimation.\n  3. With AgNO₃: yellow AgI precipitate insoluble in NH₃.\n\n### 2.3 Halide ion tests (context)\n\n| Halide | AgNO₃ precipitate | Solubility in NH₃ |\n|---|---|---|\n| Cl⁻ | white AgCl | soluble in dilute |\n| Br⁻ | cream AgBr | soluble only in conc. |\n| I⁻ | yellow AgI | insoluble |",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Starch–iodine complex** | Adsorption complex of I₂ in amylose helix | deep blue colour |\n| **Sublimation** | Solid → vapour without liquid | I₂ |\n| **Displacement test** | Halogen liberating a heavier halide's halogen | Cl₂ into KI |\n| **Halide precipitate test** | AgX colour and ammonia solubility | AgCl white/AgBr cream/AgI yellow |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why starch turns blue-black with iodine\n\n- I₂ (actually I₃⁻ in solution) slips inside the amylose helix of starch; the guest–host charge-transfer complex absorbs visible light, giving the intense blue-black. Heating shakes the complex apart (colour fades); cooling rebuilds it — a reversible, diagnostic colour.\n\n### 4.2 Choosing the right test\n\n- Bleaching power separates Cl₂ (strong) from Br₂ (weak) and I₂ (none).\n- Starch separates I₂ (blue-black) from Br₂ (nothing).\n- Ammonia fumes confirm Cl₂.\n- For solutions, the AgNO₃ colour + ammonia solubility ladder finishes the identification.",
+    "## 5. Comparison Tables\n\n| Test | Cl₂ | Br₂ | I₂ |\n|---|---|---|---|\n| Moist litmus | bleached fast | bleached slowly | no bleach |\n| Starch | negative | negative | deep blue-black |\n| NH₃ (excess) | white fumes NH₄Cl | NH₄Br fumes (weaker) | NI₃ explosive solid |\n| AgNO₃ on halide | white AgCl | cream AgBr | yellow AgI |\n| AgX in NH₃ | soluble (dil.) | soluble (conc.) | insoluble |",
+    "## 6. Common Confusions\n\n- **\"Bromine water is a starch test.\"** No — bromine never gives the blue starch colour; that belongs to iodine alone.\n- **\"AgBr is white.\"** AgCl is white, AgBr cream, AgI yellow — the colour ladder plus ammonia solubility distinguishes the three.\n- **\"The starch colour is a chemical reaction.\"** It is physical adsorption/complexation inside the helix — which is exactly why heat reverses it.",
+    "## 7. Exam Application\n\n- Write the ammonia equation for Cl₂ with the white-fumes observation.\n- Describe the starch test with its reversible colour on heating/cooling.\n- Give the AgX colour ladder for the three halides.",
+    "```svg Halogen identification by AgNO3 precipitate color and ammonia solubility\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"60\" y=\"70\" width=\"140\" height=\"110\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#9ca3af\"/><circle cx=\"130\" cy=\"130\" r=\"22\" fill=\"#ffffff\" stroke=\"#9ca3af\"/><text x=\"130\" y=\"210\" fill=\"#111827\">Cl&#8315;: AgCl white</text><rect x=\"250\" y=\"70\" width=\"140\" height=\"110\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#9ca3af\"/><circle cx=\"320\" cy=\"130\" r=\"22\" fill=\"#f5deb3\" stroke=\"#9ca3af\"/><text x=\"320\" y=\"210\" fill=\"#111827\">Br&#8315;: AgBr cream</text><rect x=\"440\" y=\"70\" width=\"140\" height=\"110\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#9ca3af\"/><circle cx=\"510\" cy=\"130\" r=\"22\" fill=\"#fde68a\" stroke=\"#9ca3af\"/><text x=\"510\" y=\"210\" fill=\"#111827\">I&#8315;: AgI yellow</text></g><text x=\"320\" y=\"245\" text-anchor=\"middle\" fill=\"#374151\">AgCl dissolves in dilute NH&#8323;, AgBr only in conc. NH&#8323;, AgI insoluble</text></svg>\n```",
+    "## Chemistry of non-metals",
+    "Non-metals gain or share electrons; their oxides are acidic (SO2, CO2) or neutral (CO, NO). Halogens (F2 > Cl2 > Br2 > I2 in oxidising power) form anions; sulphur and nitrogen show oxidation states from -2/-3 up to +6/+5. Important compounds: H2SO4 (contact process), HNO3 (Ostwald), NH3 (Haber). Allotropes (O2/O3, diamond/graphite) show same element, different structure.",
+    "### Diagram: Test for cl2 br2 and i2 - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test for cl2 br2 and i2 - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test for cl2 br2 and i2 - figure 2</text>\n</svg>\n```",
+    "### Diagram: Test for cl2 br2 and i2 - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test for cl2 br2 and i2 - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test for cl2 br2 and i2 - figure 3</text>\n</svg>\n```",
+    "### Diagram: Test for cl2 br2 and i2 - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test for cl2 br2 and i2 - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test for cl2 br2 and i2 - figure 4</text>\n</svg>\n```",
+    "### Diagram: Test for cl2 br2 and i2 - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Test for cl2 br2 and i2 - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Test for cl2 br2 and i2 - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Three halogens, three signatures. **Chlorine** is the greenish-yellow gas that bleaches moist litmus quickly and betrays itself to excess ammonia as dense white NH₄Cl fumes. **Bromine** is the red-brown vapour that bleaches slowly and never colours starch. **Iodine** is the violet-vapoured black solid whose starch test — a deep blue-black guest–host complex inside the amylose helix, fading on heating and returning on cooling — is the single most famous colour test in chemistry. For halide *solutions*, the AgNO₃ ladder finishes the job: **white AgCl** (soluble in dilute NH₃), **cream AgBr** (conc. NH₃ only), **yellow AgI** (insoluble). Bleaching is oxidation by HOCl and needs water; the starch colour is physical adsorption and needs the helix; the fumes test is simple acid–base chemistry — three mechanisms, three fingerprints."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Chlorine bleaches, bromine browns, iodine blues: the three halogens are identified by what they do to litmus, to water and to starch.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Three Gases, Three Signatures\n\nCl₂, Br₂ and I₂ announce themselves in tests: colours, bleaching, displacement, starch, and the classic chlorine + ammonia white fumes. This topic collects the identification chemistry in one place."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Physical identification\n\n| Gas/Vapour | Appearance | Give-away |\n|---|---|---|\n| Cl₂ | greenish-yellow gas | pungent, bleaches moist litmus |\n| Br₂ | red-brown vapour (from liquid) | stains skin/litmus brown |\n| I₂ | violet vapour from black solid | sublimes to violet crystals |\n\n### 2.2 Chemical tests\n\n- **Cl₂:**\n  1. Moist blue litmus → bleached (first red, then white).\n  2. Excess NH₃ → dense white fumes of NH₄Cl: 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂.\n  3. Passed into KI solution → I₂ liberated (blue-black with starch).\n- **Br₂:**\n  1. Vapour turns moist blue litmus red then bleaches slowly (weaker than Cl₂).\n  2. Starch test negative (no blue) — distinguishes from I₂.\n  3. In water: orange colour; in KI solution, I₂ displaced (Br₂ + 2KI → 2KBr + I₂).\n  4. With NaOH (colourless) then acidified — orange returns.\n- **I₂:**\n  1. **Starch test:** deep blue-black adsorption complex — the definitive test; disappears on heating, returns on cooling.\n  2. Violet vapour; sublimation.\n  3. With AgNO₃: yellow AgI precipitate insoluble in NH₃.\n\n### 2.3 Halide ion tests (context)\n\n| Halide | AgNO₃ precipitate | Solubility in NH₃ |\n|---|---|---|\n| Cl⁻ | white AgCl | soluble in dilute |\n| Br⁻ | cream AgBr | soluble only in conc. |\n| I⁻ | yellow AgI | insoluble |"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Starch–iodine complex** | Adsorption complex of I₂ in amylose helix | deep blue colour |\n| **Sublimation** | Solid → vapour without liquid | I₂ |\n| **Displacement test** | Halogen liberating a heavier halide's halogen | Cl₂ into KI |\n| **Halide precipitate test** | AgX colour and ammonia solubility | AgCl white/AgBr cream/AgI yellow |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why starch turns blue-black with iodine\n\n- I₂ (actually I₃⁻ in solution) slips inside the amylose helix of starch; the guest–host charge-transfer complex absorbs visible light, giving the intense blue-black. Heating shakes the complex apart (colour fades); cooling rebuilds it — a reversible, diagnostic colour.\n\n### 4.2 Choosing the right test\n\n- Bleaching power separates Cl₂ (strong) from Br₂ (weak) and I₂ (none).\n- Starch separates I₂ (blue-black) from Br₂ (nothing).\n- Ammonia fumes confirm Cl₂.\n- For solutions, the AgNO₃ colour + ammonia solubility ladder finishes the identification."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n| Test | Cl₂ | Br₂ | I₂ |\n|---|---|---|---|\n| Moist litmus | bleached fast | bleached slowly | no bleach |\n| Starch | negative | negative | deep blue-black |\n| NH₃ (excess) | white fumes NH₄Cl | NH₄Br fumes (weaker) | NI₃ explosive solid |\n| AgNO₃ on halide | white AgCl | cream AgBr | yellow AgI |\n| AgX in NH₃ | soluble (dil.) | soluble (conc.) | insoluble |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n- **\"Bromine water is a starch test.\"** No — bromine never gives the blue starch colour; that belongs to iodine alone.\n- **\"AgBr is white.\"** AgCl is white, AgBr cream, AgI yellow — the colour ladder plus ammonia solubility distinguishes the three.\n- **\"The starch colour is a chemical reaction.\"** It is physical adsorption/complexation inside the helix — which is exactly why heat reverses it."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n- Write the ammonia equation for Cl₂ with the white-fumes observation.\n- Describe the starch test with its reversible colour on heating/cooling.\n- Give the AgX colour ladder for the three halides."
+      },
+      {
+        "type": "fact",
+        "content": "Non-metals gain or share electrons; their oxides are acidic (SO2, CO2) or neutral (CO, NO). Halogens (F2 > Cl2 > Br2 > I2 in oxidising power) form anions; sulphur and nitrogen show oxidation states from -2/-3 up to +6/+5. Important compounds: H2SO4 (contact process), HNO3 (Ostwald), NH3 (Haber). Allotropes (O2/O3, diamond/graphite) show same element, different structure."
+      },
+      {
+        "type": "fact",
+        "content": "The starch-iodine complex is so reliable it serves as the internal indicator in every iodometric titration worldwide."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂ (white fumes)\n- Br₂ + 2KI → 2KBr + I₂\n- AgNO₃ + NaX → AgX↓ + NaNO₃ (X = Cl, Br, I)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Test for Cl2, Br2 and I2",
+        "clarification": "❌ Starch paper blue means chlorine is present. ✅ Blue starch is the iodine test; Cl₂ only turns it blue indirectly by liberating I₂ from iodide."
+      },
+      {
+        "misconception": "❌ Br₂ and I₂ look the same in water. ✅ Br₂ water is orange-yellow, I₂ water is brown; in CHCl₃ the layers differ sharply",
+        "clarification": "orange-brown vs violet."
+      },
+      {
+        "misconception": "Confusion about Test for Cl2, Br2 and I2",
+        "clarification": "❌ Bleaching by chlorine is permanent like SO₂ bleaching. ✅ Cl₂ bleaches by oxidation (permanent); SO₂ bleaches by reduction (re-oxidises in air, temporary)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Cl2: bleach fast + white NH4Cl fumes. Br2: brown vapour + slow bleach + no starch. I2: starch blue-black + violet sublimate. AgX ladder: white/cream/yellow; NH3 solubility: dil/conc/never.",
+    "Mention that the starch colour is an adsorption (guest-host) complex and is reversible with temperature — that detail lifts the answer."
+  ],
+  "timeSavers": [
+    "Cl2: greenish-yellow gas, bleaches moist litmus fast, excess NH3 -> white NH4Cl fumes (8NH3 + 3Cl2 -> 6NH4Cl + N2), liberates I2 from KI. Br2: red-brown vapour, bleaches moist litmus slowly, no starch colour, orange in water, displaces I2 from KI. I2: violet vapour from black solid, sublimes, definitive STARCH TEST deep blue-black (adsorption complex in amylose helix; fades on heating, returns on cooling), AgI yellow insoluble in NH3. Halide ladder: AgCl white soluble in dil NH3; AgBr cream soluble only in conc NH3; AgI yellow insoluble.",
+    "The silver nitrate colour sequence (white → cream → yellow) is the cleanest distinguisher.",
+    "No verified PYQ for this row; all items are NEB-style practice. The NEB 2024 oxoacid question is recorded under row 67.",
+    "One gas, one signature: bleaching speed separates Cl2 from Br2, the starch complex isolates I2, and the AgX colour-plus-ammonia ladder finishes any halide identification — no single test is universal, the combination is.",
+    "\"Chlorine bleaches, bromine browns, iodine blues: the three halogens are identified by what they do to litmus, to water and to starch.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): How would you distinguish between chlorine, bromine and iodine using chemical tests?** — **Chlorine:** a greenish-yellow gas that bleaches moist litmus rapidly; passed into excess ammonia it gives **dense white fumes of NH₄Cl** (8NH₃ + 3Cl₂ → 6NH₄Cl + N₂); passed into KI solution it liberates iodine, which turns starch blue-black. **Bromine:** a red-brown vapour that bleaches moist litmus only slowly; it gives no colour with starch; shaken with KI solution it displaces iodine (Br₂ + 2KI → 2KBr + I₂, blue-black with starch appears only after the displacement). **Iodine:** a violet vapour subliming from a black crystalline solid; its defining test is the **deep blue-black colour with starch** — an adsorption complex that fades on heating and returns on cooling. Iodine bleaches nothing. The combination — bleaching speed, starch colour and ammonia fumes — separates all three unambiguously.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): A colourless halide solution gives a cream precipitate with AgNO3 that dissolves only in concentrated ammonia. Identify the halide and explain.** — The precipitate is **AgBr** (cream): **Ag⁺ + Br⁻ → AgBr↓**. The ammonia-solubility ladder runs AgCl (white, dissolves in dilute NH₃ via [Ag(NH₃)₂]⁺), AgBr (cream, needs concentrated NH₃), AgI (yellow, insoluble). Cream colour plus conc.-ammonia-only solubility identifies the **bromide** ion. The solubility trend follows the falling stability of the AgX lattice against ammonia complexation as X grows from Cl to I.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Why does the blue colour of the starch-iodine complex disappear on heating and reappear on cooling?** — The colour comes from **iodine molecules (I₂/I₃⁻) occupying the helical cavity of amylose**, forming a guest–host charge-transfer complex that absorbs visible light. Heating supplies thermal energy that disrupts the weak van der Waals-hosted complex, expelling the iodine — the blue fades. On cooling, the helix re-adopts its cavity geometry and re-entraps iodine, restoring the blue. The process is physical (adsorption/complexation), not a chemical reaction, hence fully reversible.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The definitive test for iodine is with:",
+      "options": [
+        "litmus",
+        "starch",
+        "ammonia",
+        "AgNO3"
+      ],
+      "answer": "B",
+      "explanation": "Deep blue-black adsorption complex.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Chlorine with excess ammonia gives white fumes of:",
+      "options": [
+        "NH4Cl",
+        "NH4NO3",
+        "NCl3",
+        "NH4Br"
+      ],
+      "answer": "A",
+      "explanation": "8NH3 + 3Cl2 -> 6NH4Cl + N2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "AgBr precipitate is:",
+      "options": [
+        "white",
+        "cream",
+        "yellow",
+        "black"
+      ],
+      "answer": "B",
+      "explanation": "AgCl white, AgBr cream, AgI yellow.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which AgX is insoluble in ammonia?",
+      "options": [
+        "AgCl",
+        "AgBr",
+        "AgI",
+        "all"
+      ],
+      "answer": "C",
+      "explanation": "AgI's lattice is too stable.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Heating the starch-iodine complex:",
+      "options": [
+        "Deepens the colour",
+        "Fades the colour",
+        "Turns it red",
+        "No change"
+      ],
+      "answer": "B",
+      "explanation": "The helix complex is disrupted; cooling restores it.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Bromine bleaches moist litmus:",
+      "options": [
+        "faster than Cl2",
+        "more slowly than Cl2",
+        "never",
+        "only in the dark"
+      ],
+      "answer": "B",
+      "explanation": "Weaker oxidant than chlorine.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Bromine water shaken with KI liberates:",
+      "options": [
+        "Cl2",
+        "Br2",
+        "I2",
+        "F2"
+      ],
+      "answer": "C",
+      "explanation": "Br2 + 2KI -> 2KBr + I2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Iodine vapour is:",
+      "options": [
+        "green-yellow",
+        "red-brown",
+        "violet",
+        "colourless"
+      ],
+      "answer": "C",
+      "explanation": "Violet vapour from the black solid.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Cl2: greenish-yellow gas, bleaches moist litmus fast, excess NH3 -> white NH4Cl fumes (8NH3 + 3Cl2 -> 6NH4Cl + N2), liberates I2 from KI. Br2: red-brown vapour, bleaches moist litmus slowly, no starch colour, orange in water, displaces I2 from KI. I2: violet vapour from black solid, sublimes, definitive STARCH TEST deep blue-black (adsorption complex in amylose helix; fades on heating, returns on cooling), AgI yellow insoluble in NH3. Halide ladder: AgCl white soluble in dil NH3; AgBr cream soluble only in conc NH3; AgI yellow insoluble.",
+      "One gas, one signature: bleaching speed separates Cl2 from Br2, the starch complex isolates I2, and the AgX colour-plus-ammonia ladder finishes any halide identification — no single test is universal, the combination is.",
+      "**Relation:** - 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂ (white fumes)\n- Br₂ + 2KI → 2KBr + I₂\n- AgNO₃ + NaX → AgX↓ + NaNO₃ (X = Cl, Br, I)",
+      "**1. Topic Introduction — Three Gases, Three Signatures** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Chemistry of non-metals** — explain with the correct term, relation and one example.",
+      "**Diagram: Test for cl2 br2 and i2 - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Cl2: greenish-yellow gas, bleaches moist litmus fast, excess NH3 -> white NH4Cl fumes (8NH3 + 3Cl2 -> 6NH4Cl + N2), liberates I2 from KI. Br2: red-brown vapour, bleaches moist litmus slowly, no starch colour, orange in water, displaces I2 from KI. I2: violet vapour from black solid, sublimes, definitive STARCH TEST deep blue-black (adsorption complex in amylose helix; fades on heating, returns on cooling), AgI yellow insoluble in NH3. Halide ladder: AgCl white soluble in dil NH3; AgBr cream soluble only in conc NH3; AgI yellow insoluble.",
+      "The silver nitrate colour sequence (white → cream → yellow) is the cleanest distinguisher.",
+      "**Key relation:** - 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂ (white fumes)\n- Br₂ + 2KI → 2KBr + I₂\n- AgNO₃ + NaX → AgX↓ + NaNO₃ (X = Cl, Br, I)",
+      "One gas, one signature: bleaching speed separates Cl2 from Br2, the starch complex isolates I2, and the AgX colour-plus-ammonia ladder finishes any halide identification — no single test is universal, the combination is.",
+      "**Relation:** - 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂ (white fumes)\n- Br₂ + 2KI → 2KBr + I₂\n- AgNO₃ + NaX → AgX↓ + NaNO₃ (X = Cl, Br, I)"
+    ],
+    "laq8Marks": [
+      "Cl2: greenish-yellow gas, bleaches moist litmus fast, excess NH3 -> white NH4Cl fumes (8NH3 + 3Cl2 -> 6NH4Cl + N2), liberates I2 from KI. Br2: red-brown vapour, bleaches moist litmus slowly, no starch colour, orange in water, displaces I2 from KI. I2: violet vapour from black solid, sublimes, definitive STARCH TEST deep blue-black (adsorption complex in amylose helix; fades on heating, returns on cooling), AgI yellow insoluble in NH3. Halide ladder: AgCl white soluble in dil NH3; AgBr cream soluble only in conc NH3; AgI yellow insoluble.",
+      "The silver nitrate colour sequence (white → cream → yellow) is the cleanest distinguisher.",
+      "**Key relation:** - 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂ (white fumes)\n- Br₂ + 2KI → 2KBr + I₂\n- AgNO₃ + NaX → AgX↓ + NaNO₃ (X = Cl, Br, I)",
+      "One gas, one signature: bleaching speed separates Cl2 from Br2, the starch complex isolates I2, and the AgX colour-plus-ammonia ladder finishes any halide identification — no single test is universal, the combination is.",
+      "**Relation:** - 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂ (white fumes)\n- Br₂ + 2KI → 2KBr + I₂\n- AgNO₃ + NaX → AgX↓ + NaNO₃ (X = Cl, Br, I)",
+      "**1. Topic Introduction — Three Gases, Three Signatures** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "The definitive test for iodine is with:",
+      "options": [
+        "litmus",
+        "starch",
+        "ammonia",
+        "AgNO3"
+      ],
+      "answer": "B",
+      "explanation": "Deep blue-black adsorption complex."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The definitive test for iodine is with:",
+    "saq": "5-mark SAQ: Three halogens, three signatures. **Chlorine** is the greenish-yellow gas that bleaches moist litmus quickly and betrays itself to excess ammonia as dense white NH₄Cl fumes. **Bromine** is the red-brown vapour that bleaches slowly and never colours starch. **Iodine** is the violet-vapoured black solid whose starch test — a deep blue-black guest–host complex inside the amylose helix, fading on heating and returning on cooling — is the single most famous colour test in chemistry. For halide *solutions*, the AgNO₃ ladder finishes the job: **white AgCl** (soluble in dilute NH₃), **cream AgBr** (conc. NH₃ only), **yellow AgI** (insoluble). Bleaching is oxidation by HOCl and needs water; the starch colour is physical adsorption and needs the helix; the fumes test is simple acid–base chemistry — three mechanisms, three fingerprints. Use - 8NH₃ + 3Cl₂ → 6NH₄Cl + N₂ (white fumes)\n- Br₂ + 2KI → 2KBr + I₂\n- AgNO₃ + NaX → AgX↓ + NaNO₃ (X = Cl, Br, I). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Test for Cl2, Br2 and I2\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 14,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/12-test-for-cl2-br2-and-i2.json"
+    ]
+  },
+  "emptySlots": []
+}

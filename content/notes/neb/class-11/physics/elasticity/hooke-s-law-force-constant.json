@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "elasticity",
+  "unitTitle": "Elasticity",
+  "topicSlug": "hooke-s-law-force-constant",
+  "topicTitle": "Hooke's law: force constant",
+  "syllabusOrder": 38,
+  "neb": {
+    "priorityScore": 67,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/elasticity/01-hooke-law-force-constant.json",
+      "content/notes/concepts/class-11/physics/elasticity/01-hooke-s-law-force-constant.json"
+    ],
+    "noteArchives": [
+      "elasticity/01-hooke-law-force-constant.json",
+      "elasticity/01-hooke-s-law-force-constant.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/elasticity/topics/hooke-s-law-force-constant",
+    "legendHref": "/legend/class-11-notes/physics/elasticity/hooke-s-law-force-constant",
+    "exercisesHref": "/class-11-notes/physics/chapters/elasticity/topics/hooke-s-law-force-constant/exercises"
+  },
+  "notes": [
+    "**Hooke's law statement:** For small deformations, the extension (or compression) of an elastic body is directly proportional to the applied force: F = kx, where F is the applied force, x is the deformation, and k is the spring (force) constant. This linear region is called the elastic limit.",
+    "**Force (spring) constant k:** k = F/x, measured in N/m. It measures the stiffness of the spring — a stiffer spring has a larger k and needs a bigger force for the same extension. k depends on the material, the wire diameter, the number of coils and the length of the spring.",
+    "**What Spring constant really means:** a spring of k = 200 N/m requires 200 N to stretch it by 1 metre. To stretch by any x, you need F = 200x N. It is the slope of the F–x graph in the linear (Hookean) region.",
+    "**Two ways to combine springs:** series: 1/k = 1/k₁ + 1/k₂ (softer than either); parallel: k = k₁ + k₂ (stiffer than either). Series springs stretch more for the same load — think of a long telephone-cord spring vs two short springs joined.",
+    "**Worked example:** a force of 40 N stretches a spring by 8 cm. k = F/x = 40/0.08 = 500 N/m. A 100 N force will then stretch it by x = 100/500 = 0.2 m = 20 cm.",
+    "**Hooke's law on a graph:** the F–x graph is a straight line through the origin while the elastic limit is respected. Beyond it, the graph curves; after plastic deformation, a larger force is needed for the same extension or the body does not return to its original length.",
+    "**Application — weight balance (spring balance):** the extension of a calibrated spring measures the applied weight. Since F = kx and weight = mg, the scale can be marked directly in newtons or kilograms.",
+    "**Conditions for Hooke's law to hold:** the deformation must be small, elastic (the body returns to original shape when the load is removed), and within the proportional limit. Overstretching a spring permanently changes its k.",
+    "**Hooke&#8217;s law quantities (classified)**\n\n| Quantity | Formula | Unit | Meaning |\n|---|---|---|---|\n| Extension | x | m | Change in length |\n| Spring constant | k = F/x | N/m | Stiffness |\n| Series springs | 1/k = 1/k₁ + 1/k₂ | — | Softer |\n| Parallel springs | k = k₁ + k₂ | — | Stiffer |",
+    "**Hooke&#8217;s law limits**\n\n| Region | Behaviour | On graph |\n|---|---|---|\n| Proportional limit | F ∝ x exactly | Straight line |\n| Elastic limit | Returns, not proportional | Curve starts |\n| Yield point | Permanent set | Plastic region |\n| Breaking point | Fracture | End of curve |",
+    "```svg F–x graph: straight, then yield, then break\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M110 160 L 560 160\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M110 160 L 110 40\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M110 160 L 300 70 C 360 45, 420 55, 470 40 C 500 33, 520 30, 535 28\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"200\" y=\"80\" fill=\"#1d4ed8\" font-size=\"12\">Hooke region</text><text x=\"450\" y=\"65\" fill=\"#991b1b\" font-size=\"12\">plastic → break</text><text x=\"320\" y=\"190\" fill=\"#6b7280\" font-size=\"12\">slope = k while the line is straight</text></g></svg>\n```",
+    "**Hooke's law — quantities classified**\n\n| Quantity | Formula | Meaning |\n|---|---|---|\n| Force | F = kx | Restoring |\n| Spring constant | k = F/x | Stiffness |\n| Energy | U = 1/2kx^2 | Stored elastic |",
+    "## Elasticity",
+    "Applying a stress (force per area) to a solid produces a strain (fractional change in length). Within the proportional limit, stress ∝ strain (Hooke's law); the slope is Young's modulus Y = (F/A)/(ΔL/L). A spring obeys F = -kx with elastic PE ½kx². Beyond the elastic limit the material deforms permanently; the region between yield point and break point is plastic.",
+    "## Diagrams",
+    "### Diagram: Stress-strain curve (Wikimedia Commons)\n\n![Stress-strain curve (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Stress_strain_curve.svg)",
+    "### Diagram: Hooke law force constant - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Hooke law force constant - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Hooke law force constant - figure 3</text>\n</svg>\n```",
+    "### Diagram: Hooke law force constant - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Hooke law force constant - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Hooke law force constant - figure 4</text>\n</svg>\n```",
+    "### Diagram: Hooke law force constant - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Hooke law force constant - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Hooke law force constant - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Spring's Straight Line\n\nStretch a wire a little and it pushes back in exact proportion — Hooke's law. That innocent-looking proportionality underlies spring balances, shock absorbers, atomic bonds and the definition of the elastic limit, beyond which the straight line ends forever.",
+    "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 Statement\n\n**Within the elastic limit, the extension produced in a body is directly proportional to the applied force (or stress).**\n$$F \\propto x \\Rightarrow F = kx$$\n$k$ = **force constant (spring constant)** — force per unit extension, SI unit N/m. A large $k$ means a stiff spring.\n\n### 2.2 Elastic behaviour and the limit\n\n- **Elastic limit:** the maximum stress up to which the body returns completely to its original shape when unloaded.\n- Beyond it, permanent (plastic) deformation sets in; Hooke's law no longer holds.\n- Elastic behaviour arises from interatomic forces — atoms displaced from equilibrium positions experience a restoring force that is nearly linear for small displacements.\n\n### 2.3 Worked numerical (NEB 2024)\n\n**Q (3m, 2024):** State Hooke's law. A 2 m wire extends by 2 mm under a 50 N load. Calculate the force constant of the wire.\n- Law: extension ∝ force within the elastic limit ($F = kx$).\n- $k = \\dfrac{F}{x} = \\dfrac{50}{2\\times10^{-3}} = 2.5 \\times 10^4$ N/m\n\n**Q (NEB-style):** A spring stretches 5 cm under 10 N. Two such springs are connected in series and pulled with 10 N. Find the total extension.\n$k = 200$ N/m; series: $1/k_{eq} = 1/200 + 1/200 → k_{eq} = 100$ N/m; $x = 10/100 = 0.1$ m = 10 cm.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 39:** stress–strain is the material version of force–extension; $k = YA/L$ for a wire.\n- **To Topic 42:** the energy stored follows from integrating Hooke's law: $U = \\frac{1}{2}kx^2$.\n- **To Simple harmonic motion:** $F = -kx$ is the SHM restoring force.\n- **To interatomic potential:** Hooke's law is the linear Taylor term of the bond-energy curve near equilibrium.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Elasticity | State Hooke's law. A 2 m wire extends by 2 mm under a 50 N load. Calculate the force constant of the wire. | 3 | Definition + numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Series and parallel spring combinations (3m).\n2. Graph of F vs x; meaning of slope (2m).\n3. Why does a spring balance measure force? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Using extension in cm in $k = F/x$ — convert to metres.\n2. Confusing the force constant $k$ (N/m) with bulk modulus $K$ (Pa).\n3. Applying Hooke's law beyond the elastic limit.",
+    "```svg Hooke's law: F = kx, straight until the limit\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"210\" x2=\"580\" y2=\"210\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"210\" x2=\"80\" y2=\"50\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"200\" x2=\"440\" y2=\"70\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M440 70 C 480 60, 520 80, 560 140\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"220\" y=\"100\" fill=\"#1d4ed8\">F = kx</text><text x=\"500\" y=\"120\" fill=\"#991b1b\">yield</text><text x=\"90\" y=\"45\" fill=\"#111827\">F</text><text x=\"590\" y=\"230\" fill=\"#111827\">x</text><text x=\"320\" y=\"250\" fill=\"#6b7280\" font-size=\"12\">slope of the straight part is the force constant k</text></g></svg>\n```",
+    "**Hooke's law — limits classified**\n\n| Region | Behaviour | Law |\n|---|---|---|\n| Elastic limit | Reversible, linear | F = kx |\n| Beyond limit | Permanent set | Law fails |\n| Breaking point | Fracture | End of elasticity |",
+    "### Diagram: Hooke s law force constant - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Hooke s law force constant - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Hooke s law force constant - figure 3</text>\n</svg>\n```",
+    "### Diagram: Hooke s law force constant - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Hooke s law force constant - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Hooke s law force constant - figure 4</text>\n</svg>\n```",
+    "### Diagram: Hooke s law force constant - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Hooke s law force constant - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Hooke s law force constant - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Hooke's law (F = kx) states that deformation is proportional to applied force within the elastic limit. The spring constant k (N/m) measures stiffness. Springs combine in series (reciprocal sum, softer) and parallel (direct sum, stiffer). The stored elastic energy is ½kx², and the law underpins spring balances, suspension systems, and simple harmonic motion.",
+    "**Hooke's law** states that within the elastic limit the extension of a body is directly proportional to the applied force: $F = kx$, where the **force constant** $k$ (N/m) measures stiffness. The law is the macroscopic echo of linear interatomic restoring forces and fails beyond the elastic limit, where deformation becomes plastic. For a wire $k = YA/L$, tying it to Young's modulus; for springs in series and parallel the rules mirror resistors. NEB 2024's wire extending 2 mm under 50 N gives $k = 2.5 \\times 10^4$ N/m, and the energy stored in stretching it — the integral of force over extension — is $\\frac{1}{2}kx^2$."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Hooke's law: F = kx within the elastic limit.",
+    "The spring constant k measures the force per unit deformation (N/m).",
+    "Series springs: 1/k_eq = 1/k₁ + 1/k₂ (combination is softer).",
+    "Parallel springs: k_eq = k₁ + k₂ (combination is stiffer).",
+    "The energy stored in a deformed spring is ½kx².",
+    "\"Within the elastic limit, extension is directly proportional to the applied force.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Hooke's law statement:** For small deformations, the extension (or compression) of an elastic body is directly proportional to the applied force: F = kx, where F is the applied force, x is the deformation, and k is the spring (force) constant. This linear region is called the elastic limit."
+      },
+      {
+        "type": "fact",
+        "content": "**Force (spring) constant k:** k = F/x, measured in N/m. It measures the stiffness of the spring — a stiffer spring has a larger k and needs a bigger force for the same extension. k depends on the material, the wire diameter, the number of coils and the length of the spring."
+      },
+      {
+        "type": "fact",
+        "content": "**What Spring constant really means:** a spring of k = 200 N/m requires 200 N to stretch it by 1 metre. To stretch by any x, you need F = 200x N. It is the slope of the F–x graph in the linear (Hookean) region."
+      },
+      {
+        "type": "fact",
+        "content": "**Two ways to combine springs:** series: 1/k = 1/k₁ + 1/k₂ (softer than either); parallel: k = k₁ + k₂ (stiffer than either). Series springs stretch more for the same load — think of a long telephone-cord spring vs two short springs joined."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example:** a force of 40 N stretches a spring by 8 cm. k = F/x = 40/0.08 = 500 N/m. A 100 N force will then stretch it by x = 100/500 = 0.2 m = 20 cm."
+      },
+      {
+        "type": "fact",
+        "content": "**Hooke's law on a graph:** the F–x graph is a straight line through the origin while the elastic limit is respected. Beyond it, the graph curves; after plastic deformation, a larger force is needed for the same extension or the body does not return to its original length."
+      },
+      {
+        "type": "fact",
+        "content": "**Application — weight balance (spring balance):** the extension of a calibrated spring measures the applied weight. Since F = kx and weight = mg, the scale can be marked directly in newtons or kilograms."
+      },
+      {
+        "type": "fact",
+        "content": "**Conditions for Hooke's law to hold:** the deformation must be small, elastic (the body returns to original shape when the load is removed), and within the proportional limit. Overstretching a spring permanently changes its k."
+      },
+      {
+        "type": "fact",
+        "content": "**Hooke&#8217;s law quantities (classified)**\n\n| Quantity | Formula | Unit | Meaning |\n|---|---|---|---|\n| Extension | x | m | Change in length |\n| Spring constant | k = F/x | N/m | Stiffness |\n| Series springs | 1/k = 1/k₁ + 1/k₂ | — | Softer |\n| Parallel springs | k = k₁ + k₂ | — | Stiffer |"
+      },
+      {
+        "type": "fact",
+        "content": "**Hooke&#8217;s law limits**\n\n| Region | Behaviour | On graph |\n|---|---|---|\n| Proportional limit | F ∝ x exactly | Straight line |\n| Elastic limit | Returns, not proportional | Curve starts |\n| Yield point | Permanent set | Plastic region |\n| Breaking point | Fracture | End of curve |"
+      },
+      {
+        "type": "fact",
+        "content": "**Hooke's law — quantities classified**\n\n| Quantity | Formula | Meaning |\n|---|---|---|\n| Force | F = kx | Restoring |\n| Spring constant | k = F/x | Stiffness |\n| Energy | U = 1/2kx^2 | Stored elastic |"
+      },
+      {
+        "type": "fact",
+        "content": "Applying a stress (force per area) to a solid produces a strain (fractional change in length). Within the proportional limit, stress ∝ strain (Hooke's law); the slope is Young's modulus Y = (F/A)/(ΔL/L). A spring obeys F = -kx with elastic PE ½kx². Beyond the elastic limit the material deforms permanently; the region between yield point and break point is plastic."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Stress-strain curve (Wikimedia Commons)\n\n![Stress-strain curve (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Stress_strain_curve.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Spring's Straight Line\n\nStretch a wire a little and it pushes back in exact proportion — Hooke's law. That innocent-looking proportionality underlies spring balances, shock absorbers, atomic bonds and the definition of the elastic limit, beyond which the straight line ends forever."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 Statement\n\n**Within the elastic limit, the extension produced in a body is directly proportional to the applied force (or stress).**\n$$F \\propto x \\Rightarrow F = kx$$\n$k$ = **force constant (spring constant)** — force per unit extension, SI unit N/m. A large $k$ means a stiff spring.\n\n### 2.2 Elastic behaviour and the limit\n\n- **Elastic limit:** the maximum stress up to which the body returns completely to its original shape when unloaded.\n- Beyond it, permanent (plastic) deformation sets in; Hooke's law no longer holds.\n- Elastic behaviour arises from interatomic forces — atoms displaced from equilibrium positions experience a restoring force that is nearly linear for small displacements.\n\n### 2.3 Worked numerical (NEB 2024)\n\n**Q (3m, 2024):** State Hooke's law. A 2 m wire extends by 2 mm under a 50 N load. Calculate the force constant of the wire.\n- Law: extension ∝ force within the elastic limit ($F = kx$).\n- $k = \\dfrac{F}{x} = \\dfrac{50}{2\\times10^{-3}} = 2.5 \\times 10^4$ N/m\n\n**Q (NEB-style):** A spring stretches 5 cm under 10 N. Two such springs are connected in series and pulled with 10 N. Find the total extension.\n$k = 200$ N/m; series: $1/k_{eq} = 1/200 + 1/200 → k_{eq} = 100$ N/m; $x = 10/100 = 0.1$ m = 10 cm."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Elasticity | State Hooke's law. A 2 m wire extends by 2 mm under a 50 N load. Calculate the force constant of the wire. | 3 | Definition + numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Series and parallel spring combinations (3m).\n2. Graph of F vs x; meaning of slope (2m).\n3. Why does a spring balance measure force? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Using extension in cm in $k = F/x$ — convert to metres.\n2. Confusing the force constant $k$ (N/m) with bulk modulus $K$ (Pa).\n3. Applying Hooke's law beyond the elastic limit."
+      },
+      {
+        "type": "fact",
+        "content": "**Hooke's law — limits classified**\n\n| Region | Behaviour | Law |\n|---|---|---|\n| Elastic limit | Reversible, linear | F = kx |\n| Beyond limit | Permanent set | Law fails |\n| Breaking point | Fracture | End of elasticity |"
+      },
+      {
+        "type": "fact",
+        "content": "Hooke (1635–1703) announced his law in 1676 as the anagram 'ceiiinosssttuv' which decoded to 'ut tensio, sic vis' — 'as the extension, so the force'."
+      },
+      {
+        "type": "fact",
+        "content": "Hooke's law is the basis of every spring, weighing machine, shock absorber, and suspension system."
+      },
+      {
+        "type": "fact",
+        "content": "Below about 0.1% strain, almost every solid — steel, glass, bone — behaves approximately according to Hooke's law."
+      },
+      {
+        "type": "fact",
+        "content": "Combining springs in series or parallel follows rules identical to combining capacitors (series = reciprocal sum) and resistors (parallel = reciprocal sum)."
+      },
+      {
+        "type": "fact",
+        "content": "The elastic potential energy stored in a stretched spring, ½kx², is exactly the region under the F–x graph."
+      },
+      {
+        "type": "fact",
+        "content": "Spring balances, car suspensions and atomic-force microscopes all read force through Hooke's law."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 39:** stress–strain is the material version of force–extension; $k = YA/L$ for a wire.\n- **To Topic 42:** the energy stored follows from integrating Hooke's law: $U = \\frac{1}{2}kx^2$.\n- **To Simple harmonic motion:** $F = -kx$ is the SHM restoring force.\n- **To interatomic potential:** Hooke's law is the linear Taylor term of the bond-energy curve near equilibrium."
+      },
+      {
+        "type": "formula",
+        "content": "Hooke's law: F = kx — restoring force proportional to extension; a spring stretching 2 cm under 4 N has k = 200 N/m, and doubling the load doubles the extension (until the elastic limit)."
+      },
+      {
+        "type": "formula",
+        "content": "Spring constant: k = F/x (units N/m)"
+      },
+      {
+        "type": "formula",
+        "content": "Series springs: 1/k = 1/k₁ + 1/k₂ — two 200 N/m springs in series act as one 100 N/m spring (softer); the same force passes through both and the extensions add."
+      },
+      {
+        "type": "formula",
+        "content": "Parallel springs: k = k₁ + k₂ — two 200 N/m springs side by side act as one 400 N/m spring (stiffer); both stretch by the same amount and the forces add."
+      },
+      {
+        "type": "formula",
+        "content": "Elastic potential energy: U = ½kx²; oscillation ω = √(k/m)"
+      },
+      {
+        "type": "formula",
+        "content": "- F = kx\n- k = YA/L (wire of length L, area A)\n- Series: 1/k = 1/k₁ + 1/k₂; Parallel: k = k₁ + k₂"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ 'F = kx means force depends on extension.' ✅ Precisely that",
+        "clarification": "for a spring, doubling the extension doubles the stretching force needed. The spring PULLS back with force kx (restoring force) opposite to the applied load."
+      },
+      {
+        "misconception": "Confusion about Hooke's law: force constant",
+        "clarification": "❌ 'k is a property only of the material.' ✅ k depends on the geometry too (length, coil radius, number of coils, wire thickness). It is the material property (Young's modulus) together with geometry that fixes k."
+      },
+      {
+        "misconception": "❌ 'A stiffer spring stretches more.' ✅ A stiffer spring stretches LESS for the same force",
+        "clarification": "it has a larger k, so x = F/k is smaller."
+      },
+      {
+        "misconception": "Confusion about Hooke's law: force constant",
+        "clarification": "❌ 'Extension is proportional to force at all loads.' ✅ Only within the elastic (proportional) limit. Beyond it the graph bends, and past the yield point the spring deforms permanently."
+      },
+      {
+        "misconception": "Confusion about Hooke's law: force constant",
+        "clarification": "❌ 'Series springs are stiffer.' ✅ Series springs are SOFTER (smaller total k). Two identical springs in series have k/2; in parallel they have 2k."
+      },
+      {
+        "misconception": "Confusion about Hooke's law: force constant",
+        "clarification": "❌ 'Force constant and friction constant (μ) are the same.' ✅ k (N/m) relates force to displacement of a spring; μ is a dimensionless friction coefficient relating friction to normal reaction."
+      },
+      {
+        "misconception": "**k (N/m) vs Y (Pa)",
+        "clarification": "** k belongs to a specific object; Y belongs to the material — k = YA/L connects them."
+      },
+      {
+        "misconception": "**Elastic limit ≠ breaking point",
+        "clarification": "** plastic deformation starts at the elastic limit; fracture comes later."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Spring constant from graph: k = slope of F–x line in the linear region.",
+    "Series/parallel: use the same rule as capacitors (series) and resistors (parallel).",
+    "Extension is x = F/k — always convert cm to m before calculating.",
+    "Energy shortcut: U = ½kx² — no need to derive from the graph.",
+    "Cut a spring into n equal parts: each has k × n.",
+    "The force required to extend a spring doubles when the extension doubles (F = kx).",
+    "Combinations of springs are a guaranteed numerical question.",
+    "Finding k from a graph slope is a frequent NEB short question.",
+    "The energy stored (½kx²) connects to SHM: v_max = A√(k/m).",
+    "Spring balance calibration uses F = kx with F = mg.",
+    "\"k = F/x — always convert mm to m.\"",
+    "The 2024 question pairs the statement with a one-step calculation."
+  ],
+  "timeSavers": [
+    "F = kx holds only within the elastic limit — marked by the straight-line region of the F–x graph.",
+    "k measures stiffness in N/m; a larger k is a stiffer spring.",
+    "Series springs combine like 1/k = 1/k₁ + 1/k₂ (softer).",
+    "Parallel springs combine like k = k₁ + k₂ (stiffer).",
+    "Energy stored in a stretched spring is ½kx² — the triangle under the F–x graph.",
+    "The restoring force of a spring is −kx: it always opposes the displacement from equilibrium.",
+    "A cut spring doubles its k — shorter springs are stiffer for the same material and geometry.",
+    "Working in consistent SI units: F in N, x in m, k in N/m — convert cm to m first.",
+    "The ½kx² energy formula comes from the area under the F–x line (triangle).",
+    "NEB often asks to find k from a graph (slope of the linear portion) or to combine springs.",
+    "Hooke's law F = kx is valid only in the linear (elastic) region of the F–x graph.",
+    "k depends on both material and geometry: shorter springs and thicker wires give larger k.",
+    "Series springs are softer: 1/k_total = 1/k₁ + 1/k₂.",
+    "Parallel springs are stiffer: k_total = k₁ + k₂.",
+    "A mass on a spring executes SHM with ω = √(k/m) — Hooke's law is the foundation.",
+    "Hooke's law: F = kx in the elastic limit.",
+    "The spring constant k is the force per unit extension (N/m), a measure of stiffness.",
+    "Series springs soften the combination; parallel springs stiffen it.",
+    "The restoring force is −kx, producing SHM with ω = √(k/m).",
+    "Elastic potential energy stored is ½kx².",
+    "$F = kx$ within the elastic limit; k in N/m.",
+    "NEB 2024: 50 N over 2 mm → k = 2.5×10⁴ N/m.",
+    "Verified PYQ: Hooke's law + k (2024, 3m).",
+    "**Hooke's law is the linear approximation** of interatomic restoring forces — valid only for small deformations.",
+    "Hooke's law: F = kx within the elastic limit.",
+    "The spring constant k measures the force per unit deformation (N/m).",
+    "Series springs: 1/k_eq = 1/k₁ + 1/k₂ (combination is softer).",
+    "Parallel springs: k_eq = k₁ + k₂ (combination is stiffer).",
+    "The energy stored in a deformed spring is ½kx².",
+    "\"Within the elastic limit, extension is directly proportional to the applied force.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A spring stretches by 6 cm when a 30 N force is applied. Find the spring constant and the energy stored.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Two springs of k = 120 N/m and k = 80 N/m are connected in series and hung with a 12 N weight. Find the total extension.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Same two springs are now connected in parallel and loaded with 12 N. Find the extension.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "An 80 g mass hangs from a spring (k = 40 N/m). If it is pulled down 2 cm and released, find the maximum acceleration.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A spring (k = 500 N/m) is compressed by 4 cm and used to launch a 50 g ball. Find the launch speed.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A spring of k = 300 N/m is stretched 8 cm. Find the force and the stored energy.** — F = kx = 24 N; U = ½kx² = ½×300×0.064 = 9.6 J.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "A spring stretches 4 cm under a 20 N load. Its spring constant is:",
+      "options": [
+        "5 N/m",
+        "80 N/m",
+        "500 N/m",
+        "0.2 N/m"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two identical springs (k each) in series have an effective constant of:",
+      "options": [
+        "k/2",
+        "2k",
+        "k",
+        "4k"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two springs k₁ = 200 N/m and k₂ = 300 N/m in parallel have:",
+      "options": [
+        "120 N/m",
+        "500 N/m",
+        "250 N/m",
+        "600 N/m"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The energy stored in a spring (k) stretched by x is:",
+      "options": [
+        "kx",
+        "kx²",
+        "½kx²",
+        "½kx"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If a spring is cut into two equal halves, the spring constant of each half:",
+      "options": [
+        "halves",
+        "doubles",
+        "stays the same",
+        "becomes zero"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A spring stretches 4 cm under a 20 N load. Its spring constant is:",
+      "options": [
+        "5 N/m",
+        "80 N/m",
+        "500 N/m",
+        "0.2 N/m"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two identical springs (k each) in series have an effective constant of:",
+      "options": [
+        "k/2",
+        "2k",
+        "k",
+        "4k"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two springs k₁ = 200 N/m and k₂ = 300 N/m in parallel have:",
+      "options": [
+        "120 N/m",
+        "500 N/m",
+        "250 N/m",
+        "600 N/m"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The energy stored in a spring (k) stretched by x is:",
+      "options": [
+        "kx",
+        "kx²",
+        "½kx²",
+        "½kx"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If a spring is cut into two equal halves, the spring constant of each half:",
+      "options": [
+        "halves",
+        "doubles",
+        "stays the same",
+        "becomes zero"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "F = kx holds only within the elastic limit — marked by the straight-line region of the F–x graph.",
+      "k measures stiffness in N/m; a larger k is a stiffer spring.",
+      "Series springs combine like 1/k = 1/k₁ + 1/k₂ (softer).",
+      "Parallel springs combine like k = k₁ + k₂ (stiffer).",
+      "Energy stored in a stretched spring is ½kx² — the triangle under the F–x graph.",
+      "Hooke's law: F = kx in the elastic limit.",
+      "The spring constant k is the force per unit extension (N/m), a measure of stiffness.",
+      "Series springs soften the combination; parallel springs stiffen it.",
+      "The restoring force is −kx, producing SHM with ω = √(k/m).",
+      "Elastic potential energy stored is ½kx².",
+      "**Relation:** Hooke's law: F = kx — restoring force proportional to extension; a spring stretching 2 cm under 4 N has k = 200 N/m, and doubling the load doubles the extension (until the elastic limit).",
+      "**Relation:** Spring constant: k = F/x (units N/m)"
+    ],
+    "saq5Marks": [
+      "F = kx holds only within the elastic limit — marked by the straight-line region of the F–x graph.",
+      "k measures stiffness in N/m; a larger k is a stiffer spring.",
+      "Series springs combine like 1/k = 1/k₁ + 1/k₂ (softer).",
+      "Parallel springs combine like k = k₁ + k₂ (stiffer).",
+      "Energy stored in a stretched spring is ½kx² — the triangle under the F–x graph."
+    ],
+    "laq8Marks": [
+      "F = kx holds only within the elastic limit — marked by the straight-line region of the F–x graph.",
+      "k measures stiffness in N/m; a larger k is a stiffer spring.",
+      "Series springs combine like 1/k = 1/k₁ + 1/k₂ (softer).",
+      "Parallel springs combine like k = k₁ + k₂ (stiffer).",
+      "Energy stored in a stretched spring is ½kx² — the triangle under the F–x graph.",
+      "Hooke's law: F = kx in the elastic limit.",
+      "The spring constant k is the force per unit extension (N/m), a measure of stiffness.",
+      "Series springs soften the combination; parallel springs stiffen it."
+    ],
+    "mcqCheck": {
+      "question": "A spring stretches 4 cm under a 20 N load. Its spring constant is:",
+      "options": [
+        "5 N/m",
+        "80 N/m",
+        "500 N/m",
+        "0.2 N/m"
+      ],
+      "answer": "C"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: A spring stretches 4 cm under a 20 N load. Its spring constant is:",
+    "saq": "5-mark SAQ: Hooke's law (F = kx) states that deformation is proportional to applied force within the elastic limit. The spring constant k (N/m) measures stiffness. Springs combine in series (reciprocal sum, softer) and parallel (direct sum, stiffer). The stored elastic energy is ½kx², and the law underpins spring balances, suspension systems, and simple harmonic motion. Use Hooke's law: F = kx — restoring force proportional to extension; a spring stretching 2 cm under 4 N has k = 200 N/m, and doubling the load doubles the extension (until the elastic limit).. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Hooke's law: force constant\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 28,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/elasticity/01-hooke-law-force-constant.json",
+      "content/notes/concepts/class-11/physics/elasticity/01-hooke-s-law-force-constant.json"
+    ]
+  },
+  "emptySlots": []
+}

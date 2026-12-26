@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "dc-circuits",
+  "unitTitle": "DC Circuits",
+  "topicSlug": "ohm-s-law-electrical-resistance-resistivity-conductivity",
+  "topicTitle": "Ohm's law; electrical resistance; resistivity; conductivity",
+  "syllabusOrder": 99,
+  "neb": {
+    "priorityScore": 82,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Electricity and Magnetism",
+    "contentAreaMarks": 16,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/dc-circuits/02-ohm-s-law-electrical-resistance-resistivity-conductivity.json"
+    ],
+    "noteArchives": [
+      "dc-circuits/02-ohm-s-law-electrical-resistance-resistivity-conductivity-2.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/dc-circuits/topics/ohm-s-law-electrical-resistance-resistivity-conductivity",
+    "legendHref": "/legend/class-11-notes/physics/dc-circuits/ohm-s-law-electrical-resistance-resistivity-conductivity",
+    "exercisesHref": "/class-11-notes/physics/chapters/dc-circuits/topics/ohm-s-law-electrical-resistance-resistivity-conductivity/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — The Law of the Linear Circuit\n\nFor a metal wire at steady temperature, doubling the voltage doubles the current. That proportionality — Ohm's law — and its material constants (resistivity, conductivity) turn circuit design into arithmetic.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Ohm's law\n\n**Statement:** at constant temperature, the current through a conductor is directly proportional to the potential difference across it:\n$$V \\propto I \\Rightarrow V = IR$$\n- R, the **electrical resistance**, is the constant of proportionality (unit: ohm, Ω = V/A).\n- Valid for **metallic conductors at constant temperature** — not for diodes, electrolytes or lamps while heating.\n\n### 2.2 Resistance, resistivity, conductivity\n\n- **Resistance of a wire:** $R = \\rho\\dfrac{l}{A}$ — longer is harder, fatter is easier.\n- **Resistivity ρ** (Ω·m): a *material* property, independent of size; copper ≈ 1.7×10⁻⁸ Ω·m.\n- **Conductivity σ = 1/ρ** (S/m): the ease of conduction.\n- Temperature: metals' resistance rises with T (more lattice vibration); semiconductors' falls.\n\n### 2.3 Factors affecting resistance\n\nLength l (∝), cross-section A (∝ 1/A), material (ρ), and temperature. Geometry affects R through l/A; the material sets ρ.\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** A wire of length 2 m, area 0.5 mm², ρ = 2×10⁻⁷ Ω·m. Find R.\n$$R = \\frac{\\rho l}{A} = \\frac{2\\times10^{-7} \\times 2}{0.5\\times10^{-6}} = 0.8 \\text{ Ω}$$\n\n**Q (NEB-style):** A wire is stretched to double its length. Find the new resistance.\nVolume fixed: A halves. $R' = \\rho\\frac{2l}{A/2} = 4R$ — **four times**.",
+    "**R, ρ and σ — who owns which factor**\n\n| Quantity | Formula | Depends on | Unit |\n|---|---|---|---|\n| Resistance R | $V/I$ | material + geometry | ohm (&#937;) |\n| Resistivity ρ | $RA/L$ | material + temperature only | &#937;m |\n| Conductivity σ | 1/ρ = neμ | carrier density &#215; mobility | S/m |\n| Temperature effect | $\\rho = \\rho_0(1+\\alpha\\Delta T)$ | &#945; &gt; 0 metals, &lt; 0 semiconductors | &#8212; |",
+    "**Geometry effects on a wire's resistance**\n\n| Change | Effect on R | Reason |\n|---|---|---|\n| Length doubled | R doubles | R &#8746; L |\n| Diameter doubled | R quarters | A &#8746; d&#178; |\n| Same mass, stretched to 2L | R &#215;4 | A halves too |\n| Same volume, drawn to 3L | R &#215;9 | A = V/L shrinks 3&#215; |",
+    "### Deep dive: resistance is geometry plus material\n\nOhm's law, $V = IR$ at constant temperature, is a *material* statement about proportionality, not a definition of resistance. The resistance of a specimen separates into two factors: $R = \\rho L/A$ — resistivity $\\rho$ is the material's property (copper $1.7\\times10^{-8}\\,\\Omega$m, nichrome ~100× larger), while $L/A$ is pure geometry. Doubling a wire's length doubles R; doubling its diameter quarters R (area quadruples). Conductivity $\\sigma = 1/\\rho$ is the microscopic twin, tied to carrier density and mobility by $\\sigma = ne\\mu$. Because $\\rho$ drifts with temperature ($\\rho = \\rho_0(1+\\alpha\\Delta T)$ for metals), every Ohm's-law statement is secretly 'at constant temperature' — a filament measured cold and hot gives different R.",
+    "```svg R = ρL/A — long thin wire resists, short fat wire conducts\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"90\" width=\"220\" height=\"24\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"190\" y=\"80\" fill=\"#1d4ed8\">long + thin &#8594; large R</text><rect x=\"380\" y=\"70\" width=\"110\" height=\"64\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"470\" y=\"60\" fill=\"#166534\">short + fat &#8594; small R</text><text x=\"320\" y=\"200\" fill=\"#374151\">R = &#961;L/A</text><text x=\"320\" y=\"225\" fill=\"#6b7280\" font-size=\"12\">same material both wires; geometry alone changes R</text></g></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 98:** Ohm's law emerges from drift: v_d = μE gives I ∝ E ∝ V.\n- **To Topic 100:** Ohmic conductors keep R constant; non-ohmic ones don't.\n- **To series/parallel (Topic 101):** R values combine via the rules.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the statement, the R = ρl/A numericals and the stretching problem as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. State Ohm's law and its limitations (3m).\n2. R = ρl/A numerical (2–3m).\n3. Stretched-wire ratio problem (2m).\n\n### 4.3 Common examination mistakes\n\n1. Applying Ohm's law to non-ohmic devices without comment.\n2. Forgetting mm² → m² conversion (10⁻⁶).\n3. Missing the ×4 in the stretched-wire problem (both l and 1/A change).",
+    "```svg V-I straight line through the origin — Ohm's law\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"80\" y1=\"210\" x2=\"580\" y2=\"210\"/><line x1=\"80\" y1=\"210\" x2=\"80\" y2=\"50\"/></g><line x1=\"100\" y1=\"200\" x2=\"520\" y2=\"80\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"90\" y=\"45\" fill=\"#111827\">V</text><text x=\"590\" y=\"230\" fill=\"#111827\">I</text><text x=\"420\" y=\"70\" fill=\"#1d4ed8\">slope = R (constant)</text><text x=\"320\" y=\"250\" text-anchor=\"middle\" fill=\"#6b7280\">straight line through the origin at constant temperature = ohmic</text></svg>\n```",
+    "## DC circuits",
+    "Ohm's law V = IR for a resistor; power P = VI = I²R = V²/R. Kirchhoff's laws: junction rule (charge conservation: ΣI = 0) and loop rule (energy conservation: ΣV = 0). Resistors in series add; in parallel reciprocals add. EMF drives current through the internal resistance: V = E − Ir. Ammeter (low R) in series, voltmeter (high R) in parallel; fuses protect circuits.",
+    "### Diagram: Ohm s law electrical resistance resistivity conductivity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Ohm s law electrical resistance resistivity conductivity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Ohm s law electrical resistance resistivity conductivity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Ohm s law electrical resistance resistivity conductivity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Ohm s law electrical resistance resistivity conductivity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Ohm s law electrical resistance resistivity conductivity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Ohm s law electrical resistance resistivity conductivity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Ohm s law electrical resistance resistivity conductivity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Ohm s law electrical resistance resistivity conductivity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "**Ohm's law**: at constant temperature, V ∝ I in a metallic conductor, or V = IR with R the **resistance** (ohm). Resistance grows with length and shrinks with area: $R = \\rho l/A$, where **resistivity** ρ (Ω·m) is a material property (copper 1.7×10⁻⁸) and **conductivity** σ = 1/ρ its inverse. Temperature raises metals' resistance and lowers semiconductors'. Stretching a wire to double its length halves its area — resistance quadruples. The law's limits (non-ohmic devices, heating filaments) matter as much as its statement."
+  ],
+  "specificConditions": [
+    "**Ohm's Law Validity:** Ohm's law ($V = IR$) applies strictly to ohmic conductors at *constant temperature*. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal conditions).",
+    "**Resistivity vs. Resistance:** Resistivity ($\\rho$) is an *intensive* material property (independent of geometry), while resistance ($R = \\rho L/A$) is an *extensive* property depending on the conductor's length and cross-section. Temperature changes affect $\\rho$, which in turn changes $R$.",
+    "**Conductivity Definition:** Conductivity ($\\sigma = 1/\\rho$) is the proportionality constant in the microscopic Ohm's law $\\vec{J} = \\sigma \\vec{E}$, where $\\vec{J}$ is current density and $\\vec{E}$ is the electric field. This form is valid for homogeneous, isotropic materials."
+  ],
+  "importantStatements": [
+    "\"The current through a metallic conductor is proportional to the potential difference across it, provided physical conditions remain constant.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Law of the Linear Circuit\n\nFor a metal wire at steady temperature, doubling the voltage doubles the current. That proportionality — Ohm's law — and its material constants (resistivity, conductivity) turn circuit design into arithmetic."
+      },
+      {
+        "type": "fact",
+        "content": "**R, ρ and σ — who owns which factor**\n\n| Quantity | Formula | Depends on | Unit |\n|---|---|---|---|\n| Resistance R | $V/I$ | material + geometry | ohm (&#937;) |\n| Resistivity ρ | $RA/L$ | material + temperature only | &#937;m |\n| Conductivity σ | 1/ρ = neμ | carrier density &#215; mobility | S/m |\n| Temperature effect | $\\rho = \\rho_0(1+\\alpha\\Delta T)$ | &#945; &gt; 0 metals, &lt; 0 semiconductors | &#8212; |"
+      },
+      {
+        "type": "fact",
+        "content": "**Geometry effects on a wire's resistance**\n\n| Change | Effect on R | Reason |\n|---|---|---|\n| Length doubled | R doubles | R &#8746; L |\n| Diameter doubled | R quarters | A &#8746; d&#178; |\n| Same mass, stretched to 2L | R &#215;4 | A halves too |\n| Same volume, drawn to 3L | R &#215;9 | A = V/L shrinks 3&#215; |"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: resistance is geometry plus material\n\nOhm's law, $V = IR$ at constant temperature, is a *material* statement about proportionality, not a definition of resistance. The resistance of a specimen separates into two factors: $R = \\rho L/A$ — resistivity $\\rho$ is the material's property (copper $1.7\\times10^{-8}\\,\\Omega$m, nichrome ~100× larger), while $L/A$ is pure geometry. Doubling a wire's length doubles R; doubling its diameter quarters R (area quadruples). Conductivity $\\sigma = 1/\\rho$ is the microscopic twin, tied to carrier density and mobility by $\\sigma = ne\\mu$. Because $\\rho$ drifts with temperature ($\\rho = \\rho_0(1+\\alpha\\Delta T)$ for metals), every Ohm's-law statement is secretly 'at constant temperature' — a filament measured cold and hot gives different R."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 98:** Ohm's law emerges from drift: v_d = μE gives I ∝ E ∝ V.\n- **To Topic 100:** Ohmic conductors keep R constant; non-ohmic ones don't.\n- **To series/parallel (Topic 101):** R values combine via the rules."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the statement, the R = ρl/A numericals and the stretching problem as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. State Ohm's law and its limitations (3m).\n2. R = ρl/A numerical (2–3m).\n3. Stretched-wire ratio problem (2m).\n\n### 4.3 Common examination mistakes\n\n1. Applying Ohm's law to non-ohmic devices without comment.\n2. Forgetting mm² → m² conversion (10⁻⁶).\n3. Missing the ×4 in the stretched-wire problem (both l and 1/A change)."
+      },
+      {
+        "type": "fact",
+        "content": "Ohm's law V = IR for a resistor; power P = VI = I²R = V²/R. Kirchhoff's laws: junction rule (charge conservation: ΣI = 0) and loop rule (energy conservation: ΣV = 0). Resistors in series add; in parallel reciprocals add. EMF drives current through the internal resistance: V = E − Ir. Ammeter (low R) in series, voltmeter (high R) in parallel; fuses protect circuits."
+      },
+      {
+        "type": "fact",
+        "content": "Superconductors drop to exactly zero resistance below a critical temperature — ohm's law with R = 0."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Ohm's law\n\n**Statement:** at constant temperature, the current through a conductor is directly proportional to the potential difference across it:\n$$V \\propto I \\Rightarrow V = IR$$\n- R, the **electrical resistance**, is the constant of proportionality (unit: ohm, Ω = V/A).\n- Valid for **metallic conductors at constant temperature** — not for diodes, electrolytes or lamps while heating.\n\n### 2.2 Resistance, resistivity, conductivity\n\n- **Resistance of a wire:** $R = \\rho\\dfrac{l}{A}$ — longer is harder, fatter is easier.\n- **Resistivity ρ** (Ω·m): a *material* property, independent of size; copper ≈ 1.7×10⁻⁸ Ω·m.\n- **Conductivity σ = 1/ρ** (S/m): the ease of conduction.\n- Temperature: metals' resistance rises with T (more lattice vibration); semiconductors' falls.\n\n### 2.3 Factors affecting resistance\n\nLength l (∝), cross-section A (∝ 1/A), material (ρ), and temperature. Geometry affects R through l/A; the material sets ρ.\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** A wire of length 2 m, area 0.5 mm², ρ = 2×10⁻⁷ Ω·m. Find R.\n$$R = \\frac{\\rho l}{A} = \\frac{2\\times10^{-7} \\times 2}{0.5\\times10^{-6}} = 0.8 \\text{ Ω}$$\n\n**Q (NEB-style):** A wire is stretched to double its length. Find the new resistance.\nVolume fixed: A halves. $R' = \\rho\\frac{2l}{A/2} = 4R$ — **four times**."
+      },
+      {
+        "type": "formula",
+        "content": "- V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Ohm's law is conditional",
+        "clarification": "** constant temperature — a glowing filament defies it."
+      },
+      {
+        "misconception": "Confusion about Ohm's law; electrical resistance; resistivity; conductivity",
+        "clarification": "**Resistivity belongs to the material; resistance to the object.**"
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"R' = R × (l'/l) × (A/A') — handle stretch problems factor by factor.\"",
+    "State the temperature condition — it carries a mark."
+  ],
+  "timeSavers": [
+    "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass.",
+    "Resistivity is material-specific; resistance depends on geometry — distinguish in definitions.",
+    "No verified PYQ; NEB-style practice (statement 3m, R = ρl/A numericals 2–3m).",
+    "**Stretching a wire to n times its length multiplies R by n²** — both l and A change.",
+    "\"The current through a metallic conductor is proportional to the potential difference across it, provided physical conditions remain constant.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Numerical (2m): A wire of R = 4 Ω is stretched to twice its length. Find the new resistance.** — R' = 4 × 2² = 16 Ω.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Ohm's law states:",
+      "options": [
+        "V ∝ I at constant temperature",
+        "V ∝ I always",
+        "R ∝ V",
+        "I ∝ R"
+      ],
+      "answer": "A",
+      "explanation": "Conditional proportionality.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The unit of resistance is:",
+      "options": [
+        "Volt",
+        "Ohm",
+        "Ampere",
+        "Siemens"
+      ],
+      "answer": "B",
+      "explanation": "V/A.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Resistivity depends on:",
+      "options": [
+        "Length",
+        "Area",
+        "Material",
+        "Shape"
+      ],
+      "answer": "C",
+      "explanation": "Material property.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "R = ρl/A: doubling the area at fixed length gives:",
+      "options": [
+        "2R",
+        "R/2",
+        "4R",
+        "R/4"
+      ],
+      "answer": "B",
+      "explanation": "Inverse area.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Conductivity σ equals:",
+      "options": [
+        "1/ρ",
+        "ρ",
+        "1/R",
+        "ρl"
+      ],
+      "answer": "A",
+      "explanation": "Inverse resistivity.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A wire stretched to double length has resistance:",
+      "options": [
+        "2R",
+        "4R",
+        "R/2",
+        "Unchanged"
+      ],
+      "answer": "B",
+      "explanation": "l doubles, A halves.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Ohm's law fails for:",
+      "options": [
+        "Copper at 20 °C",
+        "A diode",
+        "Aluminium wire",
+        "Constantan"
+      ],
+      "answer": "B",
+      "explanation": "Non-ohmic device.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Metals' resistance with rising temperature:",
+      "options": [
+        "Falls",
+        "Rises",
+        "Constant",
+        "Oscillates"
+      ],
+      "answer": "B",
+      "explanation": "More lattice vibration.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass.",
+      "**Stretching a wire to n times its length multiplies R by n²** — both l and A change.",
+      "**Ohm's Law Validity:** Ohm's law ($V = IR$) applies strictly to ohmic conductors at *constant temperature*. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal conditions).",
+      "**Resistivity vs. Resistance:** Resistivity ($\\rho$) is an *intensive* material property (independent of geometry), while resistance ($R = \\rho L/A$) is an *extensive* property depending on the conductor's length and cross-section. Temperature changes affect $\\rho$, which in turn changes $R$.",
+      "**Conductivity Definition:** Conductivity ($\\sigma = 1/\\rho$) is the proportionality constant in the microscopic Ohm's law $\\vec{J} = \\sigma \\vec{E}$, where $\\vec{J}$ is current density and $\\vec{E}$ is the electric field. This form is valid for homogeneous, isotropic materials.",
+      "**Relation:** - V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R",
+      "**1. Topic Introduction — The Law of the Linear Circuit** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**Deep dive: resistance is geometry plus material** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**DC circuits** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass.",
+      "Resistivity is material-specific; resistance depends on geometry — distinguish in definitions.",
+      "**Key relation:** - V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R",
+      "**Stretching a wire to n times its length multiplies R by n²** — both l and A change.",
+      "**Ohm's Law Validity:** Ohm's law ($V = IR$) applies strictly to ohmic conductors at *constant temperature*. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal conditions)."
+    ],
+    "laq8Marks": [
+      "V = IR; R = ρL/A; σ = 1/ρ: the Ohm's-law trio — behaviour, geometry and material; σ (conductivity, S/m) is resistivity upside down, large for copper, tiny for glass.",
+      "Resistivity is material-specific; resistance depends on geometry — distinguish in definitions.",
+      "**Key relation:** - V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R",
+      "**Stretching a wire to n times its length multiplies R by n²** — both l and A change.",
+      "**Ohm's Law Validity:** Ohm's law ($V = IR$) applies strictly to ohmic conductors at *constant temperature*. For metals, resistance increases with temperature, so the law holds only if temperature is held constant (isothermal conditions).",
+      "**Resistivity vs. Resistance:** Resistivity ($\\rho$) is an *intensive* material property (independent of geometry), while resistance ($R = \\rho L/A$) is an *extensive* property depending on the conductor's length and cross-section. Temperature changes affect $\\rho$, which in turn changes $R$.",
+      "**Conductivity Definition:** Conductivity ($\\sigma = 1/\\rho$) is the proportionality constant in the microscopic Ohm's law $\\vec{J} = \\sigma \\vec{E}$, where $\\vec{J}$ is current density and $\\vec{E}$ is the electric field. This form is valid for homogeneous, isotropic materials.",
+      "**Relation:** - V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R"
+    ],
+    "mcqCheck": {
+      "question": "Ohm's law states:",
+      "options": [
+        "V ∝ I at constant temperature",
+        "V ∝ I always",
+        "R ∝ V",
+        "I ∝ R"
+      ],
+      "answer": "A",
+      "explanation": "Conditional proportionality."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Ohm's law states:",
+    "saq": "5-mark SAQ: **Ohm's law**: at constant temperature, V ∝ I in a metallic conductor, or V = IR with R the **resistance** (ohm). Resistance grows with length and shrinks with area: $R = \\rho l/A$, where **resistivity** ρ (Ω·m) is a material property (copper 1.7×10⁻⁸) and **conductivity** σ = 1/ρ its inverse. Temperature raises metals' resistance and lowers semiconductors'. Stretching a wire to double its length halves its area — resistance quadruples. The law's limits (non-ohmic devices, heating filaments) matter as much as its statement. Use - V = IR (Ω = V/A)\n- R = ρl/A; σ = 1/ρ\n- Stretch to n×: R' = n²R. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Ohm's law; electrical resistance; resistivity; conductivity\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 14,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/dc-circuits/02-ohm-s-law-electrical-resistance-resistivity-conductivity.json"
+    ]
+  },
+  "emptySlots": []
+}

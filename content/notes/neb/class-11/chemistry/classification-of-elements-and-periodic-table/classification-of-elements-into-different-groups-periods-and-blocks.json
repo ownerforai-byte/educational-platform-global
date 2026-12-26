@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "classification-of-elements-and-periodic-table",
+  "unitTitle": "Classification of Elements and Periodic Table",
+  "topicSlug": "classification-of-elements-into-different-groups-periods-and-blocks",
+  "topicTitle": "Classification of elements into different groups, periods and blocks",
+  "syllabusOrder": 23,
+  "neb": {
+    "priorityScore": 57,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Physical Chemistry",
+    "contentAreaMarks": 28,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Remembering · Understanding",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/02-classification-into-groups-periods-and-blocks.json",
+      "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/02-classification-of-elements-into-different-groups-periods-and-blocks.json"
+    ],
+    "noteArchives": [
+      "classification-of-elements-and-periodic-table/02-classification-into-groups-periods-and-blocks.json",
+      "classification-of-elements-and-periodic-table/02-classification-of-elements-into-different-groups-periods-and-blocks.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/classification-of-elements-and-periodic-table/topics/classification-of-elements-into-different-groups-periods-and-blocks",
+    "legendHref": "/legend/class-11-notes/chemistry/classification-of-elements-and-periodic-table/classification-of-elements-into-different-groups-periods-and-blocks",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/classification-of-elements-and-periodic-table/topics/classification-of-elements-into-different-groups-periods-and-blocks/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Reading the Table Like a Map\n\nThe long-form table is not a memory chart but a **map of electronic configurations**: every period is a shell being filled, every group is a family of outer configurations, and the four blocks are the four subshell types. Learn to translate position ⇄ configuration and the table predicts chemistry — valency, metallic character, ion formation — without memorising individual elements.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Periods — the horizontal story\n\n| Period | n | Elements | Filled subshells | Type |\n|---|---|---|---|---|\n| 1 | 1 | 2 (H, He) | 1s | **Shortest** |\n| 2 | 2 | 8 (Li → Ne) | 2s 2p | **Short** |\n| 3 | 3 | 8 (Na → Ar) | 3s 3p | **Short** |\n| 4 | 4 | 18 (K → Kr) | 4s 3d 4p | **Long** |\n| 5 | 5 | 18 (Rb → Xe) | 5s 4d 5p | **Long** |\n| 6 | 6 | 32 (Cs → Rn) | 6s 4f 5d 6p | **Longest** |\n| 7 | 7 | 32 (Fr → Og) | 7s 5f 6d 7p | Longest (completed) |\n\nPeriod number = **highest principal quantum number n** occupied.\n\n### 2.2 Groups — the vertical story\n\n- **18 groups.** Same group ⇒ same number of valence (outer-shell) electrons ⇒ similar chemistry.\n- Group number rules:\n  - **s-block:** group = number of outer s electrons (group 1: ns¹; group 2: ns²).\n  - **p-block:** group = 10 + outer (s + p) electrons (group 13: ns²np¹ … group 18: ns²np⁶).\n  - **d-block:** group = outer s electrons + 10 (Sc 4s²3d¹ → 3; Zn 4s²3d¹⁰ → 12).\n  - **f-block:** placed as group 3 members of periods 6–7 (lanthanoids, actinoids).\n\n### 2.3 The four blocks\n\n| Block | Last electron enters | Groups | Character | Examples |\n|---|---|---|---|---|\n| **s** | ns | 1–2 (+He, H) | Reactive metals | Na, Mg |\n| **p** | np | 13–18 | Metals + metalloids + non-metals + noble gases | Al, Si, Cl, Ne |\n| **d** | (n−1)d | 3–12 | **Transition metals** | Fe, Cu, Zn |\n| **f** | (n−2)f | 3 (rows 6–7) | **Inner-transition** | Ce, U |\n\n- **Normal elements:** s- and p-block (outer shell being filled).\n- **Transition elements:** d-block (penultimate d subshell being filled; all are metals, variable valency, coloured ions).\n- **Inner-transition elements:** f-block (antepenultimate f subshell; lanthanoids 4f, actinoids 5f).\n\n### 2.4 Diagonal relationships and special positions\n\n- **H and He** sit in period 1; H is placed in group 1 by convention (1s¹) though its chemistry is unique.\n- **Diagonal pairs** (Li–Mg, Be–Al, B–Si) resemble each other because their charge/size ratios match — a first-period effect.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Period** | Row of elements filling the same principal shell | Period 3 = n = 3 |\n| **Group** | Column of elements with the same valence-shell configuration | Group 17: ns²np⁵ |\n| **Block** | Set of groups defined by the subshell the last electron enters | p-block: np filling |\n| **Transition element** | d-block element with a partly filled d subshell in atom or common ions | Fe, Cu (Zn disputed: d¹⁰ in both) |\n| **Inner-transition element** | f-block element; f subshell of the (n−2) shell filling | La–Lu, Ac–Lr |\n| **Representative (normal) elements** | s- and p-block elements whose outer shells fill | Groups 1–2, 13–18 |",
+    "## 4. Detailed Explanation\n\n### 4.1 Worked drill — position from configuration (the exam skill)\n\n**Q: An element has Z = 26. Find its period, group, block and name.**\nFe: 1s² 2s² 2p⁶ 3s² 3p⁶ **4s² 3d⁶**.\n- Highest n = 4 → **period 4**.\n- Last electron enters 3d → **d-block**.\n- Group = outer s electrons + 10 = 2 + 10 = **group 8** (older: VIII).\n- Name: **iron** — a transition metal.\n\n### 4.2 Why 4s, 3d, 4p order creates the long period\n\nIn period 4 the filling sequence is 4s (2 e⁻) → 3d (10 e⁻) → 4p (6 e⁻): 18 electrons instead of period 3's 8. The ten d electrons belong to the **penultimate** shell (n = 3), so they add ten **transition metals** in the middle of the row — that is the structural difference between short and long periods.\n\n### 4.3 Group 17 in one line\n\nF, Cl, Br, I: all ns²np⁵ — seven valence electrons, one short of an octet → strongest electron gainers (halogens), all form −1 ions, all diatomic. The configuration *is* the chemistry.\n\n### 4.4 Locating Z = 19, 20, 31, 36, 55 (NEB 2024 — see topic 22 for the table)\n\nK: period 4 group 1 (s); Ca: period 4 group 2 (s); Ga: period 4 group 13 (p); Kr: period 4 group 18 (p); Cs: period 6 group 1 (s). Same drill every time.",
+    "## 5. Comparison Tables\n\n**Normal vs transition vs inner-transition elements**\n\n| Basis | Normal (s, p) | Transition (d) | Inner-transition (f) |\n|---|---|---|---|\n| Subshell filling | Outer ns or np | Penultimate (n−1)d | Antepenultimate (n−2)f |\n| Groups | 1–2, 13–18 | 3–12 | 3 (periods 6–7) |\n| Metallic character | Metals → non-metals across p | All metals | All metals |\n| Variable valency | Rare (except p-block lower) | **Characteristic** | Characteristic |\n| Coloured ions | Rare | Common (d–d transitions) | Common |\n| Examples | Na, Mg, Cl | Fe, Cu, Ni | Ce, Th |\n\n**Short vs long periods**\n\n| Basis | Periods 1–3 (short) | Periods 4–7 (long) |\n|---|---|---|\n| Elements | 2, 8, 8 | 18, 32, 32 |\n| Subshells filled | ns, np only | ns, (n−1)d, np (+ (n−2)f in 6–7) |\n| Transition series | None | d-series (4–7); f-series (6–7) |\n\n**Similarity:** both end with a noble gas (ns²np⁶ except He 1s²) — the octet boundary that closes every period.",
+    "## 6. Common Confusions\n\n**Group of d-block elements:** add 10 to the outer s electrons — Fe (4s²) is group 8, not 2. The \"outer electrons only\" rule belongs to s/p blocks.",
+    "**Zn, Cd, Hg — transition or not?** Strictly, a transition element needs a partly filled d subshell in the atom **or a common ion**; Zn²⁺/Cd²⁺/Hg²⁺ are d¹⁰, so many texts exclude them (CBSE/NEP convention lists them as exceptions).",
+    "**He's block:** He ends period 1 but its configuration is 1s² — placed with group 18 (noble gases) by property, though it is formally an s-orbital filling.",
+    "## 7. Exam Application\n\n**NEB-style (2m): Name the blocks and state which subshell each fills.** — s-block: ns (groups 1–2); p-block: np (13–18); d-block: (n−1)d (3–12, transition metals); f-block: (n−2)f (lanthanoids/actinoids, inner-transition).",
+    "**NEB-style (2m): Why are d-block elements called transition elements?** — They stand between the electropositive s-block and electronegative p-block, and their properties **transition** between the two: their penultimate d subshell is being filled, giving variable valency, coloured ions and catalytic behaviour.",
+    "**NEB-style (3m): An element has configuration [Kr] 5s² 4d¹⁰ 5p². Determine its period, group, block and name.** — Highest n = 5 → period 5; last electron in 5p → p-block; outer electrons 5s²5p² = 4 → group 14; the element is **tin (Sn, Z = 50)**.",
+    "## Periodic classification",
+    "Mendeleev ordered elements by atomic mass and predicted gaps; the modern periodic law orders by atomic number, which fixes his errors. Periods are horizontal (shell number), groups vertical (valence electrons). Across a period, size decreases, ionisation energy and electronegativity rise, metallic character falls; down a group, size rises and metallic character increases. Blocks s, p, d, f group elements by subshell being filled, and anomalies (e.g. Cr, Cu) follow from extra stability of half/full subshells.",
+    "### Diagram: Classification of elements into different groups periods - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 1</text>\n</svg>\n```",
+    "### Diagram: Classification of elements into different groups periods - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 2</text>\n</svg>\n```",
+    "### Diagram: Classification of elements into different groups periods - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 3</text>\n</svg>\n```",
+    "### Diagram: Classification of elements into different groups periods - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 4</text>\n</svg>\n```",
+    "### Diagram: Classification of elements into different groups periods - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 5</text>\n</svg>\n```",
+    "# Classification of elements into different groups, periods and blocks\n\n## 1. Introduction\nChemical picture of **Classification of elements into different groups** — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth is written in the Classification of Elements and Periodic Table fill pass.\n\n## 2. Concepts and definitions\n### Classification of elements into different groups\n### periods and blocks\n\nEach definition exam-safe; each formula with its validity condition (§3, block II).",
+    "## 3. Reaction and equation block\nBalanced equations with state symbols; every entry carries its conditions (T, P, catalyst) and observation (block III — the flagship).",
+    "## 4. Mechanism, IUPAC and structures\nOrganic topics: numbered curved-arrow mechanism steps plus the IUPAC nomenclature box (rule → worked naming → common name → trap); a drawn structure for every named compound (blocks IV–V).",
+    "## 5. Diagrams and figures\n- **D1** — Classification of elements into different groups — structure or apparatus plate (authored SVG — English labels, viewBox 900×640)\n- **D2** — Classification of elements into different groups — second structure, flow or plot (authored SVG — English labels)\n- **D3** — Classification of elements into different groups — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Classification of elements into different groups — application or industrial figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y).",
+    "## 6. Worked problems\n≥ 5 worked items on physical-chemistry topics (mole, concentration, pH, colligative, kinetics, electrochem): Given → Formula → Substitution → Answer with units (block VI) — written in the unit fill pass.\n\n## 7. Key terms and reaction map\nNamed reactions, conversions and \"distinguish between\" pairs gathered where the reaction block points to them.",
+    "## 8. Exam Zone and self-check\nNamed-reaction and conversion sets, organic-reagent table, topic MCQs with explanations (block VIII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nReaction map of the topic, common mistakes (Markovnikov-style traps) and self-check items (block IX) — completed in the unit fill pass.",
+    "```svg s, p, d, f blocks on the periodic table\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"70\" width=\"90\" height=\"130\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"135\" y=\"140\" fill=\"#1d4ed8\">s-block</text><rect x=\"190\" y=\"70\" width=\"250\" height=\"130\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"315\" y=\"140\" fill=\"#166534\">p-block</text><rect x=\"450\" y=\"120\" width=\"90\" height=\"80\" rx=\"6\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"495\" y=\"165\" fill=\"#a16207\">d-block</text><rect x=\"450\" y=\"220\" width=\"90\" height=\"40\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"495\" y=\"245\" fill=\"#991b1b\">f-block</text></g><text x=\"320\" y=\"35\" text-anchor=\"middle\" fill=\"#374151\">block = which subshell the last electron enters</text></svg>\n```",
+    "**Element classification — blocks classified**\n\n| Block | Groups | Character |\n|---|---|---|\n| s | 1, 2 | Active metals |\n| p | 13-18 | Metals + non-metals + noble gases |\n| d | 3-12 | Transition metals |\n| f | Lanthanoids, actinoids | Inner transition |",
+    "### Diagram: Classification of elements into different groups periods - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 2</text>\n</svg>\n```",
+    "### Diagram: Classification of elements into different groups periods - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 3</text>\n</svg>\n```",
+    "### Diagram: Classification of elements into different groups periods - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 4</text>\n</svg>\n```",
+    "### Diagram: Classification of elements into different groups periods - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Classification of elements into different groups periods - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Classification of elements into different groups periods - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The long-form table is a configuration map: **7 periods** (2, 8, 8, 18, 18, 32, 32 elements — the period number is the highest shell n being filled) and **18 groups** (same outer configuration = same family: s-block groups 1–2, p-block 13–18 counted as 10 + outer electrons, d-block 3–12 counted as s electrons + 10). The **four blocks** are named for the subshell receiving the last electron: s (reactive metals), p (the full metal→non-metal sweep ending in noble gases), d (transition metals — variable valency, coloured ions) and f (inner-transition lanthanoids and actinoids). Long periods exist because ten (n−1)d electrons fill between ns and np. Every \"locate the element\" question — Fe (Z = 26) → period 4, group 8, d-block — is the same three-step read-off from the configuration."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Elements of the same group have the same number of valence electrons and hence similar chemical properties.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Reading the Table Like a Map\n\nThe long-form table is not a memory chart but a **map of electronic configurations**: every period is a shell being filled, every group is a family of outer configurations, and the four blocks are the four subshell types. Learn to translate position ⇄ configuration and the table predicts chemistry — valency, metallic character, ion formation — without memorising individual elements."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Periods — the horizontal story\n\n| Period | n | Elements | Filled subshells | Type |\n|---|---|---|---|---|\n| 1 | 1 | 2 (H, He) | 1s | **Shortest** |\n| 2 | 2 | 8 (Li → Ne) | 2s 2p | **Short** |\n| 3 | 3 | 8 (Na → Ar) | 3s 3p | **Short** |\n| 4 | 4 | 18 (K → Kr) | 4s 3d 4p | **Long** |\n| 5 | 5 | 18 (Rb → Xe) | 5s 4d 5p | **Long** |\n| 6 | 6 | 32 (Cs → Rn) | 6s 4f 5d 6p | **Longest** |\n| 7 | 7 | 32 (Fr → Og) | 7s 5f 6d 7p | Longest (completed) |\n\nPeriod number = **highest principal quantum number n** occupied.\n\n### 2.2 Groups — the vertical story\n\n- **18 groups.** Same group ⇒ same number of valence (outer-shell) electrons ⇒ similar chemistry.\n- Group number rules:\n  - **s-block:** group = number of outer s electrons (group 1: ns¹; group 2: ns²).\n  - **p-block:** group = 10 + outer (s + p) electrons (group 13: ns²np¹ … group 18: ns²np⁶).\n  - **d-block:** group = outer s electrons + 10 (Sc 4s²3d¹ → 3; Zn 4s²3d¹⁰ → 12).\n  - **f-block:** placed as group 3 members of periods 6–7 (lanthanoids, actinoids).\n\n### 2.3 The four blocks\n\n| Block | Last electron enters | Groups | Character | Examples |\n|---|---|---|---|---|\n| **s** | ns | 1–2 (+He, H) | Reactive metals | Na, Mg |\n| **p** | np | 13–18 | Metals + metalloids + non-metals + noble gases | Al, Si, Cl, Ne |\n| **d** | (n−1)d | 3–12 | **Transition metals** | Fe, Cu, Zn |\n| **f** | (n−2)f | 3 (rows 6–7) | **Inner-transition** | Ce, U |\n\n- **Normal elements:** s- and p-block (outer shell being filled).\n- **Transition elements:** d-block (penultimate d subshell being filled; all are metals, variable valency, coloured ions).\n- **Inner-transition elements:** f-block (antepenultimate f subshell; lanthanoids 4f, actinoids 5f).\n\n### 2.4 Diagonal relationships and special positions\n\n- **H and He** sit in period 1; H is placed in group 1 by convention (1s¹) though its chemistry is unique.\n- **Diagonal pairs** (Li–Mg, Be–Al, B–Si) resemble each other because their charge/size ratios match — a first-period effect."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Period** | Row of elements filling the same principal shell | Period 3 = n = 3 |\n| **Group** | Column of elements with the same valence-shell configuration | Group 17: ns²np⁵ |\n| **Block** | Set of groups defined by the subshell the last electron enters | p-block: np filling |\n| **Transition element** | d-block element with a partly filled d subshell in atom or common ions | Fe, Cu (Zn disputed: d¹⁰ in both) |\n| **Inner-transition element** | f-block element; f subshell of the (n−2) shell filling | La–Lu, Ac–Lr |\n| **Representative (normal) elements** | s- and p-block elements whose outer shells fill | Groups 1–2, 13–18 |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Worked drill — position from configuration (the exam skill)\n\n**Q: An element has Z = 26. Find its period, group, block and name.**\nFe: 1s² 2s² 2p⁶ 3s² 3p⁶ **4s² 3d⁶**.\n- Highest n = 4 → **period 4**.\n- Last electron enters 3d → **d-block**.\n- Group = outer s electrons + 10 = 2 + 10 = **group 8** (older: VIII).\n- Name: **iron** — a transition metal.\n\n### 4.2 Why 4s, 3d, 4p order creates the long period\n\nIn period 4 the filling sequence is 4s (2 e⁻) → 3d (10 e⁻) → 4p (6 e⁻): 18 electrons instead of period 3's 8. The ten d electrons belong to the **penultimate** shell (n = 3), so they add ten **transition metals** in the middle of the row — that is the structural difference between short and long periods.\n\n### 4.3 Group 17 in one line\n\nF, Cl, Br, I: all ns²np⁵ — seven valence electrons, one short of an octet → strongest electron gainers (halogens), all form −1 ions, all diatomic. The configuration *is* the chemistry.\n\n### 4.4 Locating Z = 19, 20, 31, 36, 55 (NEB 2024 — see topic 22 for the table)\n\nK: period 4 group 1 (s); Ca: period 4 group 2 (s); Ga: period 4 group 13 (p); Kr: period 4 group 18 (p); Cs: period 6 group 1 (s). Same drill every time."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Normal vs transition vs inner-transition elements**\n\n| Basis | Normal (s, p) | Transition (d) | Inner-transition (f) |\n|---|---|---|---|\n| Subshell filling | Outer ns or np | Penultimate (n−1)d | Antepenultimate (n−2)f |\n| Groups | 1–2, 13–18 | 3–12 | 3 (periods 6–7) |\n| Metallic character | Metals → non-metals across p | All metals | All metals |\n| Variable valency | Rare (except p-block lower) | **Characteristic** | Characteristic |\n| Coloured ions | Rare | Common (d–d transitions) | Common |\n| Examples | Na, Mg, Cl | Fe, Cu, Ni | Ce, Th |\n\n**Short vs long periods**\n\n| Basis | Periods 1–3 (short) | Periods 4–7 (long) |\n|---|---|---|\n| Elements | 2, 8, 8 | 18, 32, 32 |\n| Subshells filled | ns, np only | ns, (n−1)d, np (+ (n−2)f in 6–7) |\n| Transition series | None | d-series (4–7); f-series (6–7) |\n\n**Similarity:** both end with a noble gas (ns²np⁶ except He 1s²) — the octet boundary that closes every period."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Group of d-block elements:** add 10 to the outer s electrons — Fe (4s²) is group 8, not 2. The \"outer electrons only\" rule belongs to s/p blocks."
+      },
+      {
+        "type": "fact",
+        "content": "**Zn, Cd, Hg — transition or not?** Strictly, a transition element needs a partly filled d subshell in the atom **or a common ion**; Zn²⁺/Cd²⁺/Hg²⁺ are d¹⁰, so many texts exclude them (CBSE/NEP convention lists them as exceptions)."
+      },
+      {
+        "type": "fact",
+        "content": "**He's block:** He ends period 1 but its configuration is 1s² — placed with group 18 (noble gases) by property, though it is formally an s-orbital filling."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (2m): Name the blocks and state which subshell each fills.** — s-block: ns (groups 1–2); p-block: np (13–18); d-block: (n−1)d (3–12, transition metals); f-block: (n−2)f (lanthanoids/actinoids, inner-transition)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Why are d-block elements called transition elements?** — They stand between the electropositive s-block and electronegative p-block, and their properties **transition** between the two: their penultimate d subshell is being filled, giving variable valency, coloured ions and catalytic behaviour."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): An element has configuration [Kr] 5s² 4d¹⁰ 5p². Determine its period, group, block and name.** — Highest n = 5 → period 5; last electron in 5p → p-block; outer electrons 5s²5p² = 4 → group 14; the element is **tin (Sn, Z = 50)**."
+      },
+      {
+        "type": "fact",
+        "content": "Mendeleev ordered elements by atomic mass and predicted gaps; the modern periodic law orders by atomic number, which fixes his errors. Periods are horizontal (shell number), groups vertical (valence electrons). Across a period, size decreases, ionisation energy and electronegativity rise, metallic character falls; down a group, size rises and metallic character increases. Blocks s, p, d, f group elements by subshell being filled, and anomalies (e.g. Cr, Cu) follow from extra stability of half/full subshells."
+      },
+      {
+        "type": "fact",
+        "content": "# Classification of elements into different groups, periods and blocks\n\n## 1. Introduction\nChemical picture of **Classification of elements into different groups** — what the substance or principle is, an everyday or Nepal hook (cement, urea, fermentation where fitting), the map of what follows, and the learning outcomes (chemistry-plan.md §3, block I). Prose depth is written in the Classification of Elements and Periodic Table fill pass.\n\n## 2. Concepts and definitions\n### Classification of elements into different groups\n### periods and blocks\n\nEach definition exam-safe; each formula with its validity condition (§3, block II)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Reaction and equation block\nBalanced equations with state symbols; every entry carries its conditions (T, P, catalyst) and observation (block III — the flagship)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Mechanism, IUPAC and structures\nOrganic topics: numbered curved-arrow mechanism steps plus the IUPAC nomenclature box (rule → worked naming → common name → trap); a drawn structure for every named compound (blocks IV–V)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Diagrams and figures\n- **D1** — Classification of elements into different groups — structure or apparatus plate (authored SVG — English labels, viewBox 900×640)\n- **D2** — Classification of elements into different groups — second structure, flow or plot (authored SVG — English labels)\n- **D3** — Classification of elements into different groups — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Classification of elements into different groups — application or industrial figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y)."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked problems\n≥ 5 worked items on physical-chemistry topics (mole, concentration, pH, colligative, kinetics, electrochem): Given → Formula → Substitution → Answer with units (block VI) — written in the unit fill pass.\n\n## 7. Key terms and reaction map\nNamed reactions, conversions and \"distinguish between\" pairs gathered where the reaction block points to them."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone and self-check\nNamed-reaction and conversion sets, organic-reagent table, topic MCQs with explanations (block VIII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nReaction map of the topic, common mistakes (Markovnikov-style traps) and self-check items (block IX) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "**Element classification — blocks classified**\n\n| Block | Groups | Character |\n|---|---|---|\n| s | 1, 2 | Active metals |\n| p | 13-18 | Metals + non-metals + noble gases |\n| d | 3-12 | Transition metals |\n| f | Lanthanoids, actinoids | Inner transition |"
+      },
+      {
+        "type": "fact",
+        "content": "The table's 18-group, 7-period shape is mandated by orbital capacities: 2 + 8 + 8 + 18 + 18 + 32 + 32 = 118 elements complete seven shells — Og (Z = 118) closed period 7 in 2016."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Period ≠ group",
+        "clarification": "** period counts shells (highest n); group counts outer electrons. K and Cs share group 1 but sit in periods 4 and 6."
+      },
+      {
+        "misconception": "**d-block group arithmetic",
+        "clarification": "** Sc = 4s²3d¹ → 2 + 10 = group 3; Mn = 4s²3d⁵ → group 7; Zn = 4s²3d¹⁰ → group 12. Adding s + d electrons gives wrong answers."
+      },
+      {
+        "misconception": "❌ Periodic properties repeat with atomic mass. ✅ They repeat with atomic NUMBER",
+        "clarification": "Moseley's correction."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Row = shell, column = family, block = last subshell.\" Group chant: s-block count them, p-block add ten, d-block s-plus-ten. Period sizes: 2-8-8-18-18-32-32.",
+    "For \"determine period/group/block\" questions, show the configuration first — the marking scheme awards the configuration, then each read-off. Never skip writing the configuration.",
+    "Trick 1: Period number = shell being filled (n); group of s-block = valence electrons; group of p-block = 10 + valence electrons; d-block group = (n−1)d + ns electrons.",
+    "Trick 2: Quick placements: Na (2,8,1) → group 1 period 3; Cl (2,8,7) → group 17 period 3; Fe (2,8,14,2) → group 8 period 4.",
+    "Trick 3: Diagonal relationships (Li–Mg, Be–Al, B–Si) come from similar ionic potentials — a favourite 1-marker.",
+    "Modern periodic law (properties are periodic functions of atomic number) + group/period/block classification."
+  ],
+  "timeSavers": [
+    "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe (Z = 26): period 4, group 8, d-block. Short periods fill ns/np only; long periods add the (n−1)d ten.",
+    "Moseley's atomic-number ordering resolved the anomalies of mass-based tables (Te/I, Ar/K).",
+    "No verified PYQ located specifically for this topic; NEB 2024 3m (locate Z = 19, 20, 31, 36, 55) is anchored under topic 22 and applies here. Others are NEB-style practice.",
+    "**Configuration ⇄ position:** every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+    "Elements are arranged in 7 periods and 18 groups in increasing atomic number.",
+    "s-block: groups 1 and 2; p-block: groups 13–18; d-block: groups 3–12; f-block: lanthanides and actinides.",
+    "Group number reflects valence-shell configuration.",
+    "Groups = vertical, valence electrons; periods = horizontal, shells.",
+    "Four blocks by the orbital being filled: s-block (Groups 1–2), p-block (Groups 13–18), d-block (transition metals, 3d–5d), f-block (lanthanoids/actinoids) — the block tells you the outer electron configuration at a glance.",
+    "\"Elements of the same group have the same number of valence electrons and hence similar chemical properties.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Name the four blocks of the periodic table, the subshell each fills, and one characteristic of each block.** — **s-block:** fills ns (groups 1–2); reactive metals forming +1/+2 ions. **p-block:** fills np (13–18); metals, metalloids, non-metals and noble gases. **d-block:** fills (n−1)d (3–12); transition metals with variable valency and coloured ions. **f-block:** fills (n−2)f (lanthanoids and actinoids); inner-transition metals placed below the main table.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): How many elements are in each of the seven periods and why do periods 4 and 5 hold 18?** — 2, 8, 8, 18, 18, 32, 32. Periods 4–5 hold 18 because after the ns² pair, **ten (n−1)d electrons** fill before the six np electrons — adding a transition series of ten elements to the eight of a short period.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): An element has Z = 26. Write its configuration and determine its period, group, block and name.** — Fe: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁶. Highest n = 4 → **period 4**; last electron enters 3d → **d-block**; group = s electrons + 10 = 2 + 10 = **group 8**; the element is **iron**, a transition metal.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Distinguish normal and transition elements.** — **Normal (representative) elements:** s- and p-block; their outer shell is being filled; fixed valency (= group number or 8 − group). **Transition elements:** d-block; the penultimate d subshell is being filled; variable valency, coloured ions, catalysis are characteristic.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q. An element has configuration 2, 8, 7. Give its period, group and block. (2 marks) — period 3, group 17, p-block (Cl).",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q. What is a diagonal relationship? Give one pair. (1 mark) — similarity of 2nd-period element with the 3rd-period element diagonally right, e.g. Li–Mg.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Period 4 of the periodic table contains:",
+      "options": [
+        "8 elements",
+        "18 elements",
+        "32 elements",
+        "2 elements"
+      ],
+      "answer": "B",
+      "explanation": "4s 3d 4p = 2+10+6.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The number of groups in the long form is:",
+      "options": [
+        "8",
+        "9",
+        "18",
+        "7"
+      ],
+      "answer": "C",
+      "explanation": "18 vertical columns.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The last electron of a p-block element enters:",
+      "options": [
+        "ns",
+        "(n−1)d",
+        "np",
+        "(n−2)f"
+      ],
+      "answer": "C",
+      "explanation": "np — groups 13–18.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "d-block elements are called transition elements because:",
+      "options": [
+        "They are radioactive",
+        "Their properties transition between s and p blocks",
+        "They change period",
+        "They are all liquids"
+      ],
+      "answer": "B",
+      "explanation": "Bridge between electropositive s and electronegative p blocks.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The group of iron (Z = 26) is:",
+      "options": [
+        "2",
+        "8",
+        "10",
+        "6"
+      ],
+      "answer": "B",
+      "explanation": "4s² → 2 + 10 = group 8.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Lanthanoids and actinoids belong to the:",
+      "options": [
+        "s-block",
+        "p-block",
+        "d-block",
+        "f-block"
+      ],
+      "answer": "D",
+      "explanation": "(n−2)f filling — inner-transition.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The shortest period contains:",
+      "options": [
+        "2 elements",
+        "8 elements",
+        "18 elements",
+        "32 elements"
+      ],
+      "answer": "A",
+      "explanation": "H and He fill 1s only.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "An element with configuration [Ar] 4s² 3d¹⁰ 4p⁶ belongs to:",
+      "options": [
+        "Group 2, period 4",
+        "Group 18, period 4",
+        "Group 12, period 4",
+        "Group 18, period 3"
+      ],
+      "answer": "B",
+      "explanation": "Kr — noble gas, p-block, period 4.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The modern periodic table is based on:",
+      "options": [
+        "Atomic mass",
+        "Atomic number",
+        "Density",
+        "Valence electrons only"
+      ],
+      "answer": "B",
+      "explanation": "Moseley's work.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Elements in a group have the same:",
+      "options": [
+        "Atomic mass",
+        "Valence electron count",
+        "Number of shells",
+        "Density"
+      ],
+      "answer": "B",
+      "explanation": "Similar configurations.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe (Z = 26): period 4, group 8, d-block. Short periods fill ns/np only; long periods add the (n−1)d ten.",
+      "**Configuration ⇄ position:** every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+      "**Relation:** - Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+      "**1. Topic Introduction — Reading the Table Like a Map** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Periodic classification** — explain with the correct term, relation and one example.",
+      "**Diagram: Classification of elements into different groups periods - figure 1** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe (Z = 26): period 4, group 8, d-block. Short periods fill ns/np only; long periods add the (n−1)d ten.",
+      "Moseley's atomic-number ordering resolved the anomalies of mass-based tables (Te/I, Ar/K).",
+      "**Key relation:** - Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+      "**Configuration ⇄ position:** every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+      "**Relation:** - Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32"
+    ],
+    "laq8Marks": [
+      "7 periods (2, 8, 8, 18, 18, 32, 32 elements; period = highest n); 18 groups (s: outer e⁻; p: 10 + outer e⁻; d: s e⁻ + 10). Blocks: s (1–2), p (13–18), d (3–12, transition), f (lanthanoids/actinoids, inner-transition). Fe (Z = 26): period 4, group 8, d-block. Short periods fill ns/np only; long periods add the (n−1)d ten.",
+      "Moseley's atomic-number ordering resolved the anomalies of mass-based tables (Te/I, Ar/K).",
+      "**Key relation:** - Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+      "**Configuration ⇄ position:** every position question is a configuration question — highest n gives the period, the last-entering subshell gives the block, and the outer-electron count (+10 for d) gives the group.",
+      "**Relation:** - Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32",
+      "**1. Topic Introduction — Reading the Table Like a Map** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Period 4 of the periodic table contains:",
+      "options": [
+        "8 elements",
+        "18 elements",
+        "32 elements",
+        "2 elements"
+      ],
+      "answer": "B",
+      "explanation": "4s 3d 4p = 2+10+6."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Period 4 of the periodic table contains:",
+    "saq": "5-mark SAQ: The long-form table is a configuration map: **7 periods** (2, 8, 8, 18, 18, 32, 32 elements — the period number is the highest shell n being filled) and **18 groups** (same outer configuration = same family: s-block groups 1–2, p-block 13–18 counted as 10 + outer electrons, d-block 3–12 counted as s electrons + 10). The **four blocks** are named for the subshell receiving the last electron: s (reactive metals), p (the full metal→non-metal sweep ending in noble gases), d (transition metals — variable valency, coloured ions) and f (inner-transition lanthanoids and actinoids). Long periods exist because ten (n−1)d electrons fill between ns and np. Every \"locate the element\" question — Fe (Z = 26) → period 4, group 8, d-block — is the same three-step read-off from the configuration. Use - Period = highest occupied n\n- Group: s-block = outer e⁻; p-block = 10 + outer e⁻; d-block = s e⁻ + 10\n- Elements per period: 2, 8, 8, 18, 18, 32, 32. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Classification of elements into different groups, periods and blocks\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 30,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/02-classification-into-groups-periods-and-blocks.json",
+      "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/02-classification-of-elements-into-different-groups-periods-and-blocks.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "floral-diversity",
+  "unitTitle": "Floral Diversity",
+  "topicSlug": "fungi-general-introduction-and-characteristic-features-of-phycomycetes-ascomycetes-basidiomycete",
+  "topicTitle": "Fungi: General introduction and characteristic features of phycomycetes, ascomycetes, basidiomycetes and deuteromycetes",
+  "syllabusOrder": 7,
+  "neb": {
+    "priorityScore": 79,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 30,
+    "estimatedUnitMarks": 18,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Botany (Section I)",
+    "contentAreaMarks": 37,
+    "relevance": 100,
+    "pyqEvidenceScore": 18,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/floral-diversity/02-fungi-general-introduction-and-characteristic-features.json",
+      "content/notes/concepts/class-11/biology/floral-diversity/03-fungi-general-introduction-and-characteristic-features-of-phycomycetes-ascomycetes-basidiomycete.json"
+    ],
+    "noteArchives": [
+      "floral-diversity/03-fungi-general-introduction-and-characteristic-features-of-phycomycetes-ascomycetes-basidiomycete.json",
+      "floral-diversity/02-fungi-general-introduction-and-characteristic-features.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/floral-diversity/topics/fungi-general-introduction-and-characteristic-features-of-phycomycetes-ascomycetes-basidiomycete",
+    "legendHref": "/legend/class-11-notes/biology/floral-diversity/fungi-general-introduction-and-characteristic-features-of-phycomycetes-ascomycetes-basidiomycete",
+    "exercisesHref": "/class-11-notes/biology/chapters/floral-diversity/topics/fungi-general-introduction-and-characteristic-features-of-phycomycetes-ascomycetes-basidiomycete/exercises"
+  },
+  "notes": [
+    "Fungi: eukaryotic, heterotrophic (absorptive nutrition), cell wall of chitin, no chloroplasts; include moulds, yeasts, mushrooms.",
+    "**Deep dive — the absorber's lifestyle.** Fungi cannot ingest; they digest outside their bodies. Hyphae secrete enzymes into the substrate, break large molecules down, and reabsorb the small ones. Combined with chitin cell walls (not cellulose) and a stored carbohydrate of glycogen, this makes the fungus a nutritionally unique kingdom: neither plant (no photosynthesis) nor animal (no ingestion), but the world's premier decomposer and recycling agent.",
+    "Four major groups: Phycomycetes (lower fungi, e.g. Rhizopus, water moulds), Ascomycetes (sac fungi, e.g. Penicillium, yeast, morels), Basidiomycetes (club fungi, e.g. Agaricus, rusts, smuts), Deuteromycetes (imperfect fungi, no known sexual stage, e.g. Aspergillus, Candida).",
+    "Body: mycelium (mass of hyphae); hyphae may be septate (divided) or coenocytic (aseptate).",
+    "Reproduction: asexual (spores, budding, fragmentation) and sexual (karyogamy after plasmogamy).",
+    "Ascomycetes produce spores in sac-like asci; Basidiomycetes produce spores on basidia (club-shaped bodies).",
+    "**Fungal groups — classified by reproduction and hyphae**\n\n| Group | Hyphae | Asexual spores | Sexual spore / structure | Examples |\n|---|---|---|---|---|\n| Phycomycetes (lower fungi) | Coenocytic (aseptate) | Sporangiospores, zoospores | Zygospore / oospore | Rhizopus (bread mould), Mucor, water moulds |\n| Ascomycetes (sac fungi) | Septate | Conidia, budding (yeast) | Ascospores inside asci | Yeast, Penicillium, Aspergillus, morels |\n| Basidiomycetes (club fungi) | Septate | Conidia (rare) | Basidiospores on basidia | Mushrooms, rusts, smuts, bracket fungi |\n| Deuteromycetes (imperfect) | Septate | Conidia only | Sexual stage unknown | Alternaria, Colletotrichum |",
+    "Economic importance: decomposers, food (bread, cheese, mushrooms), medicine (antibiotics — penicillin), industry (enzymes, organic acids); harmful: mycoses, crop blights, aflatoxins.",
+    "**Economic importance of fungi — classified ledger**\n\n| Category | Beneficial examples | Harmful examples |\n|---|---|---|\n| Food industry | Bread and beer (yeast), cheese ripening, mushrooms (Agaricus) | Food spoilage moulds, aflatoxin on grain |\n| Medicine | Penicillin (Penicillium), statins, ciclosporin | Ringworm, athlete's foot, aspergillosis |\n| Agriculture | Mycorrhizal partners boost uptake; biological control | Rusts, smuts, blights — crop epidemics |\n| Industry | Citric acid (Aspergillus), enzymes (amylase, protease) | Rot of timber, textiles, leather |\n| Ecology | Decomposers — recycle carbon and nutrients | Some parasitise plants and animals |",
+    "```svg Fungal body — mycelium of hyphae\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">The fungal body: mycelium = a mat of hyphae</text><line x1=\"120\" y1=\"140\" x2=\"260\" y2=\"120\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"260\" y1=\"120\" x2=\"390\" y2=\"150\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"390\" y1=\"150\" x2=\"520\" y2=\"130\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"200\" y1=\"200\" x2=\"330\" y2=\"185\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"330\" y1=\"185\" x2=\"480\" y2=\"210\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"150\" y1=\"260\" x2=\"300\" y2=\"250\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"300\" y1=\"250\" x2=\"450\" y2=\"270\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"260\" y1=\"120\" x2=\"330\" y2=\"185\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"390\" y1=\"150\" x2=\"330\" y2=\"185\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"300\" y1=\"250\" x2=\"330\" y2=\"185\" stroke=\"#7e22ce\" stroke-width=\"3\"/><line x1=\"390\" y1=\"150\" x2=\"450\" y2=\"270\" stroke=\"#7e22ce\" stroke-width=\"3\"/><text x=\"500\" y=\"300\" font-size=\"13\" fill=\"#581c87\">hyphae (each a thread)</text><text x=\"150\" y=\"310\" font-size=\"13\" fill=\"#581c87\">mycelium (the whole mat)</text><text x=\"320\" y=\"345\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Septate hyphae have cross-walls; coenocytic hyphae are one continuous multinucleate tube.</text><text x=\"320\" y=\"368\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Enzymes pour out of the hyphal tips &#8212; digestion happens outside, absorption inside.</text></svg>\n```",
+    "## Fungi",
+    "Fungi are heterotrophic, chitin-walled eukaryotes: they absorb nutrients after secreting enzymes. A body is a mycelium of hyphae; reproduction is by spores (sexual and asexual). Mucor is a bread mould with non-septate hyphae and sporangia; yeast is a single-celled fungus reproducing by budding. Poisonous mushrooms (Amanita) carry toxins - never eat an unidentified mushroom.",
+    "## 1. Topic Introduction — The Kingdom of Absorbers\n\nFungi are the kingdom of life that **eats by digesting outside its body**. A mushroom is only the fruiting body; the real fungus is a web of microscopic threads spreading through soil, bread or skin, pouring out enzymes and soaking back the products. Fungi are everywhere — 100,000+ known species, more awaiting description — and they run the world's decomposition.\n\n- **Why it matters:** fungi decay dead matter (nutrient cycling), ferment our food, cause our crops' diseases and our skin infections, and gave us the first antibiotic.\n- **Connection back:** Topic 5's rule — absorptive nutrition + chitin walls = Fungi — is the definition this topic unpacks.",
+    "## 2. Fundamental Conceptual Understanding — What Makes a Fungus a Fungus\n\n| Feature | Detail | Consequence |\n|---|---|---|\n| Cell wall | **Chitin** (fungal cellulose) + polysaccharides | Rigid, unlike cellulose walls of plants |\n| Nutrition | **Heterotrophic by absorption** — enzymes secreted onto food, products absorbed | External digestion; fungi live *inside their food* |\n| Storage food | **Glycogen** and oils (not starch) | Animal-like reserve |\n| Body | **Mycelium** — a mass of filaments called **hyphae** (tubular, tip-growing) | Enormous absorptive surface |\n| Hyphae | **Coenocytic** (aseptate, multinucleate, no cross-walls) or **septate** (cross-walls with pores) | Basis of class separation |\n| Reproduction | Vegetative (fragmentation, budding), asexual (spores: sporangiospores, conidia), sexual (gametes, gametangia, spores) | Spores are the universal dispersal unit |\n| Habitat | Moist, warm, organic-rich; saprophytic, parasitic or symbiotic | No chlorophyll — cannot make own food |\n| Ecology | Chief **decomposers** with bacteria | Return C, N, P to the soil — no fungi, no soil fertility |\n\n**Symbiosis to remember:** **mycorrhiza** (fungus + plant root — the fungus supplies water/minerals, the root supplies sugar) and **lichen** (fungus + alga — Topic 10).",
+    "## 3. The Four Classes of Fungi — Classification by Reproduction\n\nTraditional classification separates fungi by **the type of sexual spore** (and mycelium type). Learn each class by: mycelium → asexual spore → sexual spore → examples.\n\n### 3.1 Phycomycetes (algal fungi / lower fungi)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | **Coenocytic (aseptate), multinucleate, branched** |\n| Hyphae | Unseptate — looks like algal filaments, hence \"algal fungi\" |\n| Asexual spores | **Sporangiospores** (motile zoospores in water forms) inside sporangia |\n| Sexual reproduction | By gametes/gametangial contact — isogamous, anisogamous or oogamous; thick-walled resting spores (zygospores/oospores) |\n| Habitat | Mostly aquatic or very moist places; some obligate parasites |\n| Examples | *Mucor* (bread mould), *Rhizopus*, *Albugo* (white rust), *Phytophthora* (late blight of potato), *Saprolegnia* (water mould) |\n\n### 3.2 Ascomycetes (sac fungi)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | **Septate, branched, multinucleate** |\n| Asexual spores | **Conidia** — naked spores borne on conidiophores (not enclosed) |\n| Sexual spore | **Ascospores** — produced **inside a sac called an ascus** (usually 8 ascospores per ascus) |\n| Fruiting body | **Ascocarp** — cleistothecium, perithecium or apothecium |\n| Importance | Yeasts (fermentation), *Penicillium* (antibiotic), *Aspergillus*, morels, cup fungi; also powdery mildews |\n| Examples | *Saccharomyces* (yeast), *Penicillium*, *Aspergillus*, *Neurospora* |\n\n### 3.3 Basidiomycetes (club fungi)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | Septate; long-lived dikaryotic phase (two nuclei per cell) |\n| Asexual spores | Usually absent (conidia rare) |\n| Sexual spore | **Basidiospores** — produced **externally on a club-shaped basidium** (usually 4 per basidium) |\n| Fruiting body | **Basidiocarp** — the mushroom, bracket or puffball itself |\n| Clamp connections | Characteristic hook-like bridges between cells during dikaryotic growth |\n| Importance | Mushrooms (food), rusts and smuts (crop disease), *Amanita* (deadly poison) |\n| Examples | *Agaricus* (mushroom), *Puccinia* (rust), *Ustilago* (smut), *Amanita* |\n\n### 3.4 Deuteromycetes (fungi imperfecti)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | Septate |\n| Sexual stage | **Not known (or lost)** — hence \"imperfect\" |\n| Asexual spores | **Conidia** on conidiophores, often in pycnidia/acervuli |\n| Reality | Most are actually ascomycetes whose sexual phase was never observed; when found, they are reclassified |\n| Importance | Antibiotics (*Penicillium*), disease (*Alternaria*, *Fusarium* wilts), industry (*Aspergillus*) |\n| Examples | *Penicillium*, *Alternaria*, *Fusarium*, *Colletotrichum* |\n\n### 3.5 Master comparison — the four classes\n\n| Basis | Phycomycetes | Ascomycetes | Basidiomycetes | Deuteromycetes |\n|---|---|---|---|---|\n| Mycelium | Coenocytic (aseptate) | Septate | Septate (dikaryotic) | Septate |\n| Asexual spore | Sporangiospores/zoospores | Conidia | Usually absent | Conidia |\n| Sexual spore | Zygospore/oospore | **Ascospore in ascus** (endogenous) | **Basidiospore on basidium** (exogenous) | Unknown |\n| Fruiting body | None | Ascocarp | Basidiocarp | None known |\n| Habitat | Aquatic/moist | Terrestrial | Terrestrial | Terrestrial |\n| Examples | *Mucor*, *Phytophthora* | Yeast, *Penicillium* | *Agaricus*, *Puccinia* | *Alternaria*, *Fusarium* |",
+    "**Deep dive — reading the class from the spore.** The fastest exam skill in mycology: name the sexual spore and you have named the class. Zygospore → Phycomycetes. Ascospore in an ascus → Ascomycetes. Basidiospore on a basidium → Basidiomycetes. No known sexual stage → Deuteromycetes (imperfect fungi). The sexual structure is the class signature because it is the most conserved feature of the life cycle.",
+    "## 4. Economic Importance of Fungi (the exam's favourite list)\n\n### 4.1 Useful fungi\n\n| Use | Example | Detail |\n|---|---|---|\n| Food | *Agaricus bisporus* (mushroom), truffles, morels | Protein-rich food |\n| Fermentation | *Saccharomyces* (yeast) | Bread (CO₂ raises dough), beer and wine (alcohol) |\n| Antibiotics | *Penicillium notatum/chrysogenum* | Penicillin — Fleming, 1928; first mass antibiotic |\n| Organic acids | *Aspergillus niger* | Citric acid |\n| Vitamins/enzymes | *Ashbya gossypii* | Riboflavin (B₂); fungal amylases, proteases |\n| Agriculture | Mycorrhizal fungi | Improve water and mineral uptake of roots |\n| Research | *Neurospora* | One gene–one enzyme work (Beadle and Tatum) |\n| Cheese | *Penicillium roquefortii* | Blue-veined cheeses |\n\n### 4.2 Harmful fungi\n\n| Harm | Example | Effect |\n|---|---|---|\n| Plant disease | *Puccinia* (rust of wheat), *Ustilago* (smut), *Phytophthora* (late blight of potato — Irish famine 1845) | Crop losses |\n| Food spoilage | *Rhizopus*, *Aspergillus* | Mouldy bread/grains; aflatoxin (carcinogenic) |\n| Human disease | *Candida* (thrush), *Aspergillus* (aspergillosis), ring worm | Skin and systemic mycoses |\n| Poisoning | *Amanita phalloides* (death cap) | Deadly hepatotoxins |\n| Wood decay | Bracket fungi, dry rot | Timber destruction |",
+    "**Life-cycle stages across the four classes — highly classified**\n\n| Class | Plasmogamy | Karyogamy | Meiosis product | Fruiting body |\n|---|---|---|---|---|\n| Phycomycetes | Gametes fuse directly | Immediately after plasmogamy | Zygospore germinates → sporangium | None (simple sporangium) |\n| Ascomycetes | Male organ (antheridium) + female (ascogonium) | Delayed — ascogenous hyphae form first | 8 ascospores per ascus | Ascocarp (cleistothecium, perithecium, apothecium) |\n| Basidiomycetes | Somatogamy — hyphae fuse | Long delayed — dikaryotic phase | 4 basidiospores per basidium | Basidiocarp (mushroom, bracket) |\n| Deuteromycetes | Unknown | Unknown | — | None known |",
+    "```svg The four classes at a glance — spore signatures\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Name the spore, name the class</text><rect x=\"40\" y=\"70\" width=\"130\" height=\"120\" rx=\"10\" fill=\"#e7e5e4\" stroke=\"#57534e\" stroke-width=\"2.5\"/><text x=\"105\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#44403c\">Phycomycetes</text><circle cx=\"105\" cy=\"140\" r=\"24\" fill=\"#a8a29e\" stroke=\"#44403c\" stroke-width=\"2\"/><text x=\"105\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#44403c\">zygospore</text><rect x=\"185\" y=\"70\" width=\"130\" height=\"120\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"250\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#1e3a8a\">Ascomycetes</text><ellipse cx=\"250\" cy=\"140\" rx=\"38\" ry=\"24\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"250\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">8 ascospores in ascus</text><rect x=\"330\" y=\"70\" width=\"130\" height=\"120\" rx=\"10\" fill=\"#f3e8ff\" stroke=\"#7e22ce\" stroke-width=\"2.5\"/><text x=\"395\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#581c87\">Basidiomycetes</text><line x1=\"375\" y1=\"165\" x2=\"375\" y2=\"135\" stroke=\"#7e22ce\" stroke-width=\"4\"/><circle cx=\"368\" cy=\"130\" r=\"4\" fill=\"#7e22ce\"/><circle cx=\"382\" cy=\"130\" r=\"4\" fill=\"#7e22ce\"/><circle cx=\"375\" cy=\"122\" r=\"4\" fill=\"#7e22ce\"/><text x=\"395\" y=\"176\" text-anchor=\"middle\" font-size=\"11\" fill=\"#581c87\">basidiospores</text><rect x=\"475\" y=\"70\" width=\"130\" height=\"120\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"540\" y=\"95\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#7f1d1d\">Deuteromycetes</text><text x=\"540\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">sexual stage</text><text x=\"540\" y=\"165\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">unknown</text><text x=\"320\" y=\"240\" text-anchor=\"middle\" font-size=\"13\" fill=\"#14161a\">Zygospore &#8594; Phyco &#183; Ascospore &#8594; Asco &#183; Basidiospore &#8594; Basidio &#183; none &#8594; Deutero</text><text x=\"320\" y=\"280\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">One line of memory: the sexual spore IS the class signature.</text></svg>\n```",
+    "## 5. Conceptual Relationships\n\n- **Topic 5 → here:** fungi are the absorptive kingdom; chitin wall + glycogen separate them from plants.\n- **Here → Topic 8:** *Mucor* (phycomycete) and yeast (ascomycete) are the two class representatives studied in detail.\n- **Here → Topic 10:** lichens = fungi + algae symbiosis; fungal partner usually an ascomycete.\n- **Here → microbiology (Unit 3):** fungi alongside bacteria as decomposers and industrial microbes.\n- **Here → ecology (Unit 4):** fungi complete the decomposition half of every nutrient cycle.\n- **Here → health:** antibiotics from fungi; mycoses from fungi — the same kingdom cures and causes disease.",
+    "## 6. Exam Orientation and Previous Year Questions (NEB)\n\n### 6.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Floral Diversity | Fungi | Write the general characteristics of fungi. Give one beneficial and one harmful example. | 2 | Very short |\n\n### 6.2 Model answer\n\n**Q (2m) — General characteristics of fungi + one beneficial and one harmful example.**\nAnswer: Fungi are eukaryotic, mostly multicellular organisms whose body is a **mycelium of hyphae**; their cells have **chitin walls**, they have **no chlorophyll** and feed by **absorptive heterotrophism** (external digestion, then absorption), they store **glycogen**, and they reproduce by spores (asexual conidia/sporangiospores and sexual spores). **Beneficial:** *Saccharomyces* (yeast) in bread and alcohol fermentation (or *Penicillium* for penicillin). **Harmful:** *Puccinia* causing wheat rust (or *Amanita* poisoning).\n\n### 6.3 Common examination mistakes\n\n1. Saying fungi are \"plants without chlorophyll\" — they are a separate kingdom with chitin walls and glycogen.\n2. Mixing up spore locations — ascospores are **inside** the ascus; basidiospores are **outside** on the basidium.\n3. Writing \"deuteromycetes have no sexual reproduction\" — better: the sexual stage is **unknown/not observed**.\n4. Calling *Mucor* an ascomycete — it is a **phycomycete** (coenocytic, sporangiospores).\n5. Confusing mycelium (the whole mass) with hypha (the single filament)."
+  ],
+  "summary": [
+    "Fungi are a distinct kingdom of eukaryotic, heterotrophic organisms with chitin cell walls and absorptive nutrition. They are classified into four major groups — Phycomycetes (lower, aseptate), Ascomycetes (sac fungi), Basidiomycetes (club fungi), and Deuteromycetes (imperfect). Their roles as decomposers, food sources, medicine producers (antibiotics), and industrial agents make them ecologically and economically vital. NEB examinations focus on the four-group classification, structure of Penicillium, and economic importance.",
+    "Fungi are the absorptive kingdom: eukaryotic, chitin-walled, chlorophyll-less organisms whose mycelium of hyphae digests food externally and absorbs it, storing glycogen and reproducing by spores. Four classes separate by the sexual spore: phycomycetes (coenocytic, sporangiospores, zygospores — Mucor), ascomycetes (septate, conidia, ascospores inside an 8-spored ascus — yeast, Penicillium), basidiomycetes (dikaryotic, basidiospores outside a 4-spored basidium — Agaricus, rusts, smuts) and deuteromycetes (imperfect fungi with unknown sexual stage — Alternaria, Fusarium). Fungi feed humanity (bread, alcohol, antibiotics, mushrooms, mycorrhiza) and plague it (rusts, smuts, blights, mycoses, aflatoxin) — the same absorptive chemistry cuts both ways."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Fungi are the primary decomposers in most ecosystems, recycling organic matter.",
+    "The chitin cell wall distinguishes fungi from plants (cellulose) and animals (no wall).",
+    "Ascomycetes and Basidiomycetes are the two most evolutionarily advanced fungal groups.",
+    "Deuteromycetes are an artificial grouping; many have now been reclassified based on molecular data.",
+    "\"A fungus lives inside its own food.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Fungi: eukaryotic, heterotrophic (absorptive nutrition), cell wall of chitin, no chloroplasts; include moulds, yeasts, mushrooms."
+      },
+      {
+        "type": "fact",
+        "content": "**Deep dive — the absorber's lifestyle.** Fungi cannot ingest; they digest outside their bodies. Hyphae secrete enzymes into the substrate, break large molecules down, and reabsorb the small ones. Combined with chitin cell walls (not cellulose) and a stored carbohydrate of glycogen, this makes the fungus a nutritionally unique kingdom: neither plant (no photosynthesis) nor animal (no ingestion), but the world's premier decomposer and recycling agent."
+      },
+      {
+        "type": "fact",
+        "content": "Four major groups: Phycomycetes (lower fungi, e.g. Rhizopus, water moulds), Ascomycetes (sac fungi, e.g. Penicillium, yeast, morels), Basidiomycetes (club fungi, e.g. Agaricus, rusts, smuts), Deuteromycetes (imperfect fungi, no known sexual stage, e.g. Aspergillus, Candida)."
+      },
+      {
+        "type": "fact",
+        "content": "Body: mycelium (mass of hyphae); hyphae may be septate (divided) or coenocytic (aseptate)."
+      },
+      {
+        "type": "fact",
+        "content": "Reproduction: asexual (spores, budding, fragmentation) and sexual (karyogamy after plasmogamy)."
+      },
+      {
+        "type": "fact",
+        "content": "Ascomycetes produce spores in sac-like asci; Basidiomycetes produce spores on basidia (club-shaped bodies)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fungal groups — classified by reproduction and hyphae**\n\n| Group | Hyphae | Asexual spores | Sexual spore / structure | Examples |\n|---|---|---|---|---|\n| Phycomycetes (lower fungi) | Coenocytic (aseptate) | Sporangiospores, zoospores | Zygospore / oospore | Rhizopus (bread mould), Mucor, water moulds |\n| Ascomycetes (sac fungi) | Septate | Conidia, budding (yeast) | Ascospores inside asci | Yeast, Penicillium, Aspergillus, morels |\n| Basidiomycetes (club fungi) | Septate | Conidia (rare) | Basidiospores on basidia | Mushrooms, rusts, smuts, bracket fungi |\n| Deuteromycetes (imperfect) | Septate | Conidia only | Sexual stage unknown | Alternaria, Colletotrichum |"
+      },
+      {
+        "type": "fact",
+        "content": "Economic importance: decomposers, food (bread, cheese, mushrooms), medicine (antibiotics — penicillin), industry (enzymes, organic acids); harmful: mycoses, crop blights, aflatoxins."
+      },
+      {
+        "type": "fact",
+        "content": "**Economic importance of fungi — classified ledger**\n\n| Category | Beneficial examples | Harmful examples |\n|---|---|---|\n| Food industry | Bread and beer (yeast), cheese ripening, mushrooms (Agaricus) | Food spoilage moulds, aflatoxin on grain |\n| Medicine | Penicillin (Penicillium), statins, ciclosporin | Ringworm, athlete's foot, aspergillosis |\n| Agriculture | Mycorrhizal partners boost uptake; biological control | Rusts, smuts, blights — crop epidemics |\n| Industry | Citric acid (Aspergillus), enzymes (amylase, protease) | Rot of timber, textiles, leather |\n| Ecology | Decomposers — recycle carbon and nutrients | Some parasitise plants and animals |"
+      },
+      {
+        "type": "fact",
+        "content": "Fungi are heterotrophic, chitin-walled eukaryotes: they absorb nutrients after secreting enzymes. A body is a mycelium of hyphae; reproduction is by spores (sexual and asexual). Mucor is a bread mould with non-septate hyphae and sporangia; yeast is a single-celled fungus reproducing by budding. Poisonous mushrooms (Amanita) carry toxins - never eat an unidentified mushroom."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Kingdom of Absorbers\n\nFungi are the kingdom of life that **eats by digesting outside its body**. A mushroom is only the fruiting body; the real fungus is a web of microscopic threads spreading through soil, bread or skin, pouring out enzymes and soaking back the products. Fungi are everywhere — 100,000+ known species, more awaiting description — and they run the world's decomposition.\n\n- **Why it matters:** fungi decay dead matter (nutrient cycling), ferment our food, cause our crops' diseases and our skin infections, and gave us the first antibiotic.\n- **Connection back:** Topic 5's rule — absorptive nutrition + chitin walls = Fungi — is the definition this topic unpacks."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Conceptual Understanding — What Makes a Fungus a Fungus\n\n| Feature | Detail | Consequence |\n|---|---|---|\n| Cell wall | **Chitin** (fungal cellulose) + polysaccharides | Rigid, unlike cellulose walls of plants |\n| Nutrition | **Heterotrophic by absorption** — enzymes secreted onto food, products absorbed | External digestion; fungi live *inside their food* |\n| Storage food | **Glycogen** and oils (not starch) | Animal-like reserve |\n| Body | **Mycelium** — a mass of filaments called **hyphae** (tubular, tip-growing) | Enormous absorptive surface |\n| Hyphae | **Coenocytic** (aseptate, multinucleate, no cross-walls) or **septate** (cross-walls with pores) | Basis of class separation |\n| Reproduction | Vegetative (fragmentation, budding), asexual (spores: sporangiospores, conidia), sexual (gametes, gametangia, spores) | Spores are the universal dispersal unit |\n| Habitat | Moist, warm, organic-rich; saprophytic, parasitic or symbiotic | No chlorophyll — cannot make own food |\n| Ecology | Chief **decomposers** with bacteria | Return C, N, P to the soil — no fungi, no soil fertility |\n\n**Symbiosis to remember:** **mycorrhiza** (fungus + plant root — the fungus supplies water/minerals, the root supplies sugar) and **lichen** (fungus + alga — Topic 10)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. The Four Classes of Fungi — Classification by Reproduction\n\nTraditional classification separates fungi by **the type of sexual spore** (and mycelium type). Learn each class by: mycelium → asexual spore → sexual spore → examples.\n\n### 3.1 Phycomycetes (algal fungi / lower fungi)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | **Coenocytic (aseptate), multinucleate, branched** |\n| Hyphae | Unseptate — looks like algal filaments, hence \"algal fungi\" |\n| Asexual spores | **Sporangiospores** (motile zoospores in water forms) inside sporangia |\n| Sexual reproduction | By gametes/gametangial contact — isogamous, anisogamous or oogamous; thick-walled resting spores (zygospores/oospores) |\n| Habitat | Mostly aquatic or very moist places; some obligate parasites |\n| Examples | *Mucor* (bread mould), *Rhizopus*, *Albugo* (white rust), *Phytophthora* (late blight of potato), *Saprolegnia* (water mould) |\n\n### 3.2 Ascomycetes (sac fungi)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | **Septate, branched, multinucleate** |\n| Asexual spores | **Conidia** — naked spores borne on conidiophores (not enclosed) |\n| Sexual spore | **Ascospores** — produced **inside a sac called an ascus** (usually 8 ascospores per ascus) |\n| Fruiting body | **Ascocarp** — cleistothecium, perithecium or apothecium |\n| Importance | Yeasts (fermentation), *Penicillium* (antibiotic), *Aspergillus*, morels, cup fungi; also powdery mildews |\n| Examples | *Saccharomyces* (yeast), *Penicillium*, *Aspergillus*, *Neurospora* |\n\n### 3.3 Basidiomycetes (club fungi)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | Septate; long-lived dikaryotic phase (two nuclei per cell) |\n| Asexual spores | Usually absent (conidia rare) |\n| Sexual spore | **Basidiospores** — produced **externally on a club-shaped basidium** (usually 4 per basidium) |\n| Fruiting body | **Basidiocarp** — the mushroom, bracket or puffball itself |\n| Clamp connections | Characteristic hook-like bridges between cells during dikaryotic growth |\n| Importance | Mushrooms (food), rusts and smuts (crop disease), *Amanita* (deadly poison) |\n| Examples | *Agaricus* (mushroom), *Puccinia* (rust), *Ustilago* (smut), *Amanita* |\n\n### 3.4 Deuteromycetes (fungi imperfecti)\n\n| Feature | Detail |\n|---|---|\n| Mycelium | Septate |\n| Sexual stage | **Not known (or lost)** — hence \"imperfect\" |\n| Asexual spores | **Conidia** on conidiophores, often in pycnidia/acervuli |\n| Reality | Most are actually ascomycetes whose sexual phase was never observed; when found, they are reclassified |\n| Importance | Antibiotics (*Penicillium*), disease (*Alternaria*, *Fusarium* wilts), industry (*Aspergillus*) |\n| Examples | *Penicillium*, *Alternaria*, *Fusarium*, *Colletotrichum* |\n\n### 3.5 Master comparison — the four classes\n\n| Basis | Phycomycetes | Ascomycetes | Basidiomycetes | Deuteromycetes |\n|---|---|---|---|---|\n| Mycelium | Coenocytic (aseptate) | Septate | Septate (dikaryotic) | Septate |\n| Asexual spore | Sporangiospores/zoospores | Conidia | Usually absent | Conidia |\n| Sexual spore | Zygospore/oospore | **Ascospore in ascus** (endogenous) | **Basidiospore on basidium** (exogenous) | Unknown |\n| Fruiting body | None | Ascocarp | Basidiocarp | None known |\n| Habitat | Aquatic/moist | Terrestrial | Terrestrial | Terrestrial |\n| Examples | *Mucor*, *Phytophthora* | Yeast, *Penicillium* | *Agaricus*, *Puccinia* | *Alternaria*, *Fusarium* |"
+      },
+      {
+        "type": "fact",
+        "content": "**Deep dive — reading the class from the spore.** The fastest exam skill in mycology: name the sexual spore and you have named the class. Zygospore → Phycomycetes. Ascospore in an ascus → Ascomycetes. Basidiospore on a basidium → Basidiomycetes. No known sexual stage → Deuteromycetes (imperfect fungi). The sexual structure is the class signature because it is the most conserved feature of the life cycle."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Economic Importance of Fungi (the exam's favourite list)\n\n### 4.1 Useful fungi\n\n| Use | Example | Detail |\n|---|---|---|\n| Food | *Agaricus bisporus* (mushroom), truffles, morels | Protein-rich food |\n| Fermentation | *Saccharomyces* (yeast) | Bread (CO₂ raises dough), beer and wine (alcohol) |\n| Antibiotics | *Penicillium notatum/chrysogenum* | Penicillin — Fleming, 1928; first mass antibiotic |\n| Organic acids | *Aspergillus niger* | Citric acid |\n| Vitamins/enzymes | *Ashbya gossypii* | Riboflavin (B₂); fungal amylases, proteases |\n| Agriculture | Mycorrhizal fungi | Improve water and mineral uptake of roots |\n| Research | *Neurospora* | One gene–one enzyme work (Beadle and Tatum) |\n| Cheese | *Penicillium roquefortii* | Blue-veined cheeses |\n\n### 4.2 Harmful fungi\n\n| Harm | Example | Effect |\n|---|---|---|\n| Plant disease | *Puccinia* (rust of wheat), *Ustilago* (smut), *Phytophthora* (late blight of potato — Irish famine 1845) | Crop losses |\n| Food spoilage | *Rhizopus*, *Aspergillus* | Mouldy bread/grains; aflatoxin (carcinogenic) |\n| Human disease | *Candida* (thrush), *Aspergillus* (aspergillosis), ring worm | Skin and systemic mycoses |\n| Poisoning | *Amanita phalloides* (death cap) | Deadly hepatotoxins |\n| Wood decay | Bracket fungi, dry rot | Timber destruction |"
+      },
+      {
+        "type": "fact",
+        "content": "**Life-cycle stages across the four classes — highly classified**\n\n| Class | Plasmogamy | Karyogamy | Meiosis product | Fruiting body |\n|---|---|---|---|---|\n| Phycomycetes | Gametes fuse directly | Immediately after plasmogamy | Zygospore germinates → sporangium | None (simple sporangium) |\n| Ascomycetes | Male organ (antheridium) + female (ascogonium) | Delayed — ascogenous hyphae form first | 8 ascospores per ascus | Ascocarp (cleistothecium, perithecium, apothecium) |\n| Basidiomycetes | Somatogamy — hyphae fuse | Long delayed — dikaryotic phase | 4 basidiospores per basidium | Basidiocarp (mushroom, bracket) |\n| Deuteromycetes | Unknown | Unknown | — | None known |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Conceptual Relationships\n\n- **Topic 5 → here:** fungi are the absorptive kingdom; chitin wall + glycogen separate them from plants.\n- **Here → Topic 8:** *Mucor* (phycomycete) and yeast (ascomycete) are the two class representatives studied in detail.\n- **Here → Topic 10:** lichens = fungi + algae symbiosis; fungal partner usually an ascomycete.\n- **Here → microbiology (Unit 3):** fungi alongside bacteria as decomposers and industrial microbes.\n- **Here → ecology (Unit 4):** fungi complete the decomposition half of every nutrient cycle.\n- **Here → health:** antibiotics from fungi; mycoses from fungi — the same kingdom cures and causes disease."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Exam Orientation and Previous Year Questions (NEB)\n\n### 6.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Floral Diversity | Fungi | Write the general characteristics of fungi. Give one beneficial and one harmful example. | 2 | Very short |\n\n### 6.2 Model answer\n\n**Q (2m) — General characteristics of fungi + one beneficial and one harmful example.**\nAnswer: Fungi are eukaryotic, mostly multicellular organisms whose body is a **mycelium of hyphae**; their cells have **chitin walls**, they have **no chlorophyll** and feed by **absorptive heterotrophism** (external digestion, then absorption), they store **glycogen**, and they reproduce by spores (asexual conidia/sporangiospores and sexual spores). **Beneficial:** *Saccharomyces* (yeast) in bread and alcohol fermentation (or *Penicillium* for penicillin). **Harmful:** *Puccinia* causing wheat rust (or *Amanita* poisoning).\n\n### 6.3 Common examination mistakes\n\n1. Saying fungi are \"plants without chlorophyll\" — they are a separate kingdom with chitin walls and glycogen.\n2. Mixing up spore locations — ascospores are **inside** the ascus; basidiospores are **outside** on the basidium.\n3. Writing \"deuteromycetes have no sexual reproduction\" — better: the sexual stage is **unknown/not observed**.\n4. Calling *Mucor* an ascomycete — it is a **phycomycete** (coenocytic, sporangiospores).\n5. Confusing mycelium (the whole mass) with hypha (the single filament)."
+      },
+      {
+        "type": "fact",
+        "content": "Penicillin, discovered by Alexander Fleming in 1928, is produced by the fungus Penicillium chrysogenum."
+      },
+      {
+        "type": "fact",
+        "content": "Mycorrhizal fungi form mutualistic associations with ~90% of land plants, aiding phosphorus uptake."
+      },
+      {
+        "type": "fact",
+        "content": "The largest known organism on Earth is an Armillaria ostoyae (honey fungus) colony in Oregon, covering ~9.6 km²."
+      },
+      {
+        "type": "fact",
+        "content": "Fungi were once classified under plants; they are now in their own kingdom due to chitin cell walls and absorptive heterotrophy."
+      },
+      {
+        "type": "fact",
+        "content": "Fleming discovered penicillin from Penicillium in 1928; mass production 1940s."
+      },
+      {
+        "type": "fact",
+        "content": "Mycorrhiza (\"fungus root\") occurs in ~90% of plant families."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Fungal cell wall: chitin (N-acetylglucosamine polymer)"
+      },
+      {
+        "type": "formula",
+        "content": "Yeast budding: mother cell → bud → daughter cell (asexual)"
+      },
+      {
+        "type": "formula",
+        "content": "Ascomycete spore: ascus (sac) containing ascospores (8 typically)"
+      },
+      {
+        "type": "formula",
+        "content": "Basidiomycete spore: basidium (club) bearing basidiospores (4 typically)"
+      },
+      {
+        "type": "formula",
+        "content": "Fungal walls are chitin and the reserve is glycogen, which is why a mushroom is not given a place in Plantae even when it grows in soil like a plant."
+      },
+      {
+        "type": "formula",
+        "content": "Penicillium is an ascomycete used for penicillin. Puccinia, the wheat rust, is a basidiomycete even though it never looks like a mushroom. The sexual structure decides, not the shape of the colony."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Fungi: General introduction and characteristic features of phycomycetes, ascomycetes, basidiomycetes and deuteromycetes",
+        "clarification": "Fungi have a chitin cell wall (like arthropods), NOT cellulose (like plants)."
+      },
+      {
+        "misconception": "Fungi are NOT plants",
+        "clarification": "they are heterotrophic, lack chlorophyll, and are in a separate kingdom."
+      },
+      {
+        "misconception": "Deuteromycetes are \"imperfect\" fungi",
+        "clarification": "they have lost the sexual stage; they are not a true phylogenetic group."
+      },
+      {
+        "misconception": "Confusion about Fungi: General introduction and characteristic features of phycomycetes, ascomycetes, basidiomycetes and deuteromycetes",
+        "clarification": "Yeast (Saccharomyces) is an Ascomycete; it reproduces by budding (asexual) but also by forming ascospores."
+      },
+      {
+        "misconception": "Confusion about Fungi: General introduction and characteristic features of phycomycetes, ascomycetes, basidiomycetes and deuteromycetes",
+        "clarification": "Rhizopus (bread mould) is a Phycomycete; it reproduces by sporangiospores, not by sexual spores in the lab."
+      },
+      {
+        "misconception": "Confusion about Fungi: General introduction and characteristic features of phycomycetes, ascomycetes, basidiomycetes and deuteromycetes",
+        "clarification": "Mushrooms (Agaricus) are Basidiomycetes; the visible mushroom is the fruiting body of the mycelium."
+      },
+      {
+        "misconception": "**Ascospore vs basidiospore",
+        "clarification": "** ascospores form INSIDE a sac (ascus, usually 8); basidiospores form OUTSIDE on a club (basidium, usually 4). Endogenous vs exogenous is the one-line separator."
+      },
+      {
+        "misconception": "**Hypha vs mycelium",
+        "clarification": "** hypha = one filament; mycelium = the entire mass of hyphae."
+      },
+      {
+        "misconception": "**Deuteromycetes are not a natural class",
+        "clarification": "** they are a temporary holding group of fungi whose sexual phase is unknown — mostly ascomycetes in reality."
+      },
+      {
+        "misconception": "**Yeast is unicellular but still a fungus",
+        "clarification": "** it is an ascomycete; unicellularity does not disqualify it."
+      },
+      {
+        "misconception": "**Coenocytic vs septate",
+        "clarification": "** coenocytic = one continuous tube with many nuclei (phycomycetes); septate = divided by cross-walls with pores (ascomycetes, basidiomycetes)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Fungi = F-H-C (Heterotrophic, Chitin wall) — remember \"Fungi Hates Cellulose\".",
+    "Asco = sac; Basidio = club; Deutero = imperfect.",
+    "Phyco = lower (water moulds, bread moulds).",
+    "Yeast is an Ascomycete that reproduces asexually by budding and sexually by forming ascospores inside an asc — name both when asked why yeast is a sac fungus.",
+    "Draw and label Penicillium (conidiophore, conidia, sterigmata) — very common.",
+    "Tabulate four fungal groups (spore, example, use).",
+    "Explain why fungi are not plants with three chemical facts: heterotrophic absorption (no photosynthesis), chitin cell walls (not cellulose) and glycogen storage (not starch).",
+    "Describe the economic importance of fungi (5 points).",
+    "Differentiate asexual and sexual reproduction in fungi.",
+    "\"Zyg-A-B-D\" order: Phyco → Asco → Basidio → Deutero (zygospore → ascospore → basidiospore → none).",
+    "\"8 inside, 4 outside\" — ascus vs basidium spore counts.",
+    "Most-tested: general characteristics + examples (2024), class table, economic importance lists.",
+    "Diagram-worthy: Mucor sporangium, yeast budding, Agaricus basidiocarp sections, Penicillium conidiophore."
+  ],
+  "timeSavers": [
+    "Fungi are eukaryotic, heterotrophic, chitin cell wall, no chloroplasts.",
+    "Four groups: Phycomycetes, Ascomycetes, Basidiomycetes, Deuteromycetes.",
+    "Body = mycelium (hyphae); reproduction = asexual (spores/budding) + sexual.",
+    "Ascomycetes → asci; Basidiomycetes → basidia.",
+    "Economic roles: decomposers, food, medicine, industry; harmful: diseases, crop blights.",
+    "Fungi ≠ plants: heterotrophic, chitin wall, absorptive nutrition.",
+    "NEB frequently asks for a labelled diagram of Penicillium (conidiophore, conidia, sterigmata).",
+    "Memorise the four fungal groups with one example each and their spore type.",
+    "The distinction between Ascomycetes (asci) and Basidiomycetes (basidia) is a common short-answer.",
+    "Economic importance questions: give 3 beneficial and 3 harmful examples.",
+    "Memorise the four fungal groups: name, spore type, example, one use.",
+    "Draw Penicillium and Rhizopus from memory.",
+    "Learn the asexual vs sexual reproduction modes in fungi.",
+    "List economic importance: food, medicine, industry, ecology, disease.",
+    "Four fungal groups — Phycomycetes (zygomycetes, coenocytic hyphae: Mucor, Rhizopus), Ascomycetes (sac fungi, ascospores in asci: yeast, Penicillium), Basidiomycetes (club fungi, basidiospores on basidia: mushrooms, rusts), Deuteromycetes (imperfect fungi, sexual stage unknown: Alternaria, Colletotrichum). Example: Penicillium's asci and conidial brush structure place it in Ascomycetes — the antibiotic fungus is a sac fungus.",
+    "Chitin cell wall — fungal walls are chitin (N-acetylglucosamine polymer), not cellulose; this is one of the decisive chemical reasons fungi are NOT plants. Example: chitin is the same polymer as insect exoskeletons — fungi and arthropods share chemistry that plants never had.",
+    "Mycelium & hyphae — the body is a mesh of hyphal filaments (tubular, walled or coenocytic); mycelium can span meters underground; haustoria invade host cells in parasites. Example: one Armillaria mycelium in Oregon spans ~9 km² — the largest living organism on Earth is a fungus.",
+    "Asci vs basidia — Ascomycetes produce meiospores INTERNALLY in sac-like asci (usually 8 ascospores); Basidiomycetes produce them EXTERNALLY on club-shaped basidia (usually 4 basidiospores). Example: cutting a mushroom cap reveals gills lined with basidia — the club you see on the gill surface is the spore factory.",
+    "Asexual & sexual reproduction — asexual: conidia, budding (yeast), fragmentation, zoospores (Phycomycetes); sexual: plasmogamy → dikaryon → karyogamy → meiosis yielding asci/basidia. Example: yeast buds exponentially in sugar solution (asexual) but forms asci only under starvation — reproduction switches with environment.",
+    "Economic importance — beneficial: antibiotics (penicillin), foods (bread yeast, mushrooms, blue cheese), enzymes, steroids conversion; harmful: rusts and smuts (wheat losses), aflatoxin (Aspergillus), ringworm, food spoilage. Example: cyclosporin from a soil fungus made organ transplantation possible — an immunosuppressant from a mould.",
+    "Decomposer role — fungi are the primary decomposers of lignin and cellulose (bacteria cannot digest lignin efficiently); they recycle forest carbon and return nutrients to soil. Example: a fallen log becomes soil because white-rot fungi dismantle its lignin — without fungi, forests would bury themselves in their own dead wood.",
+    "Fungi: chitin wall, absorptive heterotrophs, glycogen reserve, mycelium of hyphae, spore reproduction, chief decomposers.",
+    "Phycomycetes: coenocytic, sporangiospores, zygospores/oospores — Mucor, Phytophthora.",
+    "Ascomycetes: septate, conidia, ascospores inside ascus (8), ascocarp — yeast, Penicillium.",
+    "Basidiomycetes: septate dikaryotic, basidiospores outside basidium (4), basidiocarp, clamp connections — Agaricus, Puccinia, Ustilago.",
+    "Deuteromycetes: sexual stage unknown, conidia — Penicillium, Alternaria, Fusarium.",
+    "Economic: yeast (bread/alcohol), Penicillium (penicillin), Agaricus (food), mycorrhiza (agriculture) vs Puccinia/Ustilago (crops), Aspergillus (spoilage), Candida (thrush), Amanita (poison).",
+    "2024 asked fungi's general characteristics with one beneficial and one harmful example (2m) — a compact but exacting question: definition features + two named examples.",
+    "\"Classify the four classes with spore type\" is the core exam skill — build the four-column table from memory.",
+    "**External digestion:** fungi secrete hydrolytic enzymes into the substrate and absorb the digested products — the defining nutritional act of the kingdom."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Why are fungi placed in a separate kingdom rather than with plants?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Differentiate Phycomycetes from Deuteromycetes (4 points).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe the structure of a Penicillium conidiophore.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain the role of fungi in the decomposition cycle.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "What is the significance of the chitin cell wall in fungi?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Short answer (2m):** What is a mycelium?\n\n**Answer.** The **mass of hyphae** — branching filaments — that forms the body of a fungus. Each hypha is a tube that **grows at its tip**; in lower fungi it is one continuous multinucleate tube (coenocytic), in higher fungi it is divided by **septa**.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Short answer (2m):** Distinguish ascocarp and basidiocarp.\n\n**Answer.**\n\n| Basis | Ascocarp | Basidiocarp |\n|---|---|---|\n| Class | Ascomycetes | Basidiomycetes |\n| Spore-bearing organ | **Ascus** — a sac of (usually 8) **endogenous ascospores** | **Basidium** — a club bearing 4 **exogenous basidiospores** |\n| Example | Cup fungus, morel | Mushroom cap, bracket fungus |",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Long answer (5m):** Classify fungi into four classes with characters and examples.\n\n**Answer.**\n\n| Class | Mycelium | Asexual spore | Sexual spore | Fruiting body | Examples |\n|---|---|---|---|---|---|\n| **Phycomycetes** | Coenocytic (aseptate, multinucleate) | Sporangiospores in sporangia | Zygospore (conjugation) or oospore | None specialised | *Mucor*, *Rhizopus*, *Phytophthora* |\n| **Ascomycetes** | Septate | Conidia (exogenous) | **Ascospores inside an ascus** (8) | Ascocarp | Yeast, *Penicillium*, cup fungi |\n| **Basidiomycetes** | Septate, often **dikaryotic** (clamp connections) | Conidia rare | **Basidiospores exogenous on a basidium** (4) | Basidiocarp | *Agaricus* (mushroom), *Puccinia* (rust), *Ustilago* (smut) |\n| **Deuteromycetes** (imperfect) | Septate | Conidia | **Sexual stage unknown/not observed** | None | *Alternaria*, *Fusarium*, *Colletotrichum* |\n\nThe classification runs on the sexual spore: zygospore → ascospore → basidiospore → unknown.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The cell wall of fungi is made of:",
+      "options": [
+        "Cellulose",
+        "Chitin",
+        "Peptidoglycan",
+        "Silica"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Penicillium belongs to which fungal group?",
+      "options": [
+        "Phycomycetes",
+        "Ascomycetes",
+        "Basidiomycetes",
+        "Deuteromycetes"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The spore-bearing structure of Basidiomycetes is called:",
+      "options": [
+        "Ascus",
+        "Basidium",
+        "Sporangium",
+        "Conidium"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which of the following is an example of Deuteromycetes?",
+      "options": [
+        "Saccharomyces",
+        "Agaricus",
+        "Aspergillus",
+        "Rhizopus"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The fungal cell wall is made chiefly of:",
+      "options": [
+        "Cellulose",
+        "Chitin",
+        "Pectin",
+        "Lignin"
+      ],
+      "answer": "B",
+      "explanation": "Chitin (fungal cellulose) — a nitrogen-containing polysaccharide — is the wall polymer of fungi, distinct from cellulose in plants.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Ascospores are produced:",
+      "options": [
+        "Outside the basidium",
+        "Inside the ascus",
+        "In sporangia",
+        "Naked on conidiophores"
+      ],
+      "answer": "B",
+      "explanation": "Ascospores (usually 8) form inside the sac-like ascus; basidiospores (usually 4) form outside the basidium.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which fungus class has a coenocytic (aseptate) mycelium?",
+      "options": [
+        "Ascomycetes",
+        "Basidiomycetes",
+        "Phycomycetes",
+        "Deuteromycetes"
+      ],
+      "answer": "C",
+      "explanation": "Phycomycetes (lower fungi) have continuous multinucleate hyphae without septa — like Mucor.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Fungi imperfecti is another name for:",
+      "options": [
+        "Phycomycetes",
+        "Ascomycetes",
+        "Basidiomycetes",
+        "Deuteromycetes"
+      ],
+      "answer": "D",
+      "explanation": "Their sexual (perfect) stage is unknown, hence 'imperfect'; most are ascomycetes awaiting discovery of their sexual phase.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Penicillin is obtained from:",
+      "options": [
+        "Aspergillus niger",
+        "Penicillium notatum",
+        "Saccharomyces cerevisiae",
+        "Rhizopus stolonifer"
+      ],
+      "answer": "B",
+      "explanation": "Penicillium notatum/chrysogenum produce penicillin — discovered by Fleming (1928).",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The typical number of basidiospores on a basidium is:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "B",
+      "explanation": "Four basidiospores form externally on each basidium of basidiomycetes.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Late blight of potato is caused by:",
+      "options": [
+        "Puccinia",
+        "Ustilago",
+        "Phytophthora infestans",
+        "Alternaria"
+      ],
+      "answer": "C",
+      "explanation": "Phytophthora infestans (a phycomycete) caused the potato late blight behind the Irish famine (1845).",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which is a beneficial fungal role?",
+      "options": [
+        "Aflatoxin production",
+        "Mycorrhizal mineral uptake",
+        "Ring worm infection",
+        "Wood rot"
+      ],
+      "answer": "B",
+      "explanation": "Mycorrhizal fungi extend root absorption for water and minerals — a mutualism vital to most plants.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Fungi are eukaryotic, heterotrophic, chitin cell wall, no chloroplasts.",
+      "Four groups: Phycomycetes, Ascomycetes, Basidiomycetes, Deuteromycetes.",
+      "Body = mycelium (hyphae); reproduction = asexual (spores/budding) + sexual.",
+      "Ascomycetes → asci; Basidiomycetes → basidia.",
+      "Economic roles: decomposers, food, medicine, industry; harmful: diseases, crop blights.",
+      "Fungi ≠ plants: heterotrophic, chitin wall, absorptive nutrition.",
+      "Four fungal groups — Phycomycetes (zygomycetes, coenocytic hyphae: Mucor, Rhizopus), Ascomycetes (sac fungi, ascospores in asci: yeast, Penicillium), Basidiomycetes (club fungi, basidiospores on basidia: mushrooms, rusts), Deuteromycetes (imperfect fungi, sexual stage unknown: Alternaria, Colletotrichum). Example: Penicillium's asci and conidial brush structure place it in Ascomycetes — the antibiotic fungus is a sac fungus.",
+      "Chitin cell wall — fungal walls are chitin (N-acetylglucosamine polymer), not cellulose; this is one of the decisive chemical reasons fungi are NOT plants. Example: chitin is the same polymer as insect exoskeletons — fungi and arthropods share chemistry that plants never had.",
+      "Mycelium & hyphae — the body is a mesh of hyphal filaments (tubular, walled or coenocytic); mycelium can span meters underground; haustoria invade host cells in parasites. Example: one Armillaria mycelium in Oregon spans ~9 km² — the largest living organism on Earth is a fungus.",
+      "Asci vs basidia — Ascomycetes produce meiospores INTERNALLY in sac-like asci (usually 8 ascospores); Basidiomycetes produce them EXTERNALLY on club-shaped basidia (usually 4 basidiospores). Example: cutting a mushroom cap reveals gills lined with basidia — the club you see on the gill surface is the spore factory.",
+      "Asexual & sexual reproduction — asexual: conidia, budding (yeast), fragmentation, zoospores (Phycomycetes); sexual: plasmogamy → dikaryon → karyogamy → meiosis yielding asci/basidia. Example: yeast buds exponentially in sugar solution (asexual) but forms asci only under starvation — reproduction switches with environment.",
+      "Economic importance — beneficial: antibiotics (penicillin), foods (bread yeast, mushrooms, blue cheese), enzymes, steroids conversion; harmful: rusts and smuts (wheat losses), aflatoxin (Aspergillus), ringworm, food spoilage. Example: cyclosporin from a soil fungus made organ transplantation possible — an immunosuppressant from a mould."
+    ],
+    "saq5Marks": [
+      "Fungi are eukaryotic, heterotrophic, chitin cell wall, no chloroplasts.",
+      "Four groups: Phycomycetes, Ascomycetes, Basidiomycetes, Deuteromycetes.",
+      "Body = mycelium (hyphae); reproduction = asexual (spores/budding) + sexual.",
+      "Ascomycetes → asci; Basidiomycetes → basidia.",
+      "Economic roles: decomposers, food, medicine, industry; harmful: diseases, crop blights."
+    ],
+    "laq8Marks": [
+      "Fungi are eukaryotic, heterotrophic, chitin cell wall, no chloroplasts.",
+      "Four groups: Phycomycetes, Ascomycetes, Basidiomycetes, Deuteromycetes.",
+      "Body = mycelium (hyphae); reproduction = asexual (spores/budding) + sexual.",
+      "Ascomycetes → asci; Basidiomycetes → basidia.",
+      "Economic roles: decomposers, food, medicine, industry; harmful: diseases, crop blights.",
+      "Fungi ≠ plants: heterotrophic, chitin wall, absorptive nutrition.",
+      "Four fungal groups — Phycomycetes (zygomycetes, coenocytic hyphae: Mucor, Rhizopus), Ascomycetes (sac fungi, ascospores in asci: yeast, Penicillium), Basidiomycetes (club fungi, basidiospores on basidia: mushrooms, rusts), Deuteromycetes (imperfect fungi, sexual stage unknown: Alternaria, Colletotrichum). Example: Penicillium's asci and conidial brush structure place it in Ascomycetes — the antibiotic fungus is a sac fungus.",
+      "Chitin cell wall — fungal walls are chitin (N-acetylglucosamine polymer), not cellulose; this is one of the decisive chemical reasons fungi are NOT plants. Example: chitin is the same polymer as insect exoskeletons — fungi and arthropods share chemistry that plants never had."
+    ],
+    "mcqCheck": {
+      "question": "The cell wall of fungi is made of:",
+      "options": [
+        "Cellulose",
+        "Chitin",
+        "Peptidoglycan",
+        "Silica"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The cell wall of fungi is made of:",
+    "saq": "5-mark SAQ: Fungi are a distinct kingdom of eukaryotic, heterotrophic organisms with chitin cell walls and absorptive nutrition. They are classified into four major groups — Phycomycetes (lower, aseptate), Ascomycetes (sac fungi), Basidiomycetes (club fungi), and Deuteromycetes (imperfect). Their roles as decomposers, food sources, medicine producers (antibiotics), and industrial agents make them ecologically and economically vital. NEB examinations focus on the four-group classification, structure of Penicillium, and economic importance. Use Fungal cell wall: chitin (N-acetylglucosamine polymer). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Fungi: General introduction and characteristic features of phycomycetes, ascomycetes, basidiomycetes and deuteromycetes\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 21,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/floral-diversity/02-fungi-general-introduction-and-characteristic-features.json",
+      "content/notes/concepts/class-11/biology/floral-diversity/03-fungi-general-introduction-and-characteristic-features-of-phycomycetes-ascomycetes-basidiomycete.json"
+    ]
+  },
+  "emptySlots": []
+}

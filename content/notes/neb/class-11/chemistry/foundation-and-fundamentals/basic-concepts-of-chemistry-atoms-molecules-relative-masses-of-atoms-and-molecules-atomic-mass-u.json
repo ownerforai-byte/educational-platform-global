@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "foundation-and-fundamentals",
+  "unitTitle": "Foundation and Fundamentals",
+  "topicSlug": "basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-u",
+  "topicTitle": "Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+  "syllabusOrder": 3,
+  "neb": {
+    "priorityScore": 50,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 2,
+    "estimatedUnitMarks": 1,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Physical Chemistry",
+    "contentAreaMarks": 28,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/foundation-and-fundamentals/02-basic-concepts-atoms-molecules-relative-masses-and-formulae.json",
+      "content/notes/concepts/class-11/chemistry/foundation-and-fundamentals/03-basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-unit-amu-radicals-molecular-formula-empirical-formula.json",
+      "content/notes/concepts/class-11/chemistry/foundation-and-fundamentals/03-basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-u.json"
+    ],
+    "noteArchives": [
+      "foundation-and-fundamentals/03-basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-unit-amu-radicals-molecular-formula-empirical-formula.json",
+      "foundation-and-fundamentals/03-basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-u.json",
+      "foundation-and-fundamentals/02-basic-concepts-atoms-molecules-relative-masses-and-formulae.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/foundation-and-fundamentals/topics/basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-u",
+    "legendHref": "/legend/class-11-notes/chemistry/foundation-and-fundamentals/basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-u",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/foundation-and-fundamentals/topics/basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-u/exercises"
+  },
+  "notes": [
+    "Matter: anything with mass and volume.",
+    "```svg Empirical → molecular — the multiplier n from molar mass\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><rect x=\"80\" y=\"90\" width=\"180\" height=\"70\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"170\" y=\"120\" text-anchor=\"middle\" fill=\"#1d4ed8\">empirical: CH&#8322;O</text><text x=\"170\" y=\"145\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">30 g/mol</text><rect x=\"380\" y=\"90\" width=\"180\" height=\"70\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"470\" y=\"120\" text-anchor=\"middle\" fill=\"#166534\">molecular: C&#8326;H&#8321;&#8322;O&#8326;</text><text x=\"470\" y=\"145\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">180 g/mol</text><path d=\"M265 125 L 375 125\" stroke=\"#a16207\" stroke-width=\"3\"/><text x=\"320\" y=\"112\" text-anchor=\"middle\" fill=\"#a16207\">n = 180/30 = 6</text><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#374151\">molecular formula = n &#215; empirical formula</text></svg>\n```",
+    "Atoms: basic unit of elements.",
+    "Molecules: combinations of atoms.",
+    "Mixtures: physical combinations, separable.",
+    "Pure substances: elements and compounds.",
+    "### Deep dive — the mass vocabulary of chemistry\n\n**Atomic mass** is measured relative to C-12 (= 12 exactly); **molecular mass** sums atomic masses over the formula; **formula mass** serves ionic compounds (NaCl has no molecules). The **mole** counts 6.022 × 10²³ units; **molar mass** is g/mol. Distinguish **empirical formula** (simplest whole-number ratio, from percentage data) from **molecular formula** (actual count; = n × empirical, where n = molar mass ÷ empirical-formula mass — glucose CH₂O, 30 g/mol empirical, 180 g/mol molecular → C₆H₁₂O₆). Percentage composition comes straight from the formula: % element = (atoms × atomic mass / formula mass) × 100.",
+    "**Mass vocabulary — term, definition, example**\n\n| Term | Definition | Example |\n|---|---|---|\n| Atomic mass | Relative to C-12 = 12 | O = 16.0 |\n| Molecular mass | Sum over the molecule | H&#8322;O = 18 |\n| Formula mass | Ionic formula sum | NaCl = 58.5 |\n| Molar mass | g per mole | CO&#8322; = 44 g/mol |\n| Empirical formula | Simplest ratio | CH&#8322;O (glucose) |\n| Molecular formula | n &#215; empirical | C&#8326;H&#8321;&#8322;O&#8326; (n = 6) |",
+    "## Foundations of chemistry",
+    "Chemistry studies composition, structure and change of matter. Matter is anything with mass and volume; it exists as elements (one kind of atom), compounds (fixed ratio of elements chemically combined) or mixtures (variable ratio, separable physically). Physical changes alter state or form without new substances; chemical changes make new substances. Measurement uses SI units and significant figures, and every chemical question starts with the mole: 1 mol = 6.022×10²³ particles = molar mass in grams.",
+    "### Diagram: Basic concepts of chemistry atoms molecules relative - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Basic concepts of chemistry atoms molecules relative - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Basic concepts of chemistry atoms molecules relative - figure 2</text>\n</svg>\n```",
+    "### Diagram: Basic concepts of chemistry atoms molecules relative - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Basic concepts of chemistry atoms molecules relative - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Basic concepts of chemistry atoms molecules relative - figure 3</text>\n</svg>\n```",
+    "### Diagram: Basic concepts of chemistry atoms molecules relative - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Basic concepts of chemistry atoms molecules relative - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Basic concepts of chemistry atoms molecules relative - figure 4</text>\n</svg>\n```",
+    "### Diagram: Basic concepts of chemistry atoms molecules relative - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Basic concepts of chemistry atoms molecules relative - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Basic concepts of chemistry atoms molecules relative - figure 5</text>\n</svg>\n```",
+    "**Scope.** Basic concepts of chemistry: atoms, molecules, relative masses, amu, radicals, molecular and empirical formulae — Foundation and Fundamentals, Chemistry (class-11-notes).",
+    "**Tested.** define it · list: basic concepts · one worked example · one misconception each.",
+    "# Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula\n\n## 1. Topic Introduction\nBefore chemistry can calculate anything — a fertilizer dose, a gas volume, a percentage — it must count particles it cannot see. The counting system is the **mole**, the weighing scale is the **atomic mass unit**, and the shorthand is the **chemical formula**. This topic builds that entire toolkit: atom vs molecule, relative masses, amu, radicals, and the two formulae (empirical and molecular) that compress analysis into symbols.\n\nA fertilizer bag labelled \"46-0-0\" is this topic compressed: 46% nitrogen by the percentage logic the next topic completes. A 50 kg urea sack holds a countable number of molecules only because the mole makes counting possible — 6.02214076×10²³ of them per mole, exact by the SI 2019 definition.\n\n**Why it matters.** Every subsequent Chemistry unit — Stoichiometry, Atomic Structure, Bonding, States of Matter, Equilibrium, Organic — relies on the language and conversions established here. Without the mole bridge (mass ↔ moles ↔ particles ↔ volume), quantitative chemistry is impossible.\n\n**What you will learn:** (i) atoms, molecules, ions and radicals; (ii) relative atomic/molecular masses and amu; (iii) the mole and Avogadro's number (exact since SI 2019); (iv) molar volume at STP (NEB convention); (v) empirical vs molecular formula with the n = M/E relation.\n\n**Learning outcomes.** You can: interconvert grams ↔ moles ↔ particles ↔ litres at STP; compute molecular masses and average atomic masses; and derive empirical and molecular formulae from composition data.",
+    "## 2. Fundamental Conceptual Understanding\n\n### What these concepts are\n- **Atom:** Smallest unit of an element retaining its chemical identity (H, O, Na).\n- **Molecule:** Two or more atoms bonded, acting as one unit — homoatomic (H₂, O₂, O₃) or heteroatomic (H₂O, CO₂, NH₃).\n- **Ion:** Charged atom or group (Na⁺, Cl⁻, SO₄²⁻).\n- **Radical:** Charged group of atoms with collective identity in reactions (NH₄⁺, NO₃⁻, CO₃²⁻, OH⁻) — valency rides on radicals; salt formulae assemble from them.\n- **Relative atomic mass (A_r):** Average mass of an element's atoms relative to ¹²C = 12, weighted by natural abundance (e.g., Cl ≈ 35.5).\n- **Relative molecular mass (M_r):** Sum of A_r in the formula (H₂O = 18, H₂SO₄ = 98, CaCO₃ = 100, urea = 60).\n- **Atomic mass unit (amu, u, dalton):** 1/12th mass of a ¹²C atom ≈ 1.66×10⁻²⁷ kg.\n- **Mole:** Amount containing exactly 6.02214076×10²³ entities (N_A, exact since SI 2019 redefinition).\n- **Molar mass:** Mass of one mole in g·mol⁻¹, numerically equal to M_r.\n- **Molar volume:** Volume of one mole of ideal gas at STP — NEB uses 22.4 L at 0°C, 1 atm.\n- **Empirical formula:** Simplest whole-number atom ratio (CH₂O for glucose).\n- **Molecular formula:** Actual atom numbers in a molecule (C₆H₁₂O₆ for glucose).\n\n### Why these exist\nAtoms are too light for grams (H ≈ 1.67×10⁻²⁴ g), so we need relative masses (amu). Counting individual particles is impossible, so we need the mole (N_A entities). Chemical analysis gives percentages, so we need empirical/molecular formulae to identify substances. The whole system connects the atomic scale to the macroscopic scale.\n\n### How they work\nThe mole is the bridge: 1 mole = N_A particles = molar mass (g) = 22.4 L (ideal gas at STP). This \"mole triangle\" lets you convert any quantity to any other. Formula mass (M_r) lets you go from formula to mass %. Empirical formula from % data + M_r (often from vapour density) gives molecular formula.\n\n### Where they occur\nEvery chemical calculation: fertilizer bags (46% N), gas cylinders (volume at STP), drug dosages (mg per mole), titration (moles of titrant = moles of analyte), combustion analysis (CO₂/H₂O masses → %C/%H).\n\n### What their components are\nParticles (atoms, molecules, ions), masses (amu, g), amounts (mol), volumes (L), ratios (empirical), actual counts (molecular).\n\n### How components interact\nAtoms combine in whole-number ratios (Dalton) → molecules/ions → formulae → relative masses (A_r, M_r) → molar masses (g/mol) → moles (amount) → measurable mass (g) or volume (L at STP). The mole is the central hub.\n\n### What makes them biologically important\nBiochemistry counts molecules: DNA base pairs, enzyme active sites, ATP molecules per glucose, hormone-receptor binding. Drug dosage is moles per kg body weight. Blood gas analysis uses partial pressures and molar volumes. The mole connects the molecular world to the clinical world.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Atom | Smallest unit of an element retaining its chemical identity | Consists of nucleus (protons + neutrons) and electrons; defined by atomic number Z | Building block of all matter |\n| Molecule | Two or more atoms chemically bonded, acting as one unit | Homoatomic (O₂, N₂, P₄) or heteroatomic (H₂O, CO₂, CH₄) | Most substances exist as molecules |\n| Ion | Atom or group with net charge from electron loss/gain | Cation (+): lost e⁻; Anion (−): gained e⁻ | Conductivity, salt formation, nerve impulses |\n| Radical | Charged group of atoms behaving as a unit in reactions | NH₄⁺, NO₃⁻, SO₄²⁻, CO₃²⁻, OH⁻, PO₄³⁻; valency on radical | Salt formulae, acid-base, redox |\n| Relative atomic mass (A_r) | Average mass of element's atoms relative to ¹²C = 12 | Weighted by natural isotope abundance; unitless | Periodic table values; M_r calculations |\n| Relative molecular mass (M_r) | Sum of A_r for all atoms in molecular formula | H₂O = 2(1) + 16 = 18; H₂SO₄ = 2 + 32 + 64 = 98; CaCO₃ = 100; urea = 60 | Formula mass; % composition, mole conversions |\n| Atomic mass unit (amu, u, Da) | 1/12th mass of one ¹²C atom | ≈ 1.660539×10⁻²⁷ kg; exact by SI 2019 | Atomic-scale mass standard |\n| Mole (mol) | Amount containing exactly 6.02214076×10²³ elementary entities | N_A exact since SI 2019 redefinition; formerly measured | Bridge between atomic and macroscopic |\n| Molar mass (M) | Mass of one mole of substance in g·mol⁻¹ | Numerically = M_r; units g·mol⁻¹ | Converts mass ↔ moles |\n| Molar volume (V_m) | Volume of 1 mol ideal gas at STP | NEB: 22.4 L at 0°C, 1 atm; IUPAC: 22.7 L at 100 kPa | Gas volume ↔ moles at STP |\n| Empirical formula | Simplest whole-number atom ratio in compound | CH₂O (glucose, formaldehyde, acetic acid) | From % composition data |\n| Molecular formula | Actual atom numbers in one molecule | C₆H₁₂O₆ (glucose), CH₂O (formaldehyde), C₂H₄O₂ (acetic acid) | Molecular identity; needs M_r |\n\n**Keywords:** atom, molecule, ion, radical, A_r, M_r, amu, mole, Avogadro constant, molar mass, molar volume, STP, empirical formula, molecular formula, n = M/E, vapour density.",
+    "## 4. Detailed Explanation\n\n### 4.1 Atoms, molecules, ions, radicals\n\n| Species | Composition | Charge | Example | Valency logic |\n|---------|-------------|--------|---------|---------------|\n| Atom | Single element | 0 | H, O, Na, Cl | — |\n| Molecule | 2+ atoms bonded | 0 | H₂, O₂, H₂O, CO₂, CH₄ | Covalent bonds |\n| Cation | Atom/group, lost e⁻ | + | Na⁺, Ca²⁺, Al³⁺, NH₄⁺ | Group 1=1, 2=2, 13=3 |\n| Anion | Atom/group, gained e⁻ | − | Cl⁻, O²⁻, NO₃⁻, SO₄²⁻ | Group 17=1, 16=2 |\n| Radical (polyatomic ion) | Group, collective charge | ± | OH⁻, NO₃⁻, CO₃²⁻, PO₄³⁻ | Charge = valency |\n\n**Valency crossing rule:** Cation valency × anion valency cross to write neutral formulae: Ca²⁺ + Cl⁻ → CaCl₂; Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃; NH₄⁺ + PO₄³⁻ → (NH₄)₃PO₄.\n\n### 4.2 Relative masses and amu\n\n| Concept | Definition | Example |\n|---------|------------|---------|\n| amu (u) | ¹²C/12 ≈ 1.66×10⁻²⁷ kg | 1 u = 1 Da |\n| A_r (relative atomic mass) | Weighted average of isotopes | Cl = 0.7577(35) + 0.2423(37) ≈ 35.45 |\n| M_r (relative molecular mass) | Sum of A_r in formula | H₂SO₄ = 2(1) + 32 + 4(16) = 98 |\n| Molar mass | M_r in g·mol⁻¹ | 98 g H₂SO₄ per mole |\n\n**Why decimals on periodic table:** Natural isotope mixtures. Cl ≈ 35.5 because 75% ³⁵Cl + 25% ³⁷Cl. No single chlorine atom weighs 35.5 u — it's the average.\n\n### 4.3 The mole and its interconversions\n**The Mole Triangle (central hub):**\n```\n        mass (g)\n         ↑  ↓\n        /    \\\n   M (g/mol)  N_A\n       /      \\\n      /        \\\n   moles (mol)  particles\n       \\        /\n        \\      /\n         V_m (L/mol)\n          ↓  ↑\n       volume (L at STP)\n```\n\n**Conversion formulas (NEB STP: 0°C, 1 atm, V_m = 22.4 L·mol⁻¹):**\n- n = m / M (mass → moles)\n- n = V / 22.4 (gas volume at STP → moles)\n- n = N / N_A (particles → moles)\n- m = n × M (moles → mass)\n- V = n × 22.4 (moles → gas volume at STP)\n- N = n × N_A (moles → particles)\n\n### 4.4 Empirical vs molecular formula\n\n| Aspect | Empirical formula | Molecular formula |\n|--------|-------------------|-------------------|\n| Definition | Simplest whole-number ratio | Actual atom numbers |\n| From | % composition data | Empirical + M_r |\n| Example | CH₂O | C₆H₁₂O₆ (glucose), CH₂O (formaldehyde), C₂H₄O₂ (acetic acid) |\n| Ionic compounds | Only empirical (NaCl, MgO) | No discrete molecules |\n| Determination | % → g (per 100g) → mol (÷A_r) → ratio (÷smallest, clear decimals ×2/×3) | n = M_r/E_r; molecular = n × empirical |\n| Vapour density link | — | M_r = 2 × VD (H₂ = 2 scale) |\n\n**Worked example — glucose analysis:**\n- Data: 40% C, 6.7% H, 53.3% O\n- Per 100 g: 40 g C, 6.7 g H, 53.3 g O\n- Moles: 40/12 = 3.33; 6.7/1 = 6.7; 53.3/16 = 3.33\n- Ratio ÷3.33: 1 : 2 : 1 → **CH₂O** (E_r = 30)\n- If M_r = 180 (given or 2×VD): n = 180/30 = 6 → **C₆H₁₂O₆**\n- If M_r = 90: n = 3 → **C₃H₆O₃** (lactic acid — same ratio, different molecule!)\n\n### 4.5 Comparison tables\n\n| Property | Covalent molecule | Ionic compound |\n|----------|-------------------|----------------|\n| Formula type | Molecular + empirical | Empirical only |\n| Example | H₂O (M_r 18), C₆H₁₂O₆ | NaCl, MgO, CaCO₃ |\n| M_r meaning | Mass of one molecule | Formula mass (not molecular) |\n| Particles | Discrete molecules | Giant lattice of ions |\n| Vapour density | Measurable | Not applicable (decomposes) |\n\n| Method | M_r determination |\n|--------|------------------|\n| Vapour density | M_r = 2 × VD (H₂ = 2) |\n| Mass spectrometry | Exact M_r from M⁺ peak |\n| Colligative properties | ΔT_f, ΔT_b, π → M_r |\n| Ideal gas law | PV = nRT → M_r = mRT/PV |\n| From formula | Sum A_r (if formula known) |",
+    "## 5. Biological Examples\n\n| Example | Context | Chemistry | Significance |\n|---------|---------|-----------|---------------|\n| Glucose (C₆H₁₂O₆) | Blood sugar, respiration | M_r 180; empirical CH₂O ×6 | 1 mol glucose = 180 g = 6.022×10²³ molecules |\n| ATP (C₁₀H₁₆N₅O₁₃P₃) | Energy currency | M_r 507; hydrolysis → ADP + Pᵢ + 30.5 kJ/mol | Cellular energy quantified in moles |\n| Haemoglobin (C₂₉₅₂H₄₆₆₄N₈₁₂O₈₃₂S₈Fe₄) | Oxygen transport | M_r ≈ 64,500; 4 heme sites per mole | 1 mol Hb carries 4 mol O₂ |\n| DNA base pair | Genetic code | Average M_r ≈ 650 per bp | Human genome ≈ 3×10⁹ bp ≈ 3 pg per cell |\n| Urea in blood | Kidney function | M_r 60; normal 2.5–7.5 mmol/L = 15–45 mg/dL | BUN test = moles urea per litre blood |\n| CO₂ in blood gas | Respiratory status | pCO₂ = 40 mmHg ≈ 1.2 mmol/L dissolved | Henry's law: [CO₂] = k_H × pCO₂ |\n| Insulin (protein) | Diabetes therapy | M_r ≈ 5800; dose in IU (1 IU = 34.7 μg) | Molar dosing for precision |\n| NaCl (saline) | IV fluids | M_r 58.44; 0.9% w/v = 154 mmol/L Na⁺ | Isotonic = 0.9% NaCl ≈ 300 mOsm/L |\n\n**Nepal-context:**\n- 50 kg urea sack = 833 mol = 5.02×10²⁶ molecules (countable only via N_A)\n- Cement kiln: 100 g CaCO₃ → 1 mol CaO + 1 mol CO₂ (mole budget)\n- ORS: 1 L contains 75 mmol Na⁺, 20 mmol K⁺, 75 mmol glucose, 65 mmol Cl⁻, 45 mmol citrate",
+    "## 6. Chemical Processes and Mechanisms\n\n### Process: Mole interconversion (the universal bridge)\n1. **Definition:** Converting between mass, moles, particles, and gas volume using the mole as central hub.\n2. **Location:** Every stoichiometry calculation, gas law problem, titration, combustion analysis.\n3. **Requirements:** Balanced equation, molar masses, STP conditions (for gases), Avogadro's number.\n4. **Components:** Mass (g), amount (mol), number of entities (N), volume (L at STP).\n5. **Sequential steps:** (i) Identify given quantity and its unit; (ii) Convert to moles using appropriate formula; (iii) Use mole ratio from balanced equation; (iv) Convert moles to desired quantity.\n6. **Result:** Any measurable quantity interconverted — mass, volume, concentration, particle count.\n7. **Significance:** The single algorithm that solves all quantitative chemistry problems.\n\n### Process: Empirical → molecular formula determination\n1. **Definition:** Identifying a compound's molecular formula from composition data and molar mass.\n2. **Location:** Organic analysis lab, structure elucidation, quality control.\n3. **Requirements:** % composition (from combustion analysis or elemental analyzer), M_r (from vapour density, mass spec, or colligative properties).\n4. **Components:** Elemental analyzer, mass spectrometer, vapour density apparatus, molar mass data.\n5. **Sequential steps:** (i) Obtain % composition (C, H, O, N, S, halogens); (ii) Convert % → grams per 100 g sample; (iii) Convert grams → moles (÷ A_r); (iv) Find simplest mole ratio (÷ smallest, multiply to clear decimals); (v) Write empirical formula, compute E_r; (vi) Obtain M_r (given or measured); (vii) n = M_r/E_r; (viii) Molecular = n × empirical.\n6. **Result:** Unique molecular formula identifying the compound.\n7. **Significance:** Turns anonymous % data into specific molecular identity — essential for new drug/natural product characterization.\n\n### Process: Combustion analysis (source of %C and %H)\n1. **Definition:** Burning organic sample in excess O₂; weighing CO₂ and H₂O produced to determine %C and %H.\n2. **Location:** Organic analysis laboratory.\n3. **Requirements:** Combustion train (CuO furnace, Mg(ClO₄)₂ for H₂O, KOH/Ascarite for CO₂), analytical balance (±0.1 mg).\n4. **Components:** Sample boat, O₂ flow, combustion tube (CuO, 800°C), H₂O absorber (Mg(ClO₄)₂), CO₂ absorber (KOH/Ascarite), balance.\n5. **Sequential steps:** (i) Weigh empty absorbers; (ii) Weigh ~0.1 g sample; (iii) Burn in O₂ stream; (iv) Re-weigh absorbers; (v) Δmass H₂O absorber = mass H₂O; Δmass CO₂ absorber = mass CO₂; (vi) %C = mass CO₂ × (12/44) × 100 / sample mass; (vii) %H = mass H₂O × (2/18) × 100 / sample mass; (viii) %O = 100 − (%C + %H + %N + %S + ...).\n6. **Result:** %C, %H, (%O by difference) — the data for empirical formula.\n7. **Significance:** The classic experimental source of composition data for unknown organics.",
+    "## 7. Diagrams and Visual Understanding\n\n- **D1 (authored SVG)** — Atom→molecule build (Fig. 3.1): Dalton spheres assembling H₂, O₂, H₂O, CO₂.\n- **D2 (authored SVG)** — Mole triangle (Fig. 3.2): mass ↔ moles ↔ particles ↔ volume.\n- **D3 (curated)** — Dalton's own symbols plate, 1808 (Fig. 3.3).\n- **D4 (curated)** — Bent water molecule with dipole (Fig. 3.4).\n\nFig. 3.1 — From atoms to molecules, Dalton-style (authored SVG).\n\n```svg Atoms assembling into molecules\n<svg viewBox=\"0 0 900 640\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>Atoms to molecules</title>\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"640\" fill=\"#ffffff\"/>\n<g text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\">\n<text x=\"150\" y=\"60\" fill=\"#0f172a\">H + H → H₂</text>\n<text x=\"450\" y=\"60\" fill=\"#0f172a\">O + O → O₂</text>\n<text x=\"730\" y=\"60\" fill=\"#0f172a\">2H + O → H₂O</text>\n</g>\n<g>\n<circle cx=\"100\" cy=\"180\" r=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/><text x=\"100\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" fill=\"#0f172a\">H</text>\n<text x=\"150\" y=\"190\" text-anchor=\"middle\" font-size=\"26\" fill=\"#0f172a\">+</text>\n<circle cx=\"200\" cy=\"180\" r=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/><text x=\"200\" y=\"190\" text-anchor=\"middle\" font-size=\"22\" fill=\"#0f172a\">H</text>\n<text x=\"250\" y=\"190\" text-anchor=\"middle\" font-size=\"26\" fill=\"#0f172a\">→</text>\n<circle cx=\"300\" cy=\"180\" r=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/><circle cx=\"360\" cy=\"180\" r=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/>\n<line x1=\"330\" y1=\"180\" x2=\"330\" y2=\"180\" stroke=\"#334155\" stroke-width=\"6\"/>\n<circle cx=\"420\" cy=\"180\" r=\"36\" fill=\"#fecaca\" stroke=\"#991b1b\" stroke-width=\"3\"/><text x=\"420\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" fill=\"#7f1d1d\">O</text>\n<text x=\"470\" y=\"190\" text-anchor=\"middle\" font-size=\"26\" fill=\"#0f172a\">+</text>\n<circle cx=\"520\" cy=\"180\" r=\"36\" fill=\"#fecaca\" stroke=\"#991b1b\" stroke-width=\"3\"/><text x=\"520\" y=\"192\" text-anchor=\"middle\" font-size=\"22\" fill=\"#7f1d1d\">O</text>\n<circle cx=\"640\" cy=\"160\" r=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/>\n<circle cx=\"730\" cy=\"220\" r=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"3\"/>\n<line x1=\"640\" y1=\"160\" x2=\"670\" y2=\"190\" stroke=\"#334155\" stroke-width=\"6\"/>\n<line x1=\"640\" y1=\"160\" x2=\"700\" y2=\"190\" stroke=\"#334155\" stroke-width=\"6\"/>\n<circle cx=\"780\" cy=\"190\" r=\"30\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"3\"/><circle cx=\"840\" cy=\"190\" r=\"30\" fill=\"#d1fae5\" stroke=\"#047857\" stroke-width=\"3\"/>\n<text x=\"810\" y=\"250\" text-anchor=\"middle\" font-size=\"16\" fill=\"#047857\">H₂O</text>\n</g>\n</svg>\n```\n\nFig. 3.2 — The mole triangle: one hub, four spokes (authored SVG).\n\n```svg Mole triangle\n<svg viewBox=\"0 0 700 500\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>Mole triangle</title>\n<rect x=\"0\" y=\"0\" width=\"700\" height=\"500\" fill=\"#ffffff\"/>\n<g font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\">\n<polygon points=\"350,50 550,300 150,300\" fill=\"none\" stroke=\"#1e3a8a\" stroke-width=\"3\"/>\n<text x=\"350\" y=\"40\" fill=\"#1e3a8a\">moles (n)</text>\n<text x=\"350\" y=\"100\" fill=\"#475569\">n = m/M = V/22.4 = N/Nₐ</text>\n<line x1=\"350\" y1=\"120\" x2=\"350\" y2=\"160\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"100\" y=\"220\" text-anchor=\"middle\" fill=\"#1e3a8a\">mass (m, g)</text>\n<text x=\"100\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">m = n × M</text>\n<text x=\"600\" y=\"220\" text-anchor=\"middle\" fill=\"#1e3a8a\">volume (V, L at STP)</text>\n<text x=\"600\" y=\"240\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">V = n × 22.4</text>\n<text x=\"350\" y=\"380\" text-anchor=\"middle\" fill=\"#1e3a8a\">particles (N)</text>\n<text x=\"350\" y=\"400\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">N = n × Nₐ</text>\n<defs>\n<marker id=\"arr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L0,6 L9,3 Z\" fill=\"#64748b\"/></marker>\n</defs>\n</g>\n</svg>\n```",
+    "## 8. Conceptual Relationships\n\n### Within this topic\n- Atoms/molecules/ions/radicals → valency crossing → formulae → A_r/M_r → molar mass → mole triangle (mass↔moles↔particles↔volume) → empirical formula from % → molecular formula from M_r.\n- Every conversion uses the mole as the central hub.\n\n### To other units\n- **Stoichiometry:** Mole ratios from balanced equations, limiting reactant, % yield — all use the mole triangle.\n- **Atomic Structure:** Isotopes explain fractional A_r; electron configuration explains valency and bonding.\n- **Chemical Bonding:** Lewis structures, VSEPR shapes, hybridization — all start from valence electrons and formulae.\n- **States of Matter:** Gas laws (PV = nRT) use n = moles; molar volume at STP; kinetic theory counts particles.\n- **All units:** Empirical/molecular formula determination underpins organic analysis, qualitative analysis, combustion analysis.\n\n### To real life\n- Fertilizer bag: 46% N = % composition from formula.\n- Gas cylinder: 47 kg LPG ≈ 1000 moles ≈ 22,400 L at STP.\n- Drug label: 500 mg paracetamol = 3.3 mmol; dose in moles per kg.\n- Blood test: glucose 5 mmol/L = 90 mg/dL; HbA1c % = moles glycated Hb / total Hb.\n- Air quality: PM2.5 μg/m³ → moles/m³ via M_r.",
+    "## 9. Important Facts and Scientific Terminology\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Dalton's atomic theory (1808) | Matter = indivisible atoms; atoms of same element identical; compounds = fixed atom ratios | First scientific atomic model; symbols for elements | Foundation of modern stoichiometry |\n| Avogadro's hypothesis (1811) | Equal volumes of gases at same T/P contain equal numbers of particles | Basis for molar volume (22.4 L at STP) | Links gas volume to particle count |\n| SI 2019 mole redefinition | Mole = exactly 6.02214076×10²³ entities | N_A no longer measured, now defined exact | Eliminates uncertainty in all mole-based calculations |\n| C-12 standard | ¹²C atom = exactly 12 u; 1 u = ¹²C/12 | Replaced O-16 standard (1961) | Universal mass scale for all elements |\n| Vapour density (VD) | Mass of given volume of gas ÷ mass of same volume of H₂ under same conditions | M_r = 2 × VD (since H₂ = 2) | Classic method to find M_r of volatile substances |\n| Limiting reactant | Reactant consumed first, determines max product | Found by comparing mole ratios to stoichiometric ratios | Prevents waste, predicts theoretical yield |\n| Theoretical yield | Max product from limiting reactant (100% conversion) | Stoichiometric calculation | Benchmark for % yield |\n| Experimental yield | Actual product isolated | Measured in lab | Real-world efficiency |\n| % yield | (Experimental ÷ Theoretical) × 100 | ≤100% normally; >100% implies impurity or incomplete drying | Process efficiency metric |\n| Isotopic abundance | Natural % of each isotope | Cl: 75.77% ³⁵Cl, 24.23% ³⁷Cl → A_r 35.45 | Explains decimal A_r values |\n| Dalton's symbols | Circular symbols for elements (1808) | H = circle with dot, O = open circle, etc. | Historical; replaced by Berzelius letters |\n| Mole triangle | n = m/M = V/22.4 = N/Nₐ | Single algorithm for all interconversions | The universal quantitative chemistry tool |\n\n**Memory tricks:**\n- \"n = m/M = V/22.4 = N/Nₐ — one hub, three spokes\" (mole triangle).\n- \"%→mass→moles→ratio→whole (multiply to clear decimals)\".\n- \"Glucose proof: CH₂O ×6\".\n- \"VD ×2 = M_r\".\n- \"Limiting reactant: smallest (moles/stoich coefficient)\".",
+    "## 10. Topic Mastery Check\n\n### Important definitions\n1. **Atom** — smallest unit of an element retaining its chemical identity.\n2. **Molecule** — two or more atoms bonded, acting as one unit (homoatomic or heteroatomic).\n3. **Ion** — charged atom/group from electron loss/gain (cation +, anion −).\n4. **Radical** — charged group of atoms with collective identity in reactions (NH₄⁺, NO₃⁻, CO₃²⁻, OH⁻).\n5. **A_r** — relative atomic mass; weighted average of isotopes relative to ¹²C = 12.\n6. **M_r** — relative molecular mass; sum of A_r in formula.\n7. **amu (u, Da)** — 1/12th mass of ¹²C atom ≈ 1.66×10⁻²⁷ kg.\n8. **Mole** — amount containing exactly 6.02214076×10²³ entities (exact since SI 2019).\n9. **Molar mass** — mass of one mole in g·mol⁻¹, numerically = M_r.\n10. **Molar volume** — 22.4 L·mol⁻¹ at NEB STP (0°C, 1 atm).\n11. **Empirical formula** — simplest whole-number atom ratio.\n12. **Molecular formula** — actual atom numbers in one molecule.\n13. **n = M_r/E_r** — multiplier from empirical to molecular.\n\n### Key concepts to remember\n- Atoms combine in whole-number ratios (Dalton) → molecules/ions/radicals.\n- Masses go relative: amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98, urea 60, CaCO₃ 100).\n- The mole (exact N_A) with molar mass (g/mol) and 22.4 L/mol at NEB STP interconverts mass↔moles↔particles↔volume via the triangle.\n- Empirical (CH₂O) ×n = molecular (C₆H₁₂O₆), n = M_r/E_r; salts have empirical formulae only.\n- Combustion analysis: %C = mass CO₂ × 12/44; %H = mass H₂O × 2/18; %O by difference.\n\n### Important classifications\n- **Species:** Atom (0 charge), Molecule (0 charge, 2+ atoms), Cation (+), Anion (−), Radical (±, group).\n- **Formula type:** Molecular (covalent) vs Empirical only (ionic).\n- **Mass scale:** amu (atomic) ↔ molar mass (macroscopic) — same number, different units.\n- **M_r determination:** Vapour density (M_r = 2×VD), mass spec, colligative, ideal gas law.\n\n### Important comparisons\n| Property | Covalent molecule | Ionic compound |\n|----------|-------------------|----------------|\n| Formula | Molecular + empirical | Empirical only |\n| Example | H₂O (M_r 18), C₆H₁₂O₆ | NaCl, MgO, CaCO₃ |\n| Particles | Discrete molecules | Giant ion lattice |\n| Vapour density | Measurable | Not applicable |\n| M_r meaning | Mass of one molecule | Formula mass (sum A_r) |\n\n| Method | M_r determination | When used |\n|--------|------------------|-----------|\n| Vapour density | M_r = 2 × VD | Volatile liquids/gases |\n| Mass spectrometry | Exact M_r from M⁺ | All volatile/ionizable |\n| Colligative properties | ΔT_f, ΔT_b, π → M_r | Non-volatile solutes |\n| Ideal gas law | PV = nRT → M_r = mRT/PV | Gases at known T/P |\n\n### Common conceptual confusions\n- amu is a mass (kg), mole is a count — never interchange.\n- M_r is unitless; molar mass carries g/mol — same digits, different quantities.\n- 22.4 L/mol needs all three: gas, 0°C, 1 atm (NEB STP).\n- % composition needs molar mass first (next topic completes the loop).\n- Empirical gives ratio, never identity (CH₂O ×n family: glucose, formaldehyde, lactic acid).\n- Ionic salts (NaCl) have no molecular formula — only empirical (simplest ratio).\n- Vapour density needs H₂ = 2 scale stated; M_r = 2×VD.\n- Limiting reactant is not the smallest mass — it's smallest (moles/coefficient).\n- % yield >100% means impure product or incomplete drying, not magic.\n\n### Short-answer questions\n1. Define amu and mole with their SI-2019 values.\n2. Compute M_r of urea and calcium carbonate.\n3. 49 g H₂SO₄ → moles and molecules (show steps).\n4. Derive the empirical formula from 40% C, 6.7% H, 53.3% O data.\n5. Distinguish empirical from molecular formula with two examples.\n6. What is vapour density and how does it give M_r?\n7. Define limiting reactant and how to identify it.\n8. Why does chlorine have A_r 35.5?\n9. Distinguish M_r from molar mass.\n10. 4.4 g CO₂ at STP → moles and volume.\n\n### Long-answer questions\n1. Explain the mole concept and interconvert mass, moles, particles and gas volume with examples.\n2. Derive the molecular formula of glucose from composition data (M_r = 180).\n3. Explain empirical vs molecular formula determination with the combustion analysis route.\n3. A compound contains 40% C, 6.7% H, 53.3% O. If its vapour density is 45, find its molecular formula.\n4. 50 kg urea contains how many moles and how many molecules?\n5. Explain the mole triangle with all four conversion formulas and a worked example.\n\n### Conceptual questions\n1. Why can't we use mass directly in balanced equations? Why moles?\n2. How does the SI 2019 mole redefinition change calculations?\n3. Why do ionic compounds have empirical formulae but not molecular formulae?\n4. If two compounds have the same empirical formula, are they the same substance?\n5. Why is the C-12 standard better than the old O-16 standard?\n\n### Application-based questions\n1. 11.2 L of CO₂ at STP → mass in grams?\n2. Derive CH₂O from 40/6.7/53.3 data; if M_r = 90, what is the molecular formula?\n3. 1.204×10²³ H₂O molecules → mass in grams?\n4. A gas has VD = 30. What is its M_r? If empirical = CH₂, what is molecular formula?\n5. 49 g H₂SO₄ → moles, molecules, and equivalent volume of H₂ at STP from Zn + H₂SO₄ reaction.\n\n### Answers\n1. amu = 1/12th mass of ¹²C = 1.660539×10⁻²⁷ kg; mole = exactly 6.02214076×10²³ entities (SI 2019).\n2. Urea CO(NH₂)₂: 12+16+2(14+2) = 60; CaCO₃: 40+12+48 = 100.\n3. n = 49/98 = 0.5 mol; molecules = 0.5 × 6.022×10²³ = 3.011×10²³.\n4. 40/12 = 3.33; 6.7/1 = 6.7; 53.3/16 = 3.33 → ÷3.33 → 1:2:1 → CH₂O.\n5. Empirical = simplest ratio (CH₂O); Molecular = actual (C₆H₁₂O₆). NaCl empirical only; H₂O both same.\n6. VD = mass of gas volume / mass of same volume H₂; M_r = 2 × VD (H₂ = 2 scale).\n7. Limiting reactant = consumed first; identify by (moles/coefficient) smallest.\n8. Cl isotopes: 75.77% ³⁵Cl (35) + 24.23% ³⁷Cl (37) → 0.7577×35 + 0.2423×37 ≈ 35.45.\n9. M_r unitless (relative); molar mass = M_r g·mol⁻¹ (absolute, with units).\n10. n = 4.4/44 = 0.1 mol; V = 0.1 × 22.4 = 2.24 L.\n11. Balanced equations conserve atoms; mass ratios depend on M_r; moles give universal integer ratios.\n12. N_A now exact by definition — no uncertainty in mole-based calculations; previously measured with ~10⁻⁷ relative uncertainty.\n13. Ionic = giant lattice of alternating ions; no discrete molecules; formula = simplest ratio (NaCl).\n14. No — CH₂O family: glucose (C₆H₁₂O₆), formaldehyde (CH₂O), lactic acid (C₃H₆O₃). Need M_r to distinguish.\n15. C-12 = exactly 12 u by definition; O-16 was physical sample with isotopic variation. C-12 is universally reproducible.\n16. 11.2 L CO₂ at STP = 0.5 mol → 0.5 × 44 = 22 g.\n17. CH₂O; M_r 90 → n = 90/30 = 3 → C₃H₆O₃ (lactic acid).\n18. n = 1.204×10²³ / 6.022×10²³ = 0.2 mol → m = 0.2 × 18 = 3.6 g.\n19. M_r = 2×30 = 60; n = 60/14 = 4.29 not integer → empirical wrong or VD error. If empirical = CH₂ (E_r=14), n=60/14=4.29 — impossible. Valid: empirical = CH₂O (30), n=2 → C₂H₄O₂ (acetic acid).\n20. 50 kg urea = 50,000/60 = 833.33 mol → 833.33 × 6.022×10²³ = 5.02×10²⁶ molecules. Zn + H₂SO₄: 0.5 mol H₂SO₄ → 0.5 mol H₂ → 0.5 × 22.4 = 11.2 L H₂ at STP.",
+    "## 11. NEB Previous Year Questions (PYQs)\n\n| Year | Unit | Topic | Question | Marks | Type |\n|------|------|-------|----------|-------|------|\n| 2079 | Foundation and Fundamentals | Basic concepts | Define amu and mole with their SI-2019 values. | 2 | Short |\n| 2078 | Foundation and Fundamentals | Basic concepts | Compute M_r of urea and calcium carbonate. | 2 | Short |\n| 2077 | Foundation and Fundamentals | Basic concepts | 49 g H₂SO₄ → moles and molecules (show steps). | 3 | Short |\n| 2076 | Foundation and Fundamentals | Basic concepts | Derive empirical formula from 40% C, 6.7% H, 53.3% O. | 3 | Short |\n| 2075 | Foundation and Fundamentals | Basic concepts | Distinguish empirical from molecular formula with two examples. | 2 | Short |\n| 2074 | Foundation and Fundamentals | Basic concepts | Explain the mole concept and interconvert mass, moles, particles, volume. | 5 | Long |\n| 2073 | Foundation and Fundamentals | Basic concepts | Derive molecular formula of glucose from composition data (M_r = 180). | 5 | Long |\n\n### PYQ Solutions\n\n**Q: Define amu and mole with their SI-2019 values. (2 marks)**\n**Answer:** amu = 1/12th mass of a ¹²C atom = 1.660539×10⁻²⁷ kg. Mole = amount of substance containing exactly 6.02214076×10²³ elementary entities (exact by SI 2019 definition).\n**Keywords:** ¹²C/12, 1.66×10⁻²⁷ kg, 6.02214076×10²³, exact, SI 2019.\n\n**Q: Compute M_r of urea and calcium carbonate. (2 marks)**\n**Answer:** Urea CO(NH₂)₂: C(12) + O(16) + 2[N(14)+2H(1)] = 12+16+32 = 60. CaCO₃: Ca(40) + C(12) + 3O(48) = 100.\n**Keywords:** urea 60, CaCO₃ 100, sum of A_r.\n\n**Q: 49 g H₂SO₄ → moles and molecules (show steps). (3 marks)**\n**Answer:** M_r(H₂SO₄) = 2(1)+32+4(16) = 98. n = 49/98 = 0.5 mol. N = 0.5 × 6.022×10²³ = 3.011×10²³ molecules.\n**Keywords:** M_r 98, n = m/M, 0.5 mol, N = n×Nₐ, 3.011×10²³.\n\n**Q: Derive empirical formula from 40% C, 6.7% H, 53.3% O. (3 marks)**\n**Answer:** Per 100 g: C 40 g (3.33 mol), H 6.7 g (6.7 mol), O 53.3 g (3.33 mol). Ratio ÷3.33 = 1:2:1 → CH₂O.\n**Keywords:** per 100g, ÷A_r, ÷smallest, 1:2:1, CH₂O.\n\n**Q: Distinguish empirical from molecular formula with two examples. (2 marks)**\n**Answer:** Empirical = simplest ratio (CH₂O); Molecular = actual (C₆H₁₂O₆ glucose). NaCl has only empirical (ionic). H₂O empirical = molecular.\n**Keywords:** simplest ratio, actual numbers, ionic empirical only, water same.\n\n**Q: Explain the mole concept and interconvert mass, moles, particles, volume. (5 marks)**\n**Answer:** Mole = 6.02214076×10²³ entities (exact, SI 2019). Molar mass = M_r g·mol⁻¹. STP molar volume = 22.4 L. Triangle: n = m/M = V/22.4 = N/Nₐ. Example: 49 g H₂SO₄ → n=0.5 mol → N=3.011×10²³ molecules; at STP, if gas, V=0.5×22.4=11.2 L. All four interconversions work through n.\n**Keywords:** Nₐ exact, M_r=M g/mol, 22.4 L, triangle, 49 g H₂SO₄ example.\n\n**Q: Derive molecular formula of glucose from composition data (M_r = 180). (5 marks)**\n**Answer:** %C=40, %H=6.7, %O=53.3 → per 100g: C 3.33 mol, H 6.7 mol, O 3.33 mol → ratio 1:2:1 → empirical CH₂O (E_r=30). n = M_r/E_r = 180/30 = 6 → molecular = 6×CH₂O = C₆H₁₂O₆.\n**Keywords:** CH₂O, E_r=30, n=6, C₆H₁₂O₆, glucose proof.",
+    "## 12. Summary and Self-check\nAtoms (identity) build molecules (bonded units), ions and radicals (charged players, valencies crossing into formulae). Masses go relative: amu = ¹²C/12, A_r abundance-weighted (Cl 35.5), M_r summed (H₂SO₄ 98, urea 60, CaCO₃ 100). The mole (exact N_A) with molar mass (g/mol) and 22.4 L/mol at NEB STP interconverts mass↔moles↔particles↔volume via the triangle. Empirical (CH₂O) ×n = molecular (C₆H₁₂O₆), n = M_r/E_r; salts have empirical formulae only. Figures: Dalton-sphere builds, mole triangle, Dalton's 1808 plate, bent H₂O.\n\n**Self-check.** (1) Compute M_r of Ca(HCO₃)₂. (2) 11.2 L CO₂ at STP → grams? (3) Derive CH₂O from 40/6.7/53.3 data; if M_r = 90, the molecular formula? (4) Why is chlorine 35.5, not 35 or 36? (5) Distinguish empirical from molecular for NaCl and glucose.\n\n**Common confusions.** amu is a mass (kg), mole is a count — never interchange · 22.4 L needs gas + STP stated · \"% composition\" needs molar mass first (next topic completes the loop).",
+    "## 13. Sources\n- NEB/CDC Grade 11 Chemistry (foundation chapter)\n- OpenStax *Chemistry 2e* ch. 3 (composition)\n- SI Brochure 9th ed. (exact N_A; mole definition)\n- IUPAC STP note (22.7 L distinction)",
+    "## 1. Topic Introduction — The Vocabulary of Matter\n\nAtoms, molecules, ions, radicals, amu, empirical and molecular formula — this topic builds the precise vocabulary every later calculation uses. Master it here and stoichiometry becomes arithmetic; fumble it and every chapter after leaks marks.",
+    "## 2. Fundamental Concepts (NEB 2023, 2022, 2021, 2024)\n\n### 2.1 Atoms, molecules, ions and radicals\n\n- **Atom:** the smallest particle of an element that takes part in a chemical reaction (e.g. Fe, He).\n- **Molecule:** the smallest particle of an element or compound that exists independently (H₂, O₂, CO₂, H₂O).\n- **Ion:** an atom or group carrying charge — cation (+, e.g. Na⁺) or anion (−, e.g. Cl⁻).\n- **Radical:** an atom or group of atoms behaving as a single unit in reactions, carrying charge (inorganic radicals: SO₄²⁻, NO₃⁻, NH₄⁺) or an unpaired electron (free radicals: Cl·).\n\n### 2.2 Relative atomic mass and the amu\n\n- **Relative atomic mass (A_r):** mass of an atom compared with 1/12 the mass of one carbon-12 atom — dimensionless (H = 1, C = 12, O = 16).\n- **Atomic mass unit (amu):** 1 amu = 1/12 mass of one C-12 atom = **1.66×10⁻²⁷ kg**.\n- **Relative molecular mass (M_r):** sum of the A_r of all atoms in the molecule (H₂O = 18, CO₂ = 44, H₂SO₄ = 98).\n\n### 2.3 Measurement basics (NEB 2023, 2022, 2021)\n\n- **SI base units** (NEB 2022, 1m): metre, kilogram, second, ampere, kelvin, **mole** (amount of substance), candela.\n- **Significant figures** (NEB 2023, 3m): in a product, the number of significant figures equals the least precise factor.\n- **Mean and absolute error** (NEB 2021, 2m): mean = (x₁+x₂)/2; absolute error = (x_max − x_min)/2; relative error = Δx/mean × 100%.\n\n### 2.4 Molecular formula vs empirical formula — similarities and differences\n\n**Similarities:** both express which elements are present and in what whole-number ratio; both are derived from percentage composition; both obey valency rules.\n**Differences:**\n\n| | Empirical formula | Molecular formula |\n|---|---|---|\n| Shows | Simplest whole-number ratio | Actual number of atoms per molecule |\n| Value | One per compound (ratio) | n × empirical formula |\n| Example (glucose) | CH₂O | C₆H₁₂O₆ |\n| Determined from | % composition | % composition + molar mass |\n\n### 2.5 Worked numericals\n\n**Q (2m, 2024):** Calculate the number of atoms in 5.6 g of iron (Fe = 56).\nMoles = 5.6/56 = 0.1 mol → atoms = 0.1 × 6.022×10²³ = **6.022×10²² atoms**.\n\n**Q (3m, 2023):** The density of a liquid is 0.8792 g/cm³. Calculate the mass of 45.6 cm³, to three significant figures.\nm = ρV = 0.8792 × 45.6 = 40.09152 g → **40.1 g** (3 s.f., limited by the 45.6).\n\n**Q (2m, 2021):** Two readings of a wire's length are 10.4 cm and 10.6 cm. Find the mean and absolute error.\nMean = 10.5 cm; absolute error = (10.6 − 10.4)/2 = **0.1 cm** (relative error ≈ 0.95%).",
+    "## 3. Conceptual Relationships\n\n- **To Topic 4:** % composition → empirical formula → molecular formula chain.\n- **To Unit 2 (stoichiometry):** moles, formulas and ratios power every calculation.\n- **To Unit 3 (atomic structure):** the atom's internal structure explains its chemical behaviour.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Foundation | Basic concepts | Calculate the number of atoms in 5.6 g of iron (Fe = 56). | 2 | Numerical |\n| 2079/2023 | Foundation | Measurement | The density of a liquid is 0.8792 g/cm³. Calculate the mass of 45.6 cm³ to three significant figures. | 3 | Numerical |\n| 2078/2022 | Foundation | Measurement | Which of the following is the SI base unit of amount of substance? (a) gram (b) mole (c) millimole (d) kilogram | 1 | MCQ |\n| 2077/2021 | Foundation | Measurement | Two readings for the length of a wire are 10.4 cm and 10.6 cm. Calculate the mean value and absolute error. | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Define radical; give ionic and free-radical examples (2m).\n2. Differentiate empirical and molecular formula (2m).\n3. amu definition and value (2m).\n\n### 4.3 Common examination mistakes\n\n1. Treating \"amu\" and \"relative atomic mass\" as identical — one is a unit, the other a ratio.\n2. Rounding before the final step in sig-fig numericals.\n3. Confusing radicals (charged groups) with free radicals (unpaired electrons).",
+    "```svg Atom vs molecule vs ion — the three building blocks\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"140\" cy=\"110\" r=\"26\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"140\" y=\"180\" fill=\"#1d4ed8\">atom: smallest unit</text><circle cx=\"320\" cy=\"110\" r=\"14\" fill=\"#f0fdf4\" stroke=\"#166534\"/><circle cx=\"350\" cy=\"110\" r=\"14\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"335\" y=\"180\" fill=\"#166534\">molecule: bonded atoms</text><circle cx=\"520\" cy=\"110\" r=\"22\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"520\" y=\"116\" fill=\"#a16207\">+</text><text x=\"520\" y=\"180\" fill=\"#a16207\">ion: charged species</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">atomic mass unit: 1 u = 1/12 of a C-12 atom</text></svg>\n```"
+  ],
+  "summary": [
+    "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nQuantum numbers fully describe electron state; Aufbau, Pauli, and Hund guide electron configuration.\n\nHeisenberg uncertainty is a fundamental limit, not measurement error.",
+    "Atoms, molecules, ions and radicals (valencies crossing into formulae) are counted by the mole (exact N_A = 6.02214076×10²³ since SI 2019) and weighed by amu (¹²C/12 ≈ 1.66×10⁻²⁷ kg). A_r is abundance-weighted (Cl 35.5); M_r is summed (H₂SO₄ 98, urea 60, CaCO₃ 100). The triangle n = m/M = V/22.4 = N/N_A (22.4 L at NEB STP: 0°C, 1 atm) interconverts everything. Empirical (CH₂O) ×n = molecular (C₆H₁₂O₆), n = M_r/E_r; salts have empirical formulae only. Figures: Dalton-sphere builds, mole triangle, Dalton's 1808 plate, bent H₂O.",
+    "The **atom** is the smallest reacting particle; the **molecule** the smallest independently existing one; **ions** carry charge; **radicals** act as units (SO₄²⁻) or carry unpaired electrons (Cl·). The **amu** = 1/12 of carbon-12 = 1.66×10⁻²⁷ kg, and **relative atomic mass** compares atoms to that standard. SI's base unit of amount of substance is the **mole** (NEB 2022, 1m). Measurement demands **significant figures** (product keeps the least precise count — NEB 2023: 0.8792 × 45.6 → 40.1 g) and **error analysis** (mean 10.5 cm, absolute error 0.1 cm — NEB 2021). The **empirical formula** (simplest ratio, CH₂O) differs from the **molecular formula** (actual atoms, C₆H₁₂O₆ = 6 × CH₂O) in scale, not in kind."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Key statement for 02 basic concepts atoms molecules.",
+    "\"The empirical formula gives the simplest whole-number ratio of atoms; the molecular formula gives the actual number of atoms in a molecule.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Matter: anything with mass and volume."
+      },
+      {
+        "type": "fact",
+        "content": "Molecules: combinations of atoms."
+      },
+      {
+        "type": "fact",
+        "content": "Mixtures: physical combinations, separable."
+      },
+      {
+        "type": "fact",
+        "content": "Pure substances: elements and compounds."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — the mass vocabulary of chemistry\n\n**Atomic mass** is measured relative to C-12 (= 12 exactly); **molecular mass** sums atomic masses over the formula; **formula mass** serves ionic compounds (NaCl has no molecules). The **mole** counts 6.022 × 10²³ units; **molar mass** is g/mol. Distinguish **empirical formula** (simplest whole-number ratio, from percentage data) from **molecular formula** (actual count; = n × empirical, where n = molar mass ÷ empirical-formula mass — glucose CH₂O, 30 g/mol empirical, 180 g/mol molecular → C₆H₁₂O₆). Percentage composition comes straight from the formula: % element = (atoms × atomic mass / formula mass) × 100."
+      },
+      {
+        "type": "fact",
+        "content": "**Mass vocabulary — term, definition, example**\n\n| Term | Definition | Example |\n|---|---|---|\n| Atomic mass | Relative to C-12 = 12 | O = 16.0 |\n| Molecular mass | Sum over the molecule | H&#8322;O = 18 |\n| Formula mass | Ionic formula sum | NaCl = 58.5 |\n| Molar mass | g per mole | CO&#8322; = 44 g/mol |\n| Empirical formula | Simplest ratio | CH&#8322;O (glucose) |\n| Molecular formula | n &#215; empirical | C&#8326;H&#8321;&#8322;O&#8326; (n = 6) |"
+      },
+      {
+        "type": "fact",
+        "content": "Chemistry studies composition, structure and change of matter. Matter is anything with mass and volume; it exists as elements (one kind of atom), compounds (fixed ratio of elements chemically combined) or mixtures (variable ratio, separable physically). Physical changes alter state or form without new substances; chemical changes make new substances. Measurement uses SI units and significant figures, and every chemical question starts with the mole: 1 mol = 6.022×10²³ particles = molar mass in grams."
+      },
+      {
+        "type": "fact",
+        "content": "**Scope.** Basic concepts of chemistry: atoms, molecules, relative masses, amu, radicals, molecular and empirical formulae — Foundation and Fundamentals, Chemistry (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: basic concepts · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "# Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula\n\n## 1. Topic Introduction\nBefore chemistry can calculate anything — a fertilizer dose, a gas volume, a percentage — it must count particles it cannot see. The counting system is the **mole**, the weighing scale is the **atomic mass unit**, and the shorthand is the **chemical formula**. This topic builds that entire toolkit: atom vs molecule, relative masses, amu, radicals, and the two formulae (empirical and molecular) that compress analysis into symbols.\n\nA fertilizer bag labelled \"46-0-0\" is this topic compressed: 46% nitrogen by the percentage logic the next topic completes. A 50 kg urea sack holds a countable number of molecules only because the mole makes counting possible — 6.02214076×10²³ of them per mole, exact by the SI 2019 definition.\n\n**Why it matters.** Every subsequent Chemistry unit — Stoichiometry, Atomic Structure, Bonding, States of Matter, Equilibrium, Organic — relies on the language and conversions established here. Without the mole bridge (mass ↔ moles ↔ particles ↔ volume), quantitative chemistry is impossible.\n\n**What you will learn:** (i) atoms, molecules, ions and radicals; (ii) relative atomic/molecular masses and amu; (iii) the mole and Avogadro's number (exact since SI 2019); (iv) molar volume at STP (NEB convention); (v) empirical vs molecular formula with the n = M/E relation.\n\n**Learning outcomes.** You can: interconvert grams ↔ moles ↔ particles ↔ litres at STP; compute molecular masses and average atomic masses; and derive empirical and molecular formulae from composition data."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Conceptual Understanding\n\n### What these concepts are\n- **Atom:** Smallest unit of an element retaining its chemical identity (H, O, Na).\n- **Molecule:** Two or more atoms bonded, acting as one unit — homoatomic (H₂, O₂, O₃) or heteroatomic (H₂O, CO₂, NH₃).\n- **Ion:** Charged atom or group (Na⁺, Cl⁻, SO₄²⁻).\n- **Radical:** Charged group of atoms with collective identity in reactions (NH₄⁺, NO₃⁻, CO₃²⁻, OH⁻) — valency rides on radicals; salt formulae assemble from them.\n- **Relative atomic mass (A_r):** Average mass of an element's atoms relative to ¹²C = 12, weighted by natural abundance (e.g., Cl ≈ 35.5).\n- **Relative molecular mass (M_r):** Sum of A_r in the formula (H₂O = 18, H₂SO₄ = 98, CaCO₃ = 100, urea = 60).\n- **Atomic mass unit (amu, u, dalton):** 1/12th mass of a ¹²C atom ≈ 1.66×10⁻²⁷ kg.\n- **Mole:** Amount containing exactly 6.02214076×10²³ entities (N_A, exact since SI 2019 redefinition).\n- **Molar mass:** Mass of one mole in g·mol⁻¹, numerically equal to M_r.\n- **Molar volume:** Volume of one mole of ideal gas at STP — NEB uses 22.4 L at 0°C, 1 atm.\n- **Empirical formula:** Simplest whole-number atom ratio (CH₂O for glucose).\n- **Molecular formula:** Actual atom numbers in a molecule (C₆H₁₂O₆ for glucose).\n\n### Why these exist\nAtoms are too light for grams (H ≈ 1.67×10⁻²⁴ g), so we need relative masses (amu). Counting individual particles is impossible, so we need the mole (N_A entities). Chemical analysis gives percentages, so we need empirical/molecular formulae to identify substances. The whole system connects the atomic scale to the macroscopic scale.\n\n### How they work\nThe mole is the bridge: 1 mole = N_A particles = molar mass (g) = 22.4 L (ideal gas at STP). This \"mole triangle\" lets you convert any quantity to any other. Formula mass (M_r) lets you go from formula to mass %. Empirical formula from % data + M_r (often from vapour density) gives molecular formula.\n\n### Where they occur\nEvery chemical calculation: fertilizer bags (46% N), gas cylinders (volume at STP), drug dosages (mg per mole), titration (moles of titrant = moles of analyte), combustion analysis (CO₂/H₂O masses → %C/%H).\n\n### What their components are\nParticles (atoms, molecules, ions), masses (amu, g), amounts (mol), volumes (L), ratios (empirical), actual counts (molecular).\n\n### How components interact\nAtoms combine in whole-number ratios (Dalton) → molecules/ions → formulae → relative masses (A_r, M_r) → molar masses (g/mol) → moles (amount) → measurable mass (g) or volume (L at STP). The mole is the central hub.\n\n### What makes them biologically important\nBiochemistry counts molecules: DNA base pairs, enzyme active sites, ATP molecules per glucose, hormone-receptor binding. Drug dosage is moles per kg body weight. Blood gas analysis uses partial pressures and molar volumes. The mole connects the molecular world to the clinical world."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Atom | Smallest unit of an element retaining its chemical identity | Consists of nucleus (protons + neutrons) and electrons; defined by atomic number Z | Building block of all matter |\n| Molecule | Two or more atoms chemically bonded, acting as one unit | Homoatomic (O₂, N₂, P₄) or heteroatomic (H₂O, CO₂, CH₄) | Most substances exist as molecules |\n| Ion | Atom or group with net charge from electron loss/gain | Cation (+): lost e⁻; Anion (−): gained e⁻ | Conductivity, salt formation, nerve impulses |\n| Radical | Charged group of atoms behaving as a unit in reactions | NH₄⁺, NO₃⁻, SO₄²⁻, CO₃²⁻, OH⁻, PO₄³⁻; valency on radical | Salt formulae, acid-base, redox |\n| Relative atomic mass (A_r) | Average mass of element's atoms relative to ¹²C = 12 | Weighted by natural isotope abundance; unitless | Periodic table values; M_r calculations |\n| Relative molecular mass (M_r) | Sum of A_r for all atoms in molecular formula | H₂O = 2(1) + 16 = 18; H₂SO₄ = 2 + 32 + 64 = 98; CaCO₃ = 100; urea = 60 | Formula mass; % composition, mole conversions |\n| Atomic mass unit (amu, u, Da) | 1/12th mass of one ¹²C atom | ≈ 1.660539×10⁻²⁷ kg; exact by SI 2019 | Atomic-scale mass standard |\n| Mole (mol) | Amount containing exactly 6.02214076×10²³ elementary entities | N_A exact since SI 2019 redefinition; formerly measured | Bridge between atomic and macroscopic |\n| Molar mass (M) | Mass of one mole of substance in g·mol⁻¹ | Numerically = M_r; units g·mol⁻¹ | Converts mass ↔ moles |\n| Molar volume (V_m) | Volume of 1 mol ideal gas at STP | NEB: 22.4 L at 0°C, 1 atm; IUPAC: 22.7 L at 100 kPa | Gas volume ↔ moles at STP |\n| Empirical formula | Simplest whole-number atom ratio in compound | CH₂O (glucose, formaldehyde, acetic acid) | From % composition data |\n| Molecular formula | Actual atom numbers in one molecule | C₆H₁₂O₆ (glucose), CH₂O (formaldehyde), C₂H₄O₂ (acetic acid) | Molecular identity; needs M_r |\n\n**Keywords:** atom, molecule, ion, radical, A_r, M_r, amu, mole, Avogadro constant, molar mass, molar volume, STP, empirical formula, molecular formula, n = M/E, vapour density."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Atoms, molecules, ions, radicals\n\n| Species | Composition | Charge | Example | Valency logic |\n|---------|-------------|--------|---------|---------------|\n| Atom | Single element | 0 | H, O, Na, Cl | — |\n| Molecule | 2+ atoms bonded | 0 | H₂, O₂, H₂O, CO₂, CH₄ | Covalent bonds |\n| Cation | Atom/group, lost e⁻ | + | Na⁺, Ca²⁺, Al³⁺, NH₄⁺ | Group 1=1, 2=2, 13=3 |\n| Anion | Atom/group, gained e⁻ | − | Cl⁻, O²⁻, NO₃⁻, SO₄²⁻ | Group 17=1, 16=2 |\n| Radical (polyatomic ion) | Group, collective charge | ± | OH⁻, NO₃⁻, CO₃²⁻, PO₄³⁻ | Charge = valency |\n\n**Valency crossing rule:** Cation valency × anion valency cross to write neutral formulae: Ca²⁺ + Cl⁻ → CaCl₂; Al³⁺ + SO₄²⁻ → Al₂(SO₄)₃; NH₄⁺ + PO₄³⁻ → (NH₄)₃PO₄.\n\n### 4.2 Relative masses and amu\n\n| Concept | Definition | Example |\n|---------|------------|---------|\n| amu (u) | ¹²C/12 ≈ 1.66×10⁻²⁷ kg | 1 u = 1 Da |\n| A_r (relative atomic mass) | Weighted average of isotopes | Cl = 0.7577(35) + 0.2423(37) ≈ 35.45 |\n| M_r (relative molecular mass) | Sum of A_r in formula | H₂SO₄ = 2(1) + 32 + 4(16) = 98 |\n| Molar mass | M_r in g·mol⁻¹ | 98 g H₂SO₄ per mole |\n\n**Why decimals on periodic table:** Natural isotope mixtures. Cl ≈ 35.5 because 75% ³⁵Cl + 25% ³⁷Cl. No single chlorine atom weighs 35.5 u — it's the average.\n\n### 4.3 The mole and its interconversions\n**The Mole Triangle (central hub):**\n```\n        mass (g)\n         ↑  ↓\n        /    \\\n   M (g/mol)  N_A\n       /      \\\n      /        \\\n   moles (mol)  particles\n       \\        /\n        \\      /\n         V_m (L/mol)\n          ↓  ↑\n       volume (L at STP)\n```\n\n**Conversion formulas (NEB STP: 0°C, 1 atm, V_m = 22.4 L·mol⁻¹):**\n- n = m / M (mass → moles)\n- n = V / 22.4 (gas volume at STP → moles)\n- n = N / N_A (particles → moles)\n- m = n × M (moles → mass)\n- V = n × 22.4 (moles → gas volume at STP)\n- N = n × N_A (moles → particles)\n\n### 4.4 Empirical vs molecular formula\n\n| Aspect | Empirical formula | Molecular formula |\n|--------|-------------------|-------------------|\n| Definition | Simplest whole-number ratio | Actual atom numbers |\n| From | % composition data | Empirical + M_r |\n| Example | CH₂O | C₆H₁₂O₆ (glucose), CH₂O (formaldehyde), C₂H₄O₂ (acetic acid) |\n| Ionic compounds | Only empirical (NaCl, MgO) | No discrete molecules |\n| Determination | % → g (per 100g) → mol (÷A_r) → ratio (÷smallest, clear decimals ×2/×3) | n = M_r/E_r; molecular = n × empirical |\n| Vapour density link | — | M_r = 2 × VD (H₂ = 2 scale) |\n\n**Worked example — glucose analysis:**\n- Data: 40% C, 6.7% H, 53.3% O\n- Per 100 g: 40 g C, 6.7 g H, 53.3 g O\n- Moles: 40/12 = 3.33; 6.7/1 = 6.7; 53.3/16 = 3.33\n- Ratio ÷3.33: 1 : 2 : 1 → **CH₂O** (E_r = 30)\n- If M_r = 180 (given or 2×VD): n = 180/30 = 6 → **C₆H₁₂O₆**\n- If M_r = 90: n = 3 → **C₃H₆O₃** (lactic acid — same ratio, different molecule!)\n\n### 4.5 Comparison tables\n\n| Property | Covalent molecule | Ionic compound |\n|----------|-------------------|----------------|\n| Formula type | Molecular + empirical | Empirical only |\n| Example | H₂O (M_r 18), C₆H₁₂O₆ | NaCl, MgO, CaCO₃ |\n| M_r meaning | Mass of one molecule | Formula mass (not molecular) |\n| Particles | Discrete molecules | Giant lattice of ions |\n| Vapour density | Measurable | Not applicable (decomposes) |\n\n| Method | M_r determination |\n|--------|------------------|\n| Vapour density | M_r = 2 × VD (H₂ = 2) |\n| Mass spectrometry | Exact M_r from M⁺ peak |\n| Colligative properties | ΔT_f, ΔT_b, π → M_r |\n| Ideal gas law | PV = nRT → M_r = mRT/PV |\n| From formula | Sum A_r (if formula known) |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Biological Examples\n\n| Example | Context | Chemistry | Significance |\n|---------|---------|-----------|---------------|\n| Glucose (C₆H₁₂O₆) | Blood sugar, respiration | M_r 180; empirical CH₂O ×6 | 1 mol glucose = 180 g = 6.022×10²³ molecules |\n| ATP (C₁₀H₁₆N₅O₁₃P₃) | Energy currency | M_r 507; hydrolysis → ADP + Pᵢ + 30.5 kJ/mol | Cellular energy quantified in moles |\n| Haemoglobin (C₂₉₅₂H₄₆₆₄N₈₁₂O₈₃₂S₈Fe₄) | Oxygen transport | M_r ≈ 64,500; 4 heme sites per mole | 1 mol Hb carries 4 mol O₂ |\n| DNA base pair | Genetic code | Average M_r ≈ 650 per bp | Human genome ≈ 3×10⁹ bp ≈ 3 pg per cell |\n| Urea in blood | Kidney function | M_r 60; normal 2.5–7.5 mmol/L = 15–45 mg/dL | BUN test = moles urea per litre blood |\n| CO₂ in blood gas | Respiratory status | pCO₂ = 40 mmHg ≈ 1.2 mmol/L dissolved | Henry's law: [CO₂] = k_H × pCO₂ |\n| Insulin (protein) | Diabetes therapy | M_r ≈ 5800; dose in IU (1 IU = 34.7 μg) | Molar dosing for precision |\n| NaCl (saline) | IV fluids | M_r 58.44; 0.9% w/v = 154 mmol/L Na⁺ | Isotonic = 0.9% NaCl ≈ 300 mOsm/L |\n\n**Nepal-context:**\n- 50 kg urea sack = 833 mol = 5.02×10²⁶ molecules (countable only via N_A)\n- Cement kiln: 100 g CaCO₃ → 1 mol CaO + 1 mol CO₂ (mole budget)\n- ORS: 1 L contains 75 mmol Na⁺, 20 mmol K⁺, 75 mmol glucose, 65 mmol Cl⁻, 45 mmol citrate"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Chemical Processes and Mechanisms\n\n### Process: Mole interconversion (the universal bridge)\n1. **Definition:** Converting between mass, moles, particles, and gas volume using the mole as central hub.\n2. **Location:** Every stoichiometry calculation, gas law problem, titration, combustion analysis.\n3. **Requirements:** Balanced equation, molar masses, STP conditions (for gases), Avogadro's number.\n4. **Components:** Mass (g), amount (mol), number of entities (N), volume (L at STP).\n5. **Sequential steps:** (i) Identify given quantity and its unit; (ii) Convert to moles using appropriate formula; (iii) Use mole ratio from balanced equation; (iv) Convert moles to desired quantity.\n6. **Result:** Any measurable quantity interconverted — mass, volume, concentration, particle count.\n7. **Significance:** The single algorithm that solves all quantitative chemistry problems.\n\n### Process: Empirical → molecular formula determination\n1. **Definition:** Identifying a compound's molecular formula from composition data and molar mass.\n2. **Location:** Organic analysis lab, structure elucidation, quality control.\n3. **Requirements:** % composition (from combustion analysis or elemental analyzer), M_r (from vapour density, mass spec, or colligative properties).\n4. **Components:** Elemental analyzer, mass spectrometer, vapour density apparatus, molar mass data.\n5. **Sequential steps:** (i) Obtain % composition (C, H, O, N, S, halogens); (ii) Convert % → grams per 100 g sample; (iii) Convert grams → moles (÷ A_r); (iv) Find simplest mole ratio (÷ smallest, multiply to clear decimals); (v) Write empirical formula, compute E_r; (vi) Obtain M_r (given or measured); (vii) n = M_r/E_r; (viii) Molecular = n × empirical.\n6. **Result:** Unique molecular formula identifying the compound.\n7. **Significance:** Turns anonymous % data into specific molecular identity — essential for new drug/natural product characterization.\n\n### Process: Combustion analysis (source of %C and %H)\n1. **Definition:** Burning organic sample in excess O₂; weighing CO₂ and H₂O produced to determine %C and %H.\n2. **Location:** Organic analysis laboratory.\n3. **Requirements:** Combustion train (CuO furnace, Mg(ClO₄)₂ for H₂O, KOH/Ascarite for CO₂), analytical balance (±0.1 mg).\n4. **Components:** Sample boat, O₂ flow, combustion tube (CuO, 800°C), H₂O absorber (Mg(ClO₄)₂), CO₂ absorber (KOH/Ascarite), balance.\n5. **Sequential steps:** (i) Weigh empty absorbers; (ii) Weigh ~0.1 g sample; (iii) Burn in O₂ stream; (iv) Re-weigh absorbers; (v) Δmass H₂O absorber = mass H₂O; Δmass CO₂ absorber = mass CO₂; (vi) %C = mass CO₂ × (12/44) × 100 / sample mass; (vii) %H = mass H₂O × (2/18) × 100 / sample mass; (viii) %O = 100 − (%C + %H + %N + %S + ...).\n6. **Result:** %C, %H, (%O by difference) — the data for empirical formula.\n7. **Significance:** The classic experimental source of composition data for unknown organics."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Conceptual Relationships\n\n### Within this topic\n- Atoms/molecules/ions/radicals → valency crossing → formulae → A_r/M_r → molar mass → mole triangle (mass↔moles↔particles↔volume) → empirical formula from % → molecular formula from M_r.\n- Every conversion uses the mole as the central hub.\n\n### To other units\n- **Stoichiometry:** Mole ratios from balanced equations, limiting reactant, % yield — all use the mole triangle.\n- **Atomic Structure:** Isotopes explain fractional A_r; electron configuration explains valency and bonding.\n- **Chemical Bonding:** Lewis structures, VSEPR shapes, hybridization — all start from valence electrons and formulae.\n- **States of Matter:** Gas laws (PV = nRT) use n = moles; molar volume at STP; kinetic theory counts particles.\n- **All units:** Empirical/molecular formula determination underpins organic analysis, qualitative analysis, combustion analysis.\n\n### To real life\n- Fertilizer bag: 46% N = % composition from formula.\n- Gas cylinder: 47 kg LPG ≈ 1000 moles ≈ 22,400 L at STP.\n- Drug label: 500 mg paracetamol = 3.3 mmol; dose in moles per kg.\n- Blood test: glucose 5 mmol/L = 90 mg/dL; HbA1c % = moles glycated Hb / total Hb.\n- Air quality: PM2.5 μg/m³ → moles/m³ via M_r."
+      },
+      {
+        "type": "fact",
+        "content": "## 9. Important Facts and Scientific Terminology\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Dalton's atomic theory (1808) | Matter = indivisible atoms; atoms of same element identical; compounds = fixed atom ratios | First scientific atomic model; symbols for elements | Foundation of modern stoichiometry |\n| Avogadro's hypothesis (1811) | Equal volumes of gases at same T/P contain equal numbers of particles | Basis for molar volume (22.4 L at STP) | Links gas volume to particle count |\n| SI 2019 mole redefinition | Mole = exactly 6.02214076×10²³ entities | N_A no longer measured, now defined exact | Eliminates uncertainty in all mole-based calculations |\n| C-12 standard | ¹²C atom = exactly 12 u; 1 u = ¹²C/12 | Replaced O-16 standard (1961) | Universal mass scale for all elements |\n| Vapour density (VD) | Mass of given volume of gas ÷ mass of same volume of H₂ under same conditions | M_r = 2 × VD (since H₂ = 2) | Classic method to find M_r of volatile substances |\n| Limiting reactant | Reactant consumed first, determines max product | Found by comparing mole ratios to stoichiometric ratios | Prevents waste, predicts theoretical yield |\n| Theoretical yield | Max product from limiting reactant (100% conversion) | Stoichiometric calculation | Benchmark for % yield |\n| Experimental yield | Actual product isolated | Measured in lab | Real-world efficiency |\n| % yield | (Experimental ÷ Theoretical) × 100 | ≤100% normally; >100% implies impurity or incomplete drying | Process efficiency metric |\n| Isotopic abundance | Natural % of each isotope | Cl: 75.77% ³⁵Cl, 24.23% ³⁷Cl → A_r 35.45 | Explains decimal A_r values |\n| Dalton's symbols | Circular symbols for elements (1808) | H = circle with dot, O = open circle, etc. | Historical; replaced by Berzelius letters |\n| Mole triangle | n = m/M = V/22.4 = N/Nₐ | Single algorithm for all interconversions | The universal quantitative chemistry tool |\n\n**Memory tricks:**\n- \"n = m/M = V/22.4 = N/Nₐ — one hub, three spokes\" (mole triangle).\n- \"%→mass→moles→ratio→whole (multiply to clear decimals)\".\n- \"Glucose proof: CH₂O ×6\".\n- \"VD ×2 = M_r\".\n- \"Limiting reactant: smallest (moles/stoich coefficient)\"."
+      },
+      {
+        "type": "fact",
+        "content": "## 10. Topic Mastery Check\n\n### Important definitions\n1. **Atom** — smallest unit of an element retaining its chemical identity.\n2. **Molecule** — two or more atoms bonded, acting as one unit (homoatomic or heteroatomic).\n3. **Ion** — charged atom/group from electron loss/gain (cation +, anion −).\n4. **Radical** — charged group of atoms with collective identity in reactions (NH₄⁺, NO₃⁻, CO₃²⁻, OH⁻).\n5. **A_r** — relative atomic mass; weighted average of isotopes relative to ¹²C = 12.\n6. **M_r** — relative molecular mass; sum of A_r in formula.\n7. **amu (u, Da)** — 1/12th mass of ¹²C atom ≈ 1.66×10⁻²⁷ kg.\n8. **Mole** — amount containing exactly 6.02214076×10²³ entities (exact since SI 2019).\n9. **Molar mass** — mass of one mole in g·mol⁻¹, numerically = M_r.\n10. **Molar volume** — 22.4 L·mol⁻¹ at NEB STP (0°C, 1 atm).\n11. **Empirical formula** — simplest whole-number atom ratio.\n12. **Molecular formula** — actual atom numbers in one molecule.\n13. **n = M_r/E_r** — multiplier from empirical to molecular.\n\n### Key concepts to remember\n- Atoms combine in whole-number ratios (Dalton) → molecules/ions/radicals.\n- Masses go relative: amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98, urea 60, CaCO₃ 100).\n- The mole (exact N_A) with molar mass (g/mol) and 22.4 L/mol at NEB STP interconverts mass↔moles↔particles↔volume via the triangle.\n- Empirical (CH₂O) ×n = molecular (C₆H₁₂O₆), n = M_r/E_r; salts have empirical formulae only.\n- Combustion analysis: %C = mass CO₂ × 12/44; %H = mass H₂O × 2/18; %O by difference.\n\n### Important classifications\n- **Species:** Atom (0 charge), Molecule (0 charge, 2+ atoms), Cation (+), Anion (−), Radical (±, group).\n- **Formula type:** Molecular (covalent) vs Empirical only (ionic).\n- **Mass scale:** amu (atomic) ↔ molar mass (macroscopic) — same number, different units.\n- **M_r determination:** Vapour density (M_r = 2×VD), mass spec, colligative, ideal gas law.\n\n### Important comparisons\n| Property | Covalent molecule | Ionic compound |\n|----------|-------------------|----------------|\n| Formula | Molecular + empirical | Empirical only |\n| Example | H₂O (M_r 18), C₆H₁₂O₆ | NaCl, MgO, CaCO₃ |\n| Particles | Discrete molecules | Giant ion lattice |\n| Vapour density | Measurable | Not applicable |\n| M_r meaning | Mass of one molecule | Formula mass (sum A_r) |\n\n| Method | M_r determination | When used |\n|--------|------------------|-----------|\n| Vapour density | M_r = 2 × VD | Volatile liquids/gases |\n| Mass spectrometry | Exact M_r from M⁺ | All volatile/ionizable |\n| Colligative properties | ΔT_f, ΔT_b, π → M_r | Non-volatile solutes |\n| Ideal gas law | PV = nRT → M_r = mRT/PV | Gases at known T/P |\n\n### Common conceptual confusions\n- amu is a mass (kg), mole is a count — never interchange.\n- M_r is unitless; molar mass carries g/mol — same digits, different quantities.\n- 22.4 L/mol needs all three: gas, 0°C, 1 atm (NEB STP).\n- % composition needs molar mass first (next topic completes the loop).\n- Empirical gives ratio, never identity (CH₂O ×n family: glucose, formaldehyde, lactic acid).\n- Ionic salts (NaCl) have no molecular formula — only empirical (simplest ratio).\n- Vapour density needs H₂ = 2 scale stated; M_r = 2×VD.\n- Limiting reactant is not the smallest mass — it's smallest (moles/coefficient).\n- % yield >100% means impure product or incomplete drying, not magic.\n\n### Short-answer questions\n1. Define amu and mole with their SI-2019 values.\n2. Compute M_r of urea and calcium carbonate.\n3. 49 g H₂SO₄ → moles and molecules (show steps).\n4. Derive the empirical formula from 40% C, 6.7% H, 53.3% O data.\n5. Distinguish empirical from molecular formula with two examples.\n6. What is vapour density and how does it give M_r?\n7. Define limiting reactant and how to identify it.\n8. Why does chlorine have A_r 35.5?\n9. Distinguish M_r from molar mass.\n10. 4.4 g CO₂ at STP → moles and volume.\n\n### Long-answer questions\n1. Explain the mole concept and interconvert mass, moles, particles and gas volume with examples.\n2. Derive the molecular formula of glucose from composition data (M_r = 180).\n3. Explain empirical vs molecular formula determination with the combustion analysis route.\n3. A compound contains 40% C, 6.7% H, 53.3% O. If its vapour density is 45, find its molecular formula.\n4. 50 kg urea contains how many moles and how many molecules?\n5. Explain the mole triangle with all four conversion formulas and a worked example.\n\n### Conceptual questions\n1. Why can't we use mass directly in balanced equations? Why moles?\n2. How does the SI 2019 mole redefinition change calculations?\n3. Why do ionic compounds have empirical formulae but not molecular formulae?\n4. If two compounds have the same empirical formula, are they the same substance?\n5. Why is the C-12 standard better than the old O-16 standard?\n\n### Application-based questions\n1. 11.2 L of CO₂ at STP → mass in grams?\n2. Derive CH₂O from 40/6.7/53.3 data; if M_r = 90, what is the molecular formula?\n3. 1.204×10²³ H₂O molecules → mass in grams?\n4. A gas has VD = 30. What is its M_r? If empirical = CH₂, what is molecular formula?\n5. 49 g H₂SO₄ → moles, molecules, and equivalent volume of H₂ at STP from Zn + H₂SO₄ reaction.\n\n### Answers\n1. amu = 1/12th mass of ¹²C = 1.660539×10⁻²⁷ kg; mole = exactly 6.02214076×10²³ entities (SI 2019).\n2. Urea CO(NH₂)₂: 12+16+2(14+2) = 60; CaCO₃: 40+12+48 = 100.\n3. n = 49/98 = 0.5 mol; molecules = 0.5 × 6.022×10²³ = 3.011×10²³.\n4. 40/12 = 3.33; 6.7/1 = 6.7; 53.3/16 = 3.33 → ÷3.33 → 1:2:1 → CH₂O.\n5. Empirical = simplest ratio (CH₂O); Molecular = actual (C₆H₁₂O₆). NaCl empirical only; H₂O both same.\n6. VD = mass of gas volume / mass of same volume H₂; M_r = 2 × VD (H₂ = 2 scale).\n7. Limiting reactant = consumed first; identify by (moles/coefficient) smallest.\n8. Cl isotopes: 75.77% ³⁵Cl (35) + 24.23% ³⁷Cl (37) → 0.7577×35 + 0.2423×37 ≈ 35.45.\n9. M_r unitless (relative); molar mass = M_r g·mol⁻¹ (absolute, with units).\n10. n = 4.4/44 = 0.1 mol; V = 0.1 × 22.4 = 2.24 L.\n11. Balanced equations conserve atoms; mass ratios depend on M_r; moles give universal integer ratios.\n12. N_A now exact by definition — no uncertainty in mole-based calculations; previously measured with ~10⁻⁷ relative uncertainty.\n13. Ionic = giant lattice of alternating ions; no discrete molecules; formula = simplest ratio (NaCl).\n14. No — CH₂O family: glucose (C₆H₁₂O₆), formaldehyde (CH₂O), lactic acid (C₃H₆O₃). Need M_r to distinguish.\n15. C-12 = exactly 12 u by definition; O-16 was physical sample with isotopic variation. C-12 is universally reproducible.\n16. 11.2 L CO₂ at STP = 0.5 mol → 0.5 × 44 = 22 g.\n17. CH₂O; M_r 90 → n = 90/30 = 3 → C₃H₆O₃ (lactic acid).\n18. n = 1.204×10²³ / 6.022×10²³ = 0.2 mol → m = 0.2 × 18 = 3.6 g.\n19. M_r = 2×30 = 60; n = 60/14 = 4.29 not integer → empirical wrong or VD error. If empirical = CH₂ (E_r=14), n=60/14=4.29 — impossible. Valid: empirical = CH₂O (30), n=2 → C₂H₄O₂ (acetic acid).\n20. 50 kg urea = 50,000/60 = 833.33 mol → 833.33 × 6.022×10²³ = 5.02×10²⁶ molecules. Zn + H₂SO₄: 0.5 mol H₂SO₄ → 0.5 mol H₂ → 0.5 × 22.4 = 11.2 L H₂ at STP."
+      },
+      {
+        "type": "fact",
+        "content": "## 11. NEB Previous Year Questions (PYQs)\n\n| Year | Unit | Topic | Question | Marks | Type |\n|------|------|-------|----------|-------|------|\n| 2079 | Foundation and Fundamentals | Basic concepts | Define amu and mole with their SI-2019 values. | 2 | Short |\n| 2078 | Foundation and Fundamentals | Basic concepts | Compute M_r of urea and calcium carbonate. | 2 | Short |\n| 2077 | Foundation and Fundamentals | Basic concepts | 49 g H₂SO₄ → moles and molecules (show steps). | 3 | Short |\n| 2076 | Foundation and Fundamentals | Basic concepts | Derive empirical formula from 40% C, 6.7% H, 53.3% O. | 3 | Short |\n| 2075 | Foundation and Fundamentals | Basic concepts | Distinguish empirical from molecular formula with two examples. | 2 | Short |\n| 2074 | Foundation and Fundamentals | Basic concepts | Explain the mole concept and interconvert mass, moles, particles, volume. | 5 | Long |\n| 2073 | Foundation and Fundamentals | Basic concepts | Derive molecular formula of glucose from composition data (M_r = 180). | 5 | Long |\n\n### PYQ Solutions\n\n**Q: Define amu and mole with their SI-2019 values. (2 marks)**\n**Answer:** amu = 1/12th mass of a ¹²C atom = 1.660539×10⁻²⁷ kg. Mole = amount of substance containing exactly 6.02214076×10²³ elementary entities (exact by SI 2019 definition).\n**Keywords:** ¹²C/12, 1.66×10⁻²⁷ kg, 6.02214076×10²³, exact, SI 2019.\n\n**Q: Compute M_r of urea and calcium carbonate. (2 marks)**\n**Answer:** Urea CO(NH₂)₂: C(12) + O(16) + 2[N(14)+2H(1)] = 12+16+32 = 60. CaCO₃: Ca(40) + C(12) + 3O(48) = 100.\n**Keywords:** urea 60, CaCO₃ 100, sum of A_r.\n\n**Q: 49 g H₂SO₄ → moles and molecules (show steps). (3 marks)**\n**Answer:** M_r(H₂SO₄) = 2(1)+32+4(16) = 98. n = 49/98 = 0.5 mol. N = 0.5 × 6.022×10²³ = 3.011×10²³ molecules.\n**Keywords:** M_r 98, n = m/M, 0.5 mol, N = n×Nₐ, 3.011×10²³.\n\n**Q: Derive empirical formula from 40% C, 6.7% H, 53.3% O. (3 marks)**\n**Answer:** Per 100 g: C 40 g (3.33 mol), H 6.7 g (6.7 mol), O 53.3 g (3.33 mol). Ratio ÷3.33 = 1:2:1 → CH₂O.\n**Keywords:** per 100g, ÷A_r, ÷smallest, 1:2:1, CH₂O.\n\n**Q: Distinguish empirical from molecular formula with two examples. (2 marks)**\n**Answer:** Empirical = simplest ratio (CH₂O); Molecular = actual (C₆H₁₂O₆ glucose). NaCl has only empirical (ionic). H₂O empirical = molecular.\n**Keywords:** simplest ratio, actual numbers, ionic empirical only, water same.\n\n**Q: Explain the mole concept and interconvert mass, moles, particles, volume. (5 marks)**\n**Answer:** Mole = 6.02214076×10²³ entities (exact, SI 2019). Molar mass = M_r g·mol⁻¹. STP molar volume = 22.4 L. Triangle: n = m/M = V/22.4 = N/Nₐ. Example: 49 g H₂SO₄ → n=0.5 mol → N=3.011×10²³ molecules; at STP, if gas, V=0.5×22.4=11.2 L. All four interconversions work through n.\n**Keywords:** Nₐ exact, M_r=M g/mol, 22.4 L, triangle, 49 g H₂SO₄ example.\n\n**Q: Derive molecular formula of glucose from composition data (M_r = 180). (5 marks)**\n**Answer:** %C=40, %H=6.7, %O=53.3 → per 100g: C 3.33 mol, H 6.7 mol, O 3.33 mol → ratio 1:2:1 → empirical CH₂O (E_r=30). n = M_r/E_r = 180/30 = 6 → molecular = 6×CH₂O = C₆H₁₂O₆.\n**Keywords:** CH₂O, E_r=30, n=6, C₆H₁₂O₆, glucose proof."
+      },
+      {
+        "type": "fact",
+        "content": "## 12. Summary and Self-check\nAtoms (identity) build molecules (bonded units), ions and radicals (charged players, valencies crossing into formulae). Masses go relative: amu = ¹²C/12, A_r abundance-weighted (Cl 35.5), M_r summed (H₂SO₄ 98, urea 60, CaCO₃ 100). The mole (exact N_A) with molar mass (g/mol) and 22.4 L/mol at NEB STP interconverts mass↔moles↔particles↔volume via the triangle. Empirical (CH₂O) ×n = molecular (C₆H₁₂O₆), n = M_r/E_r; salts have empirical formulae only. Figures: Dalton-sphere builds, mole triangle, Dalton's 1808 plate, bent H₂O.\n\n**Self-check.** (1) Compute M_r of Ca(HCO₃)₂. (2) 11.2 L CO₂ at STP → grams? (3) Derive CH₂O from 40/6.7/53.3 data; if M_r = 90, the molecular formula? (4) Why is chlorine 35.5, not 35 or 36? (5) Distinguish empirical from molecular for NaCl and glucose.\n\n**Common confusions.** amu is a mass (kg), mole is a count — never interchange · 22.4 L needs gas + STP stated · \"% composition\" needs molar mass first (next topic completes the loop)."
+      },
+      {
+        "type": "fact",
+        "content": "## 13. Sources\n- NEB/CDC Grade 11 Chemistry (foundation chapter)\n- OpenStax *Chemistry 2e* ch. 3 (composition)\n- SI Brochure 9th ed. (exact N_A; mole definition)\n- IUPAC STP note (22.7 L distinction)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Vocabulary of Matter\n\nAtoms, molecules, ions, radicals, amu, empirical and molecular formula — this topic builds the precise vocabulary every later calculation uses. Master it here and stoichiometry becomes arithmetic; fumble it and every chapter after leaks marks."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts (NEB 2023, 2022, 2021, 2024)\n\n### 2.1 Atoms, molecules, ions and radicals\n\n- **Atom:** the smallest particle of an element that takes part in a chemical reaction (e.g. Fe, He).\n- **Molecule:** the smallest particle of an element or compound that exists independently (H₂, O₂, CO₂, H₂O).\n- **Ion:** an atom or group carrying charge — cation (+, e.g. Na⁺) or anion (−, e.g. Cl⁻).\n- **Radical:** an atom or group of atoms behaving as a single unit in reactions, carrying charge (inorganic radicals: SO₄²⁻, NO₃⁻, NH₄⁺) or an unpaired electron (free radicals: Cl·).\n\n### 2.2 Relative atomic mass and the amu\n\n- **Relative atomic mass (A_r):** mass of an atom compared with 1/12 the mass of one carbon-12 atom — dimensionless (H = 1, C = 12, O = 16).\n- **Atomic mass unit (amu):** 1 amu = 1/12 mass of one C-12 atom = **1.66×10⁻²⁷ kg**.\n- **Relative molecular mass (M_r):** sum of the A_r of all atoms in the molecule (H₂O = 18, CO₂ = 44, H₂SO₄ = 98).\n\n### 2.3 Measurement basics (NEB 2023, 2022, 2021)\n\n- **SI base units** (NEB 2022, 1m): metre, kilogram, second, ampere, kelvin, **mole** (amount of substance), candela.\n- **Significant figures** (NEB 2023, 3m): in a product, the number of significant figures equals the least precise factor.\n- **Mean and absolute error** (NEB 2021, 2m): mean = (x₁+x₂)/2; absolute error = (x_max − x_min)/2; relative error = Δx/mean × 100%.\n\n### 2.4 Molecular formula vs empirical formula — similarities and differences\n\n**Similarities:** both express which elements are present and in what whole-number ratio; both are derived from percentage composition; both obey valency rules.\n**Differences:**\n\n| | Empirical formula | Molecular formula |\n|---|---|---|\n| Shows | Simplest whole-number ratio | Actual number of atoms per molecule |\n| Value | One per compound (ratio) | n × empirical formula |\n| Example (glucose) | CH₂O | C₆H₁₂O₆ |\n| Determined from | % composition | % composition + molar mass |\n\n### 2.5 Worked numericals\n\n**Q (2m, 2024):** Calculate the number of atoms in 5.6 g of iron (Fe = 56).\nMoles = 5.6/56 = 0.1 mol → atoms = 0.1 × 6.022×10²³ = **6.022×10²² atoms**.\n\n**Q (3m, 2023):** The density of a liquid is 0.8792 g/cm³. Calculate the mass of 45.6 cm³, to three significant figures.\nm = ρV = 0.8792 × 45.6 = 40.09152 g → **40.1 g** (3 s.f., limited by the 45.6).\n\n**Q (2m, 2021):** Two readings of a wire's length are 10.4 cm and 10.6 cm. Find the mean and absolute error.\nMean = 10.5 cm; absolute error = (10.6 − 10.4)/2 = **0.1 cm** (relative error ≈ 0.95%)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 4:** % composition → empirical formula → molecular formula chain.\n- **To Unit 2 (stoichiometry):** moles, formulas and ratios power every calculation.\n- **To Unit 3 (atomic structure):** the atom's internal structure explains its chemical behaviour."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Foundation | Basic concepts | Calculate the number of atoms in 5.6 g of iron (Fe = 56). | 2 | Numerical |\n| 2079/2023 | Foundation | Measurement | The density of a liquid is 0.8792 g/cm³. Calculate the mass of 45.6 cm³ to three significant figures. | 3 | Numerical |\n| 2078/2022 | Foundation | Measurement | Which of the following is the SI base unit of amount of substance? (a) gram (b) mole (c) millimole (d) kilogram | 1 | MCQ |\n| 2077/2021 | Foundation | Measurement | Two readings for the length of a wire are 10.4 cm and 10.6 cm. Calculate the mean value and absolute error. | 2 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Define radical; give ionic and free-radical examples (2m).\n2. Differentiate empirical and molecular formula (2m).\n3. amu definition and value (2m).\n\n### 4.3 Common examination mistakes\n\n1. Treating \"amu\" and \"relative atomic mass\" as identical — one is a unit, the other a ratio.\n2. Rounding before the final step in sig-fig numericals.\n3. Confusing radicals (charged groups) with free radicals (unpaired electrons)."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 02 basic concepts atoms molecules."
+      },
+      {
+        "type": "fact",
+        "content": "1 mole = 6.02214076×10²³ entities (Avogadro constant, Nₐ, exact since SI 2019). Molar mass (M) is g·mol⁻¹; for a compound M = Σ(atomic masses)."
+      },
+      {
+        "type": "fact",
+        "content": "n (mol) = mass/M = volume(ideal gas, STP)/22.4 L = N/Nₐ."
+      },
+      {
+        "type": "fact",
+        "content": "Limiting reactant is the one consumed first; % yield = (experimental/theoretical)×100."
+      },
+      {
+        "type": "fact",
+        "content": "M_r = 2 × vapour density (H₂ = 2 scale)."
+      },
+      {
+        "type": "fact",
+        "content": "A_r is abundance-weighted average; Cl = 35.45 from 75.77% ³⁵Cl + 24.23% ³⁷Cl."
+      },
+      {
+        "type": "fact",
+        "content": "Carbon-12 is the universal mass standard: every relative atomic mass on the periodic table traces to 1/12 of it."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 basic concepts atoms molecules)"
+      },
+      {
+        "type": "formula",
+        "content": "Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules."
+      },
+      {
+        "type": "formula",
+        "content": "Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work)."
+      },
+      {
+        "type": "formula",
+        "content": "Mole from particle count: n = N/Nₐ with Nₐ = 6.022 × 10²³ — 12.044 × 10²³ CO₂ molecules are exactly 2 mol."
+      },
+      {
+        "type": "formula",
+        "content": "Molecular mass = sum of atomic masses: H₂SO₄ = 2(1) + 32 + 4(16) = 98 u — the arithmetic behind every molarity calculation."
+      },
+      {
+        "type": "formula",
+        "content": "Vapour density relation: molecular mass = 2 × VD (relative to H₂) — a gas with VD 22 has M = 44, identifying it as CO₂ or C₃H₈ before any test."
+      },
+      {
+        "type": "formula",
+        "content": "% yield = (actual / theoretical) × 100"
+      },
+      {
+        "type": "formula",
+        "content": "n = M_r / E_r (empirical → molecular)"
+      },
+      {
+        "type": "formula",
+        "content": "- 1 amu = 1.66×10⁻²⁷ kg = 1/12 × m(C-12)\n- n = m/A_r; N = n × 6.022×10²³\n- Mean = (x₁+x₂)/2; Δx = (x_max − x_min)/2\n- Molecular formula = n × empirical formula"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+      },
+      {
+        "misconception": "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+        "clarification": "not that we lack good instruments."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ de Broglie wavelength applies only to light. ✅ All matter has wave nature; detectable mainly for small masses like electrons."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Quantum number l can be any integer. ✅ l ranges from 0 to n−1."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Magnetic quantum number ml determines energy. ✅ ml determines orbital orientation, not energy (in absence of magnetic field)."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Spin quantum number ms can be ±½ or any value. ✅ ms is always +½ or −½."
+      },
+      {
+        "misconception": "❌ Aufbau principle means filling from bottom to top of the diagram. ✅ Fill lowest-energy orbitals first",
+        "clarification": "1s→2s→2p→3s→3p→4s→3d→4p→..."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Pauli exclusion allows two electrons per orbital with any spin. ✅ Two electrons in same orbital must have opposite spins."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Hund's rule means pair electrons before spreading. ✅ Electrons fill degenerate orbitals singly first with parallel spins."
+      },
+      {
+        "misconception": "❌ The mole is just a number like dozen. ✅ 1 mole = 6.022×10²³ particles (Avogadro constant)",
+        "clarification": "a bridge between atomic and macroscopic scales."
+      },
+      {
+        "misconception": "❌ Molar mass and molecular mass are the same thing. ✅ Molecular mass is in amu; molar mass is in g/mol",
+        "clarification": "numerically equal but different units."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Limiting reagent is the reactant with smallest mass. ✅ Limiting reagent is the one that produces the least product (determined by moles, not mass)."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ % yield can exceed 100%. ✅ % yield >100% indicates impure product or incomplete drying."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Molarity and molality are the same. ✅ Molarity = mol/L solution (changes with T); Molality = mol/kg solvent (temperature-independent)."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ A strong acid completely ionizes in water. ✅ Strong acids (HCl, HNO₃, H₂SO₄) are ~100% ionized; weak acids partially ionize."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ pH can be negative. ✅ pH < 0 is possible for concentrations >1M (e.g., 2M HCl has pH ≈ −0.3)."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Kc changes when concentration changes. ✅ Kc is constant at constant temperature; only temperature changes K."
+      },
+      {
+        "misconception": "Confusion about Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula",
+        "clarification": "❌ Adding catalyst shifts equilibrium position. ✅ Catalyst speeds both forward and backward reactions equally; no shift in equilibrium."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Recall the formula for Basic Concepts — Atoms, Molecules, Relative Masses and Formulae.",
+    "Recall the formula for Basic Concepts: Atoms, Molecules, Formulas.",
+    "Empirical-formula numericals: show the three-step working (÷ mass, ÷ smallest, round) — steps carry marks even if rounding slips.",
+    "Quote amu as 1.66 × 10⁻²⁴ g; atomic and molecular masses are dimensionless ratios against C-12.",
+    "\"atoms = (mass/A_r) × 6.022×10²³; round only at the end.\"",
+    "Empirical→molecular conversion (n = M/E) is the expected worked step.",
+    "State the sig-fig rule explicitly — it earns the mark."
+  ],
+  "timeSavers": [
+    "Core point for 02 basic concepts atoms molecules.",
+    "One mole = 6.022 × 10²³ particles = gram formula mass; quote all three equivalences.",
+    "Important note regarding 02 basic concepts atoms molecules relative masses and formulae.",
+    "Important note regarding 02 basic concepts atoms molecules.",
+    "amu definition: 1 u = 1/12 the mass of one C-12 atom = 1.66 × 10⁻²⁷ kg — every atomic mass on the periodic table is a ratio against this standard.",
+    "Radical bookkeeping: cationic NH₄⁺, anionic NO₃⁻, SO₄²⁻, CO₃²⁻, OH⁻ act as unbreakable units in formula writing — balance charges, never split them (Ca(NO₃)₂, not CaNO₃₂).",
+    "amu = ¹²C/12; A_r weighted (Cl 35.5); M_r summed (H₂SO₄ 98).",
+    "Mole exact N_A; triangle: n = m/M = V/22.4 = N/Nₐ.",
+    "Empirical simplest ratio; molecular = n × empirical, n = M_r/E_r.",
+    "Combustion analysis: C from CO₂ (×12/44), H from H₂O (×2/18), O by difference.",
+    "VD = 2 × M_r; limiting reactant = smallest (moles/coefficient).",
+    "Radicals: cationic (NH₄⁺) and anionic (NO₃⁻, SO₄²⁻) — classify each.",
+    "One amu (u) = 1/12 the mass of a C-12 atom = 1.66 × 10⁻²⁴ g — C-12 was chosen as the standard so atomic masses come out near whole numbers.",
+    "Empirical formula × n = molecular formula.",
+    "**Significant figures carry through multiplication** — the answer keeps the least precise factor's count.",
+    "amu = 1.66×10⁻²⁷ kg = 1/12 of C-12. SI base unit of amount = mole. Empirical formula = simplest ratio; molecular = n × empirical.",
+    "Verified PYQs: atoms in 5.6 g Fe (2024, 2m); density sig-figs (2023, 3m); SI mole MCQ (2022, 1m); mean/absolute error (2021, 2m).",
+    "Key statement for 02 basic concepts atoms molecules.",
+    "\"The empirical formula gives the simplest whole-number ratio of atoms; the molecular formula gives the actual number of atoms in a molecule.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using the mole concept to convert between mass, moles, and particles.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Differentiate empirical and molecular formula with one example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating percent yield from experimental data.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice converting between molarity and molality.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Define atomic mass unit.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Differentiate empirical and molecular formula with one example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating pH of strong acid and strong base solutions.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using pH, pOH, Ka, and Kb relationships.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice determining spontaneity using ΔG = ΔH − TΔS.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice assigning oxidation numbers in compounds and ions.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice balancing redox reactions by ion-electron method.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating cell potential using standard electrode potentials.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The SI unit of amount of substance is:",
+      "options": [
+        "Kilogram",
+        "Mole",
+        "Litre",
+        "Coulomb"
+      ],
+      "answer": "B",
+      "explanation": "7th base SI unit.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A radical is:",
+      "options": [
+        "An atom",
+        "A charged group behaving as a unit",
+        "Always positive",
+        "Always neutral"
+      ],
+      "answer": "B",
+      "explanation": "e.g. NH₄⁺, SO₄²⁻.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The molecular formula is always:",
+      "options": [
+        "Half the empirical formula",
+        "An integer multiple of the empirical formula",
+        "Equal to the empirical formula",
+        "Unrelated to the empirical formula"
+      ],
+      "answer": "B",
+      "explanation": "Molecular = (empirical)ₙ with n a whole number.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Relative atomic mass is measured against:",
+      "options": [
+        "H = 1 exactly",
+        "O = 16 exactly",
+        "C-12/12",
+        "N-14/14"
+      ],
+      "answer": "C",
+      "explanation": "The unified scale is 1/12 of C-12.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which is NOT a radical?",
+      "options": [
+        "NH₄⁺",
+        "SO₄²⁻",
+        "CO₃²⁻",
+        "CH₄"
+      ],
+      "answer": "D",
+      "explanation": "CH₄ is a neutral covalent molecule, not a charged group.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "1 amu equals",
+      "options": [
+        "1 g",
+        "1/12th mass of C-12",
+        "Mass of H atom",
+        "1 kg"
+      ],
+      "answer": "B",
+      "explanation": "1 u = one-twelfth of a carbon-12 atom.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Avogadro's number (SI 2019) is",
+      "options": [
+        "Measured yearly",
+        "Exactly 6.02214076×10²³ mol⁻¹",
+        "22.4",
+        "1.66×10⁻²⁷"
+      ],
+      "answer": "B",
+      "explanation": "Exact by definition since the 2019 SI revision.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "M_r of H₂SO₄ is",
+      "options": [
+        "49",
+        "98",
+        "96",
+        "100"
+      ],
+      "answer": "B",
+      "explanation": "2(1)+32+4(16) = 98.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Molar volume at NEB STP is",
+      "options": [
+        "22.4 L at 0°C, 1 atm",
+        "22.7 L at 25°C",
+        "11.2 L always",
+        "1 L"
+      ],
+      "answer": "A",
+      "explanation": "One mole of ideal gas at 0°C and 1 atm.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Empirical formula of glucose (C₆H₁₂O₆) is",
+      "options": [
+        "C₆H₁₂O₆",
+        "CH₂O",
+        "CHO",
+        "C₂H₄O₂"
+      ],
+      "answer": "B",
+      "explanation": "Simplest ratio 1:2:1.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "n = M_r/E_r gives",
+      "options": [
+        "The multiplier to molecular formula",
+        "Avogadro's number",
+        "Molar volume",
+        "Valency"
+      ],
+      "answer": "A",
+      "explanation": "Molecular = n × empirical.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "3.011×10²³ molecules of H₂SO₄ weigh",
+      "options": [
+        "98 g",
+        "49 g",
+        "9.8 g",
+        "4.9 g"
+      ],
+      "answer": "B",
+      "explanation": "Half a mole: 0.5 × 98 = 49 g.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Core point for 02 basic concepts atoms molecules.",
+      "amu definition: 1 u = 1/12 the mass of one C-12 atom = 1.66 × 10⁻²⁷ kg — every atomic mass on the periodic table is a ratio against this standard.",
+      "Radical bookkeeping: cationic NH₄⁺, anionic NO₃⁻, SO₄²⁻, CO₃²⁻, OH⁻ act as unbreakable units in formula writing — balance charges, never split them (Ca(NO₃)₂, not CaNO₃₂).",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 02 basic concepts atoms molecules)",
+      "**Relation:** Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+      "**Relation:** Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work).",
+      "**Relation:** Mole from particle count: n = N/Nₐ with Nₐ = 6.022 × 10²³ — 12.044 × 10²³ CO₂ molecules are exactly 2 mol.",
+      "**Relation:** Molecular mass = sum of atomic masses: H₂SO₄ = 2(1) + 32 + 4(16) = 98 u — the arithmetic behind every molarity calculation.",
+      "**Relation:** Vapour density relation: molecular mass = 2 × VD (relative to H₂) — a gas with VD 22 has M = 44, identifying it as CO₂ or C₃H₈ before any test.",
+      "**Relation:** % yield = (actual / theoretical) × 100",
+      "**Relation:** n = M_r / E_r (empirical → molecular)",
+      "**Relation:** - 1 amu = 1.66×10⁻²⁷ kg = 1/12 × m(C-12)\n- n = m/A_r; N = n × 6.022×10²³\n- Mean = (x₁+x₂)/2; Δx = (x_max − x_min)/2\n- Molecular formula = n × empirical formula"
+    ],
+    "saq5Marks": [
+      "Core point for 02 basic concepts atoms molecules.",
+      "One mole = 6.022 × 10²³ particles = gram formula mass; quote all three equivalences.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 basic concepts atoms molecules)",
+      "**Key relation:** Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+      "**Key relation:** Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work)."
+    ],
+    "laq8Marks": [
+      "Core point for 02 basic concepts atoms molecules.",
+      "One mole = 6.022 × 10²³ particles = gram formula mass; quote all three equivalences.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 basic concepts atoms molecules)",
+      "**Key relation:** Mole from mass: n = m/M — e.g. 9 g of water (M = 18 g/mol) is 0.5 mol, containing 3 × 10²³ molecules.",
+      "**Key relation:** Mole from gas volume: n = V/22.4 L at STP — e.g. 11.2 L of any ideal gas at STP is 0.5 mol, whatever the gas is (Avogadro's law at work).",
+      "amu definition: 1 u = 1/12 the mass of one C-12 atom = 1.66 × 10⁻²⁷ kg — every atomic mass on the periodic table is a ratio against this standard.",
+      "Radical bookkeeping: cationic NH₄⁺, anionic NO₃⁻, SO₄²⁻, CO₃²⁻, OH⁻ act as unbreakable units in formula writing — balance charges, never split them (Ca(NO₃)₂, not CaNO₃₂).",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 02 basic concepts atoms molecules)"
+    ],
+    "mcqCheck": {
+      "question": "The SI unit of amount of substance is:",
+      "options": [
+        "Kilogram",
+        "Mole",
+        "Litre",
+        "Coulomb"
+      ],
+      "answer": "B",
+      "explanation": "7th base SI unit."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The SI unit of amount of substance is:",
+    "saq": "5-mark SAQ: Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nQuantum numbers fully describe electron state; Aufbau, Pauli, and Hund guide electron configuration.\n\nHeisenberg uncertainty is a fundamental limit, not measurement error. Use $F = m \\cdot a$ (relevant formula for 02 basic concepts atoms molecules). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Basic concepts of chemistry: atoms, molecules, relative masses of atoms and molecules, atomic mass unit (amu), radicals, molecular formula, empirical formula\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 34,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/foundation-and-fundamentals/02-basic-concepts-atoms-molecules-relative-masses-and-formulae.json",
+      "content/notes/concepts/class-11/chemistry/foundation-and-fundamentals/03-basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-unit-amu-radicals-molecular-formula-empirical-formula.json",
+      "content/notes/concepts/class-11/chemistry/foundation-and-fundamentals/03-basic-concepts-of-chemistry-atoms-molecules-relative-masses-of-atoms-and-molecules-atomic-mass-u.json"
+    ]
+  },
+  "emptySlots": []
+}

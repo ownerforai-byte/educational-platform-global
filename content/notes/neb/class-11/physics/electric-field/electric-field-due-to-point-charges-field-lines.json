@@ -1,0 +1,547 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "electric-field",
+  "unitTitle": "Electric Field",
+  "topicSlug": "electric-field-due-to-point-charges-field-lines",
+  "topicTitle": "Electric field due to point charges; field lines",
+  "syllabusOrder": 87,
+  "neb": {
+    "priorityScore": 54,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Electricity and Magnetism",
+    "contentAreaMarks": 16,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/electric-field/01-electric-field-due-to-point-charges-and-field-lines.json",
+      "content/notes/concepts/class-11/physics/electric-field/01-electric-field-point-charges.json",
+      "content/notes/concepts/class-11/physics/electric-field/01-electric-field-due-to-point-charges-field-lines.json"
+    ],
+    "noteArchives": [
+      "electric-field/01-electric-field-due-to-point-charges-and-field-lines.json",
+      "electric-field/01-electric-field-due-to-point-charges-field-lines.json",
+      "electric-field/01-electric-field-point-charges.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/electric-field/topics/electric-field-due-to-point-charges-field-lines",
+    "legendHref": "/legend/class-11-notes/physics/electric-field/electric-field-due-to-point-charges-field-lines",
+    "exercisesHref": "/class-11-notes/physics/chapters/electric-field/topics/electric-field-due-to-point-charges-field-lines/exercises"
+  },
+  "notes": [
+    "**Electric Field Concept & Definition:** An electric field $\\vec{E}$ is an intrinsic vector property of space surrounding any charged distribution. It is defined quantitatively as the electrostatic force experienced per unit positive infinitesimal test charge placed at that location: $\\vec{E} = \\lim_{q_0 \\to 0} \\frac{\\vec{F}}{q_0}$. The limiting operation $q_0 \\to 0$ ensures the test charge does not disturb the source charge configuration. The SI unit of electric field is Newton per Coulomb ($\\text{N/C}$) or equivalently Volt per meter ($\\text{V/m}$), with dimensional formula $[M L T^{-3} I^{-1}]$.",
+    "**Electric Field due to an Isolated Point Charge:** Applying Coulomb's law to a source charge $q$ at position vector $\\vec{r}'$ and test charge $q_0$ at field point $\\vec{r}$, the electric field is: $\\vec{E}(\\vec{r}) = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{|\\vec{r} - \\vec{r}'|^3} (\\vec{r} - \\vec{r}') = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$. The electric field radiates spherically outward in all directions for a positive source charge ($q > 0$) and converges radially inward for a negative source charge ($q < 0$), exhibiting strict inverse-square attenuation with radial distance $r$.",
+    "**Superposition Principle for Discrete & Continuous Charges:** The net electric field created by an ensemble of $N$ discrete point charges is the vector sum of individual fields: $\\vec{E}_{net} = \\sum_{i=1}^N \\vec{E}_i = \\frac{1}{4\\pi\\varepsilon_0} \\sum_{i=1}^N \\frac{q_i}{r_i^2}\\hat{r}_i$. For continuous charge distributions, summation transitions to volume, surface, or linear integrals: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\int \\frac{dq}{r^2}\\hat{r}$, where $dq = \\lambda dl$ (linear charge density), $dq = \\sigma dA$ (surface charge density), or $dq = \\rho dV$ (volume charge density).",
+    "**Properties of Electric Field Lines:** Introduced by Michael Faraday, electric field lines (lines of force) provide an intuitive geometric mapping of electrostatic vector fields: (1) Lines originate perpendicularly on positive charges and terminate on negative charges (or extend to infinity); (2) The tangent to a field line at any point indicates the direction of $\\vec{E}$ at that point; (3) Two field lines can NEVER cross, because intersecting lines would imply two distinct field vectors at the same spatial coordinate; (4) The local areal density of lines is directly proportional to field magnitude $E$; (5) Electrostatic field lines never form closed loops, reflecting the conservative nature of electrostatic forces ($\\oint \\vec{E}\\cdot d\\vec{r} = 0$).",
+    "**Electric Dipole & Dipole Moment:** An electric dipole consists of two equal and opposite point charges $\\pm q$ separated by a small distance $2a$. The electric dipole moment vector is defined as $\\vec{p} = q(2\\vec{a})$, directed by convention from the negative charge $-q$ to positive charge $+q$, with SI unit $\\text{C}\\cdot\\text{m}$. In an external electric field $\\vec{E}$, a dipole experiences a net aligning torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$ and possesses electrostatic potential energy $U = -\\vec{p} \\cdot \\vec{E}$. In a non-uniform field, it experiences both torque and a net translational force $\\vec{F} = (\\vec{p} \\cdot \\vec{\\nabla})\\vec{E}$.",
+    "**Electric Field of a Dipole at Axial & Equatorial Points:** For a dipole of moment $p = 2qa$ at distances $r \\gg a$: (1) **Axial point (End-on position):** $\\vec{E}_{axial} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2\\vec{p}}{r^3}$, parallel to $\\vec{p}$; (2) **Equatorial point (Broadside-on position):** $\\vec{E}_{equatorial} = -\\frac{1}{4\\pi\\varepsilon_0} \\frac{\\vec{p}}{r^3}$, antiparallel to $\\vec{p}$. Notice that for any dipole, $E \\propto 1/r^3$ (faster fall-off than a point charge's $1/r^2$), and $E_{axial} = 2 E_{equatorial}$ at the same radial distance $r$.",
+    "**Field-line rules (classified)**\n\n| Rule | Statement | Why |\n|---|---|---|\n| Origin/end | Start on +, end on − | Field direction |\n| Never cross | Two directions at one point impossible | Uniqueness |\n| Density = strength | Closer lines, stronger field | Visual measure |\n| Perpendicular conductor | Lines meet surface at 90° | No tangential E |",
+    "**Field of common charge sets**\n\n| Source | Field | Behaviour |\n|---|---|---|\n| Point charge | E = kq/r² | Radial, 1/r² |\n| Dipole (axial) | E = 2kp/r³ | Falls as 1/r³ |\n| Dipole (equatorial) | E = kp/r³ | Half axial, opposite |\n| Uniform field | E constant | Parallel lines |",
+    "```svg Field lines: single charge and dipole\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"150\" cy=\"100\" r=\"12\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><path d=\"M162 100 L 220 100\"/><path d=\"M158 90 L 210 62\"/><path d=\"M158 110 L 210 138\"/></g><circle cx=\"380\" cy=\"100\" r=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><circle cx=\"480\" cy=\"100\" r=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><path d=\"M390 100 C 420 70, 440 70, 470 95\"/><path d=\"M390 100 C 420 130, 440 130, 470 105\"/><path d=\"M390 100 L 470 100\"/></g><text x=\"320\" y=\"180\" fill=\"#6b7280\" font-size=\"12\">lines run + to −, never cross</text></g></svg>\n```",
+    "**Electric field — readings classified**\n\n| Reading | Formula | Note |\n|---|---|---|\n| Definition | E = F/q (test charge) | Per unit positive charge |\n| Point charge | E = kq/r^2 | Radial |\n| Field lines | Never cross | Density = strength |",
+    "## Electric field",
+    "The field E = F/q around a charge is radial, pointing away from + and toward − charges. Field lines start on positive and end on negative charges and never cross. Gauss's law: flux through a closed surface = Qenclosed/ε0. Point charge: E = kq/r². Potential V = kq/r (energy per charge); the field is −dV/dr. Conductors shield their interior (E = 0 inside).",
+    "### Diagram: Electric field due to point charges and - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges and - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges and - figure 2</text>\n</svg>\n```",
+    "### Diagram: Electric field due to point charges and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges and - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Electric field due to point charges and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges and - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Electric field due to point charges and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges and - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges and - figure 5</text>\n</svg>\n```",
+    "**Electric field of a point charge (classified)**\n\n| Quantity | Formula | Unit | Direction |\n|---|---|---|---|\n| Field | E = F/q₀ = kq/r² | N/C | Away from +, toward − |\n| Force on test charge | F = q₀E | N | Along E for + |\n| Field of dipole | p = q(2a) | C·m | − to + |\n| Torque on dipole | τ = pE sinθ | N·m | Aligns with field |",
+    "**Test-charge discipline**\n\n| Rule | Reason | Exam phrasing |\n|---|---|---|\n| q₀ very small | Must not disturb source | &#8216;infinitesimal test charge&#8217; |\n| Field exists without q₀ | Property of space | Define E = F/q₀ limit |\n| Vector addition | Fields superpose | Multiple sources |",
+    "```svg Dipole field: from + around to −\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"260\" cy=\"100\" r=\"12\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><circle cx=\"380\" cy=\"100\" r=\"12\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><path d=\"M272 100 L 368 100\" stroke=\"#374151\" stroke-width=\"2\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M260 88 C 300 40, 340 40, 380 88\"/><path d=\"M260 112 C 300 160, 340 160, 380 112\"/><path d=\"M250 100 C 210 60, 190 100, 210 140\"/><path d=\"M390 100 C 430 60, 450 100, 430 140\"/></g><text x=\"320\" y=\"185\" fill=\"#6b7280\" font-size=\"12\">closed-looking loops from + to −</text></g></svg>\n```",
+    "**Point charge field — geometry classified**\n\n| Charge sign | Field direction | Potential |\n|---|---|---|\n| Positive | Outward | Positive |\n| Negative | Inward | Negative |",
+    "### Diagram: Electric field point charges - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field point charges - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field point charges - figure 2</text>\n</svg>\n```",
+    "### Diagram: Electric field point charges - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field point charges - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field point charges - figure 3</text>\n</svg>\n```",
+    "### Diagram: Electric field point charges - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field point charges - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field point charges - figure 4</text>\n</svg>\n```",
+    "### Diagram: Electric field point charges - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field point charges - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field point charges - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Invisible Field Around a Charge\n\nA charge warps the space around it: any other charge placed nearby feels a force. Describing that influence as an **electric field** — force per unit positive test charge — lets us map, add and predict electric effects without touching the source.",
+    "## 2. Fundamental Concepts (NEB 2020, 2023, 2024)\n\n### 2.1 Electric field and intensity\n\n**Electric field** at a point is the force experienced by a unit positive test charge placed there:\n$$\\vec{E} = \\frac{\\vec{F}}{q_0} \\qquad \\text{unit: N/C (or V/m)}$$\n- Due to a **point charge**: $E = \\dfrac{kq}{r^2}$, directed radially away from a positive charge and toward a negative one.\n- Fields add by **superposition** (vector sum).\n\n### 2.2 Electric field lines\n\n**Properties (NEB 2024, 2m):**\n1. Lines start on **positive** charges and end on **negative** charges (or infinity).\n2. Lines **never cross** — crossing would mean two field directions at one point.\n3. **Density** of lines measures field strength (crowded = strong).\n4. Lines meet a conductor's surface **perpendicular**; no lines inside a conductor in equilibrium.\n\n### 2.3 Worked numericals\n\n**Q (3m, 2023):** Find the electric field intensity at a point 2 m from a point charge of +4 μC. (k = 9×10⁹ N m²C⁻²)\n$$E = \\frac{kq}{r^2} = \\frac{9\\times10^9 \\times 4\\times10^{-6}}{2^2} = \\frac{3.6\\times10^4}{4} = 9\\times10^3 \\text{ N/C}$$\n\n**Q (2m, 2024):** Calculate the electric field strength at 0.3 m from a point charge of 6 μC in air.\n$$E = \\frac{9\\times10^9 \\times 6\\times10^{-6}}{0.09} = 6\\times10^5 \\text{ N/C, directed away from the charge}$$\n\n**Q (3m, 2020):** Two equal charges of +2 μC each are placed 10 cm apart. Find the electric field intensity at the midpoint.\n- Midpoint: r = 5 cm from each; $E_1 = \\frac{9\\times10^9 \\times 2\\times10^{-6}}{(0.05)^2} = 7.2\\times10^6$ N/C\n- The two fields are equal and **opposite** → net E = **0**.\n\n**Q (3m, 2024):** An electric dipole of +4 μC and −4 μC charges 0.2 m apart: find its dipole moment and the field on its axis 0.5 m from its centre.\n- $p = qd = 4\\times10^{-6} \\times 0.2 = 8\\times10^{-7}$ C·m\n- $E_{axial} = \\dfrac{2kp}{r^3} = \\dfrac{2 \\times 9\\times10^9 \\times 8\\times10^{-7}}{0.125} = 1.15\\times10^5$ N/C along the axis.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 85/86:** E is Coulomb force per unit charge; fields superpose like forces.\n- **To Topic 88/89:** Gauss's law computes E for symmetric charge distributions.\n- **To potential (Unit 21):** E is the negative potential gradient.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2076/2020 | Electricity | Field | Two equal charges of +2 μC each are placed 10 cm apart. Find the electric field intensity at the midpoint of the line joining them. | 3 | Numerical |\n| 2079/2023 | Electricity | Field | Find the electric field intensity at a point 2 m from a point charge of +4 μC. (k = 9×10⁹ N m²C⁻²) | 3 | Numerical |\n| 2080/2024 | Electricity | Field | Calculate the electric field strength at 0.3 m from a point charge of 6 μC in air. | 2 | Numerical |\n| 2080/2024 | Electricity | Field | State any four properties of electric field lines. | 2 | Properties |\n| 2080/2024 | Electricity | Field | An electric dipole consists of +4 μC and −4 μC charges 0.2 m apart. Calculate its dipole moment and the field on its axis 0.5 m from its centre. | 3 | Numerical |\n\n### 4.2 Common examination mistakes\n\n1. Forgetting to halve the separation for midpoint problems.\n2. Stating the direction of E wrongly — away from positive, toward negative.\n3. Field-line properties: omitting \"lines never cross\" or \"no lines inside a conductor\".",
+    "```svg Field lines: radial from +, into −, never crossing\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"200\" cy=\"120\" r=\"14\" fill=\"#991b1b\"/><text x=\"200\" y=\"125\" fill=\"#ffffff\">+</text><g stroke=\"#1d4ed8\" stroke-width=\"1.5\"><line x1=\"214\" y1=\"120\" x2=\"290\" y2=\"120\"/><line x1=\"210\" y1=\"100\" x2=\"280\" y2=\"85\"/><line x1=\"210\" y1=\"140\" x2=\"280\" y2=\"155\"/></g><circle cx=\"440\" cy=\"120\" r=\"14\" fill=\"#1d4ed8\"/><text x=\"440\" y=\"125\" fill=\"#ffffff\">&#8722;</text><g stroke=\"#1d4ed8\" stroke-width=\"1.5\"><line x1=\"360\" y1=\"120\" x2=\"426\" y2=\"120\"/><line x1=\"370\" y1=\"90\" x2=\"428\" y2=\"108\"/><line x1=\"370\" y1=\"150\" x2=\"428\" y2=\"132\"/></g><text x=\"320\" y=\"220\" fill=\"#6b7280\" font-size=\"12\">lines start on +, end on &#8722;, density shows strength</text></g></svg>\n```",
+    "**Field of a point charge — classified**\n\n| Charge sign | Direction | Magnitude |\n|---|---|---|\n| Positive | Outward | E = kq/r^2 |\n| Negative | Inward | Same magnitude |",
+    "### Diagram: Electric field due to point charges field - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges field - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges field - figure 2</text>\n</svg>\n```",
+    "### Diagram: Electric field due to point charges field - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges field - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges field - figure 3</text>\n</svg>\n```",
+    "### Diagram: Electric field due to point charges field - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges field - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges field - figure 4</text>\n</svg>\n```",
+    "### Diagram: Electric field due to point charges field - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Electric field due to point charges field - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Electric field due to point charges field - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The electric field E is a vector field describing electrostatic force per unit test charge (E = F/q₀). Point charges produce radially symmetric fields falling off as 1/r², mapped visually by continuous non-intersecting field lines originating on positive and terminating on negative charges. Electric dipoles (p = 2qa) generate fields decaying as 1/r³, with axial field intensity twice that of the equatorial position at the same large distance, experiencing aligning torque τ = p × E in an external field.",
+    "The **electric field** E = F/q₀ is the force per unit positive test charge (N/C); for a point charge $E = kq/r^2$, radially outward for positive q, inward for negative. Fields superpose as vectors: at the midpoint of two equal +2 μC charges 10 cm apart, each field is 7.2×10⁶ N/C but they cancel — net zero (NEB 2020, 3m). Point-charge numericals: 4 μC at 2 m gives 9×10³ N/C (NEB 2023, 3m); 6 μC at 0.3 m gives 6×10⁵ N/C (NEB 2024, 2m). **Field lines** start on positive and end on negative charges, never cross, have density proportional to strength, and meet conductors perpendicularly (NEB 2024, 2m). For a dipole, p = qd and the axial field E = 2kp/r³ — 1.15×10⁵ N/C for the 2024 data (3m)."
+  ],
+  "specificConditions": [
+    "Test Charge Limit: The test charge $q_0$ must be infinitesimally small so it does not disturb the source charge distribution being measured.",
+    "Electrostatics Only: Field lines never form closed loops only in electrostatics. With changing magnetic fields (Faraday's law), induced electric fields form closed loops.",
+    "Point Charge Approximation: The formula $E = kq/r^2$ assumes a point charge or spherically symmetric distribution measured outside the sphere."
+  ],
+  "importantStatements": [
+    "Statement 1: The electric field at any point in space is the electrostatic force experienced per unit infinitesimal positive test charge.",
+    "Statement 2: Electric field lines originate on positive charges, terminate on negative charges, and cannot intersect at any point.",
+    "Statement 3: The electric field due to a point charge obeys an inverse-square distance relationship (E ∝ 1/r²).",
+    "Statement 4: The electric field due to a short electric dipole decays inversely with the cube of distance (E ∝ 1/r³).",
+    "Statement 5: In a uniform electric field, an electric dipole experiences zero translational net force but a net aligning torque τ = p × E.",
+    "\"The electric field at a point is the force per unit positive test charge placed at that point.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Field-line rules (classified)**\n\n| Rule | Statement | Why |\n|---|---|---|\n| Origin/end | Start on +, end on − | Field direction |\n| Never cross | Two directions at one point impossible | Uniqueness |\n| Density = strength | Closer lines, stronger field | Visual measure |\n| Perpendicular conductor | Lines meet surface at 90° | No tangential E |"
+      },
+      {
+        "type": "fact",
+        "content": "**Field of common charge sets**\n\n| Source | Field | Behaviour |\n|---|---|---|\n| Point charge | E = kq/r² | Radial, 1/r² |\n| Dipole (axial) | E = 2kp/r³ | Falls as 1/r³ |\n| Dipole (equatorial) | E = kp/r³ | Half axial, opposite |\n| Uniform field | E constant | Parallel lines |"
+      },
+      {
+        "type": "fact",
+        "content": "**Electric field — readings classified**\n\n| Reading | Formula | Note |\n|---|---|---|\n| Definition | E = F/q (test charge) | Per unit positive charge |\n| Point charge | E = kq/r^2 | Radial |\n| Field lines | Never cross | Density = strength |"
+      },
+      {
+        "type": "fact",
+        "content": "The field E = F/q around a charge is radial, pointing away from + and toward − charges. Field lines start on positive and end on negative charges and never cross. Gauss's law: flux through a closed surface = Qenclosed/ε0. Point charge: E = kq/r². Potential V = kq/r (energy per charge); the field is −dV/dr. Conductors shield their interior (E = 0 inside)."
+      },
+      {
+        "type": "fact",
+        "content": "**Electric field of a point charge (classified)**\n\n| Quantity | Formula | Unit | Direction |\n|---|---|---|---|\n| Field | E = F/q₀ = kq/r² | N/C | Away from +, toward − |\n| Force on test charge | F = q₀E | N | Along E for + |\n| Field of dipole | p = q(2a) | C·m | − to + |\n| Torque on dipole | τ = pE sinθ | N·m | Aligns with field |"
+      },
+      {
+        "type": "fact",
+        "content": "**Test-charge discipline**\n\n| Rule | Reason | Exam phrasing |\n|---|---|---|\n| q₀ very small | Must not disturb source | &#8216;infinitesimal test charge&#8217; |\n| Field exists without q₀ | Property of space | Define E = F/q₀ limit |\n| Vector addition | Fields superpose | Multiple sources |"
+      },
+      {
+        "type": "fact",
+        "content": "**Point charge field — geometry classified**\n\n| Charge sign | Field direction | Potential |\n|---|---|---|\n| Positive | Outward | Positive |\n| Negative | Inward | Negative |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Invisible Field Around a Charge\n\nA charge warps the space around it: any other charge placed nearby feels a force. Describing that influence as an **electric field** — force per unit positive test charge — lets us map, add and predict electric effects without touching the source."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 85/86:** E is Coulomb force per unit charge; fields superpose like forces.\n- **To Topic 88/89:** Gauss's law computes E for symmetric charge distributions.\n- **To potential (Unit 21):** E is the negative potential gradient."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2076/2020 | Electricity | Field | Two equal charges of +2 μC each are placed 10 cm apart. Find the electric field intensity at the midpoint of the line joining them. | 3 | Numerical |\n| 2079/2023 | Electricity | Field | Find the electric field intensity at a point 2 m from a point charge of +4 μC. (k = 9×10⁹ N m²C⁻²) | 3 | Numerical |\n| 2080/2024 | Electricity | Field | Calculate the electric field strength at 0.3 m from a point charge of 6 μC in air. | 2 | Numerical |\n| 2080/2024 | Electricity | Field | State any four properties of electric field lines. | 2 | Properties |\n| 2080/2024 | Electricity | Field | An electric dipole consists of +4 μC and −4 μC charges 0.2 m apart. Calculate its dipole moment and the field on its axis 0.5 m from its centre. | 3 | Numerical |\n\n### 4.2 Common examination mistakes\n\n1. Forgetting to halve the separation for midpoint problems.\n2. Stating the direction of E wrongly — away from positive, toward negative.\n3. Field-line properties: omitting \"lines never cross\" or \"no lines inside a conductor\"."
+      },
+      {
+        "type": "fact",
+        "content": "**Field of a point charge — classified**\n\n| Charge sign | Direction | Magnitude |\n|---|---|---|\n| Positive | Outward | E = kq/r^2 |\n| Negative | Inward | Same magnitude |"
+      },
+      {
+        "type": "fact",
+        "content": "The terrestrial fair-weather atmosphere maintains a downward-directed vertical electric field of approximately $100\\,\\text{to}\\,150\\,\\text{V/m}$ near the Earth's surface due to the global electrical thunderstorm battery circuit."
+      },
+      {
+        "type": "fact",
+        "content": "Electric fields in nerve cells (action potentials) reach immense intensities of roughly $10^7\\,\\text{V/m}$ across thin ($7\\text{ nm}$) phospholipid bilayer cell membranes, driving ion pumps that enable animal thought and heartbeat."
+      },
+      {
+        "type": "fact",
+        "content": "The dipole's axial field falls as 1/r³ — faster than a single charge's 1/r² — because the two charges nearly cancel."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Electric Field Concept & Definition:** An electric field $\\vec{E}$ is an intrinsic vector property of space surrounding any charged distribution. It is defined quantitatively as the electrostatic force experienced per unit positive infinitesimal test charge placed at that location: $\\vec{E} = \\lim_{q_0 \\to 0} \\frac{\\vec{F}}{q_0}$. The limiting operation $q_0 \\to 0$ ensures the test charge does not disturb the source charge configuration. The SI unit of electric field is Newton per Coulomb ($\\text{N/C}$) or equivalently Volt per meter ($\\text{V/m}$), with dimensional formula $[M L T^{-3} I^{-1}]$."
+      },
+      {
+        "type": "formula",
+        "content": "**Electric Field due to an Isolated Point Charge:** Applying Coulomb's law to a source charge $q$ at position vector $\\vec{r}'$ and test charge $q_0$ at field point $\\vec{r}$, the electric field is: $\\vec{E}(\\vec{r}) = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{|\\vec{r} - \\vec{r}'|^3} (\\vec{r} - \\vec{r}') = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$. The electric field radiates spherically outward in all directions for a positive source charge ($q > 0$) and converges radially inward for a negative source charge ($q < 0$), exhibiting strict inverse-square attenuation with radial distance $r$."
+      },
+      {
+        "type": "formula",
+        "content": "**Superposition Principle for Discrete & Continuous Charges:** The net electric field created by an ensemble of $N$ discrete point charges is the vector sum of individual fields: $\\vec{E}_{net} = \\sum_{i=1}^N \\vec{E}_i = \\frac{1}{4\\pi\\varepsilon_0} \\sum_{i=1}^N \\frac{q_i}{r_i^2}\\hat{r}_i$. For continuous charge distributions, summation transitions to volume, surface, or linear integrals: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\int \\frac{dq}{r^2}\\hat{r}$, where $dq = \\lambda dl$ (linear charge density), $dq = \\sigma dA$ (surface charge density), or $dq = \\rho dV$ (volume charge density)."
+      },
+      {
+        "type": "formula",
+        "content": "**Properties of Electric Field Lines:** Introduced by Michael Faraday, electric field lines (lines of force) provide an intuitive geometric mapping of electrostatic vector fields: (1) Lines originate perpendicularly on positive charges and terminate on negative charges (or extend to infinity); (2) The tangent to a field line at any point indicates the direction of $\\vec{E}$ at that point; (3) Two field lines can NEVER cross, because intersecting lines would imply two distinct field vectors at the same spatial coordinate; (4) The local areal density of lines is directly proportional to field magnitude $E$; (5) Electrostatic field lines never form closed loops, reflecting the conservative nature of electrostatic forces ($\\oint \\vec{E}\\cdot d\\vec{r} = 0$)."
+      },
+      {
+        "type": "formula",
+        "content": "**Electric Dipole & Dipole Moment:** An electric dipole consists of two equal and opposite point charges $\\pm q$ separated by a small distance $2a$. The electric dipole moment vector is defined as $\\vec{p} = q(2\\vec{a})$, directed by convention from the negative charge $-q$ to positive charge $+q$, with SI unit $\\text{C}\\cdot\\text{m}$. In an external electric field $\\vec{E}$, a dipole experiences a net aligning torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$ and possesses electrostatic potential energy $U = -\\vec{p} \\cdot \\vec{E}$. In a non-uniform field, it experiences both torque and a net translational force $\\vec{F} = (\\vec{p} \\cdot \\vec{\\nabla})\\vec{E}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Electric Field of a Dipole at Axial & Equatorial Points:** For a dipole of moment $p = 2qa$ at distances $r \\gg a$: (1) **Axial point (End-on position):** $\\vec{E}_{axial} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2\\vec{p}}{r^3}$, parallel to $\\vec{p}$; (2) **Equatorial point (Broadside-on position):** $\\vec{E}_{equatorial} = -\\frac{1}{4\\pi\\varepsilon_0} \\frac{\\vec{p}}{r^3}$, antiparallel to $\\vec{p}$. Notice that for any dipole, $E \\propto 1/r^3$ (faster fall-off than a point charge's $1/r^2$), and $E_{axial} = 2 E_{equatorial}$ at the same radial distance $r$."
+      },
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2020, 2023, 2024)\n\n### 2.1 Electric field and intensity\n\n**Electric field** at a point is the force experienced by a unit positive test charge placed there:\n$$\\vec{E} = \\frac{\\vec{F}}{q_0} \\qquad \\text{unit: N/C (or V/m)}$$\n- Due to a **point charge**: $E = \\dfrac{kq}{r^2}$, directed radially away from a positive charge and toward a negative one.\n- Fields add by **superposition** (vector sum).\n\n### 2.2 Electric field lines\n\n**Properties (NEB 2024, 2m):**\n1. Lines start on **positive** charges and end on **negative** charges (or infinity).\n2. Lines **never cross** — crossing would mean two field directions at one point.\n3. **Density** of lines measures field strength (crowded = strong).\n4. Lines meet a conductor's surface **perpendicular**; no lines inside a conductor in equilibrium.\n\n### 2.3 Worked numericals\n\n**Q (3m, 2023):** Find the electric field intensity at a point 2 m from a point charge of +4 μC. (k = 9×10⁹ N m²C⁻²)\n$$E = \\frac{kq}{r^2} = \\frac{9\\times10^9 \\times 4\\times10^{-6}}{2^2} = \\frac{3.6\\times10^4}{4} = 9\\times10^3 \\text{ N/C}$$\n\n**Q (2m, 2024):** Calculate the electric field strength at 0.3 m from a point charge of 6 μC in air.\n$$E = \\frac{9\\times10^9 \\times 6\\times10^{-6}}{0.09} = 6\\times10^5 \\text{ N/C, directed away from the charge}$$\n\n**Q (3m, 2020):** Two equal charges of +2 μC each are placed 10 cm apart. Find the electric field intensity at the midpoint.\n- Midpoint: r = 5 cm from each; $E_1 = \\frac{9\\times10^9 \\times 2\\times10^{-6}}{(0.05)^2} = 7.2\\times10^6$ N/C\n- The two fields are equal and **opposite** → net E = **0**.\n\n**Q (3m, 2024):** An electric dipole of +4 μC and −4 μC charges 0.2 m apart: find its dipole moment and the field on its axis 0.5 m from its centre.\n- $p = qd = 4\\times10^{-6} \\times 0.2 = 8\\times10^{-7}$ C·m\n- $E_{axial} = \\dfrac{2kp}{r^3} = \\dfrac{2 \\times 9\\times10^9 \\times 8\\times10^{-7}}{0.125} = 1.15\\times10^5$ N/C along the axis."
+      },
+      {
+        "type": "formula",
+        "content": "Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$"
+      },
+      {
+        "type": "formula",
+        "content": "Field of a point charge: $\\vec{E} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{q}{r^2}\\hat{r}$"
+      },
+      {
+        "type": "formula",
+        "content": "Electric dipole moment: $\\vec{p} = q(2\\vec{a})$"
+      },
+      {
+        "type": "formula",
+        "content": "Dipole field (axial, $r \\gg a$): $\\vec{E}_{axial} = \\frac{1}{4\\pi\\varepsilon_0} \\frac{2\\vec{p}}{r^3}$"
+      },
+      {
+        "type": "formula",
+        "content": "Dipole field (equatorial, $r \\gg a$): $\\vec{E}_{equatorial} = -\\frac{1}{4\\pi\\varepsilon_0} \\frac{\\vec{p}}{r^3}$"
+      },
+      {
+        "type": "formula",
+        "content": "Dipole torque in uniform field: $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$"
+      },
+      {
+        "type": "formula",
+        "content": "Dipole potential energy: $U = -\\vec{p} \\cdot \\vec{E}$"
+      },
+      {
+        "type": "formula",
+        "content": "- E = F/q₀ = kq/r²\n- E_axial(dipole) = 2kp/r³; p = qd\n- Superposition: E = ΣEᵢ (vectors)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusing field line direction with trajectory of a moving charge",
+        "clarification": "An electric field line represents the direction of electrostatic force on a stationary positive charge, NOT the trajectory of a moving charge. A moving charge accelerates along $\\vec{F} = q\\vec{E}$, so velocity and field vectors generally diverge due to inertia."
+      },
+      {
+        "misconception": "Assuming field lines can intersect",
+        "clarification": "If two field lines crossed, a test charge at the intersection would experience two distinct electrostatic forces in different directions simultaneously, which violates the uniqueness theorem of vector fields."
+      },
+      {
+        "misconception": "Confusing the radial fall-off of dipoles versus point charges",
+        "clarification": "Point charge field scales as $1/r^2$, whereas an electric dipole field decays as $1/r^3$ because the positive and negative charges largely cancel each other out at long distances ($r \\gg a$)."
+      },
+      {
+        "misconception": "Confusing field line direction with trajectory of a moving charge",
+        "clarification": "An electric field line represents the direction of electrostatic force on a stationary positive charge, NOT the trajectory of a moving charge. A moving charge accelerates along $\\vec{F} = q\\vec{E}$, so velocity and field vectors generally diverge due to inertia."
+      },
+      {
+        "misconception": "Assuming field lines can intersect",
+        "clarification": "If two field lines crossed, a test charge at the intersection would experience two distinct electrostatic forces in different directions simultaneously, which violates the uniqueness theorem of vector fields."
+      },
+      {
+        "misconception": "Confusing the radial fall-off of dipoles versus point charges",
+        "clarification": "Point charge field scales as $1/r^2$, whereas an electric dipole field decays as $1/r^3$ because the positive and negative charges largely cancel each other out at long distances ($r \\gg a$)."
+      },
+      {
+        "misconception": "**E is force per unit positive test charge**",
+        "clarification": "the test charge must be tiny to leave the field undisturbed."
+      },
+      {
+        "misconception": "Confusion about Electric field due to point charges; field lines",
+        "clarification": "**At the midpoint of a like pair the fields cancel**; for an unlike pair they add."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Dipole field ratio trick: At identical large distance r, E_axial / E_equatorial = 2.",
+    "Neutral point between like charges: E_net = 0 lies between them at distance x = d / (√(q₂/q₁) + 1) from q₁.",
+    "Acceleration of charged particle in field: a = qE / m (direction along E for positive charge, opposite E for electron).",
+    "Derivation of electric field due to an electric dipole at axial and equatorial points is a premier 4-mark question in NEB Class 11 Physics exams.",
+    "\"E = 9×10⁹ q/r² — quote direction as well as magnitude.\"",
+    "Field-line properties are a recurring 2m — memorise four."
+  ],
+  "timeSavers": [
+    "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+    "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$).",
+    "Field lines point outward from positive charges and inward toward negative charges, never intersecting.",
+    "Axial field of a short dipole is exactly twice the magnitude of equatorial field at equal distance ($E_{axial} = 2 E_{equatorial}$).",
+    "In a uniform electric field, an electric dipole experiences zero net force but a restoring torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$.",
+    "Electrostatic field lines do not form closed loops because electrostatic fields are conservative: the closed loop line integral ∮ E · dr = 0.",
+    "A charged particle projected perpendicularly into a uniform electric field follows a parabolic trajectory, analogous to projectile motion in a uniform gravitational field.",
+    "Remember that the SI units N/C and V/m are completely interchangeable: 1 N/C = 1 (J/m) / C = 1 (J/C) / m = 1 V/m.",
+    "Definition and physical meaning of electric field vector E = F/q₀.",
+    "Electric field of a point charge and principle of linear superposition.",
+    "Rules governing electric field lines and why they never form closed loops.",
+    "Electric dipole moment and derivation of axial and equatorial dipole fields.",
+    "Behavior of dipoles in uniform and non-uniform electric fields.",
+    "E = kq/r²; unit N/C; lines start on +, end on −, never cross.",
+    "Electric flux Φ = E·A cosθ — define before quoting Gauss's law.",
+    "Verified PYQs: E at 2 m from 4 μC 2023 3m; E at 0.3 m from 6 μC 2024 2m; midpoint cancellation 2020 3m; field-line properties 2024 2m; dipole moment + axial field 2024 3m.",
+    "**Field lines picture the vector field** — density = strength, tangent = direction.",
+    "Statement 1: The electric field at any point in space is the electrostatic force experienced per unit infinitesimal positive test charge.",
+    "Statement 2: Electric field lines originate on positive charges, terminate on negative charges, and cannot intersect at any point.",
+    "Statement 3: The electric field due to a point charge obeys an inverse-square distance relationship (E ∝ 1/r²).",
+    "Statement 4: The electric field due to a short electric dipole decays inversely with the cube of distance (E ∝ 1/r³).",
+    "Statement 5: In a uniform electric field, an electric dipole experiences zero translational net force but a net aligning torque τ = p × E.",
+    "\"The electric field at a point is the force per unit positive test charge placed at that point.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. Define electric field intensity. Derive an expression for the electric field at a distance r due to an isolated point charge Q in vacuum.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. State four essential characteristics of electric field lines and explain why two field lines can never intersect each other.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Define electric dipole moment. Derive expressions for the electric field intensity due to a short electric dipole at (a) an axial point, and (b) an equatorial point.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. An electron is released from rest in a uniform horizontal electric field of intensity 2.0 × 10⁴ N/C. Calculate its acceleration and the time taken to travel a distance of 1.5 cm.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. Define electric field intensity. Derive an expression for the electric field at a distance r due to an isolated point charge Q in vacuum.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. State four essential characteristics of electric field lines and explain why two field lines can never intersect each other.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Define electric dipole moment. Derive expressions for the electric field intensity due to a short electric dipole at (a) an axial point, and (b) an equatorial point.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. An electron is released from rest in a uniform horizontal electric field of intensity 2.0 × 10⁴ N/C. Calculate its acceleration and the time taken to travel a distance of 1.5 cm.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): Two +2 μC charges 10 cm apart: E at the midpoint?** — Each field is 7.2×10⁶ N/C but they point oppositely; net E = 0 (NEB 2020).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The electric field intensity at an axial point distance r from a short electric dipole is E. The electric field at an equatorial point at the same distance r is:",
+      "options": [
+        "2E",
+        "E / 2",
+        "E / 4",
+        "4E"
+      ],
+      "answer": "B",
+      "explanation": "For a short dipole (r ≫ a), E_axial = 2kp/r³ and E_equatorial = kp/r³. Therefore, E_equatorial = E_axial / 2 = E / 2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "An electric dipole placed in a uniform electric field experiences:",
+      "options": [
+        "both a net force and a torque",
+        "a net force only, but no torque",
+        "a torque only, but no net force",
+        "neither a net force nor a torque"
+      ],
+      "answer": "C",
+      "explanation": "In a uniform field, equal and opposite forces act on +q and -q (+qE and -qE), so net force is zero. However, their lines of action do not coincide, producing a net torque τ = p × E.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field lines can never intersect each other because:",
+      "options": [
+        "they are imaginary lines",
+        "at the point of intersection, the electric field would have two distinct directions",
+        "they always terminate at infinity",
+        "they form closed loops in vacuum"
+      ],
+      "answer": "B",
+      "explanation": "The tangent to a field line gives the direction of E. If two lines intersect, there would be two tangents, meaning two distinct field directions at a single point, which is physically impossible.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The electric field intensity at an axial point distance r from a short electric dipole is E. The electric field at an equatorial point at the same distance r is:",
+      "options": [
+        "2E",
+        "E / 2",
+        "E / 4",
+        "4E"
+      ],
+      "answer": "B",
+      "explanation": "For a short dipole (r ≫ a), E_axial = 2kp/r³ and E_equatorial = kp/r³. Therefore, E_equatorial = E_axial / 2 = E / 2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "An electric dipole placed in a uniform electric field experiences:",
+      "options": [
+        "both a net force and a torque",
+        "a net force only, but no torque",
+        "a torque only, but no net force",
+        "neither a net force nor a torque"
+      ],
+      "answer": "C",
+      "explanation": "In a uniform field, equal and opposite forces act on +q and -q (+qE and -qE), so net force is zero. However, their lines of action do not coincide, producing a net torque τ = p × E.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field lines can never intersect each other because:",
+      "options": [
+        "they are imaginary lines",
+        "at the point of intersection, the electric field would have two distinct directions",
+        "they always terminate at infinity",
+        "they form closed loops in vacuum"
+      ],
+      "answer": "B",
+      "explanation": "The tangent to a field line gives the direction of E. If two lines intersect, there would be two tangents, meaning two distinct field directions at a single point, which is physically impossible.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field is defined as:",
+      "options": [
+        "Force per unit charge",
+        "Force × charge",
+        "Energy per unit charge",
+        "Force per unit mass"
+      ],
+      "answer": "A",
+      "explanation": "$\\vec{E} = \\vec{F}/q_0$ — force per unit positive test charge.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field lines:",
+      "options": [
+        "Start on negative, end on positive",
+        "Start on positive, end on negative",
+        "Form closed loops",
+        "Can cross each other"
+      ],
+      "answer": "B",
+      "explanation": "Field lines originate on positive charges and terminate on negative charges.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field inside a conductor at electrostatic equilibrium:",
+      "options": [
+        "Maximum",
+        "Zero",
+        "Non-zero but uniform",
+        "Depends on charge"
+      ],
+      "answer": "B",
+      "explanation": "Free charges redistribute until internal field cancels to zero.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Field due to a point charge varies as:",
+      "options": [
+        "1/r",
+        "1/r²",
+        "1/r³",
+        "r²"
+      ],
+      "answer": "B",
+      "explanation": "Coulomb's law gives $E = kq/r^2$ — inverse square dependence.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The SI unit of electric field is:",
+      "options": [
+        "N/C",
+        "N·m²/C",
+        "V/m",
+        "Both N/C and V/m"
+      ],
+      "answer": "D",
+      "explanation": "1 N/C = 1 V/m — both are equivalent units for electric field.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+      "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$).",
+      "Field lines point outward from positive charges and inward toward negative charges, never intersecting.",
+      "Axial field of a short dipole is exactly twice the magnitude of equatorial field at equal distance ($E_{axial} = 2 E_{equatorial}$).",
+      "In a uniform electric field, an electric dipole experiences zero net force but a restoring torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$.",
+      "Definition and physical meaning of electric field vector E = F/q₀.",
+      "Electric field of a point charge and principle of linear superposition.",
+      "Rules governing electric field lines and why they never form closed loops.",
+      "Electric dipole moment and derivation of axial and equatorial dipole fields.",
+      "Behavior of dipoles in uniform and non-uniform electric fields.",
+      "Test Charge Limit: The test charge $q_0$ must be infinitesimally small so it does not disturb the source charge distribution being measured.",
+      "Electrostatics Only: Field lines never form closed loops only in electrostatics. With changing magnetic fields (Faraday's law), induced electric fields form closed loops."
+    ],
+    "saq5Marks": [
+      "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+      "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$).",
+      "Field lines point outward from positive charges and inward toward negative charges, never intersecting.",
+      "Axial field of a short dipole is exactly twice the magnitude of equatorial field at equal distance ($E_{axial} = 2 E_{equatorial}$).",
+      "In a uniform electric field, an electric dipole experiences zero net force but a restoring torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$."
+    ],
+    "laq8Marks": [
+      "Electric field intensity is force per unit positive test charge ($E = F/q_0$) in N/C or V/m.",
+      "Point charge field obeys inverse square law ($E \\propto 1/r^2$); short dipole field obeys inverse cube law ($E \\propto 1/r^3$).",
+      "Field lines point outward from positive charges and inward toward negative charges, never intersecting.",
+      "Axial field of a short dipole is exactly twice the magnitude of equatorial field at equal distance ($E_{axial} = 2 E_{equatorial}$).",
+      "In a uniform electric field, an electric dipole experiences zero net force but a restoring torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$.",
+      "Definition and physical meaning of electric field vector E = F/q₀.",
+      "Electric field of a point charge and principle of linear superposition.",
+      "Rules governing electric field lines and why they never form closed loops."
+    ],
+    "mcqCheck": {
+      "question": "The electric field intensity at an axial point distance r from a short electric dipole is E. The electric field at an equatorial point at the same distance r is:",
+      "options": [
+        "2E",
+        "E / 2",
+        "E / 4",
+        "4E"
+      ],
+      "answer": "B",
+      "explanation": "For a short dipole (r ≫ a), E_axial = 2kp/r³ and E_equatorial = kp/r³. Therefore, E_equatorial = E_axial / 2 = E / 2."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The electric field intensity at an axial point distance r from a short electric dipole is E. The electric field at an equatorial point at the same distance r is:",
+    "saq": "5-mark SAQ: The electric field E is a vector field describing electrostatic force per unit test charge (E = F/q₀). Point charges produce radially symmetric fields falling off as 1/r², mapped visually by continuous non-intersecting field lines originating on positive and terminating on negative charges. Electric dipoles (p = 2qa) generate fields decaying as 1/r³, with axial field intensity twice that of the equatorial position at the same large distance, experiencing aligning torque τ = p × E in an external field. Use Electric field definition: $\\vec{E} = \\frac{\\vec{F}}{q_0}$. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Electric field due to point charges; field lines\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 34,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/electric-field/01-electric-field-due-to-point-charges-and-field-lines.json",
+      "content/notes/concepts/class-11/physics/electric-field/01-electric-field-point-charges.json",
+      "content/notes/concepts/class-11/physics/electric-field/01-electric-field-due-to-point-charges-field-lines.json"
+    ]
+  },
+  "emptySlots": []
+}

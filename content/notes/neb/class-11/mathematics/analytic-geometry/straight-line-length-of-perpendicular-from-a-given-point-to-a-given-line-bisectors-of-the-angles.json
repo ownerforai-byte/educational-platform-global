@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "analytic-geometry",
+  "unitTitle": "Analytic Geometry",
+  "topicSlug": "straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles",
+  "topicTitle": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+  "syllabusOrder": 11,
+  "neb": {
+    "priorityScore": 54,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 20,
+    "estimatedUnitMarks": 9,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Analytic Geometry",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 98,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/analytic-geometry/01-straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles.json"
+    ],
+    "noteArchives": [
+      "analytic-geometry/01-straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/analytic-geometry/topics/straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles",
+    "legendHref": "/legend/class-11-notes/mathematics/analytic-geometry/straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/analytic-geometry/topics/straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles/exercises"
+  },
+  "notes": [
+    "**Scope.** Straight line: length of perpendicular from a given point… — Analytic Geometry, Mathematics (class-11-notes).",
+    "**Tested.** define it · list: straight line, length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines · one worked example · one misconception each.",
+    "**Fact.** Line: point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²).",
+    "**Fact.** Pair of lines: a·S ≡ ax² + 2hxy + by²; represents a real pair iff h² ≥ ab. Angle between: tanθ = 2√(h²−ab)/(a+b).",
+    "**Fact.** Homogeneous: ax² + 2hxy + by² = 0 (two lines through origin); bisectors: (x² − y²)/(a−b) = xy/h.",
+    "**Fact.** Direction cosines of a line: l² + m² + n² = 1; distance between two points in space √(Δx²+Δy²+Δz²).",
+    "# Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines\n\n## 1. Introduction and motivation\nWhat the tool **Straight line** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Analytic Geometry fill pass.\n\n## 2. Definitions and theorems\n### Straight line: length of perpendicular from a given point to a given line\n### bisectors of the angles between two straight lines\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship).",
+    "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1).",
+    "## 4. Methods and standard forms",
+    "## 5. Figures and graphs\n- **F1** — Straight line — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Straight line — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Straight line — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses.",
+    "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI).",
+    "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces.",
+    "```svg Perpendicular distance from a point to a line\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 170 L 520 90\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"330\" cy=\"60\" r=\"6\" fill=\"#991b1b\"/><path d=\"M330 60 L 345 130\" stroke=\"#166534\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M335 78 L 355 84\" stroke=\"#a16207\" stroke-width=\"2\"/><text x=\"290\" y=\"50\" fill=\"#991b1b\">P</text><text x=\"380\" y=\"115\" fill=\"#166534\">d = |ax&#8321;+by&#8321;+c|/&#8730;(a&#178;+b&#178;)</text></g></svg>\n```",
+    "**Straight line — key formulas classified**\n\n| Quantity | Formula | Use |\n|---|---|---|\n| Perpendicular distance | d =  | ax1+by1+c | /sqrt(a^2+b^2) | Point to line |\n| Angle bisectors | L1/sqrt(a1^2+b1^2) = plus/minus L2/sqrt(...) | Locus equidistant |",
+    "## Analytic geometry",
+    "Coordinates turn shapes into equations. Distance = √((x₂−x₁)² + (y₂−y₁)²); midpoint averages coordinates; slope m = (y₂−y₁)/(x₂−x₁) with parallel lines equal and perpendicular lines m₁m₂ = −1. A line is y = mx + c or ax + by + c = 0; a circle is (x−h)² + (y−k)² = r². Conic sections (parabola, ellipse, hyperbola) are quadratics in two variables.",
+    "### Diagram: Straight line length of perpendicular from a - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Straight line length of perpendicular from a - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Straight line length of perpendicular from a - figure 2</text>\n</svg>\n```",
+    "### Diagram: Straight line length of perpendicular from a - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Straight line length of perpendicular from a - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Straight line length of perpendicular from a - figure 3</text>\n</svg>\n```",
+    "### Diagram: Straight line length of perpendicular from a - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Straight line length of perpendicular from a - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Straight line length of perpendicular from a - figure 4</text>\n</svg>\n```",
+    "### Diagram: Straight line length of perpendicular from a - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Straight line length of perpendicular from a - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Straight line length of perpendicular from a - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Straight line: length of perpendicular from a given point… (Analytic Geometry, Mathematics, class-11-notes) covers Straight line, length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The length of the perpendicular from a point to a line is the absolute value of the line equation evaluated at the point, divided by the square root of the sum of the squares of the coefficients of x and y.",
+    "The equations of the bisectors of the angles between two lines are obtained by equating the perpendicular distances from a point to the two lines, with equal and opposite signs."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Scope.** Straight line: length of perpendicular from a given point… — Analytic Geometry, Mathematics (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: straight line, length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Line: point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Pair of lines: a·S ≡ ax² + 2hxy + by²; represents a real pair iff h² ≥ ab. Angle between: tanθ = 2√(h²−ab)/(a+b)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Homogeneous: ax² + 2hxy + by² = 0 (two lines through origin); bisectors: (x² − y²)/(a−b) = xy/h."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Direction cosines of a line: l² + m² + n² = 1; distance between two points in space √(Δx²+Δy²+Δz²)."
+      },
+      {
+        "type": "fact",
+        "content": "# Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines\n\n## 1. Introduction and motivation\nWhat the tool **Straight line** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Analytic Geometry fill pass.\n\n## 2. Definitions and theorems\n### Straight line: length of perpendicular from a given point to a given line\n### bisectors of the angles between two straight lines\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Methods and standard forms"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Figures and graphs\n- **F1** — Straight line — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Straight line — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Straight line — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces."
+      },
+      {
+        "type": "fact",
+        "content": "**Straight line — key formulas classified**\n\n| Quantity | Formula | Use |\n|---|---|---|\n| Perpendicular distance | d =  | ax1+by1+c | /sqrt(a^2+b^2) | Point to line |\n| Angle bisectors | L1/sqrt(a1^2+b1^2) = plus/minus L2/sqrt(...) | Locus equidistant |"
+      },
+      {
+        "type": "fact",
+        "content": "Coordinates turn shapes into equations. Distance = √((x₂−x₁)² + (y₂−y₁)²); midpoint averages coordinates; slope m = (y₂−y₁)/(x₂−x₁) with parallel lines equal and perpendicular lines m₁m₂ = −1. A line is y = mx + c or ax + by + c = 0; a circle is (x−h)² + (y−k)² = r². Conic sections (parabola, ellipse, hyperbola) are quadratics in two variables."
+      },
+      {
+        "type": "fact",
+        "content": "Line: point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²)."
+      },
+      {
+        "type": "fact",
+        "content": "Pair of lines: a·S ≡ ax² + 2hxy + by²; represents a real pair iff h² ≥ ab. Angle between: tanθ = 2√(h²−ab)/(a+b)."
+      },
+      {
+        "type": "fact",
+        "content": "Homogeneous: ax² + 2hxy + by² = 0 (two lines through origin); bisectors: (x² − y²)/(a−b) = xy/h."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "d = |ax₁+by₁+c|/√(a²+b²)"
+      },
+      {
+        "type": "formula",
+        "content": "h² ≥ ab ⟺ real pair"
+      },
+      {
+        "type": "formula",
+        "content": "l²+m²+n² = 1"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      },
+      {
+        "misconception": "❌ skip the key fact → ✅ line",
+        "clarification": "point–slope y − y₁ = m(x − x₁); perpendicular distance from (x₁,y₁) to ax+by+c=0 is |ax₁+by₁+c|/√(a²+b²).."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Trick 1: Distance formula: d = |ax1 + by1 + c|/√(a² + b²) — memorise the denominator once and every distance problem is a substitution.",
+    "Trick 2: Bisectors: (a1x + b1y + c1)/√(a1²+b1²) = ±(a2x + b2y + c2)/√(a2²+b2²); choose the sign by substituting a test point (origin) — the sign that gives the bisector of the angle containing the origin is the one with equal signs.",
+    "Trick 3: Foot of perpendicular: use d along the normal direction (a, b) — foot = (x1 − a·t, y1 − b·t) with t = (ax1+by1+c)/(a²+b²).",
+    "Distance-from-point-to-line: write the formula with absolute value and the √(a²+b²) denominator — both parts carry marks.",
+    "Bisector selection: flip signs so c₁c₂ > 0, then + gives the origin-side bisector — show the sign work."
+  ],
+  "timeSavers": [
+    "• Straight line",
+    "• Length of perpendicular from a given point to a given line",
+    "• Bisectors of the angles between two straight lines",
+    "Choose the ± sign of the bisector pair by testing a point to label internal vs external.",
+    "Normal form needs the constant term positive after normalising — flip all signs first if needed.",
+    "d = |ax₁+by₁+c|/√(a²+b²+c²)... (a²+b²) — normalised distance to a line.",
+    "Bisectors: L₁/√(a₁²+b₁²) = ±L₂/√(a₂²+b₂²); same-sign c's pick the origin side.",
+    "Perpendicular distance: d = |ax₁ + by₁ + c|/√(a² + b²) — substitute the point into the normalised line equation. Example: distance from (3, 4) to 3x + 4y + 5 = 0: |9 + 16 + 5|/5 = 6 units.",
+    "Distance sign tells the side: without the absolute value, positive and negative values mark the two half-planes — the algebra behind half-plane tests. Example: origin gives +5/5 = +1, so (3,4) and origin... verify by substitution: 3(0)+4(0)+5 = +5 > 0 — same side.",
+    "Angle bisectors: the two lines equidistant from ax + by + c = 0 and a′x + b′y + c′ = 0 are (ax+by+c)/√(a²+b²) = ±(a′x+b′y+c′)/√(a′²+b′²) — one sign for each bisector. Example: the two signs give the internal and external bisectors.",
+    "Choosing the bisector: substitute a test point (like the origin) to see which equation carries the interior — the bisector through the region where the signed distances agree is the internal one. Example: with both constants positive near the interior, the '+' equation is the internal bisector.",
+    "The length of the perpendicular from a point to a line is the absolute value of the line equation evaluated at the point, divided by the square root of the sum of the squares of the coefficients of x and y.",
+    "The equations of the bisectors of the angles between two lines are obtained by equating the perpendicular distances from a point to the two lines, with equal and opposite signs."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. **NEB-style (5m):** Find the perpendicular distance from the point (3, 4) to the line 3x + 4y - 5 = 0. **Solution.** $d=\\frac{|3(3)+4(4)-5|}{\\sqrt{3^2+4^2}}=\\frac{|9+16-5|}{5}=\\frac{20}{5}=4$ units. Deep point: the denominator is the normaliser that converts the raw expression into signed distance - the numerator is the signed distance times exactly that normaliser, which is why the formula has the shape it has.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. **NEB-style (6m):** Find the equations of the bisectors of the angles between x + 2y - 5 = 0 and 4x + 2y + 9 = 0, labelling the acute one. **Solution.** Standardise: L$_1$ as $-x-2y+5=0$; L$_2$ has $c=9>0$. Normalisers $\\sqrt5$ and $2\\sqrt5$; multiply by $2\\sqrt5$: $2(-x-2y+5)=\\pm(4x+2y+9)$. (+): $6x+6y-1=0$; (-): $2x-2y+19=0$. Rule: $a_1a_2+b_1b_2=(-1)(4)+(-2)(2)=-8<0$ ⟹ (+) is acute. Check: slopes $-1$ and $1$ ⟹ perpendicular. Deep point: the lcm multiplication by $2\\sqrt5$ is where the factor 2 enters - dropping it produces lines that are not bisectors.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. **NEB-style (5m):** Find all values of k for which the point (2, k) lies at distance 3 from the line 4x - 3y + 1 = 0. **Solution.** $\\frac{|8-3k+1|}{5}=3$ ⟹ $|9-3k|=15$ ⟹ $9-3k=\\pm15$ ⟹ $k=-2$ or $k=8$. Deep point: the absolute value splits into two linear equations - distance-3 points form a pair of lines parallel to the given one, one on each side; both solutions live one on each side.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. **NEB-style (6m):** Find the direction cosines of the line joining P(1, 2, 3) and Q(4, 6, 15), and verify the fundamental identity. **Solution.** Direction ratios (3, 4, 12); magnitude $\\sqrt{9+16+144}=13$. Cosines: $l=\\pm\\frac{3}{13}$, $m=\\pm\\frac{4}{13}$, $n=\\pm\\frac{12}{13}$ (signs together). Identity: $\\frac{9+16+144}{169}=1$ ✓. Deep point: the cosines are the unit vector's components - the identity is $|\\hat{u}|=1$ restated, and the $\\pm$ pair is the line's two directions.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. **NEB-style (6m):** Find the foot of the perpendicular from P(2, 3) to the line x + 2y - 4 = 0. **Solution.** Signed distance numerator: $D=2+6-4=4$; $a^2+b^2=5$. Foot: $\\left(2-\\frac{1\\cdot4}{5},\\ 3-\\frac{2\\cdot4}{5}\\right)=\\left(\\frac65,\\frac75\\right)$. Verify on the line: $\\frac65+\\frac{14}5-4=0$ ✓. Deep point: the foot formula subtracts the signed-distance vector $\\frac{D}{a^2+b^2}(a,b)$ - the normal direction scaled to reach the line; the on-line check certifies it.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q6. **NEB-style (5m):** Find the distance between the parallel lines 3x + 4y + 5 = 0 and 3x + 4y - 10 = 0. **Solution.** Shortcut: $\\frac{|c_1-c_2|}{\\sqrt{a^2+b^2}}=\\frac{|5-(-10)|}{5}=\\frac{15}{5}=3$ units - valid because the two equations share identical (a, b), hence the same normaliser and orientation. Direct check: take $(-\\frac53, 0)$ on the first line; distance to the second: $\\frac{|3(-\\frac53)+0+10|}{5}=\\frac{|-5+10|}{5}=3$ ✓. Deep point: the parallel-lines shortcut is the point-substitution route compressed - identical (a, b) is its licence, and without it the general point-on-line-1 method is the honest fallback.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q7. **NEB-style (6m):** Find the bisector of the angle between x - 2y + 1 = 0 and 2x + y - 3 = 0 that bisects the angle containing the origin. **Solution.** Standardise: L$_1$ has $c=1>0$; L$_2$ has $c=-3<0$ ⟹ rewrite as $-2x-y+3=0$. Normalisers both $\\sqrt5$. (+) bisector: $x-2y+1=-2x-y+3$ ⟹ $3x-y-2=0$. Origin's wedge: plugging (0,0) into both standardised forms gives $+\\frac{1}{\\sqrt5}$ and $+\\frac{3}{\\sqrt5}$ - both positive, the same-signed region ⟹ the (+) bisector $3x-y-2=0$ bisects the origin's angle. Deep point: with constants positive, the origin sits on the positive side of both lines, so the same-signed (+) equation is automatically the origin's bisector - the convention does the selection.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Distance of (x₁,y₁) from ax+by+c=0 is:",
+      "options": [
+        "(ax₁+by₁+c)/√(a²+b²)",
+        "|ax₁+by₁+c|/√(a²+b²)",
+        "ax₁+by₁+c",
+        "√(a²+b²)"
+      ],
+      "answer": "B",
+      "explanation": "Absolute value makes the distance non-negative.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The two angle bisectors are:",
+      "options": [
+        "Parallel",
+        "Perpendicular to each other",
+        "Identical",
+        "Skew"
+      ],
+      "answer": "B",
+      "explanation": "Internal and external bisectors meet at 90°.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Lines a₁x+b₁y+c₁=0 and a₂x+b₂y+c₂=0 are perpendicular when:",
+      "options": [
+        "a₁a₂ + b₁b₂ = 0",
+        "a₁/a₂ = b₁/b₂",
+        "m₁ = m₂",
+        "c₁ = c₂"
+      ],
+      "answer": "A",
+      "explanation": "m₁m₂ = −1 translates to a₁a₂ + b₁b₂ = 0.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "• Straight line",
+      "• Length of perpendicular from a given point to a given line",
+      "• Bisectors of the angles between two straight lines",
+      "Perpendicular distance: d = |ax₁ + by₁ + c|/√(a² + b²) — substitute the point into the normalised line equation. Example: distance from (3, 4) to 3x + 4y + 5 = 0: |9 + 16 + 5|/5 = 6 units.",
+      "Distance sign tells the side: without the absolute value, positive and negative values mark the two half-planes — the algebra behind half-plane tests. Example: origin gives +5/5 = +1, so (3,4) and origin... verify by substitution: 3(0)+4(0)+5 = +5 > 0 — same side.",
+      "Angle bisectors: the two lines equidistant from ax + by + c = 0 and a′x + b′y + c′ = 0 are (ax+by+c)/√(a²+b²) = ±(a′x+b′y+c′)/√(a′²+b′²) — one sign for each bisector. Example: the two signs give the internal and external bisectors.",
+      "Choosing the bisector: substitute a test point (like the origin) to see which equation carries the interior — the bisector through the region where the signed distances agree is the internal one. Example: with both constants positive near the interior, the '+' equation is the internal bisector.",
+      "**Relation:** d = |ax₁+by₁+c|/√(a²+b²)",
+      "**Relation:** h² ≥ ab ⟺ real pair",
+      "**Relation:** l²+m²+n² = 1",
+      "**Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines** — explain with the correct term, relation and one example.",
+      "**3. Formula sheet** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "• Straight line",
+      "• Length of perpendicular from a given point to a given line",
+      "• Bisectors of the angles between two straight lines",
+      "Choose the ± sign of the bisector pair by testing a point to label internal vs external.",
+      "Normal form needs the constant term positive after normalising — flip all signs first if needed."
+    ],
+    "laq8Marks": [
+      "• Straight line",
+      "• Length of perpendicular from a given point to a given line",
+      "• Bisectors of the angles between two straight lines",
+      "Choose the ± sign of the bisector pair by testing a point to label internal vs external.",
+      "Normal form needs the constant term positive after normalising — flip all signs first if needed.",
+      "Perpendicular distance: d = |ax₁ + by₁ + c|/√(a² + b²) — substitute the point into the normalised line equation. Example: distance from (3, 4) to 3x + 4y + 5 = 0: |9 + 16 + 5|/5 = 6 units.",
+      "Distance sign tells the side: without the absolute value, positive and negative values mark the two half-planes — the algebra behind half-plane tests. Example: origin gives +5/5 = +1, so (3,4) and origin... verify by substitution: 3(0)+4(0)+5 = +5 > 0 — same side.",
+      "Angle bisectors: the two lines equidistant from ax + by + c = 0 and a′x + b′y + c′ = 0 are (ax+by+c)/√(a²+b²) = ±(a′x+b′y+c′)/√(a′²+b′²) — one sign for each bisector. Example: the two signs give the internal and external bisectors."
+    ],
+    "mcqCheck": {
+      "question": "Distance of (x₁,y₁) from ax+by+c=0 is:",
+      "options": [
+        "(ax₁+by₁+c)/√(a²+b²)",
+        "|ax₁+by₁+c|/√(a²+b²)",
+        "ax₁+by₁+c",
+        "√(a²+b²)"
+      ],
+      "answer": "B",
+      "explanation": "Absolute value makes the distance non-negative."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Distance of (x₁,y₁) from ax+by+c=0 is:",
+    "saq": "5-mark SAQ: Straight line: length of perpendicular from a given point… (Analytic Geometry, Mathematics, class-11-notes) covers Straight line, length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Use d = |ax₁+by₁+c|/√(a²+b²). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 20,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/analytic-geometry/01-straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "algebra",
+  "unitTitle": "Algebra",
+  "topicSlug": "logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations",
+  "topicTitle": "Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+  "syllabusOrder": 1,
+  "neb": {
+    "priorityScore": 93,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 44,
+    "estimatedUnitMarks": 21,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Algebra",
+    "contentAreaMarks": 21,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/algebra/01-logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations.json"
+    ],
+    "noteArchives": [
+      "algebra/01-logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/algebra/topics/logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations",
+    "legendHref": "/legend/class-11-notes/mathematics/algebra/logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/algebra/topics/logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Logic Meets Sets\n\nStatements, connectives and truth tables are the grammar of reasoning; sets are the nouns the grammar talks about. The theorems: the **algebra of sets** — De Morgan's laws, distributive laws, absorption — proved by membership tables, with truth tables as the logical twin.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Statements and connectives\n\n- A **statement** is a declarative sentence that is definitively true or false. **Connectives:** ¬ (not), ∧ (and), ∨ (or), → (implies), ↔ (if and only if).\n- **Truth-table conventions:** ¬ flips T/F; p ∧ q is true only when both are true; p ∨ q is false only when both are false; **p → q is false only when p is T and q is F** (vacuously true otherwise); p ↔ q true when both agree.\n\n### 2.2 Tautology, contradiction, contingency\n\n- **Tautology:** true for every assignment (e.g. p ∨ ¬p); **contradiction:** false for every assignment (p ∧ ¬p); **contingency:** mixed.\n\n### 2.3 Sets and operations\n\n- Union A∪B, intersection A∩B, difference A−B, complement A′, and the power set P(A) with **2ⁿ** members for |A| = n.\n- **Inclusion–exclusion (theorem):** for two sets |A∪B| = |A| + |B| − |A∩B|; for three, add pairwise intersections, subtract the triple.\n\n### 2.4 The algebra of sets (theorems)\n\n- **De Morgan:** (A∪B)′ = A′∩B′ and (A∩B)′ = A′∪B′ — negation flips the connective.\n- **Distributive:** A∪(B∩C) = (A∪B)∩(A∪C); A∩(B∪C) = (A∩B)∪(A∩C).\n- **Absorption:** A∪(A∩B) = A; **Idempotent:** A∪A = A; **Complement laws:** A∪A′ = U, A∩A′ = φ.\n- Proof method: **membership (element) table** — each x is in/out of A, B, C (8 rows); both sides agree in every row ⟺ the identity holds.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Statement** | Sentence with a definite truth value | \"3 is prime\" (T) |\n| **Tautology** | True under every assignment | p → p |\n| **Power set** | Set of all subsets | P({1,2}) has 4 members |\n| **De Morgan's laws** | Complement flips ∪/∩ | (A∪B)′ = A′∩B′ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why the membership table proves everything\n\n- Two sets are equal iff they contain exactly the same elements. Tabulating membership for every element-type (in/out of each of A, B, C) exhausts all cases — a finite proof of an infinite statement.\n\n### 4.2 The logic–set dictionary\n\n- ¬ ↔ complement, ∧ ↔ intersection, ∨ ↔ union, → ⊂-style inclusion: every tautology is a set identity in disguise. Learning one table serves both subjects.\n\n### 4.3 Implication's oddity\n\n- p → q is vacuously true when p is false — \"if the moon is cheese then 2 = 2\" is true. This convention makes proofs by implication coherent.",
+    "## 5. Comparison Tables\n\n**Connectives vs set operations**\n\n| Logic | Sets | Meaning |\n|---|---|---|\n| ¬p | A′ | not in |\n| p ∧ q | A∩B | in both |\n| p ∨ q | A∪B | in at least one |\n| p → q | A ⊆ B | membership transfers |",
+    "## 6. Common Confusions\n\n**p → q with false p is true:** the only false case is T→F — students mark false antecedent rows wrong.",
+    "**A − B ≠ B − A:** difference is not commutative; A−B = A∩B′ is the working form.",
+    "**De Morgan's flip:** complementing a union gives an intersection of complements — the connective changes too.",
+    "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): If A = {1, 2, 3} and B = {2, 3, 4}, find A ∪ B, A ∩ B and A − B. (3m)** — **Union** (elements in either): A∪B = **{1, 2, 3, 4}**. **Intersection** (elements in both): A∩B = **{2, 3}**. **Difference** (in A, not in B): A−B = **{1}**. Check: |A∪B| = |A| + |B| − |A∩B| = 3 + 3 − 2 = 4 ✓ — inclusion–exclusion confirms the count.",
+    "**NEB 2022 (verified PYQ): Prove A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C). (3m)** — **Membership table** with rows for x in/out of A, B, C. Columns: B∩C (T only when both B, C are T); left A∪(B∩C); A∪B; A∪C; right (A∪B)∩(A∪C). Comparing columns row by row: for every one of the 8 membership patterns, A∪(B∩C) and (A∪B)∩(A∪C) agree — e.g. x ∈ A only: both T (left: in A; right: in both unions); x ∉ A, x ∈ B only: left = B∩C = F, right = (T)∩(F) = F. All 8 rows agree ⟹ the sets are equal ∎ (distributive law of union over intersection).",
+    "**NEB-style (2m): Construct the truth table of p → q and (¬p) ∨ q and show they are logically equivalent.** — Rows (p, q): (T,T), (T,F), (F,T), (F,F). p→q: T, F, T, T. ¬p∨q: F→T gives T; T→F gives F; F→T gives T; F→F gives T — column T, F, T, T. **Identical columns ⟹ p → q ≡ ¬p ∨ q**, the material-implication equivalence that converts implications into disjunctions.",
+    "**NEB 2022 (verified PYQ): If a + b + c = 0, then a³ + b³ + c³ equals: (1m)** — **Identity:** a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). With a + b + c = 0 the right side vanishes, so a³ + b³ + c³ = **3abc → option (b)**. (This is the algebra's most-quoted conditional identity.)",
+    "```svg Truth table as a machine: inputs → connective → output\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"70\" width=\"110\" height=\"50\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"145\" y=\"100\" fill=\"#1d4ed8\">p, q inputs</text><rect x=\"270\" y=\"70\" width=\"110\" height=\"50\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"325\" y=\"100\" fill=\"#a16207\">connective</text><rect x=\"450\" y=\"70\" width=\"110\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"505\" y=\"100\" fill=\"#166534\">truth value</text><path d=\"M200 95 L 265 95\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M380 95 L 445 95\" stroke=\"#374151\" stroke-width=\"2\"/></g></svg>\n```",
+    "## Algebra",
+    "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules.",
+    "## Diagrams",
+    "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)",
+    "### Diagram: Logic and set statements logical connectives truth - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Logic and set statements logical connectives truth - figure 3 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Logic and set statements logical connectives truth - figure 3</text>\n</svg>\n```",
+    "### Diagram: Logic and set statements logical connectives truth - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Logic and set statements logical connectives truth - figure 4 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Logic and set statements logical connectives truth - figure 4</text>\n</svg>\n```",
+    "### Diagram: Logic and set statements logical connectives truth - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Logic and set statements logical connectives truth - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Logic and set statements logical connectives truth - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Logic and sets share one grammar. A **statement** has a definite truth value; connectives build compound statements whose truth tables obey fixed conventions — crucially **p → q is false only for T→F** (vacuous truth elsewhere), and p → q ≡ ¬p ∨ q. **Tautologies** are always true, contradictions always false. On the set side, the **membership table** — 8 in/out patterns for A, B, C — proves every identity finitely: **De Morgan** ((A∪B)′ = A′∩B′), **distributivity** (A∪(B∩C) = (A∪B)∩(A∪C), verified row-by-row), **absorption** A∪(A∩B) = A, and **inclusion–exclusion** |A∪B| = |A| + |B| − |A∩B| (NEB 2023's {1,2,3}/{2,3,4} operations check out: union {1,2,3,4}, intersection {2,3}, difference {1}). The logic–set dictionary (¬↔′, ∧↔∩, ∨↔∪) makes one table serve both subjects, and the conditional identity a³+b³+c³ = 3abc when a+b+c = 0 (NEB 2022) is algebra's most-quoted bonus."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"(A u B)' = A' n B'; A u (B n C) = (A u B) n (A u C); p -> q is false only when p is true and q is false.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Logic Meets Sets\n\nStatements, connectives and truth tables are the grammar of reasoning; sets are the nouns the grammar talks about. The theorems: the **algebra of sets** — De Morgan's laws, distributive laws, absorption — proved by membership tables, with truth tables as the logical twin."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Statements and connectives\n\n- A **statement** is a declarative sentence that is definitively true or false. **Connectives:** ¬ (not), ∧ (and), ∨ (or), → (implies), ↔ (if and only if).\n- **Truth-table conventions:** ¬ flips T/F; p ∧ q is true only when both are true; p ∨ q is false only when both are false; **p → q is false only when p is T and q is F** (vacuously true otherwise); p ↔ q true when both agree.\n\n### 2.2 Tautology, contradiction, contingency\n\n- **Tautology:** true for every assignment (e.g. p ∨ ¬p); **contradiction:** false for every assignment (p ∧ ¬p); **contingency:** mixed.\n\n### 2.3 Sets and operations\n\n- Union A∪B, intersection A∩B, difference A−B, complement A′, and the power set P(A) with **2ⁿ** members for |A| = n.\n- **Inclusion–exclusion (theorem):** for two sets |A∪B| = |A| + |B| − |A∩B|; for three, add pairwise intersections, subtract the triple.\n\n### 2.4 The algebra of sets (theorems)\n\n- **De Morgan:** (A∪B)′ = A′∩B′ and (A∩B)′ = A′∪B′ — negation flips the connective.\n- **Distributive:** A∪(B∩C) = (A∪B)∩(A∪C); A∩(B∪C) = (A∩B)∪(A∩C).\n- **Absorption:** A∪(A∩B) = A; **Idempotent:** A∪A = A; **Complement laws:** A∪A′ = U, A∩A′ = φ.\n- Proof method: **membership (element) table** — each x is in/out of A, B, C (8 rows); both sides agree in every row ⟺ the identity holds."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Statement** | Sentence with a definite truth value | \"3 is prime\" (T) |\n| **Tautology** | True under every assignment | p → p |\n| **Power set** | Set of all subsets | P({1,2}) has 4 members |\n| **De Morgan's laws** | Complement flips ∪/∩ | (A∪B)′ = A′∩B′ |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why the membership table proves everything\n\n- Two sets are equal iff they contain exactly the same elements. Tabulating membership for every element-type (in/out of each of A, B, C) exhausts all cases — a finite proof of an infinite statement.\n\n### 4.2 The logic–set dictionary\n\n- ¬ ↔ complement, ∧ ↔ intersection, ∨ ↔ union, → ⊂-style inclusion: every tautology is a set identity in disguise. Learning one table serves both subjects.\n\n### 4.3 Implication's oddity\n\n- p → q is vacuously true when p is false — \"if the moon is cheese then 2 = 2\" is true. This convention makes proofs by implication coherent."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Connectives vs set operations**\n\n| Logic | Sets | Meaning |\n|---|---|---|\n| ¬p | A′ | not in |\n| p ∧ q | A∩B | in both |\n| p ∨ q | A∪B | in at least one |\n| p → q | A ⊆ B | membership transfers |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**p → q with false p is true:** the only false case is T→F — students mark false antecedent rows wrong."
+      },
+      {
+        "type": "fact",
+        "content": "**A − B ≠ B − A:** difference is not commutative; A−B = A∩B′ is the working form."
+      },
+      {
+        "type": "fact",
+        "content": "**De Morgan's flip:** complementing a union gives an intersection of complements — the connective changes too."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2023 (verified PYQ): If A = {1, 2, 3} and B = {2, 3, 4}, find A ∪ B, A ∩ B and A − B. (3m)** — **Union** (elements in either): A∪B = **{1, 2, 3, 4}**. **Intersection** (elements in both): A∩B = **{2, 3}**. **Difference** (in A, not in B): A−B = **{1}**. Check: |A∪B| = |A| + |B| − |A∩B| = 3 + 3 − 2 = 4 ✓ — inclusion–exclusion confirms the count."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2022 (verified PYQ): Prove A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C). (3m)** — **Membership table** with rows for x in/out of A, B, C. Columns: B∩C (T only when both B, C are T); left A∪(B∩C); A∪B; A∪C; right (A∪B)∩(A∪C). Comparing columns row by row: for every one of the 8 membership patterns, A∪(B∩C) and (A∪B)∩(A∪C) agree — e.g. x ∈ A only: both T (left: in A; right: in both unions); x ∉ A, x ∈ B only: left = B∩C = F, right = (T)∩(F) = F. All 8 rows agree ⟹ the sets are equal ∎ (distributive law of union over intersection)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Construct the truth table of p → q and (¬p) ∨ q and show they are logically equivalent.** — Rows (p, q): (T,T), (T,F), (F,T), (F,F). p→q: T, F, T, T. ¬p∨q: F→T gives T; T→F gives F; F→T gives T; F→F gives T — column T, F, T, T. **Identical columns ⟹ p → q ≡ ¬p ∨ q**, the material-implication equivalence that converts implications into disjunctions."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2022 (verified PYQ): If a + b + c = 0, then a³ + b³ + c³ equals: (1m)** — **Identity:** a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). With a + b + c = 0 the right side vanishes, so a³ + b³ + c³ = **3abc → option (b)**. (This is the algebra's most-quoted conditional identity.)"
+      },
+      {
+        "type": "fact",
+        "content": "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "De Morgan's laws are the reason search engines understand \"NOT (cats OR dogs)\" as \"(not cats) AND (not dogs)\"."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "p → q ≡ ¬p ∨ q; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q"
+      },
+      {
+        "type": "formula",
+        "content": "|A∪B| = |A| + |B| − |A∩B|; |P(A)| = 2ⁿ"
+      },
+      {
+        "type": "formula",
+        "content": "A∪(B∩C) = (A∪B)∩(A∪C); A∪(A∩B) = A; A∪A′ = U"
+      },
+      {
+        "type": "formula",
+        "content": "a³ + b³ + c³ − 3abc = (a+b+c)(a²+b²+c²−ab−bc−ca)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Truth table of p -> q: only T,F,T,T. A - B = A n B'. Power set: 2^n. Set identities: membership table, 8 rows. a+b+c = 0 => a^3+b^3+c^3 = 3abc.",
+    "In membership-table proofs, label the columns and state \"all rows agree, hence equal\" - the concluding sentence carries the proof mark."
+  ],
+  "timeSavers": [
+    "Statement: definite truth value. Connectives: not, and, or, implies, iff; p -> q false only when p T and q F (vacuously true otherwise). Tautology (always true), contradiction (always false), contingency. Power set has 2^n members. Inclusion-exclusion: |A u B| = |A| + |B| - |A n B|. De Morgan: (A u B)' = A' n B', (A n B)' = A' u B'. Distributive: A u (B n C) = (A u B) n (A u C) and the dual. Absorption: A u (A n B) = A. Proof method: membership table over the 8 in/out patterns of A, B, C. Logic-set dictionary: not-complement, and-intersection, or-union. Material implication: p -> q equivalent to (not p) or q. Conditional identity: a^3 + b^3 + c^3 = 3abc when a + b + c = 0.",
+    "Order of operations in logic: ¬ binds tightest, then ∧, then ∨, then → — brackets override.",
+    "Venn-diagram region counting solves survey problems fastest — label two-circle regions first.",
+    "Verified PYQs: NEB 2023 (A = {1,2,3}, B = {2,3,4} operations), NEB 2022 (distributive law proof; a^3+b^3+c^3 = 3abc MCQ) - assigned to this row.",
+    "The membership table is a finite proof of an infinite statement: two sets are equal iff every one of the 8 membership patterns agrees on both sides.",
+    "\"(A u B)' = A' n B'; A u (B n C) = (A u B) n (A u C); p -> q is false only when p is true and q is false.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2023 (verified PYQ): If A = {1, 2, 3} and B = {2, 3, 4}, find A ∪ B, A ∩ B and A − B. (3m)** — **Union** — elements in at least one set: A∪B = **{1, 2, 3, 4}**. **Intersection** — elements common to both: A∩B = **{2, 3}**. **Difference** — elements of A not in B: A−B = **{1}** (note B−A would be {4} — difference is not commutative). **Consistency check:** the inclusion–exclusion theorem |A∪B| = |A| + |B| − |A∩B| gives 3 + 3 − 2 = 4 = |{1,2,3,4}| ✓ — the counts agree, so no element was missed or double-counted.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2022 (verified PYQ): Prove that A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C). (3m)** — **Membership-table proof.** Every element x is in one of 8 patterns w.r.t. A, B, C. Build the columns: **B∩C** (T iff both T); **LHS = A∪(B∩C)**; **A∪B**; **A∪C**; **RHS = (A∪B)∩(A∪C)**. Checking the 8 rows: x∈A,∈B,∈C: LHS T, RHS T∩T = T ✓; x∈A only: LHS T (in A), RHS (A∪B=T)∩(A∪C=T) = T ✓; x∈B only: B∩C = F so LHS F; RHS T∩F = F ✓; x∈C only: LHS F, RHS F∩T = F ✓; x∈none: F = F∩F = F ✓; x∈B,C not A: B∩C = T so LHS T; RHS T∩T = T ✓; remaining rows (A with B not C; A with C not B) both give T = T ✓. **All 8 rows agree ⟹ A ∪ (B∩C) = (A∪B)∩(A∪C)** — the distributive law of union over intersection. ∎",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2022 (verified PYQ): If a + b + c = 0, then a³ + b³ + c³ is equal to: (a) abc (b) 3abc (c) −abc (d) 0 (1m)** — **Key identity:** a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca). **Apply the hypothesis:** a + b + c = 0 makes the right-hand side zero, hence a³ + b³ + c³ − 3abc = 0, i.e. **a³ + b³ + c³ = 3abc — option (b)**. (Conversely, a³ + b³ + c³ = 3abc forces a + b + c = 0 or a = b = c — the identity cuts both ways, which is why it is a favourite factorisation tool.)",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "p → q is false only when:",
+      "options": [
+        "p true, q true",
+        "p true, q false",
+        "p false, q true",
+        "p false, q false"
+      ],
+      "answer": "B",
+      "explanation": "A true antecedent with a false consequent breaks the implication.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "n(A∪B) equals:",
+      "options": [
+        "n(A)+n(B)",
+        "n(A)+n(B)−n(A∩B)",
+        "n(A)·n(B)",
+        "n(A)−n(B)"
+      ],
+      "answer": "B",
+      "explanation": "Inclusion–exclusion removes the double count.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If A ⊂ B, then A∩B =",
+      "options": [
+        "A",
+        "B",
+        "U",
+        "∅"
+      ],
+      "answer": "A",
+      "explanation": "A subset shares all its elements with B.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Statement: definite truth value. Connectives: not, and, or, implies, iff; p -> q false only when p T and q F (vacuously true otherwise). Tautology (always true), contradiction (always false), contingency. Power set has 2^n members. Inclusion-exclusion: |A u B| = |A| + |B| - |A n B|. De Morgan: (A u B)' = A' n B', (A n B)' = A' u B'. Distributive: A u (B n C) = (A u B) n (A u C) and the dual. Absorption: A u (A n B) = A. Proof method: membership table over the 8 in/out patterns of A, B, C. Logic-set dictionary: not-complement, and-intersection, or-union. Material implication: p -> q equivalent to (not p) or q. Conditional identity: a^3 + b^3 + c^3 = 3abc when a + b + c = 0.",
+      "The membership table is a finite proof of an infinite statement: two sets are equal iff every one of the 8 membership patterns agrees on both sides.",
+      "**Relation:** p → q ≡ ¬p ∨ q; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q",
+      "**Relation:** |A∪B| = |A| + |B| − |A∩B|; |P(A)| = 2ⁿ",
+      "**Relation:** A∪(B∩C) = (A∪B)∩(A∪C); A∪(A∩B) = A; A∪A′ = U",
+      "**Relation:** a³ + b³ + c³ − 3abc = (a+b+c)(a²+b²+c²−ab−bc−ca)",
+      "**1. Topic Introduction — Logic Meets Sets** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Statement: definite truth value. Connectives: not, and, or, implies, iff; p -> q false only when p T and q F (vacuously true otherwise). Tautology (always true), contradiction (always false), contingency. Power set has 2^n members. Inclusion-exclusion: |A u B| = |A| + |B| - |A n B|. De Morgan: (A u B)' = A' n B', (A n B)' = A' u B'. Distributive: A u (B n C) = (A u B) n (A u C) and the dual. Absorption: A u (A n B) = A. Proof method: membership table over the 8 in/out patterns of A, B, C. Logic-set dictionary: not-complement, and-intersection, or-union. Material implication: p -> q equivalent to (not p) or q. Conditional identity: a^3 + b^3 + c^3 = 3abc when a + b + c = 0.",
+      "Order of operations in logic: ¬ binds tightest, then ∧, then ∨, then → — brackets override.",
+      "Venn-diagram region counting solves survey problems fastest — label two-circle regions first.",
+      "**Key relation:** p → q ≡ ¬p ∨ q; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q",
+      "**Key relation:** |A∪B| = |A| + |B| − |A∩B|; |P(A)| = 2ⁿ"
+    ],
+    "laq8Marks": [
+      "Statement: definite truth value. Connectives: not, and, or, implies, iff; p -> q false only when p T and q F (vacuously true otherwise). Tautology (always true), contradiction (always false), contingency. Power set has 2^n members. Inclusion-exclusion: |A u B| = |A| + |B| - |A n B|. De Morgan: (A u B)' = A' n B', (A n B)' = A' u B'. Distributive: A u (B n C) = (A u B) n (A u C) and the dual. Absorption: A u (A n B) = A. Proof method: membership table over the 8 in/out patterns of A, B, C. Logic-set dictionary: not-complement, and-intersection, or-union. Material implication: p -> q equivalent to (not p) or q. Conditional identity: a^3 + b^3 + c^3 = 3abc when a + b + c = 0.",
+      "Order of operations in logic: ¬ binds tightest, then ∧, then ∨, then → — brackets override.",
+      "Venn-diagram region counting solves survey problems fastest — label two-circle regions first.",
+      "**Key relation:** p → q ≡ ¬p ∨ q; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q",
+      "**Key relation:** |A∪B| = |A| + |B| − |A∩B|; |P(A)| = 2ⁿ",
+      "The membership table is a finite proof of an infinite statement: two sets are equal iff every one of the 8 membership patterns agrees on both sides.",
+      "**Relation:** p → q ≡ ¬p ∨ q; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q",
+      "**Relation:** |A∪B| = |A| + |B| − |A∩B|; |P(A)| = 2ⁿ"
+    ],
+    "mcqCheck": {
+      "question": "p → q is false only when:",
+      "options": [
+        "p true, q true",
+        "p true, q false",
+        "p false, q true",
+        "p false, q false"
+      ],
+      "answer": "B",
+      "explanation": "A true antecedent with a false consequent breaks the implication."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: p → q is false only when:",
+    "saq": "5-mark SAQ: Logic and sets share one grammar. A **statement** has a definite truth value; connectives build compound statements whose truth tables obey fixed conventions — crucially **p → q is false only for T→F** (vacuous truth elsewhere), and p → q ≡ ¬p ∨ q. **Tautologies** are always true, contradictions always false. On the set side, the **membership table** — 8 in/out patterns for A, B, C — proves every identity finitely: **De Morgan** ((A∪B)′ = A′∩B′), **distributivity** (A∪(B∩C) = (A∪B)∩(A∪C), verified row-by-row), **absorption** A∪(A∩B) = A, and **inclusion–exclusion** |A∪B| = |A| + |B| − |A∩B| (NEB 2023's {1,2,3}/{2,3,4} operations check out: union {1,2,3,4}, intersection {2,3}, difference {1}). The logic–set dictionary (¬↔′, ∧↔∩, ∨↔∪) makes one table serve both subjects, and the conditional identity a³+b³+c³ = 3abc when a+b+c = 0 (NEB 2022) is algebra's most-quoted bonus. Use p → q ≡ ¬p ∨ q; ¬(p ∧ q) ≡ ¬p ∨ ¬q; ¬(p ∨ q) ≡ ¬p ∧ ¬q. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Logic and set: statements, logical connectives, truth tables, theorems based on set operations\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 20,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/algebra/01-logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations.json"
+    ]
+  },
+  "emptySlots": []
+}

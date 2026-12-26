@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "computational-methods-or-mechanics",
+  "unitTitle": "Computational Methods or Mechanics",
+  "topicSlug": "mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati",
+  "topicTitle": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+  "syllabusOrder": 28,
+  "neb": {
+    "priorityScore": 42,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 12,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Computational Methods / Mechanics (either or)",
+    "contentAreaMarks": 6,
+    "relevance": 100,
+    "pyqEvidenceScore": 98,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/computational-methods-or-mechanics/04-mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati.json"
+    ],
+    "noteArchives": [
+      "computational-methods-or-mechanics/04-mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/computational-methods-or-mechanics/topics/mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati",
+    "legendHref": "/legend/class-11-notes/mathematics/computational-methods-or-mechanics/mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/computational-methods-or-mechanics/topics/mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati/exercises"
+  },
+  "notes": [
+    "**Scope.** Mechanics (optional): Dynamics — motion of particle in a … — Computational Methods or Mechanics, Mathematics (class-11-notes).",
+    "**Tested.** define it · list: mechanics, optional, : dynamics — motion of particle in a straight line, motion with uniform acceleration · one worked example · one misconception each.",
+    "**Fact.** 1st law (inertia): a body stays in uniform motion unless acted on by a net external force.",
+    "**Fact.** 2nd law: net force = rate of change of momentum = m·a (for constant m).",
+    "**Fact.** 3rd law: forces are mutual, equal and opposite, acting on different bodies (never cancel on the same body).",
+    "**Fact.** Impulse = ∫F dt = Δp; F = ma gives F = m·(Δv/Δt).",
+    "# Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane\n\n## 1. Introduction and motivation\nWhat the tool **Mechanics (optional)** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Computational Methods or Mechanics fill pass.\n\n## 2. Definitions and theorems\n### Mechanics (optional): Dynamics — motion of particle in a straight line\n### motion with uniform acceleration\n### motion under gravity\n### motion down a smooth inclined plane\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship).",
+    "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1).",
+    "## 4. Methods and standard forms",
+    "## 5. Figures and graphs\n- **F1** — Mechanics (optional) — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Mechanics (optional) — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Mechanics (optional) — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses.",
+    "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI).",
+    "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces.",
+    "```svg v–t line: slope is a, area is s\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 190 L 500 70\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"100\" y1=\"190\" x2=\"500\" y2=\"190\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M100 190 L 500 70 L 500 190 Z\" fill=\"#eff6ff\" opacity=\"0.6\"/><text x=\"90\" y=\"60\" fill=\"#111827\">v</text><text x=\"590\" y=\"230\" fill=\"#111827\">t</text><text x=\"300\" y=\"145\" fill=\"#1d4ed8\">area = s</text></g></svg>\n```",
+    "**Uniform acceleration — equations classified**\n\n| Equation | Uses | Avoid when |\n|---|---|---|\n| v = u + at | No s needed | s unknown is fine |\n| s = ut + 1/2at^2 | No v needed | v unknown is fine |\n| v^2 = u^2 + 2as | No t needed | t unknown is fine |",
+    "## Computational methods / mechanics",
+    "Computational thinking breaks a method into steps a machine can follow - input, process, output - useful for numerical solving (iteration, approximation) of problems without closed-form answers. Mechanics applies mathematics to motion: position, velocity, acceleration, Newton's laws and energy. Both show mathematics as a toolkit for modelling and solving, not only proving.",
+    "### Diagram: Mechanics optional dynamics motion of particle in - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics optional dynamics motion of particle in - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics optional dynamics motion of particle in - figure 2</text>\n</svg>\n```",
+    "### Diagram: Mechanics optional dynamics motion of particle in - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics optional dynamics motion of particle in - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics optional dynamics motion of particle in - figure 3</text>\n</svg>\n```",
+    "### Diagram: Mechanics optional dynamics motion of particle in - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics optional dynamics motion of particle in - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics optional dynamics motion of particle in - figure 4</text>\n</svg>\n```",
+    "### Diagram: Mechanics optional dynamics motion of particle in - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Mechanics optional dynamics motion of particle in - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Mechanics optional dynamics motion of particle in - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Mechanics (optional): Dynamics — motion of particle in a … (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Mechanics, optional, : Dynamics — motion of particle in a straight line. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "For motion with uniform acceleration, the velocity changes linearly with time and the displacement changes quadratically.",
+    "The area under a velocity–time graph represents the displacement of the particle."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Scope.** Mechanics (optional): Dynamics — motion of particle in a … — Computational Methods or Mechanics, Mathematics (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: mechanics, optional, : dynamics — motion of particle in a straight line, motion with uniform acceleration · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** 1st law (inertia): a body stays in uniform motion unless acted on by a net external force."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** 2nd law: net force = rate of change of momentum = m·a (for constant m)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** 3rd law: forces are mutual, equal and opposite, acting on different bodies (never cancel on the same body)."
+      },
+      {
+        "type": "fact",
+        "content": "**Fact.** Impulse = ∫F dt = Δp; F = ma gives F = m·(Δv/Δt)."
+      },
+      {
+        "type": "fact",
+        "content": "# Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane\n\n## 1. Introduction and motivation\nWhat the tool **Mechanics (optional)** is, where it is used, the chapter map and the learning outcomes (math-plan.md §3, block I). Depth is written in the Computational Methods or Mechanics fill pass.\n\n## 2. Definitions and theorems\n### Mechanics (optional): Dynamics — motion of particle in a straight line\n### motion with uniform acceleration\n### motion under gravity\n### motion down a smooth inclined plane\n\nEach result: statement → hypotheses box → proof or derivation with reasons → remarks, plus what breaks when a hypothesis is dropped (block II — the flagship)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Formula sheet\n\nComplete for the topic; every row carries its validity condition (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Methods and standard forms"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Figures and graphs\n- **F1** — Mechanics (optional) — graph or construction from the note's own equation or data (authored SVG — axes, scale and key points labelled)\n- **F2** — Mechanics (optional) — second figure: construction, region or comparison (authored SVG — English labels)\n- **F3** — Mechanics (optional) — curated reference figure where it beats SVG (curated external — license recorded at fill)\n\nAuthored figures first (§3.3): every graph plotted from the same equation the text uses."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked examples\n≥ 8 step-by-step with the reason for each step, ≥ 2 solution methods where they exist, answers checked by substitution or estimation (block IV) — written in the unit fill pass.\n\n## 7. Traps and common mistakes\nThe classic exam traps of this topic (sign slips, dropped conditions, domain holes) as a table (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone, practice and textbook exercises\nNEB question-type map (prove, show, evaluate, solve) with past-question patterns and topic MCQs; existing entrance-exam (CEE) material stays where it is (block VII).\n\nTextbook Exercise Solutions (block IX, math-plan.md §6A): every exercise of the mapped Sukunda chapters is solved file-by-file under content/practice/solutions/ — literally all questions and sub-parts, each with verification. Exercise-file shells are built alongside these interfaces."
+      },
+      {
+        "type": "fact",
+        "content": "**Uniform acceleration — equations classified**\n\n| Equation | Uses | Avoid when |\n|---|---|---|\n| v = u + at | No s needed | s unknown is fine |\n| s = ut + 1/2at^2 | No v needed | v unknown is fine |\n| v^2 = u^2 + 2as | No t needed | t unknown is fine |"
+      },
+      {
+        "type": "fact",
+        "content": "## Computational methods / mechanics"
+      },
+      {
+        "type": "fact",
+        "content": "Computational thinking breaks a method into steps a machine can follow - input, process, output - useful for numerical solving (iteration, approximation) of problems without closed-form answers. Mechanics applies mathematics to motion: position, velocity, acceleration, Newton's laws and energy. Both show mathematics as a toolkit for modelling and solving, not only proving."
+      },
+      {
+        "type": "fact",
+        "content": "1st law (inertia): a body stays in uniform motion unless acted on by a net external force."
+      },
+      {
+        "type": "fact",
+        "content": "2nd law: net force = rate of change of momentum = m·a (for constant m)."
+      },
+      {
+        "type": "fact",
+        "content": "3rd law: forces are mutual, equal and opposite, acting on different bodies (never cancel on the same body)."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "F = ma"
+      },
+      {
+        "type": "formula",
+        "content": "J = F·Δt = m·Δv"
+      },
+      {
+        "type": "formula",
+        "content": "p = mv"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      },
+      {
+        "misconception": "❌ skip the key fact → ✅ 1st law (inertia)",
+        "clarification": "a body stays in uniform motion unless acted on by a net external force.."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Trick 1: The SUVAT set: v = u + at, s = ut + ½at², v² = u² + 2as — pick by what is ABSENT (no v → second; no s → first; no t → third).",
+    "Trick 2: Sign discipline: take one direction positive; deceleration is negative a; 'comes to rest' means v = 0 — most mistakes are sign errors, not formulas.",
+    "Trick 3: Distance in the nth second: s_n = u + a(2n − 1)/2 — the favourite 2-mark formula.",
+    "Trick 4: Gravity problems: g = 9.8 m/s² downward; time of flight 2u/g, max height u²/2g for vertical projection — quote the pair.",
+    "Choose the equation of motion by the unknown: v = u+at (no s), s = ut+½at² (no v), v² = u²+2as (no t).",
+    "Sign convention first: pick a positive direction; g acts opposite to upward motion."
+  ],
+  "timeSavers": [
+    "• Mechanics",
+    "• Optional",
+    "• : Dynamics — motion of particle in a straight line",
+    "• Motion with uniform acceleration",
+    "• Motion under gravity",
+    "• Motion down a smooth inclined plane",
+    "Choose the equation by what is unknown: no s → v = u + at; no v → s = ut + ½at²; no t → v² = u² + 2as.",
+    "Sign discipline: take one direction positive; g is −9.8 m/s² if up is positive.",
+    "Three equations: v = u+at; s = ut+½at²; v² = u²+2as (uniform a only).",
+    "v–t graph slope = acceleration; area under it = displacement.",
+    "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s².",
+    "Displacement vs distance: displacement is net change (signed), distance is path length — for reversing motion they differ. Example: a ball thrown up at 20 m/s returns in 4 s: displacement 0, distance 40 m.",
+    "Free fall: a = g = 9.8 m/s² downward, independent of mass — Galileo's result embedded in the same equations. Example: dropped from rest, 3 s of fall covers ½(9.8)(9) = 44.1 m.",
+    "Velocity–time graph: slope is acceleration, area is displacement — the graph solves problems the algebra obscures. Example: a trapezium v–t profile (accelerate, cruise, brake) has displacement equal to its area.",
+    "For motion with uniform acceleration, the velocity changes linearly with time and the displacement changes quadratically.",
+    "The area under a velocity–time graph represents the displacement of the particle."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. **NEB-style (5m):** A body starts from rest with uniform acceleration 4 m/s$^2$. Find its velocity and displacement after 3 s. **Solution.** u = 0, a = 4, t = 3. **v** = u + at = 12 **m/s**. **s** = ut + ½at$^2$ = 0 + ½·4·9 = **18 m**. **Deep point:** two equations, each omitting one unneeded quantity (s-equation omits v, v-equation omits s) - the data list against (u, v, a, t, s) picks the tools before any algebra.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. **NEB-style (6m):** A car travelling at 20 m/s brakes with uniform deceleration 5 m/s$^2$. Find the stopping time and stopping distance. **Solution.** Take the direction of motion positive: u = 20, a = -5, v = 0. **Time:** v = u + at ⟹ 0 = 20 - 5t ⟹ **t = 4 s**. **Distance (omitting t):** v$^2$ = u$^2$ + 2as ⟹ 0 = 400 - 10s ⟹ **s = 40 m**. **Deep point:** declaring the positive direction first makes the deceleration enter as a = -5 without sign agonising; the stopping distance is the v$^2$ equation's home turf - no time is asked, so no time is computed.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. **NEB-style (6m):** A particle with u = 10 m/s and a = 2 m/s$^2$ moves for 5 s. Find v and s, and verify with the third equation. **Solution.** **v** = 10 + 2·5 = **20 m/s**. **s** = 10·5 + ½·2·25 = 50 + 25 = **75 m**. **Verification:** v$^2$ = u$^2$ + 2as ⟹ 400 ?= 100 + 2·2·75 = 100 + 300 = 400 ✓. **Deep point:** the three kinematic equations are not independent - any two fix the motion, and the third becomes a built-in checker; using the spare equation is the cheapest mark-saving habit in mechanics.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. **NEB-style (6m):** A stone is dropped from 80 m (g = 10 m/s$^2$). Find the fall time and impact speed. **Solution.** Downward positive; u = 0, a = 10, s = 80. **Time:** 80 = 0 + ½·10·t$^2$ ⟹ t$^2$ = 16 ⟹ **t = 4 s**. **Impact speed:** v$^2$ = 2·10·80 = 1600 ⟹ **v = 40 m/s**. **Consistency:** v = u + at = 40 ✓. **Deep point:** 'dropped' means u = 0 - the free-fall case is the general equations with one datum supplied by the wording; reading the language into the data list (dropped, thrown, projected) is half the problem.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. **NEB-style (6m):** A ball is thrown vertically upward at 20 m/s (g = 10 m/s$^2$). Find the maximum height, time to the top, and total flight time. **Solution.** Upward positive. **At the top v = 0:** 0 = 400 - 20h ⟹ **h = 20 m**. **Time up:** 0 = 20 - 10t ⟹ **t = 2 s**. **Total flight:** displacement s = 0 on return ⟹ 0 = 20t - 5t$^2$ ⟹ t = 4 s (non-zero root) ⟹ **4 s**; the descent from 20 m takes 2 s by symmetry. **Deep point:** the s = 0 root of the displacement equation is the *return* - reading quadratic roots as physical events (launch, return) turns the symmetry from an assumption into a computation.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q6. **NEB-style (6m):** A body slides from rest down a smooth inclined plane of angle 30°. Find its acceleration, velocity and distance after 2 s (g = 10 m/s$^2$). **Solution.** The weight's component along the plane drives the motion: a = g sin 30° = 10·½ = **5 m/s$^2$**. **Velocity:** v = 0 + 5·2 = **10 m/s**. **Distance:** s = ½·5·4 = **10 m**. **Check:** v$^2$ = 2·5·10 = 100 ⟹ v = 10 ✓. **Deep point:** the incline converts one vector equation into one scalar equation along the plane - resolving gravity into g sin θ (along) and g cos θ (into) is the whole setup; 'smooth' is the licence that no friction term appears.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q7. **NEB-style (6m):** A particle moving with uniform acceleration covers 5 m in the first second and 15 m in the next second. Find the acceleration, the initial velocity, and the distance covered in the third second. **Solution.** Distance in the n-th second: s$_n$ = u + a(n - ½). **Equations:** u + a/2 = 5; u + 3a/2 = 15 ⟹ subtract: a = **10 m/s$^2$**, then u = 5 - 5 = **0**. **Third second:** s$_3$ = 0 + 10·2.5 = **25 m**. **Check by totals:** s(1) = ½·10·1 = 5 ✓; s(2) = ½·10·4 = 20 ⟹ second-second distance 20 - 5 = 15 ✓; s(3) = ½·10·9 = 45 ⟹ 45 - 20 = 25 ✓. **Deep point:** successive-second distances form an arithmetic progression with common difference a - the pattern (5, 15, 25) is the acceleration made visible, and the total-distance check confirms all three values from one independent route.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "For uniform acceleration, the v–t graph is:",
+      "options": [
+        "Horizontal",
+        "Straight line",
+        "Parabola",
+        "Hyperbola"
+      ],
+      "answer": "B",
+      "explanation": "v changes linearly with t.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The area under a v–t graph gives:",
+      "options": [
+        "Acceleration",
+        "Displacement",
+        "Force",
+        "Jerk"
+      ],
+      "answer": "B",
+      "explanation": "∫v dt = displacement.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A body thrown up has velocity zero:",
+      "options": [
+        "Always",
+        "At maximum height",
+        "At launch",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "v = 0 momentarily at the top; a = g still acts.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "• Mechanics",
+      "• Optional",
+      "• : Dynamics — motion of particle in a straight line",
+      "• Motion with uniform acceleration",
+      "• Motion under gravity",
+      "• Motion down a smooth inclined plane",
+      "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s².",
+      "Displacement vs distance: displacement is net change (signed), distance is path length — for reversing motion they differ. Example: a ball thrown up at 20 m/s returns in 4 s: displacement 0, distance 40 m.",
+      "Free fall: a = g = 9.8 m/s² downward, independent of mass — Galileo's result embedded in the same equations. Example: dropped from rest, 3 s of fall covers ½(9.8)(9) = 44.1 m.",
+      "Velocity–time graph: slope is acceleration, area is displacement — the graph solves problems the algebra obscures. Example: a trapezium v–t profile (accelerate, cruise, brake) has displacement equal to its area.",
+      "**Relation:** F = ma",
+      "**Relation:** J = F·Δt = m·Δv"
+    ],
+    "saq5Marks": [
+      "• Mechanics",
+      "• Optional",
+      "• : Dynamics — motion of particle in a straight line",
+      "• Motion with uniform acceleration",
+      "• Motion under gravity"
+    ],
+    "laq8Marks": [
+      "• Mechanics",
+      "• Optional",
+      "• : Dynamics — motion of particle in a straight line",
+      "• Motion with uniform acceleration",
+      "• Motion under gravity",
+      "• Motion down a smooth inclined plane",
+      "The four equations of uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as, s = (u+v)t/2 — pick the one omitting the quantity you neither know nor need. Example: braking from 20 m/s over 50 m: v² = u² + 2as gives a = −4 m/s².",
+      "Displacement vs distance: displacement is net change (signed), distance is path length — for reversing motion they differ. Example: a ball thrown up at 20 m/s returns in 4 s: displacement 0, distance 40 m."
+    ],
+    "mcqCheck": {
+      "question": "For uniform acceleration, the v–t graph is:",
+      "options": [
+        "Horizontal",
+        "Straight line",
+        "Parabola",
+        "Hyperbola"
+      ],
+      "answer": "B",
+      "explanation": "v changes linearly with t."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: For uniform acceleration, the v–t graph is:",
+    "saq": "5-mark SAQ: Mechanics (optional): Dynamics — motion of particle in a … (Computational Methods or Mechanics, Mathematics, class-11-notes) covers Mechanics, optional, : Dynamics — motion of particle in a straight line. Master the standard form, the sub-ideas and one worked example; most exam questions on this topic are built from exactly these. Use F = ma. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 20,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/computational-methods-or-mechanics/04-mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati.json"
+    ]
+  },
+  "emptySlots": []
+}

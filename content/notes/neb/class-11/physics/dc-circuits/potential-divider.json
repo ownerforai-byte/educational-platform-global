@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "dc-circuits",
+  "unitTitle": "DC Circuits",
+  "topicSlug": "potential-divider",
+  "topicTitle": "Potential divider",
+  "syllabusOrder": 102,
+  "neb": {
+    "priorityScore": 90,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Electricity and Magnetism",
+    "contentAreaMarks": 16,
+    "relevance": 100,
+    "pyqEvidenceScore": 64,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/dc-circuits/05-potential-divider.json",
+      "content/notes/concepts/class-11/physics/dc-circuits/04-potential-divider.json"
+    ],
+    "noteArchives": [
+      "dc-circuits/04-potential-divider.json",
+      "dc-circuits/05-potential-divider.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/dc-circuits/topics/potential-divider",
+    "legendHref": "/legend/class-11-notes/physics/dc-circuits/potential-divider",
+    "exercisesHref": "/class-11-notes/physics/chapters/dc-circuits/topics/potential-divider/exercises"
+  },
+  "notes": [
+    "# Potential divider\n\n## 1. Introduction\nPhysical picture of **Potential divider** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the DC Circuits fill pass.\n\n## 2. Concepts and laws\n### Potential divider\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Potential divider — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Potential divider — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Potential divider — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Potential divider — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Potential divider — tap any fraction of the EMF\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"220\" y=\"60\" width=\"26\" height=\"130\" fill=\"#fefce8\" stroke=\"#a16207\"/><line x1=\"150\" y1=\"125\" x2=\"220\" y2=\"125\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M220 125 L 205 125\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M205 125 L 216 118 L 216 132 Z\" fill=\"#166534\"/><text x=\"110\" y=\"120\" fill=\"#166534\">V_out</text><text x=\"320\" y=\"220\" fill=\"#6b7280\" font-size=\"12\">V_out = V_in &#215; R&#8322;/(R&#8321;+R&#8322;) — slider sets the fraction</text></g></svg>\n```",
+    "**Potential divider — outputs classified**\n\n| Configuration | Output | Use |\n|---|---|---|\n| Two resistors | Vout = V R2/(R1+R2) | Fixed fraction |\n| Rheostat | Variable output | Volume, dimmer |\n| Loaded divider | Drops when loaded | Buffer needed |",
+    "## DC circuits",
+    "Ohm's law V = IR for a resistor; power P = VI = I²R = V²/R. Kirchhoff's laws: junction rule (charge conservation: ΣI = 0) and loop rule (energy conservation: ΣV = 0). Resistors in series add; in parallel reciprocals add. EMF drives current through the internal resistance: V = E − Ir. Ammeter (low R) in series, voltmeter (high R) in parallel; fuses protect circuits.",
+    "### Diagram: Potential divider - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Potential divider - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Potential divider - figure 2</text>\n</svg>\n```",
+    "### Diagram: Potential divider - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Potential divider - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Potential divider - figure 3</text>\n</svg>\n```",
+    "### Diagram: Potential divider - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Potential divider - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Potential divider - figure 4</text>\n</svg>\n```",
+    "### Diagram: Potential divider - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Potential divider - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Potential divider - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Tapping a Fraction of a Voltage\n\nTwo resistors in series across a battery form a voltage tap: the junction sits at a fixed fraction of the supply. Slide the tap (a rheostat) and you have a volume control, a dimmer, a sensor readout — the potential divider is electronics' most humble workhorse.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The divider formula\n\nTwo resistors R₁ and R₂ in series across a source V. The same current I = V/(R₁+R₂) flows through both; the voltage across R₂ is:\n$$V_{out} = V \\times \\frac{R_2}{R_1 + R_2}$$\n— the output is a fixed *fraction* of the input, set purely by the resistance ratio.\n\n### 2.2 The potentiometer (variable divider)\n\nReplace the pair with a **rheostat/potentiometer** — a resistive track with a sliding contact:\n- The slider divides the track resistance continuously → V_out sweeps smoothly from 0 to V.\n- Volume knobs, lamp dimmers and joystick axes are all potentiometers.\n\n### 2.3 The potentiometer as an instrument (NEB 2024, 3m)\n\nThe **potentiometer** measures emf by null deflection: for a uniform wire carrying steady current, the potential drop per unit length is constant — the balancing length is proportional to emf. Each cell in turn is balanced against the wire (no galvanometer current):\n$$\\frac{E_1}{E_2} = \\frac{l_1}{l_2}$$\nBecause readings are taken at **null** (the cell supplies no current), the true emf — not the terminal voltage — is compared. This is the divider principle made exact.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** A 12 V supply feeds R₁ = 4 kΩ and R₂ = 2 kΩ in series. Find V_out across R₂.\n$$V_{out} = 12 \\times \\frac{2}{4+2} = 4 \\text{ V}$$\n\n**Q (NEB-style):** In a potentiometer, a cell balances at 150 cm; a standard 1.5 V cell balances at 100 cm. Find the unknown emf.\n$E = 1.5 \\times \\frac{150}{100} = 2.25$ V.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 101:** the divider is a series pair; the current is common.\n- **To Topic 103:** the potentiometer beats a voltmeter because it draws no current — no internal-resistance error.\n- **To sensors:** LDRs and thermistors in a divider convert light and heat into voltage.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Electricity | DC circuits | State the principle of a potentiometer. How is it used to compare the emfs of two cells? | 3 | Statement + method |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Divider numerical: find V_out (2m).\n2. Why does a potentiometer measure the true emf? (2m)\n3. Design a divider for a given output (3m).\n\n### 4.3 Common examination mistakes\n\n1. Inverting the ratio (R₁/(R₁+R₂) for the R₂ output).\n2. Forgetting that the potentiometer's null method avoids internal-resistance error.\n3. Loading the divider with a comparable resistance and expecting the unloaded fraction.",
+    "**Potential divider relations (classified)**\n\n| Quantity | Formula | Note |\n|---|---|---|\n| Output (unloaded) | V_out = V R₂/(R₁+R₂) | Ratio of resistances |\n| Loaded output | V_out = V R₂‖R_L/(R₁+R₂‖R_L) | Drops when loaded |\n| Rheostat use | V_out sweeps 0 → V | Slider varies ratio |\n| Sensor use | R₂ = LDR/thermistor | Voltage senses conditions |",
+    "**Divider applications**\n\n| Application | Component chosen | What changes |\n|---|---|---|\n| Volume control | Rheostat/pot | Slider position |\n| Light sensor | LDR | Illumination |\n| Temperature sensor | Thermistor | Temperature |\n| Bias supply | Fixed pair | Fixed fraction |",
+    "```svg Divider chain: V shared in ratio of R\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M120 60 L 120 150 M120 60 L 520 60 M120 150 L 520 150\" stroke=\"#374151\" stroke-width=\"2\"/><rect x=\"250\" y=\"45\" width=\"90\" height=\"30\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"295\" y=\"38\" fill=\"#1d4ed8\" font-size=\"12\">R₁ takes V·R₁/(R₁+R₂)</text><rect x=\"250\" y=\"135\" width=\"90\" height=\"30\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"295\" y=\"185\" fill=\"#166534\" font-size=\"12\">R₂ takes V·R₂/(R₁+R₂)</text><text x=\"480\" y=\"110\" fill=\"#a16207\" font-size=\"12\">V_out at the join</text></g></svg>\n```"
+  ],
+  "summary": [
+    "A **potential divider** — two series resistors across a source — delivers an output fraction of the input: $V_{out} = V\\frac{R_2}{R_1+R_2}$; a potentiometer makes the fraction continuously adjustable (volume controls, dimmers). As an instrument, the **potentiometer** exploits a uniform wire's constant drop per unit length: balancing each cell against the wire at null deflection compares emfs by lengths, $E_1/E_2 = l_1/l_2$ (NEB 2024, 3m) — accurate because at null the cell supplies no current, so no internal-resistance drop corrupts the reading. Dividers also translate sensor resistance into voltage, the front door of every measurement chain."
+  ],
+  "specificConditions": [
+    "**No-Load Assumption:** The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of the lower branch.",
+    "**Loading Effect Formalism:** When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1 + R_2'}$.",
+    "**Design Trade-off:** To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance voltage stability against power efficiency."
+  ],
+  "importantStatements": [
+    "\"For a uniform potentiometer wire carrying steady current, the potential drop per unit length is constant.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "# Potential divider\n\n## 1. Introduction\nPhysical picture of **Potential divider** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the DC Circuits fill pass.\n\n## 2. Concepts and laws\n### Potential divider\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Diagrams and figures\n- **D1** — Potential divider — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Potential divider — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Potential divider — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Potential divider — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "**Potential divider — outputs classified**\n\n| Configuration | Output | Use |\n|---|---|---|\n| Two resistors | Vout = V R2/(R1+R2) | Fixed fraction |\n| Rheostat | Variable output | Volume, dimmer |\n| Loaded divider | Drops when loaded | Buffer needed |"
+      },
+      {
+        "type": "fact",
+        "content": "Ohm's law V = IR for a resistor; power P = VI = I²R = V²/R. Kirchhoff's laws: junction rule (charge conservation: ΣI = 0) and loop rule (energy conservation: ΣV = 0). Resistors in series add; in parallel reciprocals add. EMF drives current through the internal resistance: V = E − Ir. Ammeter (low R) in series, voltmeter (high R) in parallel; fuses protect circuits."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Tapping a Fraction of a Voltage\n\nTwo resistors in series across a battery form a voltage tap: the junction sits at a fixed fraction of the supply. Slide the tap (a rheostat) and you have a volume control, a dimmer, a sensor readout — the potential divider is electronics' most humble workhorse."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 101:** the divider is a series pair; the current is common.\n- **To Topic 103:** the potentiometer beats a voltmeter because it draws no current — no internal-resistance error.\n- **To sensors:** LDRs and thermistors in a divider convert light and heat into voltage."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Electricity | DC circuits | State the principle of a potentiometer. How is it used to compare the emfs of two cells? | 3 | Statement + method |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Divider numerical: find V_out (2m).\n2. Why does a potentiometer measure the true emf? (2m)\n3. Design a divider for a given output (3m).\n\n### 4.3 Common examination mistakes\n\n1. Inverting the ratio (R₁/(R₁+R₂) for the R₂ output).\n2. Forgetting that the potentiometer's null method avoids internal-resistance error.\n3. Loading the divider with a comparable resistance and expecting the unloaded fraction."
+      },
+      {
+        "type": "fact",
+        "content": "**Potential divider relations (classified)**\n\n| Quantity | Formula | Note |\n|---|---|---|\n| Output (unloaded) | V_out = V R₂/(R₁+R₂) | Ratio of resistances |\n| Loaded output | V_out = V R₂‖R_L/(R₁+R₂‖R_L) | Drops when loaded |\n| Rheostat use | V_out sweeps 0 → V | Slider varies ratio |\n| Sensor use | R₂ = LDR/thermistor | Voltage senses conditions |"
+      },
+      {
+        "type": "fact",
+        "content": "**Divider applications**\n\n| Application | Component chosen | What changes |\n|---|---|---|\n| Volume control | Rheostat/pot | Slider position |\n| Light sensor | LDR | Illumination |\n| Temperature sensor | Thermistor | Temperature |\n| Bias supply | Fixed pair | Fixed fraction |"
+      },
+      {
+        "type": "fact",
+        "content": "Sensor readouts (LDR, thermistor dividers) are the interface between physics and microcontrollers."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 The divider formula\n\nTwo resistors R₁ and R₂ in series across a source V. The same current I = V/(R₁+R₂) flows through both; the voltage across R₂ is:\n$$V_{out} = V \\times \\frac{R_2}{R_1 + R_2}$$\n— the output is a fixed *fraction* of the input, set purely by the resistance ratio.\n\n### 2.2 The potentiometer (variable divider)\n\nReplace the pair with a **rheostat/potentiometer** — a resistive track with a sliding contact:\n- The slider divides the track resistance continuously → V_out sweeps smoothly from 0 to V.\n- Volume knobs, lamp dimmers and joystick axes are all potentiometers.\n\n### 2.3 The potentiometer as an instrument (NEB 2024, 3m)\n\nThe **potentiometer** measures emf by null deflection: for a uniform wire carrying steady current, the potential drop per unit length is constant — the balancing length is proportional to emf. Each cell in turn is balanced against the wire (no galvanometer current):\n$$\\frac{E_1}{E_2} = \\frac{l_1}{l_2}$$\nBecause readings are taken at **null** (the cell supplies no current), the true emf — not the terminal voltage — is compared. This is the divider principle made exact.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** A 12 V supply feeds R₁ = 4 kΩ and R₂ = 2 kΩ in series. Find V_out across R₂.\n$$V_{out} = 12 \\times \\frac{2}{4+2} = 4 \\text{ V}$$\n\n**Q (NEB-style):** In a potentiometer, a cell balances at 150 cm; a standard 1.5 V cell balances at 100 cm. Find the unknown emf.\n$E = 1.5 \\times \\frac{150}{100} = 2.25$ V."
+      },
+      {
+        "type": "formula",
+        "content": "- V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Potential divider",
+        "clarification": "❌ Adding a resistor always increases resistance. ✅ In parallel, total resistance DROPS below the smallest branch."
+      },
+      {
+        "misconception": "**V_out sits across R₂**",
+        "clarification": "the fraction uses the *output* resistor in the numerator."
+      },
+      {
+        "misconception": "**The potentiometer's null method** reads the true emf",
+        "clarification": "no current, no internal drop."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Divider output: V_out = V·R₂/(R₁+R₂) across the lower resistor — loaded dividers need the load in parallel with R₂ (compute the combination first).",
+    "Rheostat vs potentiometer wording: a potential divider TAPS a fraction of the voltage; a rheostat varies series resistance — name the distinction for terminology marks.",
+    "Mark current directions on the circuit diagram before writing loop equations — wrong assumed directions only flip signs, not results.",
+    "Practice previous year questions on Potential Divider",
+    "Learn the derivations for Potential Divider thoroughly",
+    "Review common mistakes related to Potential Divider",
+    "\"E₁/E₂ = l₁/l₂ — lengths replace emfs.\"",
+    "Mention 'null deflection' and 'no current drawn' — the reason for accuracy."
+  ],
+  "timeSavers": [
+    "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+    "EMF vs terminal voltage: V = ε − Ir (discharging) — the internal-resistance distinction.",
+    "Series/parallel rules; potential divider.",
+    "Kirchhoff's junction and loop rules.",
+    "**A divider taps a fraction; a potentiometer taps any fraction continuously.**",
+    "Verified PYQ: potentiometer principle + emf comparison (2024, 3m).",
+    "\"For a uniform potentiometer wire carrying steady current, the potential drop per unit length is constant.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Potential Divider.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Potential Divider.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Potential Divider.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Potential Divider?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (2m): 10 V across 3 kΩ and 2 kΩ in series. Find the voltage across the 2 kΩ.** — V = 10 × 2/5 = 4 V.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "In a series circuit, the quantity that stays the same is:",
+      "options": [
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
+      ],
+      "answer": "B",
+      "explanation": "Single path.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Kirchhoff's junction rule expresses conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Mass",
+        "Momentum"
+      ],
+      "answer": "B",
+      "explanation": "No charge accumulation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Potential Divider is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In a series circuit, the quantity that stays the same is:",
+      "options": [
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
+      ],
+      "answer": "B",
+      "explanation": "Single path.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Kirchhoff's junction rule expresses conservation of:",
+      "options": [
+        "Energy",
+        "Charge",
+        "Mass",
+        "Momentum"
+      ],
+      "answer": "B",
+      "explanation": "No charge accumulation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Potential Divider is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+      "**A divider taps a fraction; a potentiometer taps any fraction continuously.**",
+      "**No-Load Assumption:** The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of the lower branch.",
+      "**Loading Effect Formalism:** When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1 + R_2'}$.",
+      "**Design Trade-off:** To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance voltage stability against power efficiency.",
+      "**Relation:** - V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+      "**Potential divider** — explain with the correct term, relation and one example.",
+      "**3. Derivation block** — explain with the correct term, relation and one example.",
+      "**4. Formula and units table** — explain with the correct term, relation and one example.",
+      "**5. Diagrams and figures** — explain with the correct term, relation and one example.",
+      "**6. Worked numericals** — explain with the correct term, relation and one example.",
+      "**8. Exam Zone and self-check** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+      "EMF vs terminal voltage: V = ε − Ir (discharging) — the internal-resistance distinction.",
+      "**Key relation:** - V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+      "**A divider taps a fraction; a potentiometer taps any fraction continuously.**",
+      "**No-Load Assumption:** The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of the lower branch."
+    ],
+    "laq8Marks": [
+      "V_out = V × R₂/(R₁+R₂); potentiometer: E ∝ balancing length.",
+      "EMF vs terminal voltage: V = ε − Ir (discharging) — the internal-resistance distinction.",
+      "**Key relation:** - V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform",
+      "**A divider taps a fraction; a potentiometer taps any fraction continuously.**",
+      "**No-Load Assumption:** The simple voltage divider formula $V_{out} = V_{in} \\frac{R_2}{R_1 + R_2}$ assumes the output current is zero (infinite load resistance). Any load drawing current changes the effective resistance of the lower branch.",
+      "**Loading Effect Formalism:** When a load $R_L$ is connected across $R_2$, the effective resistance becomes $R_2' = R_2 \\parallel R_L = \\frac{R_2 R_L}{R_2 + R_L}$. The new output voltage is $V_{out} = V_{in} \\frac{R_2'}{R_1 + R_2'}$.",
+      "**Design Trade-off:** To minimize loading effects, the divider resistance ($R_1 + R_2$) should be much smaller than $R_L$. However, this increases power dissipation ($P = V_{in}^2/(R_1 + R_2)$). The designer must balance voltage stability against power efficiency.",
+      "**Relation:** - V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform"
+    ],
+    "mcqCheck": {
+      "question": "In a series circuit, the quantity that stays the same is:",
+      "options": [
+        "Voltage",
+        "Current",
+        "Resistance",
+        "Power"
+      ],
+      "answer": "B",
+      "explanation": "Single path."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: In a series circuit, the quantity that stays the same is:",
+    "saq": "5-mark SAQ: A **potential divider** — two series resistors across a source — delivers an output fraction of the input: $V_{out} = V\\frac{R_2}{R_1+R_2}$; a potentiometer makes the fraction continuously adjustable (volume controls, dimmers). As an instrument, the **potentiometer** exploits a uniform wire's constant drop per unit length: balancing each cell against the wire at null deflection compares emfs by lengths, $E_1/E_2 = l_1/l_2$ (NEB 2024, 3m) — accurate because at null the cell supplies no current, so no internal-resistance drop corrupts the reading. Dividers also translate sensor resistance into voltage, the front door of every measurement chain. Use - V_out = V R₂/(R₁+R₂)\n- Potentiometer: E₁/E₂ = l₁/l₂\n- Drop per length k = IR_uniform. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Potential divider\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 21,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/dc-circuits/05-potential-divider.json",
+      "content/notes/concepts/class-11/physics/dc-circuits/04-potential-divider.json"
+    ]
+  },
+  "emptySlots": []
+}

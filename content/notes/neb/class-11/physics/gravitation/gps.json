@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "gravitation",
+  "unitTitle": "Gravitation",
+  "topicSlug": "gps",
+  "topicTitle": "GPS",
+  "syllabusOrder": 37,
+  "neb": {
+    "priorityScore": 82,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/gravitation/09-gps.json",
+      "content/notes/concepts/class-11/physics/gravitation/10-gps.json"
+    ],
+    "noteArchives": [
+      "gravitation/10-gps.json",
+      "gravitation/09-gps-2.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/gravitation/topics/gps",
+    "legendHref": "/legend/class-11-notes/physics/gravitation/gps",
+    "exercisesHref": "/class-11-notes/physics/chapters/gravitation/topics/gps/exercises"
+  },
+  "notes": [
+    "**What GPS is:** the Global Positioning System is a satellite-based navigation system that tells a receiver its exact 3D position on Earth. It uses the same gravitational/orbital physics as any satellite, which is why it lives in the gravitation chapter.",
+    "**How a GPS fix is built**\n\n| Step | What happens | What it yields |\n|---|---|---|\n| 1. Broadcast | satellite sends position + clock time | known signal origin |\n| 2. Delay | receiver measures travel time | pseudorange = c&#215;t |\n| 3. Trilaterate | 3 spheres intersect | latitude, longitude, altitude |\n| 4. Fourth satellite | solves receiver clock offset | accurate 3-D fix + time |",
+    "**GPS numbers and the relativity budget**\n\n| Item | Value | Effect if ignored |\n|---|---|---|\n| Orbit height | &#8776; 20,200 km (MEO) | &#8212; |\n| Period | &#8776; 12 h | &#8212; |\n| Satellites visible | &#8805; 4 at any time | no unique fix |\n| Special relativity | &#8722;7 &#956;s/day (clocks slow) | position error grows |\n| General relativity | +45 &#956;s/day (clocks fast) | &#8212; |\n| Net | +38 &#956;s/day | &#8776; 10 km/day error |",
+    "### Deep dive: trilateration, four clocks and relativistic corrections\n\nGPS fixes a position by *trilateration*, not triangulation: each satellite broadcasts its position plus an atomic-clock timestamp; the receiver multiplies the signal delay by c to get a distance 'sphere', and three spheres intersect at one point. A fourth satellite is needed because a cheap receiver clock is not synchronised with the atomic clocks — solving for the clock offset removes it. Two relativistic effects then matter at the level of nanoseconds: special relativity slows the satellite clocks by ~7 μs/day (orbital speed), while general relativity speeds them up by ~45 μs/day (weaker gravity at 20,200 km). The net +38 μs/day would cause ~10 km of error per day if uncorrected — the cleanest everyday proof that both relativities are real.",
+    "```svg GPS trilateration — three spheres, one point\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g fill=\"none\" stroke-width=\"1.5\"><circle cx=\"200\" cy=\"80\" r=\"60\" stroke=\"#1d4ed8\" stroke-dasharray=\"5 4\"/><circle cx=\"440\" cy=\"80\" r=\"70\" stroke=\"#166534\" stroke-dasharray=\"5 4\"/><circle cx=\"320\" cy=\"200\" r=\"80\" stroke=\"#a16207\" stroke-dasharray=\"5 4\"/></g><circle cx=\"200\" cy=\"80\" r=\"6\" fill=\"#1d4ed8\"/><circle cx=\"440\" cy=\"80\" r=\"6\" fill=\"#166534\"/><circle cx=\"320\" cy=\"200\" r=\"6\" fill=\"#a16207\"/><circle cx=\"330\" cy=\"130\" r=\"8\" fill=\"#991b1b\"/><text x=\"330\" y=\"160\" text-anchor=\"middle\" fill=\"#991b1b\">you</text><text x=\"200\" y=\"60\" text-anchor=\"middle\" fill=\"#1d4ed8\">SAT 1</text><text x=\"440\" y=\"60\" text-anchor=\"middle\" fill=\"#166534\">SAT 2</text><text x=\"320\" y=\"235\" text-anchor=\"middle\" fill=\"#a16207\">SAT 3</text><text x=\"320\" y=\"268\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">4th satellite removes the receiver's clock error</text></svg>\n```",
+    "**Principle of position fixing:** each GPS satellite broadcasts a radio signal stamped with its position and precise transmission time. The receiver measures the travel time of signals from at least four satellites and solves for (x, y, z, t) — the fourth equation corrects the receiver clock offset.",
+    "**How distance is measured:** distance = speed of light × time delay. Since the receiver's clock is not atomic-precise, a fourth satellite provides the clock-error term, giving accuracy of a few metres.",
+    "**Satellite constellation:** 24+ satellites orbit at ≈ 20,200 km altitude (medium Earth orbit) in six planes inclined 55° to the equator. Each satellite has a period of ≈ 11 h 58 min (half a sidereal day) and speed ≈ 3.87 km/s — from T = 2π√(r³/GM).",
+    "**Why the orbits are chosen:** six planes × four satellites each guarantee that at least 4–6 satellites are above the horizon at any place and time. The 55° inclination covers up to the poles, unlike a geostationary belt.",
+    "**Relativity in GPS:** satellite clocks run faster than ground clocks by ~38 µs/day (7 µs from special relativity + 45 µs from general relativity). This systematic shift must be compensated, otherwise GPS positions would drift by ~10 km per day — a practical proof of relativity.",
+    "**Accuracy and sources of error:** ionospheric delays, multipath reflections, satellite clocks, and geometry (DOP). With corrections (differential GPS / WAAS / dual-frequency) accuracy reaches centimetre level for surveying.",
+    "**Applications:** navigation (cars, ships, aircraft), mapping, timing synchronisation for power grids and financial networks, agriculture, disaster relief, and scientific studies (tectonic plate motion). GPS is a direct practical payoff of satellite motion physics.",
+    "```svg Why GPS clocks tick differently — speed vs altitude\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"185\" y=\"100\" fill=\"#991b1b\">special relativity</text><text x=\"185\" y=\"125\" fill=\"#374151\" font-size=\"12\">orbital speed &#8594; clock slow</text><text x=\"185\" y=\"150\" fill=\"#374151\" font-size=\"12\">&#8722;7 &#956;s/day</text><rect x=\"340\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"455\" y=\"100\" fill=\"#166534\">general relativity</text><text x=\"455\" y=\"125\" fill=\"#374151\" font-size=\"12\">weaker gravity &#8594; clock fast</text><text x=\"455\" y=\"150\" fill=\"#374151\" font-size=\"12\">+45 &#956;s/day</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">net +38 &#956;s/day must be pre-corrected or positions drift ~10 km/day</text></svg>\n```",
+    "## Gravitation",
+    "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r.",
+    "## Diagrams",
+    "### Diagram: Gps - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 3</text>\n</svg>\n```",
+    "### Diagram: Gps - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 4</text>\n</svg>\n```",
+    "### Diagram: Gps - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Gravity as Navigation\n\nThe Global Positioning System puts 24+ satellites in precisely known orbits and asks a simple question: how long does a radio signal take to reach me? Time-of-flight gives distance; distance from four satellites pins down position. Newton's gravitation determines the orbits; relativity corrects the clocks.",
+    "## 2. Fundamental Concepts\n\n### 2.1 How GPS works\n\n1. **Constellation:** at least 24 satellites in six orbital planes, ~20 200 km altitude, period ≈ 12 hours — visible from any point on Earth at any time (4+ satellites overhead).\n2. **Each satellite broadcasts** its identity, exact orbital position and an atomic-clock timestamp.\n3. **Receiver measures signal travel time** $t$; distance = $c \\times t$ (pseudorange).\n4. **Trilateration:** one satellite puts you on a sphere; two → a circle; three → two points (one discarded); the **fourth** satellite resolves the receiver's clock error — hence 4 satellites minimum.\n\n### 2.2 The gravitational connection\n\n- Satellite orbits follow $v = \\sqrt{GM/r}$ and $T = 2\\pi\\sqrt{r^3/GM}$ — the constellation's geometry is Newtonian gravitation in action.\n- **Relativistic clock corrections:** at 20 200 km, satellite clocks run *faster* than ground clocks by ~38 μs/day (special relativity slows them 7 μs; general relativity's weaker gravity speeds them 45 μs). Uncorrected, GPS positions would drift by ~10 km per day.\n\n### 2.3 Accuracy and error sources\n\n| Error source | Effect |\n|---|---|\n| Ionosphere/troposphere delay | metres — modelled or dual-frequency corrected |\n| Multipath reflection | metres near buildings |\n| Satellite clock/orbit error | controlled by ground segment |\n| With corrections (DGPS) | sub-metre |\n\n### 2.4 Applications\n\nNavigation (roads, aviation, maritime), surveying and mapping, geodesy (plate motion, earthquake displacement), time synchronization for networks and power grids, agriculture and logistics.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 33:** GPS orbits obey the same $T^2 \\propto r^3$ law — 12-hour period → ~20 200 km radius.\n- **To Topic 36:** geostationary satellites serve communication; GPS deliberately uses faster, multi-plane orbits for global coverage and accuracy.\n- **To Topic 31:** the gravitational redshift part of the clock correction is $g$-field physics at scale.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the working principle, the four-satellite requirement and applications as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Describe the working principle of GPS (4m).\n2. Why are at least four satellites needed? (2m)\n3. List applications of GPS (2m).\n\n### 4.3 Common examination mistakes\n\n1. Saying GPS satellites are geostationary — they are not.\n2. Omitting the fourth satellite's clock-error role.\n3. Confusing trilateration (distances) with triangulation (angles).",
+    "```svg GPS trilateration — four satellites fix a point\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"140\" cy=\"60\" r=\"10\" fill=\"#1d4ed8\"/><circle cx=\"500\" cy=\"60\" r=\"10\" fill=\"#1d4ed8\"/><circle cx=\"320\" cy=\"40\" r=\"10\" fill=\"#1d4ed8\"/><circle cx=\"320\" cy=\"190\" r=\"8\" fill=\"#991b1b\"/><path d=\"M140 60 L 315 185\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><path d=\"M500 60 L 325 185\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><path d=\"M320 40 L 320 180\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\"/><text x=\"320\" y=\"235\" fill=\"#6b7280\" font-size=\"12\">time signals &#8594; distances &#8594; position; relativity corrections are essential</text></g></svg>\n```",
+    "### Diagram: Gps - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 2</text>\n</svg>\n```",
+    "### Diagram: Gps - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 3</text>\n</svg>\n```",
+    "### Diagram: Gps - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 4</text>\n</svg>\n```",
+    "### Diagram: Gps - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Gps - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Gps - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The Global Positioning System uses ≥ 4 satellites whose positions and times are known to compute a receiver's (x, y, z, t) by measuring signal travel times (d = c·Δt). The constellation orbits at ≈ 20,200 km with ≈ 12 h periods, and relativistic clock corrections of ~38 µs/day are essential to maintain metre-level accuracy.",
+    "GPS places 24+ satellites in six orbital planes at ~20 200 km with 12-hour periods — orbits computed from the same gravitation as any satellite: $v = \\sqrt{GM/r}$, $T^2 \\propto r^3$. Each satellite broadcasts an atomic-clock timestamp; the receiver multiplies travel time by $c$ to get pseudoranges and **trilaterates**: three satellites fix a position, the fourth solves the receiver's clock error. Gravity enters twice — fixing the orbits and demanding a +38 μs/day relativistic clock correction (without it, errors grow ~10 km/day). Applications span navigation, surveying, geodesy, and the time synchronization underpinning networks and power grids."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "GPS determines position by measuring the travel time of radio signals from at least four satellites.",
+    "Each satellite broadcasts its position and time; the receiver solves for x, y, z and clock error.",
+    "GPS satellites orbit at about 20,200 km with a period near 12 hours.",
+    "Relativistic corrections of about 38 µs per day are essential for GPS accuracy.",
+    "GPS is a practical application of orbital mechanics and gravitational physics.",
+    "\"A GPS receiver computes its position by measuring the travel time of signals from at least four satellites.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**What GPS is:** the Global Positioning System is a satellite-based navigation system that tells a receiver its exact 3D position on Earth. It uses the same gravitational/orbital physics as any satellite, which is why it lives in the gravitation chapter."
+      },
+      {
+        "type": "fact",
+        "content": "**How a GPS fix is built**\n\n| Step | What happens | What it yields |\n|---|---|---|\n| 1. Broadcast | satellite sends position + clock time | known signal origin |\n| 2. Delay | receiver measures travel time | pseudorange = c&#215;t |\n| 3. Trilaterate | 3 spheres intersect | latitude, longitude, altitude |\n| 4. Fourth satellite | solves receiver clock offset | accurate 3-D fix + time |"
+      },
+      {
+        "type": "fact",
+        "content": "**GPS numbers and the relativity budget**\n\n| Item | Value | Effect if ignored |\n|---|---|---|\n| Orbit height | &#8776; 20,200 km (MEO) | &#8212; |\n| Period | &#8776; 12 h | &#8212; |\n| Satellites visible | &#8805; 4 at any time | no unique fix |\n| Special relativity | &#8722;7 &#956;s/day (clocks slow) | position error grows |\n| General relativity | +45 &#956;s/day (clocks fast) | &#8212; |\n| Net | +38 &#956;s/day | &#8776; 10 km/day error |"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: trilateration, four clocks and relativistic corrections\n\nGPS fixes a position by *trilateration*, not triangulation: each satellite broadcasts its position plus an atomic-clock timestamp; the receiver multiplies the signal delay by c to get a distance 'sphere', and three spheres intersect at one point. A fourth satellite is needed because a cheap receiver clock is not synchronised with the atomic clocks — solving for the clock offset removes it. Two relativistic effects then matter at the level of nanoseconds: special relativity slows the satellite clocks by ~7 μs/day (orbital speed), while general relativity speeds them up by ~45 μs/day (weaker gravity at 20,200 km). The net +38 μs/day would cause ~10 km of error per day if uncorrected — the cleanest everyday proof that both relativities are real."
+      },
+      {
+        "type": "fact",
+        "content": "**Principle of position fixing:** each GPS satellite broadcasts a radio signal stamped with its position and precise transmission time. The receiver measures the travel time of signals from at least four satellites and solves for (x, y, z, t) — the fourth equation corrects the receiver clock offset."
+      },
+      {
+        "type": "fact",
+        "content": "**How distance is measured:** distance = speed of light × time delay. Since the receiver's clock is not atomic-precise, a fourth satellite provides the clock-error term, giving accuracy of a few metres."
+      },
+      {
+        "type": "fact",
+        "content": "**Satellite constellation:** 24+ satellites orbit at ≈ 20,200 km altitude (medium Earth orbit) in six planes inclined 55° to the equator. Each satellite has a period of ≈ 11 h 58 min (half a sidereal day) and speed ≈ 3.87 km/s — from T = 2π√(r³/GM)."
+      },
+      {
+        "type": "fact",
+        "content": "**Why the orbits are chosen:** six planes × four satellites each guarantee that at least 4–6 satellites are above the horizon at any place and time. The 55° inclination covers up to the poles, unlike a geostationary belt."
+      },
+      {
+        "type": "fact",
+        "content": "**Relativity in GPS:** satellite clocks run faster than ground clocks by ~38 µs/day (7 µs from special relativity + 45 µs from general relativity). This systematic shift must be compensated, otherwise GPS positions would drift by ~10 km per day — a practical proof of relativity."
+      },
+      {
+        "type": "fact",
+        "content": "**Accuracy and sources of error:** ionospheric delays, multipath reflections, satellite clocks, and geometry (DOP). With corrections (differential GPS / WAAS / dual-frequency) accuracy reaches centimetre level for surveying."
+      },
+      {
+        "type": "fact",
+        "content": "**Applications:** navigation (cars, ships, aircraft), mapping, timing synchronisation for power grids and financial networks, agriculture, disaster relief, and scientific studies (tectonic plate motion). GPS is a direct practical payoff of satellite motion physics."
+      },
+      {
+        "type": "fact",
+        "content": "Every mass attracts every other with F = Gm₁m₂/r² (Newton). Near Earth the acceleration is g = GM/R², giving weight W = mg. A satellite orbits when gravity is exactly the centripetal force: orbital speed v = √(GM/r), period T² ∝ r³ (Kepler's third law). Escape velocity from Earth is √(2GM/R) ≈ 11.2 km/s; gravitational potential energy = -GMm/r."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Gravity as Navigation\n\nThe Global Positioning System puts 24+ satellites in precisely known orbits and asks a simple question: how long does a radio signal take to reach me? Time-of-flight gives distance; distance from four satellites pins down position. Newton's gravitation determines the orbits; relativity corrects the clocks."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 33:** GPS orbits obey the same $T^2 \\propto r^3$ law — 12-hour period → ~20 200 km radius.\n- **To Topic 36:** geostationary satellites serve communication; GPS deliberately uses faster, multi-plane orbits for global coverage and accuracy.\n- **To Topic 31:** the gravitational redshift part of the clock correction is $g$-field physics at scale."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the working principle, the four-satellite requirement and applications as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Describe the working principle of GPS (4m).\n2. Why are at least four satellites needed? (2m)\n3. List applications of GPS (2m).\n\n### 4.3 Common examination mistakes\n\n1. Saying GPS satellites are geostationary — they are not.\n2. Omitting the fourth satellite's clock-error role.\n3. Confusing trilateration (distances) with triangulation (angles)."
+      },
+      {
+        "type": "fact",
+        "content": "GPS was developed by the US Department of Defense and declared fully operational in 1995; it is freely available worldwide."
+      },
+      {
+        "type": "fact",
+        "content": "The constellation was designed by military engineers using Newton's law and Kepler's equations — a textbook application of gravitational physics."
+      },
+      {
+        "type": "fact",
+        "content": "The GPS satellites transmit on L1 (1575.42 MHz) and L2 (1227.60 MHz); dual-frequency receivers cancel ionospheric delay."
+      },
+      {
+        "type": "fact",
+        "content": "GPS timing synchronises global telecom networks and power grids — a 1 µs clock error maps to ~300 m of position error."
+      },
+      {
+        "type": "fact",
+        "content": "India's NAVIC and other regional systems use the same principles as GPS."
+      },
+      {
+        "type": "fact",
+        "content": "GPS satellites carry atomic clocks (cesium/rubidium) accurate to ~1 ns — timing errors of 1 μs mean 300 m of position error."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 How GPS works\n\n1. **Constellation:** at least 24 satellites in six orbital planes, ~20 200 km altitude, period ≈ 12 hours — visible from any point on Earth at any time (4+ satellites overhead).\n2. **Each satellite broadcasts** its identity, exact orbital position and an atomic-clock timestamp.\n3. **Receiver measures signal travel time** $t$; distance = $c \\times t$ (pseudorange).\n4. **Trilateration:** one satellite puts you on a sphere; two → a circle; three → two points (one discarded); the **fourth** satellite resolves the receiver's clock error — hence 4 satellites minimum.\n\n### 2.2 The gravitational connection\n\n- Satellite orbits follow $v = \\sqrt{GM/r}$ and $T = 2\\pi\\sqrt{r^3/GM}$ — the constellation's geometry is Newtonian gravitation in action.\n- **Relativistic clock corrections:** at 20 200 km, satellite clocks run *faster* than ground clocks by ~38 μs/day (special relativity slows them 7 μs; general relativity's weaker gravity speeds them 45 μs). Uncorrected, GPS positions would drift by ~10 km per day.\n\n### 2.3 Accuracy and error sources\n\n| Error source | Effect |\n|---|---|\n| Ionosphere/troposphere delay | metres — modelled or dual-frequency corrected |\n| Multipath reflection | metres near buildings |\n| Satellite clock/orbit error | controlled by ground segment |\n| With corrections (DGPS) | sub-metre |\n\n### 2.4 Applications\n\nNavigation (roads, aviation, maritime), surveying and mapping, geodesy (plate motion, earthquake displacement), time synchronization for networks and power grids, agriculture and logistics."
+      },
+      {
+        "type": "formula",
+        "content": "GPS ranging: d = c × Δt — a 0.067 s signal delay means 20,000 km; four satellites triangulate position, and relativistic clock corrections (7 μs/day fast) must be applied or positions drift ~10 km/day."
+      },
+      {
+        "type": "formula",
+        "content": "GPS speed: v = √(GM/r) (r ≈ 26,600 km)"
+      },
+      {
+        "type": "formula",
+        "content": "GPS period: T = 2π√(r³/GM) ≈ 12 h sidereal"
+      },
+      {
+        "type": "formula",
+        "content": "Clock error mapping: Δposition = c × Δt_clock"
+      },
+      {
+        "type": "formula",
+        "content": "Relativistic shift: Δt ≈ 38 µs/day (GR +45 µs, SR −7 µs)"
+      },
+      {
+        "type": "formula",
+        "content": "- Distance = c × Δt\n- Orbit: v = √(GM/r); T = 2π√(r³/GM) ≈ 12 h at 20 200 km\n- Clock correction ≈ +38 μs/day"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about GPS",
+        "clarification": "❌ 'GPS signal carries your position from the satellite.' ✅ The satellite only sends its OWN position + time. YOUR receiver computes your position by triangulating delays."
+      },
+      {
+        "misconception": "Confusion about GPS",
+        "clarification": "❌ 'Three satellites suffice for full 3D positioning.' ✅ Three give (x,y,z) only if the clock is perfect; a fourth is required for a practical unknown clock offset."
+      },
+      {
+        "misconception": "Confusion about GPS",
+        "clarification": "❌ 'GPS works by measuring signal strength.' ✅ It measures signal TRAVEL TIME (c × Δt), not strength."
+      },
+      {
+        "misconception": "❌ 'GPS satellites are geostationary.' ✅ They orbit at ≈ 20,200 km in inclined MEO orbits with ≈ 12 h periods",
+        "clarification": "not geostationary."
+      },
+      {
+        "misconception": "❌ 'Relativistic corrections are too tiny to matter.' ✅ Without them GPS would be off by ~10 km/day. The effect is 38 µs/day",
+        "clarification": "essential."
+      },
+      {
+        "misconception": "Confusion about GPS",
+        "clarification": "❌ 'Position accuracy is limited by the number of satellites visible.' ✅ With ≥ 4 satellites you can fix position; more satellites reduce error statistics but don't change the basic math."
+      },
+      {
+        "misconception": "**GPS ≠ geostationary",
+        "clarification": "** 24+ satellites at 20 200 km, 12-hour periods, six planes — designed for whole-Earth coverage."
+      },
+      {
+        "misconception": "Confusion about GPS",
+        "clarification": "**The fourth satellite fixes your clock,** not just your position."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Four satellites = four unknowns (x, y, z, t) — the key reasoning line.",
+    "1 µs clock error ≈ 300 m of position error — instant conversion.",
+    "GPS altitude 20,200 km / period 12 h — memorise as anchor numbers.",
+    "Relativity numbers: +45 µs (GR slower ground) − 7 µs (SR) → +38 µs/day net.",
+    "Distance = speed of light × delay — always use c ≈ 3×10⁸ m/s.",
+    "The working principle of GPS (time-delay ranging) is a classic short answer.",
+    "Why four satellites — guaranteed exam question.",
+    "GPS orbit parameters (altitude, period) derive from satellite formulas — show the computation.",
+    "Relativistic correction in GPS is a famous applied-physics question.",
+    "Sources of GPS error and how they are corrected appear in applied sections.",
+    "\"3 satellites = position; 4th = clock correction.\"",
+    "Describe the four steps: broadcast, time-of-flight, pseudorange, trilateration — then the corrections."
+  ],
+  "timeSavers": [
+    "GPS fixes position by measuring radio signal travel time from ≥ 4 satellites.",
+    "Four satellites allow solving the receiver clock error as a fourth unknown.",
+    "GPS satellites orbit at ≈ 20,200 km in inclined MEO with ≈ 12 h periods.",
+    "Relativistic corrections (~38 µs/day) are essential for metre-level accuracy.",
+    "GPS relies directly on satellite motion physics (v = √(GM/r), T = 2π√(r³/GM)).",
+    "The fourth satellite is not for redundancy — it solves the unknown receiver clock offset.",
+    "GPS satellites are NOT geostationary; they sit in inclined medium Earth orbits.",
+    "The relativistic effect: satellite clocks gain ~38 µs/day; compensation keeps GPS accurate.",
+    "Error sources: ionosphere, multipath, clock drift, geometry (DOP).",
+    "NEB asks conceptual questions about the working principle and the satellite orbit numbers.",
+    "GPS needs ≥ 4 satellites to solve x, y, z and clock error simultaneously.",
+    "Each satellite broadcasts its own position and precise time; the receiver does the compute.",
+    "GPS orbit: altitude ≈ 20,200 km, period ≈ 12 h, speed ≈ 3.87 km/s.",
+    "Relativistic corrections (~38 µs/day) are mandatory for GPS accuracy.",
+    "Distance is derived from travel time (d = c·Δt), not from signal strength.",
+    "GPS uses travel-time ranging from ≥ 4 satellites to fix (x, y, z, t).",
+    "Satellite positions are computed from orbital mechanics (Kepler's laws).",
+    "GPS satellites orbit at 20,200 km altitude with ~12 h periods.",
+    "Relativistic corrections of ~38 µs/day keep clocks accurate.",
+    "Applications: navigation, timing, mapping, geodesy.",
+    "Distance = c × time-of-flight; four satellites → latitude, longitude, altitude, clock error.",
+    "Relativistic correction ≈ 38 μs/day; without it positions drift ~10 km/day.",
+    "Stability: an object tips when its CoG line falls outside the base — a nice application.",
+    "No verified PYQ; NEB-style practice (principle 4m, four-satellite reasoning 2m, applications 2m).",
+    "**Time becomes distance:** because c is known, measuring time-of-flight measures position — the clock correction is gravitational physics.",
+    "GPS determines position by measuring the travel time of radio signals from at least four satellites.",
+    "Each satellite broadcasts its position and time; the receiver solves for x, y, z and clock error.",
+    "GPS satellites orbit at about 20,200 km with a period near 12 hours.",
+    "Relativistic corrections of about 38 µs per day are essential for GPS accuracy.",
+    "GPS is a practical application of orbital mechanics and gravitational physics."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A GPS satellite orbits at 20,200 km. Find its orbital speed and period.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Why does a receiver need four satellites instead of three?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "If a GPS signal takes 65 ms to arrive, how far away is that satellite?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain both special and general relativistic corrections to GPS clocks.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Estimate the daily position error if all relativistic corrections were ignored.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain how dual-frequency GPS removes ionospheric delay.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Short (2m): Why does GPS need four satellites, not three?** — Three spheres intersect in two points and leave the receiver clock error uncorrected; the fourth measurement solves for the clock offset along with the three coordinates.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "GPS determines a receiver's position by measuring:",
+      "options": [
+        "signal strength",
+        "signal travel time",
+        "satellite temperature",
+        "Doppler frequency only"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A GPS receiver needs at least how many satellites for a full fix?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The altitude of GPS satellites is approximately:",
+      "options": [
+        "36,000 km",
+        "20,200 km",
+        "400 km",
+        "6,400 km"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The relativistic clock shift for GPS satellites is about:",
+      "options": [
+        "38 µs/day",
+        "38 ms/day",
+        "0.38 s/day",
+        "38 s/day"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "GPS satellites are in:",
+      "options": [
+        "geostationary orbit",
+        "inclined medium Earth orbit",
+        "polar low orbit",
+        "lunar orbit"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "GPS determines a receiver's position by measuring:",
+      "options": [
+        "signal strength",
+        "signal travel time",
+        "satellite temperature",
+        "Doppler frequency only"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A GPS receiver needs at least how many satellites for a full fix?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The altitude of GPS satellites is approximately:",
+      "options": [
+        "36,000 km",
+        "20,200 km",
+        "400 km",
+        "6,400 km"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The relativistic clock shift for GPS satellites is about:",
+      "options": [
+        "38 µs/day",
+        "38 ms/day",
+        "0.38 s/day",
+        "38 s/day"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "GPS satellites are in:",
+      "options": [
+        "geostationary orbit",
+        "inclined medium Earth orbit",
+        "polar low orbit",
+        "lunar orbit"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "GPS fixes position by measuring radio signal travel time from ≥ 4 satellites.",
+      "Four satellites allow solving the receiver clock error as a fourth unknown.",
+      "GPS satellites orbit at ≈ 20,200 km in inclined MEO with ≈ 12 h periods.",
+      "Relativistic corrections (~38 µs/day) are essential for metre-level accuracy.",
+      "GPS relies directly on satellite motion physics (v = √(GM/r), T = 2π√(r³/GM)).",
+      "GPS uses travel-time ranging from ≥ 4 satellites to fix (x, y, z, t).",
+      "Satellite positions are computed from orbital mechanics (Kepler's laws).",
+      "GPS satellites orbit at 20,200 km altitude with ~12 h periods.",
+      "Relativistic corrections of ~38 µs/day keep clocks accurate.",
+      "Applications: navigation, timing, mapping, geodesy.",
+      "**Relation:** GPS ranging: d = c × Δt — a 0.067 s signal delay means 20,000 km; four satellites triangulate position, and relativistic clock corrections (7 μs/day fast) must be applied or positions drift ~10 km/day.",
+      "**Relation:** GPS speed: v = √(GM/r) (r ≈ 26,600 km)"
+    ],
+    "saq5Marks": [
+      "GPS fixes position by measuring radio signal travel time from ≥ 4 satellites.",
+      "Four satellites allow solving the receiver clock error as a fourth unknown.",
+      "GPS satellites orbit at ≈ 20,200 km in inclined MEO with ≈ 12 h periods.",
+      "Relativistic corrections (~38 µs/day) are essential for metre-level accuracy.",
+      "GPS relies directly on satellite motion physics (v = √(GM/r), T = 2π√(r³/GM))."
+    ],
+    "laq8Marks": [
+      "GPS fixes position by measuring radio signal travel time from ≥ 4 satellites.",
+      "Four satellites allow solving the receiver clock error as a fourth unknown.",
+      "GPS satellites orbit at ≈ 20,200 km in inclined MEO with ≈ 12 h periods.",
+      "Relativistic corrections (~38 µs/day) are essential for metre-level accuracy.",
+      "GPS relies directly on satellite motion physics (v = √(GM/r), T = 2π√(r³/GM)).",
+      "GPS uses travel-time ranging from ≥ 4 satellites to fix (x, y, z, t).",
+      "Satellite positions are computed from orbital mechanics (Kepler's laws).",
+      "GPS satellites orbit at 20,200 km altitude with ~12 h periods."
+    ],
+    "mcqCheck": {
+      "question": "GPS determines a receiver's position by measuring:",
+      "options": [
+        "signal strength",
+        "signal travel time",
+        "satellite temperature",
+        "Doppler frequency only"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: GPS determines a receiver's position by measuring:",
+    "saq": "5-mark SAQ: The Global Positioning System uses ≥ 4 satellites whose positions and times are known to compute a receiver's (x, y, z, t) by measuring signal travel times (d = c·Δt). The constellation orbits at ≈ 20,200 km with ≈ 12 h periods, and relativistic clock corrections of ~38 µs/day are essential to maintain metre-level accuracy. Use GPS ranging: d = c × Δt — a 0.067 s signal delay means 20,000 km; four satellites triangulate position, and relativistic clock corrections (7 μs/day fast) must be applied or positions drift ~10 km/day.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"GPS\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 28,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/gravitation/09-gps.json",
+      "content/notes/concepts/class-11/physics/gravitation/10-gps.json"
+    ]
+  },
+  "emptySlots": []
+}

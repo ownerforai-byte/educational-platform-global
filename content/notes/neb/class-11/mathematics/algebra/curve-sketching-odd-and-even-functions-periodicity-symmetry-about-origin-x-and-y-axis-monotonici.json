@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "algebra",
+  "unitTitle": "Algebra",
+  "topicSlug": "curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici",
+  "topicTitle": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+  "syllabusOrder": 4,
+  "neb": {
+    "priorityScore": 85,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 44,
+    "estimatedUnitMarks": 21,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Algebra",
+    "contentAreaMarks": 21,
+    "relevance": 100,
+    "pyqEvidenceScore": 70,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/algebra/04-curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici.json"
+    ],
+    "noteArchives": [
+      "algebra/04-curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/algebra/topics/curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici",
+    "legendHref": "/legend/class-11-notes/mathematics/algebra/curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/algebra/topics/curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Reading Graphs Like a Pro\n\nBefore calculus, curve sketching extracts everything from the formula by classification: **symmetry** (odd/even), **periodicity**, **monotonicity**, and intercepts. Each is a theorem-shaped test applied to f's formula.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Symmetry tests (the theorems)\n\n- **Even function:** f(−x) = f(x) ⟺ graph symmetric about the **y-axis** (cos x, x²).\n- **Odd function:** f(−x) = −f(x) ⟺ symmetric about the **origin** (sin x, x³); consequence: f(0) = 0 for odd functions defined at 0.\n- **Neither** is the common case (e.g. x + x²). **Symmetry about x-axis** (y²-forms) fails the function test unless restricted.\n\n### 2.2 Periodicity\n\n- **f(x + T) = f(x)** for all x, T > 0 minimal ⟹ period T. sin, cos: 2π; tan: π; |sin x|: π.\n- **Theorem:** if f has period T, then f(ax + b) has period **T/|a|** — horizontal compression divides the period.\n\n### 2.3 Monotonicity (pre-calculus version)\n\n- **Increasing on I:** a < b ⟹ f(a) < f(b); decreasing: f(a) > f(b). Test by algebra on f(b) − f(a) (or later by the derivative's sign).\n- **Theorem:** a strictly monotone function is one-to-one — hence invertible; this is the standard proof route for invertibility.\n\n### 2.4 Intercepts and the sketching protocol\n\n- **y-intercept:** f(0) (if 0 ∈ domain). **x-intercepts:** solve f(x) = 0. Protocol: domain → symmetry → periodicity → intercepts → asymptotes → monotonic shape → sketch.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Even function** | f(−x) = f(x) — y-axis mirror | x², cos x, |x| |\n| **Odd function** | f(−x) = −f(x) — origin rotation | x³, sin x, 1/x |\n| **Period** | Least T > 0 with f(x+T) = f(x) | 2π for sin |\n| **Monotone** | Steady rise or fall on an interval | eˣ increasing |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why symmetry halves the work\n\n- An even graph needs sketching only for x ≥ 0 — mirror the rest. An odd graph needs a quarter's work rotated. Symmetry is labour-saving, not decoration.\n\n### 4.2 The period-shift theorem at work\n\n- sin 2x has period 2π/2 = π: doubling the frequency halves the period. |sin x| has period π because the fold makes negative humps positive — the folded wave repeats twice as fast.\n\n### 4.3 Monotonicity as invertibility certificate\n\n- Showing f(b) − f(a) keeps a fixed sign for a < b proves strict monotonicity, which forces one-to-one, which licenses an inverse — a three-step logical chain worth memorising.",
+    "## 5. Comparison Tables\n\n**Symmetry tests at a glance**\n\n| Test | Equation | Geometry |\n|---|---|---|\n| even | f(−x) = f(x) | mirror in y-axis |\n| odd | f(−x) = −f(x) | half-turn about origin |\n| neither | both fail | no global symmetry |",
+    "## 6. Common Confusions\n\n**Odd ⟹ f(0) = 0:** only when 0 is in the domain — 1/x is odd but undefined at 0.",
+    "**Products of parities:** even×even = even, odd×odd = even, even×odd = odd — parity multiplies like signs.",
+    "**Period of f(ax):** T/|a|, not aT — compression shrinks the period.",
+    "## 7. Exam Application\n\n**NEB-style (2m): Determine whether f(x) = x³ + x is even, odd or neither, and interpret geometrically.** — f(−x) = (−x)³ + (−x) = −x³ − x = −(x³ + x) = **−f(x)** ⟹ **odd**: the graph is symmetric about the origin (a 180° rotation maps it onto itself). Consequences visible on the graph: f(0) = 0 passes through the origin, and every point (a, b) has the partner (−a, −b).",
+    "**NEB-style (2m): Find the period of (i) sin 3x, (ii) |sin x|.** — (i) sin has period 2π; by the period-shift theorem f(ax) has period 2π/|a|: **π·... 2π/3** for sin 3x. (ii) folding negatives up, |sin(x + π)| = |−sin x| = |sin x|, and no smaller positive T works: **period π** — the fold doubles the repetition rate.",
+    "**NEB-style (3m): Show that f(x) = x³ is strictly increasing on ℝ and deduce that it has an inverse.** — Take a < b; then b³ − a³ = (b − a)(b² + ab + a²). The first factor is positive; the second equals (b² + ab + a²) = (a + b/2)²·... always positive since b² + ab + a² = ½[(a+b)² + a² + b²] > 0 unless a = b = 0 (excluded as a < b). Hence b³ − a³ > 0 ⟹ f strictly increasing on ℝ. **Strictly monotone ⟹ one-to-one ⟹ invertible** — the inverse is the cube root x^{1/3}, defined on all of ℝ (note: unlike x², the cube keeps negatives negative, so no domain restriction is needed).",
+    "```svg Even: mirror in y-axis; odd: rotate 180°\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><line x1=\"80\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M110 80 Q 180 40 250 80\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M110 160 Q 180 200 250 160\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"180\" y=\"230\" fill=\"#1d4ed8\">even: f(&#8722;x) = f(x)</text><line x1=\"380\" y1=\"120\" x2=\"580\" y2=\"120\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><line x1=\"480\" y1=\"40\" x2=\"480\" y2=\"200\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M410 170 C 440 170, 450 120, 480 120 C 510 120, 520 70, 550 70\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"480\" y=\"230\" fill=\"#166534\">odd: f(&#8722;x) = &#8722;f(x)</text></g></svg>\n```",
+    "## Algebra",
+    "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules.",
+    "## Diagrams",
+    "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)",
+    "### Diagram: Curve sketching odd and even functions periodicity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Curve sketching odd and even functions periodicity - figure 3 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Curve sketching odd and even functions periodicity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Curve sketching odd and even functions periodicity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Curve sketching odd and even functions periodicity - figure 4 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Curve sketching odd and even functions periodicity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Curve sketching odd and even functions periodicity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Curve sketching odd and even functions periodicity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Curve sketching odd and even functions periodicity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Curve sketching is classification before plotting. **Symmetry theorems:** f(−x) = f(x) ⟹ even, mirror in the y-axis (x², cos x); f(−x) = −f(x) ⟹ odd, half-turn about the origin (x³ + x is odd; f(0) = 0 when defined there); parity multiplies like signs, and odd+odd = odd. **Periodicity:** f(x + T) = f(x) with least T — 2π for sin/cos, π for tan — and the shift theorem f(ax + b) has period **T/|a|** (sin 3x: 2π/3; |sin x|: π by folding). **Monotonicity** tested through the sign of f(b) − f(a): x³'s difference factors as (b−a)(b²+ab+a²) with both factors positive ⟹ strictly increasing ⟹ **one-to-one ⟹ invertible** (cube root on all of ℝ, no restriction needed). The sketching protocol — domain, symmetry, periodicity, intercepts, asymptotes, shape — turns a formula into a faithful graph with no plotting table at all."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"f(-x) = f(x) (even, y-axis); f(-x) = -f(x) (odd, origin); f(ax + b) has period T/|a|; strictly monotone functions are invertible.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Reading Graphs Like a Pro\n\nBefore calculus, curve sketching extracts everything from the formula by classification: **symmetry** (odd/even), **periodicity**, **monotonicity**, and intercepts. Each is a theorem-shaped test applied to f's formula."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Symmetry tests (the theorems)\n\n- **Even function:** f(−x) = f(x) ⟺ graph symmetric about the **y-axis** (cos x, x²).\n- **Odd function:** f(−x) = −f(x) ⟺ symmetric about the **origin** (sin x, x³); consequence: f(0) = 0 for odd functions defined at 0.\n- **Neither** is the common case (e.g. x + x²). **Symmetry about x-axis** (y²-forms) fails the function test unless restricted.\n\n### 2.2 Periodicity\n\n- **f(x + T) = f(x)** for all x, T > 0 minimal ⟹ period T. sin, cos: 2π; tan: π; |sin x|: π.\n- **Theorem:** if f has period T, then f(ax + b) has period **T/|a|** — horizontal compression divides the period.\n\n### 2.3 Monotonicity (pre-calculus version)\n\n- **Increasing on I:** a < b ⟹ f(a) < f(b); decreasing: f(a) > f(b). Test by algebra on f(b) − f(a) (or later by the derivative's sign).\n- **Theorem:** a strictly monotone function is one-to-one — hence invertible; this is the standard proof route for invertibility.\n\n### 2.4 Intercepts and the sketching protocol\n\n- **y-intercept:** f(0) (if 0 ∈ domain). **x-intercepts:** solve f(x) = 0. Protocol: domain → symmetry → periodicity → intercepts → asymptotes → monotonic shape → sketch."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Even function** | f(−x) = f(x) — y-axis mirror | x², cos x, |x| |\n| **Odd function** | f(−x) = −f(x) — origin rotation | x³, sin x, 1/x |\n| **Period** | Least T > 0 with f(x+T) = f(x) | 2π for sin |\n| **Monotone** | Steady rise or fall on an interval | eˣ increasing |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why symmetry halves the work\n\n- An even graph needs sketching only for x ≥ 0 — mirror the rest. An odd graph needs a quarter's work rotated. Symmetry is labour-saving, not decoration.\n\n### 4.2 The period-shift theorem at work\n\n- sin 2x has period 2π/2 = π: doubling the frequency halves the period. |sin x| has period π because the fold makes negative humps positive — the folded wave repeats twice as fast.\n\n### 4.3 Monotonicity as invertibility certificate\n\n- Showing f(b) − f(a) keeps a fixed sign for a < b proves strict monotonicity, which forces one-to-one, which licenses an inverse — a three-step logical chain worth memorising."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Symmetry tests at a glance**\n\n| Test | Equation | Geometry |\n|---|---|---|\n| even | f(−x) = f(x) | mirror in y-axis |\n| odd | f(−x) = −f(x) | half-turn about origin |\n| neither | both fail | no global symmetry |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Odd ⟹ f(0) = 0:** only when 0 is in the domain — 1/x is odd but undefined at 0."
+      },
+      {
+        "type": "fact",
+        "content": "**Products of parities:** even×even = even, odd×odd = even, even×odd = odd — parity multiplies like signs."
+      },
+      {
+        "type": "fact",
+        "content": "**Period of f(ax):** T/|a|, not aT — compression shrinks the period."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (2m): Determine whether f(x) = x³ + x is even, odd or neither, and interpret geometrically.** — f(−x) = (−x)³ + (−x) = −x³ − x = −(x³ + x) = **−f(x)** ⟹ **odd**: the graph is symmetric about the origin (a 180° rotation maps it onto itself). Consequences visible on the graph: f(0) = 0 passes through the origin, and every point (a, b) has the partner (−a, −b)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Find the period of (i) sin 3x, (ii) |sin x|.** — (i) sin has period 2π; by the period-shift theorem f(ax) has period 2π/|a|: **π·... 2π/3** for sin 3x. (ii) folding negatives up, |sin(x + π)| = |−sin x| = |sin x|, and no smaller positive T works: **period π** — the fold doubles the repetition rate."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Show that f(x) = x³ is strictly increasing on ℝ and deduce that it has an inverse.** — Take a < b; then b³ − a³ = (b − a)(b² + ab + a²). The first factor is positive; the second equals (b² + ab + a²) = (a + b/2)²·... always positive since b² + ab + a² = ½[(a+b)² + a² + b²] > 0 unless a = b = 0 (excluded as a < b). Hence b³ − a³ > 0 ⟹ f strictly increasing on ℝ. **Strictly monotone ⟹ one-to-one ⟹ invertible** — the inverse is the cube root x^{1/3}, defined on all of ℝ (note: unlike x², the cube keeps negatives negative, so no domain restriction is needed)."
+      },
+      {
+        "type": "fact",
+        "content": "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "AC electricity is periodic with 50 Hz in Nepal: the period 1/50 s is the period-shift theorem powering the grid's frequency bookkeeping."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "even: f(−x) = f(x); odd: f(−x) = −f(x)"
+      },
+      {
+        "type": "formula",
+        "content": "period of f(ax + b) = T/|a| where T = period of f"
+      },
+      {
+        "type": "formula",
+        "content": "b³ − a³ = (b − a)(b² + ab + a²)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Parity: substitute -x and compare. Period of f(ax): T/|a|. Invertibility: prove strict monotonicity via f(b) - f(a). Intercepts: f(0) and f(x) = 0.",
+    "For odd/even questions, write the comparison chain f(-x) -> simplify -> equals f(x) or -f(x) or neither - the verdict needs the simplified middle step."
+  ],
+  "timeSavers": [
+    "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape.",
+    "Domain blockers: division by zero, even roots of negatives, log of non-positives — scan for all three before answering.",
+    "Inverse exists only for bijections; graph of f⁻¹ is the mirror of f in y = x.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs.",
+    "\"f(-x) = f(x) (even, y-axis); f(-x) = -f(x) (odd, origin); f(ax + b) has period T/|a|; strictly monotone functions are invertible.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Determine whether f(x) = x³ + x is even, odd, or neither, and state the geometric meaning.** — **Test:** replace x by −x: f(−x) = (−x)³ + (−x) = −x³ − x = **−(x³ + x) = −f(x)**. The odd-function identity holds ⟹ **f is odd**. **Geometry:** the graph is symmetric about the **origin** — rotating the plane by 180° maps the curve onto itself. **Visible consequences:** f(0) = 0 (the graph passes through the origin) and each point (a, b) on the curve forces (−a, −b) onto it as well. (Both terms x³ and x are odd, and odd + odd = odd — parity addition follows the sign rule.)",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Find the period of (i) f(x) = sin 3x and (ii) g(x) = |sin x|.** — **(i)** sin x has period 2π. By the **period-shift theorem**, f(ax + b) has period T/|a|: sin 3x has period 2π/|3| = **2π/3** — tripling the frequency thirds the period. **(ii)** Check T = π: |sin(x + π)| = |−sin x| = |sin x| ✓, so π is a period. No smaller positive T works (on (0, π/2) the folded sine is strictly monotone), so the **period of |sin x| is π** — taking absolute values folds the negative humps upward, making the wave repeat twice as often as the unfolded sine.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Show that f(x) = x³ is strictly increasing on ℝ, and deduce that it possesses an inverse function.** — **Monotonicity:** take any a < b and form b³ − a³ = (b − a)(b² + ab + a²). The first factor b − a > 0. The second: b² + ab + a² = ½[(a + b)² + a² + b²] ≥ 0, with equality only when a = b = 0 — impossible since a < b. Hence b² + ab + a² > 0, so **b³ − a³ > 0**, i.e. a < b ⟹ f(a) < f(b): f is **strictly increasing on all of ℝ**. **Deduction:** strictly monotone functions are **one-to-one** (unequal inputs give unequal outputs in the same order), and one-to-one functions are exactly those that possess inverses. Hence x³ is invertible on ℝ with inverse **x^{1/3}** — no domain restriction needed, because the cube preserves sign (contrast x², which folds ±a together and must be restricted to [0, ∞) before inversion).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The domain of √(x − 3) is:",
+      "options": [
+        "ℝ",
+        "[3, ∞)",
+        "(3, ∞)",
+        "(−∞, 3]"
+      ],
+      "answer": "B",
+      "explanation": "Radical needs x − 3 ≥ 0; the endpoint is allowed.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "f is one-one if:",
+      "options": [
+        "f(a) = f(b) ⇒ a = b",
+        "Every y has a pre-image",
+        "f is continuous",
+        "f(0) = 0"
+      ],
+      "answer": "A",
+      "explanation": "Distinct inputs give distinct outputs.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "(f∘g)(x) means:",
+      "options": [
+        "f(x)·g(x)",
+        "f(g(x))",
+        "g(f(x))",
+        "f(x) + g(x)"
+      ],
+      "answer": "B",
+      "explanation": "Composition applies g first, then f.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape.",
+      "Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs.",
+      "**Relation:** even: f(−x) = f(x); odd: f(−x) = −f(x)",
+      "**Relation:** period of f(ax + b) = T/|a| where T = period of f",
+      "**Relation:** b³ − a³ = (b − a)(b² + ab + a²)",
+      "**1. Topic Introduction — Reading Graphs Like a Pro** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape.",
+      "Domain blockers: division by zero, even roots of negatives, log of non-positives — scan for all three before answering.",
+      "Inverse exists only for bijections; graph of f⁻¹ is the mirror of f in y = x.",
+      "**Key relation:** even: f(−x) = f(x); odd: f(−x) = −f(x)",
+      "**Key relation:** period of f(ax + b) = T/|a| where T = period of f"
+    ],
+    "laq8Marks": [
+      "Even: f(-x) = f(x), symmetric about y-axis (x^2, cos x, |x|). Odd: f(-x) = -f(x), symmetric about origin (x^3, sin x, 1/x); f(0) = 0 if 0 in domain. Parity multiplication: even x even = even, odd x odd = even, even x odd = odd. Period: f(x + T) = f(x), least T; sin/cos 2pi, tan pi; f(ax + b) has period T/|a|; |sin x| has period pi. Monotonicity: a < b => f(a) < f(b) (increasing) or > (decreasing); test via sign of f(b) - f(a). Strictly monotone => one-to-one => invertible. Sketching protocol: domain, symmetry, periodicity, intercepts, asymptotes, monotonic shape.",
+      "Domain blockers: division by zero, even roots of negatives, log of non-positives — scan for all three before answering.",
+      "Inverse exists only for bijections; graph of f⁻¹ is the mirror of f in y = x.",
+      "**Key relation:** even: f(−x) = f(x); odd: f(−x) = −f(x)",
+      "**Key relation:** period of f(ax + b) = T/|a| where T = period of f",
+      "Symmetry is labour-saving: even graphs need half the sketch, odd graphs a quarter - and parity multiplies like signs.",
+      "**Relation:** even: f(−x) = f(x); odd: f(−x) = −f(x)",
+      "**Relation:** period of f(ax + b) = T/|a| where T = period of f"
+    ],
+    "mcqCheck": {
+      "question": "The domain of √(x − 3) is:",
+      "options": [
+        "ℝ",
+        "[3, ∞)",
+        "(3, ∞)",
+        "(−∞, 3]"
+      ],
+      "answer": "B",
+      "explanation": "Radical needs x − 3 ≥ 0; the endpoint is allowed."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The domain of √(x − 3) is:",
+    "saq": "5-mark SAQ: Curve sketching is classification before plotting. **Symmetry theorems:** f(−x) = f(x) ⟹ even, mirror in the y-axis (x², cos x); f(−x) = −f(x) ⟹ odd, half-turn about the origin (x³ + x is odd; f(0) = 0 when defined there); parity multiplies like signs, and odd+odd = odd. **Periodicity:** f(x + T) = f(x) with least T — 2π for sin/cos, π for tan — and the shift theorem f(ax + b) has period **T/|a|** (sin 3x: 2π/3; |sin x|: π by folding). **Monotonicity** tested through the sign of f(b) − f(a): x³'s difference factors as (b−a)(b²+ab+a²) with both factors positive ⟹ strictly increasing ⟹ **one-to-one ⟹ invertible** (cube root on all of ℝ, no restriction needed). The sketching protocol — domain, symmetry, periodicity, intercepts, asymptotes, shape — turns a formula into a faithful graph with no plotting table at all. Use even: f(−x) = f(x); odd: f(−x) = −f(x). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 19,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/algebra/04-curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici.json"
+    ]
+  },
+  "emptySlots": []
+}

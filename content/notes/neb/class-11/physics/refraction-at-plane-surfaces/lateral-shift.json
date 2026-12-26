@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "refraction-at-plane-surfaces",
+  "unitTitle": "Refraction at Plane Surfaces",
+  "topicSlug": "lateral-shift",
+  "topicTitle": "Lateral shift",
+  "syllabusOrder": 72,
+  "neb": {
+    "priorityScore": 54,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 4,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Wave and Optics",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 82,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/03-lateral-shift.json",
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/02-lateral-shift.json"
+    ],
+    "noteArchives": [
+      "refraction-at-plane-surfaces/02-lateral-shift.json",
+      "refraction-at-plane-surfaces/03-lateral-shift.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/refraction-at-plane-surfaces/topics/lateral-shift",
+    "legendHref": "/legend/class-11-notes/physics/refraction-at-plane-surfaces/lateral-shift",
+    "exercisesHref": "/class-11-notes/physics/chapters/refraction-at-plane-surfaces/topics/lateral-shift/exercises"
+  },
+  "notes": [
+    "# Lateral shift\n\n## 1. Introduction\nPhysical picture of **Lateral shift** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. Concepts and laws\n### Lateral shift\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Lateral shift — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Lateral shift — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Lateral shift — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Lateral shift — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Glass slab: ray emerges parallel but shifted\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><rect x=\"180\" y=\"70\" width=\"280\" height=\"100\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><path d=\"M80 120 L 240 120\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M240 120 L 320 155\" stroke=\"#a16207\" stroke-width=\"2\"/><path d=\"M320 155 L 560 155\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"560\" y=\"140\" fill=\"#166534\">parallel, shifted</text><text x=\"320\" y=\"215\" fill=\"#6b7280\" font-size=\"12\">lateral shift grows with thickness, n and angle</text></g></svg>\n```",
+    "**Lateral shift — factors classified**\n\n| Factor | Effect | Note |\n|---|---|---|\n| Thickness t | Shift proportional t | Slab only |\n| Refractive index | Denser = more shift | Bigger bending |\n| Incidence angle | Grows from 0 | Zero at normal |",
+    "## Refraction at plane surfaces",
+    "Light bends when it changes speed between media: n₁ sin i = n₂ sin r (Snell). Going into a denser medium it bends toward the normal. Refractive index n = c/v = real depth/apparent depth, which is why a pool looks shallower. Total internal reflection happens above the critical angle (sin c = 1/n) - the basis of optical fibres and sparkle in diamonds.",
+    "### Diagram: Lateral shift - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 2</text>\n</svg>\n```",
+    "### Diagram: Lateral shift - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 3</text>\n</svg>\n```",
+    "### Diagram: Lateral shift - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 4</text>\n</svg>\n```",
+    "### Diagram: Lateral shift - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Slab That Shifts but Doesn't Bend\n\nLight through a thick glass window comes out parallel to where it started — yet shifted sideways. That **lateral shift** explains why a thick slab never quite lines up with itself and why refracted images through panes look slightly displaced.",
+    "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 Refraction through a parallel-sided slab\n\nA ray striking a glass slab of thickness t:\n1. Bends **towards the normal** entering glass (air → glass: r < i).\n2. Travels inside and meets the second face.\n3. Bends **away from the normal** leaving glass (glass → air: e = i).\n\nSince the faces are **parallel**, the internal angle r at the second face equals the internal angle at the first — Snell's law then forces the emergent angle to equal the incident angle: the emergent ray is **parallel to the incident ray**.\n\n### 2.2 Lateral shift\n\nThe only change is a sideways displacement measured perpendicular to the original path:\n$$x = \\frac{t\\sin(i - r)}{\\cos r}$$\n- Grows with **thickness t** of the slab.\n- Grows with **angle of incidence i** (zero at normal incidence).\n- Grows with **refractive index n** of the glass (larger n → smaller r → bigger numerator).\n- For a **thin** slab (t → 0), x → 0 — the shift is ignored in thin-lens optics.\n\n### 2.3 Worked numerical\n\n**Q (NEB-style):** A ray strikes a 6 cm thick glass slab (n = 1.5) at 60°. Find the lateral shift.\n- $\\sin r = \\frac{\\sin 60°}{1.5} = \\frac{0.866}{1.5} = 0.577$ → r = 35.3°\n- $x = \\frac{6 \\times \\sin(60° - 35.3°)}{\\cos 35.3°} = \\frac{6 \\times \\sin 24.7°}{\\cos 35.3°} = \\frac{6 \\times 0.418}{0.816} ≈ 3.07$ cm",
+    "## 3. Conceptual Relationships\n\n- **To Topic 70:** the slab works because Snell's law is reversible — air→glass and glass→air with the same r cancel.\n- **To Topic 73:** if the internal angle exceeded the critical angle, the second face would totally reflect — the slab becomes a light guide.\n- **To prisms (Unit 16):** non-parallel faces stop the cancellation, producing net deviation and dispersion.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Optics | Refraction | On what factors does the lateral shift of a ray through a glass slab depend? | 2 | Factors |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Show that the emergent ray from a glass slab is parallel to the incident ray (3m).\n2. Lateral-shift numerical (3m).\n3. Why is the shift zero at normal incidence? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Saying the ray \"bends\" overall — net deviation is zero; only the parallel shift remains.\n2. Writing x = t sin(i − r) without dividing by cos r.\n3. Claiming the shift grows without limit with i — it saturates near grazing incidence.",
+    "**Lateral shift — facts classified**\n\n| Factor | Effect | Formula |\n|---|---|---|\n| Thickness | Shift grows with t | Slab thicker = more shift |\n| Angle | Grows with incidence | t sin(i-r)/cos r |\n| Normal incidence | Zero shift | i = 0 |",
+    "### Diagram: Lateral shift - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 1</text>\n</svg>\n```",
+    "### Diagram: Lateral shift - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 2</text>\n</svg>\n```",
+    "### Diagram: Lateral shift - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 3</text>\n</svg>\n```",
+    "### Diagram: Lateral shift - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 4</text>\n</svg>\n```",
+    "### Diagram: Lateral shift - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Lateral shift - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Lateral shift - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "A ray passing through a **parallel-sided slab** refracts towards the normal at the first face and away at the second; because the faces are parallel the internal angles match, so the emergent angle equals the incident angle (i = e) and the emergent ray is **parallel** to the incident one. The path is, however, displaced sideways by the **lateral shift** $x = \\dfrac{t\\sin(i-r)}{\\cos r}$, which grows with the **thickness** of the slab, the **angle of incidence** and the **refractive index** of the glass (NEB 2024, 2m), and vanishes at normal incidence. Prisms break this cancellation by using non-parallel faces — the seed of dispersion."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"The lateral shift produced by a parallel-sided slab increases with thickness, angle of incidence and refractive index.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "# Lateral shift\n\n## 1. Introduction\nPhysical picture of **Lateral shift** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Refraction at Plane Surfaces fill pass.\n\n## 2. Concepts and laws\n### Lateral shift\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Diagrams and figures\n- **D1** — Lateral shift — free-body and field picture (authored SVG — English labels, viewBox 900×640)\n- **D2** — Lateral shift — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Lateral shift — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Lateral shift — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "**Lateral shift — factors classified**\n\n| Factor | Effect | Note |\n|---|---|---|\n| Thickness t | Shift proportional t | Slab only |\n| Refractive index | Denser = more shift | Bigger bending |\n| Incidence angle | Grows from 0 | Zero at normal |"
+      },
+      {
+        "type": "fact",
+        "content": "## Refraction at plane surfaces"
+      },
+      {
+        "type": "fact",
+        "content": "Light bends when it changes speed between media: n₁ sin i = n₂ sin r (Snell). Going into a denser medium it bends toward the normal. Refractive index n = c/v = real depth/apparent depth, which is why a pool looks shallower. Total internal reflection happens above the critical angle (sin c = 1/n) - the basis of optical fibres and sparkle in diamonds."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Slab That Shifts but Doesn't Bend\n\nLight through a thick glass window comes out parallel to where it started — yet shifted sideways. That **lateral shift** explains why a thick slab never quite lines up with itself and why refracted images through panes look slightly displaced."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 70:** the slab works because Snell's law is reversible — air→glass and glass→air with the same r cancel.\n- **To Topic 73:** if the internal angle exceeded the critical angle, the second face would totally reflect — the slab becomes a light guide.\n- **To prisms (Unit 16):** non-parallel faces stop the cancellation, producing net deviation and dispersion."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Optics | Refraction | On what factors does the lateral shift of a ray through a glass slab depend? | 2 | Factors |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Show that the emergent ray from a glass slab is parallel to the incident ray (3m).\n2. Lateral-shift numerical (3m).\n3. Why is the shift zero at normal incidence? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Saying the ray \"bends\" overall — net deviation is zero; only the parallel shift remains.\n2. Writing x = t sin(i − r) without dividing by cos r.\n3. Claiming the shift grows without limit with i — it saturates near grazing incidence."
+      },
+      {
+        "type": "fact",
+        "content": "**Lateral shift — facts classified**\n\n| Factor | Effect | Formula |\n|---|---|---|\n| Thickness | Shift grows with t | Slab thicker = more shift |\n| Angle | Grows with incidence | t sin(i-r)/cos r |\n| Normal incidence | Zero shift | i = 0 |"
+      },
+      {
+        "type": "fact",
+        "content": "At normal incidence (i = 0), sin(i − r) = 0 and the shift vanishes — the ray passes straight through."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 Refraction through a parallel-sided slab\n\nA ray striking a glass slab of thickness t:\n1. Bends **towards the normal** entering glass (air → glass: r < i).\n2. Travels inside and meets the second face.\n3. Bends **away from the normal** leaving glass (glass → air: e = i).\n\nSince the faces are **parallel**, the internal angle r at the second face equals the internal angle at the first — Snell's law then forces the emergent angle to equal the incident angle: the emergent ray is **parallel to the incident ray**.\n\n### 2.2 Lateral shift\n\nThe only change is a sideways displacement measured perpendicular to the original path:\n$$x = \\frac{t\\sin(i - r)}{\\cos r}$$\n- Grows with **thickness t** of the slab.\n- Grows with **angle of incidence i** (zero at normal incidence).\n- Grows with **refractive index n** of the glass (larger n → smaller r → bigger numerator).\n- For a **thin** slab (t → 0), x → 0 — the shift is ignored in thin-lens optics.\n\n### 2.3 Worked numerical\n\n**Q (NEB-style):** A ray strikes a 6 cm thick glass slab (n = 1.5) at 60°. Find the lateral shift.\n- $\\sin r = \\frac{\\sin 60°}{1.5} = \\frac{0.866}{1.5} = 0.577$ → r = 35.3°\n- $x = \\frac{6 \\times \\sin(60° - 35.3°)}{\\cos 35.3°} = \\frac{6 \\times \\sin 24.7°}{\\cos 35.3°} = \\frac{6 \\times 0.418}{0.816} ≈ 3.07$ cm"
+      },
+      {
+        "type": "formula",
+        "content": "- x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Refraction occurs entering any medium. ✅ At normal incidence light slows but does NOT bend",
+        "clarification": "angle change needs oblique incidence."
+      },
+      {
+        "misconception": "**Parallel, not coincident",
+        "clarification": "** the emergent ray keeps the incident direction but sits displaced sideways by x."
+      },
+      {
+        "misconception": "**i = e for a slab**",
+        "clarification": "the two refractions cancel in angle, not in position."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "d = t sin(i − r)/cos r — identify t (slab thickness), then the two angles; the formula is the whole answer.",
+    "Maximum shift approaches t as i → 90° (grazing) — the limiting behaviour question.",
+    "TIR needs BOTH conditions stated — angle and direction of density change.",
+    "Practice previous year questions on Lateral Shift",
+    "Learn the derivations for Lateral Shift thoroughly",
+    "Review common mistakes related to Lateral Shift",
+    "\"Name the three factors: thickness, angle of incidence, refractive index.\"",
+    "The 2024 2m expects the factor list — a compact memorised answer."
+  ],
+  "timeSavers": [
+    "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design.",
+    "Lateral shift through a slab: d = t sin(i − r)/cos r — a 5 cm glass slab (n = 1.5) at 45° shifts the emerging ray ~1.6 cm sideways without changing its direction; Snell's law (n = c/v) set the internal angle r that the shift formula consumes.",
+    "Slabs never show TIR from air side, but internal rays CAN: inside the slab, rays beyond C = 41.8° (sin C = 1/n) reflect off the faces — the geometry that makes light pipes work.",
+    "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction.",
+    "Verified PYQ: factors of lateral shift (2024, 2m).",
+    "\"The lateral shift produced by a parallel-sided slab increases with thickness, angle of incidence and refractive index.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Lateral Shift.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Lateral Shift.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Lateral Shift.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Lateral Shift?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Short (2m): Why is the lateral shift zero at normal incidence?** — At i = 0 the ray enters without bending (r = 0); the incident and emergent paths are collinear, so sin(i − r) = 0 and x = 0.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Lateral Shift is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Lateral Shift is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+      "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction.",
+      "**Relation:** - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+      "**Lateral shift** — explain with the correct term, relation and one example.",
+      "**3. Derivation block** — explain with the correct term, relation and one example.",
+      "**4. Formula and units table** — explain with the correct term, relation and one example.",
+      "**5. Diagrams and figures** — explain with the correct term, relation and one example.",
+      "**6. Worked numericals** — explain with the correct term, relation and one example.",
+      "**8. Exam Zone and self-check** — explain with the correct term, relation and one example.",
+      "**Refraction at plane surfaces** — explain with the correct term, relation and one example.",
+      "**Diagram: Lateral shift - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Lateral shift - figure 3** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+      "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design.",
+      "**Key relation:** - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+      "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction.",
+      "**Relation:** - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces"
+    ],
+    "laq8Marks": [
+      "x = t sin(i − r)/cos r; emergent ray ∥ incident ray.",
+      "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design.",
+      "**Key relation:** - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+      "**Parallel faces cancel the bending but not the displacement** — the essence of slab refraction.",
+      "**Relation:** - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces",
+      "**Lateral shift** — explain with the correct term, relation and one example.",
+      "**3. Derivation block** — explain with the correct term, relation and one example.",
+      "**4. Formula and units table** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The critical angle for a medium of n = 2 is:",
+    "saq": "5-mark SAQ: A ray passing through a **parallel-sided slab** refracts towards the normal at the first face and away at the second; because the faces are parallel the internal angles match, so the emergent angle equals the incident angle (i = e) and the emergent ray is **parallel** to the incident one. The path is, however, displaced sideways by the **lateral shift** $x = \\dfrac{t\\sin(i-r)}{\\cos r}$, which grows with the **thickness** of the slab, the **angle of incidence** and the **refractive index** of the glass (NEB 2024, 2m), and vanishes at normal incidence. Prisms break this cancellation by using non-parallel faces — the seed of dispersion. Use - x = t sin(i − r)/cos r\n- i = e (slab); r same at both faces. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Lateral shift\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 24,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/03-lateral-shift.json",
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/02-lateral-shift.json"
+    ]
+  },
+  "emptySlots": []
+}

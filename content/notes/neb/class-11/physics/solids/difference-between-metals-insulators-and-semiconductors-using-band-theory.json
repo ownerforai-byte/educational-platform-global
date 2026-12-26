@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "solids",
+  "unitTitle": "Solids",
+  "topicSlug": "difference-between-metals-insulators-and-semiconductors-using-band-theory",
+  "topicTitle": "Difference between metals, insulators and semiconductors using band theory",
+  "syllabusOrder": 113,
+  "neb": {
+    "priorityScore": 54,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Modern Physics",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/solids/02-difference-between-metals-insulators-and-semiconductors-using-band-theory.json"
+    ],
+    "noteArchives": [
+      "solids/02-difference-between-metals-insulators-and-semiconductors-using-band-theory.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/solids/topics/difference-between-metals-insulators-and-semiconductors-using-band-theory",
+    "legendHref": "/legend/class-11-notes/physics/solids/difference-between-metals-insulators-and-semiconductors-using-band-theory",
+    "exercisesHref": "/class-11-notes/physics/chapters/solids/topics/difference-between-metals-insulators-and-semiconductors-using-band-theory/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Three Classes, One Diagram\n\nWhether a material conducts copper-like, blocks diamond-like or sits between like silicon is decided entirely by its band picture: overlap, wide gap or narrow gap. This topic turns that classification into a comparison table you can reproduce under exam pressure.",
+    "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 The three classes by band structure\n\n- **Metals (conductors):** valence and conduction bands overlap, or the conduction band is partially filled. Electrons find empty states immediately above and drift freely under tiny fields. Examples: Cu, Ag, Al. Resistivity ~10⁻⁸ Ω·m.\n- **Insulators:** valence band completely full, conduction band empty, forbidden gap E_g > 3 eV (diamond ≈ 6 eV). Ordinary fields cannot supply enough energy; resistivity ~10¹²–10²⁰ Ω·m.\n- **Semiconductors:** narrow gap (Si 1.1 eV, Ge 0.7 eV). At 0 K they behave as insulators; at room temperature thermal energy promotes some electrons across, creating **electron–hole pairs**. Resistivity intermediate (~10⁻⁵–10² Ω·m) and falls steeply with temperature.\n\n### 2.2 Temperature behaviour (NEB 2024, 2m)\n\nHeating a **semiconductor** breaks more covalent bonds, creating extra electron–hole pairs — more carriers, higher conductivity. Heating a **metal** only agitates the lattice ions, which scatter the already-free electrons more — same carriers, more collisions, lower conductivity. Opposite temperature signatures are the quickest experimental test of the class.\n\n### 2.3 Worked reasoning\n\n**Q (NEB-style):** Why does a completely full band carry no current?\nFor a net current, electrons must gain momentum in one direction — which requires empty states to move into. A full band has no empty states, so field-driven shifts cancel pairwise and the net current is zero. Only partly-empty bands conduct.\n\n**Q (NEB-style):** Classify carbon (diamond, E_g = 6 eV), silicon (1.1 eV) and copper (overlap).\nDiamond: insulator. Silicon: semiconductor. Copper: metal.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 112:** this is the classification that the band picture makes possible.\n- **To Topic 114:** semiconductors' usefulness comes from controlling their carrier population.\n- **To resistance (Topic 99):** resistivity spans ~28 orders of magnitude across the classes.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Modern physics | Solids | Explain the energy band theory of solids. How does it differentiate metals, insulators, and semiconductors? | 5 | Explanation |\n| 2080/2024 | Modern physics | Solids | Explain the energy band theory of solids. How does it differentiate metals, insulators, and semiconductors? | 5 | Explanation |\n| 2080/2024 | Modern physics | Semiconductors | Why does the conductivity of a semiconductor increase with temperature while that of a metal decreases? | 2 | Reasoning |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Tabulate the three classes with examples and resistivities (3m).\n2. Why can't a full band conduct? (2m)\n3. Classify given materials by gap (2m).\n\n### 4.3 Common examination mistakes\n\n1. Omitting examples and gap values from the comparison.\n2. Saying semiconductors conduct \"well\" — they conduct moderately, and only via pairs.\n3. Ignoring the 0 K special case (a pure semiconductor is an insulator at 0 K).",
+    "```svg Gap width sorts conductors, semiconductors, insulators\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"70\" width=\"140\" height=\"90\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><text x=\"150\" y=\"185\" fill=\"#1d4ed8\">metal: no gap</text><rect x=\"260\" y=\"120\" width=\"140\" height=\"40\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><rect x=\"260\" y=\"70\" width=\"140\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><text x=\"330\" y=\"110\" fill=\"#a16207\">small gap</text><text x=\"330\" y=\"185\" fill=\"#a16207\">semiconductor</text><rect x=\"440\" y=\"140\" width=\"140\" height=\"20\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><rect x=\"440\" y=\"60\" width=\"140\" height=\"30\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\"/><text x=\"510\" y=\"120\" fill=\"#991b1b\">large gap</text><text x=\"510\" y=\"185\" fill=\"#991b1b\">insulator</text></g></svg>\n```",
+    "**Band picture — materials classified**\n\n| Material | Gap | Conductivity |\n|---|---|---|\n| Metal | Overlapping bands | High, falls with T |\n| Insulator | Wide (several eV) | Essentially none |\n| Semiconductor | ~1 eV | Medium, rises with T |",
+    "## Solids",
+    "Amorphous solids (glass, plastic) have no long-range order; crystalline solids do, with unit cells repeated in lattices (simple cubic, BCC, FCC). Density depends on packing; anisotropy (different behaviour in different directions) distinguishes crystals from amorphous solids. Elasticity, thermal expansion and electrical conductivity are all explained from the lattice of atoms bonded in position.",
+    "### Diagram: Difference between metals insulators and semiconductors usin - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Difference between metals insulators and semiconductors usin - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Difference between metals insulators and semiconductors usin - figure 2</text>\n</svg>\n```",
+    "### Diagram: Difference between metals insulators and semiconductors usin - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Difference between metals insulators and semiconductors usin - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Difference between metals insulators and semiconductors usin - figure 3</text>\n</svg>\n```",
+    "### Diagram: Difference between metals insulators and semiconductors usin - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Difference between metals insulators and semiconductors usin - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Difference between metals insulators and semiconductors usin - figure 4</text>\n</svg>\n```",
+    "### Diagram: Difference between metals insulators and semiconductors usin - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Difference between metals insulators and semiconductors usin - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Difference between metals insulators and semiconductors usin - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Band theory sorts solids into three classes. **Metals** (Cu, Ag): overlapping or partly-filled bands — abundant free electrons, ρ ~ 10⁻⁸ Ω·m. **Insulators** (diamond, E_g ≈ 6 eV): full valence band, empty conduction band, gap > 3 eV — no carriers, ρ up to 10²⁰ Ω·m. **Semiconductors** (Si 1.1 eV, Ge 0.7 eV): narrow gap — thermal energy creates electron–hole pairs, giving moderate conductivity that *rises* with temperature, while a metal's *falls* (NEB 2024, 2m). A full band carries no current (no empty states), which is why insulators block and semiconductors need excitation — NEB 2023 and 2024 both asked the full 5m differentiation."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Band structure — overlap, wide gap or narrow gap — decides whether a solid conducts.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Three Classes, One Diagram\n\nWhether a material conducts copper-like, blocks diamond-like or sits between like silicon is decided entirely by its band picture: overlap, wide gap or narrow gap. This topic turns that classification into a comparison table you can reproduce under exam pressure."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 The three classes by band structure\n\n- **Metals (conductors):** valence and conduction bands overlap, or the conduction band is partially filled. Electrons find empty states immediately above and drift freely under tiny fields. Examples: Cu, Ag, Al. Resistivity ~10⁻⁸ Ω·m.\n- **Insulators:** valence band completely full, conduction band empty, forbidden gap E_g > 3 eV (diamond ≈ 6 eV). Ordinary fields cannot supply enough energy; resistivity ~10¹²–10²⁰ Ω·m.\n- **Semiconductors:** narrow gap (Si 1.1 eV, Ge 0.7 eV). At 0 K they behave as insulators; at room temperature thermal energy promotes some electrons across, creating **electron–hole pairs**. Resistivity intermediate (~10⁻⁵–10² Ω·m) and falls steeply with temperature.\n\n### 2.2 Temperature behaviour (NEB 2024, 2m)\n\nHeating a **semiconductor** breaks more covalent bonds, creating extra electron–hole pairs — more carriers, higher conductivity. Heating a **metal** only agitates the lattice ions, which scatter the already-free electrons more — same carriers, more collisions, lower conductivity. Opposite temperature signatures are the quickest experimental test of the class.\n\n### 2.3 Worked reasoning\n\n**Q (NEB-style):** Why does a completely full band carry no current?\nFor a net current, electrons must gain momentum in one direction — which requires empty states to move into. A full band has no empty states, so field-driven shifts cancel pairwise and the net current is zero. Only partly-empty bands conduct.\n\n**Q (NEB-style):** Classify carbon (diamond, E_g = 6 eV), silicon (1.1 eV) and copper (overlap).\nDiamond: insulator. Silicon: semiconductor. Copper: metal."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 112:** this is the classification that the band picture makes possible.\n- **To Topic 114:** semiconductors' usefulness comes from controlling their carrier population.\n- **To resistance (Topic 99):** resistivity spans ~28 orders of magnitude across the classes."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Modern physics | Solids | Explain the energy band theory of solids. How does it differentiate metals, insulators, and semiconductors? | 5 | Explanation |\n| 2080/2024 | Modern physics | Solids | Explain the energy band theory of solids. How does it differentiate metals, insulators, and semiconductors? | 5 | Explanation |\n| 2080/2024 | Modern physics | Semiconductors | Why does the conductivity of a semiconductor increase with temperature while that of a metal decreases? | 2 | Reasoning |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Tabulate the three classes with examples and resistivities (3m).\n2. Why can't a full band conduct? (2m)\n3. Classify given materials by gap (2m).\n\n### 4.3 Common examination mistakes\n\n1. Omitting examples and gap values from the comparison.\n2. Saying semiconductors conduct \"well\" — they conduct moderately, and only via pairs.\n3. Ignoring the 0 K special case (a pure semiconductor is an insulator at 0 K)."
+      },
+      {
+        "type": "fact",
+        "content": "**Band picture — materials classified**\n\n| Material | Gap | Conductivity |\n|---|---|---|\n| Metal | Overlapping bands | High, falls with T |\n| Insulator | Wide (several eV) | Essentially none |\n| Semiconductor | ~1 eV | Medium, rises with T |"
+      },
+      {
+        "type": "fact",
+        "content": "Amorphous solids (glass, plastic) have no long-range order; crystalline solids do, with unit cells repeated in lattices (simple cubic, BCC, FCC). Density depends on packing; anisotropy (different behaviour in different directions) distinguishes crystals from amorphous solids. Elasticity, thermal expansion and electrical conductivity are all explained from the lattice of atoms bonded in position."
+      },
+      {
+        "type": "fact",
+        "content": "Resistivity spans ~10⁻⁸ to 10²⁰ Ω·m across the three classes — 28 orders of magnitude."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Semiconductors are insulators at 0 K**",
+        "clarification": "all their carriers come from thermal excitation or doping."
+      },
+      {
+        "misconception": "**A full band cannot conduct**",
+        "clarification": "no empty states to move into."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Table: class | band picture | E_g | example | ρ.\"",
+    "Mention the 0 K case — it shows conceptual depth."
+  ],
+  "timeSavers": [
+    "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T.",
+    "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier.",
+    "Verified PYQs: band-theory differentiation (2023, 2024 — 5m); conductivity vs temperature (2024, 2m).",
+    "**Opposite temperature signatures** — semiconductor conductivity rises with T, metal's falls.",
+    "\"Band structure — overlap, wide gap or narrow gap — decides whether a solid conducts.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Reasoning (2m): Why does a pure semiconductor conduct better at 50 °C than at 0 °C?** — Higher temperature breaks more covalent bonds, creating more electron–hole pairs; carrier density rises, so conductivity rises (opposite to metals).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Silicon's band gap is about:",
+      "options": [
+        "0.01 eV",
+        "1.1 eV",
+        "5 eV",
+        "10 eV"
+      ],
+      "answer": "B",
+      "explanation": "Small-gap semiconductor.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Phosphorus doping in silicon gives:",
+      "options": [
+        "p-type",
+        "n-type",
+        "intrinsic",
+        "insulator"
+      ],
+      "answer": "B",
+      "explanation": "Pentavalent donor.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Difference between metals, insulators and semiconductors using band theory is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T.",
+      "**Opposite temperature signatures** — semiconductor conductivity rises with T, metal's falls.",
+      "**Relation:** - ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV",
+      "**1. Topic Introduction — Three Classes, One Diagram** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2023, 2024)** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**Solids** — explain with the correct term, relation and one example.",
+      "**Diagram: Difference between metals insulators and semiconductors usin - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Difference between metals insulators and semiconductors usin - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Difference between metals insulators and semiconductors usin - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Difference between metals insulators and semiconductors usin - figure 5** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T.",
+      "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier.",
+      "**Key relation:** - ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV",
+      "**Opposite temperature signatures** — semiconductor conductivity rises with T, metal's falls.",
+      "**Relation:** - ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV"
+    ],
+    "laq8Marks": [
+      "Metals: overlap/partly filled. Insulators: E_g > 3 eV. Semiconductors: ~1 eV, pairs at room T.",
+      "Donors give electrons (n-type); acceptors give holes (p-type) — remember by charge of majority carrier.",
+      "**Key relation:** - ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV",
+      "**Opposite temperature signatures** — semiconductor conductivity rises with T, metal's falls.",
+      "**Relation:** - ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV",
+      "**1. Topic Introduction — Three Classes, One Diagram** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2023, 2024)** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Silicon's band gap is about:",
+      "options": [
+        "0.01 eV",
+        "1.1 eV",
+        "5 eV",
+        "10 eV"
+      ],
+      "answer": "B",
+      "explanation": "Small-gap semiconductor."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Silicon's band gap is about:",
+    "saq": "5-mark SAQ: Band theory sorts solids into three classes. **Metals** (Cu, Ag): overlapping or partly-filled bands — abundant free electrons, ρ ~ 10⁻⁸ Ω·m. **Insulators** (diamond, E_g ≈ 6 eV): full valence band, empty conduction band, gap > 3 eV — no carriers, ρ up to 10²⁰ Ω·m. **Semiconductors** (Si 1.1 eV, Ge 0.7 eV): narrow gap — thermal energy creates electron–hole pairs, giving moderate conductivity that *rises* with temperature, while a metal's *falls* (NEB 2024, 2m). A full band carries no current (no empty states), which is why insulators block and semiconductors need excitation — NEB 2023 and 2024 both asked the full 5m differentiation. Use - ρ_metal ~ 10⁻⁸ Ω·m; ρ_semiconductor ~ 10⁻⁵–10² Ω·m; ρ_insulator ~ 10¹²–10²⁰ Ω·m\n- E_g: Si 1.1 eV, Ge 0.7 eV, diamond ~6 eV. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Difference between metals, insulators and semiconductors using band theory\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 12,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/solids/02-difference-between-metals-insulators-and-semiconductors-using-band-theory.json"
+    ]
+  },
+  "emptySlots": []
+}

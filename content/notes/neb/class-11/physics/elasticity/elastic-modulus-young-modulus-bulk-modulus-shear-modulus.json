@@ -1,0 +1,629 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "elasticity",
+  "unitTitle": "Elasticity",
+  "topicSlug": "elastic-modulus-young-modulus-bulk-modulus-shear-modulus",
+  "topicTitle": "Elastic modulus: Young modulus, bulk modulus, shear modulus",
+  "syllabusOrder": 40,
+  "neb": {
+    "priorityScore": 62,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 82,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/elasticity/03-elastic-modulus-young-bulk-shear.json",
+      "content/notes/concepts/class-11/physics/elasticity/03-elastic-modulus.json",
+      "content/notes/concepts/class-11/physics/elasticity/03-elastic-modulus-young-modulus-bulk-modulus-shear-modulus.json"
+    ],
+    "noteArchives": [
+      "elasticity/03-elastic-modulus.json",
+      "elasticity/03-elastic-modulus-young-bulk-shear.json",
+      "elasticity/03-elastic-modulus-young-modulus-bulk-modulus-shear-modulus.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/elasticity/topics/elastic-modulus-young-modulus-bulk-modulus-shear-modulus",
+    "legendHref": "/legend/class-11-notes/physics/elasticity/elastic-modulus-young-modulus-bulk-modulus-shear-modulus",
+    "exercisesHref": "/class-11-notes/physics/chapters/elasticity/topics/elastic-modulus-young-modulus-bulk-modulus-shear-modulus/exercises"
+  },
+  "notes": [
+    "**Young's modulus (E):** the ratio of longitudinal stress to longitudinal strain: E = (F/A)/(Δl/l) = Fl/(AΔl). It measures resistance to stretching/compression. For steel, E ≈ 2×10¹¹ N/m²; for aluminium ≈ 7×10¹⁰ N/m²; for rubber ≈ 5×10⁶ N/m².",
+    "**The three moduli at a glance**\n\n| Modulus | Stress | Strain | Typical SI magnitude |\n|---|---|---|---|\n| Young's $E$ | longitudinal (F/A) | $\\Delta L/L$ | steel &#8776; 2&#215;10&#185;&#185; Pa |\n| Bulk $B$ | volume (pressure p) | $-\\Delta V/V$ | water &#8776; 2.2&#215;10&#8313; Pa |\n| Shear $\\eta$ | tangential (F/A) | shear angle θ | steel &#8776; 8&#215;10&#185;&#176; Pa |\n| Poisson ratio link | lateral/longitudinal strain | &#963; = 0.2&#8211;0.3 metals | dimensionless |",
+    "**Which modulus for which situation**\n\n| Situation | Modulus used | Reason |\n|---|---|---|\n| Wire stretched by a load | Young's E | deformation along the length |\n| Liquid compressed in a cylinder | Bulk B | volume change under pressure |\n| Girder twisted by a couple | Shear η | shape change, volume constant |\n| Rubber band pulled | Young's E (low) | large strain for small stress |\n| Squashing a solid block | Bulk B | pressure from all sides |",
+    "### Deep dive: one modulus per way of deforming\n\nStress is always force per area, but *which* deformation you invite selects the modulus. Pull a wire along its length and strain is the fractional length change, giving Young's modulus $E = (F/A)/(\\Delta L/L)$. Squeeze a body from all sides and strain is the fractional volume change, giving bulk modulus $B = -p/(\\Delta V/V)$ — the minus sign records that pressure up means volume down. Twist or slide the shape and strain is the shear angle, giving shear modulus $\\eta$. Solids have all three; liquids have only $B$ (they flow under shear); gases have $B$ too but it depends on the process (isothermal vs adiabatic). NEB's favourite numericals: elongation of a wire under a hanging load and the compression of a liquid under pressure.",
+    "```svg Three deformations, three moduli\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"80\" width=\"40\" height=\"100\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><rect x=\"95\" y=\"60\" width=\"30\" height=\"100\" fill=\"none\" stroke=\"#1d4ed8\" stroke-dasharray=\"4 3\"/><text x=\"110\" y=\"210\" fill=\"#1d4ed8\">stretch &#8594; E</text><rect x=\"280\" y=\"90\" width=\"80\" height=\"80\" fill=\"#f0fdf4\" stroke=\"#166534\"/><rect x=\"290\" y=\"100\" width=\"60\" height=\"60\" fill=\"none\" stroke=\"#166534\" stroke-dasharray=\"4 3\"/><text x=\"320\" y=\"210\" fill=\"#166534\">squeeze &#8594; B</text><rect x=\"470\" y=\"90\" width=\"80\" height=\"80\" fill=\"#fefce8\" stroke=\"#a16207\"/><path d=\"M470 170 L 480 178 L 550 178 L 540 170\" fill=\"none\" stroke=\"#a16207\" stroke-dasharray=\"4 3\"/><text x=\"510\" y=\"210\" fill=\"#a16207\">shear &#8594; η</text></g><text x=\"320\" y=\"245\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">stress/strain in each mode defines that modulus</text></svg>\n```",
+    "**Bulk modulus (B):** the ratio of volume stress (pressure) to volume strain: B = −P/(ΔV/V). It measures resistance to uniform compression. The minus sign keeps B positive (ΔV is negative under pressure). For water B ≈ 2.2×10⁹ Pa; steel B ≈ 1.6×10¹¹ Pa.",
+    "**Shear modulus / modulus of rigidity (G or η):** the ratio of shear stress to shear strain: G = τ/θ = (F/A)/θ. It measures resistance to change of shape without change of volume. For steel G ≈ 8×10¹⁰ N/m².",
+    "**Key relation between moduli (for isotropic materials):** E = 2G(1 + σ) and E = 3B(1 − 2σ), where σ is Poisson's ratio. Combining them: 9/B = 3/G + 1/E or E = 9BG/(3B + G). These links let you compute one modulus from the others.",
+    "**Worked example — Young's modulus:** a wire of length 2 m and area 1 mm² extends 1 mm under a 50 kg load. F = 490 N, σ = 490/10⁻⁶ = 4.9×10⁸ Pa, ε = 10⁻³/2 = 5×10⁻⁴, E = 4.9×10⁸/5×10⁻⁴ = 9.8×10¹¹ ≈ 10¹¹ N/m².",
+    "**Worked example — bulk modulus:** 10⁵ Pa pressure on 1 m³ of water changes its volume by 4.5×10⁻⁵ m³. B = 10⁵/(4.5×10⁻⁵) = 2.2×10⁹ Pa.",
+    "**Compressibility:** the reciprocal of bulk modulus: k = 1/B. Fluids with high B are hard to compress; gases have very low B.",
+    "**Which modulus to use?** stretching a wire → Young's modulus; squeezing a sphere → bulk modulus; twisting/sliding layers → shear modulus. Choose by the type of deformation.",
+    "```svg Stress-strain curve — elastic region, yield, fracture\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"60\"/></g><path d=\"M100 220 L 200 120 L 300 90 L 400 80 L 480 130 L 520 200\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"150\" y=\"110\" fill=\"#166534\">elastic (Hooke obeys)</text><text x=\"380\" y=\"65\" fill=\"#a16207\">plastic</text><text x=\"530\" y=\"225\" fill=\"#991b1b\">fracture</text><text x=\"90\" y=\"55\" fill=\"#111827\">stress</text><text x=\"590\" y=\"240\" fill=\"#111827\">strain</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\">slope of the straight part = Young's modulus</text></svg>\n```",
+    "## Elasticity",
+    "Applying a stress (force per area) to a solid produces a strain (fractional change in length). Within the proportional limit, stress ∝ strain (Hooke's law); the slope is Young's modulus Y = (F/A)/(ΔL/L). A spring obeys F = -kx with elastic PE ½kx². Beyond the elastic limit the material deforms permanently; the region between yield point and break point is plastic.",
+    "## Diagrams",
+    "### Diagram: Stress-strain curve (Wikimedia Commons)\n\n![Stress-strain curve (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Stress_strain_curve.svg)",
+    "### Diagram: Elastic modulus young bulk shear - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus young bulk shear - figure 4 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus young bulk shear - figure 4</text>\n</svg>\n```",
+    "### Diagram: Elastic modulus young bulk shear - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus young bulk shear - figure 5 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus young bulk shear - figure 5</text>\n</svg>\n```",
+    "**Three moduli (classified)**\n\n| Modulus | Ratio | Situation |\n|---|---|---|\n| Young&#8217;s Y | (F/A)/(ΔL/L) | Wire stretched |\n| Bulk B | −P/(ΔV/V) | Pressure all sides |\n| Shear (rigidity) η | (F/A)/(x/y) | Cuboid twisted |\n| Relation | Solids have all three; liquids only B | State test |",
+    "**Modulus reasoning for exams**\n\n| Question type | Use | Trap |\n|---|---|---|\n| Which wire stretches more? | ΔL = FL/AY | Longer/thinner stretches more |\n| Which compresses less? | Larger B | Liquids have huge B |\n| Twist a rod | Use η | Not Y |\n| Units | All moduli in N/m² | Same as pressure |",
+    "```svg Three ways to deform one block\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"12\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"70\" width=\"110\" height=\"60\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"145\" y=\"155\" fill=\"#1d4ed8\" font-size=\"11\">pull: Y</text><path d=\"M200 70 L 215 60\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><rect x=\"270\" y=\"80\" width=\"110\" height=\"45\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"325\" y=\"155\" fill=\"#166534\" font-size=\"11\">squeeze: B</text><path d=\"M400 70 L 500 70 L 515 130 L 415 130 Z\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"465\" y=\"155\" fill=\"#a16207\" font-size=\"11\">shear: η</text></g></svg>\n```",
+    "**Elastic moduli — the three classified**\n\n| Modulus | Stress/strain pair | Formula |\n|---|---|---|\n| Young | Tensile | Y = (F/A)/(dL/L) |\n| Bulk | Volume pressure | B = -P/(dV/V) |\n| Shear | Shape change | G = (F/A)/(theta) |",
+    "### Diagram: Elastic modulus - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus - figure 3</text>\n</svg>\n```",
+    "### Diagram: Elastic modulus - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus - figure 4</text>\n</svg>\n```",
+    "### Diagram: Elastic modulus - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Three Ways to Squeeze a Solid\n\nPull a rod, press a block, twist a shaft — three deformations, three moduli. Young's modulus answers stretching, bulk modulus answers compression, and the shear (rigidity) modulus answers twisting. Together they form the complete elastic fingerprint of a material.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Young's modulus Y (longitudinal)\n\n$$Y = \\frac{\\text{longitudinal stress}}{\\text{longitudinal strain}} = \\frac{FL}{A\\,\\Delta L}$$\nResponse to stretching/compression along one direction. Steel ≈ 2×10¹¹ Pa.\n\n### 2.2 Bulk modulus K (volume)\n\nUnder uniform pressure change $\\Delta P$, volume changes by $\\Delta V$:\n$$K = -\\frac{\\Delta P}{\\Delta V / V} \\quad \\text{(Pa)}$$\nThe minus sign: pressure increase causes volume decrease; K is reported positive. **Compressibility** = $1/K$.\nSolids: K ~ 10¹¹ Pa; liquids ~ 10⁹ Pa (water 2.1×10⁹); gases ~ 10⁵ Pa (easily compressed).\n\n### 2.3 Shear (rigidity) modulus η\n\nTangential force F on top face of a block (area A, height L) tilts it by angle θ:\n$$\\eta = \\frac{\\text{shear stress}}{\\text{shear strain}} = \\frac{F/A}{\\theta} \\quad \\text{(Pa, θ in radians)}$$\n\n### 2.4 Relations and facts\n\n- **Only two moduli are independent** for an isotropic solid; they interrelate through Poisson's ratio.\n- Order for any material: $\\eta < Y < K$ typically... actually for isotropic solids $Y = 3K(1-2\\sigma)/2 = 2\\eta(1+\\sigma)$; commonly K > Y > η.\n- Liquids have K but no Y or η (they flow — no shape rigidity).\n- A perfect elastic body deforms fully reversibly; a perfect plastic body never returns.\n\n### 2.5 Worked numericals\n\n**Q (NEB-style):** A cube of side 10 cm is subjected to a shearing force of 500 N on its top face. If η = 5×10¹⁰ Pa, find the shear angle.\n$\\theta = \\dfrac{F/A}{\\eta} = \\dfrac{500/(0.01)}{5\\times10^{10}} = \\dfrac{5\\times10^4}{5\\times10^{10}} = 10^{-6}$ rad.\n\n**Q (NEB-style):** Find the pressure needed to compress a water sample by 0.1% (K = 2.1×10⁹ Pa).\n$\\Delta P = K \\times \\Delta V/V = 2.1\\times10^9 \\times 10^{-3} = 2.1 \\times 10^6$ Pa ≈ 21 atm.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 39:** Y is one of the three moduli, all defined as stress/strain.\n- **To Topic 41:** σ (Poisson) connects lateral and longitudinal strains, linking Y, K, η.\n- **To Fluid mechanics:** K governs sound speed ($v = \\sqrt{K/\\rho}$ in fluids).\n- **To Torsion:** η governs the torsional rigidity of shafts and wires.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Elasticity | Define bulk modulus and Poisson's ratio. Why is Poisson's ratio dimensionless? | 3 | Definition |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Define the three moduli with formulas (4m).\n2. Why do liquids have bulk modulus but no Young's modulus? (2m)\n3. Shear-angle numerical (3m).\n\n### 4.3 Common examination mistakes\n\n1. Dropping the minus sign discussion in K — state why it appears.\n2. Using degrees instead of radians for shear strain.\n3. Claiming liquids have Young's modulus.",
+    "```svg Three ways to deform a solid\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"80\" width=\"30\" height=\"100\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><path d=\"M95 60 L 95 40\" stroke=\"#991b1b\" stroke-width=\"2\"/><text x=\"95\" y=\"210\" fill=\"#374151\" font-size=\"12\">Young: stretch</text><rect x=\"280\" y=\"80\" width=\"90\" height=\"70\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><path d=\"M280 160 L 370 160 M280 80 L 370 80\" stroke=\"#1d4ed8\"/><text x=\"325\" y=\"210\" fill=\"#374151\" font-size=\"12\">Bulk: squeeze</text><path d=\"M500 80 L 590 80 L 590 150 L 500 150 Z\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><path d=\"M500 150 L 520 165\" stroke=\"#991b1b\" stroke-width=\"2\"/><text x=\"545\" y=\"210\" fill=\"#374151\" font-size=\"12\">Shear: twist</text></g></svg>\n```",
+    "**Elastic moduli — the three classified**\n\n| Modulus | Deformation | Formula |\n|---|---|---|\n| Young | Length | Y = (F l)/(A dL) |\n| Bulk | Volume | B = -P/(dV/V) |\n| Shear | Shape | G = F/(A theta) |",
+    "### Diagram: Elastic modulus young modulus bulk modulus shear - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus young modulus bulk modulus shear - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus young modulus bulk modulus shear - figure 3</text>\n</svg>\n```",
+    "### Diagram: Elastic modulus young modulus bulk modulus shear - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus young modulus bulk modulus shear - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus young modulus bulk modulus shear - figure 4</text>\n</svg>\n```",
+    "### Diagram: Elastic modulus young modulus bulk modulus shear - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Elastic modulus young modulus bulk modulus shear - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Elastic modulus young modulus bulk modulus shear - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The three elastic moduli — Young's (E), bulk (B), and shear (G) — quantify how materials resist stretching, uniform compression, and shape change respectively. Each is stress/strain with units N/m². They are related by E = 2G(1+σ) = 3B(1−2σ). Solids possess all three; fluids have only bulk modulus.",
+    "A material resists three kinds of deformation with three moduli, each stress-over-strain: **Young's modulus** $Y = FL/(A\\Delta L)$ for stretching, **bulk modulus** $K = -\\Delta P/(\\Delta V/V)$ for uniform compression (minus sign because pressure up means volume down; compressibility = 1/K), and **shear modulus** $\\eta = (F/A)/\\theta$ for twisting, with the strain measured as an angle in radians. NEB 2024 asks for the bulk modulus definition alongside Poisson's ratio. Compressing water by 0.1% takes 2.1×10⁶ Pa ≈ 21 atm; a 500 N shear on a 10 cm cube with η = 5×10¹⁰ Pa tilts it by just 10⁻⁶ rad. Liquids possess only K — they flow under shape-changing forces."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Young's modulus E = Fl/(AΔl) measures resistance to longitudinal deformation.",
+    "Bulk modulus B = −P/(ΔV/V) measures resistance to uniform compression.",
+    "Shear modulus G = τ/θ measures resistance to change of shape.",
+    "All three moduli have the units N/m² and are related by E = 2G(1+σ) = 3B(1−2σ).",
+    "Fluids have G = 0 and no Young's modulus — only bulk modulus.",
+    "\"Bulk modulus is the ratio of volumetric stress to volumetric strain.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Young's modulus (E):** the ratio of longitudinal stress to longitudinal strain: E = (F/A)/(Δl/l) = Fl/(AΔl). It measures resistance to stretching/compression. For steel, E ≈ 2×10¹¹ N/m²; for aluminium ≈ 7×10¹⁰ N/m²; for rubber ≈ 5×10⁶ N/m²."
+      },
+      {
+        "type": "fact",
+        "content": "**The three moduli at a glance**\n\n| Modulus | Stress | Strain | Typical SI magnitude |\n|---|---|---|---|\n| Young's $E$ | longitudinal (F/A) | $\\Delta L/L$ | steel &#8776; 2&#215;10&#185;&#185; Pa |\n| Bulk $B$ | volume (pressure p) | $-\\Delta V/V$ | water &#8776; 2.2&#215;10&#8313; Pa |\n| Shear $\\eta$ | tangential (F/A) | shear angle θ | steel &#8776; 8&#215;10&#185;&#176; Pa |\n| Poisson ratio link | lateral/longitudinal strain | &#963; = 0.2&#8211;0.3 metals | dimensionless |"
+      },
+      {
+        "type": "fact",
+        "content": "**Which modulus for which situation**\n\n| Situation | Modulus used | Reason |\n|---|---|---|\n| Wire stretched by a load | Young's E | deformation along the length |\n| Liquid compressed in a cylinder | Bulk B | volume change under pressure |\n| Girder twisted by a couple | Shear η | shape change, volume constant |\n| Rubber band pulled | Young's E (low) | large strain for small stress |\n| Squashing a solid block | Bulk B | pressure from all sides |"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: one modulus per way of deforming\n\nStress is always force per area, but *which* deformation you invite selects the modulus. Pull a wire along its length and strain is the fractional length change, giving Young's modulus $E = (F/A)/(\\Delta L/L)$. Squeeze a body from all sides and strain is the fractional volume change, giving bulk modulus $B = -p/(\\Delta V/V)$ — the minus sign records that pressure up means volume down. Twist or slide the shape and strain is the shear angle, giving shear modulus $\\eta$. Solids have all three; liquids have only $B$ (they flow under shear); gases have $B$ too but it depends on the process (isothermal vs adiabatic). NEB's favourite numericals: elongation of a wire under a hanging load and the compression of a liquid under pressure."
+      },
+      {
+        "type": "fact",
+        "content": "**Bulk modulus (B):** the ratio of volume stress (pressure) to volume strain: B = −P/(ΔV/V). It measures resistance to uniform compression. The minus sign keeps B positive (ΔV is negative under pressure). For water B ≈ 2.2×10⁹ Pa; steel B ≈ 1.6×10¹¹ Pa."
+      },
+      {
+        "type": "fact",
+        "content": "**Shear modulus / modulus of rigidity (G or η):** the ratio of shear stress to shear strain: G = τ/θ = (F/A)/θ. It measures resistance to change of shape without change of volume. For steel G ≈ 8×10¹⁰ N/m²."
+      },
+      {
+        "type": "fact",
+        "content": "**Key relation between moduli (for isotropic materials):** E = 2G(1 + σ) and E = 3B(1 − 2σ), where σ is Poisson's ratio. Combining them: 9/B = 3/G + 1/E or E = 9BG/(3B + G). These links let you compute one modulus from the others."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — Young's modulus:** a wire of length 2 m and area 1 mm² extends 1 mm under a 50 kg load. F = 490 N, σ = 490/10⁻⁶ = 4.9×10⁸ Pa, ε = 10⁻³/2 = 5×10⁻⁴, E = 4.9×10⁸/5×10⁻⁴ = 9.8×10¹¹ ≈ 10¹¹ N/m²."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — bulk modulus:** 10⁵ Pa pressure on 1 m³ of water changes its volume by 4.5×10⁻⁵ m³. B = 10⁵/(4.5×10⁻⁵) = 2.2×10⁹ Pa."
+      },
+      {
+        "type": "fact",
+        "content": "**Compressibility:** the reciprocal of bulk modulus: k = 1/B. Fluids with high B are hard to compress; gases have very low B."
+      },
+      {
+        "type": "fact",
+        "content": "**Which modulus to use?** stretching a wire → Young's modulus; squeezing a sphere → bulk modulus; twisting/sliding layers → shear modulus. Choose by the type of deformation."
+      },
+      {
+        "type": "fact",
+        "content": "Applying a stress (force per area) to a solid produces a strain (fractional change in length). Within the proportional limit, stress ∝ strain (Hooke's law); the slope is Young's modulus Y = (F/A)/(ΔL/L). A spring obeys F = -kx with elastic PE ½kx². Beyond the elastic limit the material deforms permanently; the region between yield point and break point is plastic."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Stress-strain curve (Wikimedia Commons)\n\n![Stress-strain curve (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Stress_strain_curve.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "**Three moduli (classified)**\n\n| Modulus | Ratio | Situation |\n|---|---|---|\n| Young&#8217;s Y | (F/A)/(ΔL/L) | Wire stretched |\n| Bulk B | −P/(ΔV/V) | Pressure all sides |\n| Shear (rigidity) η | (F/A)/(x/y) | Cuboid twisted |\n| Relation | Solids have all three; liquids only B | State test |"
+      },
+      {
+        "type": "fact",
+        "content": "**Modulus reasoning for exams**\n\n| Question type | Use | Trap |\n|---|---|---|\n| Which wire stretches more? | ΔL = FL/AY | Longer/thinner stretches more |\n| Which compresses less? | Larger B | Liquids have huge B |\n| Twist a rod | Use η | Not Y |\n| Units | All moduli in N/m² | Same as pressure |"
+      },
+      {
+        "type": "fact",
+        "content": "**Elastic moduli — the three classified**\n\n| Modulus | Stress/strain pair | Formula |\n|---|---|---|\n| Young | Tensile | Y = (F/A)/(dL/L) |\n| Bulk | Volume pressure | B = -P/(dV/V) |\n| Shear | Shape change | G = (F/A)/(theta) |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Three Ways to Squeeze a Solid\n\nPull a rod, press a block, twist a shaft — three deformations, three moduli. Young's modulus answers stretching, bulk modulus answers compression, and the shear (rigidity) modulus answers twisting. Together they form the complete elastic fingerprint of a material."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Elasticity | Define bulk modulus and Poisson's ratio. Why is Poisson's ratio dimensionless? | 3 | Definition |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Define the three moduli with formulas (4m).\n2. Why do liquids have bulk modulus but no Young's modulus? (2m)\n3. Shear-angle numerical (3m).\n\n### 4.3 Common examination mistakes\n\n1. Dropping the minus sign discussion in K — state why it appears.\n2. Using degrees instead of radians for shear strain.\n3. Claiming liquids have Young's modulus."
+      },
+      {
+        "type": "fact",
+        "content": "**Elastic moduli — the three classified**\n\n| Modulus | Deformation | Formula |\n|---|---|---|\n| Young | Length | Y = (F l)/(A dL) |\n| Bulk | Volume | B = -P/(dV/V) |\n| Shear | Shape | G = F/(A theta) |"
+      },
+      {
+        "type": "fact",
+        "content": "Thomas Young established the concept of the modulus of elasticity in 1807 — his modulus E is one of the most fundamental material constants."
+      },
+      {
+        "type": "fact",
+        "content": "Rigidity (shear) modulus explains why liquids flow: their G = 0 — they cannot resist shear."
+      },
+      {
+        "type": "fact",
+        "content": "Diamond has the largest E of all materials (≈ 1.2×10¹² N/m²), which is why it is used for cutting tools."
+      },
+      {
+        "type": "fact",
+        "content": "Rubber has a low E but a very high elastic limit — it can stretch hundreds of percent before breaking."
+      },
+      {
+        "type": "fact",
+        "content": "Ultrasound techniques measure tissue Young's modulus for medical diagnosis (elastography)."
+      },
+      {
+        "type": "fact",
+        "content": "**Anisotropic Materials:** In crystals and composites, elastic moduli depend on direction. Wood is much stronger along the grain than across it. This is described by the stiffness tensor with up to 21 independent constants for the most general anisotropic material."
+      },
+      {
+        "type": "fact",
+        "content": "Sound speed in a fluid is √(K/ρ) — bulk modulus sets how fast pressure waves travel."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Young's modulus Y (longitudinal)\n\n$$Y = \\frac{\\text{longitudinal stress}}{\\text{longitudinal strain}} = \\frac{FL}{A\\,\\Delta L}$$\nResponse to stretching/compression along one direction. Steel ≈ 2×10¹¹ Pa.\n\n### 2.2 Bulk modulus K (volume)\n\nUnder uniform pressure change $\\Delta P$, volume changes by $\\Delta V$:\n$$K = -\\frac{\\Delta P}{\\Delta V / V} \\quad \\text{(Pa)}$$\nThe minus sign: pressure increase causes volume decrease; K is reported positive. **Compressibility** = $1/K$.\nSolids: K ~ 10¹¹ Pa; liquids ~ 10⁹ Pa (water 2.1×10⁹); gases ~ 10⁵ Pa (easily compressed).\n\n### 2.3 Shear (rigidity) modulus η\n\nTangential force F on top face of a block (area A, height L) tilts it by angle θ:\n$$\\eta = \\frac{\\text{shear stress}}{\\text{shear strain}} = \\frac{F/A}{\\theta} \\quad \\text{(Pa, θ in radians)}$$\n\n### 2.4 Relations and facts\n\n- **Only two moduli are independent** for an isotropic solid; they interrelate through Poisson's ratio.\n- Order for any material: $\\eta < Y < K$ typically... actually for isotropic solids $Y = 3K(1-2\\sigma)/2 = 2\\eta(1+\\sigma)$; commonly K > Y > η.\n- Liquids have K but no Y or η (they flow — no shape rigidity).\n- A perfect elastic body deforms fully reversibly; a perfect plastic body never returns.\n\n### 2.5 Worked numericals\n\n**Q (NEB-style):** A cube of side 10 cm is subjected to a shearing force of 500 N on its top face. If η = 5×10¹⁰ Pa, find the shear angle.\n$\\theta = \\dfrac{F/A}{\\eta} = \\dfrac{500/(0.01)}{5\\times10^{10}} = \\dfrac{5\\times10^4}{5\\times10^{10}} = 10^{-6}$ rad.\n\n**Q (NEB-style):** Find the pressure needed to compress a water sample by 0.1% (K = 2.1×10⁹ Pa).\n$\\Delta P = K \\times \\Delta V/V = 2.1\\times10^9 \\times 10^{-3} = 2.1 \\times 10^6$ Pa ≈ 21 atm."
+      },
+      {
+        "type": "formula",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 39:** Y is one of the three moduli, all defined as stress/strain.\n- **To Topic 41:** σ (Poisson) connects lateral and longitudinal strains, linking Y, K, η.\n- **To Fluid mechanics:** K governs sound speed ($v = \\sqrt{K/\\rho}$ in fluids).\n- **To Torsion:** η governs the torsional rigidity of shafts and wires."
+      },
+      {
+        "type": "formula",
+        "content": "Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)"
+      },
+      {
+        "type": "formula",
+        "content": "Bulk modulus: B = −P/(ΔV/V) — resistance to uniform compression; water's B ≈ 2.2 × 10⁹ Pa means 1 atm pressure shrinks water by only ~0.005 %, why hydraulics work."
+      },
+      {
+        "type": "formula",
+        "content": "Shear modulus: G = τ/θ — resistance to shape change at constant volume; a book pushed sideways on a table shears by angle θ = τ/G, and G < B always (solids resist compression better than sliding)."
+      },
+      {
+        "type": "formula",
+        "content": "Relation: E = 2G(1 + σ) = 3B(1 − 2σ)"
+      },
+      {
+        "type": "formula",
+        "content": "Combined: E = 9BG/(3B + G); compressibility k = 1/B"
+      },
+      {
+        "type": "formula",
+        "content": "Bulk modulus B = −P/(ΔV/V): gases have tiny B (compressible), liquids large B, solids largest — the modulus hierarchy mirrors compressibility, its exact inverse."
+      },
+      {
+        "type": "formula",
+        "content": "Shear modulus G = τ/θ: it vanishes for liquids (no shape resistance) — a fluid cannot support shear, which is the formal definition of a fluid."
+      },
+      {
+        "type": "formula",
+        "content": "- Y = FL/(AΔL)\n- K = −ΔP/(ΔV/V); compressibility = 1/K\n- η = F/(Aθ)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ 'All three moduli have different units.' ✅ All three are measured in N/m² (Pa)",
+        "clarification": "same units, different deformation types."
+      },
+      {
+        "misconception": "❌ 'Bulk modulus applies only to liquids.' ✅ It applies to solids and gases too",
+        "clarification": "any material under uniform pressure."
+      },
+      {
+        "misconception": "Confusion about Elastic modulus: Young modulus, bulk modulus, shear modulus",
+        "clarification": "❌ 'Shear strain is a length ratio.' ✅ Shear strain is the ANGLE of displacement θ (radians), not a length ratio."
+      },
+      {
+        "misconception": "❌ 'Young's modulus and stiffness k are the same.' ✅ Y and k connect through geometry",
+        "clarification": "E = Fl/(AΔl) while k = F/Δl, so E = kL/A."
+      },
+      {
+        "misconception": "❌ 'Liquids have Young's modulus.' ✅ Liquids flow; they have NO shear modulus and no Young's modulus for stretching",
+        "clarification": "only bulk modulus."
+      },
+      {
+        "misconception": "Confusion about Elastic modulus: Young modulus, bulk modulus, shear modulus",
+        "clarification": "❌ 'B increases when you compress a solid.' ✅ B is a constant MATERIAL property within the elastic range; it does not change with the applied pressure."
+      },
+      {
+        "misconception": "❌ 'All three moduli have different units.' ✅ All three are measured in N/m² (Pa)",
+        "clarification": "same units, different deformation types."
+      },
+      {
+        "misconception": "❌ 'Bulk modulus applies only to liquids.' ✅ It applies to solids and gases too",
+        "clarification": "any material under uniform pressure."
+      },
+      {
+        "misconception": "Confusion about Elastic modulus: Young modulus, bulk modulus, shear modulus",
+        "clarification": "❌ 'Shear strain is a length ratio.' ✅ Shear strain is the ANGLE of displacement θ (radians), not a length ratio."
+      },
+      {
+        "misconception": "❌ 'Young's modulus and stiffness k are the same.' ✅ Y and k connect through geometry",
+        "clarification": "E = Fl/(AΔl) while k = F/Δl, so E = kL/A."
+      },
+      {
+        "misconception": "❌ 'Liquids have Young's modulus.' ✅ Liquids flow; they have NO shear modulus and no Young's modulus for stretching",
+        "clarification": "only bulk modulus."
+      },
+      {
+        "misconception": "Confusion about Elastic modulus: Young modulus, bulk modulus, shear modulus",
+        "clarification": "❌ 'B increases when you compress a solid.' ✅ B is a constant MATERIAL property within the elastic range; it does not change with the applied pressure."
+      },
+      {
+        "misconception": "**Three moduli, one idea",
+        "clarification": "** each is stress ÷ strain for a different deformation type — stretch (Y), squeeze (K), twist (η)."
+      },
+      {
+        "misconception": "**Liquids have K only**",
+        "clarification": "they resist compression but not shape change."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "unit memory: all three moduli are in N/m² (Pa).",
+    "For Young's modulus: rearrange E = Fl/(AΔl) to solve any one variable.",
+    "For bulk modulus: B = −P/(ΔV/V) — use the minus sign only once (final positive).",
+    "If you know E and G, find σ = E/(2G) − 1.",
+    "Convert mm² → 10⁻⁶ m² and cm² → 10⁻⁴ m² before stress calculations.",
+    "E, B, G definitions and units are certainty for short-answer questions.",
+    "Young's modulus wire problems remain the most-tested numerical.",
+    "The relation E = 2G(1+σ) is frequently used to find Poisson's ratio.",
+    "Comparing bulk moduli of solids, liquids, gases comes up in conceptual questions.",
+    "NEB often provides two moduli and asks for the third using the linking relation.",
+    "\"Shear strain is an angle — keep it in radians.\"",
+    "The 2024 definition question covers bulk modulus and Poisson's ratio — know both cold."
+  ],
+  "timeSavers": [
+    "E, B, G all have units N/m² (Pa) — they differ by the type of deformation they describe.",
+    "E (stretching), B (volume), G (shape) measure the corresponding resistance of a material.",
+    "The three moduli are linked: E = 2G(1+σ) and E = 3B(1−2σ).",
+    "Liquids and gases have G = 0 (they cannot resist shear) — only solids have a shear modulus.",
+    "Compressibility is the reciprocal of B.",
+    "Choose the modulus by the type of deformation: stretch → E, squeeze → B, twist → G.",
+    "The sign in B = −P/(ΔV/V) makes the modulus positive since ΔV is negative under compression.",
+    "Convert areas to m² before computing stress (1 mm² = 10⁻⁶ m², 1 cm² = 10⁻⁴ m²).",
+    "The relation E = 2G(1+σ) lets you compute Poisson's ratio from E and G.",
+    "NEB commonly asks to compute one modulus from two others using the linking relations.",
+    "Each modulus = stress/strain: E (longitudinal), B (volume), G (shear) — pick by the deformation type.",
+    "E, B and G are linked by Poisson's ratio σ: E = 2G(1+σ) = 3B(1−2σ).",
+    "Materials with low E (rubber) stretch easily; high E (diamond) resists deformation.",
+    "Fluids have no shear modulus — they flow in response to shear stress.",
+    "Compressibility k = 1/B is used to gauge how easily a substance is squeezed.",
+    "Young's modulus E = Fl/(AΔl) describes stretching/compression stiffness.",
+    "Bulk modulus B = −P/(ΔV/V) describes compression under uniform pressure.",
+    "Shear modulus G = τ/θ describes change of shape under tangential stress.",
+    "The three moduli are interrelated: E = 2G(1+σ) = 3B(1−2σ).",
+    "Fluids possess only bulk modulus; compressibility = 1/B.",
+    "Y = FL/(AΔL); K = −ΔP/(ΔV/V); η = (F/A)/θ.",
+    "Compressibility = 1/K; K_water = 2.1×10⁹ Pa.",
+    "Verified PYQ: bulk modulus + Poisson's ratio definitions (2024, 3m).",
+    "**The minus sign in K:** pressure up → volume down; the sign makes K itself positive.",
+    "Young's modulus E = Fl/(AΔl) measures resistance to longitudinal deformation.",
+    "Bulk modulus B = −P/(ΔV/V) measures resistance to uniform compression.",
+    "Shear modulus G = τ/θ measures resistance to change of shape.",
+    "All three moduli have the units N/m² and are related by E = 2G(1+σ) = 3B(1−2σ).",
+    "Fluids have G = 0 and no Young's modulus — only bulk modulus.",
+    "\"Bulk modulus is the ratio of volumetric stress to volumetric strain.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A 2 m copper wire of area 1 mm² extends by 1.2 mm under a 40 N load. Find Young's modulus for copper.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Calculate the bulk modulus of a liquid if 2×10⁶ Pa pressure reduces 1.5 m³ of it by 0.75×10⁻³ m³.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A shear force of 5000 N acts on a 4 cm² face producing a shear angle of 0.01 rad. Find the shear modulus.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Steel has E = 2×10¹¹ N/m² and G = 8×10¹⁰ N/m². Find Poisson's ratio from E = 2G(1+σ).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 10 m steel cable (E = 2×10¹¹) of area 2 cm² must not stretch more than 5 mm under load. Find the maximum load.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain why it is easier to compress a gas than a liquid or solid, using B values.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 2 m copper wire of area 1 mm² extends by 1.2 mm under a 40 N load. Find Young's modulus for copper.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Calculate the bulk modulus of a liquid if 2×10⁶ Pa pressure reduces 1.5 m³ of it by 0.75×10⁻³ m³.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A shear force of 5000 N acts on a 4 cm² face producing a shear angle of 0.01 rad. Find the shear modulus.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Steel has E = 2×10¹¹ N/m² and G = 8×10¹⁰ N/m². Find Poisson's ratio from E = 2G(1+σ).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 10 m steel cable (E = 2×10¹¹) of area 2 cm² must not stretch more than 5 mm under load. Find the maximum load.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain why it is easier to compress a gas than a liquid or solid, using B values.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A solid cube of side 20 cm is sheared by 800 N on its top face; η = 4×10¹⁰ Pa. Find θ.** — F/A = 800/0.04 = 2×10⁴ Pa; θ = 2×10⁴/4×10¹⁰ = 5×10⁻⁷ rad.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Young's modulus is the ratio of longitudinal stress to:",
+      "options": [
+        "volume strain",
+        "shear strain",
+        "longitudinal strain",
+        "force"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A liquid has which elastic modulus?",
+      "options": [
+        "Young's modulus only",
+        "Shear modulus only",
+        "Bulk modulus only",
+        "All three"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Bulk modulus B = −P/(ΔV/V). For pressure P = 10⁵ Pa and ΔV/V = 5×10⁻⁵, B is:",
+      "options": [
+        "2×10⁹ Pa",
+        "5×10⁹ Pa",
+        "10¹⁵ Pa",
+        "5×10⁻¹⁰ Pa"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which material has the largest Young's modulus?",
+      "options": [
+        "rubber",
+        "steel",
+        "diamond",
+        "aluminium"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The units of shear modulus are:",
+      "options": [
+        "N/m",
+        "N/m²",
+        "N·m",
+        "m/N"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Young's modulus is the ratio of longitudinal stress to:",
+      "options": [
+        "volume strain",
+        "shear strain",
+        "longitudinal strain",
+        "force"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A liquid has which elastic modulus?",
+      "options": [
+        "Young's modulus only",
+        "Shear modulus only",
+        "Bulk modulus only",
+        "All three"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Bulk modulus B = −P/(ΔV/V). For pressure P = 10⁵ Pa and ΔV/V = 5×10⁻⁵, B is:",
+      "options": [
+        "2×10⁹ Pa",
+        "5×10⁹ Pa",
+        "10¹⁵ Pa",
+        "5×10⁻¹⁰ Pa"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which material has the largest Young's modulus?",
+      "options": [
+        "rubber",
+        "steel",
+        "diamond",
+        "aluminium"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The units of shear modulus are:",
+      "options": [
+        "N/m",
+        "N/m²",
+        "N·m",
+        "m/N"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Young's modulus is the ratio of longitudinal stress to:",
+      "options": [
+        "volume strain",
+        "shear strain",
+        "longitudinal strain",
+        "force"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A liquid has which elastic modulus?",
+      "options": [
+        "Young's modulus only",
+        "Shear modulus only",
+        "Bulk modulus only",
+        "All three"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "E, B, G all have units N/m² (Pa) — they differ by the type of deformation they describe.",
+      "E (stretching), B (volume), G (shape) measure the corresponding resistance of a material.",
+      "The three moduli are linked: E = 2G(1+σ) and E = 3B(1−2σ).",
+      "Liquids and gases have G = 0 (they cannot resist shear) — only solids have a shear modulus.",
+      "Compressibility is the reciprocal of B.",
+      "Young's modulus E = Fl/(AΔl) describes stretching/compression stiffness.",
+      "Bulk modulus B = −P/(ΔV/V) describes compression under uniform pressure.",
+      "Shear modulus G = τ/θ describes change of shape under tangential stress.",
+      "The three moduli are interrelated: E = 2G(1+σ) = 3B(1−2σ).",
+      "Fluids possess only bulk modulus; compressibility = 1/B.",
+      "**Relation:** Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl)",
+      "**Relation:** Bulk modulus: B = −P/(ΔV/V) — resistance to uniform compression; water's B ≈ 2.2 × 10⁹ Pa means 1 atm pressure shrinks water by only ~0.005 %, why hydraulics work."
+    ],
+    "saq5Marks": [
+      "E, B, G all have units N/m² (Pa) — they differ by the type of deformation they describe.",
+      "E (stretching), B (volume), G (shape) measure the corresponding resistance of a material.",
+      "The three moduli are linked: E = 2G(1+σ) and E = 3B(1−2σ).",
+      "Liquids and gases have G = 0 (they cannot resist shear) — only solids have a shear modulus.",
+      "Compressibility is the reciprocal of B."
+    ],
+    "laq8Marks": [
+      "E, B, G all have units N/m² (Pa) — they differ by the type of deformation they describe.",
+      "E (stretching), B (volume), G (shape) measure the corresponding resistance of a material.",
+      "The three moduli are linked: E = 2G(1+σ) and E = 3B(1−2σ).",
+      "Liquids and gases have G = 0 (they cannot resist shear) — only solids have a shear modulus.",
+      "Compressibility is the reciprocal of B.",
+      "Young's modulus E = Fl/(AΔl) describes stretching/compression stiffness.",
+      "Bulk modulus B = −P/(ΔV/V) describes compression under uniform pressure.",
+      "Shear modulus G = τ/θ describes change of shape under tangential stress."
+    ],
+    "mcqCheck": {
+      "question": "Young's modulus is the ratio of longitudinal stress to:",
+      "options": [
+        "volume strain",
+        "shear strain",
+        "longitudinal strain",
+        "force"
+      ],
+      "answer": "C"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Young's modulus is the ratio of longitudinal stress to:",
+    "saq": "5-mark SAQ: The three elastic moduli — Young's (E), bulk (B), and shear (G) — quantify how materials resist stretching, uniform compression, and shape change respectively. Each is stress/strain with units N/m². They are related by E = 2G(1+σ) = 3B(1−2σ). Solids possess all three; fluids have only bulk modulus. Use Young's modulus: E = (F/A)/(Δl/l) = Fl/(AΔl). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Elastic modulus: Young modulus, bulk modulus, shear modulus\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 35,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/elasticity/03-elastic-modulus-young-bulk-shear.json",
+      "content/notes/concepts/class-11/physics/elasticity/03-elastic-modulus.json",
+      "content/notes/concepts/class-11/physics/elasticity/03-elastic-modulus-young-modulus-bulk-modulus-shear-modulus.json"
+    ]
+  },
+  "emptySlots": []
+}

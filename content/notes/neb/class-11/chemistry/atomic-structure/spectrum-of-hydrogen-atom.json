@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "atomic-structure",
+  "unitTitle": "Atomic Structure",
+  "topicSlug": "spectrum-of-hydrogen-atom",
+  "topicTitle": "Spectrum of hydrogen atom",
+  "syllabusOrder": 15,
+  "neb": {
+    "priorityScore": 66,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Physical Chemistry",
+    "contentAreaMarks": 28,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/atomic-structure/03-spectrum-of-hydrogen-atom.json",
+      "content/notes/concepts/class-11/chemistry/atomic-structure/03-hydrogen-spectrum.json"
+    ],
+    "noteArchives": [
+      "atomic-structure/03-hydrogen-spectrum.json",
+      "atomic-structure/03-spectrum-of-hydrogen-atom.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/atomic-structure/topics/spectrum-of-hydrogen-atom",
+    "legendHref": "/legend/class-11-notes/chemistry/atomic-structure/spectrum-of-hydrogen-atom",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/atomic-structure/topics/spectrum-of-hydrogen-atom/exercises"
+  },
+  "notes": [
+    "**Scope.** Spectrum of hydrogen atom — Atomic Structure, Chemistry (class-11-notes).",
+    "**Tested.** define it · list: spectrum of hydrogen atom · one worked example · one misconception each.",
+    "# Spectrum of hydrogen atom\n\n## 1. Topic Introduction\nThe hydrogen spectrum is the Rosetta Stone of atomic physics. When hydrogen gas in a discharge tube is excited, it emits light at discrete wavelengths — a line spectrum. These lines are not random; they fall into distinct series (Lyman, Balmer, Paschen, Brackett, Pfund) that Bohr's model predicted with stunning accuracy. The hydrogen spectrum is the primary experimental evidence that energy levels in atoms are quantized.\n\n**Why it matters.** Every spectroscopy technique — from stellar classification to environmental monitoring — traces its roots to understanding the hydrogen spectrum. The Balmer series in visible light is the standard calibration for spectrographs; the Lyman series in UV probes interstellar hydrogen; the 21 cm line (hyperfine transition) maps the Milky Way.\n\n**What you will learn:** (i) origin of line spectrum from quantized energy levels; (ii) five spectral series of hydrogen with regions, formulas, and limits; (iii) Rydberg formula and its derivation from Bohr's model; (iv) calculation of wavelengths, wave numbers, and photon energies; (v) emission vs absorption spectra; (v) applications in astronomy and spectroscopy.\n\n**Learning outcomes.** You can: identify the five spectral series and their regions; compute wavelengths for any transition using Rydberg formula; calculate wave numbers and photon energies; explain emission vs absorption spectra; solve numerical problems on series limits and transitions.",
+    "## 2. Fundamental Conceptual Understanding\n\n### What the hydrogen spectrum is\nThe hydrogen spectrum is the set of discrete wavelengths emitted or absorbed when hydrogen electrons jump between quantized energy levels. It consists of five named series (Lyman, Balmer, Paschen, Brackett, Pfund) corresponding to transitions ending at n_f = 1, 2, 3, 4, 5 respectively.\n\n### Why it exists\nElectrons in hydrogen occupy quantized energy levels Eₙ = -13.6/n² eV. When an electron jumps from a higher level nᵢ to a lower level n_f, it emits a photon of energy ΔE = Eᵢ - E_f = hν = hc/λ. Since only specific energy differences are possible, only specific wavelengths appear — a line spectrum.\n\n### How it works\nExcitation (electric discharge, heat, photon absorption) promotes electrons to higher levels. De-excitation returns them to lower levels, emitting photons of specific energies. The set of all possible transitions from all nᵢ > n_f to a given n_f forms a spectral series.\n\n### Where it occurs\nHydrogen discharge tubes, stellar atmospheres (chromosphere/corona), interstellar medium (Lyman-alpha forest), planetary nebulae, laboratory spectrometers, hydrogen masers.\n\n### What its components are\nQuantized energy levels (Eₙ = -13.6/n² eV), transitions (nᵢ → n_f), photon energy (ΔE = 13.6(1/n_f² - 1/nᵢ²) eV), wavelength (1/λ = R(1/n_f² - 1/nᵢ²)), spectral series (named by n_f).\n\n### How components interact\nEnergy levels define possible transitions; transitions define photon energies; photon energies define wavelengths; wavelengths group into series by common n_f. The Rydberg constant R = 1.097×10⁷ m⁻¹ unifies the description.\n\n### What makes it biologically/astronomically important\nStellar classification: Balmer line strength classifies A-type stars. Cosmology: Lyman-alpha forest maps intergalactic hydrogen. 21 cm line maps galactic rotation. Hydrogen maser clocks define the second. Fluorescence microscopy uses H-alpha (656.3 nm) for cellular imaging.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Line spectrum | Discrete wavelengths emitted/absorbed by an element | Contrast with continuous spectrum (blackbody) | Fingerprint of the element |\n| Spectral series | Set of lines sharing a common final level n_f | Lyman (n_f=1), Balmer (n_f=2), etc. | Organizes the spectrum |\n| Rydberg formula | 1/λ = R(1/n_f² - 1/nᵢ²) for hydrogen | R = 1.097×10⁷ m⁻¹ | Predicts all hydrogen wavelengths |\n| Wave number (ν̃) | Reciprocal of wavelength: ν̃ = 1/λ (cm⁻¹ or m⁻¹) | Spectroscopists' preferred unit | Proportional to energy: E = hcν̃ |\n| Photon energy | E = hν = hc/λ = hcν̃ | ΔE = 13.6(1/n_f² - 1/nᵢ²) eV | Directly measurable |\n| Series limit | nᵢ → ∞ transition to a given n_f | Shortest wavelength in the series | Convergence point; ionization from n_f |\n| Lyman series | Transitions to n_f = 1 | UV region; 91.2 nm limit | Ionizing radiation; interstellar probe |\n| Balmer series | Transitions to n_f = 2 | Visible region; 656.3 nm first line | Stellar classification; visible standard |\n| Paschen series | Transitions to n_f = 3 | Infrared | Cooler regions; molecular clouds |\n| Brackett series | Transitions to n_f = 4 | Far IR | Very cool gas |\n| Pfund series | Transitions to n_f = 5 | Far IR | Very cold gas |\n| Emission spectrum | Bright lines on dark background | Excited atoms emit photons | Discharge tubes, stars |\n| Absorption spectrum | Dark lines on bright continuum | Cool gas absorbs specific wavelengths | Stellar atmospheres, cool gas clouds |\n\n**Keywords:** line spectrum, spectral series, Rydberg formula, wave number, photon energy, series limit, Lyman, Balmer, Paschen, Brackett, Pfund, emission, absorption, hydrogen spectrum.",
+    "## 4. Detailed Explanation\n\n### 4.1 Origin of the hydrogen line spectrum\nHydrogen electrons occupy quantized energy levels:\nEₙ = -13.6/n² eV  (n = 1, 2, 3...)\n\nWhen an electron transitions from nᵢ to n_f (nᵢ > n_f):\n- **Emission:** Electron drops from nᵢ to n_f → photon emitted\n- **Absorption:** Electron rises from n_f to nᵢ → photon absorbed\n\nPhoton energy: ΔE = Eᵢ - E_f = 13.6(1/n_f² - 1/nᵢ²) eV\nWavelength: 1/λ = R(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹\nWave number: ν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) m⁻¹\nPhoton energy: E = hc/λ = hcR(1/n_f² - 1/nᵢ²) = 13.6(1/n_f² - 1/nᵢ²) eV\n\n### 4.2 The five spectral series of hydrogen\n\n| Series | n_f | nᵢ values | Region | First line (nᵢ→n_f) | Series limit (nᵢ→∞) | Wavelength range |\n|--------|-----|-----------|--------|---------------------|---------------------|------------------|\n| **Lyman** | 1 | 2, 3, 4... | UV (Far) | 2→1 = 121.6 nm (Ly-α) | 91.2 nm | 91.2 – 121.6 nm |\n| **Balmer** | 2 | 3, 4, 5... | Visible | 3→2 = 656.3 nm (H-α) | 364.6 nm | 364.6 – 656.3 nm |\n| **Paschen** | 3 | 4, 5, 6... | IR (Near) | 4→3 = 1875 nm (Pa-α) | 820.4 nm | 820.4 – 1875 nm |\n| **Brackett** | 4 | 5, 6, 7... | IR (Mid) | 5→4 = 4051 nm (Br-α) | 1458 nm | 1458 – 4051 nm |\n| **Pfund** | 5 | 6, 7, 8... | Far IR | 6→5 = 7458 nm (Pf-α) | 2279 nm | 2279 – 7458 nm |\n\n**First few lines of each series:**\n- **Lyman (UV):** Ly-α (2→1) 121.6 nm, Ly-β (3→1) 102.6 nm, Ly-γ (4→1) 97.3 nm, Ly-δ (5→1) 95.0 nm, limit 91.2 nm\n- **Balmer (Visible):** H-α (3→2) 656.3 nm red, H-β (4→2) 486.1 nm cyan, H-γ (5→2) 434.0 nm violet, H-δ (6→2) 410.2 nm violet, limit 364.6 nm\n- **Paschen (IR):** Pa-α (4→3) 1875 nm, Pa-β (5→3) 1282 nm, Pa-γ (6→3) 1094 nm, limit 820.4 nm\n- **Brackett (IR):** Br-α (5→4) 4051 nm, Br-β (6→4) 2625 nm, limit 1458 nm\n- **Pfund (Far IR):** Pf-α (6→5) 7458 nm, Pf-β (7→5) 4653 nm, limit 2279 nm\n\n### 4.3 Rydberg formula and its forms\n**Standard form (wavelength):**\n1/λ = R(1/n_f² - 1/nᵢ²)  where R = 1.097373×10⁷ m⁻¹\n\n**For hydrogen-like ions (Z > 1):**\n1/λ = R·Z²(1/n_f² - 1/nᵢ²)\n\n**Wave number form (spectroscopist's preference):**\nν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) cm⁻¹ (R = 109737 cm⁻¹)\n\n**Photon energy form:**\nE (eV) = 13.6(1/n_f² - 1/nᵢ²)\nE (J) = hcR(1/n_f² - 1/nᵢ²)\n\n### 4.4 Worked examples\n**Example 1: Wavelength of H-α (Balmer α, 3→2)**\n1/λ = R(1/2² - 1/3²) = R(1/4 - 1/9) = 5R/36\nλ = 36/(5R) = 36/(5×1.097×10⁷) = 6.563×10⁻⁷ m = **656.3 nm**\n\n**Example 2: Wavelength of Lyman-β (3→1)**\n1/λ = R(1/1² - 1/3²) = R(1 - 1/9) = 8R/9\nλ = 9/(8R) = 9/(8×1.097×10⁷) = 1.026×10⁻⁷ m = **102.6 nm**\n\n**Example 3: Series limit of Paschen series (n_f=3, nᵢ→∞)**\n1/λ = R(1/3² - 0) = R/9\nλ = 9/R = 9/1.097×10⁷ = 8.204×10⁻⁷ m = **820.4 nm**\n\n**Example 4: Wave number of H-γ (5→2)**\nν̃ = R(1/4 - 1/25) = R(0.25 - 0.04) = 0.21R = 23047 cm⁻¹\n\n**Example 5: Photon energy of H-δ (6→2)**\nE = 13.6(1/4 - 1/36) = 13.6(9/36 - 1/36) = 13.6×8/36 = 3.02 eV\n\n**Example 6: Number of spectral lines from n=6 → ground state**\nN = n(n-1)/2 = 6×5/2 = **15 lines**\n\n### 4.5 Emission vs Absorption spectra\n| Aspect | Emission spectrum | Absorption spectrum |\n|--------|-------------------|---------------------|\n| Appearance | Bright lines on dark background | Dark lines on bright continuum |\n| Process | Excited atom → photon emitted | Photon absorbed → electron excited |\n| Condition | Hot, low-pressure gas emitting | Cool gas in front of continuum source |\n| Hydrogen example | Discharge tube, stellar chromosphere | Stellar photosphere, interstellar clouds |\n| Lines present | All possible transitions nᵢ → n_f | Only n_f → nᵢ where n_f is populated |\n| Hydrogen case | All series seen | Usually only Lyman (ground state n=1 populated) |\n\n### 4.5 Series limit and ionization energy\n**Series limit (nᵢ → ∞) for each series:**\n- Lyman limit: 91.2 nm (13.6 eV) — ionization from n=1\n- Balmer limit: 364.6 nm (3.4 eV) — ionization from n=2\n- Paschen limit: 820.4 nm (1.51 eV) — ionization from n=3\n- Brackett limit: 1458 nm (0.85 eV) — ionization from n=4\n- Pfund limit: 2279 nm (0.54 eV) — ionization from n=5\n\n**Ionization energy from level n_f:** IE = 13.6/n_f² eV\n\n### 4.6 Worked numericals\n1. **H-α (3→2) wavelength:** 656.3 nm (red)\n2. **H-β (4→2) wavelength:** 486.1 nm (cyan)\n3. **H-γ (5→2) wavelength:** 434.0 nm (violet)\n4. **H-δ (6→2) wavelength:** 410.2 nm (violet)\n5. **Lyman-α (2→1):** 121.6 nm (UV)\n6. **Lyman limit:** 91.2 nm (13.6 eV)\n7. **Balmer limit:** 364.6 nm (3.4 eV)\n8. **Paschen limit:** 820.4 nm (1.51 eV)\n9. **Wave number of H-γ:** ν̃ = R(1/4 - 1/25) = 0.21R = 23047 cm⁻¹\n9. **Photon energy of 4→1:** ΔE = 13.6(1 - 1/16) = 12.75 eV\n10. **Lines from n=6 de-excitation:** 6×5/2 = 15 lines\n11. **Photon energy for 5→3:** ΔE = 13.6(1/9 - 1/25) = 13.6×16/225 = 0.967 eV\n11. **Wavelength for 7→2:** 1/λ = R(1/4 - 1/49) = 45R/196 → λ = 397.0 nm",
+    "## 5. Biological Examples\n\n| Example | Sector | Chemistry | Why it matters |\n|---------|--------|-----------|----------------|\n| Stellar classification | Astronomy | Balmer line strength classifies A-type stars | H-α strength peaks at ~10,000 K |\n| Lyman-alpha forest | Cosmology | Quasar light absorbed by intergalactic H | Maps 3D structure of universe |\n| 21 cm line (hyperfine) | Radio astronomy | H spin-flip transition at 1420 MHz | Maps Milky Way spiral arms |\n| Hydrogen maser clock | Metrology | 1420 MHz hyperfine transition | Most stable atomic clock (~10⁻¹⁵ stability) |\n| H-α imaging | Solar physics | 656.3 nm filter shows chromosphere | Solar flares, prominences visible |\n| Fluorescence microscopy | Biology | H-α (656 nm) filter for cellular imaging | Live cell imaging with minimal damage |\n| Planetary nebulae | Astronomy | Strong H recombination lines | Ionized gas around dying stars |\n| Fusion research | Energy | H-α monitors plasma temperature | ITER, tokamak diagnostics |\n\n**Nepal context:**\n- Himalayan observatory potential: high-altitude sites ideal for UV/IR hydrogen spectroscopy\n- Glacial meltwater analysis: hydrogen isotopes (D/H ratio) trace water sources\n- Biogas monitoring: H₂ spectroscopy for process optimization",
+    "## 6. Chemical Processes and Mechanisms\n\n### Process: Emission spectrum production (discharge tube)\n1. **Definition:** Production of hydrogen emission spectrum by electrical excitation.\n2. **Location:** Low-pressure hydrogen gas discharge tube with electrodes.\n3. **Requirements:** High voltage (~1000-5000 V), low pressure (~0.1-1 Torr), H₂ gas.\n4. **Components:** Glass tube, electrodes, vacuum pump, H₂ supply, high-voltage supply, spectrometer.\n5. **Sequential steps:** (i) Evacuate tube, fill with H₂ at low pressure; (ii) Apply high voltage → electrical discharge; (iii) Electrons collide with H₂ molecules → dissociation + ionization; (iv) H atoms excited to n=2,3,4... by electron impact; (v) Excited H atoms de-excite → emit photons at characteristic wavelengths; (vi) Light passes through spectrometer → line spectrum recorded.\n6. **Result:** Bright lines at Lyman, Balmer, Paschen... wavelengths on dark background.\n7. **Significance:** Classic laboratory demonstration of quantized energy levels; fingerprint of hydrogen.\n\n### Process: Absorption spectrum production (stellar atmosphere)\n1. **Definition:** Production of hydrogen absorption spectrum by cool gas in front of hot continuum.\n2. **Location:** Stellar photosphere (cool outer layers), interstellar clouds, planetary atmospheres.\n3. **Requirements:** Hot continuum source (stellar interior), cooler absorbing gas (H atoms in n=1), spectrometer.\n4. **Components:** Continuum source, absorbing gas layer, spectrometer.\n5. **Sequential steps:** (i) Hot stellar interior emits blackbody continuum; (ii) Light passes through cooler outer atmosphere (photosphere/chromosphere); (iii) H atoms in ground state (n=1) absorb Lyman series photons; (iv) Specific wavelengths removed from continuum → dark absorption lines; (v) Spectrum shows dark Lyman lines on bright continuum.\n6. **Result:** Dark Lyman lines on bright continuum; Balmer absorption only if n=2 populated (hot stars).\n7. **Significance:** Stellar spectra are absorption spectra; Lyman lines ubiquitous, Balmer strong in A-type stars.\n\n### Process: Spectral line analysis (astronomical spectroscopy)\n1. **Definition:** Measuring wavelengths, intensities, profiles of spectral lines to infer physical conditions.\n2. **Location:** Telescopes with spectrographs (optical, UV, IR, radio).\n3. **Requirements:** Telescope, spectrograph, detector (CCD), calibration source, reduction software.\n4. **Components:** Telescope, slit, grating/prism, detector, wavelength calibration lamp.\n5. **Sequential steps:** (i) Collect light from source; (ii) Disperse by grating/prism; (iii) Detect on CCD; (iv) Calibrate wavelength (Th-Ar lamp); (v) Measure line positions (λ), intensities (I), widths (Δλ); (vi) Infer temperature (Balmer decrement), density (Stark broadening), velocity (Doppler shift), magnetic field (Zeeman splitting).\n6. **Result:** Physical diagnostics of astronomical object.\n7. **Significance:** Spectroscopy is the primary tool of astrophysics; hydrogen lines are the most abundant.",
+    "## 7. Diagrams and Visual Understanding\n\n- **D1 (authored SVG)** — Spectral series regions on EM spectrum (Fig. 3.1): Lyman (UV), Balmer (visible), Paschen/Brackett/Pfund (IR) with wavelengths marked.\n- **D2 (authored SVG)** — Energy level diagram with transitions (Fig. 3.2): horizontal lines at Eₙ = -13.6/n² eV, arrows for all series transitions.\n- **D3 (authored SVG)** — Spectral series convergence (Fig. 3.3): wave number vs nᵢ for each series showing convergence to limit.\n- **D4 (curated)** — Hydrogen discharge tube spectrum photo (Fig. 3.4): actual Balmer lines (H-α red, H-β cyan, H-γ violet).\n\nFig. 3.1 — Hydrogen spectral series on EM spectrum (authored SVG).\n\n```svg Hydrogen spectral series\n<svg viewBox=\"0 0 1000 400\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>Hydrogen spectral series on EM spectrum</title>\n<rect x=\"0\" y=\"0\" width=\"1000\" height=\"400\" fill=\"#ffffff\"/>\n<g font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">\n<rect x=\"50\" y=\"50\" width=\"900\" height=\"250\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/>\n<text x=\"500\" y=\"40\" fill=\"#0f172a\">Hydrogen spectral series on the electromagnetic spectrum</text>\n<g>\n<line x1=\"50\" y1=\"300\" x2=\"950\" y2=\"300\" stroke=\"#64748b\" stroke-width=\"2\"/>\n<text x=\"50\" y=\"290\" text-anchor=\"start\" font-size=\"10\" fill=\"#64748b\">Wavelength (nm)</text>\n<rect x=\"50\" y=\"100\" width=\"50\" height=\"150\" fill=\"#fecaca\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"75\" y=\"90\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">LYMAN (UV)</text>\n<text x=\"75\" y=\"120\" font-size=\"9\" fill=\"#475569\">91.2 – 121.6 nm</text>\n<rect x=\"120\" y=\"150\" width=\"150\" height=\"100\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n<text x=\"195\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">BALMER (Visible)</text>\n<text x=\"195\" y=\"190\" font-size=\"9\" fill=\"#475569\">364.6 – 656.3 nm</text>\n<text x=\"195\" y=\"210\" font-size=\"9\" fill=\"#16a34a\">H-α 656.3, H-β 486.1, H-γ 434.0</text>\n<rect x=\"290\" y=\"180\" width=\"180\" height=\"70\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n<text x=\"380\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">PASCHEN (IR)</text>\n<text x=\"380\" y=\"220\" font-size=\"9\" fill=\"#475569\">820.4 – 1875 nm</text>\n<rect x=\"490\" y=\"200\" width=\"180\" height=\"50\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n<text x=\"580\" y=\"220\" text-anchor=\"middle\" font-size=\"11\" fill=\"#d97706\">BRACKETT (IR)</text>\n<text x=\"580\" y=\"240\" font-size=\"9\" fill=\"#475569\">1458 – 4051 nm</text>\n<rect x=\"690\" y=\"210\" width=\"180\" height=\"40\" fill=\"#fce7f3\" stroke=\"#ec4899\" stroke-width=\"2\"/>\n<text x=\"780\" y=\"230\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ec4899\">PFUND (Far IR)</text>\n<text x=\"780\" y=\"250\" font-size=\"9\" fill=\"#475569\">2279 – 7458 nm</text>\n</g>\n<g font-size=\"10\" fill=\"#475569\" text-anchor=\"middle\">\n<text x=\"75\" y=\"280\">121.6</text><text x=\"195\" y=\"280\">656.3</text><text x=\"380\" y=\"280\">1875</text><text x=\"580\" y=\"280\">4051</text><text x=\"780\" y=\"280\">7458</text>\n<text x=\"75\" y=\"295\">Ly-α</text><text x=\"195\" y=\"295\">H-α</text><text x=\"380\" y=\"295\">Pa-α</text><text x=\"580\" y=\"295\">Br-α</text><text x=\"780\" y=\"295\">Pf-α</text>\n</g>\n</g>\n</svg>\n```\n\nFig. 3.2 — Energy level diagram with all series transitions (authored SVG).\n\n```svg Energy level diagram with transitions\n<svg viewBox=\"0 0 700 700\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>Hydrogen energy levels with spectral series</title>\n<rect x=\"0\" y=\"0\" width=\"700\" height=\"700\" fill=\"#ffffff\"/>\n<g font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\">\n<text x=\"350\" y=\"30\" fill=\"#0f172a\">Hydrogen energy levels and spectral series</text>\n</g>\n<g font-size=\"13\" text-anchor=\"end\">\n<line x1=\"50\" y1=\"600\" x2=\"500\" y2=\"600\" stroke=\"#dc2626\" stroke-width=\"4\"/>\n<text x=\"40\" y=\"606\" fill=\"#dc2626\">n=1  -13.6 eV</text>\n<line x1=\"50\" y1=\"400\" x2=\"500\" y2=\"400\" stroke=\"#f59e0b\" stroke-width=\"3\"/>\n<text x=\"40\" y=\"406\" fill=\"#f59e0b\">n=2  -3.4 eV</text>\n<line x1=\"50\" y1=\"311\" x2=\"500\" y2=\"311\" stroke=\"#22c55e\" stroke-width=\"2\"/>\n<text x=\"40\" y=\"317\" fill=\"#22c55e\">n=3  -1.51 eV</text>\n<line x1=\"50\" y1=\"266\" x2=\"500\" y2=\"266\" stroke=\"#3b82f6\" stroke-width=\"2\"/>\n<text x=\"40\" y=\"272\" fill=\"#3b82f6\">n=4  -0.85 eV</text>\n<line x1=\"50\" y1=\"242\" x2=\"500\" y2=\"242\" stroke=\"#a855f7\" stroke-width=\"2\"/>\n<text x=\"40\" y=\"248\" fill=\"#a855f7\">n=5  -0.54 eV</text>\n<line x1=\"50\" y1=\"100\" x2=\"500\" y2=\"100\" stroke=\"#94a3b8\" stroke-width=\"1\" stroke-dasharray=\"4,4\"/>\n<text x=\"40\" y=\"106\" fill=\"#94a3b8\">n=∞  0 eV</text>\n<g font-size=\"12\" fill=\"#dc2626\" text-anchor=\"start\">\n<line x1=\"520\" y1=\"600\" x2=\"580\" y2=\"400\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"590\" y=\"500\">Lyman (2→1) 121.6 nm</text>\n<line x1=\"520\" y1=\"600\" x2=\"580\" y2=\"311\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"590\" y=\"455\">Lyman (3→1) 102.6 nm</text>\n<line x1=\"520\" y1=\"600\" x2=\"580\" y2=\"266\" stroke=\"#dc2626\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"590\" y=\"434\">Lyman (4→1) 97.3 nm</text>\n</g>\n<g font-size=\"12\" fill=\"#f59e0b\" text-anchor=\"start\">\n<line x1=\"550\" y1=\"400\" x2=\"610\" y2=\"311\" stroke=\"#f59e0b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"620\" y=\"355\">Balmer (3→2) 656.3 nm</text>\n<line x1=\"550\" y1=\"400\" x2=\"610\" y2=\"266\" stroke=\"#f59e0b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"620\" y=\"333\">Balmer (4→2) 486.1 nm</text>\n<line x1=\"550\" y1=\"400\" x2=\"610\" y2=\"242\" stroke=\"#f59e0b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"620\" y=\"321\">Balmer (5→2) 434.0 nm</text>\n</g>\n<g font-size=\"12\" fill=\"#22c55e\" text-anchor=\"start\">\n<line x1=\"580\" y1=\"311\" x2=\"640\" y2=\"266\" stroke=\"#22c55e\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"650\" y=\"288\">Paschen (4→3) 1875 nm</text>\n<line x1=\"580\" y1=\"311\" x2=\"640\" y2=\"242\" stroke=\"#22c55e\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<text x=\"650\" y=\"276\">Paschen (5→3) 1282 nm</text>\n</g>\n<defs>\n<marker id=\"arr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L0,6 L9,3 Z\" fill=\"#64748b\"/></marker>\n</defs>\n</g>\n</svg>\n```",
+    "## 8. Conceptual Relationships\n\n### Within this topic\n- Energy levels → transitions → photons → wavelengths → series. Complete chain from quantum levels to observed lines.\n- Rydberg formula unifies all series: same formula, different n_f.\n- Emission and absorption are two sides of the same transitions.\n\n### To other units\n- **Bohr model (previous topic):** Bohr's energy levels directly predict the hydrogen spectrum.\n- **Defects of Bohr (next topic):** Bohr's formula works perfectly for hydrogen but fails for multi-electron atoms.\n- **Quantum mechanical model:** Fine structure (spin-orbit) splits lines Bohr predicts as single.\n- **Chemical spectroscopy:** H-α filter used in solar telescopes; atomic absorption for metals uses similar principles.\n- **Astrophysics:** Lyman-alpha forest, 21 cm line, hydrogen recombination lines — all rooted in hydrogen spectrum.\n\n### To real life\n- Star classification: A0 stars show strongest Balmer lines; used for spectral typing.\n- Quasar absorption lines: Lyman-alpha forest maps intergalactic hydrogen at high redshift.\n- 21 cm line: Hyperfine splitting of n=1 (not electronic transition) maps galactic hydrogen.\n- Medical physics: Hydrogen spectroscopy in MRI (proton NMR) uses spin transitions, not electronic.\n- Environmental: Hydrogen sensors use spectroscopy for leak detection.",
+    "## 9. Important Facts and Scientific Terminology\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Johannes Rydberg (1854–1919) | Swedish spectroscopist | Formulated empirical formula for spectral series (1888) | Rydberg constant named after him |\n| Rydberg constant (R) | 1.097373×10⁷ m⁻¹ (109737 cm⁻¹) | 1/λ = R(1/n_f² - 1/nᵢ²) for H | Universal constant for hydrogen-like spectra |\n| Wave number (ν̃) | 1/λ in cm⁻¹ or m⁻¹ | E = hcν̃; spectroscopists' unit | Linear in energy; additive for transitions |\n| Series limit | nᵢ → ∞ transition to fixed n_f | Shortest wavelength in series | Convergence point; ionization threshold |\n| Lyman-alpha (Ly-α) | 2→1 transition = 121.6 nm | Strongest UV line of hydrogen | Interstellar probe, quasar forest |\n| H-alpha (H-α) | 3→2 = 656.3 nm | Bright red Balmer line | Solar chromosphere, nebulae, star formation |\n| H-beta (H-β) | 4→2 = 486.1 nm | Cyan Balmer line | Temperature diagnostic in stars |\n| H-gamma (H-γ) | 5→2 = 434.0 nm | Violet Balmer line | Higher temperature sensitivity |\n| H-delta (H-δ) | 6→2 = 410.2 nm | Violet Balmer line | Strong in A-type stars |\n| Balmer decrement | Ratio H-α/H-β/H-γ... | Temperature and density diagnostic | Standard in nebular astrophysics |\n| Lyman-alpha forest | Absorption lines from IGM | Multiple Ly-α at different redshifts | 3D map of intergalactic medium |\n| 21 cm line | Hyperfine splitting of n=1 | 1420.405751 MHz (H spin-flip) | Maps galactic HI, not electronic spectrum |\n| Zeeman effect | Magnetic splitting of lines | Not explained by Bohr; needs m_l | Magnetic field diagnostic |\n| Stark effect | Electric field splitting | Not explained by Bohr; needs m_l | Electric field diagnostic |\n| Fine structure | Spin-orbit splitting of lines | Bohr predicts single lines; QM gives doublets | Relativistic correction |\n| Lamb shift | QED shift of 2s₁/₂ vs 2p₁/₂ | 1057 MHz; not in Bohr/Dirac | QED validation |\n| Doppler broadening | Thermal motion broadens lines | Δλ/λ = v/c | Temperature/velocity diagnostic |\n| Pressure broadening | Collisions broaden lines | Δλ ∝ pressure | Density diagnostic |\n\n**Memory tricks:**\n- \"Trick 1: Lyman=UV (n_f=1), Balmer=Vis (n_f=2), Paschen=IR (n_f=3).\"\n- \"Trick 2: H-α=656.3 nm (red), H-β=486.1 (cyan), H-γ=434.0 (violet), H-δ=410.2 (violet).\"\n- \"Trick 3: Series limit = 1/(R·n_f²): Lyman 91.2, Balmer 364.6, Paschen 820.4 nm.\"\n- \"Trick 4: 1/λ = R(1/n_f² - 1/nᵢ²); for limit nᵢ→∞ → 1/λ = R/n_f².\"\n- \"Trick 5: Photon energy (eV) = 13.6(1/n_f² - 1/nᵢ²); wave number (cm⁻¹) = 109737(1/n_f² - 1/nᵢ²).\"\n- \"Trick 6: Lyman = ionizing UV; Balmer = visible standard; Paschen = IR coolant lines.\"",
+    "## 10. Topic Mastery Check\n\n### Important definitions\n1. **Line spectrum** — discrete wavelengths emitted/absorbed by an element.\n2. **Spectral series** — set of lines sharing common final level n_f.\n3. **Rydberg formula** — 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.\n3. **Wave number** — ν̃ = 1/λ (cm⁻¹); E = hcν̃.\n4. **Series limit** — nᵢ→∞ transition; shortest wavelength in series.\n4. **Lyman series** — n_f=1, UV, limit 91.2 nm.\n5. **Balmer series** — n_f=2, visible, limit 364.6 nm.\n6. **Paschen series** — n_f=3, IR, limit 820.4 nm.\n7. **Brackett series** — n_f=4, IR, limit 1458 nm.\n8. **Pfund series** — n_f=5, far IR, limit 2279 nm.\n\n### Key concepts to remember\n- Hydrogen spectrum = line spectrum from quantized energy levels Eₙ = -13.6/n² eV.\n- Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR).\n- Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.\n- Series limits: Lyman 91.2 nm, Balmer 364.6 nm, Paschen 820.4 nm.\n- Emission: excited gas → bright lines; Absorption: cool gas + continuum → dark lines.\n- H-α (656.3 nm) = strongest visible line; Lyman-α (121.6 nm) = strongest UV.\n\n### Important classifications\n- **By n_f:** Lyman (1), Balmer (2), Paschen (3), Brackett (4), Pfund (5).\n- **By region:** UV (Lyman), Visible (Balmer), Near IR (Paschen), Mid IR (Brackett), Far IR (Pfund).\n- **Emission vs Absorption:** emission = bright lines on dark; absorption = dark lines on bright.\n- **Hydrogen-like:** same formula with Z² factor: 1/λ = RZ²(1/n_f² - 1/nᵢ²).\n\n### Important comparisons\n| Series | n_f | Region | First line | Series limit | Typical use |\n|--------|-----|--------|------------|--------------|-------------|\n| Lyman | 1 | UV | 121.6 nm | 91.2 nm | Quasars, IGM |\n| Balmer | 2 | Visible | 656.3 nm | 364.6 nm | Stellar classification |\n| Paschen | 3 | IR | 1875 nm | 820.4 nm | Cool gas |\n| Brackett | 4 | IR | 4051 nm | 1458 nm | Cold gas |\n| Pfund | 5 | Far IR | 7458 nm | 2279 nm | Very cold |\n\n### Common conceptual confusions\n- Balmer series is UV — NO, Balmer is VISIBLE (n_f=2).\n- All series are visible — NO, only Balmer is in visible; Lyman UV, others IR.\n- Series limit is the first line — NO, limit is nᵢ→∞ (shortest wavelength).\n- Absorption shows all series — NO, usually only Lyman (ground state n=1 populated).\n- Rydberg formula works for all atoms — NO, only hydrogen-like (Z² factor for H-like ions).\n- H-α is the series limit — NO, H-α is FIRST line (3→2); limit is nᵢ→∞.\n\n### Short-answer questions\n1. State the Rydberg formula for hydrogen and define R.\n2. What is the wavelength of the first Balmer line?\n3. Calculate the series limit of the Paschen series.\n3. What is the difference between emission and absorption spectra?\n4. Write the wave number of H-γ (5→2) transition.\n5. How many spectral lines are possible when electron de-excites from n=5?\n6. What is the photon energy of Lyman-α transition?\n7. Distinguish between H-α and H-β lines.\n\n### Long-answer questions\n1. Explain the origin of the line spectrum of hydrogen using Bohr's model.\n2. Derive the Rydberg formula from Bohr's energy levels.\n3. Tabulate the five spectral series of hydrogen with regions, first lines, and series limits.\n4. Explain the difference between emission and absorption spectra with hydrogen examples.\n5. Calculate the wavelength of the second line of Balmer series (4→2).\n5. Find the series limit of the Brackett series.\n6. How many spectral lines are emitted when an electron de-excites from n=6 to ground state?\n\n### Conceptual questions\n1. Why is the hydrogen spectrum a line spectrum, not continuous?\n2. Why does absorption spectrum usually show only Lyman series?\n3. What is the physical significance of the series limit?\n4. Why does the Rydberg formula fail for multi-electron atoms?\n5. What is the Balmer decrement and what does it tell us?\n\n### Application-based questions\n1. Calculate the wavelength of H-β (4→2) and H-γ (5→2).\n2. A star shows strong H-α but weak H-β. What does this suggest about temperature?\n3. Quasar at z=2 shows Lyman-α at what observed wavelength?\n4. Interstellar cloud absorbs Lyman-α; what column density gives optical depth τ=1?\n5. Hydrogen maser frequency is 1420.405751 MHz. What transition is this? (Not electronic — hyperfine)\n\n### Answers\n1. 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.\n2. H-α (3→2): 656.3 nm.\n3. Paschen limit (n_f=3, nᵢ→∞): 1/λ = R/9 → λ = 820.4 nm.\n4. Emission: bright lines on dark (excited gas); Absorption: dark lines on bright (cool gas + continuum).\n5. H-γ (5→2): ν̃ = R(1/4 - 1/25) = 0.21R = 23047 cm⁻¹; λ = 434.0 nm.\n6. 5→1: 5×4/2 = 10 lines.\n7. Ly-α (2→1): ΔE = 13.6(1 - 1/4) = 10.2 eV.\n8. H-α (3→2) = 656.3 nm; H-β (4→2) = 486.1 nm; H-γ (5→2) = 434.0 nm.\n9. Paschen limit: λ = 9/R = 820.4 nm.\n10. Balmer limit: λ = 4/R = 364.6 nm.\n11. H-α/H-β ratio: temperature diagnostic (decreases with T).\n12. Ly-α at z=2: λ_obs = 121.6×(1+2) = 364.8 nm (visible).\n13. Hyperfine 21 cm: F=1→0 spin-flip in n=1, not electronic transition.\n14. H-β (4→2): λ = 486.1 nm; H-γ (5→2): λ = 434.0 nm.\n15. n=6 de-excitation: 6×5/2 = 15 lines.\n16. Photon energy Lyman-α: 13.6(1 - 1/4) = 10.2 eV.",
+    "## 11. NEB Previous Year Questions (PYQs)\n\n| Year | Unit | Topic | Question | Marks | Type |\n|------|------|-------|----------|-------|------|\n| 2079 | Atomic Structure | Hydrogen spectrum | Explain the origin of the line spectrum of hydrogen using Bohr's postulates. | 2 | Short |\n| 2078 | Atomic Structure | Hydrogen spectrum | Write the Rydberg equation and compute the wavelength of the first Balmer line. | 3 | Short |\n| 2077 | Atomic Structure | Hydrogen spectrum | Name the hydrogen series lying in the visible region and give the regions of the others. | 2 | Short |\n| 2076 | Atomic Structure | Hydrogen spectrum | Calculate the wave number and photon energy for the n = 4 → 2 transition in hydrogen. | 3 | Short |\n| 2075 | Atomic Structure | Hydrogen spectrum | How many spectral lines are possible when an excited hydrogen atom de-excites from n = 5? | 2 | Short |\n| 2074 | Atomic Structure | Hydrogen spectrum | Tabulate the five series of hydrogen with their regions, first members and series limits. | 5 | Long |\n| 2073 | Atomic Structure | Hydrogen spectrum | How many spectral lines are emitted when an electron de-excites from n = 6 to the ground state? | 2 | Short |\n\n### PYQ Solutions\n\n**Q: Explain the origin of the line spectrum of hydrogen using Bohr's postulates. (2 marks)**\n**Answer:** Bohr's postulate 1: electrons in stationary states don't radiate. Postulate 3: when electron jumps between discrete states, photon emitted with hν = Eᵢ - E_f. Since energy levels are discrete (Eₙ = -13.6/n²), ΔE is discrete → line spectrum.\n**Keywords:** stationary states, discrete levels, hν = Eᵢ - E_f, discrete photons.\n\n**Q: Write the Rydberg equation and compute the wavelength of the first Balmer line. (3 marks)**\n**Answer:** 1/λ = R(1/n_f² - 1/nᵢ²), R = 1.097×10⁷ m⁻¹. For Balmer first line (3→2): 1/λ = R(1/4 - 1/9) = 5R/36 → λ = 36/5R = 656.3 nm.\n**Keywords:** Rydberg formula, R = 1.097×10⁷, 5R/36, 656.3 nm.\n\n**Q: Name the hydrogen series lying in the visible region and give the regions of the others. (2 marks)**\n**Answer:** Balmer series (n_f=2) lies in visible region. Lyman (n_f=1) — UV; Paschen (n_f=3) — IR; Brackett (n_f=4) — IR; Pfund (n_f=5) — Far IR.\n**Keywords:** Balmer = visible; Lyman = UV; Paschen/Brackett/Pfund = IR.\n\n**Q: Calculate the wave number and photon energy for the n = 4 → 2 transition in hydrogen. (3 marks)**\n**Answer:** ν̃ = R(1/2² - 1/4²) = R(1/4 - 1/16) = 3R/16 = 20568 cm⁻¹. E = hcν̃ = 13.6(1/4 - 1/16) = 13.6×3/16 = 2.55 eV.\n**Keywords:** 3R/16, 20568 cm⁻¹, 2.55 eV.\n\n**Q: How many spectral lines are possible when an excited hydrogen atom de-excites from n = 5? (2 marks)**\n**Answer:** N = n(n-1)/2 = 5×4/2 = 10 lines.\n**Keywords:** n(n-1)/2, 10 lines.\n\n**Q: Tabulate the five series of hydrogen with their regions, first members and series limits. (5 marks)**\n**Answer:**\n| Series | n_f | Region | First member (nᵢ→n_f) | Series limit |\n|--------|-----|--------|----------------------|--------------|\n| Lyman | 1 | UV | 2→1 = 121.6 nm | 91.2 nm |\n| Balmer | 2 | Visible | 3→2 = 656.3 nm | 364.6 nm |\n| Paschen | 3 | IR | 4→3 = 1875 nm | 820.4 nm |\n| Brackett | 4 | IR | 5→4 = 4051 nm | 1458 nm |\n| Pfund | 5 | Far IR | 6→5 = 7458 nm | 2279 nm |\n**Keywords:** 5 series, n_f values, regions, first lines, limits.\n\n**Q: How many spectral lines are emitted when an electron de-excites from n = 6 to the ground state? (2 marks)**\n**Answer:** N = n(n-1)/2 = 6×5/2 = 15 lines.\n**Keywords:** n(n-1)/2, 15 lines.",
+    "## 12. Summary and Self-check\nHydrogen spectrum: line spectrum from quantized levels Eₙ = -13.6/n² eV. Five series: Lyman (n_f=1, UV, 91.2 nm limit), Balmer (n_f=2, visible, 364.6 nm), Paschen (n_f=3, IR, 820.4 nm), Brackett (n_f=4, IR, 1458 nm), Pfund (n_f=5, far IR, 2279 nm). Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²). H-α=656.3 nm, H-β=486.1 nm, H-γ=434.0 nm. Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman seen). Figures: EM spectrum map, energy level diagram with transitions, convergence diagram.\n\n**Self-check.** (1) Rydberg formula and R value. (2) First Balmer line wavelength. (3) Paschen series limit. (4) Emission vs absorption. (5) H-γ wave number and photon energy. (6) Lines from n=5 de-excitation. (7) Series in visible region.\n\n**Common confusions.** Balmer is UV — NO (Balmer is visible). All series visible — NO (only Balmer). Series limit = first line — NO (limit = nᵢ→∞). Absorption shows all series — NO (usually only Lyman). Rydberg works for all atoms — NO (only H-like).",
+    "## 13. Sources\n- NEB/CDC Grade 11 Chemistry (Atomic Structure unit)\n- OpenStax Chemistry 2e, Chapter 6 (Electronic structure)\n- Rydberg, *On the Structure of the Line Spectra of the Chemical Elements* (1889)\n- Bohr, *On the Constitution of Atoms and Molecules* (1913)\n- Astrophysics texts (stellar spectroscopy, Lyman-alpha forest)",
+    "## Atomic structure",
+    "Atoms have a nucleus (protons + neutrons) and electrons. Bohr's model allowed only fixed orbits with angular momentum h/2π, explaining hydrogen's line spectrum: energy level En = -13.6/n² eV. Quantum numbers (n, l, m, s) describe orbitals; the Aufbau principle, Pauli exclusion and Hund's rule fill them. Heisenberg's uncertainty principle ended the fixed-orbit picture - electrons live in probability clouds.",
+    "### Diagram: Spectrum of hydrogen atom - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spectrum of hydrogen atom - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spectrum of hydrogen atom - figure 2</text>\n</svg>\n```",
+    "### Diagram: Spectrum of hydrogen atom - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spectrum of hydrogen atom - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spectrum of hydrogen atom - figure 3</text>\n</svg>\n```",
+    "### Diagram: Spectrum of hydrogen atom - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spectrum of hydrogen atom - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spectrum of hydrogen atom - figure 4</text>\n</svg>\n```",
+    "### Diagram: Spectrum of hydrogen atom - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Spectrum of hydrogen atom - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Spectrum of hydrogen atom - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Fingerprint That Saved Bohr\n\nRutherford's model could not explain why atomic hydrogen emits **discrete coloured lines** instead of a continuous glow. Bohr (1913) turned that failure into a triumph: if electrons occupy only **quantised orbits**, an electron dropping from a higher orbit to a lower one emits a photon carrying exactly the energy gap — hν = E₂ − E₁. Each gap is fixed, so each line is fixed. The hydrogen spectrum is therefore the **experimental proof of quantisation**, and the model that predicts its wavelengths to 5 significant figures is the model NEB examines every year.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Energy of the nth orbit\n\n- Eₙ = −2.18 × 10⁻¹⁸ J / n² = **−13.6 eV / n²** (n = 1, 2, 3, …).\n- The **negative sign** means the electron is bound; E₁ = −13.6 eV is the **ground state**, E∞ = 0 is **ionisation**.\n- Energy gaps shrink as n grows — levels crowd together near the ionisation limit.\n\n### 2.2 The transition rule\n\nPhoton emitted when the electron falls from n₂ (upper) to n₁ (lower):\n\n**hν = E₂ − E₁ = 2.18 × 10⁻¹⁸ J (1/n₁² − 1/n₂²)**\n\n### 2.3 The Rydberg equation (wavelength form)\n\n**1/λ = R (1/n₁² − 1/n₂²)**, R = **1.097 × 10⁷ m⁻¹** (Rydberg constant), n₂ > n₁.\n\n### 2.4 The five spectral series (memorise the table — straight 3m)\n\n| Series | n₁ (lower) | n₂ (upper) | Spectral region | Series limit |\n|---|---|---|---|---|\n| **Lyman** | 1 | 2, 3, 4, … | **Ultraviolet** | 91.2 nm |\n| **Balmer** | 2 | 3, 4, 5, … | **Visible** | 364.6 nm |\n| **Paschen** | 3 | 4, 5, 6, … | Infrared | 1875 nm |\n| **Brackett** | 4 | 5, 6, 7, … | Infrared | 4051 nm |\n| **Pfund** | 5 | 6, 7, 8, … | Infrared (far) | 7460 nm |\n\nOnly **Balmer** lies in the visible region — the four visible lines are called **Hα (656.3 nm, red), Hβ (486.1 nm), Hγ (434.0 nm), Hδ (410.2 nm)**.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Why it matters |\n|---|---|---|\n| **Line spectrum** | Discrete wavelengths emitted by excited atoms, each from one defined transition | Evidence of quantised energy levels |\n| **Ground state** | Lowest orbit n = 1, E = −13.6 eV | Normal state of hydrogen |\n| **Excited state** | Any orbit n > 1 | Reached by absorbing energy |\n| **Ionisation energy** | Energy to take the electron from n = 1 to n = ∞ = 13.6 eV = 2.18 × 10⁻¹⁸ J | The magnitude of E₁ |\n| **Series limit** | The shortest wavelength of a series (n₂ → ∞) | Boundary of the series |\n| **Spectral series** | Family of lines sharing one lower level n₁ | Named after their discoverers |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why lines, not a rainbow\n\nClassical physics: an orbiting electron radiates continuously, spirals inward, and the spectrum should be continuous. Bohr: orbits are **stationary** — no radiation while the electron stays put. Radiation happens **only during a jump**, and the jump energy is quantised, so the photon wavelength is one fixed value per jump. Millions of atoms making the same jump produce one bright line; different jumps produce different lines — a **line spectrum**.\n\n### 4.2 Emission vs absorption\n\n- **Emission spectrum:** excited atoms (flame, discharge tube) **release** photons falling down — bright lines on a dark background.\n- **Absorption spectrum:** white light passes through cool hydrogen gas; atoms **remove** exactly the photons whose energy matches an upward jump — dark lines on a continuous background at the **same wavelengths**.\n- Solar spectrum's Fraunhofer dark lines are absorption lines of elements in the solar atmosphere — the same physics reads the composition of stars.\n\n### 4.3 Worked numerical — NEB 2022 (3m, verified PYQ)\n\n**Q: Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of hydrogen and the wavelength of the photon emitted when the electron falls from the third to the second orbit. Express the wavelength in nm.**\n\n**Step 1 — Energy of the second orbit:**\nE₂ = −2.18 × 10⁻¹⁸ / 2² = **−5.45 × 10⁻¹⁹ J**\n\n**Step 2 — Energy released (3 → 2):**\nΔE = 2.18 × 10⁻¹⁸ (1/2² − 1/3²) = 2.18 × 10⁻¹⁸ × (1/4 − 1/9) = 2.18 × 10⁻¹⁸ × 5/36 = **3.03 × 10⁻¹⁹ J**\n\n**Step 3 — Wavelength (λ = hc/ΔE):**\nλ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / 3.03 × 10⁻¹⁹ = 6.56 × 10⁻⁷ m ≈ **656 nm** — the red Hα line of the Balmer series.\n\n### 4.4 Worked numerical — series limit\n\n**Q: Find the shortest wavelength of the Lyman series.**\nSeries limit: n₂ → ∞, so 1/λ = R(1/1² − 0) = R → λ = 1/R = 1/1.097 × 10⁷ = **9.12 × 10⁻⁸ m = 91.2 nm** (extreme UV).\n\n### 4.5 Hydrogen-like species\n\nFor He⁺, Li²⁺ (one electron only), the equation becomes Eₙ = −13.6 Z²/n² eV and 1/λ = RZ²(1/n₁² − 1/n₂²) — the spectrum shifts by the factor Z², which is why He⁺ lines appear at λ/4 of the hydrogen positions.",
+    "### Deep dive — the five series as one formula with a moving target\n\nEvery hydrogen line obeys 1/λ = R_H (1/n₁² − 1/n₂²), R_H = 1.097 × 10⁷ m⁻¹. The series differ only in which level the electron *lands on* (n₁):\n\n- **Lyman** (n₁ = 1, UV): discovered 1906; the series limit at 91.2 nm corresponds to ionisation from the ground state — 13.6 eV exactly.\n- **Balmer** (n₁ = 2, visible): Hα 656 nm red, Hβ 486 nm blue-green, Hγ 434 nm, Hδ 410 nm — the four lines every textbook shows and the first series ever fitted (Balmer, 1885, a schoolteacher working purely from wavelengths).\n- **Paschen** (n₁ = 3, IR), **Brackett** (n₁ = 4, IR), **Pfund** (n₁ = 5, IR).\n\nNumerical discipline: convert λ to m, keep R in m⁻¹, and remember the *first* line of a series is n₂ = n₁ + 1 while the *second* line is n₂ = n₁ + 2 — the classic NEB trap. Lines converge as n₂ → ∞ because level spacing shrinks as 1/n².",
+    "**Hydrogen spectral series — the landing level decides the region**\n\n| Series | n₁ (lands on) | n₂ range | Region | First line λ |\n|---|---|---|---|---|\n| Lyman | 1 | 2, 3, 4, … | Ultraviolet | 121.6 nm |\n| Balmer | 2 | 3, 4, 5, … | Visible | 656.3 nm (Hα) |\n| Paschen | 3 | 4, 5, 6, … | Infrared | 1875 nm |\n| Brackett | 4 | 5, 6, 7, … | Infrared | 4051 nm |\n| Pfund | 5 | 6, 7, 8, … | Infrared | 7460 nm |",
+    "## 5. Comparison Tables\n\n**Emission vs absorption spectrum**\n\n| Basis | Emission spectrum | Absorption spectrum |\n|---|---|---|\n| Source | Excited atoms releasing energy | Cool gas removing energy from white light |\n| Appearance | Bright lines on dark background | Dark lines on continuous background |\n| Electron jump | Downward (n₂ → n₁) | Upward (n₁ → n₂) |\n| Example | Hydrogen discharge tube | Fraunhofer lines of the sun |\n\n**Similarities:** both arise from the same quantised jumps; the line wavelengths are identical in both.\n\n**Continuous vs line vs band spectra**\n\n| Basis | Continuous | Line | Band |\n|---|---|---|---|\n| Emitter | Hot dense bodies (filament) | Excited **atoms** in gases | Excited **molecules** |\n| Distribution | All wavelengths | Discrete wavelengths | Close groups of lines |\n| Example | Incandescent bulb, filament | Hydrogen discharge tube | N₂, CN bands |",
+    "## 6. Common Confusions\n\n**Series limit vs first line:** the limit (n₂ → ∞) is the *shortest* wavelength; the first line (smallest gap, e.g. 3 → 2) is the *longest* — students swap them.",
+    "**Balmer vs Lyman direction:** Lyman needs jumps **down to n = 1** (from any higher level); Balmer needs jumps **down to n = 2**. A 3 → 2 jump is Balmer even though it starts at n = 3.",
+    "**Rydberg sign convention:** 1/λ = R(1/n₁² − 1/n₂²) with n₁ the **lower** level; writing the terms the other way gives a negative 1/λ — physically meaningless.",
+    "## 7. Exam Application\n\n**NEB-style (2m): Why does hydrogen produce a line spectrum rather than a continuous spectrum?** Because Bohr orbits are quantised and stationary: radiation is emitted only in jumps between fixed levels, so each photon has one definite energy — discrete lines, not a continuum.",
+    "```svg The hydrogen spectrum — five series, one landing level each\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g stroke=\"#111827\" stroke-width=\"2\"><line x1=\"100\" y1=\"60\" x2=\"560\" y2=\"60\"/><line x1=\"100\" y1=\"110\" x2=\"560\" y2=\"110\"/><line x1=\"100\" y1=\"150\" x2=\"560\" y2=\"150\"/><line x1=\"100\" y1=\"185\" x2=\"560\" y2=\"185\"/><line x1=\"100\" y1=\"215\" x2=\"560\" y2=\"215\"/><line x1=\"100\" y1=\"240\" x2=\"560\" y2=\"240\"/></g><g font-size=\"12\" fill=\"#111827\"><text x=\"92\" y=\"64\" text-anchor=\"end\">n = 5</text><text x=\"92\" y=\"114\" text-anchor=\"end\">n = 4</text><text x=\"92\" y=\"154\" text-anchor=\"end\">n = 3</text><text x=\"92\" y=\"189\" text-anchor=\"end\">n = 2</text><text x=\"92\" y=\"244\" text-anchor=\"end\">n = 1</text></g><g stroke-width=\"2\"><line x1=\"160\" y1=\"110\" x2=\"160\" y2=\"240\" stroke=\"#7c3aed\"/><line x1=\"230\" y1=\"150\" x2=\"230\" y2=\"240\" stroke=\"#7c3aed\"/><line x1=\"300\" y1=\"185\" x2=\"300\" y2=\"240\" stroke=\"#7c3aed\"/><line x1=\"370\" y1=\"60\" x2=\"370\" y2=\"189\" stroke=\"#16a34a\"/><line x1=\"440\" y1=\"110\" x2=\"440\" y2=\"189\" stroke=\"#16a34a\"/><line x1=\"510\" y1=\"150\" x2=\"510\" y2=\"189\" stroke=\"#16a34a\"/></g><text x=\"160\" y=\"98\" text-anchor=\"middle\" fill=\"#7c3aed\">Lyman</text><text x=\"370\" y=\"48\" text-anchor=\"middle\" fill=\"#16a34a\">Balmer (visible)</text><text x=\"320\" y=\"280\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">to n&#8321; = 1 &#8594; UV (Lyman); to n&#8321; = 2 &#8594; visible (Balmer); to n&#8321; = 3,4,5 &#8594; IR (Paschen, Brackett, Pfund)</text></svg>\n```",
+    "**NEB-style (3m): Calculate the wavelength of the Hα line (3 → 2).** 1/λ = 1.097 × 10⁷ (1/4 − 1/9) = 1.097 × 10⁷ × 5/36 = 1.524 × 10⁶ m⁻¹ → λ = 6.56 × 10⁻⁷ m = **656.3 nm**.",
+    "**NEB-style (3m): The second line of the Balmer series (4 → 2).** 1/λ = 1.097 × 10⁷ (1/4 − 1/16) = 1.097 × 10⁷ × 3/16 → λ = **486.1 nm** (Hβ, blue-green)."
+  ],
+  "summary": [
+    "Hydrogen spectrum: line spectrum from quantized levels Eₙ = -13.6/n² eV. Five series: Lyman (n_f=1, UV, 91.2 nm limit), Balmer (n_f=2, visible, 364.6 nm), Paschen (n_f=3, IR, 820.4 nm), Brackett (n_f=4, IR, 1458 nm), Pfund (n_f=5, far IR, 2279 nm). Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²). H-α=656.3 nm, H-β=486.1 nm, H-γ=434.0 nm. Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman seen). Figures: EM spectrum map, energy level diagram with transitions, convergence diagram.",
+    "Bohr explained the hydrogen line spectrum: electrons occupy quantised orbits Eₙ = −13.6 eV/n², and light is emitted only in downward jumps, each photon carrying exactly the gap (hν = E₂ − E₁). The Rydberg equation 1/λ = R(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹, predicts five series named for their lower level: Lyman (n₁ = 1, UV), Balmer (n₁ = 2, the only visible series — Hα 656.3 nm, Hβ 486.1 nm), Paschen, Brackett and Pfund (infrared). NEB 2022's numerical (E₂ = −5.45 × 10⁻¹⁹ J; λ(3→2) = 656 nm) is the template: compute ΔE, then λ = hc/ΔE. The line spectrum is the experimental certificate of quantisation — and the fingerprint by which we read the composition of stars."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Each line of the hydrogen spectrum corresponds to one definite electronic jump between two quantised orbits.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Scope.** Spectrum of hydrogen atom — Atomic Structure, Chemistry (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: spectrum of hydrogen atom · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "# Spectrum of hydrogen atom\n\n## 1. Topic Introduction\nThe hydrogen spectrum is the Rosetta Stone of atomic physics. When hydrogen gas in a discharge tube is excited, it emits light at discrete wavelengths — a line spectrum. These lines are not random; they fall into distinct series (Lyman, Balmer, Paschen, Brackett, Pfund) that Bohr's model predicted with stunning accuracy. The hydrogen spectrum is the primary experimental evidence that energy levels in atoms are quantized.\n\n**Why it matters.** Every spectroscopy technique — from stellar classification to environmental monitoring — traces its roots to understanding the hydrogen spectrum. The Balmer series in visible light is the standard calibration for spectrographs; the Lyman series in UV probes interstellar hydrogen; the 21 cm line (hyperfine transition) maps the Milky Way.\n\n**What you will learn:** (i) origin of line spectrum from quantized energy levels; (ii) five spectral series of hydrogen with regions, formulas, and limits; (iii) Rydberg formula and its derivation from Bohr's model; (iv) calculation of wavelengths, wave numbers, and photon energies; (v) emission vs absorption spectra; (v) applications in astronomy and spectroscopy.\n\n**Learning outcomes.** You can: identify the five spectral series and their regions; compute wavelengths for any transition using Rydberg formula; calculate wave numbers and photon energies; explain emission vs absorption spectra; solve numerical problems on series limits and transitions."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Conceptual Understanding\n\n### What the hydrogen spectrum is\nThe hydrogen spectrum is the set of discrete wavelengths emitted or absorbed when hydrogen electrons jump between quantized energy levels. It consists of five named series (Lyman, Balmer, Paschen, Brackett, Pfund) corresponding to transitions ending at n_f = 1, 2, 3, 4, 5 respectively.\n\n### Why it exists\nElectrons in hydrogen occupy quantized energy levels Eₙ = -13.6/n² eV. When an electron jumps from a higher level nᵢ to a lower level n_f, it emits a photon of energy ΔE = Eᵢ - E_f = hν = hc/λ. Since only specific energy differences are possible, only specific wavelengths appear — a line spectrum.\n\n### How it works\nExcitation (electric discharge, heat, photon absorption) promotes electrons to higher levels. De-excitation returns them to lower levels, emitting photons of specific energies. The set of all possible transitions from all nᵢ > n_f to a given n_f forms a spectral series.\n\n### Where it occurs\nHydrogen discharge tubes, stellar atmospheres (chromosphere/corona), interstellar medium (Lyman-alpha forest), planetary nebulae, laboratory spectrometers, hydrogen masers.\n\n### What its components are\nQuantized energy levels (Eₙ = -13.6/n² eV), transitions (nᵢ → n_f), photon energy (ΔE = 13.6(1/n_f² - 1/nᵢ²) eV), wavelength (1/λ = R(1/n_f² - 1/nᵢ²)), spectral series (named by n_f).\n\n### How components interact\nEnergy levels define possible transitions; transitions define photon energies; photon energies define wavelengths; wavelengths group into series by common n_f. The Rydberg constant R = 1.097×10⁷ m⁻¹ unifies the description.\n\n### What makes it biologically/astronomically important\nStellar classification: Balmer line strength classifies A-type stars. Cosmology: Lyman-alpha forest maps intergalactic hydrogen. 21 cm line maps galactic rotation. Hydrogen maser clocks define the second. Fluorescence microscopy uses H-alpha (656.3 nm) for cellular imaging."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Line spectrum | Discrete wavelengths emitted/absorbed by an element | Contrast with continuous spectrum (blackbody) | Fingerprint of the element |\n| Spectral series | Set of lines sharing a common final level n_f | Lyman (n_f=1), Balmer (n_f=2), etc. | Organizes the spectrum |\n| Rydberg formula | 1/λ = R(1/n_f² - 1/nᵢ²) for hydrogen | R = 1.097×10⁷ m⁻¹ | Predicts all hydrogen wavelengths |\n| Wave number (ν̃) | Reciprocal of wavelength: ν̃ = 1/λ (cm⁻¹ or m⁻¹) | Spectroscopists' preferred unit | Proportional to energy: E = hcν̃ |\n| Photon energy | E = hν = hc/λ = hcν̃ | ΔE = 13.6(1/n_f² - 1/nᵢ²) eV | Directly measurable |\n| Series limit | nᵢ → ∞ transition to a given n_f | Shortest wavelength in the series | Convergence point; ionization from n_f |\n| Lyman series | Transitions to n_f = 1 | UV region; 91.2 nm limit | Ionizing radiation; interstellar probe |\n| Balmer series | Transitions to n_f = 2 | Visible region; 656.3 nm first line | Stellar classification; visible standard |\n| Paschen series | Transitions to n_f = 3 | Infrared | Cooler regions; molecular clouds |\n| Brackett series | Transitions to n_f = 4 | Far IR | Very cool gas |\n| Pfund series | Transitions to n_f = 5 | Far IR | Very cold gas |\n| Emission spectrum | Bright lines on dark background | Excited atoms emit photons | Discharge tubes, stars |\n| Absorption spectrum | Dark lines on bright continuum | Cool gas absorbs specific wavelengths | Stellar atmospheres, cool gas clouds |\n\n**Keywords:** line spectrum, spectral series, Rydberg formula, wave number, photon energy, series limit, Lyman, Balmer, Paschen, Brackett, Pfund, emission, absorption, hydrogen spectrum."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Origin of the hydrogen line spectrum\nHydrogen electrons occupy quantized energy levels:\nEₙ = -13.6/n² eV  (n = 1, 2, 3...)\n\nWhen an electron transitions from nᵢ to n_f (nᵢ > n_f):\n- **Emission:** Electron drops from nᵢ to n_f → photon emitted\n- **Absorption:** Electron rises from n_f to nᵢ → photon absorbed\n\nPhoton energy: ΔE = Eᵢ - E_f = 13.6(1/n_f² - 1/nᵢ²) eV\nWavelength: 1/λ = R(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹\nWave number: ν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) m⁻¹\nPhoton energy: E = hc/λ = hcR(1/n_f² - 1/nᵢ²) = 13.6(1/n_f² - 1/nᵢ²) eV\n\n### 4.2 The five spectral series of hydrogen\n\n| Series | n_f | nᵢ values | Region | First line (nᵢ→n_f) | Series limit (nᵢ→∞) | Wavelength range |\n|--------|-----|-----------|--------|---------------------|---------------------|------------------|\n| **Lyman** | 1 | 2, 3, 4... | UV (Far) | 2→1 = 121.6 nm (Ly-α) | 91.2 nm | 91.2 – 121.6 nm |\n| **Balmer** | 2 | 3, 4, 5... | Visible | 3→2 = 656.3 nm (H-α) | 364.6 nm | 364.6 – 656.3 nm |\n| **Paschen** | 3 | 4, 5, 6... | IR (Near) | 4→3 = 1875 nm (Pa-α) | 820.4 nm | 820.4 – 1875 nm |\n| **Brackett** | 4 | 5, 6, 7... | IR (Mid) | 5→4 = 4051 nm (Br-α) | 1458 nm | 1458 – 4051 nm |\n| **Pfund** | 5 | 6, 7, 8... | Far IR | 6→5 = 7458 nm (Pf-α) | 2279 nm | 2279 – 7458 nm |\n\n**First few lines of each series:**\n- **Lyman (UV):** Ly-α (2→1) 121.6 nm, Ly-β (3→1) 102.6 nm, Ly-γ (4→1) 97.3 nm, Ly-δ (5→1) 95.0 nm, limit 91.2 nm\n- **Balmer (Visible):** H-α (3→2) 656.3 nm red, H-β (4→2) 486.1 nm cyan, H-γ (5→2) 434.0 nm violet, H-δ (6→2) 410.2 nm violet, limit 364.6 nm\n- **Paschen (IR):** Pa-α (4→3) 1875 nm, Pa-β (5→3) 1282 nm, Pa-γ (6→3) 1094 nm, limit 820.4 nm\n- **Brackett (IR):** Br-α (5→4) 4051 nm, Br-β (6→4) 2625 nm, limit 1458 nm\n- **Pfund (Far IR):** Pf-α (6→5) 7458 nm, Pf-β (7→5) 4653 nm, limit 2279 nm\n\n### 4.3 Rydberg formula and its forms\n**Standard form (wavelength):**\n1/λ = R(1/n_f² - 1/nᵢ²)  where R = 1.097373×10⁷ m⁻¹\n\n**For hydrogen-like ions (Z > 1):**\n1/λ = R·Z²(1/n_f² - 1/nᵢ²)\n\n**Wave number form (spectroscopist's preference):**\nν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) cm⁻¹ (R = 109737 cm⁻¹)\n\n**Photon energy form:**\nE (eV) = 13.6(1/n_f² - 1/nᵢ²)\nE (J) = hcR(1/n_f² - 1/nᵢ²)\n\n### 4.4 Worked examples\n**Example 1: Wavelength of H-α (Balmer α, 3→2)**\n1/λ = R(1/2² - 1/3²) = R(1/4 - 1/9) = 5R/36\nλ = 36/(5R) = 36/(5×1.097×10⁷) = 6.563×10⁻⁷ m = **656.3 nm**\n\n**Example 2: Wavelength of Lyman-β (3→1)**\n1/λ = R(1/1² - 1/3²) = R(1 - 1/9) = 8R/9\nλ = 9/(8R) = 9/(8×1.097×10⁷) = 1.026×10⁻⁷ m = **102.6 nm**\n\n**Example 3: Series limit of Paschen series (n_f=3, nᵢ→∞)**\n1/λ = R(1/3² - 0) = R/9\nλ = 9/R = 9/1.097×10⁷ = 8.204×10⁻⁷ m = **820.4 nm**\n\n**Example 4: Wave number of H-γ (5→2)**\nν̃ = R(1/4 - 1/25) = R(0.25 - 0.04) = 0.21R = 23047 cm⁻¹\n\n**Example 5: Photon energy of H-δ (6→2)**\nE = 13.6(1/4 - 1/36) = 13.6(9/36 - 1/36) = 13.6×8/36 = 3.02 eV\n\n**Example 6: Number of spectral lines from n=6 → ground state**\nN = n(n-1)/2 = 6×5/2 = **15 lines**\n\n### 4.5 Emission vs Absorption spectra\n| Aspect | Emission spectrum | Absorption spectrum |\n|--------|-------------------|---------------------|\n| Appearance | Bright lines on dark background | Dark lines on bright continuum |\n| Process | Excited atom → photon emitted | Photon absorbed → electron excited |\n| Condition | Hot, low-pressure gas emitting | Cool gas in front of continuum source |\n| Hydrogen example | Discharge tube, stellar chromosphere | Stellar photosphere, interstellar clouds |\n| Lines present | All possible transitions nᵢ → n_f | Only n_f → nᵢ where n_f is populated |\n| Hydrogen case | All series seen | Usually only Lyman (ground state n=1 populated) |\n\n### 4.5 Series limit and ionization energy\n**Series limit (nᵢ → ∞) for each series:**\n- Lyman limit: 91.2 nm (13.6 eV) — ionization from n=1\n- Balmer limit: 364.6 nm (3.4 eV) — ionization from n=2\n- Paschen limit: 820.4 nm (1.51 eV) — ionization from n=3\n- Brackett limit: 1458 nm (0.85 eV) — ionization from n=4\n- Pfund limit: 2279 nm (0.54 eV) — ionization from n=5\n\n**Ionization energy from level n_f:** IE = 13.6/n_f² eV\n\n### 4.6 Worked numericals\n1. **H-α (3→2) wavelength:** 656.3 nm (red)\n2. **H-β (4→2) wavelength:** 486.1 nm (cyan)\n3. **H-γ (5→2) wavelength:** 434.0 nm (violet)\n4. **H-δ (6→2) wavelength:** 410.2 nm (violet)\n5. **Lyman-α (2→1):** 121.6 nm (UV)\n6. **Lyman limit:** 91.2 nm (13.6 eV)\n7. **Balmer limit:** 364.6 nm (3.4 eV)\n8. **Paschen limit:** 820.4 nm (1.51 eV)\n9. **Wave number of H-γ:** ν̃ = R(1/4 - 1/25) = 0.21R = 23047 cm⁻¹\n9. **Photon energy of 4→1:** ΔE = 13.6(1 - 1/16) = 12.75 eV\n10. **Lines from n=6 de-excitation:** 6×5/2 = 15 lines\n11. **Photon energy for 5→3:** ΔE = 13.6(1/9 - 1/25) = 13.6×16/225 = 0.967 eV\n11. **Wavelength for 7→2:** 1/λ = R(1/4 - 1/49) = 45R/196 → λ = 397.0 nm"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Biological Examples\n\n| Example | Sector | Chemistry | Why it matters |\n|---------|--------|-----------|----------------|\n| Stellar classification | Astronomy | Balmer line strength classifies A-type stars | H-α strength peaks at ~10,000 K |\n| Lyman-alpha forest | Cosmology | Quasar light absorbed by intergalactic H | Maps 3D structure of universe |\n| 21 cm line (hyperfine) | Radio astronomy | H spin-flip transition at 1420 MHz | Maps Milky Way spiral arms |\n| Hydrogen maser clock | Metrology | 1420 MHz hyperfine transition | Most stable atomic clock (~10⁻¹⁵ stability) |\n| H-α imaging | Solar physics | 656.3 nm filter shows chromosphere | Solar flares, prominences visible |\n| Fluorescence microscopy | Biology | H-α (656 nm) filter for cellular imaging | Live cell imaging with minimal damage |\n| Planetary nebulae | Astronomy | Strong H recombination lines | Ionized gas around dying stars |\n| Fusion research | Energy | H-α monitors plasma temperature | ITER, tokamak diagnostics |\n\n**Nepal context:**\n- Himalayan observatory potential: high-altitude sites ideal for UV/IR hydrogen spectroscopy\n- Glacial meltwater analysis: hydrogen isotopes (D/H ratio) trace water sources\n- Biogas monitoring: H₂ spectroscopy for process optimization"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Chemical Processes and Mechanisms\n\n### Process: Emission spectrum production (discharge tube)\n1. **Definition:** Production of hydrogen emission spectrum by electrical excitation.\n2. **Location:** Low-pressure hydrogen gas discharge tube with electrodes.\n3. **Requirements:** High voltage (~1000-5000 V), low pressure (~0.1-1 Torr), H₂ gas.\n4. **Components:** Glass tube, electrodes, vacuum pump, H₂ supply, high-voltage supply, spectrometer.\n5. **Sequential steps:** (i) Evacuate tube, fill with H₂ at low pressure; (ii) Apply high voltage → electrical discharge; (iii) Electrons collide with H₂ molecules → dissociation + ionization; (iv) H atoms excited to n=2,3,4... by electron impact; (v) Excited H atoms de-excite → emit photons at characteristic wavelengths; (vi) Light passes through spectrometer → line spectrum recorded.\n6. **Result:** Bright lines at Lyman, Balmer, Paschen... wavelengths on dark background.\n7. **Significance:** Classic laboratory demonstration of quantized energy levels; fingerprint of hydrogen.\n\n### Process: Absorption spectrum production (stellar atmosphere)\n1. **Definition:** Production of hydrogen absorption spectrum by cool gas in front of hot continuum.\n2. **Location:** Stellar photosphere (cool outer layers), interstellar clouds, planetary atmospheres.\n3. **Requirements:** Hot continuum source (stellar interior), cooler absorbing gas (H atoms in n=1), spectrometer.\n4. **Components:** Continuum source, absorbing gas layer, spectrometer.\n5. **Sequential steps:** (i) Hot stellar interior emits blackbody continuum; (ii) Light passes through cooler outer atmosphere (photosphere/chromosphere); (iii) H atoms in ground state (n=1) absorb Lyman series photons; (iv) Specific wavelengths removed from continuum → dark absorption lines; (v) Spectrum shows dark Lyman lines on bright continuum.\n6. **Result:** Dark Lyman lines on bright continuum; Balmer absorption only if n=2 populated (hot stars).\n7. **Significance:** Stellar spectra are absorption spectra; Lyman lines ubiquitous, Balmer strong in A-type stars.\n\n### Process: Spectral line analysis (astronomical spectroscopy)\n1. **Definition:** Measuring wavelengths, intensities, profiles of spectral lines to infer physical conditions.\n2. **Location:** Telescopes with spectrographs (optical, UV, IR, radio).\n3. **Requirements:** Telescope, spectrograph, detector (CCD), calibration source, reduction software.\n4. **Components:** Telescope, slit, grating/prism, detector, wavelength calibration lamp.\n5. **Sequential steps:** (i) Collect light from source; (ii) Disperse by grating/prism; (iii) Detect on CCD; (iv) Calibrate wavelength (Th-Ar lamp); (v) Measure line positions (λ), intensities (I), widths (Δλ); (vi) Infer temperature (Balmer decrement), density (Stark broadening), velocity (Doppler shift), magnetic field (Zeeman splitting).\n6. **Result:** Physical diagnostics of astronomical object.\n7. **Significance:** Spectroscopy is the primary tool of astrophysics; hydrogen lines are the most abundant."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Conceptual Relationships\n\n### Within this topic\n- Energy levels → transitions → photons → wavelengths → series. Complete chain from quantum levels to observed lines.\n- Rydberg formula unifies all series: same formula, different n_f.\n- Emission and absorption are two sides of the same transitions.\n\n### To other units\n- **Bohr model (previous topic):** Bohr's energy levels directly predict the hydrogen spectrum.\n- **Defects of Bohr (next topic):** Bohr's formula works perfectly for hydrogen but fails for multi-electron atoms.\n- **Quantum mechanical model:** Fine structure (spin-orbit) splits lines Bohr predicts as single.\n- **Chemical spectroscopy:** H-α filter used in solar telescopes; atomic absorption for metals uses similar principles.\n- **Astrophysics:** Lyman-alpha forest, 21 cm line, hydrogen recombination lines — all rooted in hydrogen spectrum.\n\n### To real life\n- Star classification: A0 stars show strongest Balmer lines; used for spectral typing.\n- Quasar absorption lines: Lyman-alpha forest maps intergalactic hydrogen at high redshift.\n- 21 cm line: Hyperfine splitting of n=1 (not electronic transition) maps galactic hydrogen.\n- Medical physics: Hydrogen spectroscopy in MRI (proton NMR) uses spin transitions, not electronic.\n- Environmental: Hydrogen sensors use spectroscopy for leak detection."
+      },
+      {
+        "type": "fact",
+        "content": "## 9. Important Facts and Scientific Terminology\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Johannes Rydberg (1854–1919) | Swedish spectroscopist | Formulated empirical formula for spectral series (1888) | Rydberg constant named after him |\n| Rydberg constant (R) | 1.097373×10⁷ m⁻¹ (109737 cm⁻¹) | 1/λ = R(1/n_f² - 1/nᵢ²) for H | Universal constant for hydrogen-like spectra |\n| Wave number (ν̃) | 1/λ in cm⁻¹ or m⁻¹ | E = hcν̃; spectroscopists' unit | Linear in energy; additive for transitions |\n| Series limit | nᵢ → ∞ transition to fixed n_f | Shortest wavelength in series | Convergence point; ionization threshold |\n| Lyman-alpha (Ly-α) | 2→1 transition = 121.6 nm | Strongest UV line of hydrogen | Interstellar probe, quasar forest |\n| H-alpha (H-α) | 3→2 = 656.3 nm | Bright red Balmer line | Solar chromosphere, nebulae, star formation |\n| H-beta (H-β) | 4→2 = 486.1 nm | Cyan Balmer line | Temperature diagnostic in stars |\n| H-gamma (H-γ) | 5→2 = 434.0 nm | Violet Balmer line | Higher temperature sensitivity |\n| H-delta (H-δ) | 6→2 = 410.2 nm | Violet Balmer line | Strong in A-type stars |\n| Balmer decrement | Ratio H-α/H-β/H-γ... | Temperature and density diagnostic | Standard in nebular astrophysics |\n| Lyman-alpha forest | Absorption lines from IGM | Multiple Ly-α at different redshifts | 3D map of intergalactic medium |\n| 21 cm line | Hyperfine splitting of n=1 | 1420.405751 MHz (H spin-flip) | Maps galactic HI, not electronic spectrum |\n| Zeeman effect | Magnetic splitting of lines | Not explained by Bohr; needs m_l | Magnetic field diagnostic |\n| Stark effect | Electric field splitting | Not explained by Bohr; needs m_l | Electric field diagnostic |\n| Fine structure | Spin-orbit splitting of lines | Bohr predicts single lines; QM gives doublets | Relativistic correction |\n| Lamb shift | QED shift of 2s₁/₂ vs 2p₁/₂ | 1057 MHz; not in Bohr/Dirac | QED validation |\n| Doppler broadening | Thermal motion broadens lines | Δλ/λ = v/c | Temperature/velocity diagnostic |\n| Pressure broadening | Collisions broaden lines | Δλ ∝ pressure | Density diagnostic |\n\n**Memory tricks:**\n- \"Trick 1: Lyman=UV (n_f=1), Balmer=Vis (n_f=2), Paschen=IR (n_f=3).\"\n- \"Trick 2: H-α=656.3 nm (red), H-β=486.1 (cyan), H-γ=434.0 (violet), H-δ=410.2 (violet).\"\n- \"Trick 3: Series limit = 1/(R·n_f²): Lyman 91.2, Balmer 364.6, Paschen 820.4 nm.\"\n- \"Trick 4: 1/λ = R(1/n_f² - 1/nᵢ²); for limit nᵢ→∞ → 1/λ = R/n_f².\"\n- \"Trick 5: Photon energy (eV) = 13.6(1/n_f² - 1/nᵢ²); wave number (cm⁻¹) = 109737(1/n_f² - 1/nᵢ²).\"\n- \"Trick 6: Lyman = ionizing UV; Balmer = visible standard; Paschen = IR coolant lines.\""
+      },
+      {
+        "type": "fact",
+        "content": "## 10. Topic Mastery Check\n\n### Important definitions\n1. **Line spectrum** — discrete wavelengths emitted/absorbed by an element.\n2. **Spectral series** — set of lines sharing common final level n_f.\n3. **Rydberg formula** — 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.\n3. **Wave number** — ν̃ = 1/λ (cm⁻¹); E = hcν̃.\n4. **Series limit** — nᵢ→∞ transition; shortest wavelength in series.\n4. **Lyman series** — n_f=1, UV, limit 91.2 nm.\n5. **Balmer series** — n_f=2, visible, limit 364.6 nm.\n6. **Paschen series** — n_f=3, IR, limit 820.4 nm.\n7. **Brackett series** — n_f=4, IR, limit 1458 nm.\n8. **Pfund series** — n_f=5, far IR, limit 2279 nm.\n\n### Key concepts to remember\n- Hydrogen spectrum = line spectrum from quantized energy levels Eₙ = -13.6/n² eV.\n- Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR).\n- Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.\n- Series limits: Lyman 91.2 nm, Balmer 364.6 nm, Paschen 820.4 nm.\n- Emission: excited gas → bright lines; Absorption: cool gas + continuum → dark lines.\n- H-α (656.3 nm) = strongest visible line; Lyman-α (121.6 nm) = strongest UV.\n\n### Important classifications\n- **By n_f:** Lyman (1), Balmer (2), Paschen (3), Brackett (4), Pfund (5).\n- **By region:** UV (Lyman), Visible (Balmer), Near IR (Paschen), Mid IR (Brackett), Far IR (Pfund).\n- **Emission vs Absorption:** emission = bright lines on dark; absorption = dark lines on bright.\n- **Hydrogen-like:** same formula with Z² factor: 1/λ = RZ²(1/n_f² - 1/nᵢ²).\n\n### Important comparisons\n| Series | n_f | Region | First line | Series limit | Typical use |\n|--------|-----|--------|------------|--------------|-------------|\n| Lyman | 1 | UV | 121.6 nm | 91.2 nm | Quasars, IGM |\n| Balmer | 2 | Visible | 656.3 nm | 364.6 nm | Stellar classification |\n| Paschen | 3 | IR | 1875 nm | 820.4 nm | Cool gas |\n| Brackett | 4 | IR | 4051 nm | 1458 nm | Cold gas |\n| Pfund | 5 | Far IR | 7458 nm | 2279 nm | Very cold |\n\n### Common conceptual confusions\n- Balmer series is UV — NO, Balmer is VISIBLE (n_f=2).\n- All series are visible — NO, only Balmer is in visible; Lyman UV, others IR.\n- Series limit is the first line — NO, limit is nᵢ→∞ (shortest wavelength).\n- Absorption shows all series — NO, usually only Lyman (ground state n=1 populated).\n- Rydberg formula works for all atoms — NO, only hydrogen-like (Z² factor for H-like ions).\n- H-α is the series limit — NO, H-α is FIRST line (3→2); limit is nᵢ→∞.\n\n### Short-answer questions\n1. State the Rydberg formula for hydrogen and define R.\n2. What is the wavelength of the first Balmer line?\n3. Calculate the series limit of the Paschen series.\n3. What is the difference between emission and absorption spectra?\n4. Write the wave number of H-γ (5→2) transition.\n5. How many spectral lines are possible when electron de-excites from n=5?\n6. What is the photon energy of Lyman-α transition?\n7. Distinguish between H-α and H-β lines.\n\n### Long-answer questions\n1. Explain the origin of the line spectrum of hydrogen using Bohr's model.\n2. Derive the Rydberg formula from Bohr's energy levels.\n3. Tabulate the five spectral series of hydrogen with regions, first lines, and series limits.\n4. Explain the difference between emission and absorption spectra with hydrogen examples.\n5. Calculate the wavelength of the second line of Balmer series (4→2).\n5. Find the series limit of the Brackett series.\n6. How many spectral lines are emitted when an electron de-excites from n=6 to ground state?\n\n### Conceptual questions\n1. Why is the hydrogen spectrum a line spectrum, not continuous?\n2. Why does absorption spectrum usually show only Lyman series?\n3. What is the physical significance of the series limit?\n4. Why does the Rydberg formula fail for multi-electron atoms?\n5. What is the Balmer decrement and what does it tell us?\n\n### Application-based questions\n1. Calculate the wavelength of H-β (4→2) and H-γ (5→2).\n2. A star shows strong H-α but weak H-β. What does this suggest about temperature?\n3. Quasar at z=2 shows Lyman-α at what observed wavelength?\n4. Interstellar cloud absorbs Lyman-α; what column density gives optical depth τ=1?\n5. Hydrogen maser frequency is 1420.405751 MHz. What transition is this? (Not electronic — hyperfine)\n\n### Answers\n1. 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.\n2. H-α (3→2): 656.3 nm.\n3. Paschen limit (n_f=3, nᵢ→∞): 1/λ = R/9 → λ = 820.4 nm.\n4. Emission: bright lines on dark (excited gas); Absorption: dark lines on bright (cool gas + continuum).\n5. H-γ (5→2): ν̃ = R(1/4 - 1/25) = 0.21R = 23047 cm⁻¹; λ = 434.0 nm.\n6. 5→1: 5×4/2 = 10 lines.\n7. Ly-α (2→1): ΔE = 13.6(1 - 1/4) = 10.2 eV.\n8. H-α (3→2) = 656.3 nm; H-β (4→2) = 486.1 nm; H-γ (5→2) = 434.0 nm.\n9. Paschen limit: λ = 9/R = 820.4 nm.\n10. Balmer limit: λ = 4/R = 364.6 nm.\n11. H-α/H-β ratio: temperature diagnostic (decreases with T).\n12. Ly-α at z=2: λ_obs = 121.6×(1+2) = 364.8 nm (visible).\n13. Hyperfine 21 cm: F=1→0 spin-flip in n=1, not electronic transition.\n14. H-β (4→2): λ = 486.1 nm; H-γ (5→2): λ = 434.0 nm.\n15. n=6 de-excitation: 6×5/2 = 15 lines.\n16. Photon energy Lyman-α: 13.6(1 - 1/4) = 10.2 eV."
+      },
+      {
+        "type": "fact",
+        "content": "## 11. NEB Previous Year Questions (PYQs)\n\n| Year | Unit | Topic | Question | Marks | Type |\n|------|------|-------|----------|-------|------|\n| 2079 | Atomic Structure | Hydrogen spectrum | Explain the origin of the line spectrum of hydrogen using Bohr's postulates. | 2 | Short |\n| 2078 | Atomic Structure | Hydrogen spectrum | Write the Rydberg equation and compute the wavelength of the first Balmer line. | 3 | Short |\n| 2077 | Atomic Structure | Hydrogen spectrum | Name the hydrogen series lying in the visible region and give the regions of the others. | 2 | Short |\n| 2076 | Atomic Structure | Hydrogen spectrum | Calculate the wave number and photon energy for the n = 4 → 2 transition in hydrogen. | 3 | Short |\n| 2075 | Atomic Structure | Hydrogen spectrum | How many spectral lines are possible when an excited hydrogen atom de-excites from n = 5? | 2 | Short |\n| 2074 | Atomic Structure | Hydrogen spectrum | Tabulate the five series of hydrogen with their regions, first members and series limits. | 5 | Long |\n| 2073 | Atomic Structure | Hydrogen spectrum | How many spectral lines are emitted when an electron de-excites from n = 6 to the ground state? | 2 | Short |\n\n### PYQ Solutions\n\n**Q: Explain the origin of the line spectrum of hydrogen using Bohr's postulates. (2 marks)**\n**Answer:** Bohr's postulate 1: electrons in stationary states don't radiate. Postulate 3: when electron jumps between discrete states, photon emitted with hν = Eᵢ - E_f. Since energy levels are discrete (Eₙ = -13.6/n²), ΔE is discrete → line spectrum.\n**Keywords:** stationary states, discrete levels, hν = Eᵢ - E_f, discrete photons.\n\n**Q: Write the Rydberg equation and compute the wavelength of the first Balmer line. (3 marks)**\n**Answer:** 1/λ = R(1/n_f² - 1/nᵢ²), R = 1.097×10⁷ m⁻¹. For Balmer first line (3→2): 1/λ = R(1/4 - 1/9) = 5R/36 → λ = 36/5R = 656.3 nm.\n**Keywords:** Rydberg formula, R = 1.097×10⁷, 5R/36, 656.3 nm.\n\n**Q: Name the hydrogen series lying in the visible region and give the regions of the others. (2 marks)**\n**Answer:** Balmer series (n_f=2) lies in visible region. Lyman (n_f=1) — UV; Paschen (n_f=3) — IR; Brackett (n_f=4) — IR; Pfund (n_f=5) — Far IR.\n**Keywords:** Balmer = visible; Lyman = UV; Paschen/Brackett/Pfund = IR.\n\n**Q: Calculate the wave number and photon energy for the n = 4 → 2 transition in hydrogen. (3 marks)**\n**Answer:** ν̃ = R(1/2² - 1/4²) = R(1/4 - 1/16) = 3R/16 = 20568 cm⁻¹. E = hcν̃ = 13.6(1/4 - 1/16) = 13.6×3/16 = 2.55 eV.\n**Keywords:** 3R/16, 20568 cm⁻¹, 2.55 eV.\n\n**Q: How many spectral lines are possible when an excited hydrogen atom de-excites from n = 5? (2 marks)**\n**Answer:** N = n(n-1)/2 = 5×4/2 = 10 lines.\n**Keywords:** n(n-1)/2, 10 lines.\n\n**Q: Tabulate the five series of hydrogen with their regions, first members and series limits. (5 marks)**\n**Answer:**\n| Series | n_f | Region | First member (nᵢ→n_f) | Series limit |\n|--------|-----|--------|----------------------|--------------|\n| Lyman | 1 | UV | 2→1 = 121.6 nm | 91.2 nm |\n| Balmer | 2 | Visible | 3→2 = 656.3 nm | 364.6 nm |\n| Paschen | 3 | IR | 4→3 = 1875 nm | 820.4 nm |\n| Brackett | 4 | IR | 5→4 = 4051 nm | 1458 nm |\n| Pfund | 5 | Far IR | 6→5 = 7458 nm | 2279 nm |\n**Keywords:** 5 series, n_f values, regions, first lines, limits.\n\n**Q: How many spectral lines are emitted when an electron de-excites from n = 6 to the ground state? (2 marks)**\n**Answer:** N = n(n-1)/2 = 6×5/2 = 15 lines.\n**Keywords:** n(n-1)/2, 15 lines."
+      },
+      {
+        "type": "fact",
+        "content": "## 12. Summary and Self-check\nHydrogen spectrum: line spectrum from quantized levels Eₙ = -13.6/n² eV. Five series: Lyman (n_f=1, UV, 91.2 nm limit), Balmer (n_f=2, visible, 364.6 nm), Paschen (n_f=3, IR, 820.4 nm), Brackett (n_f=4, IR, 1458 nm), Pfund (n_f=5, far IR, 2279 nm). Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²). H-α=656.3 nm, H-β=486.1 nm, H-γ=434.0 nm. Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman seen). Figures: EM spectrum map, energy level diagram with transitions, convergence diagram.\n\n**Self-check.** (1) Rydberg formula and R value. (2) First Balmer line wavelength. (3) Paschen series limit. (4) Emission vs absorption. (5) H-γ wave number and photon energy. (6) Lines from n=5 de-excitation. (7) Series in visible region.\n\n**Common confusions.** Balmer is UV — NO (Balmer is visible). All series visible — NO (only Balmer). Series limit = first line — NO (limit = nᵢ→∞). Absorption shows all series — NO (usually only Lyman). Rydberg works for all atoms — NO (only H-like)."
+      },
+      {
+        "type": "fact",
+        "content": "## 13. Sources\n- NEB/CDC Grade 11 Chemistry (Atomic Structure unit)\n- OpenStax Chemistry 2e, Chapter 6 (Electronic structure)\n- Rydberg, *On the Structure of the Line Spectra of the Chemical Elements* (1889)\n- Bohr, *On the Constitution of Atoms and Molecules* (1913)\n- Astrophysics texts (stellar spectroscopy, Lyman-alpha forest)"
+      },
+      {
+        "type": "fact",
+        "content": "Atoms have a nucleus (protons + neutrons) and electrons. Bohr's model allowed only fixed orbits with angular momentum h/2π, explaining hydrogen's line spectrum: energy level En = -13.6/n² eV. Quantum numbers (n, l, m, s) describe orbitals; the Aufbau principle, Pauli exclusion and Hund's rule fill them. Heisenberg's uncertainty principle ended the fixed-orbit picture - electrons live in probability clouds."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Fingerprint That Saved Bohr\n\nRutherford's model could not explain why atomic hydrogen emits **discrete coloured lines** instead of a continuous glow. Bohr (1913) turned that failure into a triumph: if electrons occupy only **quantised orbits**, an electron dropping from a higher orbit to a lower one emits a photon carrying exactly the energy gap — hν = E₂ − E₁. Each gap is fixed, so each line is fixed. The hydrogen spectrum is therefore the **experimental proof of quantisation**, and the model that predicts its wavelengths to 5 significant figures is the model NEB examines every year."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Energy of the nth orbit\n\n- Eₙ = −2.18 × 10⁻¹⁸ J / n² = **−13.6 eV / n²** (n = 1, 2, 3, …).\n- The **negative sign** means the electron is bound; E₁ = −13.6 eV is the **ground state**, E∞ = 0 is **ionisation**.\n- Energy gaps shrink as n grows — levels crowd together near the ionisation limit.\n\n### 2.2 The transition rule\n\nPhoton emitted when the electron falls from n₂ (upper) to n₁ (lower):\n\n**hν = E₂ − E₁ = 2.18 × 10⁻¹⁸ J (1/n₁² − 1/n₂²)**\n\n### 2.3 The Rydberg equation (wavelength form)\n\n**1/λ = R (1/n₁² − 1/n₂²)**, R = **1.097 × 10⁷ m⁻¹** (Rydberg constant), n₂ > n₁.\n\n### 2.4 The five spectral series (memorise the table — straight 3m)\n\n| Series | n₁ (lower) | n₂ (upper) | Spectral region | Series limit |\n|---|---|---|---|---|\n| **Lyman** | 1 | 2, 3, 4, … | **Ultraviolet** | 91.2 nm |\n| **Balmer** | 2 | 3, 4, 5, … | **Visible** | 364.6 nm |\n| **Paschen** | 3 | 4, 5, 6, … | Infrared | 1875 nm |\n| **Brackett** | 4 | 5, 6, 7, … | Infrared | 4051 nm |\n| **Pfund** | 5 | 6, 7, 8, … | Infrared (far) | 7460 nm |\n\nOnly **Balmer** lies in the visible region — the four visible lines are called **Hα (656.3 nm, red), Hβ (486.1 nm), Hγ (434.0 nm), Hδ (410.2 nm)**."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why lines, not a rainbow\n\nClassical physics: an orbiting electron radiates continuously, spirals inward, and the spectrum should be continuous. Bohr: orbits are **stationary** — no radiation while the electron stays put. Radiation happens **only during a jump**, and the jump energy is quantised, so the photon wavelength is one fixed value per jump. Millions of atoms making the same jump produce one bright line; different jumps produce different lines — a **line spectrum**.\n\n### 4.2 Emission vs absorption\n\n- **Emission spectrum:** excited atoms (flame, discharge tube) **release** photons falling down — bright lines on a dark background.\n- **Absorption spectrum:** white light passes through cool hydrogen gas; atoms **remove** exactly the photons whose energy matches an upward jump — dark lines on a continuous background at the **same wavelengths**.\n- Solar spectrum's Fraunhofer dark lines are absorption lines of elements in the solar atmosphere — the same physics reads the composition of stars.\n\n### 4.3 Worked numerical — NEB 2022 (3m, verified PYQ)\n\n**Q: Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of hydrogen and the wavelength of the photon emitted when the electron falls from the third to the second orbit. Express the wavelength in nm.**\n\n**Step 1 — Energy of the second orbit:**\nE₂ = −2.18 × 10⁻¹⁸ / 2² = **−5.45 × 10⁻¹⁹ J**\n\n**Step 2 — Energy released (3 → 2):**\nΔE = 2.18 × 10⁻¹⁸ (1/2² − 1/3²) = 2.18 × 10⁻¹⁸ × (1/4 − 1/9) = 2.18 × 10⁻¹⁸ × 5/36 = **3.03 × 10⁻¹⁹ J**\n\n**Step 3 — Wavelength (λ = hc/ΔE):**\nλ = (6.63 × 10⁻³⁴ × 3 × 10⁸) / 3.03 × 10⁻¹⁹ = 6.56 × 10⁻⁷ m ≈ **656 nm** — the red Hα line of the Balmer series.\n\n### 4.4 Worked numerical — series limit\n\n**Q: Find the shortest wavelength of the Lyman series.**\nSeries limit: n₂ → ∞, so 1/λ = R(1/1² − 0) = R → λ = 1/R = 1/1.097 × 10⁷ = **9.12 × 10⁻⁸ m = 91.2 nm** (extreme UV).\n\n### 4.5 Hydrogen-like species\n\nFor He⁺, Li²⁺ (one electron only), the equation becomes Eₙ = −13.6 Z²/n² eV and 1/λ = RZ²(1/n₁² − 1/n₂²) — the spectrum shifts by the factor Z², which is why He⁺ lines appear at λ/4 of the hydrogen positions."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — the five series as one formula with a moving target\n\nEvery hydrogen line obeys 1/λ = R_H (1/n₁² − 1/n₂²), R_H = 1.097 × 10⁷ m⁻¹. The series differ only in which level the electron *lands on* (n₁):\n\n- **Lyman** (n₁ = 1, UV): discovered 1906; the series limit at 91.2 nm corresponds to ionisation from the ground state — 13.6 eV exactly.\n- **Balmer** (n₁ = 2, visible): Hα 656 nm red, Hβ 486 nm blue-green, Hγ 434 nm, Hδ 410 nm — the four lines every textbook shows and the first series ever fitted (Balmer, 1885, a schoolteacher working purely from wavelengths).\n- **Paschen** (n₁ = 3, IR), **Brackett** (n₁ = 4, IR), **Pfund** (n₁ = 5, IR).\n\nNumerical discipline: convert λ to m, keep R in m⁻¹, and remember the *first* line of a series is n₂ = n₁ + 1 while the *second* line is n₂ = n₁ + 2 — the classic NEB trap. Lines converge as n₂ → ∞ because level spacing shrinks as 1/n²."
+      },
+      {
+        "type": "fact",
+        "content": "**Hydrogen spectral series — the landing level decides the region**\n\n| Series | n₁ (lands on) | n₂ range | Region | First line λ |\n|---|---|---|---|---|\n| Lyman | 1 | 2, 3, 4, … | Ultraviolet | 121.6 nm |\n| Balmer | 2 | 3, 4, 5, … | Visible | 656.3 nm (Hα) |\n| Paschen | 3 | 4, 5, 6, … | Infrared | 1875 nm |\n| Brackett | 4 | 5, 6, 7, … | Infrared | 4051 nm |\n| Pfund | 5 | 6, 7, 8, … | Infrared | 7460 nm |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Emission vs absorption spectrum**\n\n| Basis | Emission spectrum | Absorption spectrum |\n|---|---|---|\n| Source | Excited atoms releasing energy | Cool gas removing energy from white light |\n| Appearance | Bright lines on dark background | Dark lines on continuous background |\n| Electron jump | Downward (n₂ → n₁) | Upward (n₁ → n₂) |\n| Example | Hydrogen discharge tube | Fraunhofer lines of the sun |\n\n**Similarities:** both arise from the same quantised jumps; the line wavelengths are identical in both.\n\n**Continuous vs line vs band spectra**\n\n| Basis | Continuous | Line | Band |\n|---|---|---|---|\n| Emitter | Hot dense bodies (filament) | Excited **atoms** in gases | Excited **molecules** |\n| Distribution | All wavelengths | Discrete wavelengths | Close groups of lines |\n| Example | Incandescent bulb, filament | Hydrogen discharge tube | N₂, CN bands |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Series limit vs first line:** the limit (n₂ → ∞) is the *shortest* wavelength; the first line (smallest gap, e.g. 3 → 2) is the *longest* — students swap them."
+      },
+      {
+        "type": "fact",
+        "content": "**Balmer vs Lyman direction:** Lyman needs jumps **down to n = 1** (from any higher level); Balmer needs jumps **down to n = 2**. A 3 → 2 jump is Balmer even though it starts at n = 3."
+      },
+      {
+        "type": "fact",
+        "content": "**Rydberg sign convention:** 1/λ = R(1/n₁² − 1/n₂²) with n₁ the **lower** level; writing the terms the other way gives a negative 1/λ — physically meaningless."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (2m): Why does hydrogen produce a line spectrum rather than a continuous spectrum?** Because Bohr orbits are quantised and stationary: radiation is emitted only in jumps between fixed levels, so each photon has one definite energy — discrete lines, not a continuum."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Calculate the wavelength of the Hα line (3 → 2).** 1/λ = 1.097 × 10⁷ (1/4 − 1/9) = 1.097 × 10⁷ × 5/36 = 1.524 × 10⁶ m⁻¹ → λ = 6.56 × 10⁻⁷ m = **656.3 nm**."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): The second line of the Balmer series (4 → 2).** 1/λ = 1.097 × 10⁷ (1/4 − 1/16) = 1.097 × 10⁷ × 3/16 → λ = **486.1 nm** (Hβ, blue-green)."
+      },
+      {
+        "type": "fact",
+        "content": "Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹."
+      },
+      {
+        "type": "fact",
+        "content": "Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR)."
+      },
+      {
+        "type": "fact",
+        "content": "Series limits: Lyman 91.2 nm, Balmer 364.6 nm, Paschen 820.4 nm, Brackett 1458 nm, Pfund 2279 nm."
+      },
+      {
+        "type": "fact",
+        "content": "H-α=656.3 nm, H-β=486.1 nm, H-γ=434.0 nm, H-δ=410.2 nm (Balmer visible)."
+      },
+      {
+        "type": "fact",
+        "content": "Lyman-α=121.6 nm (UV); Ly-β=102.6 nm; Ly-γ=97.3 nm."
+      },
+      {
+        "type": "fact",
+        "content": "Hydrogen is the most abundant element in the universe (~75% by mass), so its Balmer lines dominate visible stellar spectra — Hα is how astronomers map nebulae and solar chromosphere."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "1/λ = R(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹"
+      },
+      {
+        "type": "formula",
+        "content": "ν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) cm⁻¹ (R = 109737 cm⁻¹)"
+      },
+      {
+        "type": "formula",
+        "content": "Hydrogen line energy: ΔE = 13.6(1/n_f² − 1/nᵢ²) eV — e.g. the Balmer Hα line (3→2) emits 1.89 eV, λ ≈ 656 nm, the red line every emission-tube spectrum shows."
+      },
+      {
+        "type": "formula",
+        "content": "Rydberg form: 1/λ = R(1/n_f² − 1/nᵢ²) with R = 1.097 × 10⁷ m⁻¹ — the same transition expressed as a wavelength, which is what the spectrometer actually measures."
+      },
+      {
+        "type": "formula",
+        "content": "For hydrogen-like ions: 1/λ = RZ²(1/n_f² - 1/nᵢ²)"
+      },
+      {
+        "type": "formula",
+        "content": "Series limit (nᵢ→∞): 1/λ = R/n_f²; λ_limit = n_f²/R"
+      },
+      {
+        "type": "formula",
+        "content": "Number of spectral lines from de-excitation n → 1: n(n-1)/2"
+      },
+      {
+        "type": "formula",
+        "content": "Photon energy: E = hν = hc/λ = hcν̃"
+      },
+      {
+        "type": "formula",
+        "content": "- Eₙ = −2.18 × 10⁻¹⁸ J / n² = −13.6 eV / n²\n- hν = E₂ − E₁ = 2.18 × 10⁻¹⁸ (1/n₁² − 1/n₂²) J\n- 1/λ = R (1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹\n- λ = hc/ΔE; series limit λ = n₁²/R\n- Hydrogen-like ions: Eₙ = −13.6 Z²/n² eV"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ Balmer series is in UV. ✅ Balmer (n_f=2) is VISIBLE; Lyman (n_f=1) is UV."
+      },
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ All hydrogen spectral lines are visible. ✅ Only Balmer (n_f=2) is in visible; Lyman=UV, Paschen/Brackett/Pfund=IR."
+      },
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ Series limit is the first line of the series. ✅ Series limit is nᵢ→∞ (shortest wavelength); first line is longest wavelength."
+      },
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ Absorption spectrum shows all five series. ✅ Usually only Lyman series (n=1 populated); Balmer absorption only in hot stars."
+      },
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ Rydberg formula works for all elements. ✅ Only for hydrogen-like ions (1/λ = RZ²(1/n_f² - 1/nᵢ²))."
+      },
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ H-α is the series limit of Balmer series. ✅ H-α (3→2) is the FIRST line (longest λ); series limit is nᵢ→∞ (364.6 nm)."
+      },
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ All spectral lines have equal intensity. ✅ Intensities follow transition probabilities; H-α strongest in Balmer."
+      },
+      {
+        "misconception": "Confusion about Spectrum of hydrogen atom",
+        "clarification": "❌ 21 cm line is an electronic transition. ✅ 21 cm is hyperfine spin-flip in n=1, not an electronic transition between n levels."
+      },
+      {
+        "misconception": "**Orbit vs jump",
+        "clarification": "** energy is *possessed* in an orbit but *radiated only during a jump* between orbits — the orbit itself emits nothing."
+      },
+      {
+        "misconception": "**n₁ vs n₂",
+        "clarification": "** in the Rydberg equation n₁ is the **lower (final)** level and n₂ the **upper (initial)** level; reversing them gives a negative result."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"1-2-3-4-5 → Lyman-Balmer-Paschen-Brackett-Pfund; UV-Visible-IR-IR-IR.\" Series limit = 1/(R·n₁²).",
+    "Series name + lower level + region (UV/visible/IR) — a three-column answer.",
+    "Always compute ΔE first, then λ = hc/ΔE; quote λ in nm for NEB (656 nm, not 6.56 × 10⁻⁷ m alone). Keep 3 significant figures."
+  ],
+  "timeSavers": [
+    "Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR).",
+    "Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.",
+    "Series limits: Lyman 91.2, Balmer 364.6, Paschen 820.4, Brackett 1458, Pfund 2279 nm.",
+    "H-α=656.3, H-β=486.1, H-γ=434.0, H-δ=410.2 nm (Balmer visible).",
+    "Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman).",
+    "Balmer series is the only visible series — the common identifier question.",
+    "Series names encode the final level: Lyman ends at n = 1 (all UV, seen by vacuum instruments), Balmer at n = 2 (visible — Hα 656 nm red, Hβ 486 nm blue-green), Paschen at n = 3 (infrared).",
+    "Balmer transitions land on n = 2 from n = 3, 4, 5… and are the only hydrogen series in the visible region — the reason classroom discharge tubes look pink-red.",
+    "**Quantisation → line spectrum:** fixed level gaps give fixed photon energies; each line is one transition, which is why spectra are element fingerprints.",
+    "Eₙ = −13.6 eV/n²; photon rule hν = E₂ − E₁; Rydberg 1/λ = R(1/n₁² − 1/n₂²), R = 1.097 × 10⁷ m⁻¹. Five series: Lyman (n₁ = 1, UV, limit 91.2 nm), Balmer (n₁ = 2, visible, limit 364.6 nm), Paschen (n₁ = 3), Brackett (n₁ = 4), Pfund (n₁ = 5) — all infrared. Only Balmer is visible: Hα 656.3 nm, Hβ 486.1 nm, Hγ 434 nm, Hδ 410.2 nm.",
+    "Verified PYQ: NEB 2022 3m — Eₙ = −2.18 × 10⁻¹⁸/n² J, E₂ and λ(3→2) in nm (solved above). Other items are NEB-style practice.",
+    "\"Each line of the hydrogen spectrum corresponds to one definite electronic jump between two quantised orbits.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "SHORT (2 marks): State the Rydberg formula for hydrogen and define R.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (2 marks): What is the wavelength of the first Balmer line?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (3 marks): Calculate the series limit of the Paschen series.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (2 marks): What is the difference between emission and absorption spectra?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (3 marks): What is the wave number and photon energy for the 4→2 transition in hydrogen?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (2 marks): How many spectral lines are possible when an excited hydrogen atom de-excites from n = 5?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Explain the origin of the line spectrum of hydrogen using Bohr's model.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Derive the Rydberg formula from Bohr's energy levels.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Tabulate the five series of hydrogen with their regions, first members and series limits.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Explain the difference between emission and absorption spectra with hydrogen examples.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Calculate the wavelength of the second line of Balmer series (4→2).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Find the series limit of the Brackett series.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): How many spectral lines are emitted when an electron de-excites from n = 6 to the ground state?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2022 (3m): Using Eₙ = −2.18 × 10⁻¹⁸/n² J, calculate the energy of the electron in the second orbit of a hydrogen atom and the wavelength of the photon emitted when the electron falls from the third to the second orbit (in nm).** — E₂ = −2.18 × 10⁻¹⁸/4 = **−5.45 × 10⁻¹⁹ J**. ΔE = 2.18 × 10⁻¹⁸ (1/4 − 1/9) = 2.18 × 10⁻¹⁸ × 5/36 = **3.03 × 10⁻¹⁹ J**. λ = hc/ΔE = (6.63 × 10⁻³⁴ × 3 × 10⁸)/(3.03 × 10⁻¹⁹) = 6.56 × 10⁻⁷ m = **656 nm** (Hα, Balmer).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Name the five spectral series of hydrogen with their lower levels and regions.** — Lyman (n₁ = 1, ultraviolet), Balmer (n₁ = 2, visible), Paschen (n₁ = 3, infrared), Brackett (n₁ = 4, infrared), Pfund (n₁ = 5, far infrared). Only Balmer lies in the visible region.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The Balmer series falls in the:",
+      "options": [
+        "Ultraviolet",
+        "Visible",
+        "Infrared",
+        "Microwave"
+      ],
+      "answer": "B",
+      "explanation": "Transitions ending at n = 2 give visible lines.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Rydberg constant R has the value:",
+      "options": [
+        "1.097 × 10⁷ m⁻¹",
+        "6.022 × 10²³",
+        "9.11 × 10⁻³¹",
+        "1.6 × 10⁻¹⁹"
+      ],
+      "answer": "A",
+      "explanation": "R = 1.097 × 10⁷ m⁻¹ for hydrogen.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "As n increases, the spectral lines:",
+      "options": [
+        "Widen and merge",
+        "Come closer together (converge)",
+        "Disappear",
+        "Split into more colours"
+      ],
+      "answer": "B",
+      "explanation": "Levels crowd together near n = ∞, so lines converge.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The energy of an electron in the second orbit of hydrogen is:",
+      "options": [
+        "−13.6 eV",
+        "−6.8 eV",
+        "−3.4 eV",
+        "−1.51 eV"
+      ],
+      "answer": "C",
+      "explanation": "−13.6/4 = −3.4 eV = −5.45 × 10⁻¹⁹ J.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The Balmer series lies in the:",
+      "options": [
+        "Ultraviolet region",
+        "Visible region",
+        "Infrared region",
+        "X-ray region"
+      ],
+      "answer": "B",
+      "explanation": "n₁ = 2 transitions fall in the visible.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The Rydberg constant has the value:",
+      "options": [
+        "1.097 × 10⁷ m⁻¹",
+        "1.097 × 10⁷ m",
+        "6.63 × 10⁻³⁴ m⁻¹",
+        "1.6 × 10⁻¹⁹ m⁻¹"
+      ],
+      "answer": "A",
+      "explanation": "R = 1.097 × 10⁷ m⁻¹.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The Hα line of Balmer series is produced by the transition:",
+      "options": [
+        "2 → 1",
+        "3 → 2",
+        "4 → 2",
+        "5 → 2"
+      ],
+      "answer": "B",
+      "explanation": "3 → 2 is the first Balmer line, 656.3 nm.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The series limit of the Lyman series is about:",
+      "options": [
+        "364.6 nm",
+        "91.2 nm",
+        "656.3 nm",
+        "1875 nm"
+      ],
+      "answer": "B",
+      "explanation": "λ = 1/R = 91.2 nm.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Paschen series is produced by jumps ending at:",
+      "options": [
+        "n = 1",
+        "n = 2",
+        "n = 3",
+        "n = 4"
+      ],
+      "answer": "C",
+      "explanation": "Paschen: n₁ = 3, infrared.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "An absorption spectrum shows:",
+      "options": [
+        "Bright lines on dark background",
+        "Dark lines on continuous background",
+        "Continuous colours",
+        "Only UV lines"
+      ],
+      "answer": "B",
+      "explanation": "Cool gas removes matching photons — Fraunhofer lines.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The spectrum of He⁺ compared with hydrogen is shifted by a factor of:",
+      "options": [
+        "2",
+        "4",
+        "9",
+        "1/2"
+      ],
+      "answer": "B",
+      "explanation": "E ∝ Z², so wavelengths shrink by Z² = 4.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR).",
+      "Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.",
+      "Series limits: Lyman 91.2, Balmer 364.6, Paschen 820.4, Brackett 1458, Pfund 2279 nm.",
+      "H-α=656.3, H-β=486.1, H-γ=434.0, H-δ=410.2 nm (Balmer visible).",
+      "Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman).",
+      "**Quantisation → line spectrum:** fixed level gaps give fixed photon energies; each line is one transition, which is why spectra are element fingerprints.",
+      "**Relation:** 1/λ = R(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹",
+      "**Relation:** ν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) cm⁻¹ (R = 109737 cm⁻¹)",
+      "**Relation:** Hydrogen line energy: ΔE = 13.6(1/n_f² − 1/nᵢ²) eV — e.g. the Balmer Hα line (3→2) emits 1.89 eV, λ ≈ 656 nm, the red line every emission-tube spectrum shows.",
+      "**Relation:** Rydberg form: 1/λ = R(1/n_f² − 1/nᵢ²) with R = 1.097 × 10⁷ m⁻¹ — the same transition expressed as a wavelength, which is what the spectrometer actually measures.",
+      "**Relation:** For hydrogen-like ions: 1/λ = RZ²(1/n_f² - 1/nᵢ²)",
+      "**Relation:** Series limit (nᵢ→∞): 1/λ = R/n_f²; λ_limit = n_f²/R"
+    ],
+    "saq5Marks": [
+      "Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR).",
+      "Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.",
+      "Series limits: Lyman 91.2, Balmer 364.6, Paschen 820.4, Brackett 1458, Pfund 2279 nm.",
+      "H-α=656.3, H-β=486.1, H-γ=434.0, H-δ=410.2 nm (Balmer visible).",
+      "Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman)."
+    ],
+    "laq8Marks": [
+      "Five series: Lyman (n_f=1, UV), Balmer (n_f=2, visible), Paschen (n_f=3, IR), Brackett (n_f=4, IR), Pfund (n_f=5, far IR).",
+      "Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²); R = 1.097×10⁷ m⁻¹.",
+      "Series limits: Lyman 91.2, Balmer 364.6, Paschen 820.4, Brackett 1458, Pfund 2279 nm.",
+      "H-α=656.3, H-β=486.1, H-γ=434.0, H-δ=410.2 nm (Balmer visible).",
+      "Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman).",
+      "**Quantisation → line spectrum:** fixed level gaps give fixed photon energies; each line is one transition, which is why spectra are element fingerprints.",
+      "**Relation:** 1/λ = R(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹",
+      "**Relation:** ν̃ = 1/λ = R(1/n_f² - 1/nᵢ²) cm⁻¹ (R = 109737 cm⁻¹)"
+    ],
+    "mcqCheck": {
+      "question": "The Balmer series falls in the:",
+      "options": [
+        "Ultraviolet",
+        "Visible",
+        "Infrared",
+        "Microwave"
+      ],
+      "answer": "B",
+      "explanation": "Transitions ending at n = 2 give visible lines."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The Balmer series falls in the:",
+    "saq": "5-mark SAQ: Hydrogen spectrum: line spectrum from quantized levels Eₙ = -13.6/n² eV. Five series: Lyman (n_f=1, UV, 91.2 nm limit), Balmer (n_f=2, visible, 364.6 nm), Paschen (n_f=3, IR, 820.4 nm), Brackett (n_f=4, IR, 1458 nm), Pfund (n_f=5, far IR, 2279 nm). Rydberg formula: 1/λ = R(1/n_f² - 1/nᵢ²). H-α=656.3 nm, H-β=486.1 nm, H-γ=434.0 nm. Emission: bright lines on dark; Absorption: dark lines on bright (usually only Lyman seen). Figures: EM spectrum map, energy level diagram with transitions, convergence diagram. Use 1/λ = R(1/n_f² - 1/nᵢ²) where R = 1.097×10⁷ m⁻¹. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Spectrum of hydrogen atom\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 35,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/atomic-structure/03-spectrum-of-hydrogen-atom.json",
+      "content/notes/concepts/class-11/chemistry/atomic-structure/03-hydrogen-spectrum.json"
+    ]
+  },
+  "emptySlots": []
+}

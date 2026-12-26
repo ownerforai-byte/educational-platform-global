@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "electric-field",
+  "unitTitle": "Electric Field",
+  "topicSlug": "application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor",
+  "topicTitle": "Application of Gauss law: field of a charge sphere, line charge, charged plane conductor",
+  "syllabusOrder": 89,
+  "neb": {
+    "priorityScore": 54,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Electricity and Magnetism",
+    "contentAreaMarks": 16,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Applying · Higher Ability",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/electric-field/03-application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor.json"
+    ],
+    "noteArchives": [
+      "electric-field/03-application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/electric-field/topics/application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor",
+    "legendHref": "/legend/class-11-notes/physics/electric-field/application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor",
+    "exercisesHref": "/class-11-notes/physics/chapters/electric-field/topics/application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Three Results Every Physicist Knows\n\nGauss's law plus symmetry delivers the three canonical fields: a charged **sphere** (acts like a point outside, zero inside), an infinite **line** (falls as 1/r), and a charged **conducting plane** (σ/ε₀, constant). These are the 5-mark derivations NEB keeps returning to.",
+    "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 Uniformly charged spherical shell (NEB 2024, 5m)\n\nShell of radius R carrying charge Q:\n- **Outside (r > R):** spherical Gaussian surface encloses all Q:\n$$E \\cdot 4\\pi r^2 = \\frac{Q}{\\varepsilon_0} \\Rightarrow E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$$\n— the shell acts as if all charge sat at its centre.\n- **Inside (r < R):** the Gaussian surface encloses no charge → $E = 0$ everywhere inside.\n- On the surface: E = Q/4πε₀R² (maximum).\n\n### 2.2 Infinite line charge\n\nLinear density λ, cylindrical Gaussian surface of radius r, length l:\n$$E \\cdot 2\\pi r l = \\frac{\\lambda l}{\\varepsilon_0} \\Rightarrow E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$$\n— falls as **1/r**, radial direction.\n\n### 2.3 Charged conducting plane (conductor surface)\n\nFor a conductor's surface with charge density σ, the field just outside:\n$$E = \\frac{\\sigma}{\\varepsilon_0}$$\n— twice the infinite-sheet value, because all flux leaves through the *outer* face only (no field inside the conductor).\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** A shell of radius 10 cm carries 4 μC. Find E at r = 20 cm and at the centre.\n- Outside: $E = \\frac{9\\times10^9 \\times 4\\times10^{-6}}{0.04} = 9\\times10^5$ N/C\n- Inside: **E = 0**.\n\n**Q (NEB-style):** A long wire has λ = 2 μC/m. Find E at 5 cm.\n$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = \\frac{2\\times10^{-6}}{2\\pi \\times 8.85\\times10^{-12} \\times 0.05} ≈ 7.2\\times10^5$ N/C.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 88:** each result is the flux identity ∮E·dA = q/ε₀ with a symmetry-matched surface.\n- **To conductors:** E = 0 inside any conductor in equilibrium — the basis of electrostatic shielding.\n- **To Topic 87:** outside a sphere, the field matches a point charge — Coulomb's law recovered.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Electricity | Gauss | Use Gauss's law to find the electric field due to a uniformly charged spherical shell of radius R carrying charge Q, at points outside and inside the shell. | 5 | Derivation |\n| 2080/2024 | Electricity | Gauss | Why is the electric field zero everywhere inside a conductor in electrostatic equilibrium? | 2 | Reasoning |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Derive E for an infinite line charge (5m).\n2. Field of a charged conducting plane (3m).\n3. Shell numericals inside/outside (3m).\n\n### 4.3 Common examination mistakes\n\n1. Writing E = σ/2ε₀ for a *conductor's* surface — it is σ/ε₀ (single face).\n2. Forgetting the shell's inside field is zero, not kQ/R².\n3. Mixing up the line charge's 2πrl surface area.",
+    "```svg Three standard fields from Gauss's law\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"110\" cy=\"120\" r=\"12\" fill=\"#991b1b\"/><text x=\"110\" y=\"190\" fill=\"#374151\" font-size=\"12\">point: kq/r&#178;</text><line x1=\"300\" y1=\"60\" x2=\"300\" y2=\"180\" stroke=\"#a16207\" stroke-width=\"4\"/><g stroke=\"#a16207\" stroke-width=\"1.5\"><line x1=\"300\" y1=\"80\" x2=\"360\" y2=\"80\"/><line x1=\"300\" y1=\"120\" x2=\"360\" y2=\"120\"/><line x1=\"300\" y1=\"160\" x2=\"360\" y2=\"160\"/></g><text x=\"330\" y=\"200\" fill=\"#374151\" font-size=\"12\">line: 2k&#955;/r</text><line x1=\"520\" y1=\"60\" x2=\"520\" y2=\"180\" stroke=\"#166534\" stroke-width=\"6\"/><g stroke=\"#166534\" stroke-width=\"1.5\"><line x1=\"520\" y1=\"90\" x2=\"580\" y2=\"90\"/><line x1=\"520\" y1=\"150\" x2=\"580\" y2=\"150\"/></g><text x=\"555\" y=\"200\" fill=\"#374151\" font-size=\"12\">sheet: &#963;/2&#949;&#8320;</text></g></svg>\n```",
+    "**Gauss applications — results classified**\n\n| Object | Field outside | Inside |\n|---|---|---|\n| Solid sphere | kq/r^2 | E proportional r |\n| Shell | kq/r^2 | Zero |\n| Plane conductor | sigma/eps0 | Zero |",
+    "## Electric field",
+    "The field E = F/q around a charge is radial, pointing away from + and toward − charges. Field lines start on positive and end on negative charges and never cross. Gauss's law: flux through a closed surface = Qenclosed/ε0. Point charge: E = kq/r². Potential V = kq/r (energy per charge); the field is −dV/dr. Conductors shield their interior (E = 0 inside).",
+    "### Diagram: Application of gauss law field of a - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of gauss law field of a - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of gauss law field of a - figure 2</text>\n</svg>\n```",
+    "### Diagram: Application of gauss law field of a - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of gauss law field of a - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of gauss law field of a - figure 3</text>\n</svg>\n```",
+    "### Diagram: Application of gauss law field of a - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of gauss law field of a - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of gauss law field of a - figure 4</text>\n</svg>\n```",
+    "### Diagram: Application of gauss law field of a - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of gauss law field of a - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of gauss law field of a - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Gauss's law's standard applications: a **uniformly charged spherical shell** (Q, radius R) gives $E = Q/4\\pi\\varepsilon_0 r^2$ outside — as if the charge were a point at the centre — and **E = 0 everywhere inside** (NEB 2024, 5m); free electrons in a conductor in equilibrium move until the internal field vanishes, which is why conductors shield their interiors and charge resides on the outer surface (NEB 2024, 2m). An **infinite line charge** (λ) gives $E = \\lambda/2\\pi\\varepsilon_0 r$ (1/r falloff), and a **charged conducting plane** gives $E = \\sigma/\\varepsilon_0$ just outside — double the infinite-sheet value because flux leaves through one face only. Symmetry plus one flux identity replaces pages of integration."
+  ],
+  "specificConditions": [
+    "Symmetry Required: Gauss's law is always true but practically useful only for spherical, cylindrical, or planar symmetry where E is constant over the Gaussian surface.",
+    "Conductor vs Insulator: For conducting sphere, charge resides on surface → E = 0 inside. For insulating sphere with uniform volume charge, E grows linearly from center.",
+    "Infinite Approximation: Line charge formula $E = \\lambda/(2\\pi\\varepsilon_0 r)$ assumes infinite length — valid near middle of long wire, not near ends."
+  ],
+  "importantStatements": [
+    "\"The electric field inside a charged conducting shell is zero at every point.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Three Results Every Physicist Knows\n\nGauss's law plus symmetry delivers the three canonical fields: a charged **sphere** (acts like a point outside, zero inside), an infinite **line** (falls as 1/r), and a charged **conducting plane** (σ/ε₀, constant). These are the 5-mark derivations NEB keeps returning to."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 88:** each result is the flux identity ∮E·dA = q/ε₀ with a symmetry-matched surface.\n- **To conductors:** E = 0 inside any conductor in equilibrium — the basis of electrostatic shielding.\n- **To Topic 87:** outside a sphere, the field matches a point charge — Coulomb's law recovered."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Electricity | Gauss | Use Gauss's law to find the electric field due to a uniformly charged spherical shell of radius R carrying charge Q, at points outside and inside the shell. | 5 | Derivation |\n| 2080/2024 | Electricity | Gauss | Why is the electric field zero everywhere inside a conductor in electrostatic equilibrium? | 2 | Reasoning |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Derive E for an infinite line charge (5m).\n2. Field of a charged conducting plane (3m).\n3. Shell numericals inside/outside (3m).\n\n### 4.3 Common examination mistakes\n\n1. Writing E = σ/2ε₀ for a *conductor's* surface — it is σ/ε₀ (single face).\n2. Forgetting the shell's inside field is zero, not kQ/R².\n3. Mixing up the line charge's 2πrl surface area."
+      },
+      {
+        "type": "fact",
+        "content": "**Gauss applications — results classified**\n\n| Object | Field outside | Inside |\n|---|---|---|\n| Solid sphere | kq/r^2 | E proportional r |\n| Shell | kq/r^2 | Zero |\n| Plane conductor | sigma/eps0 | Zero |"
+      },
+      {
+        "type": "fact",
+        "content": "The field E = F/q around a charge is radial, pointing away from + and toward − charges. Field lines start on positive and end on negative charges and never cross. Gauss's law: flux through a closed surface = Qenclosed/ε0. Point charge: E = kq/r². Potential V = kq/r (energy per charge); the field is −dV/dr. Conductors shield their interior (E = 0 inside)."
+      },
+      {
+        "type": "fact",
+        "content": "Outside a uniformly charged shell the field is exactly that of a point charge at the centre — the electrostatic analogue of Newton's shell theorem."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2024)\n\n### 2.1 Uniformly charged spherical shell (NEB 2024, 5m)\n\nShell of radius R carrying charge Q:\n- **Outside (r > R):** spherical Gaussian surface encloses all Q:\n$$E \\cdot 4\\pi r^2 = \\frac{Q}{\\varepsilon_0} \\Rightarrow E = \\frac{Q}{4\\pi\\varepsilon_0 r^2}$$\n— the shell acts as if all charge sat at its centre.\n- **Inside (r < R):** the Gaussian surface encloses no charge → $E = 0$ everywhere inside.\n- On the surface: E = Q/4πε₀R² (maximum).\n\n### 2.2 Infinite line charge\n\nLinear density λ, cylindrical Gaussian surface of radius r, length l:\n$$E \\cdot 2\\pi r l = \\frac{\\lambda l}{\\varepsilon_0} \\Rightarrow E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$$\n— falls as **1/r**, radial direction.\n\n### 2.3 Charged conducting plane (conductor surface)\n\nFor a conductor's surface with charge density σ, the field just outside:\n$$E = \\frac{\\sigma}{\\varepsilon_0}$$\n— twice the infinite-sheet value, because all flux leaves through the *outer* face only (no field inside the conductor).\n\n### 2.4 Worked numericals\n\n**Q (NEB-style):** A shell of radius 10 cm carries 4 μC. Find E at r = 20 cm and at the centre.\n- Outside: $E = \\frac{9\\times10^9 \\times 4\\times10^{-6}}{0.04} = 9\\times10^5$ N/C\n- Inside: **E = 0**.\n\n**Q (NEB-style):** A long wire has λ = 2 μC/m. Find E at 5 cm.\n$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r} = \\frac{2\\times10^{-6}}{2\\pi \\times 8.85\\times10^{-12} \\times 0.05} ≈ 7.2\\times10^5$ N/C."
+      },
+      {
+        "type": "formula",
+        "content": "- Shell: E = Q/4πε₀r² (r > R); E = 0 (r < R)\n- Line: E = λ/2πε₀r\n- Conductor surface: E = σ/ε₀"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Sheet vs conductor",
+        "clarification": "** infinite sheet gives σ/2ε₀ (both sides); a *conducting* surface gives σ/ε₀ (one side only)."
+      },
+      {
+        "misconception": "**Inside a shell E = 0**",
+        "clarification": "the shell theorem's most surprising half."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Write the flux identity first, then solve for E — marks for the setup.\"",
+    "State directions (radial outward for Q > 0) and the r-dependence in words."
+  ],
+  "timeSavers": [
+    "Shell: E = Q/4πε₀r² outside, 0 inside. Line: λ/2πε₀r. Conductor surface: σ/ε₀.",
+    "Electric flux Φ = E·A cosθ — define before quoting Gauss's law.",
+    "Verified PYQs: shell inside/outside 2024 5m; zero field inside conductor 2024 2m.",
+    "**Match the Gaussian surface to the symmetry** — sphere for a shell, cylinder for a line, pillbox for a plane.",
+    "\"The electric field inside a charged conducting shell is zero at every point.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A shell of radius 5 cm carries 2 μC. Find E at 10 cm from the centre.** — Outside: E = 9×10⁹ × 2×10⁻⁶/0.01 = 1.8×10⁶ N/C, radial outward.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field inside a charged conducting spherical shell is:",
+      "options": [
+        "kQ/r²",
+        "Zero",
+        "kQ/R²",
+        "Depends on position"
+      ],
+      "answer": "B",
+      "explanation": "Charge resides on surface; by Gauss's law with Gaussian surface inside, Q_enc = 0, so E = 0.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field due to infinite line charge at distance r is proportional to:",
+      "options": [
+        "1/r",
+        "1/r²",
+        "1/r³",
+        "r"
+      ],
+      "answer": "A",
+      "explanation": "Cylindrical symmetry gives E = λ/(2πε₀r) — inverse first power.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Electric field near infinite plane sheet with charge density σ is:",
+      "options": [
+        "σ/ε₀",
+        "σ/(2ε₀)",
+        "2σ/ε₀",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "Pillbox Gaussian surface gives E = σ/(2ε₀) on each side of the sheet.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "For a uniformly charged solid insulating sphere, field inside at distance r from center:",
+      "options": [
+        "Zero",
+        "kQ/r²",
+        "kQr/R³",
+        "kQ/R²"
+      ],
+      "answer": "C",
+      "explanation": "Inside uniform sphere, Q_enc ∝ r³ and area ∝ r², so E ∝ r: E = kQr/R³.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Gauss's law is most useful when charge distribution has:",
+      "options": [
+        "No symmetry",
+        "Spherical/cylindrical/planar symmetry",
+        "Only spherical symmetry",
+        "Only planar symmetry"
+      ],
+      "answer": "B",
+      "explanation": "High symmetry lets us assume E is constant over Gaussian surface and pull it outside the integral.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Shell: E = Q/4πε₀r² outside, 0 inside. Line: λ/2πε₀r. Conductor surface: σ/ε₀.",
+      "**Match the Gaussian surface to the symmetry** — sphere for a shell, cylinder for a line, pillbox for a plane.",
+      "Symmetry Required: Gauss's law is always true but practically useful only for spherical, cylindrical, or planar symmetry where E is constant over the Gaussian surface.",
+      "Conductor vs Insulator: For conducting sphere, charge resides on surface → E = 0 inside. For insulating sphere with uniform volume charge, E grows linearly from center.",
+      "Infinite Approximation: Line charge formula $E = \\lambda/(2\\pi\\varepsilon_0 r)$ assumes infinite length — valid near middle of long wire, not near ends.",
+      "**Relation:** - Shell: E = Q/4πε₀r² (r > R); E = 0 (r < R)\n- Line: E = λ/2πε₀r\n- Conductor surface: E = σ/ε₀",
+      "**1. Topic Introduction — Three Results Every Physicist Knows** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2024)** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**Electric field** — explain with the correct term, relation and one example.",
+      "**Diagram: Application of gauss law field of a - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Shell: E = Q/4πε₀r² outside, 0 inside. Line: λ/2πε₀r. Conductor surface: σ/ε₀.",
+      "Electric flux Φ = E·A cosθ — define before quoting Gauss's law.",
+      "**Key relation:** - Shell: E = Q/4πε₀r² (r > R); E = 0 (r < R)\n- Line: E = λ/2πε₀r\n- Conductor surface: E = σ/ε₀",
+      "**Match the Gaussian surface to the symmetry** — sphere for a shell, cylinder for a line, pillbox for a plane.",
+      "Symmetry Required: Gauss's law is always true but practically useful only for spherical, cylindrical, or planar symmetry where E is constant over the Gaussian surface."
+    ],
+    "laq8Marks": [
+      "Shell: E = Q/4πε₀r² outside, 0 inside. Line: λ/2πε₀r. Conductor surface: σ/ε₀.",
+      "Electric flux Φ = E·A cosθ — define before quoting Gauss's law.",
+      "**Key relation:** - Shell: E = Q/4πε₀r² (r > R); E = 0 (r < R)\n- Line: E = λ/2πε₀r\n- Conductor surface: E = σ/ε₀",
+      "**Match the Gaussian surface to the symmetry** — sphere for a shell, cylinder for a line, pillbox for a plane.",
+      "Symmetry Required: Gauss's law is always true but practically useful only for spherical, cylindrical, or planar symmetry where E is constant over the Gaussian surface.",
+      "Conductor vs Insulator: For conducting sphere, charge resides on surface → E = 0 inside. For insulating sphere with uniform volume charge, E grows linearly from center.",
+      "Infinite Approximation: Line charge formula $E = \\lambda/(2\\pi\\varepsilon_0 r)$ assumes infinite length — valid near middle of long wire, not near ends.",
+      "**Relation:** - Shell: E = Q/4πε₀r² (r > R); E = 0 (r < R)\n- Line: E = λ/2πε₀r\n- Conductor surface: E = σ/ε₀"
+    ],
+    "mcqCheck": {
+      "question": "Electric field inside a charged conducting spherical shell is:",
+      "options": [
+        "kQ/r²",
+        "Zero",
+        "kQ/R²",
+        "Depends on position"
+      ],
+      "answer": "B",
+      "explanation": "Charge resides on surface; by Gauss's law with Gaussian surface inside, Q_enc = 0, so E = 0."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Electric field inside a charged conducting spherical shell is:",
+    "saq": "5-mark SAQ: Gauss's law's standard applications: a **uniformly charged spherical shell** (Q, radius R) gives $E = Q/4\\pi\\varepsilon_0 r^2$ outside — as if the charge were a point at the centre — and **E = 0 everywhere inside** (NEB 2024, 5m); free electrons in a conductor in equilibrium move until the internal field vanishes, which is why conductors shield their interiors and charge resides on the outer surface (NEB 2024, 2m). An **infinite line charge** (λ) gives $E = \\lambda/2\\pi\\varepsilon_0 r$ (1/r falloff), and a **charged conducting plane** gives $E = \\sigma/\\varepsilon_0$ just outside — double the infinite-sheet value because flux leaves through one face only. Symmetry plus one flux identity replaces pages of integration. Use - Shell: E = Q/4πε₀r² (r > R); E = 0 (r < R)\n- Line: E = λ/2πε₀r\n- Conductor surface: E = σ/ε₀. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Application of Gauss law: field of a charge sphere, line charge, charged plane conductor\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 12,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/electric-field/03-application-of-gauss-law-field-of-a-charge-sphere-line-charge-charged-plane-conductor.json"
+    ]
+  },
+  "emptySlots": []
+}

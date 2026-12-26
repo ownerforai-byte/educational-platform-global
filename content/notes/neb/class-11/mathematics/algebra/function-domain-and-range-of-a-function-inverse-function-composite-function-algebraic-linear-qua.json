@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "unitId": "algebra",
+  "unitTitle": "Algebra",
+  "topicSlug": "function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua",
+  "topicTitle": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+  "syllabusOrder": 3,
+  "neb": {
+    "priorityScore": 93,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 44,
+    "estimatedUnitMarks": 21,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Algebra",
+    "contentAreaMarks": 21,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/mathematics/algebra/01-function-domain-and-range-of-a-function-inverse-function.json",
+      "content/notes/concepts/class-11/mathematics/algebra/03-function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua.json"
+    ],
+    "noteArchives": [
+      "algebra/01-function-domain-and-range-of-a-function-inverse-function.json",
+      "algebra/03-function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/mathematics/chapters/algebra/topics/function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua",
+    "legendHref": "/legend/class-11-notes/mathematics/algebra/function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua",
+    "exercisesHref": "/class-11-notes/mathematics/chapters/algebra/topics/function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Machines With Rules\n\nA **function** is a machine assigning exactly one output to each input. The theorems: **domain conventions** (denominators, even roots, logarithms), **composition** f∘g, and the **inverse theorem** — f⁻¹ exists exactly when f is one-to-one, and y = f(x) ⟺ x = f⁻¹(y).",
+    "## 2. Fundamental Concepts\n\n### 2.1 Definition and testing\n\n- **Function f: A → B:** every a ∈ A has **exactly one** image f(a) ∈ B. Vertical-line test: any vertical line cuts the graph at most once.\n- **Domain** = allowed inputs; **range** = actual outputs {f(x) : x ∈ D}.\n\n### 2.2 Domain theorems\n\n- **Polynomials:** all of ℝ. **Rational:** denominator ≠ 0. **Even roots:** radicand ≥ 0. **log:** argument > 0. Combinations take the **intersection** of the conditions.\n\n### 2.3 Composite functions\n\n- **(f∘g)(x) = f(g(x))** — apply g first, then f; domain = {x ∈ D_g : g(x) ∈ D_f}. Composition is associative but **not commutative**: f∘g ≠ g∘f in general.\n- Example: f(x) = √x, g(x) = 1 − x² ⟹ f∘g(x) = √(1 − x²) with domain [−1, 1] — g's output must survive f's radicand rule.\n\n### 2.4 Inverse functions (the theorem)\n\n- **Theorem:** f has an inverse ⟺ f is **one-to-one** (injective): f(a) = f(b) ⟹ a = b. Geometric test: horizontal lines cut the graph at most once.\n- **Construction:** set y = f(x), solve for x, interchange: **f⁻¹(f(x)) = x** and f(f⁻¹(y)) = y.\n- **Graph theorem:** the graph of f⁻¹ is the reflection of f's graph in the line **y = x**.\n- **Domain–range swap:** domain of f⁻¹ = range of f and vice versa.\n- Monotone functions (strictly increasing or decreasing) are automatically one-to-one — hence invertible on their domains.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Function** | Exactly one output per input | f(x) = x² |\n| **Composite** | f(g(x)) — chain of machines | √(1 − x²) |\n| **One-to-one** | Distinct inputs, distinct outputs | eˣ, ln x |\n| **Inverse** | Undoing machine: f⁻¹(f(x)) = x | f⁻¹ of eˣ is ln x |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why inverses need one-to-one\n\n- An inverse must send each output back to a **unique** input. If f(a) = f(b) with a ≠ b, the inverse cannot decide where to send the common value — ambiguity kills invertibility.\n\n### 4.2 Range by inversion\n\n- The fastest way to find a range: solve y = f(x) for x and ask which y permit a real solution — the permissible y's are exactly the range.\n\n### 4.3 The reflection picture\n\n- Swapping x and y in the equation mirrors the graph across y = x: inputs become outputs. This is why (a, b) on f ⟺ (b, a) on f⁻¹.",
+    "## 5. Comparison Tables\n\n**Function vs relation**\n\n| Basis | Function | General relation |\n|---|---|---|\n| outputs per input | exactly one | any number |\n| vertical-line test | passes | may fail |\n| inverse | needs one-to-one | always a relation |",
+    "## 6. Common Confusions\n\n**f⁻¹ means inverse, not reciprocal:** 1/f is a new function; f⁻¹ undoes f — different objects entirely.",
+    "**Composition order:** (f∘g)(x) = f(g(x)) — g acts **first**; reading left-to-right as \"f then g\" is the classic error.",
+    "**Domain of f∘g is an intersection:** g's output must be a legal input for f — not just g's own domain.",
+    "## 7. Exam Application\n\n**NEB-style (3m): Find the inverse of f(x) = (2x + 3)/(x − 1), x ≠ 1, and state its domain.** — Set y = (2x + 3)/(x − 1): y(x − 1) = 2x + 3 ⟹ yx − y = 2x + 3 ⟹ x(y − 2) = y + 3 ⟹ **x = (y + 3)/(y − 2)**. Hence **f⁻¹(x) = (x + 3)/(x − 2)**, x ≠ 2. **Domain of f⁻¹:** x ≠ 2 — which is exactly the **range** of f (the horizontal asymptote y = 2 that f never attains): domain–range swap in action.",
+    "**NEB-style (2m): If f(x) = 2x + 1 and g(x) = x², find f∘g and g∘f and show they differ.** — f∘g(x) = f(x²) = **2x² + 1**; g∘f(x) = g(2x + 1) = **(2x + 1)² = 4x² + 4x + 1**. They differ (e.g. x = 1 gives 3 vs 9) — composition is not commutative.",
+    "**NEB-style (2m): Find the domain of f(x) = √(x − 2) / (x² − 9).** — Two conditions: radicand x − 2 ≥ 0 ⟹ x ≥ 2; denominator x² − 9 ≠ 0 ⟹ x ≠ ±3. **Intersection:** x ≥ 2 and x ≠ 3 ⟹ **domain = [2, 3) ∪ (3, ∞)** — note −3 is irrelevant since it already fails x ≥ 2.",
+    "## Algebra",
+    "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules.",
+    "## Diagrams",
+    "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)",
+    "### Diagram: Function domain and range of a function - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function domain and range of a function - figure 2 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function domain and range of a function - figure 2</text>\n</svg>\n```",
+    "### Diagram: Function domain and range of a function - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function domain and range of a function - figure 3 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function domain and range of a function - figure 3</text>\n</svg>\n```",
+    "### Diagram: Function domain and range of a function - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function domain and range of a function - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function domain and range of a function - figure 4</text>\n</svg>\n```",
+    "### Diagram: Function domain and range of a function - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function domain and range of a function - figure 5 parts sketch\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 190.0,240.0 Z\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"250.0\" y=\"150.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">50%</text>\n  <path d=\"M190,150 L190.0,240.0 A90,90 0 0 1 104.4,122.2 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"141.5\" y=\"185.3\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,122.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"154.7\" y=\"101.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#6b46c1\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 1</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 2</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">case 3</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function domain and range of a function - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Function Zoo, Classified\n\nThis topic catalogues the algebraic functions — **linear, quadratic, polynomial, rational, composite** — and the graph-reading theorems attached to each: slope as rate, vertex as extremum, asymptotes as forbidden lines.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Linear functions\n\n- **f(x) = mx + c**: graph a line; **m = slope = rate of change** = (f(b) − f(a))/(b − a) — constant for lines. m > 0 rising, m < 0 falling, m = 0 constant.\n- **Two-point theorem:** a line is determined by two points; parallel lines share slope, perpendicular lines multiply slopes to **−1**.\n\n### 2.2 Quadratic functions\n\n- **f(x) = ax² + bx + c (a ≠ 0)**; completing the square gives **f(x) = a(x − h)² + k** with vertex **V(h, k)**, h = −b/2a.\n- **Theorem (extremum):** the vertex is the minimum if a > 0 (parabola opens up) and the maximum if a < 0; the extremal value is k = c − b²/4a.\n- **Axis of symmetry:** x = h; the graph is symmetric about it.\n\n### 2.3 Polynomial and rational functions\n\n- **Polynomial degree n:** at most n real roots, at most n − 1 turning points; end behaviour ruled by the leading term axⁿ.\n- **Rational p/q:** **vertical asymptotes** at zeros of q (denominator); **horizontal asymptote** y = (leading ratio) when degrees match; y = 0 when deg p < deg q; **slant asymptote** when deg p = deg q + 1 (obtained by division).\n\n### 2.4 Piecewise and composite behaviour\n\n- Piecewise functions adopt each piece's rule on its interval; continuity at the joints demands matching limits. Compositions inherit domain restrictions (see the function topic).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Slope** | Rate of change (f(b)−f(a))/(b−a) | constant for lines |\n| **Vertex** | Parabola's extremum at h = −b/2a | minimum if a > 0 |\n| **Vertical asymptote** | Line x = a where q(a) = 0 | x = 2 for 1/(x−2) |\n| **Slant asymptote** | Oblique line for deg p = deg q + 1 | x + 1 for (x²+1)/x |",
+    "## 4. Detailed Explanation\n\n### 4.1 Slope as the universal rate\n\n- For any function the difference quotient (f(b) − f(a))/(b − a) measures average rate; for lines it is constant — that constancy *is* linearity, and calculus will generalise it.\n\n### 4.2 Completing the square does triple duty\n\n- Rewriting ax² + bx + c = a(x − h)² + k reveals the vertex (h, k), the axis x = h, and the extremal value k — one algebraic move, three graph facts.\n\n### 4.3 Asymptotes as behaviour at extremes\n\n- Vertical asymptotes describe blow-up near forbidden x; horizontal/slant asymptotes describe the far-field trend. Together they frame the graph without plotting a single point.",
+    "## 5. Comparison Tables\n\n**Rational-function asymptote rules**\n\n| Degree relation | Horizontal behaviour |\n|---|---|\n| deg p < deg q | y = 0 |\n| deg p = deg q | y = (leading coefficients ratio) |\n| deg p = deg q + 1 | slant asymptote (by division) |\n| deg p > deg q + 1 | no straight asymptote |",
+    "## 6. Common Confusions\n\n**Vertex x-coordinate is −b/2a:** not b/2a — the minus sign survives from completing the square.",
+    "**Holes vs asymptotes:** a common factor (x − 2)/(x − 2) leaves a **hole** at x = 2; an unfactorable zero of q gives an asymptote.",
+    "**Perpendicular slopes multiply to −1:** not \"reciprocal\" — the reciprocal alone gives parallel-looking errors.",
+    "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Solve x² − 5x + 6 = 0. (2m)** — **Factor:** x² − 5x + 6 = (x − 2)(x − 3) — two numbers multiplying to 6 and adding to −5 are −2, −3. **Roots: x = 2, 3.** (Check: 4 − 10 + 6 = 0 ✓, 9 − 15 + 6 = 0 ✓.) Equivalently by the quadratic formula: x = (5 ± √(25 − 24))/2 = (5 ± 1)/2.",
+    "**NEB 2023 (verified PYQ): Solve 2√(x + 1) = x − 3. (3m)** — **Isolate and square:** 2√(x+1) = x − 3 requires x − 3 ≥ 0 (the right side must be non-negative since the left is). Squaring: 4(x + 1) = x² − 6x + 9 ⟹ x² − 10x + 5 = 0 ⟹ x = (10 ± √(100 − 20))/2 = 5 ± 2√5. **Filter by x ≥ 3:** 5 − 2√5 ≈ 0.53 fails; **x = 5 + 2√5 ≈ 9.47 ✓** — the squaring trap caught by the sign condition.",
+    "**NEB-style (2m): Find the vertex and extremum of f(x) = 2x² − 8x + 5.** — h = −b/2a = 8/4 = **2**; k = f(2) = 8 − 16 + 5 = **−3**. Vertex **(2, −3)**; since a = 2 > 0 the parabola opens up and **−3 is the minimum value**, attained at x = 2. Axis of symmetry x = 2.",
+    "```svg Function machine: domain in, range out\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"70\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"140\" y=\"100\" fill=\"#1d4ed8\">domain</text><rect x=\"260\" y=\"70\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"320\" y=\"100\" fill=\"#a16207\">f</text><rect x=\"440\" y=\"70\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"500\" y=\"100\" fill=\"#166534\">range</text><path d=\"M200 95 L 255 95\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M380 95 L 435 95\" stroke=\"#374151\" stroke-width=\"2\"/></g></svg>\n```",
+    "### Diagram: Function domain and range of a function - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function domain and range of a function - figure 3 graph sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">f(x)</text>\n  <polyline points=\"80,220 160,160 240,90 320,70 400,110 480,200\" fill=\"none\" stroke=\"#6b46c1\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">function shape</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function domain and range of a function - figure 3</text>\n</svg>\n```",
+    "### Diagram: Function domain and range of a function - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function domain and range of a function - figure 4 reasoning steps\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">formula</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">simplify</text>\n  <rect x=\"250\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#6b46c1\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">answer</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <polyline points=\"210,190 230,190 230,190 244,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,190 236,185 236,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function domain and range of a function - figure 4</text>\n</svg>\n```",
+    "### Diagram: Function domain and range of a function - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Function domain and range of a function - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">idea</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">rule</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#6b46c1\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">example</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">definition</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state it</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">a² − b²</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply it</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">(a − b)(a + b)</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">substitute</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">x = 1</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Function domain and range of a function - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "A **function** assigns exactly one output to each input — the vertical-line test — with a **domain** fixed by the bans: denominator ≠ 0, even-root radicand ≥ 0, log argument > 0, combined by intersection (√(x−2)/(x²−9) lives on [2, 3) ∪ (3, ∞)). The **range** is fastest found by inversion: solve y = f(x) for x and keep feasible y. **Composition** (f∘g)(x) = f(g(x)) runs the inner machine first, with domain {x ∈ D_g : g(x) ∈ D_f}; it is associative but never commutative (2x² + 1 vs 4x² + 4x + 1). The **inverse theorem**: f⁻¹ exists ⟺ f is one-to-one (horizontal-line test; monotone ⟹ injective); construct by y = f(x) → solve → swap, verify f⁻¹(f(x)) = x, and read the graph as a **reflection in y = x** with domain and range exchanged — f(x) = (2x+3)/(x−1) inverts to (x+3)/(x−2) whose domain x ≠ 2 is f's asymptote-range. One-to-one is uniqueness backwards; everything else is bookkeeping.",
+    "The algebraic-function zoo sorts by rule. **Linear** f = mx + c: slope m is the constant rate (f(b)−f(a))/(b−a); perpendicular slopes multiply to −1. **Quadratic** ax² + bx + c: completing the square yields a(x − h)² + k with **vertex (h, k), h = −b/2a** — minimum for a > 0, maximum for a < 0 (2x² − 8x + 5 → vertex (2, −3), minimum −3). **Polynomials** of degree n: ≤ n roots, ≤ n − 1 turning points, end behaviour from the leading term. **Rationals** p/q: vertical asymptotes at zeros of q (holes where factors cancel), horizontal y = leading-ratio when degrees tie, y = 0 when deg p < deg q, slant when deg p = deg q + 1. Equation-solving theorems: factor-and-zero (NEB 2024: x = 2, 3) and the **squaring trap** — state the sign condition first, filter after (NEB 2023: 2√(x+1) = x−3 keeps only 5 + 2√5). Vertex, asymptote, trap: the three graph-reading habits this topic drills."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"f has an inverse iff f is one-to-one; (f o g)(x) = f(g(x)); the graph of f^-1 is f's graph reflected in y = x.\"",
+    "\"Vertex at (-b/2a, f(-b/2a)); minimum for a > 0, maximum for a < 0; vertical asymptotes at zeros of the denominator.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Machines With Rules\n\nA **function** is a machine assigning exactly one output to each input. The theorems: **domain conventions** (denominators, even roots, logarithms), **composition** f∘g, and the **inverse theorem** — f⁻¹ exists exactly when f is one-to-one, and y = f(x) ⟺ x = f⁻¹(y)."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Definition and testing\n\n- **Function f: A → B:** every a ∈ A has **exactly one** image f(a) ∈ B. Vertical-line test: any vertical line cuts the graph at most once.\n- **Domain** = allowed inputs; **range** = actual outputs {f(x) : x ∈ D}.\n\n### 2.2 Domain theorems\n\n- **Polynomials:** all of ℝ. **Rational:** denominator ≠ 0. **Even roots:** radicand ≥ 0. **log:** argument > 0. Combinations take the **intersection** of the conditions.\n\n### 2.3 Composite functions\n\n- **(f∘g)(x) = f(g(x))** — apply g first, then f; domain = {x ∈ D_g : g(x) ∈ D_f}. Composition is associative but **not commutative**: f∘g ≠ g∘f in general.\n- Example: f(x) = √x, g(x) = 1 − x² ⟹ f∘g(x) = √(1 − x²) with domain [−1, 1] — g's output must survive f's radicand rule.\n\n### 2.4 Inverse functions (the theorem)\n\n- **Theorem:** f has an inverse ⟺ f is **one-to-one** (injective): f(a) = f(b) ⟹ a = b. Geometric test: horizontal lines cut the graph at most once.\n- **Construction:** set y = f(x), solve for x, interchange: **f⁻¹(f(x)) = x** and f(f⁻¹(y)) = y.\n- **Graph theorem:** the graph of f⁻¹ is the reflection of f's graph in the line **y = x**.\n- **Domain–range swap:** domain of f⁻¹ = range of f and vice versa.\n- Monotone functions (strictly increasing or decreasing) are automatically one-to-one — hence invertible on their domains."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Function** | Exactly one output per input | f(x) = x² |\n| **Composite** | f(g(x)) — chain of machines | √(1 − x²) |\n| **One-to-one** | Distinct inputs, distinct outputs | eˣ, ln x |\n| **Inverse** | Undoing machine: f⁻¹(f(x)) = x | f⁻¹ of eˣ is ln x |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why inverses need one-to-one\n\n- An inverse must send each output back to a **unique** input. If f(a) = f(b) with a ≠ b, the inverse cannot decide where to send the common value — ambiguity kills invertibility.\n\n### 4.2 Range by inversion\n\n- The fastest way to find a range: solve y = f(x) for x and ask which y permit a real solution — the permissible y's are exactly the range.\n\n### 4.3 The reflection picture\n\n- Swapping x and y in the equation mirrors the graph across y = x: inputs become outputs. This is why (a, b) on f ⟺ (b, a) on f⁻¹."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Function vs relation**\n\n| Basis | Function | General relation |\n|---|---|---|\n| outputs per input | exactly one | any number |\n| vertical-line test | passes | may fail |\n| inverse | needs one-to-one | always a relation |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**f⁻¹ means inverse, not reciprocal:** 1/f is a new function; f⁻¹ undoes f — different objects entirely."
+      },
+      {
+        "type": "fact",
+        "content": "**Composition order:** (f∘g)(x) = f(g(x)) — g acts **first**; reading left-to-right as \"f then g\" is the classic error."
+      },
+      {
+        "type": "fact",
+        "content": "**Domain of f∘g is an intersection:** g's output must be a legal input for f — not just g's own domain."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): Find the inverse of f(x) = (2x + 3)/(x − 1), x ≠ 1, and state its domain.** — Set y = (2x + 3)/(x − 1): y(x − 1) = 2x + 3 ⟹ yx − y = 2x + 3 ⟹ x(y − 2) = y + 3 ⟹ **x = (y + 3)/(y − 2)**. Hence **f⁻¹(x) = (x + 3)/(x − 2)**, x ≠ 2. **Domain of f⁻¹:** x ≠ 2 — which is exactly the **range** of f (the horizontal asymptote y = 2 that f never attains): domain–range swap in action."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): If f(x) = 2x + 1 and g(x) = x², find f∘g and g∘f and show they differ.** — f∘g(x) = f(x²) = **2x² + 1**; g∘f(x) = g(2x + 1) = **(2x + 1)² = 4x² + 4x + 1**. They differ (e.g. x = 1 gives 3 vs 9) — composition is not commutative."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Find the domain of f(x) = √(x − 2) / (x² − 9).** — Two conditions: radicand x − 2 ≥ 0 ⟹ x ≥ 2; denominator x² − 9 ≠ 0 ⟹ x ≠ ±3. **Intersection:** x ≥ 2 and x ≠ 3 ⟹ **domain = [2, 3) ∪ (3, ∞)** — note −3 is irrelevant since it already fails x ≥ 2."
+      },
+      {
+        "type": "fact",
+        "content": "Algebra manipulates symbols with the laws of arithmetic: expansions, factorisation, and solving equations. Quadratic ax² + bx + c = 0 has roots x = (-b ± √(b² − 4ac))/2a; the discriminant b² − 4ac decides whether roots are real and distinct, equal, or complex. The sum of roots is −b/a and their product c/a. Sequences (arithmetic, geometric) follow their own formulas, and matrices add, multiply and invert by fixed rules."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Matrix multiplication (Wikimedia Commons)\n\n![Matrix multiplication (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Matrix_multiplication_diagram.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Function Zoo, Classified\n\nThis topic catalogues the algebraic functions — **linear, quadratic, polynomial, rational, composite** — and the graph-reading theorems attached to each: slope as rate, vertex as extremum, asymptotes as forbidden lines."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Linear functions\n\n- **f(x) = mx + c**: graph a line; **m = slope = rate of change** = (f(b) − f(a))/(b − a) — constant for lines. m > 0 rising, m < 0 falling, m = 0 constant.\n- **Two-point theorem:** a line is determined by two points; parallel lines share slope, perpendicular lines multiply slopes to **−1**.\n\n### 2.2 Quadratic functions\n\n- **f(x) = ax² + bx + c (a ≠ 0)**; completing the square gives **f(x) = a(x − h)² + k** with vertex **V(h, k)**, h = −b/2a.\n- **Theorem (extremum):** the vertex is the minimum if a > 0 (parabola opens up) and the maximum if a < 0; the extremal value is k = c − b²/4a.\n- **Axis of symmetry:** x = h; the graph is symmetric about it.\n\n### 2.3 Polynomial and rational functions\n\n- **Polynomial degree n:** at most n real roots, at most n − 1 turning points; end behaviour ruled by the leading term axⁿ.\n- **Rational p/q:** **vertical asymptotes** at zeros of q (denominator); **horizontal asymptote** y = (leading ratio) when degrees match; y = 0 when deg p < deg q; **slant asymptote** when deg p = deg q + 1 (obtained by division).\n\n### 2.4 Piecewise and composite behaviour\n\n- Piecewise functions adopt each piece's rule on its interval; continuity at the joints demands matching limits. Compositions inherit domain restrictions (see the function topic)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Slope as the universal rate\n\n- For any function the difference quotient (f(b) − f(a))/(b − a) measures average rate; for lines it is constant — that constancy *is* linearity, and calculus will generalise it.\n\n### 4.2 Completing the square does triple duty\n\n- Rewriting ax² + bx + c = a(x − h)² + k reveals the vertex (h, k), the axis x = h, and the extremal value k — one algebraic move, three graph facts.\n\n### 4.3 Asymptotes as behaviour at extremes\n\n- Vertical asymptotes describe blow-up near forbidden x; horizontal/slant asymptotes describe the far-field trend. Together they frame the graph without plotting a single point."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Rational-function asymptote rules**\n\n| Degree relation | Horizontal behaviour |\n|---|---|\n| deg p < deg q | y = 0 |\n| deg p = deg q | y = (leading coefficients ratio) |\n| deg p = deg q + 1 | slant asymptote (by division) |\n| deg p > deg q + 1 | no straight asymptote |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Vertex x-coordinate is −b/2a:** not b/2a — the minus sign survives from completing the square."
+      },
+      {
+        "type": "fact",
+        "content": "**Holes vs asymptotes:** a common factor (x − 2)/(x − 2) leaves a **hole** at x = 2; an unfactorable zero of q gives an asymptote."
+      },
+      {
+        "type": "fact",
+        "content": "**Perpendicular slopes multiply to −1:** not \"reciprocal\" — the reciprocal alone gives parallel-looking errors."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Solve x² − 5x + 6 = 0. (2m)** — **Factor:** x² − 5x + 6 = (x − 2)(x − 3) — two numbers multiplying to 6 and adding to −5 are −2, −3. **Roots: x = 2, 3.** (Check: 4 − 10 + 6 = 0 ✓, 9 − 15 + 6 = 0 ✓.) Equivalently by the quadratic formula: x = (5 ± √(25 − 24))/2 = (5 ± 1)/2."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2023 (verified PYQ): Solve 2√(x + 1) = x − 3. (3m)** — **Isolate and square:** 2√(x+1) = x − 3 requires x − 3 ≥ 0 (the right side must be non-negative since the left is). Squaring: 4(x + 1) = x² − 6x + 9 ⟹ x² − 10x + 5 = 0 ⟹ x = (10 ± √(100 − 20))/2 = 5 ± 2√5. **Filter by x ≥ 3:** 5 − 2√5 ≈ 0.53 fails; **x = 5 + 2√5 ≈ 9.47 ✓** — the squaring trap caught by the sign condition."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Find the vertex and extremum of f(x) = 2x² − 8x + 5.** — h = −b/2a = 8/4 = **2**; k = f(2) = 8 − 16 + 5 = **−3**. Vertex **(2, −3)**; since a = 2 > 0 the parabola opens up and **−3 is the minimum value**, attained at x = 2. Axis of symmetry x = 2."
+      },
+      {
+        "type": "fact",
+        "content": "Encryption is a function with a public forward direction and a secret inverse: one-to-one is what makes decryption unambiguous."
+      },
+      {
+        "type": "fact",
+        "content": "Projectile height is a quadratic in time: the vertex is the peak of the trajectory - the extremum theorem in the open air."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "(f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}"
+      },
+      {
+        "type": "formula",
+        "content": "f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y"
+      },
+      {
+        "type": "formula",
+        "content": "graph of f⁻¹ = reflection of f in y = x; domain/range swap"
+      },
+      {
+        "type": "formula",
+        "content": "slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m"
+      },
+      {
+        "type": "formula",
+        "content": "ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a)"
+      },
+      {
+        "type": "formula",
+        "content": "rational asymptotes: deg p < deg q ⟹ y = 0; equal ⟹ y = aₚ/b_q; deg p = deg q + 1 ⟹ slant"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "clarification": "x Every function has an inverse. x Only bijective functions have inverses."
+      },
+      {
+        "misconception": "Confusion about Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "clarification": "x f^-1(x) = 1/f(x). x f^-1 is the inverse function, not reciprocal."
+      },
+      {
+        "misconception": "Confusion about Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "clarification": "x Domain = Range always. x They can be different sets."
+      },
+      {
+        "misconception": "Confusion about Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "clarification": "❌ state the rule without its limit → ✅ note when it applies / stops applying."
+      },
+      {
+        "misconception": "Confusion about Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+        "clarification": "❌ answer with no steps → ✅ show each step and box the result."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Domain: list the bans (denominator, radicand, log) and intersect. Inverse: y = f(x), solve, swap. Range via inversion. f o g: inner function first.",
+    "For inverse questions, verify by composing: f(f^-1(x)) = x - one line, full marks for confirmation.",
+    "Vertex: -b/2a then substitute. Factor quadratics: two numbers with product c and sum b. Rational asymptotes: compare degrees. Radical equations: square then filter by sign.",
+    "For radical equations, state the sign condition before squaring and test both candidates after - the filter is where the marks live."
+  ],
+  "timeSavers": [
+    "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one.",
+    "For f(x) = 1/(x-3) the domain is every real x except 3, and the range is every real y except 0, because 0 is never attained.",
+    "x^2 on all of R is not one-to-one and so has no inverse; only the branch x >= 0, or x <= 0, does.",
+    "For f(x) = (x+1)/(x-1) one finds f(f(x)) = x, so the function is its own inverse and f^-1 = f.",
+    "A constant function on a set with more than one element is onto its image but not one-to-one, so it has no inverse.",
+    "Restricting the domain of f shrinks its range, and that is exactly what can turn it into the whole codomain and create an inverse.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input.",
+    "Linear f(x) = mx + c: slope = rate of change = (f(b)-f(a))/(b-a), constant; parallel = equal slopes; perpendicular slopes multiply to -1. Quadratic f(x) = ax^2 + bx + c: complete the square a(x - h)^2 + k with h = -b/2a; vertex (h, k); minimum if a > 0, maximum if a < 0; axis x = h. Polynomial degree n: at most n real roots, n - 1 turning points; end behaviour from leading term. Rational p/q: vertical asymptotes at zeros of q; horizontal y = leading ratio if degrees equal, y = 0 if deg p < deg q; slant if deg p = deg q + 1; common factors give holes not asymptotes. Radical equations: isolate, square, then filter roots by the sign condition (squaring trap).",
+    "Domain blockers: division by zero, even roots of negatives, log of non-positives — scan for all three before answering.",
+    "Inverse exists only for bijections; graph of f⁻¹ is the mirror of f in y = x.",
+    "Verified PYQs: NEB 2024 (x^2 - 5x + 6 = 0), NEB 2023 (2sqrt(x+1) = x - 3 with squaring trap) - assigned to this row.",
+    "Completing the square is the quadratic's X-ray: one rewrite exposes vertex, axis, and extremum simultaneously.",
+    "\"f has an inverse iff f is one-to-one; (f o g)(x) = f(g(x)); the graph of f^-1 is f's graph reflected in y = x.\"",
+    "\"Vertex at (-b/2a, f(-b/2a)); minimum for a > 0, maximum for a < 0; vertical asymptotes at zeros of the denominator.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Find the inverse of f(x) = (2x + 3)/(x − 1), x ≠ 1, and state the domain of f⁻¹.** — **Construction:** write y = (2x + 3)/(x − 1) and solve for x: y(x − 1) = 2x + 3 ⟹ yx − y = 2x + 3 ⟹ yx − 2x = y + 3 ⟹ x(y − 2) = y + 3 ⟹ **x = (y + 3)/(y − 2)**. Swapping names: **f⁻¹(x) = (x + 3)/(x − 2)**, defined for x ≠ 2. **Verification:** f(f⁻¹(x)) = [2(x+3)/(x−2) + 3] / [(x+3)/(x−2) − 1] = [(2x + 6 + 3x − 6)/(x−2)] / [(x + 3 − x + 2)/(x−2)] = (5x)/(5) = x ✓. **Domain of f⁻¹ = (−∞, 2) ∪ (2, ∞)** — exactly the **range** of f, since y = 2 is the horizontal asymptote f never reaches: the domain–range swap theorem made visible.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): If f(x) = 2x + 1 and g(x) = x², find (f∘g)(x) and (g∘f)(x) and deduce that composition is not commutative.** — **(f∘g)(x) = f(g(x))** — apply g first: f(x²) = 2x² + 1. **(g∘f)(x) = g(f(x))** — apply f first: g(2x + 1) = (2x + 1)² = 4x² + 4x + 1. **Comparison:** 2x² + 1 ≠ 4x² + 4x + 1 (at x = 1: 3 vs 9), so **f∘g ≠ g∘f** — composition is associative, (f∘g)∘h = f∘(g∘h), but the order of machines matters and commutativity fails in general.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Find the domain of f(x) = √(x − 2)/(x² − 9).** — **Condition 1 (even root):** x − 2 ≥ 0 ⟹ x ≥ 2. **Condition 2 (denominator):** x² − 9 ≠ 0 ⟹ x ≠ 3 and x ≠ −3. **Intersection of the conditions:** x ≥ 2 excludes −3 already, so only x ≠ 3 further restricts: **domain = [2, 3) ∪ (3, ∞)**. Note the method: the domain of a combination is the **intersection** of each piece's legality — both bans must be honoured simultaneously, and conditions that are vacuous (−3) drop out automatically.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2024 (verified PYQ): Solve x² − 5x + 6 = 0. (2m)** — **Factoring route:** seek two numbers with product 6 and sum −5: they are −2 and −3, so x² − 5x + 6 = **(x − 2)(x − 3)**. A product is zero iff a factor is zero: x − 2 = 0 or x − 3 = 0 ⟹ **x = 2 or x = 3**. **Verification:** x = 2: 4 − 10 + 6 = 0 ✓; x = 3: 9 − 15 + 6 = 0 ✓. (Formula cross-check: x = (5 ± √(25 − 24))/2 = (5 ± 1)/2 = 3 or 2 — the discriminant 1 > 0 confirms two distinct real roots.)",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2023 (verified PYQ): Solve for x: 2√(x + 1) = x − 3. (3m)** — **Step 1 — sign condition:** the left side 2√(x+1) is non-negative, so any solution must satisfy **x − 3 ≥ 0, i.e. x ≥ 3** — stated *before* squaring. **Step 2 — square:** 4(x + 1) = (x − 3)² = x² − 6x + 9 ⟹ x² − 10x + 5 = 0. **Quadratic formula:** x = (10 ± √(100 − 20))/2 = 5 ± 2√5. **Step 3 — filter:** 5 − 2√5 ≈ 0.53 < 3 **fails** the sign condition (substituting gives a negative right side against a positive left) — extraneous, born of squaring. **x = 5 + 2√5 ≈ 9.47 ✓** (check: 2√(10.47) ≈ 6.47 and 9.47 − 3 = 6.47 ✓). **Answer: x = 5 + 2√5.**",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Find the vertex, axis of symmetry and extreme value of f(x) = 2x² − 8x + 5.** — **Vertex x-coordinate:** h = −b/2a = −(−8)/(2·2) = **2**. **Vertex y-coordinate:** k = f(2) = 2(4) − 16 + 5 = **−3**. **Vertex (2, −3); axis of symmetry x = 2.** **Extreme value:** since a = 2 > 0 the parabola opens upward, so the vertex is the global **minimum**: the least value of f is **−3**, attained at x = 2. (Completing the square confirms: 2x² − 8x + 5 = 2(x − 2)² − 3 — the squared term is never negative and vanishes exactly at x = 2.)",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "What is the domain of f(x) = sqrt(x - 2)?",
+      "options": [
+        "x > 2",
+        "x >= 2",
+        "x <= 2",
+        "x < 2"
+      ],
+      "answer": "B",
+      "explanation": "A real square root requires x - 2 >= 0, so x >= 2. The endpoint x = 2 gives sqrt(0) = 0, which is defined, so the strict inequality in the first option is wrong.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If f(x) = 2x + 5, then f^-1(x) is",
+      "options": [
+        "(x + 5)/2",
+        "(x - 5)/2",
+        "2x + 5",
+        "(x - 5) x 2"
+      ],
+      "answer": "B",
+      "explanation": "Write y = 2x + 5, so x = (y - 5)/2, then interchange x and y to get f^-1(x) = (x - 5)/2. This matches the rule f^-1(x) = (x - b)/a.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If f(x) = (x + 1)/(x - 1), then f o f equals",
+      "options": [
+        "x",
+        "1/x",
+        "-x",
+        "x - 1"
+      ],
+      "answer": "A",
+      "explanation": "f(f(x)) = [(x+1)/(x-1) + 1] / [(x+1)/(x-1) - 1] = [2x/(x-1)] / [2/(x-1)] = x. So the function is its own inverse.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The graph of f^-1 is obtained from the graph of f by",
+      "options": [
+        "reflection in the y-axis",
+        "reflection in the x-axis",
+        "reflection in the line y = x",
+        "reflection in the line y = -x"
+      ],
+      "answer": "C",
+      "explanation": "The inverse interchanges inputs and outputs, so the point (a, b) of f becomes (b, a) of f^-1, which is exactly reflection in the line y = x.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "An inverse function f^-1 exists only when f is",
+      "options": [
+        "one-to-one and onto its codomain",
+        "continuous on its domain",
+        "differentiable on its domain",
+        "a polynomial of degree 1"
+      ],
+      "answer": "A",
+      "explanation": "Only a bijective function, meaning one-to-one and onto, has an inverse. Continuity and differentiability are unrelated, and being linear only makes a function invertible, it is not the condition.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The domain of √(x − 3) is:",
+      "options": [
+        "ℝ",
+        "[3, ∞)",
+        "(3, ∞)",
+        "(−∞, 3]"
+      ],
+      "answer": "B",
+      "explanation": "Radical needs x − 3 ≥ 0; the endpoint is allowed.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "f is one-one if:",
+      "options": [
+        "f(a) = f(b) ⇒ a = b",
+        "Every y has a pre-image",
+        "f is continuous",
+        "f(0) = 0"
+      ],
+      "answer": "A",
+      "explanation": "Distinct inputs give distinct outputs.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "(f∘g)(x) means:",
+      "options": [
+        "f(x)·g(x)",
+        "f(g(x))",
+        "g(f(x))",
+        "f(x) + g(x)"
+      ],
+      "answer": "B",
+      "explanation": "Composition applies g first, then f.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one.",
+      "Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input.",
+      "**Relation:** (f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}",
+      "**Relation:** f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y",
+      "**Relation:** graph of f⁻¹ = reflection of f in y = x; domain/range swap",
+      "**Relation:** slope m = (f(b) − f(a))/(b − a); m⊥ = −1/m",
+      "**Relation:** ax² + bx + c = a(x − b/2a)² + (c − b²/4a); vertex (−b/2a, c − b²/4a)",
+      "**Relation:** rational asymptotes: deg p < deg q ⟹ y = 0; equal ⟹ y = aₚ/b_q; deg p = deg q + 1 ⟹ slant",
+      "**1. Topic Introduction — Machines With Rules** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one.",
+      "For f(x) = 1/(x-3) the domain is every real x except 3, and the range is every real y except 0, because 0 is never attained.",
+      "x^2 on all of R is not one-to-one and so has no inverse; only the branch x >= 0, or x <= 0, does.",
+      "For f(x) = (x+1)/(x-1) one finds f(f(x)) = x, so the function is its own inverse and f^-1 = f.",
+      "A constant function on a set with more than one element is onto its image but not one-to-one, so it has no inverse."
+    ],
+    "laq8Marks": [
+      "Function: exactly one output per input (vertical-line test). Domain rules: polynomials all R; rational denominator != 0; even roots radicand >= 0; log argument > 0; combinations intersect the conditions. Range = set of outputs; fastest route: solve y = f(x) for x and keep feasible y. Composite (f o g)(x) = f(g(x)): g first; domain = {x in D_g : g(x) in D_f}; associative but not commutative. Inverse theorem: f invertible iff one-to-one (horizontal-line test); construction: y = f(x), solve for x, swap; f^-1(f(x)) = x. Graph of f^-1 is reflection of f in y = x; domain and range swap. Monotone functions are one-to-one.",
+      "For f(x) = 1/(x-3) the domain is every real x except 3, and the range is every real y except 0, because 0 is never attained.",
+      "x^2 on all of R is not one-to-one and so has no inverse; only the branch x >= 0, or x <= 0, does.",
+      "For f(x) = (x+1)/(x-1) one finds f(f(x)) = x, so the function is its own inverse and f^-1 = f.",
+      "A constant function on a set with more than one element is onto its image but not one-to-one, so it has no inverse.",
+      "Inverses need uniqueness backwards: one-to-one is the exact condition that lets every output be traced back to a single input.",
+      "**Relation:** (f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}",
+      "**Relation:** f invertible ⟺ one-to-one; f⁻¹(f(x)) = x, f(f⁻¹(y)) = y"
+    ],
+    "mcqCheck": {
+      "question": "What is the domain of f(x) = sqrt(x - 2)?",
+      "options": [
+        "x > 2",
+        "x >= 2",
+        "x <= 2",
+        "x < 2"
+      ],
+      "answer": "B",
+      "explanation": "A real square root requires x - 2 >= 0, so x >= 2. The endpoint x = 2 gives sqrt(0) = 0, which is defined, so the strict inequality in the first option is wrong."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: What is the domain of f(x) = sqrt(x - 2)?",
+    "saq": "5-mark SAQ: A **function** assigns exactly one output to each input — the vertical-line test — with a **domain** fixed by the bans: denominator ≠ 0, even-root radicand ≥ 0, log argument > 0, combined by intersection (√(x−2)/(x²−9) lives on [2, 3) ∪ (3, ∞)). The **range** is fastest found by inversion: solve y = f(x) for x and keep feasible y. **Composition** (f∘g)(x) = f(g(x)) runs the inner machine first, with domain {x ∈ D_g : g(x) ∈ D_f}; it is associative but never commutative (2x² + 1 vs 4x² + 4x + 1). The **inverse theorem**: f⁻¹ exists ⟺ f is one-to-one (horizontal-line test; monotone ⟹ injective); construct by y = f(x) → solve → swap, verify f⁻¹(f(x)) = x, and read the graph as a **reflection in y = x** with domain and range exchanged — f(x) = (2x+3)/(x−1) inverts to (x+3)/(x−2) whose domain x ≠ 2 is f's asymptote-range. One-to-one is uniqueness backwards; everything else is bookkeeping. Use (f∘g)(x) = f(g(x)); D_{f∘g} = {x : x ∈ D_g, g(x) ∈ D_f}. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 34,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/mathematics/algebra/01-function-domain-and-range-of-a-function-inverse-function.json",
+      "content/notes/concepts/class-11/mathematics/algebra/03-function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua.json"
+    ]
+  },
+  "emptySlots": []
+}

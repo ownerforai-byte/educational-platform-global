@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "electric-charges",
+  "unitTitle": "Electric Charges",
+  "topicSlug": "charging-by-induction",
+  "topicTitle": "Charging by induction",
+  "syllabusOrder": 84,
+  "neb": {
+    "priorityScore": 38,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Electricity and Magnetism",
+    "contentAreaMarks": 16,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/electric-charges/02-charging-by-induction.json"
+    ],
+    "noteArchives": [
+      "electric-charges/02-charging-by-induction.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/electric-charges/topics/charging-by-induction",
+    "legendHref": "/legend/class-11-notes/physics/electric-charges/charging-by-induction",
+    "exercisesHref": "/class-11-notes/physics/chapters/electric-charges/topics/charging-by-induction/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Charging Without Touching\n\nBring a charged rod near a metal sphere and the sphere's own charges rearrange: the near side turns opposite, the far side same. Earth the sphere at the right moment and it keeps a permanent charge — all without contact. That is induction, the trick behind electrostatic generators and lightning safety.",
+    "## 2. Fundamental Concepts\n\n### 2.1 What is charging by induction?\n\n**Induction** charges a body **without contact** with a charged object: a nearby charge *redistributes* the free electrons of a conductor. The net charge of the pair is unchanged — induction separates charge, it never creates it.\n\n### 2.2 The four-step process\n\nCharging a metal sphere positively with a negatively charged rod:\n1. Bring the charged rod **near** (not touching) the sphere — electrons in the sphere are repelled to the far side; the near side becomes positive (charge **polarisation**).\n2. **Earth** the far side — repelled electrons flow away to the ground through the earth wire.\n3. **Remove the earth connection** first — the sphere is left electron-deficient.\n4. **Remove the rod** — the sphere is left with a uniform **positive** charge.\n\nKey sequencing: earth *while* the rod is near; disconnect the earth *before* removing the rod.\n\n### 2.3 Everyday evidence\n\n- A charged comb attracts neutral paper: the paper's charges polarise, the nearer opposite charge feels a stronger pull.\n- A charged balloon sticks to a neutral wall.\n- Electrostatic induction underlies the Wimshurst/van de Graaff generators and the gold-leaf electroscope's response.\n\n### 2.4 Worked reasoning\n\n**Q (NEB-style):** Why does a negatively charged rod attract a neutral conducting ball?\nThe rod's negative charge repels free electrons to the ball's far side, leaving positive charge on the near side. The nearer positive charge feels a stronger attraction than the farther negative charge feels repulsion — net attraction.\n\n**Q (NEB-style):** Why must the earth wire be removed before the charged rod?\nRemoving the rod first would let electrons flow back from the earth and neutralise the sphere — the induced charge exists only while the rod's field is present.",
+    "**Induction step by step (negatively charged rod)**\n\n| Step | Action | Result on the sphere |\n|---|---|---|\n| 1 | bring &#8722;rod near, don't touch | electrons flee to far side; near side + |\n| 2 | earth the far side (or near side) | excess electrons drain to earth |\n| 3 | break the earth connection | sphere left with net + charge |\n| 4 | remove the rod | charge spreads uniformly; rod unchanged |",
+    "**Charging methods compared**\n\n| Method | Contact? | Charged object changes? | Works on insulators? |\n|---|---|---|---|\n| Friction | rubbing | both objects charge | yes |\n| Conduction | touch | sharer loses charge | poorly (local only) |\n| Induction | no | no (reusable) | no (needs mobile charges) |\n| Electroscope use | induction | no | tests sign of charge |",
+    "### Deep dive: rearranging charge without transferring it\n\nInduction works because a charged object's field pushes one sign of charge away and pulls the other toward it *inside* a neutral conductor, splitting it into two oppositely charged regions while the total stays zero. The trick is grounding at the right moment: earth the near side (or the far side, depending on the setup) and the like charges escape, leaving a net charge of the *opposite* sign when the field source is removed. The charged rod never touches the sphere and never loses charge — it can be reused indefinitely, which is exactly how a gold-leaf electroscope tests charge sign. Induction needs a conductor (mobile electrons); insulators only polarize locally, which is why a charged balloon still attracts neutral paper bits.",
+    "```svg Induction sequence — rod near, earth, remove\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"90\" y=\"130\" width=\"90\" height=\"26\" rx=\"8\" fill=\"#991b1b\"/><text x=\"135\" y=\"120\" fill=\"#991b1b\">&#8722; rod</text><circle cx=\"300\" cy=\"143\" r=\"34\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"300\" y=\"100\" fill=\"#1d4ed8\">+ +</text><text x=\"300\" y=\"200\" fill=\"#1d4ed8\">&#8722; &#8722;</text><path d=\"M300 177 L 300 240\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"300\" y=\"260\" fill=\"#6b7280\">earth (step 2)</text><text x=\"135\" y=\"230\" fill=\"#6b7280\" font-size=\"12\">no contact needed</text><text x=\"480\" y=\"140\" fill=\"#374151\">after earthing + removing rod:</text><text x=\"480\" y=\"165\" fill=\"#166534\">sphere is net +</text><text x=\"480\" y=\"190\" fill=\"#6b7280\" font-size=\"12\">rod never lost charge</text></g></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 83:** induction conserves charge — it only separates it.\n- **To conductors vs insulators:** induction needs mobile electrons; insulators polarise only molecularly.\n- **To lightning protection:** earthing provides a charge reservoir — the same physics in reverse.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the step-by-step induction process and the \"attracts neutral bodies\" reasoning as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Describe charging a conductor positively by induction (3m).\n2. Why does a charged rod attract a neutral paper? (2m)\n3. Why is earthing done while the rod is nearby? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Saying induction \"transfers charge from the rod\" — the rod never touches and keeps its charge.\n2. Getting the order wrong: earth first, disconnect earth, then remove the rod.\n3. Claiming insulators charge easily by induction — they lack free electrons.",
+    "```svg Conductor vs insulator under a charged rod\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"100\" fill=\"#1d4ed8\">conductor</text><text x=\"185\" y=\"125\" fill=\"#374151\" font-size=\"12\">electrons migrate</text><text x=\"185\" y=\"150\" fill=\"#374151\" font-size=\"12\">full induction possible</text><rect x=\"340\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"455\" y=\"100\" fill=\"#a16207\">insulator</text><text x=\"455\" y=\"125\" fill=\"#374151\" font-size=\"12\">molecules polarize locally</text><text x=\"455\" y=\"150\" fill=\"#374151\" font-size=\"12\">attraction only, no induction</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">mobile charges separate induction from mere polarization</text></svg>\n```",
+    "## Electric charges",
+    "Charge comes in two kinds (positive and negative), is quantised (q = ne, e ≈ 1.6×10⁻¹⁹ C) and is conserved. Like charges repel, unlike attract: Coulomb's law F = kq₁q₂/r². Insulators hold charge where it is placed; conductors distribute it over the surface. Charging happens by friction, conduction or induction, and an electroscope tests it.",
+    "### Diagram: Charging by induction - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Charging by induction - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Charging by induction - figure 3</text>\n</svg>\n```",
+    "### Diagram: Charging by induction - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Charging by induction - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Charging by induction - figure 4</text>\n</svg>\n```",
+    "### Diagram: Charging by induction - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Charging by induction - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Charging by induction - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "**Charging by induction** gives a conductor a permanent charge **without contact**: a nearby charged rod polarises the conductor's free electrons; earthing lets the repelled charge escape to ground; disconnecting the earth and then removing the rod leaves a net charge of the opposite sign to the rod. Charge is only redistributed — never created (conservation). The same polarisation explains why a charged comb attracts neutral paper and why electroscopes and electrostatic generators work. Order is everything: earth while the inducer is present, disconnect the earth before removing the inducer."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Charging by induction redistributes the charges of a conductor without any transfer of charge between the charged body and the conductor.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Charging Without Touching\n\nBring a charged rod near a metal sphere and the sphere's own charges rearrange: the near side turns opposite, the far side same. Earth the sphere at the right moment and it keeps a permanent charge — all without contact. That is induction, the trick behind electrostatic generators and lightning safety."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 What is charging by induction?\n\n**Induction** charges a body **without contact** with a charged object: a nearby charge *redistributes* the free electrons of a conductor. The net charge of the pair is unchanged — induction separates charge, it never creates it.\n\n### 2.2 The four-step process\n\nCharging a metal sphere positively with a negatively charged rod:\n1. Bring the charged rod **near** (not touching) the sphere — electrons in the sphere are repelled to the far side; the near side becomes positive (charge **polarisation**).\n2. **Earth** the far side — repelled electrons flow away to the ground through the earth wire.\n3. **Remove the earth connection** first — the sphere is left electron-deficient.\n4. **Remove the rod** — the sphere is left with a uniform **positive** charge.\n\nKey sequencing: earth *while* the rod is near; disconnect the earth *before* removing the rod.\n\n### 2.3 Everyday evidence\n\n- A charged comb attracts neutral paper: the paper's charges polarise, the nearer opposite charge feels a stronger pull.\n- A charged balloon sticks to a neutral wall.\n- Electrostatic induction underlies the Wimshurst/van de Graaff generators and the gold-leaf electroscope's response.\n\n### 2.4 Worked reasoning\n\n**Q (NEB-style):** Why does a negatively charged rod attract a neutral conducting ball?\nThe rod's negative charge repels free electrons to the ball's far side, leaving positive charge on the near side. The nearer positive charge feels a stronger attraction than the farther negative charge feels repulsion — net attraction.\n\n**Q (NEB-style):** Why must the earth wire be removed before the charged rod?\nRemoving the rod first would let electrons flow back from the earth and neutralise the sphere — the induced charge exists only while the rod's field is present."
+      },
+      {
+        "type": "fact",
+        "content": "**Induction step by step (negatively charged rod)**\n\n| Step | Action | Result on the sphere |\n|---|---|---|\n| 1 | bring &#8722;rod near, don't touch | electrons flee to far side; near side + |\n| 2 | earth the far side (or near side) | excess electrons drain to earth |\n| 3 | break the earth connection | sphere left with net + charge |\n| 4 | remove the rod | charge spreads uniformly; rod unchanged |"
+      },
+      {
+        "type": "fact",
+        "content": "**Charging methods compared**\n\n| Method | Contact? | Charged object changes? | Works on insulators? |\n|---|---|---|---|\n| Friction | rubbing | both objects charge | yes |\n| Conduction | touch | sharer loses charge | poorly (local only) |\n| Induction | no | no (reusable) | no (needs mobile charges) |\n| Electroscope use | induction | no | tests sign of charge |"
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: rearranging charge without transferring it\n\nInduction works because a charged object's field pushes one sign of charge away and pulls the other toward it *inside* a neutral conductor, splitting it into two oppositely charged regions while the total stays zero. The trick is grounding at the right moment: earth the near side (or the far side, depending on the setup) and the like charges escape, leaving a net charge of the *opposite* sign when the field source is removed. The charged rod never touches the sphere and never loses charge — it can be reused indefinitely, which is exactly how a gold-leaf electroscope tests charge sign. Induction needs a conductor (mobile electrons); insulators only polarize locally, which is why a charged balloon still attracts neutral paper bits."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 83:** induction conserves charge — it only separates it.\n- **To conductors vs insulators:** induction needs mobile electrons; insulators polarise only molecularly.\n- **To lightning protection:** earthing provides a charge reservoir — the same physics in reverse."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the step-by-step induction process and the \"attracts neutral bodies\" reasoning as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Describe charging a conductor positively by induction (3m).\n2. Why does a charged rod attract a neutral paper? (2m)\n3. Why is earthing done while the rod is nearby? (2m)\n\n### 4.3 Common examination mistakes\n\n1. Saying induction \"transfers charge from the rod\" — the rod never touches and keeps its charge.\n2. Getting the order wrong: earth first, disconnect earth, then remove the rod.\n3. Claiming insulators charge easily by induction — they lack free electrons."
+      },
+      {
+        "type": "fact",
+        "content": "Charge comes in two kinds (positive and negative), is quantised (q = ne, e ≈ 1.6×10⁻¹⁹ C) and is conserved. Like charges repel, unlike attract: Coulomb's law F = kq₁q₂/r². Insulators hold charge where it is placed; conductors distribute it over the surface. Charging happens by friction, conduction or induction, and an electroscope tests it."
+      },
+      {
+        "type": "fact",
+        "content": "The gold-leaf electroscope detects charge by induction-driven leaf divergence."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Net charge of sphere + rod: conserved\n- Induced near-side charge = −(inducing charge sign)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Induction separates charge; it never creates or transfers it**",
+        "clarification": "the rod keeps its charge throughout."
+      },
+      {
+        "misconception": "**Order matters",
+        "clarification": "** earth while the rod is near, disconnect the earth, then remove the rod."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Four steps: bring near → earth → disconnect earth → remove rod.\"",
+    "Draw the charge distribution at each step if a diagram is allowed."
+  ],
+  "timeSavers": [
+    "Induction = charging without contact via charge redistribution + earthing.",
+    "Electrostatic force is ~10³⁶ times stronger than gravity for elementary particles — a classic comparison.",
+    "No verified PYQ; NEB-style practice (process 3m, reasoning 2m).",
+    "**Polarisation explains attraction of neutral bodies** — nearer opposite charge wins.",
+    "\"Charging by induction redistributes the charges of a conductor without any transfer of charge between the charged body and the conductor.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Reasoning (2m): A negatively charged rod is brought near a neutral sphere touching no earth. Describe the charge distribution.** — Near side becomes positive, far side negative; the sphere stays overall neutral, and the rod attracts it (near-side attraction dominates).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Charging by induction requires:",
+      "options": [
+        "Contact",
+        "No contact with the charged body",
+        "Friction",
+        "Heating"
+      ],
+      "answer": "B",
+      "explanation": "Only proximity + earthing.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "During induction, the charged rod:",
+      "options": [
+        "Loses charge",
+        "Gains charge",
+        "Keeps its charge",
+        "Doubles charge"
+      ],
+      "answer": "C",
+      "explanation": "Charge merely redistributes.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A charged rod attracts neutral paper because of:",
+      "options": [
+        "Conduction",
+        "Polarisation (induction)",
+        "Gravity",
+        "Magnetism"
+      ],
+      "answer": "B",
+      "explanation": "Induced opposite near-charge.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The earth connection is removed:",
+      "options": [
+        "Before bringing the rod",
+        "While the rod is still near",
+        "After removing the rod",
+        "Never"
+      ],
+      "answer": "B",
+      "explanation": "Traps the induced charge.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A sphere charged by a negative rod via induction becomes:",
+      "options": [
+        "Negative",
+        "Positive",
+        "Neutral",
+        "Grounded"
+      ],
+      "answer": "B",
+      "explanation": "Opposite sign.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Induction works best on:",
+      "options": [
+        "Insulators",
+        "Conductors",
+        "Vacuum",
+        "Magnets"
+      ],
+      "answer": "B",
+      "explanation": "Needs free electrons.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If the rod is removed before disconnecting the earth, the sphere:",
+      "options": [
+        "Stays charged",
+        "Becomes neutral again",
+        "Gains more charge",
+        "Becomes negative"
+      ],
+      "answer": "B",
+      "explanation": "Electrons flow back.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Induction conserves:",
+      "options": [
+        "Mass only",
+        "Total charge",
+        "Number of electrons on the rod",
+        "Energy only"
+      ],
+      "answer": "B",
+      "explanation": "Charge only separates.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Induction = charging without contact via charge redistribution + earthing.",
+      "**Polarisation explains attraction of neutral bodies** — nearer opposite charge wins.",
+      "**Relation:** - Net charge of sphere + rod: conserved\n- Induced near-side charge = −(inducing charge sign)",
+      "**1. Topic Introduction — Charging Without Touching** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**Deep dive: rearranging charge without transferring it** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**Electric charges** — explain with the correct term, relation and one example.",
+      "**Diagram: Charging by induction - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Charging by induction - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Charging by induction - figure 5** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Induction = charging without contact via charge redistribution + earthing.",
+      "Electrostatic force is ~10³⁶ times stronger than gravity for elementary particles — a classic comparison.",
+      "**Key relation:** - Net charge of sphere + rod: conserved\n- Induced near-side charge = −(inducing charge sign)",
+      "**Polarisation explains attraction of neutral bodies** — nearer opposite charge wins.",
+      "**Relation:** - Net charge of sphere + rod: conserved\n- Induced near-side charge = −(inducing charge sign)"
+    ],
+    "laq8Marks": [
+      "Induction = charging without contact via charge redistribution + earthing.",
+      "Electrostatic force is ~10³⁶ times stronger than gravity for elementary particles — a classic comparison.",
+      "**Key relation:** - Net charge of sphere + rod: conserved\n- Induced near-side charge = −(inducing charge sign)",
+      "**Polarisation explains attraction of neutral bodies** — nearer opposite charge wins.",
+      "**Relation:** - Net charge of sphere + rod: conserved\n- Induced near-side charge = −(inducing charge sign)",
+      "**1. Topic Introduction — Charging Without Touching** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**Deep dive: rearranging charge without transferring it** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Charging by induction requires:",
+      "options": [
+        "Contact",
+        "No contact with the charged body",
+        "Friction",
+        "Heating"
+      ],
+      "answer": "B",
+      "explanation": "Only proximity + earthing."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Charging by induction requires:",
+    "saq": "5-mark SAQ: **Charging by induction** gives a conductor a permanent charge **without contact**: a nearby charged rod polarises the conductor's free electrons; earthing lets the repelled charge escape to ground; disconnecting the earth and then removing the rod leaves a net charge of the opposite sign to the rod. Charge is only redistributed — never created (conservation). The same polarisation explains why a charged comb attracts neutral paper and why electroscopes and electrostatic generators work. Order is everything: earth while the inducer is present, disconnect the earth before removing the inducer. Use - Net charge of sphere + rod: conserved\n- Induced near-side charge = −(inducing charge sign). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Charging by induction\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 14,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/electric-charges/02-charging-by-induction.json"
+    ]
+  },
+  "emptySlots": []
+}

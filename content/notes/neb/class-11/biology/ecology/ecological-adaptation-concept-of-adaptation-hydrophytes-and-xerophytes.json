@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "ecology",
+  "unitTitle": "Ecology",
+  "topicSlug": "ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes",
+  "topicTitle": "Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes",
+  "syllabusOrder": 25,
+  "neb": {
+    "priorityScore": 46,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 11,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Botany (Section I)",
+    "contentAreaMarks": 37,
+    "relevance": 100,
+    "pyqEvidenceScore": 0,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/ecology/05-ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes.json",
+      "content/notes/concepts/class-11/biology/ecology/04-ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes.json"
+    ],
+    "noteArchives": [
+      "ecology/04-ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes.json",
+      "ecology/05-ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/ecology/topics/ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes",
+    "legendHref": "/legend/class-11-notes/biology/ecology/ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes",
+    "exercisesHref": "/class-11-notes/biology/chapters/ecology/topics/ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes/exercises"
+  },
+  "notes": [
+    "# Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes\n\n## 1. Introduction\nOpening frame for **Ecological adaptation** — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Ecology fill pass.\n\n## 2. Hierarchy body — every syllabus sub-point\n### Ecological adaptation: Concept of adaptation\n### hydrophytes and xerophytes\n\nFill order per concept: definition → structure → process → significance (§3.2). Step-by-step numbered points, Pioneer style.",
+    "## 3. Classified tables\n\nTables carry examples in every classification and characteristics row, ≤ 12 rows, and each is referenced from the body text (§3.3).",
+    "**Hydrophytes vs xerophytes vs halophytes — the water ledger**\n\n| Feature | Hydrophyte (water) | Xerophyte (dry) | Halophyte (salt) |\n|---|---|---|---|\n| Roots | Poor or absent (water does the anchoring) | Deep, extensive tap roots | Shallow with pneumatophores (mangroves) |\n| Leaves | Thin, large, floating; stomata on upper surface | Small, thick, spines; sunken stomata | Thick, succulent, salt-secreting glands |\n| Cuticle | Thin or absent | Thick waxy | Thick |\n| Mechanical tissue | Reduced (water supports) | Well developed | Moderate |\n| Internal air spaces (aerenchyma) | Abundant | Absent | In pneumatophores |\n| Examples | Hydrilla, water hyacinth, lotus | Cactus, Opuntia, pinus needle | Rhizophora, Avicennia |",
+    "## 4. Diagrams and figures\n- **D1** — Growth curves / cause–effect–control diagrams (authored SVG — English labels, viewBox 900×640)\n- **D2** — Ecological adaptation — process or life-cycle flow (authored SVG — English labels)\n- **D3** — Ecological adaptation — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Ecological adaptation — comparison or application figure (curated external — license recorded at fill)\n\nFigure slots are declared up front (§3.4): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y), every external figure license-recorded at fill.",
+    "```svg Hydrophyte vs xerophyte — opposite solutions\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Same problem (water), opposite directions</text><rect x=\"60\" y=\"110\" width=\"220\" height=\"130\" rx=\"10\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"115\" x2=\"170\" y2=\"235\" stroke=\"#1d4ed8\" stroke-width=\"0\"/><path d=\"M 110 118 q 60 -18 120 0\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"4\"/><text x=\"170\" y=\"100\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">floating leaf — stomata UP</text><path d=\"M 150 150 q 20 40 40 60\" fill=\"none\" stroke=\"#14532d\" stroke-width=\"2\"/><text x=\"170\" y=\"235\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">Hydrilla: thin roots,</text><text x=\"170\" y=\"255\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">aerenchyma air canals</text><rect x=\"360\" y=\"110\" width=\"220\" height=\"130\" rx=\"10\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2.5\"/><rect x=\"450\" y=\"130\" width=\"40\" height=\"80\" rx=\"18\" fill=\"#4ade80\" stroke=\"#14532d\" stroke-width=\"2.5\"/><line x1=\"435\" y1=\"140\" x2=\"425\" y2=\"120\" stroke=\"#14532d\" stroke-width=\"3\"/><line x1=\"505\" y1=\"140\" x2=\"515\" y2=\"120\" stroke=\"#14532d\" stroke-width=\"3\"/><line x1=\"440\" y1=\"215\" x2=\"440\" y2=\"238\" stroke=\"#713f12\" stroke-width=\"4\"/><text x=\"470\" y=\"255\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">Opuntia: succulent stem,</text><text x=\"470\" y=\"275\" text-anchor=\"middle\" font-size=\"12\" fill=\"#854d0e\">spine leaves, deep roots</text><text x=\"320\" y=\"330\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Hydrophyte: get RID of water (thin cuticle, air spaces). Xerophyte: KEEP water</text><text x=\"320\" y=\"352\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">(thick cuticle, sunken stomata, CAM-like metabolism). Adaptation is always a trade.</text></svg>\n```",
+    "## 5. Worked examples and applications\n≥ 6 worked examples with solved steps, live examples and Nepal-context applications (biology-plan.md §3.1, block V) — written in the unit fill pass.\n\n## 6. Key terms and statements\nEvery new term defined once; exam-grade definitions live here and in keyPoints (block VI).",
+    "## 7. Exam Zone\nNEB past-question map (long/short), topic-wise MCQs with explanations, and short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.",
+    "## 8. Summary and self-check\n5–10 line chapter summary, self-check questions and the common-confusions list (block VIII) — completed in the unit fill pass.",
+    "## Adapting to water and dryness",
+    "Hydrophytes (water plants such as lotus) live submerged or floating with air spaces, thin cuticle and poorly developed roots. Xerophytes (cactus, acacia) survive dry places with thick cuticles, sunken stomata, fleshy water-storing tissue or spines instead of leaves. Mesophytes (most crop plants) sit in between. Each feature reduces water loss or increases uptake.",
+    "## 1. Topic Introduction — Life Tailored to Water and Drought\n\nAdaptation is the fit between organism and habitat, achieved by evolution. Plants forced to live in water (hydrophytes) or deserts (xerophytes) solve opposite problems with opposite equipment — and comparing them is the classic examination exercise. The syllabus names three habitat types: hydrophytes, xerophytes and (between them) mesophytes.",
+    "## 2. Fundamental Concepts — The Three Plant Habit Types\n\n| Type | Habitat | Problem | Examples |\n|---|---|---|---|\n| **Hydrophytes** | In or on water (ponds, lakes, streams) | Excess water; little support; low light underwater; poor aeration | *Hydrilla*, *Eichhornia* (water hyacinth), *Nymphaea* (lotus), *Typha*, *Vallisneria* |\n| **Mesophytes** | Moderate water (most land plants) | None extreme | Mango, wheat, garden plants |\n| **Xerophytes** | Dry habitats (deserts, rocks, saline soils) | Water deficit, heat, high light | *Opuntia*, *Aloe*, *Casuarina*, *Nerium* (oleander), *Acacia*, *Euphorbia* |",
+    "## 3. Hydrophytes — Adaptations to Water\n\n| Feature | Adaptation | Reason |\n|---|---|---|\n| Roots | Poorly developed or absent (*Wolffia*); root caps absent | Water and minerals absorbed by the whole body |\n| **Aerenchyma** | Air spaces in stems, leaves, petioles | Buoyancy + internal aeration in oxygen-poor water |\n| Leaves | Thin, large, floating with **stomata on the upper surface only** (lotus); submerged leaves finely dissected or ribbon-like (*Vallisneria*) | Light capture, less current resistance, gas exchange with air |\n| Cuticle and stomata | Cuticle thin/absent; submerged forms lack stomata | No transpiration problem |\n| Mechanical tissue | Reduced sclerenchyma and vascular tissue (xylem poorly developed) | Water supports the body — no need for rigid wood |\n| Reproduction | Vegetative fragmentation common; water pollination (*Vallisneria*) | Water as dispersal medium |\n| Mucilage | Slimy coating | Protects against rotting and animals |\n\n**Free-floating vs submerged vs emergent:** *Eichhornia* (free-floating with inflated petioles), *Hydrilla* (submerged), *Typha* (emergent/amphibious).",
+    "## 4. Xerophytes — Adaptations to Drought\n\n| Feature | Adaptation | Reason |\n|---|---|---|\n| Roots | Long, deep, extensively branched tap roots (*Acacia* roots reach the water table) | Reach distant water |\n| Stem | Thick, succulent, water-storing (*Opuntia* — phylloclade); green and photosynthetic | Water reservoir |\n| Leaves | Reduced to **spines** (*Opuntia*, *Acacia*) or scales; or absent | Minimise transpiring surface |\n| **Sunken stomata** | Stomata in pits, often with hairs; on shaded leaf side (*Nerium*) | Trap humid air, cut water loss |\n| Cuticle | Very thick, waxy, sometimes with silica | Waterproofing |\n| CAM metabolism | Stomata open at night (Crassulacean acid metabolism) | CO₂ taken in when cool — water saved |\n| Leaf rolling | Grasses roll leaves in drought | Reduce exposed surface |\n| Life cycle | Ephemeral desert annuals complete life in weeks after rain | Escape drought entirely |\n| Latex/mucilage | High solute content | Water retention, anti-freeze-like protection |\n\n**Xerophyte ≠ desert plant only:** rock crevices, saline soils and epiphytic drought also produce xeromorphic traits.",
+    "## 5. Hydrophyte vs Xerophyte — The Master Contrast Table\n\n| Basis | Hydrophyte | Xerophyte |\n|---|---|---|\n| Root | Reduced/absent | Deep, extensive |\n| Stem | Soft, spongy | Succulent or woody |\n| Leaf | Large, thin, floating; stomata upper surface | Reduced to spines; sunken stomata |\n| Cuticle | Absent/thin | Very thick |\n| Mechanical tissue | Reduced | Well developed |\n| Vascular tissue | Xylem reduced | Well developed |\n| Water problem | Excess (get rid of support/aeration issues) | Deficit (conserve) |\n| Special tissue | Aerenchyma | Water-storage tissue, CAM |\n| Examples | *Hydrilla*, *Nymphaea*, *Eichhornia* | *Opuntia*, *Aloe*, *Nerium* |",
+    "## 6. Conceptual Relationships\n\n- **Topic 21 (abiotic factors) → here:** adaptation is the organism-level response to those factors.\n- **Here → Topic 26:** hydrophyte habitats collapse under eutrophication; xerophyte strategies inspire drought-proof crops.\n- **Here → Topic 15 (morphology):** many \"modifications\" (spines, phylloclades) are xerophytic adaptations.\n- **Here → evolution:** adaptation by natural selection — Darwin's mechanism made visible in habitat contrasts.",
+    "## 7. Exam Orientation\n\n### 7.1 Previous year questions\n\nNo adaptation question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 7.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe three adaptations of hydrophytes.**\nAnswer: (1) **Aerenchyma** — air-filled spaces in stem and petioles give buoyancy and conduct oxygen to roots in oxygen-poor mud; (2) **stomata on the upper surface only** of floating leaves (lotus) or no stomata in submerged forms, with a thin cuticle — gas exchange with air without excess tissue; (3) **reduced roots and vascular tissue** — water bathes the body, so support and conduction are minimised (e.g. *Hydrilla*, *Nymphaea*).\n\n**Q2 (3m) — Describe three adaptations of xerophytes.**\nAnswer: (1) **Leaves reduced to spines** (*Opuntia*) with the green succulent stem taking over photosynthesis (phylloclade) — transpiring surface minimised, water stored; (2) **sunken stomata with a thick waxy cuticle** (*Nerium*) — humid air is trapped in pits, cutting water loss; (3) **deep extensive tap roots** (*Acacia*) reaching the water table. (Also: CAM — night-open stomata; ephemeral life cycles.)\n\n**Q3 (2m) — Why do floating leaves have stomata only on the upper surface?**\nAnswer: The lower surface touches water and cannot exchange gases with air; stomata on the upper surface open directly to the atmosphere, allowing transpiration and gas exchange.\n\n### 7.3 Common examination mistakes\n\n1. Giving hydrophytes \"thick cuticle\" — it is **thin or absent**.\n2. Calling spines xerophyte *leaves modified for defence* only — their primary role here is **reducing transpiration**.\n3. Forgetting aerenchyma — the signature hydrophyte tissue.\n4. Mixing mesophyte traits into both lists."
+  ],
+  "summary": [
+    "Plants adapt to their water regime with opposite toolkits. Hydrophytes — Hydrilla, lotus, water hyacinth — live with excess: aerenchyma for buoyancy and aeration, reduced roots and xylem, thin cuticles, floating leaves with upper-surface stomata, dissected submerged leaves. Xerophytes — Opuntia, Aloe, Nerium, Acacia — live with deficit: deep tap roots, succulent water-storing stems, leaves reduced to spines, sunken stomata under thick cuticles, CAM night-breathing and ephemeral life cycles. Between them stand the unspecialised mesophytes. The contrast table — root, stem, leaf, cuticle, vascular tissue — is the exam's favourite framework, and each row teaches the same lesson: evolution solves the problem the habitat poses, no more and no less."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"A hydrophyte forgets its roots; a xerophyte never stops searching for them.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "# Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes\n\n## 1. Introduction\nOpening frame for **Ecological adaptation** — what the topic is, why it matters, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (biology-plan.md §3.1, block I). Prose depth is written in the Ecology fill pass.\n\n## 2. Hierarchy body — every syllabus sub-point\n### Ecological adaptation: Concept of adaptation\n### hydrophytes and xerophytes\n\nFill order per concept: definition → structure → process → significance (§3.2). Step-by-step numbered points, Pioneer style."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Classified tables\n\nTables carry examples in every classification and characteristics row, ≤ 12 rows, and each is referenced from the body text (§3.3)."
+      },
+      {
+        "type": "fact",
+        "content": "**Hydrophytes vs xerophytes vs halophytes — the water ledger**\n\n| Feature | Hydrophyte (water) | Xerophyte (dry) | Halophyte (salt) |\n|---|---|---|---|\n| Roots | Poor or absent (water does the anchoring) | Deep, extensive tap roots | Shallow with pneumatophores (mangroves) |\n| Leaves | Thin, large, floating; stomata on upper surface | Small, thick, spines; sunken stomata | Thick, succulent, salt-secreting glands |\n| Cuticle | Thin or absent | Thick waxy | Thick |\n| Mechanical tissue | Reduced (water supports) | Well developed | Moderate |\n| Internal air spaces (aerenchyma) | Abundant | Absent | In pneumatophores |\n| Examples | Hydrilla, water hyacinth, lotus | Cactus, Opuntia, pinus needle | Rhizophora, Avicennia |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Diagrams and figures\n- **D1** — Growth curves / cause–effect–control diagrams (authored SVG — English labels, viewBox 900×640)\n- **D2** — Ecological adaptation — process or life-cycle flow (authored SVG — English labels)\n- **D3** — Ecological adaptation — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Ecological adaptation — comparison or application figure (curated external — license recorded at fill)\n\nFigure slots are declared up front (§3.4): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y), every external figure license-recorded at fill."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Worked examples and applications\n≥ 6 worked examples with solved steps, live examples and Nepal-context applications (biology-plan.md §3.1, block V) — written in the unit fill pass.\n\n## 6. Key terms and statements\nEvery new term defined once; exam-grade definitions live here and in keyPoints (block VI)."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Zone\nNEB past-question map (long/short), topic-wise MCQs with explanations, and short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Summary and self-check\n5–10 line chapter summary, self-check questions and the common-confusions list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "## Adapting to water and dryness"
+      },
+      {
+        "type": "fact",
+        "content": "Hydrophytes (water plants such as lotus) live submerged or floating with air spaces, thin cuticle and poorly developed roots. Xerophytes (cactus, acacia) survive dry places with thick cuticles, sunken stomata, fleshy water-storing tissue or spines instead of leaves. Mesophytes (most crop plants) sit in between. Each feature reduces water loss or increases uptake."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Life Tailored to Water and Drought\n\nAdaptation is the fit between organism and habitat, achieved by evolution. Plants forced to live in water (hydrophytes) or deserts (xerophytes) solve opposite problems with opposite equipment — and comparing them is the classic examination exercise. The syllabus names three habitat types: hydrophytes, xerophytes and (between them) mesophytes."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts — The Three Plant Habit Types\n\n| Type | Habitat | Problem | Examples |\n|---|---|---|---|\n| **Hydrophytes** | In or on water (ponds, lakes, streams) | Excess water; little support; low light underwater; poor aeration | *Hydrilla*, *Eichhornia* (water hyacinth), *Nymphaea* (lotus), *Typha*, *Vallisneria* |\n| **Mesophytes** | Moderate water (most land plants) | None extreme | Mango, wheat, garden plants |\n| **Xerophytes** | Dry habitats (deserts, rocks, saline soils) | Water deficit, heat, high light | *Opuntia*, *Aloe*, *Casuarina*, *Nerium* (oleander), *Acacia*, *Euphorbia* |"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Hydrophytes — Adaptations to Water\n\n| Feature | Adaptation | Reason |\n|---|---|---|\n| Roots | Poorly developed or absent (*Wolffia*); root caps absent | Water and minerals absorbed by the whole body |\n| **Aerenchyma** | Air spaces in stems, leaves, petioles | Buoyancy + internal aeration in oxygen-poor water |\n| Leaves | Thin, large, floating with **stomata on the upper surface only** (lotus); submerged leaves finely dissected or ribbon-like (*Vallisneria*) | Light capture, less current resistance, gas exchange with air |\n| Cuticle and stomata | Cuticle thin/absent; submerged forms lack stomata | No transpiration problem |\n| Mechanical tissue | Reduced sclerenchyma and vascular tissue (xylem poorly developed) | Water supports the body — no need for rigid wood |\n| Reproduction | Vegetative fragmentation common; water pollination (*Vallisneria*) | Water as dispersal medium |\n| Mucilage | Slimy coating | Protects against rotting and animals |\n\n**Free-floating vs submerged vs emergent:** *Eichhornia* (free-floating with inflated petioles), *Hydrilla* (submerged), *Typha* (emergent/amphibious)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Xerophytes — Adaptations to Drought\n\n| Feature | Adaptation | Reason |\n|---|---|---|\n| Roots | Long, deep, extensively branched tap roots (*Acacia* roots reach the water table) | Reach distant water |\n| Stem | Thick, succulent, water-storing (*Opuntia* — phylloclade); green and photosynthetic | Water reservoir |\n| Leaves | Reduced to **spines** (*Opuntia*, *Acacia*) or scales; or absent | Minimise transpiring surface |\n| **Sunken stomata** | Stomata in pits, often with hairs; on shaded leaf side (*Nerium*) | Trap humid air, cut water loss |\n| Cuticle | Very thick, waxy, sometimes with silica | Waterproofing |\n| CAM metabolism | Stomata open at night (Crassulacean acid metabolism) | CO₂ taken in when cool — water saved |\n| Leaf rolling | Grasses roll leaves in drought | Reduce exposed surface |\n| Life cycle | Ephemeral desert annuals complete life in weeks after rain | Escape drought entirely |\n| Latex/mucilage | High solute content | Water retention, anti-freeze-like protection |\n\n**Xerophyte ≠ desert plant only:** rock crevices, saline soils and epiphytic drought also produce xeromorphic traits."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Hydrophyte vs Xerophyte — The Master Contrast Table\n\n| Basis | Hydrophyte | Xerophyte |\n|---|---|---|\n| Root | Reduced/absent | Deep, extensive |\n| Stem | Soft, spongy | Succulent or woody |\n| Leaf | Large, thin, floating; stomata upper surface | Reduced to spines; sunken stomata |\n| Cuticle | Absent/thin | Very thick |\n| Mechanical tissue | Reduced | Well developed |\n| Vascular tissue | Xylem reduced | Well developed |\n| Water problem | Excess (get rid of support/aeration issues) | Deficit (conserve) |\n| Special tissue | Aerenchyma | Water-storage tissue, CAM |\n| Examples | *Hydrilla*, *Nymphaea*, *Eichhornia* | *Opuntia*, *Aloe*, *Nerium* |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Conceptual Relationships\n\n- **Topic 21 (abiotic factors) → here:** adaptation is the organism-level response to those factors.\n- **Here → Topic 26:** hydrophyte habitats collapse under eutrophication; xerophyte strategies inspire drought-proof crops.\n- **Here → Topic 15 (morphology):** many \"modifications\" (spines, phylloclades) are xerophytic adaptations.\n- **Here → evolution:** adaptation by natural selection — Darwin's mechanism made visible in habitat contrasts."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Orientation\n\n### 7.1 Previous year questions\n\nNo adaptation question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 7.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe three adaptations of hydrophytes.**\nAnswer: (1) **Aerenchyma** — air-filled spaces in stem and petioles give buoyancy and conduct oxygen to roots in oxygen-poor mud; (2) **stomata on the upper surface only** of floating leaves (lotus) or no stomata in submerged forms, with a thin cuticle — gas exchange with air without excess tissue; (3) **reduced roots and vascular tissue** — water bathes the body, so support and conduction are minimised (e.g. *Hydrilla*, *Nymphaea*).\n\n**Q2 (3m) — Describe three adaptations of xerophytes.**\nAnswer: (1) **Leaves reduced to spines** (*Opuntia*) with the green succulent stem taking over photosynthesis (phylloclade) — transpiring surface minimised, water stored; (2) **sunken stomata with a thick waxy cuticle** (*Nerium*) — humid air is trapped in pits, cutting water loss; (3) **deep extensive tap roots** (*Acacia*) reaching the water table. (Also: CAM — night-open stomata; ephemeral life cycles.)\n\n**Q3 (2m) — Why do floating leaves have stomata only on the upper surface?**\nAnswer: The lower surface touches water and cannot exchange gases with air; stomata on the upper surface open directly to the atmosphere, allowing transpiration and gas exchange.\n\n### 7.3 Common examination mistakes\n\n1. Giving hydrophytes \"thick cuticle\" — it is **thin or absent**.\n2. Calling spines xerophyte *leaves modified for defence* only — their primary role here is **reducing transpiration**.\n3. Forgetting aerenchyma — the signature hydrophyte tissue.\n4. Mixing mesophyte traits into both lists."
+      },
+      {
+        "type": "fact",
+        "content": "CAM plants lose 3–6 times less water per unit carbon fixed than ordinary C3 plants."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Hydrophyte adaptations: aerenchyma + floating leaves + reduced roots + upper-surface stomata + thin cuticle"
+      },
+      {
+        "type": "formula",
+        "content": "Xerophyte adaptations: thick cuticle + spines (modified leaves) + succulent stem + deep roots + CAM photosynthesis"
+      },
+      {
+        "type": "formula",
+        "content": "CAM photosynthesis: fix CO2 at night (malic acid) → decarboxylate by day (reduced water loss)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Xerophytes lack leaves entirely. ✅ Many modify them into spines",
+        "clarification": "modification, not absence."
+      },
+      {
+        "misconception": "**Aerenchyma vs parenchyma",
+        "clarification": "** aerenchyma is parenchyma with large air spaces — buoyancy and aeration; ordinary parenchyma packs tissue."
+      },
+      {
+        "misconception": "**Phylloclade vs cladode",
+        "clarification": "** phylloclade = flattened stem doing leaf's job (Opuntia); cladode = one-internode stem-leaf (Asparagus)."
+      },
+      {
+        "misconception": "**Xerophyte vs halophyte",
+        "clarification": "** xerophytes face water deficit generally; halophytes face salt stress (mangroves with salt glands)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Focus on definitions and classifications.",
+    "Use diagrams to understand Ecological Adaptation.",
+    "Hydrophyte = water + air spaces (aerenchyma) + thin cuticle.",
+    "Xerophyte = dry + thick cuticle + spines + CAM.",
+    "Cactus spines = modified leaves (not needles).",
+    "Adaptation = evolution; Acclimatisation = individual.",
+    "Ecological Adaptation is frequently tested.",
+    "Always tie the trait to the water condition — aerenchyma because of gas diffusion in water.",
+    "Differentiate hydrophytes from xerophytes (4 points each).",
+    "Explain the structural adaptations of a cactus.",
+    "Explain the adaptations of a water hyacinth.",
+    "Differentiate structural, physiological, and behavioural adaptations.",
+    "Define CAM photosynthesis and its significance.",
+    "\"Hydro = airy and thin; Xero = thick and deep.\"",
+    "Most-tested: three adaptations each with examples; hydrophyte vs xerophyte contrast table."
+  ],
+  "timeSavers": [
+    "Hydrophytes: aerenchyma, reduced roots/xylem, thin cuticle, stomata upper surface (floating) or absent (submerged), dissected submerged leaves, mucilage — Hydrilla, Nymphaea, Eichhornia.",
+    "Xerophytes: deep tap roots, succulent stems (phylloclade), spiny leaves, sunken stomata, thick cuticle, CAM, ephemeral cycles — Opuntia, Aloe, Nerium, Acacia.",
+    "Mesophytes: moderate water, no special equipment.",
+    "Two Nepali examples: water hyacinth (hydrophyte), cactus/Euphorbia (xerophyte) — quote them.",
+    "Hydrophytes: aerenchyma, floating leaves, reduced roots.",
+    "Xerophytes: thick cuticle, sunken stomata, succulence.",
+    "**Adaptation trade-offs:** every adaptation costs something — spines save water but lose photosynthetic area; aerenchyma saves effort but weakens the stem. Evolution balances, never perfects.",
+    "NEB expects a clear hydrophyte vs xerophyte comparison with specific adaptations.",
+    "The cactus spines (modified leaves) and succulent stem are key exam points.",
+    "CAM photosynthesis (xerophytes) is a frequent physiological question.",
+    "Differentiate structural, physiological, and behavioural adaptations.",
+    "Note that adaptation is evolutionary, not individual (acclimatisation is individual).",
+    "Pay attention to key terminology in Ecological Adaptation.",
+    "Connect this topic to other biological concepts.",
+    "Adaptation questions reward paired structure+function+example answers — never name a feature without saying what it does.",
+    "\"A hydrophyte forgets its roots; a xerophyte never stops searching for them.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Practice question for 04 ecological adaptation concept of adaptation hydrophytes and xerophytes.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "state + explain the main idea of \"Ecological adaptation: Concept of adaptation, hydrophytes…\" with one example.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "compare \"Ecological adaptation\" with the related idea from a neighbouring unit.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "solve / apply for \"Ecological adaptation: Concept of adaptation, hydrophytes…\" and verify the answer is plausible.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Differentiate hydrophytes from xerophytes.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain the structural adaptations of a cactus.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Explain the adaptations of a water hyacinth.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Differentiate structural, physiological, and behavioural adaptations.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Describe the key features of Ecological Adaptation.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Define CAM photosynthesis and its significance.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Short answer (2m):** What is aerenchyma?\n\n**Answer.** A modified **parenchyma tissue with large intercellular air spaces**, characteristic of hydrophytes. It gives buoyancy to floating organs and conducts oxygen down to the roots buried in oxygen-poor anaerobic mud.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Aerenchyma helps:",
+      "options": [
+        "Water storage",
+        "Gas diffusion in aquatic plants",
+        "Sunken stomata",
+        "Thick bark"
+      ],
+      "answer": "B",
+      "explanation": "Air-channel tissue.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The air spaces in the tissues of a hydrophyte are called:",
+      "options": [
+        "Sclerenchyma",
+        "Aerenchyma",
+        "Xylem",
+        "Phloem"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The \"spines\" of a cactus are modified:",
+      "options": [
+        "Roots",
+        "Stems",
+        "Leaves",
+        "Flowers"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "CAM photosynthesis occurs mainly in:",
+      "options": [
+        "Hydrophytes",
+        "Xerophytes",
+        "Mesophytes",
+        "Algae"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Adaptation is best described as:",
+      "options": [
+        "An individual changing during life",
+        "A population-level evolutionary feature",
+        "A random mutation",
+        "A seasonal change"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Aerenchyma helps:",
+      "options": [
+        "Water storage",
+        "Gas diffusion in aquatic plants",
+        "Sunken stomata",
+        "Thick bark"
+      ],
+      "answer": "B",
+      "explanation": "Air-channel tissue.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The air spaces in the tissues of a hydrophyte are called:",
+      "options": [
+        "Sclerenchyma",
+        "Aerenchyma",
+        "Xylem",
+        "Phloem"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The \"spines\" of a cactus are modified:",
+      "options": [
+        "Roots",
+        "Stems",
+        "Leaves",
+        "Flowers"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "CAM photosynthesis occurs mainly in:",
+      "options": [
+        "Hydrophytes",
+        "Xerophytes",
+        "Mesophytes",
+        "Algae"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Adaptation is best described as:",
+      "options": [
+        "An individual changing during life",
+        "A population-level evolutionary feature",
+        "A random mutation",
+        "A seasonal change"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Hydrophytes: aerenchyma, reduced roots/xylem, thin cuticle, stomata upper surface (floating) or absent (submerged), dissected submerged leaves, mucilage — Hydrilla, Nymphaea, Eichhornia.",
+      "Xerophytes: deep tap roots, succulent stems (phylloclade), spiny leaves, sunken stomata, thick cuticle, CAM, ephemeral cycles — Opuntia, Aloe, Nerium, Acacia.",
+      "Mesophytes: moderate water, no special equipment.",
+      "**Adaptation trade-offs:** every adaptation costs something — spines save water but lose photosynthetic area; aerenchyma saves effort but weakens the stem. Evolution balances, never perfects.",
+      "**Relation:** Hydrophyte adaptations: aerenchyma + floating leaves + reduced roots + upper-surface stomata + thin cuticle",
+      "**Relation:** Xerophyte adaptations: thick cuticle + spines (modified leaves) + succulent stem + deep roots + CAM photosynthesis",
+      "**Relation:** CAM photosynthesis: fix CO2 at night (malic acid) → decarboxylate by day (reduced water loss)",
+      "**Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes** — explain with the correct term, relation and one example.",
+      "**3. Classified tables** — explain with the correct term, relation and one example.",
+      "**4. Diagrams and figures** — explain with the correct term, relation and one example.",
+      "**5. Worked examples and applications** — explain with the correct term, relation and one example.",
+      "**7. Exam Zone** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Hydrophytes: aerenchyma, reduced roots/xylem, thin cuticle, stomata upper surface (floating) or absent (submerged), dissected submerged leaves, mucilage — Hydrilla, Nymphaea, Eichhornia.",
+      "Xerophytes: deep tap roots, succulent stems (phylloclade), spiny leaves, sunken stomata, thick cuticle, CAM, ephemeral cycles — Opuntia, Aloe, Nerium, Acacia.",
+      "Mesophytes: moderate water, no special equipment.",
+      "Two Nepali examples: water hyacinth (hydrophyte), cactus/Euphorbia (xerophyte) — quote them.",
+      "**Key relation:** Hydrophyte adaptations: aerenchyma + floating leaves + reduced roots + upper-surface stomata + thin cuticle"
+    ],
+    "laq8Marks": [
+      "Hydrophytes: aerenchyma, reduced roots/xylem, thin cuticle, stomata upper surface (floating) or absent (submerged), dissected submerged leaves, mucilage — Hydrilla, Nymphaea, Eichhornia.",
+      "Xerophytes: deep tap roots, succulent stems (phylloclade), spiny leaves, sunken stomata, thick cuticle, CAM, ephemeral cycles — Opuntia, Aloe, Nerium, Acacia.",
+      "Mesophytes: moderate water, no special equipment.",
+      "Two Nepali examples: water hyacinth (hydrophyte), cactus/Euphorbia (xerophyte) — quote them.",
+      "**Key relation:** Hydrophyte adaptations: aerenchyma + floating leaves + reduced roots + upper-surface stomata + thin cuticle",
+      "**Adaptation trade-offs:** every adaptation costs something — spines save water but lose photosynthetic area; aerenchyma saves effort but weakens the stem. Evolution balances, never perfects.",
+      "**Relation:** Hydrophyte adaptations: aerenchyma + floating leaves + reduced roots + upper-surface stomata + thin cuticle",
+      "**Relation:** Xerophyte adaptations: thick cuticle + spines (modified leaves) + succulent stem + deep roots + CAM photosynthesis"
+    ],
+    "mcqCheck": {
+      "question": "Aerenchyma helps:",
+      "options": [
+        "Water storage",
+        "Gas diffusion in aquatic plants",
+        "Sunken stomata",
+        "Thick bark"
+      ],
+      "answer": "B",
+      "explanation": "Air-channel tissue."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Aerenchyma helps:",
+    "saq": "5-mark SAQ: Plants adapt to their water regime with opposite toolkits. Hydrophytes — Hydrilla, lotus, water hyacinth — live with excess: aerenchyma for buoyancy and aeration, reduced roots and xylem, thin cuticles, floating leaves with upper-surface stomata, dissected submerged leaves. Xerophytes — Opuntia, Aloe, Nerium, Acacia — live with deficit: deep tap roots, succulent water-storing stems, leaves reduced to spines, sunken stomata under thick cuticles, CAM night-breathing and ephemeral life cycles. Between them stand the unspecialised mesophytes. The contrast table — root, stem, leaf, cuticle, vascular tissue — is the exam's favourite framework, and each row teaches the same lesson: evolution solves the problem the habitat poses, no more and no less. Use Hydrophyte adaptations: aerenchyma + floating leaves + reduced roots + upper-surface stomata + thin cuticle. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Ecological adaptation: Concept of adaptation, hydrophytes and xerophytes\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 17,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/ecology/05-ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes.json",
+      "content/notes/concepts/class-11/biology/ecology/04-ecological-adaptation-concept-of-adaptation-hydrophytes-and-xerophytes.json"
+    ]
+  },
+  "emptySlots": []
+}

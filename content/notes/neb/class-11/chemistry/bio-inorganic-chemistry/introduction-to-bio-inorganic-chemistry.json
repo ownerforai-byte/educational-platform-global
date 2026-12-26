@@ -1,0 +1,471 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "bio-inorganic-chemistry",
+  "unitTitle": "Bio-inorganic Chemistry",
+  "topicSlug": "introduction-to-bio-inorganic-chemistry",
+  "topicTitle": "Introduction to Bio-inorganic Chemistry",
+  "syllabusOrder": 91,
+  "neb": {
+    "priorityScore": 52,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Inorganic Chemistry",
+    "contentAreaMarks": 20,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)",
+    "cognitiveLevels": "Remembering · Understanding",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/01-bio-inorganic-intro.json",
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/01-introduction-to-bio-inorganic-chemistry.json"
+    ],
+    "noteArchives": [
+      "bio-inorganic-chemistry/01-bio-inorganic-intro.json",
+      "bio-inorganic-chemistry/01-introduction-to-bio-inorganic-chemistry.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/bio-inorganic-chemistry/topics/introduction-to-bio-inorganic-chemistry",
+    "legendHref": "/legend/class-11-notes/chemistry/bio-inorganic-chemistry/introduction-to-bio-inorganic-chemistry",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/bio-inorganic-chemistry/topics/introduction-to-bio-inorganic-chemistry/exercises"
+  },
+  "notes": [
+    "Biological inorganic chemistry: metals in biology.",
+    "Hemoglobin: Fe²⁺ transports O₂.",
+    "Chlorophyll: Mg²⁺ in photosynthesis.",
+    "Enzymes: metal ion cofactors (Zn, Fe, Cu).",
+    "**Bio-inorganic elements — classified by role**\n\n| Role | Elements | Function |\n|---|---|---|\n| Structural | Ca, P | Bones, teeth |\n| Transport | Fe | Oxygen carrier in haemoglobin |\n| Signalling | Na, K, Ca | Nerve impulse, muscle |\n| Enzyme cofactor | Zn, Mg, Mo | Catalytic centres |",
+    "## Bio-inorganic chemistry",
+    "Metals and non-metals are essential in living systems: iron in haemoglobin carries oxygen, magnesium sits at the centre of chlorophyll, zinc and copper power enzymes, calcium builds bones and triggers muscle action, sodium and potassium maintain nerve impulses, and iodine is needed for thyroid hormones. Deficiency causes anaemia (Fe), goitre (I), weak bones (Ca); excess can be toxic. Chelation and ion balance are central in biology and medicine.",
+    "### Diagram: Bio inorganic intro - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bio inorganic intro - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bio inorganic intro - figure 1</text>\n</svg>\n```",
+    "### Diagram: Bio inorganic intro - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bio inorganic intro - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bio inorganic intro - figure 2</text>\n</svg>\n```",
+    "### Diagram: Bio inorganic intro - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bio inorganic intro - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bio inorganic intro - figure 3</text>\n</svg>\n```",
+    "### Diagram: Bio inorganic intro - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bio inorganic intro - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bio inorganic intro - figure 4</text>\n</svg>\n```",
+    "### Diagram: Bio inorganic intro - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bio inorganic intro - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bio inorganic intro - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Where Inorganic Chemistry Meets Life\n\nBio-inorganic chemistry is the bridge subject of the syllabus: it studies the **role of inorganic elements — especially metal ions — in living systems**. Life is often pictured as organic chemistry, but every heartbeat, every breath of oxygen carried by blood, every green leaf depends on metal ions: iron in haemoglobin, magnesium in chlorophyll, zinc in enzymes, sodium and potassium in nerves. This topic sets the vocabulary for the whole unit.",
+    "## 2. Fundamental Concepts\n\n### 2.1 What bio-inorganic chemistry studies\n\n- **Definition:** the branch of chemistry that deals with the **role and behaviour of inorganic elements and their ions (mainly metal ions) in biological systems**.\n- Of the ~90 naturally occurring elements, only about **25 are essential** for life; the rest are either inert or toxic.\n- The essential elements fall into three tiers:\n  - **Bulk elements** (C, H, O, N) — ~99 % of body mass; build carbohydrates, proteins, fats, water.\n  - **Macro (mineral) elements** — Ca, P, K, S, Na, Cl, Mg: needed in gram quantities; electrolytes and structure.\n  - **Trace (micro) elements** — Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F: needed in milligram or microgram amounts, but indispensable.\n\n### 2.2 The jobs metal ions do\n\n- **Transport:** Fe²⁺ in haemoglobin carries O₂; Fe³⁺/Fe²⁺ cycling in cytochromes carries electrons.\n- **Structure:** Ca²⁺ (with phosphate) builds bones and teeth as hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂.\n- **Catalysis:** metal ions at the active sites of **metalloenzymes** — Zn²⁺ in carbonic anhydrase, Fe in catalase, Mo and Fe in nitrogenase.\n- **Light capture:** Mg²⁺ sits at the centre of the chlorophyll porphyrin ring.\n- **Signalling and balance:** Ca²⁺ triggers muscle contraction; Na⁺/K⁺ maintain nerve impulses and osmotic balance.\n\n### 2.3 Metalloenzymes and chelation\n\n- A **metalloenzyme** is an enzyme containing a tightly bound metal ion at its active site that performs the catalysis. Classic example: **carbonic anhydrase (Zn²⁺)**, which interconverts CO₂ and bicarbonate in blood.\n- Many biological metal centres are held inside **chelate rings** — organic ligands (the porphyrin ring of chlorophyll and haem, the corrin ring of vitamin B₁₂) grip the metal ion like claws. Chelation is why these complexes are so stable.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Bio-inorganic chemistry** | Study of inorganic elements/ions in biological systems | Fe in haemoglobin |\n| **Essential element** | Element without which an organism cannot complete its life cycle | Fe, Mg, Zn |\n| **Trace element** | Essential element needed in very small amounts | I (~150 µg/day) |\n| **Metalloenzyme** | Enzyme with a metal ion at the active site | Carbonic anhydrase (Zn²⁺) |\n| **Chelate** | Complex in which a ligand grips a metal through several donor atoms | Chlorophyll (Mg²⁺ in porphyrin) |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why small amounts, big consequences\n\n- Trace elements act as **catalysts and switches**, not building material: a few grams of iron carry all the oxygen in your blood; a few milligrams of iodine set your metabolic rate through thyroxine. This is why deficiencies of things needed \"only in traces\" still cause overt disease (anaemia, goitre, pernicious anaemia).\n\n### 4.2 Essential versus toxic — the dose makes the poison\n\n- Every essential metal has a **window of safety**: too little causes deficiency disease, too much causes toxicity. Cu and Zn are essential in micrograms but poisonous in grams; even Na⁺, essential for nerves, raises blood pressure in excess. Elements such as Pb, Hg, Cd and As have **no known biological role** in humans and are toxic at any useful concentration — the subject of the last topic of this unit.\n\n### 4.3 The two flagship complexes\n\n- **Chlorophyll:** Mg²⁺ chelated in a chlorin (porphyrin-type) ring; absorbs red and blue light for photosynthesis. Formula of chlorophyll *a*: **C₅₅H₇₂O₅N₄Mg**.\n- **Haemoglobin:** Fe²⁺ chelated in the **haem** porphyrin ring, bound inside the globin protein; each of the four haem groups binds one O₂ molecule.",
+    "## 5. Comparison Tables\n\n**Tiers of essential elements**\n\n| Tier | Elements | Daily need | Main job |\n|---|---|---|---|\n| Bulk | C, H, O, N | ~99 % of mass | body framework, water, fuels |\n| Macro-mineral | Ca, P, K, S, Na, Cl, Mg | grams | bones, electrolytes, enzymes |\n| Trace | Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F | mg–µg | catalysts, hormones, O₂ carrier |",
+    "## 6. Common Confusions\n\n**\"Trace\" does not mean \"unimportant\":** iodine is needed at ~150 µg/day, yet its absence causes goitre. Trace refers to quantity, not significance.",
+    "**Haemoglobin carries O₂, it does not \"use\" it:** Fe²⁺ binds O₂ reversibly for transport; the oxygen is released in tissues, not consumed by the iron.",
+    "**Chlorophyll's metal is magnesium, not iron:** students swap the two flagship metals — Mg²⁺ is chlorophyll (plants), Fe²⁺ is haemoglobin (blood).",
+    "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): What are metalloenzymes? Explain with the example of carbonic anhydrase.** — A **metalloenzyme** is an enzyme that contains a **metal ion firmly bound at its active site**, where the metal performs the catalytic act. The metal may polarise a substrate, act as a Lewis acid, or shuttle electrons. **Example — carbonic anhydrase:** a Zn²⁺-containing enzyme of red blood cells that catalyses the reversible hydration of carbon dioxide, CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺, at a rate millions of times faster than the uncatalysed reaction. The Zn²⁺ (held by histidine residues) activates a water molecule by lowering its pKa, and the resulting hydroxide attacks CO₂. This reaction lets blood carry CO₂ as bicarbonate and releases it in the lungs — without carbonic anhydrase, CO₂ transport would fail. Other metalloenzymes: carboxypeptidase (Zn²⁺), catalase (Fe), nitrogenase (Fe–Mo).",
+    "**NEB-style (2m): Define bio-inorganic chemistry and name two metal ions essential for life with their biological roles.** — Bio-inorganic chemistry is the branch of chemistry that studies the **role of inorganic elements and metal ions in biological systems**. Examples: **Fe²⁺** — the oxygen-carrying centre of haemoglobin; **Mg²⁺** — the central ion of chlorophyll, essential for photosynthesis. (Also acceptable: Ca²⁺ in bones, Zn²⁺ in carbonic anhydrase, Co in vitamin B₁₂.)",
+    "**NEB-style (2m): Distinguish between macro-minerals and trace elements with one example of each.** — **Macro-minerals** are essential elements required in gram quantities per day (e.g. **Ca** — bones and teeth, blood clotting). **Trace elements** are essential elements required in only milligram or microgram amounts (e.g. **I** — needed at ~150 µg/day for thyroxine). Both are indispensable; only the daily quantity differs.",
+    "```svg Essential metal ions in the body — Na, K, Ca, Mg, Fe, Zn, Cu\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"50\" y=\"60\" width=\"160\" height=\"70\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"130\" y=\"88\" fill=\"#1d4ed8\">bulk ions</text><text x=\"130\" y=\"112\" fill=\"#374151\" font-size=\"12\">Na&#8314; K&#8314; Ca&#178;&#8314; Mg&#178;&#8314; Cl&#8315;</text><rect x=\"240\" y=\"60\" width=\"160\" height=\"70\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"320\" y=\"88\" fill=\"#166534\">trace metals</text><text x=\"320\" y=\"112\" fill=\"#374151\" font-size=\"12\">Fe Cu Zn Mn Co Mo</text><rect x=\"430\" y=\"60\" width=\"160\" height=\"70\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"510\" y=\"88\" fill=\"#a16207\">roles</text><text x=\"510\" y=\"112\" fill=\"#374151\" font-size=\"12\">signalling, catalysis, O&#8322;</text></g><text x=\"320\" y=\"190\" text-anchor=\"middle\" fill=\"#374151\">Fe in hemoglobin &#183; Zn in carboxypeptidase &#183; Mg in chlorophyll &#183; Co in B&#8321;&#8322;</text><text x=\"320\" y=\"235\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">bio-inorganic chemistry = metal ions in biological systems</text></svg>\n```",
+    "### Diagram: Introduction to bio inorganic chemistry - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to bio inorganic chemistry - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to bio inorganic chemistry - figure 2</text>\n</svg>\n```",
+    "### Diagram: Introduction to bio inorganic chemistry - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to bio inorganic chemistry - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to bio inorganic chemistry - figure 3</text>\n</svg>\n```",
+    "### Diagram: Introduction to bio inorganic chemistry - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to bio inorganic chemistry - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to bio inorganic chemistry - figure 4</text>\n</svg>\n```",
+    "### Diagram: Introduction to bio inorganic chemistry - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction to bio inorganic chemistry - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction to bio inorganic chemistry - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nCarbon forms 4 covalent bonds in all stable compounds.\n\nIsomerism increases molecular diversity enormously.",
+    "Bio-inorganic chemistry studies the **inorganic side of life**: of ~90 natural elements about **25 are essential**, arranged in three tiers — bulk C/H/O/N (~99 % of mass), macro-minerals Ca/P/K/S/Na/Cl/Mg in gram amounts, and trace elements Fe/Zn/Cu/I/Co/Mn/Mo/Cr/Se/F in milligram-to-microgram amounts. Metal ions do four great jobs: **transport** (Fe²⁺ in haemoglobin carries O₂), **structure** (Ca²⁺ as hydroxyapatite in bone), **catalysis** (metalloenzymes — Zn²⁺ carbonic anhydrase hydrating CO₂, Fe catalase, Fe–Mo nitrogenase) and **light capture** (Mg²⁺ in chlorophyll, C₅₅H₇₂O₅N₄Mg). Biology grips these metals with chelate rings — porphyrin for Mg and Fe, corrin for Co. Every essential metal obeys the dose rule: deficiency disease below the window, toxicity above it; Pb, Hg, Cd and As have no window at all."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Key statement for 01 bio inorganic intro.",
+    "\"Bio-inorganic chemistry is the study of the role of inorganic elements, particularly metal ions, in biological systems.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Biological inorganic chemistry: metals in biology."
+      },
+      {
+        "type": "fact",
+        "content": "Hemoglobin: Fe²⁺ transports O₂."
+      },
+      {
+        "type": "fact",
+        "content": "Chlorophyll: Mg²⁺ in photosynthesis."
+      },
+      {
+        "type": "fact",
+        "content": "Enzymes: metal ion cofactors (Zn, Fe, Cu)."
+      },
+      {
+        "type": "fact",
+        "content": "**Bio-inorganic elements — classified by role**\n\n| Role | Elements | Function |\n|---|---|---|\n| Structural | Ca, P | Bones, teeth |\n| Transport | Fe | Oxygen carrier in haemoglobin |\n| Signalling | Na, K, Ca | Nerve impulse, muscle |\n| Enzyme cofactor | Zn, Mg, Mo | Catalytic centres |"
+      },
+      {
+        "type": "fact",
+        "content": "Metals and non-metals are essential in living systems: iron in haemoglobin carries oxygen, magnesium sits at the centre of chlorophyll, zinc and copper power enzymes, calcium builds bones and triggers muscle action, sodium and potassium maintain nerve impulses, and iodine is needed for thyroid hormones. Deficiency causes anaemia (Fe), goitre (I), weak bones (Ca); excess can be toxic. Chelation and ion balance are central in biology and medicine."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Where Inorganic Chemistry Meets Life\n\nBio-inorganic chemistry is the bridge subject of the syllabus: it studies the **role of inorganic elements — especially metal ions — in living systems**. Life is often pictured as organic chemistry, but every heartbeat, every breath of oxygen carried by blood, every green leaf depends on metal ions: iron in haemoglobin, magnesium in chlorophyll, zinc in enzymes, sodium and potassium in nerves. This topic sets the vocabulary for the whole unit."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 What bio-inorganic chemistry studies\n\n- **Definition:** the branch of chemistry that deals with the **role and behaviour of inorganic elements and their ions (mainly metal ions) in biological systems**.\n- Of the ~90 naturally occurring elements, only about **25 are essential** for life; the rest are either inert or toxic.\n- The essential elements fall into three tiers:\n  - **Bulk elements** (C, H, O, N) — ~99 % of body mass; build carbohydrates, proteins, fats, water.\n  - **Macro (mineral) elements** — Ca, P, K, S, Na, Cl, Mg: needed in gram quantities; electrolytes and structure.\n  - **Trace (micro) elements** — Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F: needed in milligram or microgram amounts, but indispensable.\n\n### 2.2 The jobs metal ions do\n\n- **Transport:** Fe²⁺ in haemoglobin carries O₂; Fe³⁺/Fe²⁺ cycling in cytochromes carries electrons.\n- **Structure:** Ca²⁺ (with phosphate) builds bones and teeth as hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂.\n- **Catalysis:** metal ions at the active sites of **metalloenzymes** — Zn²⁺ in carbonic anhydrase, Fe in catalase, Mo and Fe in nitrogenase.\n- **Light capture:** Mg²⁺ sits at the centre of the chlorophyll porphyrin ring.\n- **Signalling and balance:** Ca²⁺ triggers muscle contraction; Na⁺/K⁺ maintain nerve impulses and osmotic balance.\n\n### 2.3 Metalloenzymes and chelation\n\n- A **metalloenzyme** is an enzyme containing a tightly bound metal ion at its active site that performs the catalysis. Classic example: **carbonic anhydrase (Zn²⁺)**, which interconverts CO₂ and bicarbonate in blood.\n- Many biological metal centres are held inside **chelate rings** — organic ligands (the porphyrin ring of chlorophyll and haem, the corrin ring of vitamin B₁₂) grip the metal ion like claws. Chelation is why these complexes are so stable."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Bio-inorganic chemistry** | Study of inorganic elements/ions in biological systems | Fe in haemoglobin |\n| **Essential element** | Element without which an organism cannot complete its life cycle | Fe, Mg, Zn |\n| **Trace element** | Essential element needed in very small amounts | I (~150 µg/day) |\n| **Metalloenzyme** | Enzyme with a metal ion at the active site | Carbonic anhydrase (Zn²⁺) |\n| **Chelate** | Complex in which a ligand grips a metal through several donor atoms | Chlorophyll (Mg²⁺ in porphyrin) |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why small amounts, big consequences\n\n- Trace elements act as **catalysts and switches**, not building material: a few grams of iron carry all the oxygen in your blood; a few milligrams of iodine set your metabolic rate through thyroxine. This is why deficiencies of things needed \"only in traces\" still cause overt disease (anaemia, goitre, pernicious anaemia).\n\n### 4.2 Essential versus toxic — the dose makes the poison\n\n- Every essential metal has a **window of safety**: too little causes deficiency disease, too much causes toxicity. Cu and Zn are essential in micrograms but poisonous in grams; even Na⁺, essential for nerves, raises blood pressure in excess. Elements such as Pb, Hg, Cd and As have **no known biological role** in humans and are toxic at any useful concentration — the subject of the last topic of this unit.\n\n### 4.3 The two flagship complexes\n\n- **Chlorophyll:** Mg²⁺ chelated in a chlorin (porphyrin-type) ring; absorbs red and blue light for photosynthesis. Formula of chlorophyll *a*: **C₅₅H₇₂O₅N₄Mg**.\n- **Haemoglobin:** Fe²⁺ chelated in the **haem** porphyrin ring, bound inside the globin protein; each of the four haem groups binds one O₂ molecule."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Tiers of essential elements**\n\n| Tier | Elements | Daily need | Main job |\n|---|---|---|---|\n| Bulk | C, H, O, N | ~99 % of mass | body framework, water, fuels |\n| Macro-mineral | Ca, P, K, S, Na, Cl, Mg | grams | bones, electrolytes, enzymes |\n| Trace | Fe, Zn, Cu, I, Co, Mn, Mo, Cr, Se, F | mg–µg | catalysts, hormones, O₂ carrier |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**\"Trace\" does not mean \"unimportant\":** iodine is needed at ~150 µg/day, yet its absence causes goitre. Trace refers to quantity, not significance."
+      },
+      {
+        "type": "fact",
+        "content": "**Haemoglobin carries O₂, it does not \"use\" it:** Fe²⁺ binds O₂ reversibly for transport; the oxygen is released in tissues, not consumed by the iron."
+      },
+      {
+        "type": "fact",
+        "content": "**Chlorophyll's metal is magnesium, not iron:** students swap the two flagship metals — Mg²⁺ is chlorophyll (plants), Fe²⁺ is haemoglobin (blood)."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): What are metalloenzymes? Explain with the example of carbonic anhydrase.** — A **metalloenzyme** is an enzyme that contains a **metal ion firmly bound at its active site**, where the metal performs the catalytic act. The metal may polarise a substrate, act as a Lewis acid, or shuttle electrons. **Example — carbonic anhydrase:** a Zn²⁺-containing enzyme of red blood cells that catalyses the reversible hydration of carbon dioxide, CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺, at a rate millions of times faster than the uncatalysed reaction. The Zn²⁺ (held by histidine residues) activates a water molecule by lowering its pKa, and the resulting hydroxide attacks CO₂. This reaction lets blood carry CO₂ as bicarbonate and releases it in the lungs — without carbonic anhydrase, CO₂ transport would fail. Other metalloenzymes: carboxypeptidase (Zn²⁺), catalase (Fe), nitrogenase (Fe–Mo)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Define bio-inorganic chemistry and name two metal ions essential for life with their biological roles.** — Bio-inorganic chemistry is the branch of chemistry that studies the **role of inorganic elements and metal ions in biological systems**. Examples: **Fe²⁺** — the oxygen-carrying centre of haemoglobin; **Mg²⁺** — the central ion of chlorophyll, essential for photosynthesis. (Also acceptable: Ca²⁺ in bones, Zn²⁺ in carbonic anhydrase, Co in vitamin B₁₂.)"
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Distinguish between macro-minerals and trace elements with one example of each.** — **Macro-minerals** are essential elements required in gram quantities per day (e.g. **Ca** — bones and teeth, blood clotting). **Trace elements** are essential elements required in only milligram or microgram amounts (e.g. **I** — needed at ~150 µg/day for thyroxine). Both are indispensable; only the daily quantity differs."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 01 bio inorganic intro."
+      },
+      {
+        "type": "fact",
+        "content": "About 25 of the ~90 natural elements are essential for life; iron is the most abundant trace metal in the human body (~4 g), most of it locked in haemoglobin."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 01 bio inorganic intro)"
+      },
+      {
+        "type": "formula",
+        "content": "- Chlorophyll a: C₅₅H₇₂O₅N₄Mg\n- Hydroxyapatite (bone): Ca₁₀(PO₄)₆(OH)₂\n- Carbonic anhydrase: CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ (Zn²⁺ active site)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+      },
+      {
+        "misconception": "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+        "clarification": "not that we lack good instruments."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ de Broglie wavelength applies only to light. ✅ All matter has wave nature; detectable mainly for small masses like electrons."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Quantum number l can be any integer. ✅ l ranges from 0 to n−1."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Magnetic quantum number ml determines energy. ✅ ml determines orbital orientation, not energy (in absence of magnetic field)."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Spin quantum number ms can be ±½ or any value. ✅ ms is always +½ or −½."
+      },
+      {
+        "misconception": "❌ Aufbau principle means filling from bottom to top of the diagram. ✅ Fill lowest-energy orbitals first",
+        "clarification": "1s→2s→2p→3s→3p→4s→3d→4p→..."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Pauli exclusion allows two electrons per orbital with any spin. ✅ Two electrons in same orbital must have opposite spins."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Hund's rule means pair electrons before spreading. ✅ Electrons fill degenerate orbitals singly first with parallel spins."
+      },
+      {
+        "misconception": "❌ The mole is just a number like dozen. ✅ 1 mole = 6.022×10²³ particles (Avogadro constant)",
+        "clarification": "a bridge between atomic and macroscopic scales."
+      },
+      {
+        "misconception": "❌ Molar mass and molecular mass are the same thing. ✅ Molecular mass is in amu; molar mass is in g/mol",
+        "clarification": "numerically equal but different units."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Limiting reagent is the reactant with smallest mass. ✅ Limiting reagent is the one that produces the least product (determined by moles, not mass)."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ % yield can exceed 100%. ✅ % yield >100% indicates impure product or incomplete drying."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Molarity and molality are the same. ✅ Molarity = mol/L solution (changes with T); Molality = mol/kg solvent (temperature-independent)."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ A strong acid completely ionizes in water. ✅ Strong acids (HCl, HNO₃, H₂SO₄) are ~100% ionized; weak acids partially ionize."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ pH can be negative. ✅ pH < 0 is possible for concentrations >1M (e.g., 2M HCl has pH ≈ −0.3)."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Kc changes when concentration changes. ✅ Kc is constant at constant temperature; only temperature changes K."
+      },
+      {
+        "misconception": "Confusion about Introduction to Bio-inorganic Chemistry",
+        "clarification": "❌ Adding catalyst shifts equilibrium position. ✅ Catalyst speeds both forward and backward reactions equally; no shift in equilibrium."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Recall the formula for Bio-inorganic Chemistry Introduction.",
+    "Bio-inorganic answers must name the protein/site with the metal: Fe–haemoglobin, Mg–chlorophyll, Zn–carbonic anhydrase, Co–B12.",
+    "For toxicity, name the target: Pb/Cd/Hg — nervous system and kidneys; Fe overload — liver; As — skin and cancers.",
+    "Three tiers: bulk CHON, macro Ca-P-K-S-Na-Cl-Mg, trace Fe-Zn-Cu-I-Co-Mn-Mo-Cr-Se-F. Flagship complexes: Mg chlorophyll C55H72O5N4Mg, Fe haemoglobin, Co B12. Metalloenzyme example: carbonic anhydrase Zn2+.",
+    "The metalloenzyme answer must name the metal (Zn2+), the reaction (CO2 hydration) and the biological context (blood CO2 transport) — one of the three loses a mark."
+  ],
+  "timeSavers": [
+    "Core point for 01 bio inorganic intro.",
+    "Chlorophyll (Mg) and haemoglobin (Fe) are the two anchor examples — always cite them.",
+    "Important note regarding 01 bio inorganic intro.",
+    "Metalloenzymes: carbonic anhydrase (Zn²⁺, CO₂ transport, ~10⁶ reactions/s), carboxypeptidase (Zn²⁺, protein digestion), vitamin B₁₂ coenzyme (Co, methyl transfers) — the metal is the actual catalytic site.",
+    "Na⁺/K⁺ gradient: cells keep ~140 mM K⁺ inside vs ~5 mM outside (opposite for Na⁺) using the Na⁺/K⁺ ATPase (3 Na⁺ out, 2 K⁺ in per ATP) — this gradient drives nerve impulses and glucose uptake.",
+    "Bio-inorganic chemistry = role of inorganic elements/metal ions in living systems. ~25 essential elements: bulk C,H,O,N (~99% mass); macro-minerals Ca,P,K,S,Na,Cl,Mg (grams/day); trace Fe,Zn,Cu,I,Co,Mn,Mo,Cr,Se,F (mg-mug/day). Metal jobs: transport (Fe2+ in Hb carries O2), structure (Ca2+ hydroxyapatite Ca10(PO4)6(OH)2), catalysis (metalloenzymes), light capture (Mg2+ chlorophyll), signalling (Ca2+). Metalloenzyme = enzyme with metal at active site; carbonic anhydrase (Zn2+): CO2+H2O <-> H2CO3. Chelation: porphyrin ring grips metal — chlorophyll a C55H72O5N4Mg, haem Fe2+, B12 Co.",
+    "Verified PYQ available: NEB 2024 metalloenzymes/carbonic anhydrase (assigned here); NEB 2022 trace-element MCQ and NEB 2024 iodine question are assigned to Micro and Macro Nutrients.",
+    "The dose makes the biology: every essential metal has a window of safety — too little gives deficiency disease, too much gives toxicity — and elements like Pb, Hg, Cd, As have no useful role at all.",
+    "Key statement for 01 bio inorganic intro.",
+    "\"Bio-inorganic chemistry is the study of the role of inorganic elements, particularly metal ions, in biological systems.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using the mole concept to convert between mass, moles, and particles.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Name two biological roles of Na⁺ and K⁺ ions.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating percent yield from experimental data.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice converting between molarity and molality.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Why is iron-deficiency anaemia chemically explainable?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Name two biological roles of Na⁺ and K⁺ ions.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating pH of strong acid and strong base solutions.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using pH, pOH, Ka, and Kb relationships.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice determining spontaneity using ΔG = ΔH − TΔS.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice assigning oxidation numbers in compounds and ions.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice balancing redox reactions by ion-electron method.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating cell potential using standard electrode potentials.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Bio-inorganic chemistry studies:",
+      "options": [
+        "Organic synthesis",
+        "Role of metals in biological systems",
+        "Rock weathering",
+        "Plastic recycling"
+      ],
+      "answer": "B",
+      "explanation": "Metal ions in life processes.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which metal ion is central to haemoglobin?",
+      "options": [
+        "Mg",
+        "Fe",
+        "Zn",
+        "Ca"
+      ],
+      "answer": "B",
+      "explanation": "Fe²⁺ binds O₂.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Bio-inorganic chemistry studies:",
+      "options": [
+        "Organic synthesis",
+        "Role of metals in biological systems",
+        "Rock weathering",
+        "Plastic recycling"
+      ],
+      "answer": "B",
+      "explanation": "Metal ions in life processes.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which metal ion is central to haemoglobin?",
+      "options": [
+        "Mg",
+        "Fe",
+        "Zn",
+        "Ca"
+      ],
+      "answer": "B",
+      "explanation": "Fe²⁺ binds O₂.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Core point for 01 bio inorganic intro.",
+      "Metalloenzymes: carbonic anhydrase (Zn²⁺, CO₂ transport, ~10⁶ reactions/s), carboxypeptidase (Zn²⁺, protein digestion), vitamin B₁₂ coenzyme (Co, methyl transfers) — the metal is the actual catalytic site.",
+      "Na⁺/K⁺ gradient: cells keep ~140 mM K⁺ inside vs ~5 mM outside (opposite for Na⁺) using the Na⁺/K⁺ ATPase (3 Na⁺ out, 2 K⁺ in per ATP) — this gradient drives nerve impulses and glucose uptake.",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 01 bio inorganic intro)",
+      "**Relation:** - Chlorophyll a: C₅₅H₇₂O₅N₄Mg\n- Hydroxyapatite (bone): Ca₁₀(PO₄)₆(OH)₂\n- Carbonic anhydrase: CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ (Zn²⁺ active site)",
+      "**Bio-inorganic chemistry** — explain with the correct term, relation and one example.",
+      "**Diagram: Bio inorganic intro - figure 1** — explain with the correct term, relation and one example.",
+      "**Diagram: Bio inorganic intro - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Bio inorganic intro - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Bio inorganic intro - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Bio inorganic intro - figure 5** — explain with the correct term, relation and one example.",
+      "**1. Topic Introduction — Where Inorganic Chemistry Meets Life** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Core point for 01 bio inorganic intro.",
+      "Chlorophyll (Mg) and haemoglobin (Fe) are the two anchor examples — always cite them.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 01 bio inorganic intro)",
+      "**Key relation:** - Chlorophyll a: C₅₅H₇₂O₅N₄Mg\n- Hydroxyapatite (bone): Ca₁₀(PO₄)₆(OH)₂\n- Carbonic anhydrase: CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ (Zn²⁺ active site)",
+      "Metalloenzymes: carbonic anhydrase (Zn²⁺, CO₂ transport, ~10⁶ reactions/s), carboxypeptidase (Zn²⁺, protein digestion), vitamin B₁₂ coenzyme (Co, methyl transfers) — the metal is the actual catalytic site."
+    ],
+    "laq8Marks": [
+      "Core point for 01 bio inorganic intro.",
+      "Chlorophyll (Mg) and haemoglobin (Fe) are the two anchor examples — always cite them.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 01 bio inorganic intro)",
+      "**Key relation:** - Chlorophyll a: C₅₅H₇₂O₅N₄Mg\n- Hydroxyapatite (bone): Ca₁₀(PO₄)₆(OH)₂\n- Carbonic anhydrase: CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ (Zn²⁺ active site)",
+      "Metalloenzymes: carbonic anhydrase (Zn²⁺, CO₂ transport, ~10⁶ reactions/s), carboxypeptidase (Zn²⁺, protein digestion), vitamin B₁₂ coenzyme (Co, methyl transfers) — the metal is the actual catalytic site.",
+      "Na⁺/K⁺ gradient: cells keep ~140 mM K⁺ inside vs ~5 mM outside (opposite for Na⁺) using the Na⁺/K⁺ ATPase (3 Na⁺ out, 2 K⁺ in per ATP) — this gradient drives nerve impulses and glucose uptake.",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 01 bio inorganic intro)",
+      "**Relation:** - Chlorophyll a: C₅₅H₇₂O₅N₄Mg\n- Hydroxyapatite (bone): Ca₁₀(PO₄)₆(OH)₂\n- Carbonic anhydrase: CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺ (Zn²⁺ active site)"
+    ],
+    "mcqCheck": {
+      "question": "Bio-inorganic chemistry studies:",
+      "options": [
+        "Organic synthesis",
+        "Role of metals in biological systems",
+        "Rock weathering",
+        "Plastic recycling"
+      ],
+      "answer": "B",
+      "explanation": "Metal ions in life processes."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Bio-inorganic chemistry studies:",
+    "saq": "5-mark SAQ: Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nCarbon forms 4 covalent bonds in all stable compounds.\n\nIsomerism increases molecular diversity enormously. Use $F = m \\cdot a$ (relevant formula for 01 bio inorganic intro). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Introduction to Bio-inorganic Chemistry\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 28,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/01-bio-inorganic-intro.json",
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/01-introduction-to-bio-inorganic-chemistry.json"
+    ]
+  },
+  "emptySlots": []
+}

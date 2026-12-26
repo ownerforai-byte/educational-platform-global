@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "fundamental-principles-of-organic-chemistry",
+  "unitTitle": "Fundamental Principles of Organic Chemistry",
+  "topicSlug": "iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms",
+  "topicTitle": "IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+  "syllabusOrder": 103,
+  "neb": {
+    "priorityScore": 71,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/01-iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms.json"
+    ],
+    "noteArchives": [
+      "fundamental-principles-of-organic-chemistry/01-iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/fundamental-principles-of-organic-chemistry/topics/iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms",
+    "legendHref": "/legend/class-11-notes/chemistry/fundamental-principles-of-organic-chemistry/iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/fundamental-principles-of-organic-chemistry/topics/iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — A Name That Encodes the Structure\n\nBefore IUPAC, one compound wore many names (wood spirit, grain alcohol…). The **IUPAC system** builds every name from the structure itself: a **word root** for chain length, a **suffix** for the bond type/functional group, and **prefixes** for substituents. Master the rules for chains up to six carbons and you can name — or draw — any simple organic compound from its formula alone.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The three parts of an IUPAC name\n\n- **Word root:** chain length — meth (1), eth (2), prop (3), but (4), pent (5), hex (6).\n- **Primary suffix:** saturation — **ane** (single bonds), **ene** (C=C), **yne** (C≡C).\n- **Prefix:** substituents (methyl, ethyl, chloro…) written before the root in **alphabetical order**, each with a **locant** (position number). Functional-group suffixes (–ol, –al, –one, –oic acid) replace or follow the primary suffix with their own locant.\n\n### 2.2 The rules\n\n1. Select the **longest continuous carbon chain** as parent (must include the functional group or multiple bond if present).\n2. **Number from the end** that gives the **lowest locants** — to the functional group first, then multiple bonds, then substituents.\n3. Name substituents with locants; use **di-, tri-** for repeats; list prefixes **alphabetically** (di/tri ignored in alphabetising).\n4. Assemble: prefixes (alphabetical) + root + suffix (+ functional locant): e.g. **butan-2-ol**, **2-methylpropanoic acid**.\n\n### 2.3 Worked examples\n\n- CH₃CH₂CH₂CH₃ → **butane**. CH₃CH(CH₃)CH₂CH₃ → **2-methylbutane**.\n- **NEB 2024:** CH₃CH(OH)CH₂CH₃ → 4-carbon chain, OH on C-2 → **butan-2-ol**.\n- CH₃CH₂CH₂COOH → **butanoic acid**; CH₃CHO → **ethanal**; HOCH₂CH₂OH → **ethane-1,2-diol**; CH₃CH(CH₃)COOH → **2-methylpropanoic acid**.\n- **NEB 2023 (harder):** CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH → longest chain with OH = 6 carbons; number from the OH end → OH at C-1, ethyl at C-2, methyl at C-5 → **2-ethyl-5-methylhexan-1-ol** (ethyl before methyl alphabetically).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Word root** | Name part giving the parent chain length | pent- = 5 carbons |\n| **Primary suffix** | Saturation class of the chain | -ane, -ene, -yne |\n| **Locant** | Number fixing a substituent or group position | butan-**2**-ol |\n| **Prefix** | Substituent name before the root | 2-methyl… |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why \"longest chain\" and \"lowest locant\" exist\n\n- One structure must yield one name — every chemist in the world must draw the same molecule from the same words. The longest-chain rule fixes the parent; the lowest-locant rule fixes the numbering; alphabetical order fixes the listing. Any other choice would give two names for one compound.\n\n### 4.2 Functional groups outrank substituents\n\n- When a functional group (OH, CHO, COOH) is present, numbering serves **it first** — butan-2-ol is numbered from the OH end even if a methyl then gets a higher number. Priority: COOH > CHO > C=O > OH > C=C/C≡C > alkyl.\n\n### 4.3 Common vs systematic names\n\n- Acetone = propanone; acetic acid = ethanoic acid; ethylene = ethene. Common names persist in industry and labs, but NEB answers should use IUPAC.",
+    "## 5. Comparison Tables\n\n**Word roots and suffixes (up to 6 carbons)**\n\n| Carbons | Root | Alkane | Alkene | Alkyne |\n|---|---|---|---|---|\n| 1 | meth- | methane | — | — |\n| 2 | eth- | ethane | ethene | ethyne |\n| 3 | prop- | propane | propene | propyne |\n| 4 | but- | butane | but-1-ene | but-1-yne |\n| 5 | pent- | pentane | pent-1-ene | pent-1-yne |\n| 6 | hex- | hexane | hex-1-ene | hex-1-yne |\n\n**Functional-group suffixes**\n\n| Group | Suffix | Example |\n|---|---|---|\n| –OH | -ol | butan-2-ol |\n| –CHO | -al | ethanal |\n| >C=O | -one | propanone |\n| –COOH | -oic acid | butanoic acid |\n| –NH₂ | -amine | ethanamine |",
+    "## 6. Common Confusions\n\n**Alphabetical order ignores di/tri:** \"2-ethyl-5-methyl…\" — ethyl precedes methyl regardless of locant; \"dimethyl\" alphabetises under \"m\".",
+    "**The OH carbon counts in the chain:** butan-2-ol is a 4-carbon chain with OH on C-2 — students who number from the wrong end write \"3-methylbutan-1-ol\" style errors.",
+    "**Lowest locant set wins, not lowest first digit:** 2,3,4 beats 2,4,5 even though both start with 2 — compare locant by locant.",
+    "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Write the IUPAC name of CH₃CH(OH)CH₂CH₃.** — The longest chain contains **four carbon atoms** → root **but-**; only single bonds → **-an-**; the **–OH group lies on C-2** when numbering from the nearer end → suffix **-2-ol**. IUPAC name: **butan-2-ol**.",
+    "**NEB 2024 (verified PYQ, basic-concept bank): Give the IUPAC names of (a) CH₃CH₂CH₂COOH (b) CH₃CHO (c) HOCH₂CH₂OH (d) CH₃CH(CH₃)COOH.** — (a) Four-carbon chain with the **–COOH** carbon as C-1 → **butanoic acid**. (b) Two-carbon chain with an **–CHO** group → **ethanal**. (c) Two carbons each bearing an OH → **ethane-1,2-diol**. (d) The longest chain including the carboxyl carbon has three carbons with a methyl on C-2 → **2-methylpropanoic acid**.",
+    "**NEB 2023 (verified PYQ): Give the IUPAC name of CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH.** — The longest chain containing the **–CH₂OH carbon** has **six carbons** → root **hex-**, suffix **-1-ol** (numbering from the OH end). Substituents: **ethyl on C-2** (the –CH₂CH₃ branch) and **methyl on C-5**. Listed alphabetically: **2-ethyl-5-methylhexan-1-ol**.",
+    "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) The **longest continuous carbon chain** (including any functional group or multiple bond) is the parent. (ii) Numbering starts from the end giving the **lowest locants**, serving the functional group first. (iii) Substituents are named as **prefixes with locants**, repeats as di-/tri-, listed in **alphabetical order** before the root and suffix.",
+    "```svg IUPAC naming assembly — locants, prefixes, parent, suffix\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">3-methylhexane = locant + prefix + parent + (no suffix)</text><text x=\"60\" y=\"100\">lowest locant wins; alphabetical prefixes (methyl before ethyl)</text><text x=\"60\" y=\"130\">functional group suffix: -ol, -al, -one, -oic acid</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">longest chain = parent; number from the end nearest the suffix/locant</text></svg>\n```",
+    "## Principles of organic chemistry",
+    "Organic reactions are explained by electron movement: homolytic cleavage makes radicals, heterolytic makes ions (carbocations/electrophiles and carbanions/nucleophiles). Reaction types: substitution, addition (across double bonds), elimination, and rearrangement. Inductive (+/-I) and resonance (+/-R) effects stabilise intermediates, which explains Markovnikov addition, carbocation stability (3° > 2° > 1°), and why aromatic substitution prefers activating (ortho/para) groups. Steric hindrance and reaction conditions decide the product.",
+    "### Diagram: Iupac nomenclature of organic compounds up to - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac nomenclature of organic compounds up to - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac nomenclature of organic compounds up to - figure 2</text>\n</svg>\n```",
+    "### Diagram: Iupac nomenclature of organic compounds up to - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac nomenclature of organic compounds up to - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac nomenclature of organic compounds up to - figure 3</text>\n</svg>\n```",
+    "### Diagram: Iupac nomenclature of organic compounds up to - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac nomenclature of organic compounds up to - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac nomenclature of organic compounds up to - figure 4</text>\n</svg>\n```",
+    "### Diagram: Iupac nomenclature of organic compounds up to - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Iupac nomenclature of organic compounds up to - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Iupac nomenclature of organic compounds up to - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The IUPAC system is a **reversible code** between structure and name. A name is assembled from a **word root** (meth → hex for C1 → C6), a **primary suffix** (-ane/-ene/-yne for single/double/triple bonds), **functional suffixes with locants** (-ol, -al, -one, -oic acid), and **alphabetical prefixes with locants** for substituents (di-/tri- ignored in alphabetising). Three rules make it unambiguous: the **longest chain** (including the functional group) is the parent; numbering gives the **lowest locants** with the functional group served first; prefixes are listed alphabetically. Worked through: CH₃CH(OH)CH₂CH₃ = **butan-2-ol** (NEB 2024); CH₃CH₂CH₂COOH = **butanoic acid**; CH₃CHO = **ethanal**; HOCH₂CH₂OH = **ethane-1,2-diol**; CH₃CH(CH₃)COOH = **2-methylpropanoic acid**; and the six-carbon alcohol CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = **2-ethyl-5-methylhexan-1-ol** (NEB 2023)."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"In the IUPAC system the name is built from the word root for chain length, a suffix for saturation and functional group, and prefixes for substituents with locants.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — A Name That Encodes the Structure\n\nBefore IUPAC, one compound wore many names (wood spirit, grain alcohol…). The **IUPAC system** builds every name from the structure itself: a **word root** for chain length, a **suffix** for the bond type/functional group, and **prefixes** for substituents. Master the rules for chains up to six carbons and you can name — or draw — any simple organic compound from its formula alone."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 The three parts of an IUPAC name\n\n- **Word root:** chain length — meth (1), eth (2), prop (3), but (4), pent (5), hex (6).\n- **Primary suffix:** saturation — **ane** (single bonds), **ene** (C=C), **yne** (C≡C).\n- **Prefix:** substituents (methyl, ethyl, chloro…) written before the root in **alphabetical order**, each with a **locant** (position number). Functional-group suffixes (–ol, –al, –one, –oic acid) replace or follow the primary suffix with their own locant.\n\n### 2.2 The rules\n\n1. Select the **longest continuous carbon chain** as parent (must include the functional group or multiple bond if present).\n2. **Number from the end** that gives the **lowest locants** — to the functional group first, then multiple bonds, then substituents.\n3. Name substituents with locants; use **di-, tri-** for repeats; list prefixes **alphabetically** (di/tri ignored in alphabetising).\n4. Assemble: prefixes (alphabetical) + root + suffix (+ functional locant): e.g. **butan-2-ol**, **2-methylpropanoic acid**.\n\n### 2.3 Worked examples\n\n- CH₃CH₂CH₂CH₃ → **butane**. CH₃CH(CH₃)CH₂CH₃ → **2-methylbutane**.\n- **NEB 2024:** CH₃CH(OH)CH₂CH₃ → 4-carbon chain, OH on C-2 → **butan-2-ol**.\n- CH₃CH₂CH₂COOH → **butanoic acid**; CH₃CHO → **ethanal**; HOCH₂CH₂OH → **ethane-1,2-diol**; CH₃CH(CH₃)COOH → **2-methylpropanoic acid**.\n- **NEB 2023 (harder):** CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH → longest chain with OH = 6 carbons; number from the OH end → OH at C-1, ethyl at C-2, methyl at C-5 → **2-ethyl-5-methylhexan-1-ol** (ethyl before methyl alphabetically)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Word root** | Name part giving the parent chain length | pent- = 5 carbons |\n| **Primary suffix** | Saturation class of the chain | -ane, -ene, -yne |\n| **Locant** | Number fixing a substituent or group position | butan-**2**-ol |\n| **Prefix** | Substituent name before the root | 2-methyl… |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why \"longest chain\" and \"lowest locant\" exist\n\n- One structure must yield one name — every chemist in the world must draw the same molecule from the same words. The longest-chain rule fixes the parent; the lowest-locant rule fixes the numbering; alphabetical order fixes the listing. Any other choice would give two names for one compound.\n\n### 4.2 Functional groups outrank substituents\n\n- When a functional group (OH, CHO, COOH) is present, numbering serves **it first** — butan-2-ol is numbered from the OH end even if a methyl then gets a higher number. Priority: COOH > CHO > C=O > OH > C=C/C≡C > alkyl.\n\n### 4.3 Common vs systematic names\n\n- Acetone = propanone; acetic acid = ethanoic acid; ethylene = ethene. Common names persist in industry and labs, but NEB answers should use IUPAC."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Word roots and suffixes (up to 6 carbons)**\n\n| Carbons | Root | Alkane | Alkene | Alkyne |\n|---|---|---|---|---|\n| 1 | meth- | methane | — | — |\n| 2 | eth- | ethane | ethene | ethyne |\n| 3 | prop- | propane | propene | propyne |\n| 4 | but- | butane | but-1-ene | but-1-yne |\n| 5 | pent- | pentane | pent-1-ene | pent-1-yne |\n| 6 | hex- | hexane | hex-1-ene | hex-1-yne |\n\n**Functional-group suffixes**\n\n| Group | Suffix | Example |\n|---|---|---|\n| –OH | -ol | butan-2-ol |\n| –CHO | -al | ethanal |\n| >C=O | -one | propanone |\n| –COOH | -oic acid | butanoic acid |\n| –NH₂ | -amine | ethanamine |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Alphabetical order ignores di/tri:** \"2-ethyl-5-methyl…\" — ethyl precedes methyl regardless of locant; \"dimethyl\" alphabetises under \"m\"."
+      },
+      {
+        "type": "fact",
+        "content": "**The OH carbon counts in the chain:** butan-2-ol is a 4-carbon chain with OH on C-2 — students who number from the wrong end write \"3-methylbutan-1-ol\" style errors."
+      },
+      {
+        "type": "fact",
+        "content": "**Lowest locant set wins, not lowest first digit:** 2,3,4 beats 2,4,5 even though both start with 2 — compare locant by locant."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Write the IUPAC name of CH₃CH(OH)CH₂CH₃.** — The longest chain contains **four carbon atoms** → root **but-**; only single bonds → **-an-**; the **–OH group lies on C-2** when numbering from the nearer end → suffix **-2-ol**. IUPAC name: **butan-2-ol**."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2024 (verified PYQ, basic-concept bank): Give the IUPAC names of (a) CH₃CH₂CH₂COOH (b) CH₃CHO (c) HOCH₂CH₂OH (d) CH₃CH(CH₃)COOH.** — (a) Four-carbon chain with the **–COOH** carbon as C-1 → **butanoic acid**. (b) Two-carbon chain with an **–CHO** group → **ethanal**. (c) Two carbons each bearing an OH → **ethane-1,2-diol**. (d) The longest chain including the carboxyl carbon has three carbons with a methyl on C-2 → **2-methylpropanoic acid**."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2023 (verified PYQ): Give the IUPAC name of CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH.** — The longest chain containing the **–CH₂OH carbon** has **six carbons** → root **hex-**, suffix **-1-ol** (numbering from the OH end). Substituents: **ethyl on C-2** (the –CH₂CH₃ branch) and **methyl on C-5**. Listed alphabetically: **2-ethyl-5-methylhexan-1-ol**."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) The **longest continuous carbon chain** (including any functional group or multiple bond) is the parent. (ii) Numbering starts from the end giving the **lowest locants**, serving the functional group first. (iii) Substituents are named as **prefixes with locants**, repeats as di-/tri-, listed in **alphabetical order** before the root and suffix."
+      },
+      {
+        "type": "fact",
+        "content": "## Principles of organic chemistry"
+      },
+      {
+        "type": "fact",
+        "content": "Organic reactions are explained by electron movement: homolytic cleavage makes radicals, heterolytic makes ions (carbocations/electrophiles and carbanions/nucleophiles). Reaction types: substitution, addition (across double bonds), elimination, and rearrangement. Inductive (+/-I) and resonance (+/-R) effects stabilise intermediates, which explains Markovnikov addition, carbocation stability (3° > 2° > 1°), and why aromatic substitution prefers activating (ortho/para) groups. Steric hindrance and reaction conditions decide the product."
+      },
+      {
+        "type": "fact",
+        "content": "IUPAC names are constructed, not memorised: any chemist can rebuild the structure from the name alone — the system is a reversible code between words and molecules."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+      },
+      {
+        "misconception": "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+        "clarification": "not that we lack good instruments."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ de Broglie wavelength applies only to light. ✅ All matter has wave nature; detectable mainly for small masses like electrons."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Quantum number l can be any integer. ✅ l ranges from 0 to n−1."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Magnetic quantum number ml determines energy. ✅ ml determines orbital orientation, not energy (in absence of magnetic field)."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Spin quantum number ms can be ±½ or any value. ✅ ms is always +½ or −½."
+      },
+      {
+        "misconception": "❌ Aufbau principle means filling from bottom to top of the diagram. ✅ Fill lowest-energy orbitals first",
+        "clarification": "1s→2s→2p→3s→3p→4s→3d→4p→..."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Pauli exclusion allows two electrons per orbital with any spin. ✅ Two electrons in same orbital must have opposite spins."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Hund's rule means pair electrons before spreading. ✅ Electrons fill degenerate orbitals singly first with parallel spins."
+      },
+      {
+        "misconception": "❌ The mole is just a number like dozen. ✅ 1 mole = 6.022×10²³ particles (Avogadro constant)",
+        "clarification": "a bridge between atomic and macroscopic scales."
+      },
+      {
+        "misconception": "❌ Molar mass and molecular mass are the same thing. ✅ Molecular mass is in amu; molar mass is in g/mol",
+        "clarification": "numerically equal but different units."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Limiting reagent is the reactant with smallest mass. ✅ Limiting reagent is the one that produces the least product (determined by moles, not mass)."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ % yield can exceed 100%. ✅ % yield >100% indicates impure product or incomplete drying."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Molarity and molality are the same. ✅ Molarity = mol/L solution (changes with T); Molality = mol/kg solvent (temperature-independent)."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ A strong acid completely ionizes in water. ✅ Strong acids (HCl, HNO₃, H₂SO₄) are ~100% ionized; weak acids partially ionize."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ pH can be negative. ✅ pH < 0 is possible for concentrations >1M (e.g., 2M HCl has pH ≈ −0.3)."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Kc changes when concentration changes. ✅ Kc is constant at constant temperature; only temperature changes K."
+      },
+      {
+        "misconception": "Confusion about IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)",
+        "clarification": "❌ Adding catalyst shifts equilibrium position. ✅ Catalyst speeds both forward and backward reactions equally; no shift in equilibrium."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Chain length -> root; saturation -> ane/ene/yne; group position -> locant. Number from the functional-group end. Alphabetise prefixes ignoring di/tri. Practice set: butan-2-ol, butanoic acid, ethanal, ethane-1,2-diol, 2-methylpropanoic acid, 2-ethyl-5-methylhexan-1-ol.",
+    "Show the numbered chain in the margin: examiners award method marks for correct longest-chain choice and correct numbering even if the final word slips."
+  ],
+  "timeSavers": [
+    "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -amine for groups. Rules: (1) longest chain including functional group/multiple bond; (2) lowest locants, functional group first; (3) substituents alphabetical with di/tri (di/tri ignored in alphabetising). Examples: butane; 2-methylbutane; butan-2-ol (NEB 2024); butanoic acid; ethanal; ethane-1,2-diol; 2-methylpropanoic acid; 2-ethyl-5-methylhexan-1-ol (NEB 2023). Common names: acetone=propanone, acetic acid=ethanoic acid.",
+    "Lowest-locant rule first, then alphabetical prefixes — the two tie-breakers.",
+    "Verified PYQs: NEB 2024 — IUPAC name of CH3CH(OH)CH2CH3 (butan-2-ol); NEB 2024 (basic-concept bank) — four IUPAC names; NEB 2023 — 2-ethyl-5-methylhexan-1-ol.",
+    "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name.",
+    "\"In the IUPAC system the name is built from the word root for chain length, a suffix for saturation and functional group, and prefixes for substituents with locants.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB 2024 (verified PYQ): Write the IUPAC name of CH₃CH(OH)CH₂CH₃.** — The **longest continuous chain** contains **four carbon atoms** → word root **but-**. All bonds are single → infix **-an-**. Numbering from the end nearer the **–OH** group places the hydroxyl on **C-2** → suffix **-2-ol**. **IUPAC name: butan-2-ol.** (Numbering from the other end would wrongly put OH at C-3, violating the lowest-locant rule.)",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2024 (verified PYQ): Give the IUPAC names of (a) CH₃CH₂CH₂COOH (b) CH₃CHO (c) HOCH₂CH₂OH (d) CH₃CH(CH₃)COOH.** — (a) The carboxyl carbon is C-1 of a four-carbon chain → **butanoic acid**. (b) Two carbons ending in **–CHO** → **ethanal**. (c) Two carbons, each carrying an **–OH** → **ethane-1,2-diol**. (d) The longest chain containing the carboxyl carbon has **three carbons** (the methyl is a branch, not part of the parent) with the branch on C-2 → **2-methylpropanoic acid**.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2023 (verified PYQ): Give the IUPAC name of the compound CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH.** — Step 1 — parent chain: the longest chain **containing the –CH₂OH carbon** runs through six carbons → root **hex-**. Step 2 — numbering: from the **OH end** so the hydroxyl gets the lowest locant → **hexan-1-ol**. Step 3 — substituents: an **ethyl group on C-2** (the –CH₂CH₃ branch) and a **methyl group on C-5**. Step 4 — assembly: prefixes in alphabetical order (ethyl before methyl) → **2-ethyl-5-methylhexan-1-ol**.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): State any three rules of IUPAC nomenclature.** — (i) Select the **longest continuous carbon chain** as the parent — it must include the principal functional group or multiple bond if present. (ii) **Number the chain from the end giving the lowest locants**, with the functional group taking priority, then multiple bonds, then substituents. (iii) Name substituents as **prefixes with their locants**, writing repeated groups as di-/tri- (ignored when alphabetising) and listing different prefixes in **alphabetical order** before the root and suffix.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "CH₃CH₂CH₂CH₃ is named:",
+      "options": [
+        "Propane",
+        "Butane",
+        "Pentane",
+        "Ethane"
+      ],
+      "answer": "B",
+      "explanation": "Four carbons.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The locant in 2-methylpropane identifies:",
+      "options": [
+        "Chain length",
+        "Branch position",
+        "Mass",
+        "Charge"
+      ],
+      "answer": "B",
+      "explanation": "Numbering.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -amine for groups. Rules: (1) longest chain including functional group/multiple bond; (2) lowest locants, functional group first; (3) substituents alphabetical with di/tri (di/tri ignored in alphabetising). Examples: butane; 2-methylbutane; butan-2-ol (NEB 2024); butanoic acid; ethanal; ethane-1,2-diol; 2-methylpropanoic acid; 2-ethyl-5-methylhexan-1-ol (NEB 2023). Common names: acetone=propanone, acetic acid=ethanoic acid.",
+      "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name.",
+      "**Relation:** - Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol",
+      "**1. Topic Introduction — A Name That Encodes the Structure** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Principles of organic chemistry** — explain with the correct term, relation and one example.",
+      "**Diagram: Iupac nomenclature of organic compounds up to - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -amine for groups. Rules: (1) longest chain including functional group/multiple bond; (2) lowest locants, functional group first; (3) substituents alphabetical with di/tri (di/tri ignored in alphabetising). Examples: butane; 2-methylbutane; butan-2-ol (NEB 2024); butanoic acid; ethanal; ethane-1,2-diol; 2-methylpropanoic acid; 2-ethyl-5-methylhexan-1-ol (NEB 2023). Common names: acetone=propanone, acetic acid=ethanoic acid.",
+      "Lowest-locant rule first, then alphabetical prefixes — the two tie-breakers.",
+      "**Key relation:** - Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol",
+      "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name.",
+      "**Relation:** - Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol"
+    ],
+    "laq8Marks": [
+      "IUPAC name = prefix(es) + word root + primary suffix + functional suffix with locant. Roots: meth 1, eth 2, prop 3, but 4, pent 5, hex 6. Suffixes: ane/ene/yne for single/double/triple bonds; -ol, -al, -one, -oic acid, -amine for groups. Rules: (1) longest chain including functional group/multiple bond; (2) lowest locants, functional group first; (3) substituents alphabetical with di/tri (di/tri ignored in alphabetising). Examples: butane; 2-methylbutane; butan-2-ol (NEB 2024); butanoic acid; ethanal; ethane-1,2-diol; 2-methylpropanoic acid; 2-ethyl-5-methylhexan-1-ol (NEB 2023). Common names: acetone=propanone, acetic acid=ethanoic acid.",
+      "Lowest-locant rule first, then alphabetical prefixes — the two tie-breakers.",
+      "**Key relation:** - Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol",
+      "One structure must yield one name worldwide: longest chain fixes the parent, lowest locant fixes the numbering, alphabetical order fixes the listing — three rules, one unambiguous name.",
+      "**Relation:** - Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol",
+      "**1. Topic Introduction — A Name That Encodes the Structure** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "CH₃CH₂CH₂CH₃ is named:",
+      "options": [
+        "Propane",
+        "Butane",
+        "Pentane",
+        "Ethane"
+      ],
+      "answer": "B",
+      "explanation": "Four carbons."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: CH₃CH₂CH₂CH₃ is named:",
+    "saq": "5-mark SAQ: The IUPAC system is a **reversible code** between structure and name. A name is assembled from a **word root** (meth → hex for C1 → C6), a **primary suffix** (-ane/-ene/-yne for single/double/triple bonds), **functional suffixes with locants** (-ol, -al, -one, -oic acid), and **alphabetical prefixes with locants** for substituents (di-/tri- ignored in alphabetising). Three rules make it unambiguous: the **longest chain** (including the functional group) is the parent; numbering gives the **lowest locants** with the functional group served first; prefixes are listed alphabetically. Worked through: CH₃CH(OH)CH₂CH₃ = **butan-2-ol** (NEB 2024); CH₃CH₂CH₂COOH = **butanoic acid**; CH₃CHO = **ethanal**; HOCH₂CH₂OH = **ethane-1,2-diol**; CH₃CH(CH₃)COOH = **2-methylpropanoic acid**; and the six-carbon alcohol CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = **2-ethyl-5-methylhexan-1-ol** (NEB 2023). Use - Root ladder: C1 meth · C2 eth · C3 prop · C4 but · C5 pent · C6 hex\n- Suffixes: -ane / -ene / -yne; -ol, -al, -one, -oic acid, -amine\n- CH₃CH(OH)CH₂CH₃ = butan-2-ol; CH₃CH(CH₃)CH₂CH₂CH(CH₂CH₃)CH₂OH = 2-ethyl-5-methylhexan-1-ol. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"IUPAC Nomenclature of Organic Compounds (up to chain having 6-carbon atoms)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 19,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/fundamental-principles-of-organic-chemistry/01-iupac-nomenclature-of-organic-compounds-up-to-chain-having-6-carbon-atoms.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "chemistry-of-non-metals",
+  "unitTitle": "Chemistry of Non-metals",
+  "topicSlug": "haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na",
+  "topicTitle": "Haloacids (HCl, HBr and HI): comparative study on preparation, properties (reducing strength, acidic nature and solubility) and uses",
+  "syllabusOrder": 69,
+  "neb": {
+    "priorityScore": 98,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 21,
+    "estimatedUnitMarks": 12,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Inorganic Chemistry",
+    "contentAreaMarks": 20,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/13-haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na.json"
+    ],
+    "noteArchives": [
+      "chemistry-of-non-metals/13-haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/chemistry-of-non-metals/topics/haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na",
+    "legendHref": "/legend/class-11-notes/chemistry/chemistry-of-non-metals/haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/chemistry-of-non-metals/topics/haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — One Family, Three Personalities\n\nHCl, HBr and HI: same formula shape, steeply different behaviour. This topic compares their preparation, properties, reducing strength, acidic nature and solubility — and explains every trend from the bond.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Preparation\n\n- **HCl (lab):** NaCl + conc. H₂SO₄ → NaHSO₄ + HCl (below 200 °C; dry gas, upward delivery — heavier than air). Industrial: burning H₂ in Cl₂ (synthesis), or by-product of chlorination.\n- **HBr:** cannot use conc. H₂SO₄ (it oxidises Br⁻ to Br₂); use **KBr + conc. H₃PO₄** instead: KBr + H₃PO₄ → KH₂PO₄ + HBr.\n- **HI:** same problem, worse; use **KI + conc. H₃PO₄** → KH₂PO₄ + HI. Or hydrolysis of PBr₃/PI₃: PBr₃ + 3H₂O → H₃PO₃ + 3HBr.\n\n### 2.2 Comparative properties\n\n| Property | HCl | HBr | HI | Trend |\n|---|---|---|---|---|\n| Bond length | 127 pm | 141 pm | 161 pm | increases |\n| Bond energy | 431 | 366 | 299 kJ/mol | decreases |\n| Thermal stability | most | less | least (decomposes: 2HI → H₂ + I₂) | decreases |\n| Reducing strength | weak | stronger | strongest (reduces H₂SO₄ → SO₂/S, oxidised to I₂) | increases |\n| Acidic strength | strong | stronger | strongest | increases |\n| Boiling point | −85 °C | −67 °C | −35 °C | increases (but HCl lowest — HF anomaly excluded) |\n| Fuming in moist air | yes (white fumes) | yes | yes | all form acidic mist |\n\n### 2.3 The two opposing trends\n\n- **Acidity and reducing power increase** down the group (bond weakens, H–X breaks easier, X⁻ bigger and more polarisable).\n- **Thermal stability decreases** down the group for the same reason.\n- HI reduces even conc. H₂SO₄: 2HI + H₂SO₄ → I₂ + SO₂ + 2H₂O — which is exactly why H₂SO₄ cannot be used to make it.\n\n### 2.4 Uses\n\n- **HCl:** gastric juice (digestion, pH 1.5–3.5), metal pickling (descaling), chlorination, lab reagent, making Cl₂/MnCl₂.\n- **HBr:** ethylene dibromide (historical petrol additive), AgBr emulsions, alkyl bromides in organic synthesis.\n- **HI:** reducing agent in organic chemistry, iodide salts, hydriodic acid for iodometry.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Hydrogen halide** | Binary compound of H and a halogen | HCl, HBr, HI |\n| **Reducing strength** | Ease of halide ion oxidation | I⁻ > Br⁻ > Cl⁻ |\n| **Thermal stability** | Resistance to decomposition by heat | HCl > HBr > HI |\n| **Fuming** | White acidic mist in moist air | all three HX |\n| **Pickling** | Acid removal of oxide scale from steel | HCl dip |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why H₂SO₄ is disqualified for HBr and HI\n\n- Concentrated H₂SO₄ is an oxidising acid. With NaCl it merely forms HCl (Cl⁻ too weak a reducer to be oxidised further). With KBr it oxidises half the bromide to Br₂ (2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O) — the gas comes out contaminated and purple. With KI it goes further, to SO₂ or even H₂S, and liberates I₂. Hence the switch to non-oxidising H₃PO₄.\n\n### 4.2 Why acidity rises as stability falls\n\n- Both trace to the same bond: longer, weaker H–X means easier proton release (acidity up) and easier homolysis (stability down, reducing power up). One parameter, three symptoms — the exam's favourite \"explain the trend\" question.\n\n### 4.3 Verified PYQ mapping\n\n- NEB 2024's oxoacid-strength question was answered at row 67; the halogen-vs-helium diving question (NEB 2023) is recorded at row 63. No fresh PYQ targets this row — all items NEB-style.",
+    "## 5. Comparison Tables\n\n| Feature | HCl | HBr | HI |\n|---|---|---|---|\n| Prep acid | conc. H₂SO₄ | conc. H₃PO₄ | conc. H₃PO₄ |\n| With conc. H₂SO₄ | stable | → Br₂ + SO₂ | → I₂ + SO₂/H₂S |\n| Reducing power | +1 only... weakest | stronger | strongest |\n| Reduces MnO₂ | yes (with conc.) | yes | yes |\n| Test with AgNO₃ | white AgCl | cream AgBr | yellow AgI |",
+    "## 6. Common Confusions\n\n- **\"HCl is the strongest of the three because Cl is most electronegative.\"** Backwards — acidity increases down the group; HI is the strongest acid of the three (bond weakness beats electronegativity).\n- **\"HF belongs in this comparison with the same trend.\"** HF breaks the pattern: its H-bonding gives it a surprisingly high boiling point and, despite F's electronegativity, it is a *weak* acid in water.\n- **\"Boiling point rises smoothly.\"** For HCl–HBr–HI yes; including HF it does not — HF's hydrogen bonding is the anomaly.",
+    "## 7. Exam Application\n\n- The H₂SO₄-vs-H₃PO₄ preparation contrast with the oxidation equations is the classic 3-mark answer.\n- Quote the trend table with numbers (bond energies, boiling points) — numerical anchors score.\n- Reducing strength: 2HI + H₂SO₄ → I₂ + SO₂ + 2H₂O is the proof equation.",
+    "```svg Halogen acid preparation routes — direct synthesis vs displacement\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"60\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"175\" y=\"98\" fill=\"#166534\">Direct synthesis (HBr, HCl)</text><text x=\"175\" y=\"122\" fill=\"#374151\">H&#8322; + Cl&#8322; &#8594; 2HCl (burn)</text><text x=\"175\" y=\"144\" fill=\"#374151\">red phosphorus + Br&#8322; + H&#8322;O</text><rect x=\"350\" y=\"70\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"465\" y=\"98\" fill=\"#991b1b\">Displacement (HI, HBr)</text><text x=\"465\" y=\"122\" fill=\"#374151\">NaX + H&#8322;SO&#8324; &#8594;HX + NaHSO&#8324;</text><text x=\"465\" y=\"144\" fill=\"#374151\">HI: use H&#8323;PO&#8324; (H&#8322;SO&#8324; oxidizes I&#8315;)</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">HI and HBr cannot be made with conc. H&#8322;SO&#8324; — it oxidizes the halide ion</text></svg>\n```",
+    "## Chemistry of non-metals",
+    "Non-metals gain or share electrons; their oxides are acidic (SO2, CO2) or neutral (CO, NO). Halogens (F2 > Cl2 > Br2 > I2 in oxidising power) form anions; sulphur and nitrogen show oxidation states from -2/-3 up to +6/+5. Important compounds: H2SO4 (contact process), HNO3 (Ostwald), NH3 (Haber). Allotropes (O2/O3, diamond/graphite) show same element, different structure.",
+    "### Diagram: Haloacids hcl hbr and hi comparative study - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Haloacids hcl hbr and hi comparative study - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Haloacids hcl hbr and hi comparative study - figure 2</text>\n</svg>\n```",
+    "### Diagram: Haloacids hcl hbr and hi comparative study - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Haloacids hcl hbr and hi comparative study - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Haloacids hcl hbr and hi comparative study - figure 3</text>\n</svg>\n```",
+    "### Diagram: Haloacids hcl hbr and hi comparative study - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Haloacids hcl hbr and hi comparative study - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Haloacids hcl hbr and hi comparative study - figure 4</text>\n</svg>\n```",
+    "### Diagram: Haloacids hcl hbr and hi comparative study - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Haloacids hcl hbr and hi comparative study - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Haloacids hcl hbr and hi comparative study - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "One family, three personalities, one cause. **HCl** (bond 431 kJ/mol) is stable, the weakest reducer, and the only one clean enough to make with oxidising H₂SO₄; **HBr** (366) needs H₃PO₄ because H₂SO₄ turns half its bromide into brown Br₂; **HI** (299) is so reducing it reduces the sulphate to SO₂ while turning to violet I₂ vapour. Down the group the H–X bond lengthens (127 → 141 → 161 pm), so **thermal stability falls** (HCl > HBr > HI) while **acidity and reducing power rise** (HI > HBr > HCl) — the same weakened bond releases its proton easily and its electrons even more easily. All three fume in moist air and all three are caught by the AgX colour ladder (white, cream, yellow). Uses: HCl pickles steel and digests food at pH 1.5; HBr feeds photographic emulsions; HI reduces and titrates."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Thermal stability of the hydrogen halides decreases from HCl to HI, while their reducing power and acidic strength increase.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — One Family, Three Personalities\n\nHCl, HBr and HI: same formula shape, steeply different behaviour. This topic compares their preparation, properties, reducing strength, acidic nature and solubility — and explains every trend from the bond."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Preparation\n\n- **HCl (lab):** NaCl + conc. H₂SO₄ → NaHSO₄ + HCl (below 200 °C; dry gas, upward delivery — heavier than air). Industrial: burning H₂ in Cl₂ (synthesis), or by-product of chlorination.\n- **HBr:** cannot use conc. H₂SO₄ (it oxidises Br⁻ to Br₂); use **KBr + conc. H₃PO₄** instead: KBr + H₃PO₄ → KH₂PO₄ + HBr.\n- **HI:** same problem, worse; use **KI + conc. H₃PO₄** → KH₂PO₄ + HI. Or hydrolysis of PBr₃/PI₃: PBr₃ + 3H₂O → H₃PO₃ + 3HBr.\n\n### 2.2 Comparative properties\n\n| Property | HCl | HBr | HI | Trend |\n|---|---|---|---|---|\n| Bond length | 127 pm | 141 pm | 161 pm | increases |\n| Bond energy | 431 | 366 | 299 kJ/mol | decreases |\n| Thermal stability | most | less | least (decomposes: 2HI → H₂ + I₂) | decreases |\n| Reducing strength | weak | stronger | strongest (reduces H₂SO₄ → SO₂/S, oxidised to I₂) | increases |\n| Acidic strength | strong | stronger | strongest | increases |\n| Boiling point | −85 °C | −67 °C | −35 °C | increases (but HCl lowest — HF anomaly excluded) |\n| Fuming in moist air | yes (white fumes) | yes | yes | all form acidic mist |\n\n### 2.3 The two opposing trends\n\n- **Acidity and reducing power increase** down the group (bond weakens, H–X breaks easier, X⁻ bigger and more polarisable).\n- **Thermal stability decreases** down the group for the same reason.\n- HI reduces even conc. H₂SO₄: 2HI + H₂SO₄ → I₂ + SO₂ + 2H₂O — which is exactly why H₂SO₄ cannot be used to make it.\n\n### 2.4 Uses\n\n- **HCl:** gastric juice (digestion, pH 1.5–3.5), metal pickling (descaling), chlorination, lab reagent, making Cl₂/MnCl₂.\n- **HBr:** ethylene dibromide (historical petrol additive), AgBr emulsions, alkyl bromides in organic synthesis.\n- **HI:** reducing agent in organic chemistry, iodide salts, hydriodic acid for iodometry."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Hydrogen halide** | Binary compound of H and a halogen | HCl, HBr, HI |\n| **Reducing strength** | Ease of halide ion oxidation | I⁻ > Br⁻ > Cl⁻ |\n| **Thermal stability** | Resistance to decomposition by heat | HCl > HBr > HI |\n| **Fuming** | White acidic mist in moist air | all three HX |\n| **Pickling** | Acid removal of oxide scale from steel | HCl dip |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why H₂SO₄ is disqualified for HBr and HI\n\n- Concentrated H₂SO₄ is an oxidising acid. With NaCl it merely forms HCl (Cl⁻ too weak a reducer to be oxidised further). With KBr it oxidises half the bromide to Br₂ (2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O) — the gas comes out contaminated and purple. With KI it goes further, to SO₂ or even H₂S, and liberates I₂. Hence the switch to non-oxidising H₃PO₄.\n\n### 4.2 Why acidity rises as stability falls\n\n- Both trace to the same bond: longer, weaker H–X means easier proton release (acidity up) and easier homolysis (stability down, reducing power up). One parameter, three symptoms — the exam's favourite \"explain the trend\" question.\n\n### 4.3 Verified PYQ mapping\n\n- NEB 2024's oxoacid-strength question was answered at row 67; the halogen-vs-helium diving question (NEB 2023) is recorded at row 63. No fresh PYQ targets this row — all items NEB-style."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n| Feature | HCl | HBr | HI |\n|---|---|---|---|\n| Prep acid | conc. H₂SO₄ | conc. H₃PO₄ | conc. H₃PO₄ |\n| With conc. H₂SO₄ | stable | → Br₂ + SO₂ | → I₂ + SO₂/H₂S |\n| Reducing power | +1 only... weakest | stronger | strongest |\n| Reduces MnO₂ | yes (with conc.) | yes | yes |\n| Test with AgNO₃ | white AgCl | cream AgBr | yellow AgI |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n- **\"HCl is the strongest of the three because Cl is most electronegative.\"** Backwards — acidity increases down the group; HI is the strongest acid of the three (bond weakness beats electronegativity).\n- **\"HF belongs in this comparison with the same trend.\"** HF breaks the pattern: its H-bonding gives it a surprisingly high boiling point and, despite F's electronegativity, it is a *weak* acid in water.\n- **\"Boiling point rises smoothly.\"** For HCl–HBr–HI yes; including HF it does not — HF's hydrogen bonding is the anomaly."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n- The H₂SO₄-vs-H₃PO₄ preparation contrast with the oxidation equations is the classic 3-mark answer.\n- Quote the trend table with numbers (bond energies, boiling points) — numerical anchors score.\n- Reducing strength: 2HI + H₂SO₄ → I₂ + SO₂ + 2H₂O is the proof equation."
+      },
+      {
+        "type": "fact",
+        "content": "Non-metals gain or share electrons; their oxides are acidic (SO2, CO2) or neutral (CO, NO). Halogens (F2 > Cl2 > Br2 > I2 in oxidising power) form anions; sulphur and nitrogen show oxidation states from -2/-3 up to +6/+5. Important compounds: H2SO4 (contact process), HNO3 (Ostwald), NH3 (Haber). Allotropes (O2/O3, diamond/graphite) show same element, different structure."
+      },
+      {
+        "type": "fact",
+        "content": "Your stomach makes roughly 2 litres of 0.1 M HCl every day — the same molecule that pickles steel digests your lunch."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- NaCl + H₂SO₄(conc) → NaHSO₄ + HCl (below 200 °C)\n- KBr + H₃PO₄(conc) → KH₂PO₄ + HBr; KI + H₃PO₄(conc) → KH₂PO₄ + HI\n- 2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O\n- 2HI + H₂SO₄(conc) → I₂ + SO₂ + 2H₂O\n- PBr₃ + 3H₂O → H₃PO₃ + 3HBr"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ HF is the strongest haloacid. ✅ HF is the weakest in water",
+        "clarification": "strong H-bonding and the tight H–F bond hold the proton; acidity rises HCl < HBr < HI."
+      },
+      {
+        "misconception": "❌ HI is a weaker reducer than HCl. ✅ The reverse",
+        "clarification": "HI reduces readily (H–I bond weakest), liberating I₂ even with mild oxidants."
+      },
+      {
+        "misconception": "Confusion about Haloacids (HCl, HBr and HI): comparative study on preparation, properties (reducing strength, acidic nature and solubility) and uses",
+        "clarification": "❌ All haloacids fume in moist air. ✅ Only HCl fumes strongly (white HCl mist with NH₃); HF is handled in plastic because it attacks glass."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "H2SO4 only for HCl; H3PO4 for HBr/HI. Stability: HCl > HBr > HI. Reducing: HI > HBr > HCl. Acid: HI strongest. Proof: 2HI + H2SO4 -> I2 + SO2 + 2H2O. AgX: white/cream/yellow.",
+    "When asked to explain trends, give the bond-energy numbers (431, 366, 299 kJ/mol) — numeric anchors turn a description into an explanation."
+  ],
+  "timeSavers": [
+    "HCl/HBr/HHI comparative study. Prep: HCl from NaCl + conc H2SO4 (< 200 C, upward delivery); HBr and HI need NON-oxidising conc H3PO4 (KBr/KI + H3PO4) because conc H2SO4 oxidises Br- to Br2 and I- to I2 (2HI + H2SO4 -> I2 + SO2 + 2H2O). Trends down group: bond length 127->141->161 pm, bond energy 431->366->299 kJ/mol, thermal stability HCl > HBr > HI, reducing strength HI > HBr > HCl, acidic strength HI > HBr > HCl, bp -85/-67/-35 C. All fume in moist air. Uses: HCl gastric juice, pickling, chlorination; HBr AgBr films, alkyl bromides; HI reducing agent, iodometry.",
+    "conc. H₂SO₄ oxidises HBr/HI to Br₂/I₂ — hence H₃PO₄ for their preparation.",
+    "No verified PYQ targets this row directly; NEB 2024 (oxoacids of chlorine) is recorded at row 67 and NEB 2023 (helium vs nitrogen in diving) at row 63. All items here are NEB-style practice.",
+    "One weak bond explains three trends: as H-X lengthens down the group the bond both releases its proton more easily (acidity up) and snaps homolytically more easily (stability down, reducing power up) — HI is the strongest acid AND the strongest reducer of the three.",
+    "\"Thermal stability of the hydrogen halides decreases from HCl to HI, while their reducing power and acidic strength increase.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): How is hydrogen chloride prepared in the laboratory? Why is the same method not used for HI?** — **HCl:** dry sodium chloride is heated with concentrated sulphuric acid below 200 °C: **NaCl + H₂SO₄(conc) → NaHSO₄ + HCl**. The gas is dried with concentrated H₂SO₄ and collected by **upward delivery** (heavier than air). **Why not for HI:** concentrated H₂SO₄ is an oxidising acid. Chloride is too weak a reducer to be oxidised, so HCl comes through clean; but iodide is a strong reducer — **2HI + H₂SO₄ → I₂ + SO₂ + 2H₂O** — the acid destroys its own product, giving violet I₂ vapour and SO₂ contamination (with bromide the same happens to a lesser degree). Hence **KI + concentrated H₃PO₄**, a non-oxidising acid, is used instead: **KI + H₃PO₄ → KH₂PO₄ + HI**.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Arrange HCl, HBr and HI in order of (a) thermal stability and (b) reducing strength, with reasons.** — **(a) Stability: HCl > HBr > HI.** Bond energies fall 431 → 366 → 299 kJ/mol as the bond lengthens (127 → 141 → 161 pm); the weaker the bond, the more easily heat snaps it, so HI decomposes visibly (2HI → H₂ + I₂) while HCl is stable to red heat. **(b) Reducing strength: HI > HBr > HCl.** The same weak bond releases the halide's electrons readily: iodide is oxidised to I₂ even by conc. H₂SO₄, bromide less readily, chloride hardly at all. Both trends are one cause wearing two faces — the falling H–X bond energy down the group.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): State two uses each of HCl and HI.** — **HCl:** (1) in **gastric juice** (pH 1.5–3.5) it activates pepsin and kills microbes in the stomach; (2) industrially it **pickles steel** — dissolving oxide scale before galvanising or rolling — and serves as the feedstock for chlorination and Cl₂ manufacture. **HI:** (1) as a **reducing agent** in organic chemistry (converting, e.g., alkyl halides back to alkanes); (2) in **iodometry**, where hydriodic acid supplies iodide for iodine-liberating titrations, and for preparing iodide salts.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Which hydrogen halide is the strongest acid?",
+      "options": [
+        "HF",
+        "HCl",
+        "HBr",
+        "HI"
+      ],
+      "answer": "D",
+      "explanation": "Weakest bond, easiest proton loss.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Concentrated H2SO4 cannot prepare HI because it:",
+      "options": [
+        "is too dilute",
+        "oxidises I- to I2",
+        "forms a complex",
+        "is too volatile"
+      ],
+      "answer": "B",
+      "explanation": "2HI + H2SO4 -> I2 + SO2 + 2H2O.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "HBr is prepared in the lab using:",
+      "options": [
+        "conc H2SO4",
+        "conc H3PO4",
+        "conc HNO3",
+        "dil HCl"
+      ],
+      "answer": "B",
+      "explanation": "Non-oxidising acid preserves the bromide.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Most thermally stable hydrogen halide (of HCl/HBr/HI):",
+      "options": [
+        "HI",
+        "HBr",
+        "HCl",
+        "equal"
+      ],
+      "answer": "C",
+      "explanation": "Strongest H-X bond at 431 kJ/mol.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "HCl is collected by:",
+      "options": [
+        "downward delivery",
+        "upward delivery",
+        "over water",
+        "in a syringe"
+      ],
+      "answer": "B",
+      "explanation": "Denser than air; not over water (soluble).",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The reducing order of halide ions is:",
+      "options": [
+        "Cl- > Br- > I-",
+        "I- > Br- > Cl-",
+        "Br- > Cl- > I-",
+        "equal"
+      ],
+      "answer": "B",
+      "explanation": "Bigger, more polarisable, weaker hold.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "HCl in the stomach functions at about:",
+      "options": [
+        "pH 1.5-3.5",
+        "pH 5",
+        "pH 7",
+        "pH 9"
+      ],
+      "answer": "A",
+      "explanation": "Activates pepsin, kills microbes.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "All hydrogen halides share the property of:",
+      "options": [
+        "being weak acids",
+        "fuming in moist air",
+        "reducing H2SO4",
+        "decomposing at 100 C"
+      ],
+      "answer": "B",
+      "explanation": "They form acidic mist with moisture.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "HCl/HBr/HHI comparative study. Prep: HCl from NaCl + conc H2SO4 (< 200 C, upward delivery); HBr and HI need NON-oxidising conc H3PO4 (KBr/KI + H3PO4) because conc H2SO4 oxidises Br- to Br2 and I- to I2 (2HI + H2SO4 -> I2 + SO2 + 2H2O). Trends down group: bond length 127->141->161 pm, bond energy 431->366->299 kJ/mol, thermal stability HCl > HBr > HI, reducing strength HI > HBr > HCl, acidic strength HI > HBr > HCl, bp -85/-67/-35 C. All fume in moist air. Uses: HCl gastric juice, pickling, chlorination; HBr AgBr films, alkyl bromides; HI reducing agent, iodometry.",
+      "One weak bond explains three trends: as H-X lengthens down the group the bond both releases its proton more easily (acidity up) and snaps homolytically more easily (stability down, reducing power up) — HI is the strongest acid AND the strongest reducer of the three.",
+      "**Relation:** - NaCl + H₂SO₄(conc) → NaHSO₄ + HCl (below 200 °C)\n- KBr + H₃PO₄(conc) → KH₂PO₄ + HBr; KI + H₃PO₄(conc) → KH₂PO₄ + HI\n- 2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O\n- 2HI + H₂SO₄(conc) → I₂ + SO₂ + 2H₂O\n- PBr₃ + 3H₂O → H₃PO₃ + 3HBr",
+      "**1. Topic Introduction — One Family, Three Personalities** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Chemistry of non-metals** — explain with the correct term, relation and one example.",
+      "**Diagram: Haloacids hcl hbr and hi comparative study - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "HCl/HBr/HHI comparative study. Prep: HCl from NaCl + conc H2SO4 (< 200 C, upward delivery); HBr and HI need NON-oxidising conc H3PO4 (KBr/KI + H3PO4) because conc H2SO4 oxidises Br- to Br2 and I- to I2 (2HI + H2SO4 -> I2 + SO2 + 2H2O). Trends down group: bond length 127->141->161 pm, bond energy 431->366->299 kJ/mol, thermal stability HCl > HBr > HI, reducing strength HI > HBr > HCl, acidic strength HI > HBr > HCl, bp -85/-67/-35 C. All fume in moist air. Uses: HCl gastric juice, pickling, chlorination; HBr AgBr films, alkyl bromides; HI reducing agent, iodometry.",
+      "conc. H₂SO₄ oxidises HBr/HI to Br₂/I₂ — hence H₃PO₄ for their preparation.",
+      "**Key relation:** - NaCl + H₂SO₄(conc) → NaHSO₄ + HCl (below 200 °C)\n- KBr + H₃PO₄(conc) → KH₂PO₄ + HBr; KI + H₃PO₄(conc) → KH₂PO₄ + HI\n- 2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O\n- 2HI + H₂SO₄(conc) → I₂ + SO₂ + 2H₂O\n- PBr₃ + 3H₂O → H₃PO₃ + 3HBr",
+      "One weak bond explains three trends: as H-X lengthens down the group the bond both releases its proton more easily (acidity up) and snaps homolytically more easily (stability down, reducing power up) — HI is the strongest acid AND the strongest reducer of the three.",
+      "**Relation:** - NaCl + H₂SO₄(conc) → NaHSO₄ + HCl (below 200 °C)\n- KBr + H₃PO₄(conc) → KH₂PO₄ + HBr; KI + H₃PO₄(conc) → KH₂PO₄ + HI\n- 2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O\n- 2HI + H₂SO₄(conc) → I₂ + SO₂ + 2H₂O\n- PBr₃ + 3H₂O → H₃PO₃ + 3HBr"
+    ],
+    "laq8Marks": [
+      "HCl/HBr/HHI comparative study. Prep: HCl from NaCl + conc H2SO4 (< 200 C, upward delivery); HBr and HI need NON-oxidising conc H3PO4 (KBr/KI + H3PO4) because conc H2SO4 oxidises Br- to Br2 and I- to I2 (2HI + H2SO4 -> I2 + SO2 + 2H2O). Trends down group: bond length 127->141->161 pm, bond energy 431->366->299 kJ/mol, thermal stability HCl > HBr > HI, reducing strength HI > HBr > HCl, acidic strength HI > HBr > HCl, bp -85/-67/-35 C. All fume in moist air. Uses: HCl gastric juice, pickling, chlorination; HBr AgBr films, alkyl bromides; HI reducing agent, iodometry.",
+      "conc. H₂SO₄ oxidises HBr/HI to Br₂/I₂ — hence H₃PO₄ for their preparation.",
+      "**Key relation:** - NaCl + H₂SO₄(conc) → NaHSO₄ + HCl (below 200 °C)\n- KBr + H₃PO₄(conc) → KH₂PO₄ + HBr; KI + H₃PO₄(conc) → KH₂PO₄ + HI\n- 2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O\n- 2HI + H₂SO₄(conc) → I₂ + SO₂ + 2H₂O\n- PBr₃ + 3H₂O → H₃PO₃ + 3HBr",
+      "One weak bond explains three trends: as H-X lengthens down the group the bond both releases its proton more easily (acidity up) and snaps homolytically more easily (stability down, reducing power up) — HI is the strongest acid AND the strongest reducer of the three.",
+      "**Relation:** - NaCl + H₂SO₄(conc) → NaHSO₄ + HCl (below 200 °C)\n- KBr + H₃PO₄(conc) → KH₂PO₄ + HBr; KI + H₃PO₄(conc) → KH₂PO₄ + HI\n- 2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O\n- 2HI + H₂SO₄(conc) → I₂ + SO₂ + 2H₂O\n- PBr₃ + 3H₂O → H₃PO₃ + 3HBr",
+      "**1. Topic Introduction — One Family, Three Personalities** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Which hydrogen halide is the strongest acid?",
+      "options": [
+        "HF",
+        "HCl",
+        "HBr",
+        "HI"
+      ],
+      "answer": "D",
+      "explanation": "Weakest bond, easiest proton loss."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Which hydrogen halide is the strongest acid?",
+    "saq": "5-mark SAQ: One family, three personalities, one cause. **HCl** (bond 431 kJ/mol) is stable, the weakest reducer, and the only one clean enough to make with oxidising H₂SO₄; **HBr** (366) needs H₃PO₄ because H₂SO₄ turns half its bromide into brown Br₂; **HI** (299) is so reducing it reduces the sulphate to SO₂ while turning to violet I₂ vapour. Down the group the H–X bond lengthens (127 → 141 → 161 pm), so **thermal stability falls** (HCl > HBr > HI) while **acidity and reducing power rise** (HI > HBr > HCl) — the same weakened bond releases its proton easily and its electrons even more easily. All three fume in moist air and all three are caught by the AgX colour ladder (white, cream, yellow). Uses: HCl pickles steel and digests food at pH 1.5; HBr feeds photographic emulsions; HI reduces and titrates. Use - NaCl + H₂SO₄(conc) → NaHSO₄ + HCl (below 200 °C)\n- KBr + H₃PO₄(conc) → KH₂PO₄ + HBr; KI + H₃PO₄(conc) → KH₂PO₄ + HI\n- 2KBr + 2H₂SO₄(conc) → K₂SO₄ + Br₂ + SO₂ + 2H₂O\n- 2HI + H₂SO₄(conc) → I₂ + SO₂ + 2H₂O\n- PBr₃ + 3H₂O → H₃PO₃ + 3HBr. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Haloacids (HCl, HBr and HI): comparative study on preparation, properties (reducing strength, acidic nature and solubility) and uses\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 14,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-non-metals/13-haloacids-hcl-hbr-and-hi-comparative-study-on-preparation-properties-reducing-strength-acidic-na.json"
+    ]
+  },
+  "emptySlots": []
+}

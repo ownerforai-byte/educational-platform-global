@@ -1,0 +1,907 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "quantity-of-heat",
+  "unitTitle": "Quantity of Heat",
+  "topicSlug": "newton-s-law-of-cooling",
+  "topicTitle": "Newton's law of cooling",
+  "syllabusOrder": 50,
+  "neb": {
+    "priorityScore": 58,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Heat and Thermodynamics",
+    "contentAreaMarks": 15,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/quantity-of-heat/13-newtons-law-limitations.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/06-newtons-law-of-cooling-statement.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/01-newton-law-cooling.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/07-newtons-law-rate-of-fall-of-temperature.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/08-newtons-law-identical-cooling-conditions.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/10-newtons-law-exponential-solution.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/01-newton-s-law-of-cooling.json"
+    ],
+    "noteArchives": [
+      "quantity-of-heat/07-newtons-law-rate-of-fall-of-temperature.json",
+      "quantity-of-heat/08-newtons-law-identical-cooling-conditions.json",
+      "quantity-of-heat/10-newtons-law-exponential-solution.json",
+      "quantity-of-heat/01-newton-s-law-of-cooling.json",
+      "quantity-of-heat/13-newtons-law-limitations.json",
+      "quantity-of-heat/01-newton-law-cooling-2.json",
+      "quantity-of-heat/06-newtons-law-of-cooling-statement.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/quantity-of-heat/topics/newton-s-law-of-cooling",
+    "legendHref": "/legend/class-11-notes/physics/quantity-of-heat/newton-s-law-of-cooling",
+    "exercisesHref": "/class-11-notes/physics/chapters/quantity-of-heat/topics/newton-s-law-of-cooling/exercises"
+  },
+  "notes": [
+    "Newton's law of cooling states: $\\frac{dT}{dt} = -k(T - T_0)$, where $T$ is body temperature, $T_0$ is surrounding temperature, and $k$ is a positive constant. This law has several **critical limitations** that restrict its applicability.",
+    "### Deep dive: where the straight-line approximation breaks\n\nNewton's law is the first term of a Taylor expansion of the true heat-loss physics. Radiation alone follows Stefan–Boltzmann, $P = e\\sigma A(T^4 - T_s^4)$; for small excess $\\Delta T$ this factorises to $\\approx 4e\\sigma AT_s^3\\,\\Delta T$, which *is* proportional to ΔT — that is why the law works for gently warm objects in a fixed environment. Push the excess temperature up and the $T^4$ curvature shows: cooling accelerates beyond the linear prediction. Other failures are environmental: moving air (forced convection changes k), changing ambient temperature, phase changes on the surface (evaporation adds a latent-heat channel), and very small objects where the lumped-capacitance assumption (uniform body temperature) fails.",
+    "**Limitations and their physical reasons**\n\n| Limitation | Why it fails | Regime where it matters |\n|---|---|---|\n| Large temperature excess | radiation grows as T&#8308;, not linearly | red-hot metals, furnaces |\n| Forced convection (wind) | k depends on air speed | cooling in a draught |\n| Changing ambient Ts | law assumes fixed surroundings | room warming during the run |\n| Evaporation | latent heat adds a loss channel | wet surfaces, sweating |\n| Non-uniform body temperature | lumped model breaks down | large solids, poor conductors |",
+    "**When the law is safe to use**\n\n| Condition | Typical numbers | Error scale |\n|---|---|---|\n| Excess &#916;T &#8810; Ts (kelvin) | &#916;T &lt; ~20 K at Ts &#8776; 300 K | a few percent |\n| Natural, gentle convection | still air, small object | law holds |\n| No phase change on surface | dry surface | law holds |\n| Short time span | Ts steady over the run | law holds |",
+    "```svg Linear law vs T⁴ reality — the gap widens when hot\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"50\"/></g><line x1=\"90\" y1=\"100\" x2=\"560\" y2=\"180\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M90 100 C 250 115, 420 150, 560 200\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"330\" y=\"120\" fill=\"#1d4ed8\">Newton (linear in &#916;T)</text><text x=\"430\" y=\"180\" fill=\"#991b1b\">Stefan&#8211;Boltzmann (T&#8308;)</text><text x=\"90\" y=\"45\" fill=\"#111827\">heat-loss rate</text><text x=\"590\" y=\"240\" fill=\"#111827\">&#916;T</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\">they agree only for small excess temperature</text></svg>\n```",
+    "**Limitation 1 — Small temperature difference:** The law holds accurately only when $|T - T_0| < 30^\\circ\\text{C}$ (roughly). For larger differences, radiative heat loss dominates, which follows the **Stefan-Boltzmann law**: $P = e\\sigma A(T^4 - T_0^4)$, not linear in $\\Delta T$.",
+    "The linear approximation: $T^4 - T_0^4 = (T-T_0)(T+T_0)(T^2+T_0^2) \\approx 4T_0^3(T-T_0)$ for small $\\Delta T$. The approximation breaks down when $\\Delta T$ is large — radiative cooling is much faster than predicted.",
+    "**Limitation 2 — Constant surrounding temperature $T_0$:** $T_0$ must remain constant throughout cooling. If $T_0$ changes (e.g., cooling in a room that itself heats up), the differential equation changes, and $k$ is no longer constant.",
+    "**Limitation 3 — Same medium throughout cooling:** The medium surrounding the body must be the same (same density, same composition). If the body moves between media (air to water), $k$ changes discontinuously.",
+    "**Limitation 4 — No phase change:** The law assumes no latent heat effects. If the body undergoes phase change (water evaporating, ice melting), the temperature plateau absorbs/releases enormous heat, violating the single-$c$ assumption.",
+    "**Limitation 5 — Uniform temperature throughout body:** Newton's law assumes the **lumped capacitance model** — internal thermal resistance is negligible, so $T$ is uniform throughout. This requires the **Biot number** $Bi = \\frac{hL_c}{K} \\ll 1$, where $L_c$ is characteristic length and $K$ thermal conductivity.",
+    "For large objects (large $Bi$), the surface cools faster than the interior — temperature gradient exists. The body's effective cooling follows a sum of exponentials, not a single exponential. Newton's law describes only the first (dominant) mode.",
+    "**Limitation 6 — No internal heat generation:** The law assumes no heat is produced inside the body. Endothermic reactions, electrical heating, or nuclear decay would add to the heat balance, invalidating the simple model.",
+    "**Limitation 7 — Constant $k$:** The cooling constant $k = \\frac{hA}{mc}$ depends on heat transfer coefficient $h$, surface area $A$, mass $m$, and specific heat $c$. $h$ itself depends on $T$, air velocity, and surface emissivity — not truly constant.",
+    "For cooling in **still air**: $h \\approx 5\\text{--}25\\text{ W/m}^2\\text{K}$, dominated by natural convection. For **forced convection** (wind): $h$ can be $25\\text{--}250\\text{ W/m}^2\\text{K}$, making $k$ velocity-dependent.",
+    "**Mathematical derivation of limitations:** Starting from Stefan-Boltzmann: $\\frac{dQ}{dt} = \\epsilon\\sigma A(T^4 - T_0^4)$. With $dQ = mc\\,dT$: $\\frac{dT}{dt} = \\frac{\\epsilon\\sigma A}{mc}(T^4 - T_0^4)$. Linearization at $T \\approx T_0$: $\\frac{dT}{dt} = \\frac{4\\epsilon\\sigma A T_0^3}{mc}(T-T_0) = -k(T-T_0)$ with $k = \\frac{4\\epsilon\\sigma A T_0^3}{mc}$.",
+    "The **correction factor** for large $\\Delta T$: actual rate vs Newton prediction. For $\\Delta T = 100^\\circ\\text{C}$ with $T_0 = 20^\\circ\\text{C}$, the radiative rate is ~3× the linear prediction. Error grows as $\\sim 3T_0^2(\\Delta T)^2$.",
+    "**NEB exam focus:** State the limitations, explain why $T-T_0$ must be small, draw the comparison between Newton's law and Stefan's law graphs, calculate Biot number to check applicability.",
+    "**Practical implications:** In **forensic science** (algor mortis), body cools from ~37°C to ambient (~20°C), $\\Delta T \\approx 17°C$ — within range. But for larger $\\Delta T$ or outdoor exposure, corrections needed.",
+    "**When Newton's law IS valid:** Small $\\Delta T$, still air, same medium, uniform $T$ inside body (small Bi), no phase change, no internal heat source. Laboratory cooling experiments with calorimeters are designed to satisfy these.",
+    "**Definition of water equivalent $W$:** The mass of water that would require the same amount of heat as a given body to raise its temperature by $1^\\circ\\text{C}$ (or 1 K). It is the **thermal capacity of the body expressed in mass units of water**.",
+    "**Thermal capacity (heat capacity):** $C = mc$ — the heat required to raise the temperature of a body by $1^\\circ\\text{C}$. Water equivalent $W$ is defined so that $W \\times c_w = m \\times c$, therefore **$W = \\frac{m \\cdot c}{c_w}$**, where $c_w = 4200\\text{ J/kg·K}$ or $1\\text{ cal/g·°C}$.",
+    "**Physical meaning:** A calorimeter with water equivalent $W = 20\\text{ g}$ absorbs as much heat when warming by $1^\\circ\\text{C}$ as 20 g of water. The calorimeter's own mass $m_{cal}$ and its specific heat $c_{cal}$ contribute: $W = \\frac{m_{cal} c_{cal}}{c_w}$.",
+    "**Derivation:** For a body of mass $m$, specific heat $c$, raising temperature by $\\Delta T$: heat gained $H = mc\\Delta T$. For $W$ grams of water gaining same heat: $H = W \\cdot c_w \\cdot \\Delta T$. Equating: $mc\\Delta T = W c_w \\Delta T \\Rightarrow W = \\frac{mc}{c_w}$.",
+    "**Units:** Since $c$ has units $\\text{J/kg·K}$ or $\\text{cal/g·°C}$, and $m$ has kg or g, $W$ has units of **kg** or **g** (mass). Note: $W$ is not a heat capacity itself — it is a mass equivalent.",
+    "**For calorimeter:** $W_{cal} = \\frac{m_{cal} c_{cal}}{c_w}$. For thin copper calorimeter: $c_{Cu} \\approx 390\\text{ J/kg·K}$, $c_w = 4186\\text{ J/kg·K}$, so $W_{Cu} \\approx 0.093 m_{Cu}$. A 50 g copper calorimeter has $W \\approx 4.7\\text{ g}$.",
+    "**Why water as reference?** Water has the highest specific heat of common liquids ($c_w = 4186\\text{ J/kg·K}$ at $20^\\circ\\text{C}$). Using water as the reference makes $W$ directly comparable to actual water mass — physical meaning is intuitive.",
+    "**Effective heat capacity in calorimetry:** When a calorimeter contains liquid of mass $m_l$, specific heat $c_l$, and water equivalent $W$, the total effective heat capacity is $C_{eff} = m_l c_l + W c_w$. This is used in both method of mixtures and method of cooling.",
+    "**In method of cooling:** Formula $(m_1 c_1 + W c_w)/t_1 = (m_2 c_2 + W c_w)/t_2$ accounts for calorimeter heat capacity. If $W$ is neglected, calculated $c_2$ has systematic error.",
+    "**Finding $W$ experimentally:** (1) Cool known mass of water from $T_1$ to $T_2$, measure time $t_1$. (2) Cool same calorimeter with different mass of water, measure $t_2$. (3) Solve two equations: $(m_1 c_w + W c_w)/t_1 = (m_2 c_w + W c_w)/t_2$. This eliminates $k$ and gives $W$.",
+    "**Dimensional analysis:** $[W] = [M]$. $[mc/c_w] = \\frac{[M]\\cdot[Q][\\Theta]^{-1}}{[Q][\\Theta]^{-1}} = [M]$. Dimensionally consistent.",
+    "**NEB exam focus:** Define $W$, derive $W = mc/c_w$, calculate $W$ for given calorimeter, include $W$ in calorimetry equations, distinguish between water equivalent and actual mass of calorimeter.",
+    "**Connection to heat capacity:** Heat capacity $C = mc$. Since $c_w = 1\\text{ cal/g·°C}$ in CGS, $W = mc$ numerically equals the heat capacity in calories per degree. For any body in SI: $C = W \\times 4.2\\text{ J/°C}$.",
+    "**Applications:** Calorimetry (all types),热水器 design ($W$ concept used in thermal mass calculations), building thermal mass ($W$ of walls/furniture affects room temperature stability), spacecraft thermal control.",
+    "**Special cases:** For ideal gas in bomb calorimeter (constant volume): $C_V$ used instead of $c$. For phase change calorimetry: effective $W$ includes latent heat contributions. For food calorimetry: $W$ of bomb calorimeter includes ignition wire, crucible.",
+    "The **method of cooling experiment** measures specific heat capacity by comparing the time taken for two liquids to cool through the same temperature range under identical conditions.",
+    "Newton's law: $\\frac{dT}{dt} = -k(T - T_0)$. For a body of mass $m$ and specific heat $c$, heat loss rate is $\\frac{dQ}{dt} = mc\\frac{dT}{dt} = -mc k(T - T_0)$.",
+    "In the lab, we **cannot measure $dT/dt$ continuously** with a stopwatch. Instead, we measure the **time $t$** for temperature to fall through a fixed interval $\\Delta T$ (e.g., $60^\\circ\\text{C} \\to 50^\\circ\\text{C}$). Average cooling rate $\\approx \\frac{\\Delta T}{t}$.",
+    "For two liquids in the **same calorimeter** (same $k$, same surface area, same surroundings), the heat loss rates are equal at the same temperature: $m_1c_1\\frac{\\Delta T}{t_1} = m_2c_2\\frac{\\Delta T}{t_2}$.",
+    "Since $\\Delta T$ is identical, it cancels out, giving the practical formula: **$\\frac{m_1c_1}{t_1} = \\frac{m_2c_2}{t_2}$** or **$c_2 = \\frac{m_1c_1}{m_2}\\frac{t_2}{t_1}$**.",
+    "**Apparatus:** Calorimeter (thin copper cup) with stirrer and lid, thermometer ($0\\text{--}100^\\circ\\text{C}$, least count $0.5^\\circ\\text{C}$ or $0.1^\\circ\\text{C}$), stopwatch, water (reference liquid), unknown liquid, burner/heater, stand.",
+    "**Procedure:** (1) Weigh empty calorimeter $\\to m_{cal}$. (2) Fill with known volume of water $\\to$ find mass $m_w$. (3) Heat to $\\sim 70^\\circ\\text{C}$. (4) Place in constant-temperature enclosure (or still air). (5) Stir gently, record temperature every 30 s or 1 min. (6) Note time $t_w$ for $60^\\circ\\text{C} \\to 50^\\circ\\text{C}$. (7) Repeat with same volume of unknown liquid $\\to m_l$, $t_l$. (8) Calculate $c_l$.",
+    "**Why same volume?** Same volume $\\to$ same liquid height $\\to$ same surface area exposed $\\to$ same $k$. If masses differ due to density, use $m_1$, $m_2$ in formula.",
+    "**Stirring:** Essential to maintain uniform temperature throughout liquid. Without stirring, surface cools faster than bulk $\\to$ non-uniform $T$ $\\to$ Newton's law invalid.",
+    "**Surroundings:** Must be constant temperature. Best done in a **double-walled vessel** (water jacket) or a large room with stable temperature. Drafts cause forced convection $\\to$ $k$ changes.",
+    "**Temperature range:** Choose range where $T - T_0 < 30^\\circ\\text{C}$ (e.g., $60\\to50$, $50\\to40$ if $T_0 \\approx 25^\\circ\\text{C}$). Ensures linear approximation of radiation holds.",
+    "**Water equivalent of calorimeter:** If calorimeter absorbs significant heat, effective thermal capacity is $(m_l c_l + W c_w)$. Formula becomes $\\frac{m_w c_w + W c_w}{t_w} = \\frac{m_l c_l + W c_w}{t_l}$. $W$ found by separate experiment (cooling empty calorimeter + water).",
+    "**Graphical analysis:** Plot $T$ vs $t$ for both liquids. Draw tangents at same $T$ to find $(dT/dt)_1$, $(dT/dt)_2$. Or plot $\\ln(T-T_0)$ vs $t$ — slope $= -k$. Verify $k$ matches for both runs.",
+    "**Sources of error:** (1) Heat loss by radiation not purely Newtonian, (2) Convection currents in room, (3) Thermometer lag, (4) Incomplete stirring, (5) Evaporation (especially volatile liquids), (6) Calorimeter $W$ not accounted, (7) Temperature range too large.",
+    "**Accuracy:** Typically $\\pm 5\\text{--}10\\%$. For better accuracy: use oil bath for constant $T_0$, electrical heating for precise initial $T$, digital thermometer with data logging.",
+    "**NEB practical exam:** Common questions: 'Describe the method of cooling experiment.' 'Why same calorimeter?' 'Why stir?' 'Why small temperature range?' 'How to find water equivalent?' 'Plot cooling curve and find $k$.'",
+    "**Alternative: Continuous cooling curve.** Record $T(t)$ for both liquids. Fit $T(t) = T_0 + (T_i - T_0)e^{-kt}$. Extract $k$ and $T_i$. If $k$ identical, ratio of initial slopes gives $c$ ratio.",
+    "**Purpose of Newton's law of cooling:** The law provides a simple mathematical model to predict how the temperature of a body changes with time when it is placed in a surroundings of constant temperature.",
+    "**Forensic science — estimating time of death:** A corpse cools according to Newton's law after death (the \"algor mortis\" process). If body temperature is measured at time $t$, and the ambient temperature is known, the law estimates how long ago death occurred: $\\theta(t) = \\theta_0 + (\\theta_{body} - \\theta_0)e^{-K't}$.",
+    "**Engineering — cooling system design:** Engineers use Newton's law to size radiators, heat sinks, and cooling fans. For a component dissipating power $P$, the steady-state temperature rise is $\\Delta T = P/(kA)$, where $k$ is the heat transfer coefficient.",
+    "**Food industry — pasteurization and chilling:** After pasteurization, milk must be cooled to below 4°C within a specified time to prevent bacterial growth. Newton's law calculates the required cooling time and the size of the heat exchanger.",
+    "**Everyday life — coffee and tea:** A hot cup of coffee cools faster when the room is cold and slower when the room is warm. The law explains why adding cold milk immediately (rather than waiting) keeps coffee hotter longer — the milk lowers the initial temperature, reducing the rate of heat loss.",
+    "**Metallurgy — quenching and annealing:** The rate of cooling a hot metal determines its microstructure and hardness. Quenching in water (large $k$) produces hard martensite; slow cooling in oil or air (smaller $k$) produces softer phases. Newton's law approximates the cooling curve.",
+    "**Climate and building science — thermal mass:** Walls and floors with high heat capacity (large $mc$) change temperature slowly. Newton's law predicts how quickly a building cools after the heating is turned off, helping design energy-efficient HVAC systems.",
+    "**Weather forecasting — radiation fog:** On clear nights, the ground loses heat by radiation. Newton's law approximates how quickly surface temperature drops. When it falls below the dew point, fog forms. This is used in agricultural frost warnings."
+  ],
+  "summary": [
+    "Newton's law of cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Water Equivalent (W) — Definition & Derivation covers essential principles and applications. Measuring Cooling Rate in the Lab (Time-Based 'Method of Cooling') covers essential principles and applications.",
+    "Newton's Law of Cooling — Statement covers essential principles and applications.",
+    "Newton's Law of Cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature covers essential principles and applications.",
+    "Newton's Law of Cooling — Identical Cooling Conditions covers essential principles and applications.",
+    "Newton's Law of Cooling — Exponential Solution & Graph covers essential principles and applications.",
+    "**Newton's law of cooling**: the rate of heat loss is proportional to the excess temperature over the surroundings, $-dQ/dt = k(T - T_s)$, valid for small ΔT. With $dQ = mc\\,dT$ it integrates to $T - T_s = (T_0 - T_s)e^{-kt/mc}$ — excess temperature decays exponentially, which is why hot tea cools fast then slowly. Comparing cooling slopes of two liquids in identical calorimeters at the same mean temperature yields the unknown specific heat. Beyond small ΔT, radiation (Stefan–Boltzmann) takes over and the law fails; forensic time-of-death estimates still use it as the working approximation."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Newton's law of cooling holds only for small excess temperatures, where radiation's fourth-power dependence linearises into proportionality to the temperature difference.",
+    "For large temperature differences the cooling rate follows Stefan's law, proportional to (T⁴ − T_s⁴), and Newton's linear law fails visibly on the cooling curve.",
+    "Newton's law of cooling states that the rate of loss of heat of a body is proportional to the difference between its temperature and that of its surroundings.",
+    "The law holds accurately for small excess temperatures, where it approximates the fourth-power radiation law.",
+    "\"The rate of loss of heat is proportional to the excess temperature of the body over its surroundings.\"",
+    "Newton's law of cooling says that, when the excess temperature is not large, the rate of loss of heat is proportional to the excess of the body's temperature over the surroundings.",
+    "If the heat loss is dQ in time dt, then dQ/dt = K (θ − θ0), where K depends on the exposed area and the nature of the surface, and θ0 is the surrounding temperature.",
+    "The heat leaving the body also equals −mc dθ, if the body cools without changing state. Dividing by dt gives −mc dθ/dt = K (θ − θ0).",
+    "Two liquids can be used to compare specific heats by cooling them in the same way. Identical conditions mean the same container shape, the same surface, the same room temperature, and the same temperature interval.",
+    "Under those conditions the surface factor K is the same for both, and the excess temperature follows the same history. The time spent in that interval then depends on the heat capacity.",
+    "From dθ/dt = −(K/mc) (θ − θ0), the time to pass between two temperatures is proportional to mc when K and the temperature limits are the same.",
+    "Start from −mc dθ/dt = K (θ − θ0), with K and θ0 constant. This is the rate form of Newton's law of cooling."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "### Deep dive: where the straight-line approximation breaks\n\nNewton's law is the first term of a Taylor expansion of the true heat-loss physics. Radiation alone follows Stefan–Boltzmann, $P = e\\sigma A(T^4 - T_s^4)$; for small excess $\\Delta T$ this factorises to $\\approx 4e\\sigma AT_s^3\\,\\Delta T$, which *is* proportional to ΔT — that is why the law works for gently warm objects in a fixed environment. Push the excess temperature up and the $T^4$ curvature shows: cooling accelerates beyond the linear prediction. Other failures are environmental: moving air (forced convection changes k), changing ambient temperature, phase changes on the surface (evaporation adds a latent-heat channel), and very small objects where the lumped-capacitance assumption (uniform body temperature) fails."
+      },
+      {
+        "type": "fact",
+        "content": "**Limitations and their physical reasons**\n\n| Limitation | Why it fails | Regime where it matters |\n|---|---|---|\n| Large temperature excess | radiation grows as T&#8308;, not linearly | red-hot metals, furnaces |\n| Forced convection (wind) | k depends on air speed | cooling in a draught |\n| Changing ambient Ts | law assumes fixed surroundings | room warming during the run |\n| Evaporation | latent heat adds a loss channel | wet surfaces, sweating |\n| Non-uniform body temperature | lumped model breaks down | large solids, poor conductors |"
+      },
+      {
+        "type": "fact",
+        "content": "**When the law is safe to use**\n\n| Condition | Typical numbers | Error scale |\n|---|---|---|\n| Excess &#916;T &#8810; Ts (kelvin) | &#916;T &lt; ~20 K at Ts &#8776; 300 K | a few percent |\n| Natural, gentle convection | still air, small object | law holds |\n| No phase change on surface | dry surface | law holds |\n| Short time span | Ts steady over the run | law holds |"
+      },
+      {
+        "type": "fact",
+        "content": "**Limitation 1 — Small temperature difference:** The law holds accurately only when $|T - T_0| < 30^\\circ\\text{C}$ (roughly). For larger differences, radiative heat loss dominates, which follows the **Stefan-Boltzmann law**: $P = e\\sigma A(T^4 - T_0^4)$, not linear in $\\Delta T$."
+      },
+      {
+        "type": "fact",
+        "content": "The linear approximation: $T^4 - T_0^4 = (T-T_0)(T+T_0)(T^2+T_0^2) \\approx 4T_0^3(T-T_0)$ for small $\\Delta T$. The approximation breaks down when $\\Delta T$ is large — radiative cooling is much faster than predicted."
+      },
+      {
+        "type": "fact",
+        "content": "**Limitation 2 — Constant surrounding temperature $T_0$:** $T_0$ must remain constant throughout cooling. If $T_0$ changes (e.g., cooling in a room that itself heats up), the differential equation changes, and $k$ is no longer constant."
+      },
+      {
+        "type": "fact",
+        "content": "**Limitation 3 — Same medium throughout cooling:** The medium surrounding the body must be the same (same density, same composition). If the body moves between media (air to water), $k$ changes discontinuously."
+      },
+      {
+        "type": "fact",
+        "content": "**Limitation 4 — No phase change:** The law assumes no latent heat effects. If the body undergoes phase change (water evaporating, ice melting), the temperature plateau absorbs/releases enormous heat, violating the single-$c$ assumption."
+      },
+      {
+        "type": "fact",
+        "content": "For large objects (large $Bi$), the surface cools faster than the interior — temperature gradient exists. The body's effective cooling follows a sum of exponentials, not a single exponential. Newton's law describes only the first (dominant) mode."
+      },
+      {
+        "type": "fact",
+        "content": "**Limitation 6 — No internal heat generation:** The law assumes no heat is produced inside the body. Endothermic reactions, electrical heating, or nuclear decay would add to the heat balance, invalidating the simple model."
+      },
+      {
+        "type": "fact",
+        "content": "For cooling in **still air**: $h \\approx 5\\text{--}25\\text{ W/m}^2\\text{K}$, dominated by natural convection. For **forced convection** (wind): $h$ can be $25\\text{--}250\\text{ W/m}^2\\text{K}$, making $k$ velocity-dependent."
+      },
+      {
+        "type": "fact",
+        "content": "The **correction factor** for large $\\Delta T$: actual rate vs Newton prediction. For $\\Delta T = 100^\\circ\\text{C}$ with $T_0 = 20^\\circ\\text{C}$, the radiative rate is ~3× the linear prediction. Error grows as $\\sim 3T_0^2(\\Delta T)^2$."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** State the limitations, explain why $T-T_0$ must be small, draw the comparison between Newton's law and Stefan's law graphs, calculate Biot number to check applicability."
+      },
+      {
+        "type": "fact",
+        "content": "**Practical implications:** In **forensic science** (algor mortis), body cools from ~37°C to ambient (~20°C), $\\Delta T \\approx 17°C$ — within range. But for larger $\\Delta T$ or outdoor exposure, corrections needed."
+      },
+      {
+        "type": "fact",
+        "content": "**When Newton's law IS valid:** Small $\\Delta T$, still air, same medium, uniform $T$ inside body (small Bi), no phase change, no internal heat source. Laboratory cooling experiments with calorimeters are designed to satisfy these."
+      },
+      {
+        "type": "fact",
+        "content": "**Definition of water equivalent $W$:** The mass of water that would require the same amount of heat as a given body to raise its temperature by $1^\\circ\\text{C}$ (or 1 K). It is the **thermal capacity of the body expressed in mass units of water**."
+      },
+      {
+        "type": "fact",
+        "content": "**Units:** Since $c$ has units $\\text{J/kg·K}$ or $\\text{cal/g·°C}$, and $m$ has kg or g, $W$ has units of **kg** or **g** (mass). Note: $W$ is not a heat capacity itself — it is a mass equivalent."
+      },
+      {
+        "type": "fact",
+        "content": "**Why water as reference?** Water has the highest specific heat of common liquids ($c_w = 4186\\text{ J/kg·K}$ at $20^\\circ\\text{C}$). Using water as the reference makes $W$ directly comparable to actual water mass — physical meaning is intuitive."
+      },
+      {
+        "type": "fact",
+        "content": "**Effective heat capacity in calorimetry:** When a calorimeter contains liquid of mass $m_l$, specific heat $c_l$, and water equivalent $W$, the total effective heat capacity is $C_{eff} = m_l c_l + W c_w$. This is used in both method of mixtures and method of cooling."
+      },
+      {
+        "type": "fact",
+        "content": "**In method of cooling:** Formula $(m_1 c_1 + W c_w)/t_1 = (m_2 c_2 + W c_w)/t_2$ accounts for calorimeter heat capacity. If $W$ is neglected, calculated $c_2$ has systematic error."
+      },
+      {
+        "type": "fact",
+        "content": "**Finding $W$ experimentally:** (1) Cool known mass of water from $T_1$ to $T_2$, measure time $t_1$. (2) Cool same calorimeter with different mass of water, measure $t_2$. (3) Solve two equations: $(m_1 c_w + W c_w)/t_1 = (m_2 c_w + W c_w)/t_2$. This eliminates $k$ and gives $W$."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** Define $W$, derive $W = mc/c_w$, calculate $W$ for given calorimeter, include $W$ in calorimetry equations, distinguish between water equivalent and actual mass of calorimeter."
+      },
+      {
+        "type": "fact",
+        "content": "**Connection to heat capacity:** Heat capacity $C = mc$. Since $c_w = 1\\text{ cal/g·°C}$ in CGS, $W = mc$ numerically equals the heat capacity in calories per degree. For any body in SI: $C = W \\times 4.2\\text{ J/°C}$."
+      },
+      {
+        "type": "fact",
+        "content": "**Applications:** Calorimetry (all types),热水器 design ($W$ concept used in thermal mass calculations), building thermal mass ($W$ of walls/furniture affects room temperature stability), spacecraft thermal control."
+      },
+      {
+        "type": "fact",
+        "content": "**Special cases:** For ideal gas in bomb calorimeter (constant volume): $C_V$ used instead of $c$. For phase change calorimetry: effective $W$ includes latent heat contributions. For food calorimetry: $W$ of bomb calorimeter includes ignition wire, crucible."
+      },
+      {
+        "type": "fact",
+        "content": "The **method of cooling experiment** measures specific heat capacity by comparing the time taken for two liquids to cool through the same temperature range under identical conditions."
+      },
+      {
+        "type": "fact",
+        "content": "**Apparatus:** Calorimeter (thin copper cup) with stirrer and lid, thermometer ($0\\text{--}100^\\circ\\text{C}$, least count $0.5^\\circ\\text{C}$ or $0.1^\\circ\\text{C}$), stopwatch, water (reference liquid), unknown liquid, burner/heater, stand."
+      },
+      {
+        "type": "fact",
+        "content": "**Procedure:** (1) Weigh empty calorimeter $\\to m_{cal}$. (2) Fill with known volume of water $\\to$ find mass $m_w$. (3) Heat to $\\sim 70^\\circ\\text{C}$. (4) Place in constant-temperature enclosure (or still air). (5) Stir gently, record temperature every 30 s or 1 min. (6) Note time $t_w$ for $60^\\circ\\text{C} \\to 50^\\circ\\text{C}$. (7) Repeat with same volume of unknown liquid $\\to m_l$, $t_l$. (8) Calculate $c_l$."
+      },
+      {
+        "type": "fact",
+        "content": "**Why same volume?** Same volume $\\to$ same liquid height $\\to$ same surface area exposed $\\to$ same $k$. If masses differ due to density, use $m_1$, $m_2$ in formula."
+      },
+      {
+        "type": "fact",
+        "content": "**Stirring:** Essential to maintain uniform temperature throughout liquid. Without stirring, surface cools faster than bulk $\\to$ non-uniform $T$ $\\to$ Newton's law invalid."
+      },
+      {
+        "type": "fact",
+        "content": "**Surroundings:** Must be constant temperature. Best done in a **double-walled vessel** (water jacket) or a large room with stable temperature. Drafts cause forced convection $\\to$ $k$ changes."
+      },
+      {
+        "type": "fact",
+        "content": "**Temperature range:** Choose range where $T - T_0 < 30^\\circ\\text{C}$ (e.g., $60\\to50$, $50\\to40$ if $T_0 \\approx 25^\\circ\\text{C}$). Ensures linear approximation of radiation holds."
+      },
+      {
+        "type": "fact",
+        "content": "**Graphical analysis:** Plot $T$ vs $t$ for both liquids. Draw tangents at same $T$ to find $(dT/dt)_1$, $(dT/dt)_2$. Or plot $\\ln(T-T_0)$ vs $t$ — slope $= -k$. Verify $k$ matches for both runs."
+      },
+      {
+        "type": "fact",
+        "content": "**Sources of error:** (1) Heat loss by radiation not purely Newtonian, (2) Convection currents in room, (3) Thermometer lag, (4) Incomplete stirring, (5) Evaporation (especially volatile liquids), (6) Calorimeter $W$ not accounted, (7) Temperature range too large."
+      },
+      {
+        "type": "fact",
+        "content": "**Accuracy:** Typically $\\pm 5\\text{--}10\\%$. For better accuracy: use oil bath for constant $T_0$, electrical heating for precise initial $T$, digital thermometer with data logging."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB practical exam:** Common questions: 'Describe the method of cooling experiment.' 'Why same calorimeter?' 'Why stir?' 'Why small temperature range?' 'How to find water equivalent?' 'Plot cooling curve and find $k$.'"
+      },
+      {
+        "type": "fact",
+        "content": "**Alternative: Continuous cooling curve.** Record $T(t)$ for both liquids. Fit $T(t) = T_0 + (T_i - T_0)e^{-kt}$. Extract $k$ and $T_i$. If $k$ identical, ratio of initial slopes gives $c$ ratio."
+      },
+      {
+        "type": "fact",
+        "content": "**Purpose of Newton's law of cooling:** The law provides a simple mathematical model to predict how the temperature of a body changes with time when it is placed in a surroundings of constant temperature."
+      },
+      {
+        "type": "fact",
+        "content": "**Forensic science — estimating time of death:** A corpse cools according to Newton's law after death (the \"algor mortis\" process). If body temperature is measured at time $t$, and the ambient temperature is known, the law estimates how long ago death occurred: $\\theta(t) = \\theta_0 + (\\theta_{body} - \\theta_0)e^{-K't}$."
+      },
+      {
+        "type": "fact",
+        "content": "**Engineering — cooling system design:** Engineers use Newton's law to size radiators, heat sinks, and cooling fans. For a component dissipating power $P$, the steady-state temperature rise is $\\Delta T = P/(kA)$, where $k$ is the heat transfer coefficient."
+      },
+      {
+        "type": "fact",
+        "content": "**Food industry — pasteurization and chilling:** After pasteurization, milk must be cooled to below 4°C within a specified time to prevent bacterial growth. Newton's law calculates the required cooling time and the size of the heat exchanger."
+      },
+      {
+        "type": "fact",
+        "content": "**Everyday life — coffee and tea:** A hot cup of coffee cools faster when the room is cold and slower when the room is warm. The law explains why adding cold milk immediately (rather than waiting) keeps coffee hotter longer — the milk lowers the initial temperature, reducing the rate of heat loss."
+      },
+      {
+        "type": "fact",
+        "content": "**Metallurgy — quenching and annealing:** The rate of cooling a hot metal determines its microstructure and hardness. Quenching in water (large $k$) produces hard martensite; slow cooling in oil or air (smaller $k$) produces softer phases. Newton's law approximates the cooling curve."
+      },
+      {
+        "type": "fact",
+        "content": "**Climate and building science — thermal mass:** Walls and floors with high heat capacity (large $mc$) change temperature slowly. Newton's law predicts how quickly a building cools after the heating is turned off, helping design energy-efficient HVAC systems."
+      },
+      {
+        "type": "fact",
+        "content": "**Weather forecasting — radiation fog:** On clear nights, the ground loses heat by radiation. Newton's law approximates how quickly surface temperature drops. When it falls below the dew point, fog forms. This is used in agricultural frost warnings."
+      },
+      {
+        "type": "fact",
+        "content": "**Electronic devices — CPU thermal management:** A processor generates heat at rate $P$. Without cooling, its temperature rises until heat loss balances power input. With a heatsink, Newton's law predicts the equilibrium temperature: $T_{eq} = T_{ambient} + P/k$."
+      },
+      {
+        "type": "fact",
+        "content": "**Medicine — therapeutic hypothermia:** After cardiac arrest, patients are cooled to 32–34°C to reduce brain damage. Newton's law guides the cooling protocol, predicting how long ice packs or cooling blankets must be applied."
+      },
+      {
+        "type": "fact",
+        "content": "**Photography — darkroom processing:** Chemical baths in photography must be kept at a precise temperature. Newton's law predicts how quickly a fresh bath reaches the target temperature when moved from a warm storage area."
+      },
+      {
+        "type": "fact",
+        "content": "**Automotive — engine warm-up and cooling:** A car engine reaches operating temperature faster in cold weather (larger $\\theta - \\theta_0$) but the cooling system must dissipate more heat. Newton's law models both warm-up and cooling phases."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam applications:** Identify real-world situations where Newton's law applies. Explain how the law is used in forensic time-of-death estimation and in finding unknown specific heats by the method of cooling."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Newton's law of cooling states: $\\frac{dT}{dt} = -k(T - T_0)$, where $T$ is body temperature, $T_0$ is surrounding temperature, and $k$ is a positive constant. This law has several **critical limitations** that restrict its applicability."
+      },
+      {
+        "type": "formula",
+        "content": "**Limitation 5 — Uniform temperature throughout body:** Newton's law assumes the **lumped capacitance model** — internal thermal resistance is negligible, so $T$ is uniform throughout. This requires the **Biot number** $Bi = \\frac{hL_c}{K} \\ll 1$, where $L_c$ is characteristic length and $K$ thermal conductivity."
+      },
+      {
+        "type": "formula",
+        "content": "**Limitation 7 — Constant $k$:** The cooling constant $k = \\frac{hA}{mc}$ depends on heat transfer coefficient $h$, surface area $A$, mass $m$, and specific heat $c$. $h$ itself depends on $T$, air velocity, and surface emissivity — not truly constant."
+      },
+      {
+        "type": "formula",
+        "content": "**Mathematical derivation of limitations:** Starting from Stefan-Boltzmann: $\\frac{dQ}{dt} = \\epsilon\\sigma A(T^4 - T_0^4)$. With $dQ = mc\\,dT$: $\\frac{dT}{dt} = \\frac{\\epsilon\\sigma A}{mc}(T^4 - T_0^4)$. Linearization at $T \\approx T_0$: $\\frac{dT}{dt} = \\frac{4\\epsilon\\sigma A T_0^3}{mc}(T-T_0) = -k(T-T_0)$ with $k = \\frac{4\\epsilon\\sigma A T_0^3}{mc}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Thermal capacity (heat capacity):** $C = mc$ — the heat required to raise the temperature of a body by $1^\\circ\\text{C}$. Water equivalent $W$ is defined so that $W \\times c_w = m \\times c$, therefore **$W = \\frac{m \\cdot c}{c_w}$**, where $c_w = 4200\\text{ J/kg·K}$ or $1\\text{ cal/g·°C}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Physical meaning:** A calorimeter with water equivalent $W = 20\\text{ g}$ absorbs as much heat when warming by $1^\\circ\\text{C}$ as 20 g of water. The calorimeter's own mass $m_{cal}$ and its specific heat $c_{cal}$ contribute: $W = \\frac{m_{cal} c_{cal}}{c_w}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Derivation:** For a body of mass $m$, specific heat $c$, raising temperature by $\\Delta T$: heat gained $H = mc\\Delta T$. For $W$ grams of water gaining same heat: $H = W \\cdot c_w \\cdot \\Delta T$. Equating: $mc\\Delta T = W c_w \\Delta T \\Rightarrow W = \\frac{mc}{c_w}$."
+      },
+      {
+        "type": "formula",
+        "content": "**For calorimeter:** $W_{cal} = \\frac{m_{cal} c_{cal}}{c_w}$. For thin copper calorimeter: $c_{Cu} \\approx 390\\text{ J/kg·K}$, $c_w = 4186\\text{ J/kg·K}$, so $W_{Cu} \\approx 0.093 m_{Cu}$. A 50 g copper calorimeter has $W \\approx 4.7\\text{ g}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Dimensional analysis:** $[W] = [M]$. $[mc/c_w] = \\frac{[M]\\cdot[Q][\\Theta]^{-1}}{[Q][\\Theta]^{-1}} = [M]$. Dimensionally consistent."
+      },
+      {
+        "type": "formula",
+        "content": "Newton's law: $\\frac{dT}{dt} = -k(T - T_0)$. For a body of mass $m$ and specific heat $c$, heat loss rate is $\\frac{dQ}{dt} = mc\\frac{dT}{dt} = -mc k(T - T_0)$."
+      },
+      {
+        "type": "formula",
+        "content": "In the lab, we **cannot measure $dT/dt$ continuously** with a stopwatch. Instead, we measure the **time $t$** for temperature to fall through a fixed interval $\\Delta T$ (e.g., $60^\\circ\\text{C} \\to 50^\\circ\\text{C}$). Average cooling rate $\\approx \\frac{\\Delta T}{t}$."
+      },
+      {
+        "type": "formula",
+        "content": "For two liquids in the **same calorimeter** (same $k$, same surface area, same surroundings), the heat loss rates are equal at the same temperature: $m_1c_1\\frac{\\Delta T}{t_1} = m_2c_2\\frac{\\Delta T}{t_2}$."
+      },
+      {
+        "type": "formula",
+        "content": "Since $\\Delta T$ is identical, it cancels out, giving the practical formula: **$\\frac{m_1c_1}{t_1} = \\frac{m_2c_2}{t_2}$** or **$c_2 = \\frac{m_1c_1}{m_2}\\frac{t_2}{t_1}$**."
+      },
+      {
+        "type": "formula",
+        "content": "**Water equivalent of calorimeter:** If calorimeter absorbs significant heat, effective thermal capacity is $(m_l c_l + W c_w)$. Formula becomes $\\frac{m_w c_w + W c_w}{t_w} = \\frac{m_l c_l + W c_w}{t_l}$. $W$ found by separate experiment (cooling empty calorimeter + water)."
+      },
+      {
+        "type": "formula",
+        "content": "**Calorimetry corrections — radiation loss:** In precision calorimetry, heat loss to surroundings causes systematic errors. Newton's law allows correction: the heat lost during an experiment is $\\int k(\\theta - \\theta_0)\\,dt$, which can be estimated from the cooling curve."
+      },
+      {
+        "type": "formula",
+        "content": "**Mathematical form:** $\\frac{dH}{dt} = -k(\\theta - \\theta_0)$, where $k > 0$ is a constant depending on the body's properties and surface area. The negative sign indicates heat is LOST (temperature decreasing)."
+      },
+      {
+        "type": "formula",
+        "content": "**In terms of temperature rate:** Since $dH = mc\\,d\\theta$, we get $\\frac{d\\theta}{dt} = -\\frac{k}{mc}(\\theta - \\theta_0) = -K'(\\theta - \\theta_0)$, where $K' = \\frac{k}{mc}$ is the cooling constant."
+      },
+      {
+        "type": "formula",
+        "content": "**Applicability condition:** Newton's law is an APPROXIMATION valid only when $(\\theta - \\theta_0)$ is small. For large temperature differences, Stefan-Boltzmann radiation law ($\\frac{dH}{dt} \\propto \\theta^4 - \\theta_0^4$) must be used."
+      },
+      {
+        "type": "formula",
+        "content": "**Cooling curve:** Plotting $\\theta$ vs. $t$ gives an exponential decay curve. The slope $\\frac{d\\theta}{dt}$ is steepest at the beginning (large $\\theta - \\theta_0$) and gradually approaches zero as $\\theta \\to \\theta_0$."
+      },
+      {
+        "type": "formula",
+        "content": "**Time constant:** The characteristic cooling time is $\\tau = \\frac{1}{K'} = \\frac{mc}{k}$. After time $\\tau$, the temperature difference drops to $1/e \\approx 37\\%$ of its initial value. A larger mass or higher $c$ means slower cooling."
+      },
+      {
+        "type": "formula",
+        "content": "**Connection to RC circuits:** The mathematical form $\\frac{d\\theta}{dt} = -K'(\\theta - \\theta_0)$ is identical to the charging/discharging of a capacitor: $\\frac{dV}{dt} = -\\frac{1}{RC}(V - V_0)$. Temperature is analogous to voltage; thermal resistance to electrical resistance."
+      },
+      {
+        "type": "formula",
+        "content": "**Common exam trap:** The law applies to the RATE of heat loss, not the total heat lost. $\\frac{dH}{dt} \\propto (\\theta - \\theta_0)$, not $H \\propto (\\theta - \\theta_0)$."
+      },
+      {
+        "type": "formula",
+        "content": "**Differential equation:** $\\frac{d\\theta}{dt} = -K'(\\theta - \\theta_0)$, where $K' = k/(mc)$ is the cooling constant."
+      },
+      {
+        "type": "formula",
+        "content": "**Separation of variables:** $\\frac{d\\theta}{\\theta - \\theta_0} = -K'\\,dt$. Integrate both sides: $\\int\\frac{d\\theta}{\\theta - \\theta_0} = -K'\\int dt$."
+      },
+      {
+        "type": "formula",
+        "content": "**Half-life of cooling:** The time for the temperature excess to halve is $t_{1/2} = \\frac{\\ln 2}{K'} \\approx \\frac{0.693}{K'}$. After each half-life, the excess is halved again."
+      },
+      {
+        "type": "formula",
+        "content": "**Time constant:** $\\tau = \\frac{1}{K'} = \\frac{mc}{k}$. After time $\\tau$, the excess is $1/e \\approx 36.8\\%$ of its initial value. This is the characteristic timescale of cooling."
+      },
+      {
+        "type": "formula",
+        "content": "**Equal rate of heat loss:** Under identical conditions, the heat-loss constant $k$ is the same for both bodies. Therefore, at the same temperature excess $(\\theta - \\theta_0)$: $\\frac{dH_1}{dt} = \\frac{dH_2}{dt} = k(\\theta - \\theta_0)$."
+      },
+      {
+        "type": "formula",
+        "content": "**Different rate of temperature fall:** Since $\\frac{dH}{dt} = mc\\frac{d\\theta}{dt}$, equal heat loss rates give: $m_1 c_1 \\frac{d\\theta_1}{dt} = m_2 c_2 \\frac{d\\theta_2}{dt}$. Therefore: $\\boxed{\\frac{(d\\theta/dt)_1}{(d\\theta/dt)_2} = \\frac{m_2 c_2}{m_1 c_1}}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Practical application — comparing specific heats:** If two liquids are cooled under identical conditions and you measure their rates of temperature fall at the same temperature, you can find the ratio of their specific heats: $\\frac{c_1}{c_2} = \\frac{(d\\theta/dt)_2}{(d\\theta/dt)_1} \\times \\frac{m_2}{m_1}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Method of cooling experiment:** (1) Take equal masses of two liquids (water and an unknown liquid) in identical calorimeters. (2) Heat both to the same initial temperature. (3) Record the time for each to cool through the same temperature interval. (4) Use $\\frac{(m_1 c_1 + W)c_1}{t_1} = \\frac{(m_2 c_2 + W)c_2}{t_2}$ to find the unknown $c_2$."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Newton's law of cooling works for all temperature differences",
+        "clarification": "It is valid only for $|T - T_0| < 30^\\circ\\text{C}$ (approx). For large differences, radiative cooling dominates and follows $T^4 - T_0^4$, giving faster cooling than the linear law predicts."
+      },
+      {
+        "misconception": "The cooling constant $k$ is always the same",
+        "clarification": "$k = hA/(mc)$ depends on heat transfer coefficient $h$ which varies with temperature, air velocity, and surface conditions. $k$ is only approximately constant within the small $\\Delta T$ range."
+      },
+      {
+        "misconception": "A large body cools the same way as a small body",
+        "clarification": "For large bodies, **Biot number $Bi = hL_c/K$** determines if lumped capacitance applies. Large $Bi$ (metals, large solids) → significant temperature gradient inside body → Newton's law fails."
+      },
+      {
+        "misconception": "Surrounding temperature $T_0$ can change during cooling",
+        "clarification": "$T_0$ must be **constant**. If surroundings heat up (sun, nearby heater), or if the body itself warms the air around it, $k$ is not constant and the exponential solution $T(t) = T_0 + (T_i-T_0)e^{-kt}$ is invalid."
+      },
+      {
+        "misconception": "The formula $T(t) = T_0 + (T_i - T_0)e^{-kt}$ works for any body",
+        "clarification": "This solution holds only when $k$ is constant (small $\\Delta T$) and no phase change/internal heat. For radiation-dominated cooling, $T(t)$ follows a different integral."
+      },
+      {
+        "misconception": "Evaporation doesn't affect cooling in a covered calorimeter",
+        "clarification": "Evaporation removes heat (latent heat $\\approx 2260\\text{ kJ/kg}$) and changes liquid composition (concentration). Even in covered calorimeters, some evaporation occurs. For volatile liquids, error is significant."
+      },
+      {
+        "misconception": "Newton's law applies to all states of matter",
+        "clarification": "Valid for liquids and gases where convection homogenizes temperature. For solids without internal convection, the **Fourier heat equation** applies, not Newton's law."
+      },
+      {
+        "misconception": "If two bodies have the same mass and same $c$, they cool identically",
+        "clarification": "Surface area $A$ is in $k$. Two spheres of same mass but different radii have different $A/m$ ratio → different $k$ → different cooling rates. Shape matters."
+      },
+      {
+        "misconception": "The lumped capacitance assumption (uniform body temperature) is always valid for liquids",
+        "clarification": "For liquids in still air, convection currents maintain uniformity. But in a viscous liquid cooling by conduction alone, internal gradients exist and Newton's law over-simplifies."
+      },
+      {
+        "misconception": "The law fails only at very high temperatures",
+        "clarification": "The failure depends on **$\\Delta T$ relative to $T_0$**, not absolute $T$. A body at $100^\\circ\\text{C}$ cooling in $25^\\circ\\text{C}$ air ($\\Delta T = 75^\\circ\\text{C}$) fails the linear approximation even though absolute $T$ is not 'high'."
+      },
+      {
+        "misconception": "Water equivalent $W$ is the mass of water in the calorimeter",
+        "clarification": "$W$ is a **calculated mass-equivalent**, not actual water present. For a dry copper calorimeter of mass 50 g, $W \\approx 4.7\\text{ g}$. No water is inside."
+      },
+      {
+        "misconception": "Water equivalent and heat capacity are the same thing",
+        "clarification": "Heat capacity $C = mc$ has units $\\text{J/°C}$. Water equivalent $W = mc/c_w$ has units of **mass** (g or kg). They are related by $C = W \\times c_w$, but numerically different in SI."
+      },
+      {
+        "misconception": "The water equivalent of a calorimeter is constant",
+        "clarification": "$W = m_{cal} c_{cal}/c_w$. Since $c_w$ is nearly constant, $W$ is constant for a given calorimeter. But $c_w$ itself varies with temperature ($4.186\\to4.219\\text{ J/g·K}$), so $W$ varies slightly."
+      },
+      {
+        "misconception": "A heavier calorimeter always has larger $W$",
+        "clarification": "Not always. $W \\propto m \\times c_{cal}$. Aluminum ($c \\approx 900$) has higher specific heat per unit mass than copper ($c \\approx 390$). So an aluminum calorimeter has **higher $W$ per unit mass** than copper."
+      },
+      {
+        "misconception": "Water equivalent is used only in method of cooling",
+        "clarification": "$W$ appears in **all calorimetry calculations** — method of mixtures, method of cooling, bomb calorimetry, and steam calorimetry. Any time a calorimeter absorbs heat, $W$ must be included."
+      },
+      {
+        "misconception": "The formula $W = mc/c_w$ means the body behaves like $mc/c_w$ grams of water",
+        "clarification": "**Yes, this is exactly the physical meaning.** A 100 g copper block ($c = 390$) has $W = 100\\times390/4186 = 9.3\\text{ g}$ — it behaves thermally like 9.3 g of water."
+      },
+      {
+        "misconception": "Water equivalent can be negative",
+        "clarification": "$W$ is always positive since $m > 0$, $c > 0$, $c_w > 0$. However, in some contexts (endothermic reactions in calorimeter) the effective $W$ from calibration includes correction factors."
+      },
+      {
+        "misconception": "All calorimeters have negligible $W$",
+        "clarification": "Thin copper calorimeters have small $W \\approx 0.1 m$. But thick brass calorimeters, massive aluminum blocks, or calorimeters with large stirrers can have $W$ comparable to liquid mass ($\\sim 20\\%\\text{--}50\\%$ of liquid mass)."
+      },
+      {
+        "misconception": "Water equivalent is independent of temperature",
+        "clarification": "$c_w$ varies by $\\sim 1\\%$ from $0^\\circ\\text{C}$ to $100^\\circ\\text{C}$. For precise work, use $c_w$ at the **average temperature** of the experiment. In school physics, $4.2\\text{ J/g·K}$ is standard."
+      },
+      {
+        "misconception": "Water equivalent is measured in liters",
+        "clarification": "Since density of water $\\approx 1\\text{ g/mL}$, $1000\\text{ g} = 1\\text{ L}$. But $W$ is defined in **mass units**, not volume. A $W = 50\\text{ g}$ means thermal capacity equivalent to 50 mL of water."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Limitations to quote: (1) excess must be small, (2) surrounding temperature must stay constant, (3) convection must be the dominant mode — three conditions, three marks.",
+    "For large excess (red-hot bodies) use Stefan's law: rate ∝ (T⁴ − T_s⁴) — knowing WHEN each law applies is the tested skill.",
+    "State the law's validity conditions (small ΔT, still air or forced convection) — often asked.",
+    "Practice previous year questions on Newton's law of cooling",
+    "Learn the derivations for Newton's law of cooling thoroughly",
+    "Review common mistakes related to Newton's law of cooling",
+    "Recall the formula for Newton's Law of Cooling — Statement.",
+    "Two-reading problems: measure the excess at two times, take the ratio, solve for k in one logarithm — θ₂/θ₁ = e^(−k(t₂−t₁)).",
+    "State the validity condition ('small excess') in every derivation — it is the mark separating Newton's law from Stefan's law.",
+    "Practice previous year questions on Newton's Law of Cooling",
+    "Learn the derivations for Newton's Law of Cooling thoroughly",
+    "Review common mistakes related to Newton's Law of Cooling",
+    "Recall the formula for Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+    "Rate of fall is largest at the start, when the excess is largest.",
+    "Same surface and same excess: the smaller mc cools faster.",
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction.",
+    "Recall the formula for Newton's Law of Cooling — Identical Cooling Conditions.",
+    "Same cup, same interval, same room.",
+    "Larger mc means a longer time: the thermal capacity is the buffer — doubling mc doubles the cooling time for the same excess interval; the comparison formula m₁c₁/t₁ = m₂c₂/t₂ is this proportionality inverted.",
+    "Recall the formula for Newton's Law of Cooling — Exponential Solution & Graph.",
+    "ln(excess) versus t is linear with slope −k: plot the logarithm, read k off the gradient — if the plotted points curve, the conditions were not Newtonian (too hot, draughty, or radiating significantly).",
+    "Half-excess time = (mc/K)ln2: doubling mc doubles every half-time — the thermal capacity sets the clock; quote the halving property as the exponential's experimental test.",
+    "\"Ratio of cooling rates = ratio of excess temperatures.\"",
+    "The two-interval numerical and the exponential form are the likely questions."
+  ],
+  "timeSavers": [
+    "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+    "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling.",
+    "The exponential solution T = T_s + (T₀−T_s)e^(−kt) — sketch the curve for full marks.",
+    "dT/dt ∝ (T − T_s); exponential solution.",
+    "Identical-cooling method for specific heats.",
+    "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+    "Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law.",
+    "Connection of Newton's Law of Cooling — Statement to other topics",
+    "Newton's Law of Cooling — Statement is based on fundamental principles.",
+    "Definition and significance of Newton's Law of Cooling — Statement.",
+    "−dQ/dt = k(T − T_s); T − T_s = (T₀ − T_s)e^(−kt/mc).",
+    "Newton's law linearises the fourth-power radiation law for small excess temperatures: (T⁴ − T_s⁴) ≈ 4T_s³(T − T_s) — proportionality to excess emerges from the binomial expansion.",
+    "The excess temperature θ = T − T_s decays exponentially: θ = θ₀e^(−kt) — halving time t½ = 0.693/k is independent of the starting temperature.",
+    "The law is for a small excess: dθ/dt = −k(θ − θ₀) holds when convection dominates and θ − θ₀ is modest (~up to 30–40 K); large excesses need Stefan's T⁴ instead.",
+    "k depends on surface and on mc: k = K/(mc) — a larger surface area raises K (faster cooling); a larger thermal capacity mc lowers k (slower cooling).",
+    "K grows with surface area: K = hA for heat-transfer coefficient h — a wide shallow dish cools faster than a tall narrow one at the same content; surface area is the radiator's design variable.",
+    "A fan adds forced convection and takes the situation outside the simple law.",
+    "Newton's Law of Cooling — Derivation of Rate of Fall of Temperature is based on fundamental principles.",
+    "Keep the minus sign until you interpret the rate.",
+    "State that the excess is small before quoting the law.",
+    "Newton's law of cooling — the rate of temperature fall is proportional to the excess over the surroundings: dθ/dt = −k(θ − θ₀), valid for small excesses (forced convection conditions). Example: tea at 80 °C in a 25 °C room cools at a rate proportional to its 55 K excess; as the excess halves, so does the cooling rate.",
+    "Excess temperature — θ − θ₀ is the quantity that decays, not θ itself: the body approaches room temperature asymptotically, never reaching it. Example: the excess halves in equal time intervals (exponential), so the tea gets within 1 K of the room but never exactly there.",
+    "Rate of fall and its measure — dθ/dt read from the tangent of the θ–t curve, or measured between two close times. Example: falling 60→55 K in 100 s gives an average rate of 0.05 K/s at ~57.5 K excess — the ratio defines the cooling constant k ≈ 8.7 × 10⁻⁴ s⁻¹.",
+    "Role of mc — the thermal capacity mc buffers the cooling: k = K/(mc), where K is the surface heat-transfer coefficient. Example: a full kettle (large mc) cools slower than a half-full one in the same room — the water equivalent is inside the constant.",
+    "Same surrounding temperature: both liquids must cool toward the SAME θ₀ in the same enclosure — a draught on one vessel invalidates the comparison.",
+    "Then m1 c1 / t1 = m2 c2 / t2: equal heat-loss rates under identical conditions tie thermal capacity to cooling time; the unknown c follows from two measured times.",
+    "Water equivalent W lets you write the calorimeter as an extra mass of water.",
+    "Do not compare a covered cup with an open one.",
+    "Newton's Law of Cooling — Identical Cooling Conditions is based on fundamental principles.",
+    "Write the temperature interval in the answer's conditions."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Newton's law of cooling.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Newton's law of cooling.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Newton's law of cooling.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Newton's law of cooling?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "state + explain the main idea of \"Newton's law of cooling\" with one example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "compare \"Newton's law of cooling\" with the related idea from a neighbouring unit.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "solve / apply for \"Newton's law of cooling\" and verify the answer is plausible.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. Define Newton's Law of Cooling — Statement.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Problem on Newton's Law of Cooling — Statement.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Newton's Law of Cooling.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Newton's Law of Cooling.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Newton's Law of Cooling.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Newton's Law of Cooling?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. Define Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Problem on Newton's Law of Cooling — Derivation of Rate of Fall of Temperature.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
+      "options": [
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
+      ],
+      "answer": "B",
+      "explanation": "T − T_s.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton's law of cooling is valid for:",
+      "options": [
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Linear approximation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Newton's law of cooling is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
+      "options": [
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
+      ],
+      "answer": "B",
+      "explanation": "T − T_s.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton's law of cooling is valid for:",
+      "options": [
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Linear approximation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
+      "options": [
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
+      ],
+      "answer": "B",
+      "explanation": "T − T_s.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton's law of cooling is valid for:",
+      "options": [
+        "All ΔT",
+        "Small temperature differences",
+        "Radiation only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Linear approximation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Newton's Law of Cooling is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Newton's law, in its linear form, says the heat-loss rate is proportional to",
+      "options": [
+        "θ^4",
+        "θ − θ0",
+        "The mass only",
+        "The initial temperature alone"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A smaller mc, with the same surface, makes the temperature",
+      "options": [
+        "Fall faster",
+        "Fall slower",
+        "Stay fixed",
+        "Rise without heat"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The law is a poor fit for",
+      "options": [
+        "A warm drink a little above room temperature",
+        "A red-hot iron",
+        "A small excess",
+        "A constant θ0"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "dθ/dt is negative when",
+      "options": [
+        "The body is hotter than the room",
+        "The body is at θ0",
+        "Mass is zero",
+        "K is zero"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+      "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling.",
+      "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+      "Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law.",
+      "**Relation:** Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$.",
+      "**Relation:** Newton's law: dT/dt = −k(T − T_s) → T = T_s + (T₀ − T_s)e^(−kt)",
+      "**Relation:** Small excess assumption: valid when (T − T_s) ≪ T_s (linearised radiation)",
+      "**Relation:** Rate form: rate of fall ∝ excess temperature",
+      "**Relation:** Application formula for Newton's Law of Cooling",
+      "**Relation:** Derivation result for Newton's Law of Cooling",
+      "**Relation:** Cooling equation: dθ/dt = −k(θ − θ₀) — tea 55 K above the room loses temperature at k × 55; as the excess shrinks to 5 K, the rate shrinks elevenfold, the curve flattening by law.",
+      "**Relation:** Cooling constant: k = K/(mc) — the surface coefficient K divided by the thermal capacity mc; doubling the water mass halves k, stretching every cooling time proportionally."
+    ],
+    "saq5Marks": [
+      "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+      "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling.",
+      "The exponential solution T = T_s + (T₀−T_s)e^(−kt) — sketch the curve for full marks.",
+      "**Key relation:** Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$.",
+      "**Key relation:** Newton's law: dT/dt = −k(T − T_s) → T = T_s + (T₀ − T_s)e^(−kt)"
+    ],
+    "laq8Marks": [
+      "The law fails at large temperature differences: radiation then dominates and the body's temperature follows the T⁴ Stefan law, not a straight line.",
+      "It also fails when the surroundings are not at a fixed temperature, when cooling is forced (fan, wind), or when the body changes phase while cooling.",
+      "The exponential solution T = T_s + (T₀−T_s)e^(−kt) — sketch the curve for full marks.",
+      "**Key relation:** Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$.",
+      "**Key relation:** Newton's law: dT/dt = −k(T − T_s) → T = T_s + (T₀ − T_s)e^(−kt)",
+      "Newton's law is an approximation regime, not a fundamental law — it fails exactly where the fourth-power behaviour of radiation dominates.",
+      "Experimental cooling curves bend away from exponential at large excess — the deviation is itself evidence for the T⁴ law.",
+      "**Relation:** Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$."
+    ],
+    "mcqCheck": {
+      "question": "Newton's cooling law states the rate of cooling is proportional to:",
+      "options": [
+        "Temperature",
+        "Excess temperature over surroundings",
+        "Mass",
+        "Time"
+      ],
+      "answer": "B",
+      "explanation": "T − T_s."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Newton's cooling law states the rate of cooling is proportional to:",
+    "saq": "5-mark SAQ: Newton's law of cooling is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Water Equivalent (W) — Definition & Derivation covers essential principles and applications. Measuring Cooling Rate in the Lab (Time-Based 'Method of Cooling') covers essential principles and applications. Use Newton's law of cooling holds while $T - T_s \\ll T_s$, with the temperature difference decaying as $\\Delta T = \\Delta T_0 e^{-kt}$.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Newton's law of cooling\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 7,
+    "wiredArchiveFiles": 7,
+    "authoredNotesMerged": 180,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/quantity-of-heat/13-newtons-law-limitations.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/06-newtons-law-of-cooling-statement.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/01-newton-law-cooling.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/07-newtons-law-rate-of-fall-of-temperature.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/08-newtons-law-identical-cooling-conditions.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/10-newtons-law-exponential-solution.json",
+      "content/notes/concepts/class-11/physics/quantity-of-heat/01-newton-s-law-of-cooling.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,412 @@
+{
+  "classSlug": "class-11-notes",
+  "subject": "mathematics",
+  "subjectName": "Mathematics",
+  "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+  "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+  "remarks": "Unit 20 Computational Methods OR Unit 21 Mechanics (either/or); 1 mark per expected element; pass 27/75 theory + 10/25 internal",
+  "provenance": "NEB/CDC Specification Grid 2077 (item format + content-area marks for Physics/Chemistry); other subject marks from teaching hours (verified: false)",
+  "totalTopics": 28,
+  "totalUnits": 7,
+  "priorityByTier": {
+    "high": 15,
+    "medium": 3,
+    "low": 10
+  },
+  "contentAreas": [
+    {
+      "name": "Algebra",
+      "marks": 21,
+      "hours": 44,
+      "units": [
+        "algebra"
+      ]
+    },
+    {
+      "name": "Trigonometry",
+      "marks": 6,
+      "hours": 12,
+      "units": [
+        "trigonometry"
+      ]
+    },
+    {
+      "name": "Analytic Geometry",
+      "marks": 9,
+      "hours": 20,
+      "units": [
+        "analytic-geometry"
+      ]
+    },
+    {
+      "name": "Vectors",
+      "marks": 6,
+      "hours": 12,
+      "units": [
+        "vectors"
+      ]
+    },
+    {
+      "name": "Statistics and Probability",
+      "marks": 6,
+      "hours": 12,
+      "units": [
+        "statistics-and-probability"
+      ]
+    },
+    {
+      "name": "Calculus",
+      "marks": 23,
+      "hours": 48,
+      "units": [
+        "calculus"
+      ]
+    },
+    {
+      "name": "Computational Methods / Mechanics (either or)",
+      "marks": 6,
+      "hours": 12,
+      "units": [
+        "computational-methods-or-mechanics"
+      ]
+    }
+  ],
+  "priorityOrder": [
+    {
+      "rank": 1,
+      "subject": "mathematics",
+      "unitId": "calculus",
+      "unitTitle": "Calculus",
+      "topicSlug": "limits-and-continuity-limits-of-a-function-indeterminate-forms-algebraic-properties-of-limits-wi",
+      "topicTitle": "Limits and continuity: limits of a function, indeterminate forms, algebraic properties of limits (without proof), basic theorems on limits of algebraic, trigonometric, exponential and logarithmic functions",
+      "priorityScore": 98,
+      "tier": "high",
+      "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 2,
+      "subject": "mathematics",
+      "unitId": "calculus",
+      "unitTitle": "Calculus",
+      "topicSlug": "continuity-of-a-function-types-of-discontinuity-graphs-of-discontinuous-function",
+      "topicTitle": "Continuity of a function, types of discontinuity, graphs of discontinuous function",
+      "priorityScore": 98,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks)",
+      "questionNumbers": "Group B SAQ (5 marks)"
+    },
+    {
+      "rank": 3,
+      "subject": "mathematics",
+      "unitId": "calculus",
+      "unitTitle": "Calculus",
+      "topicSlug": "derivatives-derivative-of-a-function-derivatives-of-algebraic-trigonometric-inverse-trigonometri",
+      "topicTitle": "Derivatives: derivative of a function, derivatives of algebraic, trigonometric, inverse trigonometric, exponential and logarithmic functions by definition (simple forms)",
+      "priorityScore": 98,
+      "tier": "high",
+      "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 4,
+      "subject": "mathematics",
+      "unitId": "calculus",
+      "unitTitle": "Calculus",
+      "topicSlug": "rules-of-differentiation-derivatives-of-parametric-and-implicit-functions-higher-order-derivativ",
+      "topicTitle": "Rules of differentiation; derivatives of parametric and implicit functions; higher order derivatives",
+      "priorityScore": 98,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 5,
+      "subject": "mathematics",
+      "unitId": "calculus",
+      "unitTitle": "Calculus",
+      "topicSlug": "geometric-interpretation-of-derivative-monotonicity-of-a-function-interval-of-monotonicity-extre",
+      "topicTitle": "Geometric interpretation of derivative; monotonicity of a function, interval of monotonicity, extreme values of a function, concavity, points of inflection",
+      "priorityScore": 98,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 6,
+      "subject": "mathematics",
+      "unitId": "calculus",
+      "unitTitle": "Calculus",
+      "topicSlug": "anti-derivatives-integration-using-basic-integrals-integration-by-substitution-and-by-parts-meth",
+      "topicTitle": "Anti-derivatives: integration using basic integrals, integration by substitution and by parts methods",
+      "priorityScore": 98,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 7,
+      "subject": "mathematics",
+      "unitId": "calculus",
+      "unitTitle": "Calculus",
+      "topicSlug": "the-definite-integral-the-definite-integral-as-an-area-under-the-given-curve-area-between-two-cu",
+      "topicTitle": "The definite integral; the definite integral as an area under the given curve; area between two curves",
+      "priorityScore": 98,
+      "tier": "high",
+      "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks)",
+      "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks)"
+    },
+    {
+      "rank": 8,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "logic-and-set-statements-logical-connectives-truth-tables-theorems-based-on-set-operations",
+      "topicTitle": "Logic and set: statements, logical connectives, truth tables, theorems based on set operations",
+      "priorityScore": 93,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 9,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "function-domain-and-range-of-a-function-inverse-function-composite-function-algebraic-linear-qua",
+      "topicTitle": "Function: domain and range of a function, inverse function, composite function; algebraic (linear, quadratic and cubic) and transcendental (trigonometric, exponential, logarithmic) functions",
+      "priorityScore": 93,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 10,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "matrices-and-determinants-transpose-of-a-matrix-and-its-properties-minors-and-cofactors-adjoint-",
+      "topicTitle": "Matrices and determinants: transpose of a matrix and its properties; minors and cofactors, adjoint, inverse matrix, determinant, properties of determinants (without proof)",
+      "priorityScore": 93,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 11,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "quadratic-equation-nature-and-roots-of-a-quadratic-equation-relation-between-roots-and-coefficie",
+      "topicTitle": "Quadratic equation: nature and roots of a quadratic equation, relation between roots and coefficient, formation of a quadratic equation, symmetric roots, one or both roots common",
+      "priorityScore": 93,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 12,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "real-numbers-geometric-representation-of-real-numbers-interval-absolute-value",
+      "topicTitle": "Real numbers: geometric representation of real numbers, interval, absolute value",
+      "priorityScore": 85,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks)",
+      "questionNumbers": "Group B SAQ (5 marks)"
+    },
+    {
+      "rank": 13,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "curve-sketching-odd-and-even-functions-periodicity-symmetry-about-origin-x-and-y-axis-monotonici",
+      "topicTitle": "Curve sketching: odd and even functions, periodicity, symmetry (about origin, X- and Y-axis), monotonicity; graphs of quadratic, cubic and rational functions, trigonometric (asinbx and acosbx), exponential (e^x), logarithmic (lnx)",
+      "priorityScore": 85,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 14,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "sequence-and-series-arithmetic-geometric-harmonic-sequences-and-series-and-their-properties-a-m-",
+      "topicTitle": "Sequence and series: arithmetic, geometric, harmonic sequences and series and their properties; A.M, G.M, H.M and their relations; sum of infinite geometric series",
+      "priorityScore": 85,
+      "tier": "high",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 15,
+      "subject": "mathematics",
+      "unitId": "algebra",
+      "unitTitle": "Algebra",
+      "topicSlug": "complex-number-imaginary-unit-algebra-of-complex-numbers-geometric-representation-absolute-modul",
+      "topicTitle": "Complex number: imaginary unit, algebra of complex numbers, geometric representation, absolute (modulus) value and conjugate of complex numbers and their properties, square root of a complex number",
+      "priorityScore": 85,
+      "tier": "high",
+      "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 16,
+      "subject": "mathematics",
+      "unitId": "analytic-geometry",
+      "unitTitle": "Analytic Geometry",
+      "topicSlug": "straight-line-length-of-perpendicular-from-a-given-point-to-a-given-line-bisectors-of-the-angles",
+      "topicTitle": "Straight line: length of perpendicular from a given point to a given line, bisectors of the angles between two straight lines",
+      "priorityScore": 54,
+      "tier": "medium",
+      "askingPattern": "Group B SAQ (5 marks)",
+      "questionNumbers": "Group B SAQ (5 marks)"
+    },
+    {
+      "rank": 17,
+      "subject": "mathematics",
+      "unitId": "analytic-geometry",
+      "unitTitle": "Analytic Geometry",
+      "topicSlug": "pair-of-straight-lines-general-equation-of-second-degree-in-x-and-y-condition-for-representing-a",
+      "topicTitle": "Pair of straight lines: general equation of second degree in x and y, condition for representing a pair of lines, homogenous second-degree equation in x and y, angle between pair of lines, bisectors of the angles between pair of lines",
+      "priorityScore": 54,
+      "tier": "medium",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 18,
+      "subject": "mathematics",
+      "unitId": "analytic-geometry",
+      "unitTitle": "Analytic Geometry",
+      "topicSlug": "coordinates-in-space-points-in-space-distance-between-two-points-direction-cosines-and-ratios-of",
+      "topicTitle": "Coordinates in space: points in space, distance between two points, direction cosines and ratios of a line",
+      "priorityScore": 50,
+      "tier": "medium",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 19,
+      "subject": "mathematics",
+      "unitId": "trigonometry",
+      "unitTitle": "Trigonometry",
+      "topicSlug": "inverse-circular-functions",
+      "topicTitle": "Inverse circular functions",
+      "priorityScore": 43,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks)",
+      "questionNumbers": "Group B SAQ (5 marks)"
+    },
+    {
+      "rank": 20,
+      "subject": "mathematics",
+      "unitId": "trigonometry",
+      "unitTitle": "Trigonometry",
+      "topicSlug": "trigonometric-equations-and-general-values",
+      "topicTitle": "Trigonometric equations and general values",
+      "priorityScore": 43,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 21,
+      "subject": "mathematics",
+      "unitId": "statistics-and-probability",
+      "unitTitle": "Statistics and Probability",
+      "topicSlug": "measure-of-dispersion-standard-deviation-variance-coefficient-of-variation-skewness-karl-pearson",
+      "topicTitle": "Measure of dispersion: standard deviation, variance, coefficient of variation, skewness, Karl Pearson's coefficient of skewness",
+      "priorityScore": 43,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 22,
+      "subject": "mathematics",
+      "unitId": "statistics-and-probability",
+      "unitTitle": "Statistics and Probability",
+      "topicSlug": "probability-independent-cases-mathematical-and-empirical-definition-of-probability-two-basic-law",
+      "topicTitle": "Probability: independent cases, mathematical and empirical definition of probability, two basic laws of probability (without proof)",
+      "priorityScore": 43,
+      "tier": "low",
+      "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 23,
+      "subject": "mathematics",
+      "unitId": "computational-methods-or-mechanics",
+      "unitTitle": "Computational Methods or Mechanics",
+      "topicSlug": "numerical-computation-roots-of-algebraic-and-transcendental-equations-bisection-and-newton-raphs",
+      "topicTitle": "Numerical computation: roots of algebraic and transcendental equations (bisection and Newton-Raphson method)",
+      "priorityScore": 42,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 24,
+      "subject": "mathematics",
+      "unitId": "computational-methods-or-mechanics",
+      "unitTitle": "Computational Methods or Mechanics",
+      "topicSlug": "numerical-integration-trapezoidal-rule-and-simpson-s-rule",
+      "topicTitle": "Numerical integration: Trapezoidal rule and Simpson's rule",
+      "priorityScore": 42,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 25,
+      "subject": "mathematics",
+      "unitId": "computational-methods-or-mechanics",
+      "unitTitle": "Computational Methods or Mechanics",
+      "topicSlug": "mechanics-optional-statics-forces-and-resultant-forces-parallelogram-law-of-forces-composition-a",
+      "topicTitle": "Mechanics (optional): Statics — forces and resultant forces, parallelogram law of forces, composition and resolution of forces, resultant of coplanar forces acting on a point",
+      "priorityScore": 42,
+      "tier": "low",
+      "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 26,
+      "subject": "mathematics",
+      "unitId": "computational-methods-or-mechanics",
+      "unitTitle": "Computational Methods or Mechanics",
+      "topicSlug": "mechanics-optional-dynamics-motion-of-particle-in-a-straight-line-motion-with-uniform-accelerati",
+      "topicTitle": "Mechanics (optional): Dynamics — motion of particle in a straight line, motion with uniform acceleration, motion under gravity, motion down a smooth inclined plane",
+      "priorityScore": 42,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks)",
+      "questionNumbers": "Group B SAQ (5 marks)"
+    },
+    {
+      "rank": 27,
+      "subject": "mathematics",
+      "unitId": "vectors",
+      "unitTitle": "Vectors",
+      "topicSlug": "collinear-and-non-collinear-vectors-coplanar-and-non-coplanar-vectors",
+      "topicTitle": "Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+      "priorityScore": 35,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "rank": 28,
+      "subject": "mathematics",
+      "unitId": "vectors",
+      "unitTitle": "Vectors",
+      "topicSlug": "linear-combination-of-vectors-linearly-dependent-and-independent-vectors",
+      "topicTitle": "Linear combination of vectors, linearly dependent and independent vectors",
+      "priorityScore": 35,
+      "tier": "low",
+      "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+      "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    }
+  ]
+}

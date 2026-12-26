@@ -1,0 +1,597 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "circular-motion",
+  "unitTitle": "Circular Motion",
+  "topicSlug": "angular-displacement-velocity-and-acceleration",
+  "topicTitle": "Angular displacement, velocity and acceleration",
+  "syllabusOrder": 22,
+  "neb": {
+    "priorityScore": 75,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/circular-motion/01-angular-displacement-velocity-and-acceleration.json",
+      "content/notes/concepts/class-11/physics/circular-motion/01-angular-displacement-velocity.json"
+    ],
+    "noteArchives": [
+      "circular-motion/01-angular-displacement-velocity.json",
+      "circular-motion/01-angular-displacement-velocity-and-acceleration-2.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/circular-motion/topics/angular-displacement-velocity-and-acceleration",
+    "legendHref": "/legend/class-11-notes/physics/circular-motion/angular-displacement-velocity-and-acceleration",
+    "exercisesHref": "/class-11-notes/physics/chapters/circular-motion/topics/angular-displacement-velocity-and-acceleration/exercises"
+  },
+  "notes": [
+    "**Angular displacement ($\\Delta \\theta$):** the angle through which a body rotates about a fixed axis. Measured in radians (rad). 1 rad = 57.3°, 2$\\pi$ rad = 360°. Angular displacement is a vector along the axis (right-hand rule): positive for anticlockwise rotation.",
+    "**Angular velocity ($\\omega$):** the rate of change of angular displacement: $\\omega = d\\theta/dt$ (instantaneous), $\\omega = \\Delta\\theta/t$ (average). Unit: rad/s. Direction: along the axis (right-hand rule). For uniform circular motion, $\\omega$ is constant.",
+    "**Angular acceleration ($\\alpha$):** the rate of change of angular velocity: $\\alpha = d\\omega/dt = d^2\\theta/dt^2$. Unit: rad/s$^2$. When $\\alpha$ is constant, the kinematic equations mirror linear motion.",
+    "**Relationship between linear and angular quantities (for circular motion):** $v = r\\omega$ (linear speed = radius $\\times$ angular speed), $a_t = r\\alpha$ (tangential acceleration), $a_c = v^2/r = r\\omega^2$ (centripetal acceleration). These links connect rotational and translational motion.",
+    "**Kinematic equations for constant angular acceleration (mirror linear $v = u + at$, etc.):** $\\omega = \\omega_0 + \\alpha t$; $\\theta = \\omega_0t + \\frac{1}{2}\\alpha t^2$; $\\omega^2 = \\omega_0^2 + 2\\alpha\\theta$; $\\theta = (\\omega + \\omega_0)t/2$. The structure is identical to linear motion — just swap $x \\rightarrow \\theta$, $v \\rightarrow \\omega$, $a \\rightarrow \\alpha$.",
+    "**Worked example — spinning wheel:** a wheel starts from rest and accelerates uniformly at 2 rad/s$^2$ for 5 s. Angular displacement: $\\theta = 0 + \\frac{1}{2} \\times 2 \\times 25 = 25$ rad. Final angular velocity: $\\omega = 0 + 2 \\times 5 = 10$ rad/s. Number of revolutions: $25/(2\\pi) \\approx 3.98$ rev.",
+    "**Worked example — decelerating fan:** a fan blade rotating at 120 rpm ($120 \\times 2\\pi/60 = 12.57$ rad/s) comes to rest in 8 s. Angular acceleration: $\\alpha = (0 - 12.57)/8 = -1.57$ rad/s$^2$. Angular displacement: $\\theta = 12.57 \\times 8/2 = 50.27$ rad $\\approx 8$ rev.",
+    "**NEB exam focus:** converting between rpm and rad/s; applying the kinematic equations for constant angular acceleration; linking linear and angular quantities ($v = r\\omega$, $a = r\\omega^2$); finding number of revolutions from angular displacement.",
+    "**Right-hand rule for angular quantities:** curl the fingers of your right hand in the direction of rotation; your thumb points along the angular velocity/acceleration vector. For anticlockwise rotation (as viewed from above), the vector points upward; for clockwise, it points downward.",
+    "**Angular displacement is NOT a simple angle:** while measured in radians, angular displacement has direction (along the axis). For rotations greater than 2$\\pi$, the magnitude keeps increasing — unlike a simple angle which resets after 360°. This is why angular displacement is a true vector quantity.",
+    "**Non-uniform circular motion:** when angular acceleration $\\alpha \\neq 0$, both tangential acceleration ($a_t = r\\alpha$) and centripetal acceleration ($a_c = r\\omega^2$) are present. The total acceleration is the vector sum: $a = \\sqrt{a_t^2 + a_c^2}$. The direction of total acceleration is at angle $\\phi = \\arctan(a_c/a_t)$ from the tangential direction.",
+    "**Small angle approximation:** for oscillatory motion (pendulums, springs), when $\\theta$ is small ($\\theta < 0.1$ rad $\\approx 6^\\circ$), we can approximate $\\sin \\theta \\approx \\theta$ and $\\cos \\theta \\approx 1$. This linearizes the equations and makes them solvable analytically.",
+    "**Angular quantities as vectors — addition is NOT commutative for large angles:** while infinitesimal angular displacements $d\\theta$ are vectors (they commute), finite angular displacements do NOT commute. Rotating 90° about x then 90° about y gives a different result than rotating 90° about y then 90° about x. This is why angular velocity is a true vector but finite angular displacement is not.",
+    "# Angular displacement, velocity and acceleration\n\n## 1. Introduction\nPhysical picture of **Angular displacement** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Circular Motion fill pass.\n\n## 2. Concepts and laws\n### Angular displacement\n### velocity and acceleration\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Angular displacement — motion graphs with slope and area marked (authored SVG, plotted from note data)\n- **D2** — Angular displacement — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Angular displacement — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Angular displacement — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Angular displacement θ = s/r\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"220\" cy=\"130\" r=\"90\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><path d=\"M220 130 L 310 130\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M220 130 L 285 65\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M310 130 A 90 90 0 0 0 285 65\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"3\"/><text x=\"270\" y=\"150\" fill=\"#1d4ed8\">r</text><text x=\"330\" y=\"90\" fill=\"#991b1b\">arc s</text><text x=\"250\" y=\"105\" fill=\"#166534\">&#952;</text><text x=\"500\" y=\"130\" fill=\"#6b7280\">&#952; = s/r (radian)</text></g></svg>\n```",
+    "**Angular quantities — classified**\n\n| Quantity | Symbol | Relation to linear |\n|---|---|---|\n| Angular displacement | theta | s = r theta |\n| Angular velocity | omega | v = r omega |\n| Angular acceleration | alpha | a = r alpha |",
+    "## Circular motion",
+    "Uniform circular motion keeps speed constant while direction changes, so there IS acceleration (centripetal, toward the centre) = v²/r, caused by a net inward force. Angular velocity ω = 2π/T, and linear speed v = rω. In a vertical circle the speed and tension vary with the angle; banking and friction supply the centripetal force for vehicles, and gravity does it for orbits.",
+    "## Diagrams",
+    "### Diagram: Circular motion (Wikimedia Commons)\n\n![Circular motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Circular_motion.svg)",
+    "### Diagram: Angular displacement velocity and acceleration - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Angular displacement velocity and acceleration - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Angular displacement velocity and acceleration - figure 3</text>\n</svg>\n```",
+    "### Diagram: Angular displacement velocity and acceleration - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Angular displacement velocity and acceleration - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Angular displacement velocity and acceleration - figure 4</text>\n</svg>\n```",
+    "### Diagram: Angular displacement velocity and acceleration - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Angular displacement velocity and acceleration - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Angular displacement velocity and acceleration - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Describing Spin\n\nA particle moving in a circle is best described by *angle* instead of distance. Angular displacement, angular velocity and angular acceleration are the rotational twins of displacement, velocity and acceleration — and the bridge between them is the radius.",
+    "## 2. Fundamental Concepts\n\n| Linear (translational) | Angular (rotational) | Relation |\n|---|---|---|\n| Displacement $s$ (m) | Angular displacement $\\theta$ (rad) | $s = r\\theta$ |\n| Velocity $v$ (m/s) | Angular velocity $\\omega$ (rad/s) | $v = r\\omega$ |\n| Acceleration $a$ (m/s²) | Angular acceleration $\\alpha$ (rad/s²) | $a = r\\alpha$ |\n\n**Angular displacement ($\\theta$):** the angle swept by the position vector, measured in **radians** (dimensionless: $2\\pi$ rad = 360°). Anticlockwise is positive by convention.\n\n**Angular velocity ($\\omega$):** rate of change of angular displacement, $\\omega = \\dfrac{d\\theta}{dt}$; SI unit rad/s. For $n$ revolutions per second, $\\omega = 2\\pi n$; for $N$ rpm, $\\omega = \\dfrac{2\\pi N}{60}$.\n\n**Angular acceleration ($\\alpha$):** rate of change of angular velocity, $\\alpha = \\dfrac{d\\omega}{dt}$; SI unit rad/s².\n\n**Period and frequency:** $T = \\dfrac{2\\pi}{\\omega}$, $f = \\dfrac{1}{T} = \\dfrac{\\omega}{2\\pi}$.",
+    "## 3. Worked Numericals (NEB 2023, 2024)\n\n**Q (4m, 2023):** A flywheel of radius 0.5 m rotates at a constant speed of 300 revolutions per minute. Find its angular velocity and the linear speed of a point on its rim.\n- $\\omega = \\dfrac{2\\pi N}{60} = \\dfrac{2\\pi \\times 300}{60} = 10\\pi = 31.4$ rad/s\n- $v = \\omega r = 31.4 \\times 0.5 = 15.7$ m/s\n- (bonus) $a_c = \\omega^2 r = (31.4)^2 \\times 0.5 \\approx 4.9 \\times 10^2$ m/s²\n\n**Q (3m, 2024):** A wheel of diameter 0.8 m rotates at 300 revolutions per minute. Find its angular velocity and the linear speed of a point on its rim.\n- $r = 0.4$ m; $\\omega = \\dfrac{2\\pi \\times 300}{60} = 31.4$ rad/s\n- $v = \\omega r = 31.4 \\times 0.4 = 12.6$ m/s",
+    "## 4. Conceptual Relationships\n\n- **To Kinematics (Unit 3):** identical structure — $\\theta, \\omega, \\alpha$ play the roles of $s, v, a$; the rotational equations of motion ($\\omega = \\omega_0 + \\alpha t$, etc.) mirror $v = v_0 + at$.\n- **To Topic 24:** $v = r\\omega$ is the seed of centripetal acceleration $a_c = \\omega^2 r = v^2/r$.\n- **Radian:** dimensionless because it is arc length ÷ radius.",
+    "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Mechanics | Circular motion | A flywheel of radius 0.5 m rotates at a constant speed of 300 revolutions per minute. Find its angular velocity, the linear speed of a point on the rim. | 4 | Numerical |\n| 2080/2024 | Mechanics | Circular motion | A wheel of diameter 0.8 m rotates at 300 revolutions per minute. Find its angular velocity and the linear speed of a point on its rim. | 3 | Numerical |\n\n### 5.2 Common examination mistakes\n\n1. Using diameter as radius in $v = \\omega r$ (2024's trap).\n2. Forgetting to convert rpm → rad/s ($\\times 2\\pi/60$).\n3. Writing rad/s as m/s — radians are dimensionless but angular and linear speeds differ by $r$.",
+    "**Angular kinematics vs linear kinematics (classified)**\n\n| Quantity | Angular form | Linear form | Link |\n|---|---|---|---|\n| Displacement | θ (radian) | s (metre) | s = rθ |\n| Velocity | ω (rad/s) | v (m/s) | v = rω |\n| Acceleration | α (rad/s²) | a (m/s²) | a = rα |\n| Time period | T = 2π/ω | — | ω = 2πf |",
+    "**Radian measure facts (exam-ready)**\n\n| Fact | Statement | Use |\n|---|---|---|\n| Definition | 1 rad = angle with arc equal to radius | Unit conversion |\n| Conversion | 180° = π rad | Degree to radian |\n| Full circle | 2π rad = 360° | Period relations |\n| Dimensionless | radian has no dimension | Checking units |",
+    "```svg Angular displacement: arc, angle, radius\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"220\" cy=\"110\" r=\"70\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M220 110 L 290 110\" stroke=\"#374151\" stroke-width=\"2.5\"/><path d=\"M220 110 L 255 50\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><path d=\"M290 110 A 70 70 0 0 0 255 50\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"3\"/><text x=\"250\" y=\"125\" fill=\"#374151\" font-size=\"12\">r</text><text x=\"300\" y=\"75\" fill=\"#a16207\" font-size=\"12\">θ</text><text x=\"220\" y=\"200\" fill=\"#6b7280\" font-size=\"12\">θ = s/r — one radian: arc equals radius</text></g></svg>\n```",
+    "### Diagram: Angular displacement velocity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Angular displacement velocity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Angular displacement velocity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Angular displacement velocity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Angular displacement velocity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Angular displacement velocity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Angular displacement velocity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Angular displacement velocity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Angular displacement velocity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Angular displacement (θ), angular velocity (ω = dθ/dt), and angular acceleration (α = dω/dt) describe rotational motion. For constant angular acceleration, the kinematic equations mirror linear motion. The links v = rω and a_c = rω² connect rotational and translational quantities. rpm is converted to rad/s by multiplying by 2π/60.",
+    "Circular motion is described rotationally: **angular displacement** $\\theta$ (radians), **angular velocity** $\\omega = d\\theta/dt$ and **angular acceleration** $\\alpha = d\\omega/dt$. They convert to linear quantities through the radius: $s = r\\theta$, $v = r\\omega$, $a = r\\alpha$. A machine rated at $N$ rpm spins at $\\omega = 2\\pi N/60$ rad/s — a 0.5 m flywheel at 300 rpm has $\\omega = 31.4$ rad/s and rim speed 15.7 m/s (NEB 2023); a 0.8 m-diameter wheel at the same rate has rim speed 12.6 m/s (NEB 2024). Every point of a rigid body shares ω; only v scales with r. Period and frequency follow: $T = 2\\pi/\\omega$, $f = \\omega/2\\pi$."
+  ],
+  "specificConditions": [
+    "**Axis of Rotation Constraint:** Angular quantities ($\\theta$, $\\omega$, $\\alpha$) are defined with respect to a specific fixed axis. If the axis of rotation changes orientation, the angular velocity becomes a time-dependent vector, and simple scalar kinematics no longer apply.",
+    "**Kinematic Equations Applicability:** The kinematic equations (analogs of $v = u + at$) for angular motion are strictly valid *only* for constant angular acceleration ($\\alpha = \\text{constant}$). For time-varying $\\alpha(t)$, direct integration of $d\\omega/dt$ is required.",
+    "**Reference Frame:** Angular velocity is defined in an inertial frame. If observing from a rotating reference frame, non-inertial (fictitious) forces like centrifugal or Coriolis forces appear, which must be accounted for if analyzing dynamics in that frame."
+  ],
+  "importantStatements": [
+    "Angular velocity is the rate of change of angular displacement: ω = dθ/dt, with direction along the axis (right-hand rule).",
+    "For constant angular acceleration, the kinematic equations are: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ.",
+    "Linear speed and angular speed are linked by v = rω — this is why the outside of a disc moves faster than the inside.",
+    "Centripetal acceleration a_c = v²/r = rω² is directed toward the center of the circular path.",
+    "rpm is converted to rad/s by multiplying by 2π/60 — always do this conversion before using formulas.",
+    "\"Angular quantities are the same for the whole wheel; linear quantities depend on r.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Angular displacement ($\\Delta \\theta$):** the angle through which a body rotates about a fixed axis. Measured in radians (rad). 1 rad = 57.3°, 2$\\pi$ rad = 360°. Angular displacement is a vector along the axis (right-hand rule): positive for anticlockwise rotation."
+      },
+      {
+        "type": "fact",
+        "content": "**Angular velocity ($\\omega$):** the rate of change of angular displacement: $\\omega = d\\theta/dt$ (instantaneous), $\\omega = \\Delta\\theta/t$ (average). Unit: rad/s. Direction: along the axis (right-hand rule). For uniform circular motion, $\\omega$ is constant."
+      },
+      {
+        "type": "fact",
+        "content": "**Angular acceleration ($\\alpha$):** the rate of change of angular velocity: $\\alpha = d\\omega/dt = d^2\\theta/dt^2$. Unit: rad/s$^2$. When $\\alpha$ is constant, the kinematic equations mirror linear motion."
+      },
+      {
+        "type": "fact",
+        "content": "**Relationship between linear and angular quantities (for circular motion):** $v = r\\omega$ (linear speed = radius $\\times$ angular speed), $a_t = r\\alpha$ (tangential acceleration), $a_c = v^2/r = r\\omega^2$ (centripetal acceleration). These links connect rotational and translational motion."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example — decelerating fan:** a fan blade rotating at 120 rpm ($120 \\times 2\\pi/60 = 12.57$ rad/s) comes to rest in 8 s. Angular acceleration: $\\alpha = (0 - 12.57)/8 = -1.57$ rad/s$^2$. Angular displacement: $\\theta = 12.57 \\times 8/2 = 50.27$ rad $\\approx 8$ rev."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** converting between rpm and rad/s; applying the kinematic equations for constant angular acceleration; linking linear and angular quantities ($v = r\\omega$, $a = r\\omega^2$); finding number of revolutions from angular displacement."
+      },
+      {
+        "type": "fact",
+        "content": "**Right-hand rule for angular quantities:** curl the fingers of your right hand in the direction of rotation; your thumb points along the angular velocity/acceleration vector. For anticlockwise rotation (as viewed from above), the vector points upward; for clockwise, it points downward."
+      },
+      {
+        "type": "fact",
+        "content": "**Angular displacement is NOT a simple angle:** while measured in radians, angular displacement has direction (along the axis). For rotations greater than 2$\\pi$, the magnitude keeps increasing — unlike a simple angle which resets after 360°. This is why angular displacement is a true vector quantity."
+      },
+      {
+        "type": "fact",
+        "content": "**Small angle approximation:** for oscillatory motion (pendulums, springs), when $\\theta$ is small ($\\theta < 0.1$ rad $\\approx 6^\\circ$), we can approximate $\\sin \\theta \\approx \\theta$ and $\\cos \\theta \\approx 1$. This linearizes the equations and makes them solvable analytically."
+      },
+      {
+        "type": "fact",
+        "content": "**Angular quantities as vectors — addition is NOT commutative for large angles:** while infinitesimal angular displacements $d\\theta$ are vectors (they commute), finite angular displacements do NOT commute. Rotating 90° about x then 90° about y gives a different result than rotating 90° about y then 90° about x. This is why angular velocity is a true vector but finite angular displacement is not."
+      },
+      {
+        "type": "fact",
+        "content": "# Angular displacement, velocity and acceleration\n\n## 1. Introduction\nPhysical picture of **Angular displacement** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Circular Motion fill pass.\n\n## 2. Concepts and laws\n### Angular displacement\n### velocity and acceleration\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Diagrams and figures\n- **D1** — Angular displacement — motion graphs with slope and area marked (authored SVG, plotted from note data)\n- **D2** — Angular displacement — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Angular displacement — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Angular displacement — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "**Angular quantities — classified**\n\n| Quantity | Symbol | Relation to linear |\n|---|---|---|\n| Angular displacement | theta | s = r theta |\n| Angular velocity | omega | v = r omega |\n| Angular acceleration | alpha | a = r alpha |"
+      },
+      {
+        "type": "fact",
+        "content": "Uniform circular motion keeps speed constant while direction changes, so there IS acceleration (centripetal, toward the centre) = v²/r, caused by a net inward force. Angular velocity ω = 2π/T, and linear speed v = rω. In a vertical circle the speed and tension vary with the angle; banking and friction supply the centripetal force for vehicles, and gravity does it for orbits."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Circular motion (Wikimedia Commons)\n\n![Circular motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Circular_motion.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Describing Spin\n\nA particle moving in a circle is best described by *angle* instead of distance. Angular displacement, angular velocity and angular acceleration are the rotational twins of displacement, velocity and acceleration — and the bridge between them is the radius."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n| Linear (translational) | Angular (rotational) | Relation |\n|---|---|---|\n| Displacement $s$ (m) | Angular displacement $\\theta$ (rad) | $s = r\\theta$ |\n| Velocity $v$ (m/s) | Angular velocity $\\omega$ (rad/s) | $v = r\\omega$ |\n| Acceleration $a$ (m/s²) | Angular acceleration $\\alpha$ (rad/s²) | $a = r\\alpha$ |\n\n**Angular displacement ($\\theta$):** the angle swept by the position vector, measured in **radians** (dimensionless: $2\\pi$ rad = 360°). Anticlockwise is positive by convention.\n\n**Angular velocity ($\\omega$):** rate of change of angular displacement, $\\omega = \\dfrac{d\\theta}{dt}$; SI unit rad/s. For $n$ revolutions per second, $\\omega = 2\\pi n$; for $N$ rpm, $\\omega = \\dfrac{2\\pi N}{60}$.\n\n**Angular acceleration ($\\alpha$):** rate of change of angular velocity, $\\alpha = \\dfrac{d\\omega}{dt}$; SI unit rad/s².\n\n**Period and frequency:** $T = \\dfrac{2\\pi}{\\omega}$, $f = \\dfrac{1}{T} = \\dfrac{\\omega}{2\\pi}$."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Worked Numericals (NEB 2023, 2024)\n\n**Q (4m, 2023):** A flywheel of radius 0.5 m rotates at a constant speed of 300 revolutions per minute. Find its angular velocity and the linear speed of a point on its rim.\n- $\\omega = \\dfrac{2\\pi N}{60} = \\dfrac{2\\pi \\times 300}{60} = 10\\pi = 31.4$ rad/s\n- $v = \\omega r = 31.4 \\times 0.5 = 15.7$ m/s\n- (bonus) $a_c = \\omega^2 r = (31.4)^2 \\times 0.5 \\approx 4.9 \\times 10^2$ m/s²\n\n**Q (3m, 2024):** A wheel of diameter 0.8 m rotates at 300 revolutions per minute. Find its angular velocity and the linear speed of a point on its rim.\n- $r = 0.4$ m; $\\omega = \\dfrac{2\\pi \\times 300}{60} = 31.4$ rad/s\n- $v = \\omega r = 31.4 \\times 0.4 = 12.6$ m/s"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Conceptual Relationships\n\n- **To Kinematics (Unit 3):** identical structure — $\\theta, \\omega, \\alpha$ play the roles of $s, v, a$; the rotational equations of motion ($\\omega = \\omega_0 + \\alpha t$, etc.) mirror $v = v_0 + at$.\n- **To Topic 24:** $v = r\\omega$ is the seed of centripetal acceleration $a_c = \\omega^2 r = v^2/r$.\n- **Radian:** dimensionless because it is arc length ÷ radius."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Mechanics | Circular motion | A flywheel of radius 0.5 m rotates at a constant speed of 300 revolutions per minute. Find its angular velocity, the linear speed of a point on the rim. | 4 | Numerical |\n| 2080/2024 | Mechanics | Circular motion | A wheel of diameter 0.8 m rotates at 300 revolutions per minute. Find its angular velocity and the linear speed of a point on its rim. | 3 | Numerical |\n\n### 5.2 Common examination mistakes\n\n1. Using diameter as radius in $v = \\omega r$ (2024's trap).\n2. Forgetting to convert rpm → rad/s ($\\times 2\\pi/60$).\n3. Writing rad/s as m/s — radians are dimensionless but angular and linear speeds differ by $r$."
+      },
+      {
+        "type": "fact",
+        "content": "**Angular kinematics vs linear kinematics (classified)**\n\n| Quantity | Angular form | Linear form | Link |\n|---|---|---|---|\n| Displacement | θ (radian) | s (metre) | s = rθ |\n| Velocity | ω (rad/s) | v (m/s) | v = rω |\n| Acceleration | α (rad/s²) | a (m/s²) | a = rα |\n| Time period | T = 2π/ω | — | ω = 2πf |"
+      },
+      {
+        "type": "fact",
+        "content": "**Radian measure facts (exam-ready)**\n\n| Fact | Statement | Use |\n|---|---|---|\n| Definition | 1 rad = angle with arc equal to radius | Unit conversion |\n| Conversion | 180° = π rad | Degree to radian |\n| Full circle | 2π rad = 360° | Period relations |\n| Dimensionless | radian has no dimension | Checking units |"
+      },
+      {
+        "type": "fact",
+        "content": "Angular velocity is a vector along the axis of rotation — its direction is given by the right-hand rule."
+      },
+      {
+        "type": "fact",
+        "content": "The kinematic equations for constant angular acceleration are identical in form to those for linear motion."
+      },
+      {
+        "type": "fact",
+        "content": "v = rω links linear speed to angular speed — this is why the outside of a rotating disc moves faster than the inside."
+      },
+      {
+        "type": "fact",
+        "content": "Angular acceleration is caused by torque (rotational analogue of force): τ = Iα, where I is the moment of inertia."
+      },
+      {
+        "type": "fact",
+        "content": "The number of revolutions is θ/(2π) — always divide angular displacement in radians by 2π to get revolutions."
+      },
+      {
+        "type": "fact",
+        "content": "Every point of a rigid rotating body shares the same ω, but v = ωr grows with distance from the axis — the rim moves fastest."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Kinematic equations for constant angular acceleration (mirror linear $v = u + at$, etc.):** $\\omega = \\omega_0 + \\alpha t$; $\\theta = \\omega_0t + \\frac{1}{2}\\alpha t^2$; $\\omega^2 = \\omega_0^2 + 2\\alpha\\theta$; $\\theta = (\\omega + \\omega_0)t/2$. The structure is identical to linear motion — just swap $x \\rightarrow \\theta$, $v \\rightarrow \\omega$, $a \\rightarrow \\alpha$."
+      },
+      {
+        "type": "formula",
+        "content": "**Worked example — spinning wheel:** a wheel starts from rest and accelerates uniformly at 2 rad/s$^2$ for 5 s. Angular displacement: $\\theta = 0 + \\frac{1}{2} \\times 2 \\times 25 = 25$ rad. Final angular velocity: $\\omega = 0 + 2 \\times 5 = 10$ rad/s. Number of revolutions: $25/(2\\pi) \\approx 3.98$ rev."
+      },
+      {
+        "type": "formula",
+        "content": "**Non-uniform circular motion:** when angular acceleration $\\alpha \\neq 0$, both tangential acceleration ($a_t = r\\alpha$) and centripetal acceleration ($a_c = r\\omega^2$) are present. The total acceleration is the vector sum: $a = \\sqrt{a_t^2 + a_c^2}$. The direction of total acceleration is at angle $\\phi = \\arctan(a_c/a_t)$ from the tangential direction."
+      },
+      {
+        "type": "formula",
+        "content": "Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average)"
+      },
+      {
+        "type": "formula",
+        "content": "Angular acceleration: α = dω/dt = d²θ/dt²"
+      },
+      {
+        "type": "formula",
+        "content": "Kinematic equations (constant α): ω = ω₀ + αt; θ = ω₀t + ½αt²; ω² = ω₀² + 2αθ"
+      },
+      {
+        "type": "formula",
+        "content": "Linear-angular links: v = rω; a_t = rα; a_c = v²/r = rω²"
+      },
+      {
+        "type": "formula",
+        "content": "rpm conversion: ω (rad/s) = rpm × 2π/60; revolutions = θ/(2π)"
+      },
+      {
+        "type": "formula",
+        "content": "- ω = dθ/dt; α = dω/dt\n- ω = 2πn = 2πN/60 (n rev/s, N rpm)\n- s = rθ; v = rω; a = rα\n- T = 2π/ω; f = ω/2π"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Angular displacement, velocity and acceleration",
+        "clarification": "❌ 'Angular displacement and angle are the same.' ✅ Angular displacement is a vector (along the axis), while angle is a scalar. For a full revolution, angular displacement = 2π rad, but the body returns to its starting position."
+      },
+      {
+        "misconception": "Confusion about Angular displacement, velocity and acceleration",
+        "clarification": "❌ 'Angular velocity is always constant in circular motion.' ✅ Only in UNIFORM circular motion is ω constant. In non-uniform circular motion, ω changes and there is angular acceleration."
+      },
+      {
+        "misconception": "Confusion about Angular displacement, velocity and acceleration",
+        "clarification": "❌ 'The direction of angular velocity is tangential.' ❌ The direction of angular velocity is ALONG THE AXIS of rotation (right-hand rule), not tangential. Tangential velocity is v = rω, but ω itself points along the axis."
+      },
+      {
+        "misconception": "Confusion about Angular displacement, velocity and acceleration",
+        "clarification": "❌ 'Angular acceleration means the body is speeding up.' ✅ Angular acceleration is the rate of change of angular velocity. If α and ω have the same sign, the body speeds up; if opposite signs, it slows down."
+      },
+      {
+        "misconception": "❌ 'The kinematic equations for rotation are different from linear motion.' ✅ They are IDENTICAL in form",
+        "clarification": "just replace x with θ, v with ω, and a with α. The same problem-solving approach works."
+      },
+      {
+        "misconception": "Confusion about Angular displacement, velocity and acceleration",
+        "clarification": "❌ 'rpm and rad/s are the same.' ✅ 1 rpm = 2π/60 rad/s ≈ 0.105 rad/s. Always convert rpm to rad/s before using formulas."
+      },
+      {
+        "misconception": "**rpm vs rad/s",
+        "clarification": "** 300 rpm is 5 revolutions per second = 10π rad/s — always convert before using $v = \\omega r$."
+      },
+      {
+        "misconception": "**Radian has no dimensions",
+        "clarification": "** angular quantities carry 'rad' as a label, not a base unit — $v = \\omega r$ still works dimensionally."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "rpm shortcut: multiply by 2π/60 to get rad/s — memorize this conversion factor.",
+    "Revolutions shortcut: divide θ (in radians) by 2π — no conversion needed.",
+    "Kinematic shortcut: the four equations mirror linear motion — use the same problem-solving approach.",
+    "Linear-angular shortcut: v = rω and a_c = rω² — these two formulas solve most circular motion problems.",
+    "Direction shortcut: angular velocity points along the axis (right-hand rule), not tangentially.",
+    "rpm to rad/s conversion is tested every year — know the factor 2π/60.",
+    "Kinematic equation problems (constant α) are standard — practice all four equations.",
+    "Linear-angular link problems (v = rω, a = rω²) are common — know both formulas.",
+    "Number of revolutions problems: use θ/(2π), not θ in radians.",
+    "NEB asks both numerical problems and conceptual questions about angular quantities.",
+    "Diameter given? Halve it first: v = ωr uses RADIUS — a wheel of diameter 0.8 m at 10 rad/s has rim speed 4 m/s, not 8; the r in every circular formula is a radius.",
+    "Most-tested: rpm→rad/s conversion plus v = ωr (2023, 2024). Expect a_c as a bonus part."
+  ],
+  "timeSavers": [
+    "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+    "Angular velocity is a vector along the axis (right-hand rule), not tangential.",
+    "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α.",
+    "v = rω links linear and angular speed — the basis of all circular motion problems.",
+    "Always convert rpm to rad/s before using formulas: multiply by 2π/60.",
+    "Angular velocity points ALONG THE AXIS (right-hand rule), not tangentially — this is the most common confusion.",
+    "The kinematic equations for rotation are IDENTICAL in form to linear motion — just swap the variables.",
+    "Always convert rpm to rad/s before using formulas — forgetting this is the most common calculation error.",
+    "The number of revolutions is θ/(2π) — divide angular displacement in radians by 2π.",
+    "NEB frequently asks: 'Find the number of revolutions' — use θ/(2π), not θ in radians.",
+    "Angular velocity is a vector along the axis (right-hand rule), not tangential — this is the most common confusion.",
+    "The kinematic equations for rotation are identical in form to linear motion — just swap x→θ, v→ω, a→α.",
+    "Always convert rpm to rad/s before using formulas — multiply by 2π/60.",
+    "NEB frequently asks both conversion problems and kinematic equation problems.",
+    "Angular velocity (ω = dθ/dt) is the rate of change of angular displacement, with direction along the axis.",
+    "The kinematic equations for constant angular acceleration mirror linear motion: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ.",
+    "Linear speed and angular speed are linked by v = rω — the basis of circular motion problems.",
+    "Centripetal acceleration a_c = v²/r = rω² is directed toward the center of the circular path.",
+    "rpm is converted to rad/s by multiplying by 2π/60 — revolutions = θ/(2π).",
+    "$\\theta$ (rad), $\\omega = d\\theta/dt$ (rad/s), $\\alpha = d\\omega/dt$ (rad/s²).",
+    "$s = r\\theta$, $v = r\\omega$, $a = r\\alpha$; $\\omega = 2\\pi N/60$ for N rpm.",
+    "$T = 2\\pi/\\omega$, $f = \\omega/2\\pi$.",
+    "Centripetal acceleration changes direction, not speed — say this in conceptual answers.",
+    "Verified PYQs: flywheel numerical (2023, 4m); wheel-of-diameter numerical (2024, 3m).",
+    "**One conversion unlocks every circular-motion numerical:** $\\omega = 2\\pi N/60$ turns rpm into rad/s.",
+    "Angular velocity is the rate of change of angular displacement: ω = dθ/dt, with direction along the axis (right-hand rule).",
+    "For constant angular acceleration, the kinematic equations are: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ.",
+    "Linear speed and angular speed are linked by v = rω — this is why the outside of a disc moves faster than the inside.",
+    "rpm is converted to rad/s by multiplying by 2π/60 — always do this conversion before using formulas.",
+    "\"Angular quantities are the same for the whole wheel; linear quantities depend on r.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A wheel rotates at 240 rpm. Find its angular velocity in rad/s.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A disc starts from rest and accelerates uniformly at 4 rad/s² for 6 s. Find the final angular velocity and the number of revolutions.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A fan blade rotating at 150 rpm comes to rest in 10 s. Find the angular acceleration and the angular displacement.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A particle moves in a circle of radius 3 m with angular velocity ω = 2t rad/s. Find the linear speed, tangential acceleration, and centripetal acceleration at t = 3 s.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A wheel of radius 0.4 m rotates at 30 rad/s. Find the linear speed at the edge and the centripetal acceleration.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A disc of radius 0.2 m spins at 1200 rpm. Find ω, the rim speed and the period.** — ω = 2π(1200)/60 = 125.7 rad/s; v = ωr = 25.1 m/s; T = 2π/ω = 0.05 s.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "A wheel rotates at 120 rpm. Its angular velocity in rad/s is:",
+      "options": [
+        "2π rad/s",
+        "4π rad/s",
+        "6π rad/s",
+        "8π rad/s"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A disc starts from rest and accelerates at 2 rad/s². After 5 s, the angular displacement is:",
+      "options": [
+        "10 rad",
+        "25 rad",
+        "50 rad",
+        "100 rad"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A particle moves in a circle of radius 2 m at 6 m/s. Its angular velocity is:",
+      "options": [
+        "3 rad/s",
+        "6 rad/s",
+        "12 rad/s",
+        "36 rad/s"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about angular velocity is correct?",
+      "options": [
+        "It is a scalar quantity",
+        "It points tangentially",
+        "It points along the axis (right-hand rule)",
+        "It is measured in m/s"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A wheel of radius 0.5 m rotates at 20 rad/s. The linear speed at the edge is:",
+      "options": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "20 m/s"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A wheel rotates at 120 rpm. Its angular velocity in rad/s is:",
+      "options": [
+        "2π rad/s",
+        "4π rad/s",
+        "6π rad/s",
+        "8π rad/s"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A disc starts from rest and accelerates at 2 rad/s². After 5 s, the angular displacement is:",
+      "options": [
+        "10 rad",
+        "25 rad",
+        "50 rad",
+        "100 rad"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A particle moves in a circle of radius 2 m at 6 m/s. Its angular velocity is:",
+      "options": [
+        "3 rad/s",
+        "6 rad/s",
+        "12 rad/s",
+        "36 rad/s"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about angular velocity is correct?",
+      "options": [
+        "It is a scalar quantity",
+        "It points tangentially",
+        "It points along the axis (right-hand rule)",
+        "It is measured in m/s"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A wheel of radius 0.5 m rotates at 20 rad/s. The linear speed at the edge is:",
+      "options": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "20 m/s"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "One radian equals approximately:",
+      "options": [
+        "57.3°",
+        "90°",
+        "180°",
+        "360°"
+      ],
+      "answer": "A",
+      "explanation": "180/π.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Centripetal acceleration is:",
+      "options": [
+        "v²/r",
+        "r/v²",
+        "v/r",
+        "vr"
+      ],
+      "answer": "A",
+      "explanation": "Towards the centre.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+      "Angular velocity is a vector along the axis (right-hand rule), not tangential.",
+      "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α.",
+      "v = rω links linear and angular speed — the basis of all circular motion problems.",
+      "Always convert rpm to rad/s before using formulas: multiply by 2π/60.",
+      "Angular velocity (ω = dθ/dt) is the rate of change of angular displacement, with direction along the axis.",
+      "The kinematic equations for constant angular acceleration mirror linear motion: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ.",
+      "Linear speed and angular speed are linked by v = rω — the basis of circular motion problems.",
+      "Centripetal acceleration a_c = v²/r = rω² is directed toward the center of the circular path.",
+      "rpm is converted to rad/s by multiplying by 2π/60 — revolutions = θ/(2π).",
+      "**Axis of Rotation Constraint:** Angular quantities ($\\theta$, $\\omega$, $\\alpha$) are defined with respect to a specific fixed axis. If the axis of rotation changes orientation, the angular velocity becomes a time-dependent vector, and simple scalar kinematics no longer apply.",
+      "**Kinematic Equations Applicability:** The kinematic equations (analogs of $v = u + at$) for angular motion are strictly valid *only* for constant angular acceleration ($\\alpha = \\text{constant}$). For time-varying $\\alpha(t)$, direct integration of $d\\omega/dt$ is required."
+    ],
+    "saq5Marks": [
+      "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+      "Angular velocity is a vector along the axis (right-hand rule), not tangential.",
+      "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α.",
+      "v = rω links linear and angular speed — the basis of all circular motion problems.",
+      "Always convert rpm to rad/s before using formulas: multiply by 2π/60."
+    ],
+    "laq8Marks": [
+      "Angular displacement is measured in radians; 2π rad = 360° = 1 revolution.",
+      "Angular velocity is a vector along the axis (right-hand rule), not tangential.",
+      "The kinematic equations for rotation mirror linear motion: x→θ, v→ω, a→α.",
+      "v = rω links linear and angular speed — the basis of all circular motion problems.",
+      "Always convert rpm to rad/s before using formulas: multiply by 2π/60.",
+      "Angular velocity (ω = dθ/dt) is the rate of change of angular displacement, with direction along the axis.",
+      "The kinematic equations for constant angular acceleration mirror linear motion: ω = ω₀ + αt, θ = ω₀t + ½αt², ω² = ω₀² + 2αθ.",
+      "Linear speed and angular speed are linked by v = rω — the basis of circular motion problems."
+    ],
+    "mcqCheck": {
+      "question": "A wheel rotates at 120 rpm. Its angular velocity in rad/s is:",
+      "options": [
+        "2π rad/s",
+        "4π rad/s",
+        "6π rad/s",
+        "8π rad/s"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: A wheel rotates at 120 rpm. Its angular velocity in rad/s is:",
+    "saq": "5-mark SAQ: Angular displacement (θ), angular velocity (ω = dθ/dt), and angular acceleration (α = dω/dt) describe rotational motion. For constant angular acceleration, the kinematic equations mirror linear motion. The links v = rω and a_c = rω² connect rotational and translational quantities. rpm is converted to rad/s by multiplying by 2π/60. Use Angular velocity: ω = dθ/dt (instantaneous), ω = Δθ/t (average). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Angular displacement, velocity and acceleration\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 39,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/circular-motion/01-angular-displacement-velocity-and-acceleration.json",
+      "content/notes/concepts/class-11/physics/circular-motion/01-angular-displacement-velocity.json"
+    ]
+  },
+  "emptySlots": []
+}

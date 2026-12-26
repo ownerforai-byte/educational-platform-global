@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "vectors",
+  "unitTitle": "Vectors",
+  "topicSlug": "scalar-and-vector-products",
+  "topicTitle": "Scalar and vector products",
+  "syllabusOrder": 5,
+  "neb": {
+    "priorityScore": 46,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 4,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 50,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/vectors/01-scalars-and-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/03-scalar-vector-products.json",
+      "content/notes/concepts/class-11/physics/vectors/03-scalar-and-vector-products.json"
+    ],
+    "noteArchives": [
+      "vectors/01-scalars-and-vectors.json",
+      "vectors/03-scalar-and-vector-products.json",
+      "vectors/10-multiplication-of-vectors-scalar-dot-product.json",
+      "vectors/03-scalar-vector-products-2.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/vectors/topics/scalar-and-vector-products",
+    "legendHref": "/legend/class-11-notes/physics/vectors/scalar-and-vector-products",
+    "exercisesHref": "/class-11-notes/physics/chapters/vectors/topics/scalar-and-vector-products/exercises"
+  },
+  "notes": [
+    "Physical quantities are classified by whether they require direction for a complete description. **Scalar quantities** have only magnitude and obey the ordinary rules of algebra (e.g., distance, speed, mass, energy). **Vector quantities** have both magnitude and direction and obey vector algebra (e.g., displacement, velocity, force, acceleration).",
+    "**Scalar quantity**: a physical quantity specified completely by its magnitude alone. Examples include **mass** ($m = 5\\,\\text{kg}$), **temperature** ($T = 300\\,\\text{K}$), **speed** ($v = 60\\,\\text{km/h}$), and **energy** ($E = 500\\,\\text{J}$). Scalars add like ordinary numbers.",
+    "**Vector quantity**: a physical quantity that requires both magnitude and direction for complete specification, and which obeys the triangle law of vector addition. Examples: **displacement** $\\vec{s}$, **velocity** $\\vec{v}$, **acceleration** $\\vec{a}$, **force** $\\vec{F}$. Vectors are written with an arrow, e.g. $\\vec{A}$.",
+    "A vector is represented graphically by a **directed line segment** — the length of the arrow represents the magnitude and the arrowhead indicates the direction. The **magnitude** (or modulus) of $\\vec{A}$ is denoted $|\\vec{A}|$ or simply $A$, and is always a non-negative scalar.",
+    "**Key distinction**: speed is a scalar (magnitude only), while velocity is a vector (magnitude + direction). You can travel at $60\\,\\text{km/h}$ in any direction, but a velocity of $60\\,\\text{km/h}$ east is fundamentally different from $60\\,\\text{km/h}$ north.",
+    "**Position vector**: the vector from the origin $O$ to a point $P(x, y, z)$ is $\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$. It specifies the location of point $P$ relative to the origin and is fundamental in describing motion.",
+    "**Displacement vs distance**: distance is the total path length traveled (scalar), while displacement is the straight-line change in position from initial to final point (vector). For a round trip, distance $> 0$ but displacement $= \\vec{0}$.",
+    "A **free vector** can be translated parallel to itself without changing its physical meaning — only magnitude and direction matter. A **bound vector** (e.g., the velocity of a specific particle) is tied to a particular point in space.",
+    "Two vectors are **equal** if and only if they have the same magnitude and the same direction. Thus $\\vec{A} = \\vec{B}$ implies $|\\vec{A}| = |\\vec{B}|$ and their directions coincide, regardless of where they are positioned.",
+    "Scalars follow standard algebraic rules: $a + b = b + a$ and $(a + b) + c = a + (b + c)$. Vectors also follow these commutative and associative laws of addition, but vector multiplication has two distinct types: dot product and cross product.",
+    "**Dimensional formula** of a vector matches its physical quantity: velocity vector $[\\vec{v}] = LT^{-1}$, force vector $[\\vec{F}] = MLT^{-2}$. The direction component is dimensionless.",
+    "In physics, vectors are not optional notation — they encode information that scalars cannot. Force applied in the wrong direction produces a completely different effect, even if the magnitude is the same.",
+    "The **negative of a vector** $\\vec{A}$ is $-\\vec{A}$: it has the same magnitude as $\\vec{A}$ but points in the opposite direction. If $\\vec{A}$ points east, $-\\vec{A}$ points west.",
+    "Scalars can be zero (e.g., mass $= 0$ is unphysical but temperature $= 0\\,\\text{K}$ is the absolute zero). Vectors can be **zero vectors** $\\vec{0}$ (null vector) — a vector with zero magnitude and indeterminate direction.",
+    "Vectors were formalized in the 19th century by **Josiah Willard Gibbs** and **Oliver Heaviside**, who separated vector analysis from quaternion calculus, making it the standard language of physics and engineering.",
+    "When adding scalars: $5\\,\\text{kg} + 3\\,\\text{kg} = 8\\,\\text{kg}$. When adding vectors, direction matters: a $5\\,\\text{N}$ force east plus a $3\\,\\text{N}$ force west gives $2\\,\\text{N}$ east, not $8\\,\\text{N}$.",
+    "**Physical significance check**: any quantity that is added according to the triangle/parallelogram law of vectors is a vector quantity. Electric current, despite having direction, is a scalar because it does not obey vector addition rules.",
+    "**Invariance under coordinate rotation**: a scalar is invariant under rotation of axes — its value doesn't change. A vector's components change, but its magnitude and physical direction remain the same. This is the fundamental difference: scalars are rank-0 tensors, vectors are rank-1 tensors.",
+    "**Temperature vs temperature gradient**: temperature is a scalar, but the temperature gradient $\\nabla T$ is a vector pointing in the direction of greatest temperature increase. This illustrates how spatial variation of a scalar field produces a vector field.",
+    "**Work is a scalar from vector dot product**: work $W = \\vec{F} \\cdot \\vec{d}$ is a scalar because the dot product of two vectors is a scalar. The angle between force and displacement determines the sign — positive work when force aids motion, negative when it opposes.",
+    "**Power is scalar, force is vector**: power $P = \\vec{F} \\cdot \\vec{v}$ is the rate of doing work — a scalar. It depends on the component of force along velocity. A force perpendicular to velocity does zero work and delivers zero power.",
+    "**Area is a vector in 3D**: an oriented surface area is represented by a vector $\\vec{A} = A\\hat{n}$ perpendicular to the surface. This is essential for flux calculations: electric flux $\\Phi_E = \\vec{E} \\cdot \\vec{A}$, magnetic flux $\\Phi_B = \\vec{B} \\cdot \\vec{A}$.",
+    "**Linear vs angular quantities**: displacement, velocity, acceleration, force, momentum are polar vectors (true vectors). Angular displacement, angular velocity, angular acceleration, torque, angular momentum are axial vectors (pseudovectors) — they behave differently under reflection.",
+    "**Density vs mass**: mass is a scalar (extensive property). Density is a scalar (intensive property). Neither has direction. Mass flow rate $\\dot{m}$ is a scalar, but mass flux $\\vec{j}_m = \\rho \\vec{v}$ is a vector.",
+    "**Pressure vs stress**: pressure is a scalar (normal force per unit area, same in all directions). Stress is a tensor (has 9 components in 3D). Normal stress is pressure-like, shear stress has direction. In fluids at rest, pressure is the only stress.",
+    "**Energy is always scalar**: kinetic energy $K = \\frac{1}{2}mv^2 = \\frac{1}{2}m(\\vec{v}\\cdot\\vec{v})$ is scalar because it depends on speed squared. Potential energy is scalar. Total mechanical energy is scalar. No form of energy is a vector.",
+    "**Vector fields vs scalar fields**: a scalar field assigns a number to each point in space (temperature, pressure, potential). A vector field assigns a vector to each point (velocity field, electric field, gravitational field). The gradient of a scalar field is a vector field.",
+    "**Scalars vs vectors (classified)**\n\n| Property | Scalar | Vector |\n|---|---|---|\n| Definition | Magnitude only | Magnitude + direction |\n| Examples | Mass, time, energy, temperature | Force, velocity, momentum |\n| Addition | Arithmetic | Triangle/parallelogram laws |\n| Fields | Scalar field assigns a number | Vector field assigns an arrow |",
+    "**Types of vectors (classified)**\n\n| Type | Meaning | Example |\n|---|---|---|\n| Unit vector | Magnitude 1, direction only | î, ĵ, k̂ |\n| Equal vectors | Same magnitude and direction | Parallel arrows |\n| Free vector | Movable, same effect anywhere | Pure direction arrows |\n| Position vector | From origin to point | r = xî + yĵ |",
+    "```svg Scalar is a number; vector is an arrow\n<svg viewBox=\"0 0 640 180\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"180\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"180\" cy=\"90\" r=\"34\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"96\" fill=\"#1d4ed8\" font-size=\"14\">5 kg</text><path d=\"M360 90 L 480 90\" stroke=\"#a16207\" stroke-width=\"3\"/><path d=\"M480 90 L 465 83 M480 90 L 465 97\" stroke=\"#a16207\" stroke-width=\"3\"/><text x=\"420\" y=\"70\" fill=\"#a16207\" font-size=\"12\">5 N east</text><text x=\"320\" y=\"165\" fill=\"#6b7280\" font-size=\"12\">same size, different information</text></g></svg>\n```",
+    "**Vector types — classified**\n\n| Type | Definition | Example |\n|---|---|---|\n| Unit vector | Magnitude one | Direction marker |\n| Position vector | From origin to point | r = xi + yj |\n| Null vector | Zero magnitude, any direction | Result of equal opposites |",
+    "## Vectors",
+    "A vector has magnitude and direction (displacement, velocity, force); a scalar has magnitude only (mass, time). Vectors add by the triangle, parallelogram or polygon law. Any vector splits into perpendicular components (Ax = A cos θ, Ay = A sin θ) which is how projectile problems are solved. The scalar (dot) product gives work; the vector (cross) product gives torque and magnetic force.",
+    "## Diagrams",
+    "### Diagram: Vector addition (Wikimedia Commons)\n\n![Vector addition (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Vector_addition.svg)",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 3</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 4</text>\n</svg>\n```",
+    "### Diagram: Collinear and non collinear vectors coplanar and - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Collinear and non collinear vectors coplanar and - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Collinear and non collinear vectors coplanar and - figure 5</text>\n</svg>\n```",
+    "**Scalars and vectors:** a scalar has only magnitude (mass, time, speed, energy, temperature); a vector has magnitude AND direction (displacement, velocity, force, momentum, electric field). Vectors are written $\\vec{A}$ or bold **A**, with magnitude $|\\vec{A}| = A$.",
+    "**The three addition laws** answer one question — 'what is the single vector that has the same effect as several together?' (1) **Triangle law** (two vectors): place them head-to-tail; the resultant runs from the free tail to the free head. (2) **Parallelogram law** (two vectors from one point): draw both from a common origin; the diagonal through that origin is the resultant. (3) **Polygon law** (three or more): place all head-to-tail in order; the closing side taken in reverse is the resultant.",
+    "**The master formula** (obtained from either the triangle or parallelogram derivation): $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}\\!\\left(\\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$. Every special case follows from it.",
+    "**Special cases from the master formula:** $\\theta = 0°$: $R_{max} = P + Q$; $\\theta = 90°$: $R = \\sqrt{P^2+Q^2}$ (Pythagoras); $\\theta = 180°$: $R_{min} = |P - Q|$; $P = Q$: $R = 2P\\cos(\\theta/2)$ and the resultant bisects the angle; $P = Q$, $\\theta = 120°$: $R = P$ — three equal forces at 120° are in equilibrium.",
+    "**Equilibrium:** vectors placed head-to-tail that close into a polygon give $\\vec{R} = \\vec{0}$ — the body is in equilibrium. For three concurrent forces this is the triangle of forces; quantitatively, **Lami's theorem**: $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$ (each force over the sine of the angle between the other two).",
+    "**Resultant vs equilibrant:** the resultant $\\vec{R}$ replaces all vectors; the equilibrant $\\vec{E} = -\\vec{R}$ balances them. Equal magnitude, opposite direction — a favourite 2-mark definition pair in NEB.",
+    "**Resolution connects the laws:** for many vectors the fastest route is resolving each into $x$ and $y$ components, then $R_x = \\sum F_{ix}$, $R_y = \\sum F_{iy}$, $R = \\sqrt{R_x^2 + R_y^2}$. The polygon law is the graphical twin of this algebraic method.",
+    "**Bounds on the resultant:** $|P - Q| \\le R \\le P + Q$ for any angle — a quick sanity check and a frequent MCQ. For three vectors, $R$ lies between the sum and appropriate differences; a closed triangle guarantees $R = 0$.",
+    "**Choosing a method:** (1) two vectors with a known angle → master formula; (2) perpendicular components → Pythagoras; (3) three or more vectors, roughly at right angles → component method; (4) checking equilibrium → closed polygon / Lami's theorem; (5) graphical answer required → scale drawing (parallelogram or polygon).",
+    "**NEB exam focus:** state and prove the triangle/parallelogram law; derive $R$ and $\\alpha$; solve numericals on resultant and equilibrium; state Lami's theorem; define equilibrant; find the angle between two equal vectors whose resultant equals either vector ($120°$).",
+    "**Dot vs cross product (classified)**\n\n| Property | Dot product (A·B) | Cross product (A×B) |\n|---|---|---|\n| Result | Scalar | Vector |\n| Magnitude | AB cosθ | AB sinθ |\n| Zero when | Perpendicular | Parallel |\n| Max when | Parallel | Perpendicular |\n| Use | Work, power | Torque, magnetic force |",
+    "**Product identities**\n\n| Identity | Statement | Use |\n|---|---|---|\n| Commutativity | A·B = B·A; A×B = −B×A | Order matters in cross |\n| Distribution | Over addition for both | Expanding |\n| |A×B|² + (A·B)² = A²B² | Lagrange identity | Angle derivation |\n| Unit vectors | î·î = 1, î×î = 0 | Component algebra |",
+    "```svg Dot projects; cross rotates out of the plane\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M140 140 L 300 140\" stroke=\"#1d4ed8\" stroke-width=\"3\"/><path d=\"M140 140 L 260 80\" stroke=\"#a16207\" stroke-width=\"3\"/><path d=\"M140 140 L 260 140\" stroke=\"#166534\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\"/><text x=\"230\" y=\"165\" fill=\"#166534\" font-size=\"12\">projection (dot)</text><circle cx=\"450\" cy=\"110\" r=\"14\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><circle cx=\"450\" cy=\"110\" r=\"3\" fill=\"#991b1b\"/><text x=\"450\" y=\"150\" fill=\"#991b1b\" font-size=\"12\">cross: out of plane</text></g></svg>\n```",
+    "**Two products — classified side by side**\n\n| Feature | Dot product | Cross product |\n|---|---|---|\n| Result | Scalar | Vector (perpendicular) |\n| Formula | AB cos(theta) | AB sin(theta) n-hat |\n| Zero when | Perpendicular | Parallel |\n| Commutative | Yes | No (anti) |",
+    "### Diagram: Scalar vector products - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Scalar vector products - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Scalar vector products - figure 3</text>\n</svg>\n```",
+    "### Diagram: Scalar vector products - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Scalar vector products - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Scalar vector products - figure 4</text>\n</svg>\n```",
+    "### Diagram: Scalar vector products - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Scalar vector products - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Scalar vector products - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Two Ways to Multiply Vectors\n\nVectors refuse ordinary multiplication: $A \\times B$ is ambiguous until you decide what you want. The **dot (scalar) product** answers \"how much of A lies along B?\" — yielding a number. The **cross (vector) product** answers \"how much do A and B twist around each other?\" — yielding a perpendicular vector. Each has its own physics.",
+    "## 2. Fundamental Concepts (NEB 2023)\n\n### 2.1 Scalar (dot) product\n\n$$\\vec A \\cdot \\vec B = AB\\cos\\theta$$\n- Result: a **scalar**; maximum when parallel ($\\cos 0 = 1$), zero when perpendicular, negative when θ > 90°.\n- Component extraction: $A_x = \\vec A \\cdot \\hat i$.\n- Commutative: $\\vec A\\cdot\\vec B = \\vec B\\cdot\\vec A$.\n- In components: $\\vec A\\cdot\\vec B = A_xB_x + A_yB_y + A_zB_z$.\n- Angle between vectors: $\\cos\\theta = \\dfrac{\\vec A\\cdot\\vec B}{AB}$.\n\n**Physics examples:** work $W = \\vec F\\cdot\\vec s$; power $P = \\vec F\\cdot\\vec v$; magnetic flux $\\phi = \\vec B\\cdot\\vec A$.\n\n### 2.2 Vector (cross) product\n\n$$\\vec A \\times \\vec B = AB\\sin\\theta\\ \\hat n$$\n- Result: a **vector** of magnitude $AB\\sin\\theta$, direction $\\hat n$ **perpendicular to both** by the right-hand rule (curl from $\\vec A$ to $\\vec B$; thumb gives $\\hat n$).\n- **Anti-commutative:** $\\vec A\\times\\vec B = -\\vec B\\times\\vec A$.\n- Zero when parallel ($\\sin 0 = 0$); maximum when perpendicular.\n- Magnitude equals the **area of the parallelogram** formed by A and B.\n\n**Physics examples:** torque $\\vec\\tau = \\vec r\\times\\vec F$; angular momentum $\\vec L = \\vec r\\times\\vec p$; magnetic force $\\vec F = q\\vec v\\times\\vec B$.\n\n### 2.3 Comparison table\n\n| Property | Dot product | Cross product |\n|---|---|---|\n| Result | Scalar | Vector (perpendicular to both) |\n| Formula | $AB\\cos\\theta$ | $AB\\sin\\theta\\ \\hat n$ |\n| Zero when | Perpendicular (θ = 90°) | Parallel (θ = 0° or 180°) |\n| Maximum when | Parallel | Perpendicular |\n| Commutative? | Yes | No — it anticommutes |\n| Examples | Work, power, flux | Torque, angular momentum, magnetic force |",
+    "## 3. Worked Numericals\n\n**Q1:** Find the angle between $\\vec A = 2\\hat i + 3\\hat j$ and $\\vec B = 4\\hat i - \\hat j$.\n$\\vec A\\cdot\\vec B = 8 - 3 = 5$; $A = \\sqrt{13} = 3.61$; $B = \\sqrt{17} = 4.12$.\n$\\cos\\theta = 5/(3.61 \\times 4.12) = 5/14.9 = 0.336 → \\theta ≈ 70.4°$.\n\n**Q2:** Find $|\\vec A\\times\\vec B|$ for $A = 5$, $B = 3$, θ = 30°.\n$|\\vec A\\times\\vec B| = 5 \\times 3 \\times \\sin 30° = 7.5$ (direction perpendicular to both by the right-hand rule).\n\n**Q3:** Show $\\hat i\\times\\hat j = \\hat k$, $\\hat j\\times\\hat k = \\hat i$, $\\hat k\\times\\hat i = \\hat j$ — cyclic; reversing the order flips the sign ($\\hat j\\times\\hat i = -\\hat k$). Dot products: $\\hat i\\cdot\\hat i = 1$, $\\hat i\\cdot\\hat j = 0$.",
+    "## 4. Conceptual Relationships\n\n- **To Topic 3:** the dot product generalises \"component of A along B\"; the cross product's parallelogram area echoes the parallelogram law.\n- **To Topic 4:** $A_x = \\vec A\\cdot\\hat i$ — resolution is dot products with unit vectors.\n- **To Work/Energy (Unit 5):** work is a dot product — only the force component along displacement counts.\n- **To Circular Motion/Rotation:** torque and angular momentum are cross products — the reason their directions follow the right-hand rule.",
+    "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Vectors | Products | Define scalar product (dot product) and vector product (cross product) of two vectors. Give one example of each in physics. | 3 | Definition |\n\n### 5.2 Model answer\n\n**Q (3m, 2023):** The **scalar (dot) product** of two vectors $\\vec A$ and $\\vec B$ is $\\vec A\\cdot\\vec B = AB\\cos\\theta$ — a scalar, maximum when the vectors are parallel and zero when perpendicular. *Example:* work done by a force, $W = \\vec F\\cdot\\vec s = Fs\\cos\\theta$. The **vector (cross) product** is $\\vec A\\times\\vec B = AB\\sin\\theta\\ \\hat n$ — a vector of magnitude $AB\\sin\\theta$ directed perpendicular to both vectors by the right-hand rule, and it anticommutes ($\\vec A\\times\\vec B = -\\vec B\\times\\vec A$). *Example:* torque about a point, $\\vec\\tau = \\vec r\\times\\vec F$.\n\n### 5.3 Common examination mistakes\n\n1. Using cos for the cross product or sin for the dot product — cos pairs with dot, sin with cross.\n2. Saying the cross product \"commutes\" — it **anticommutes**; the order fixes the direction.\n3. Forgetting the right-hand-rule direction when only the magnitude is asked — state both.\n4. Treating the dot product's result as a vector.\n5. Mixing component formulas: dot adds products of like components; cross needs the determinant form."
+  ],
+  "summary": [
+    "Collinear and non-collinear vectors, coplanar and non-coplanar vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "The triangle, parallelogram and polygon laws are the graphical and analytical foundations of vector addition. All three lead to the master resultant formula $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}(Q\\sin\\theta/(P+Q\\cos\\theta))$. Special cases ($0°$, $90°$, $180°$, equal vectors, 120°) cover most NEB numericals, while equilibrium problems use the closed polygon and Lami's theorem. The equilibrant ($-\\vec{R}$) balances the system. These laws are the working tools behind statics, navigation, and force analysis throughout physics.",
+    "Vectors multiply in two ways. The **dot product**, $\\vec A\\cdot\\vec B = AB\\cos\\theta$, yields a scalar measuring alignment — zero for perpendicular vectors, maximal for parallel ones; it computes work ($W = \\vec F\\cdot\\vec s$), power and flux, extracts components, and gives the angle between vectors via $\\cos\\theta = \\vec A\\cdot\\vec B/AB$. The **cross product**, $\\vec A\\times\\vec B = AB\\sin\\theta\\,\\hat n$, yields a vector perpendicular to both by the right-hand rule — zero for parallel vectors, maximal for perpendicular ones, equal in size to the parallelogram area, and anticommutative; it computes torque ($\\vec\\tau = \\vec r\\times\\vec F$), angular momentum and magnetic force. Dot asks \"how much along\"; cross asks \"how much around\" — cos and sin, scalar and vector, commute and anticommute."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Scalars are specified by magnitude alone while vectors require magnitude and direction and obey vector addition.",
+    "Two vectors are equal only when they have the same magnitude and the same direction regardless of their points of application.",
+    "Statement 1: Two vectors are added by the triangle law; the resultant runs from the free tail to the free head in the head-to-tail construction.",
+    "Statement 2: The diagonal of the parallelogram through the common origin represents the resultant of two vectors drawn from that origin.",
+    "Statement 3: If the vector polygon closes, the resultant is zero and the body is in equilibrium.",
+    "Statement 4: The magnitude of the resultant of two vectors lies between their difference and their sum for every angle.",
+    "\"Dot asks 'how much along', cross asks 'how much around'.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Physical quantities are classified by whether they require direction for a complete description. **Scalar quantities** have only magnitude and obey the ordinary rules of algebra (e.g., distance, speed, mass, energy). **Vector quantities** have both magnitude and direction and obey vector algebra (e.g., displacement, velocity, force, acceleration)."
+      },
+      {
+        "type": "definition",
+        "content": "**Scalar quantity**: a physical quantity specified completely by its magnitude alone. Examples include **mass** ($m = 5\\,\\text{kg}$), **temperature** ($T = 300\\,\\text{K}$), **speed** ($v = 60\\,\\text{km/h}$), and **energy** ($E = 500\\,\\text{J}$). Scalars add like ordinary numbers."
+      },
+      {
+        "type": "definition",
+        "content": "**Key distinction**: speed is a scalar (magnitude only), while velocity is a vector (magnitude + direction). You can travel at $60\\,\\text{km/h}$ in any direction, but a velocity of $60\\,\\text{km/h}$ east is fundamentally different from $60\\,\\text{km/h}$ north."
+      },
+      {
+        "type": "fact",
+        "content": "A **free vector** can be translated parallel to itself without changing its physical meaning — only magnitude and direction matter. A **bound vector** (e.g., the velocity of a specific particle) is tied to a particular point in space."
+      },
+      {
+        "type": "fact",
+        "content": "Scalars follow standard algebraic rules: $a + b = b + a$ and $(a + b) + c = a + (b + c)$. Vectors also follow these commutative and associative laws of addition, but vector multiplication has two distinct types: dot product and cross product."
+      },
+      {
+        "type": "fact",
+        "content": "In physics, vectors are not optional notation — they encode information that scalars cannot. Force applied in the wrong direction produces a completely different effect, even if the magnitude is the same."
+      },
+      {
+        "type": "fact",
+        "content": "Vectors were formalized in the 19th century by **Josiah Willard Gibbs** and **Oliver Heaviside**, who separated vector analysis from quaternion calculus, making it the standard language of physics and engineering."
+      },
+      {
+        "type": "fact",
+        "content": "When adding scalars: $5\\,\\text{kg} + 3\\,\\text{kg} = 8\\,\\text{kg}$. When adding vectors, direction matters: a $5\\,\\text{N}$ force east plus a $3\\,\\text{N}$ force west gives $2\\,\\text{N}$ east, not $8\\,\\text{N}$."
+      },
+      {
+        "type": "definition",
+        "content": "**Physical significance check**: any quantity that is added according to the triangle/parallelogram law of vectors is a vector quantity. Electric current, despite having direction, is a scalar because it does not obey vector addition rules."
+      },
+      {
+        "type": "definition",
+        "content": "**Invariance under coordinate rotation**: a scalar is invariant under rotation of axes — its value doesn't change. A vector's components change, but its magnitude and physical direction remain the same. This is the fundamental difference: scalars are rank-0 tensors, vectors are rank-1 tensors."
+      },
+      {
+        "type": "definition",
+        "content": "**Temperature vs temperature gradient**: temperature is a scalar, but the temperature gradient $\\nabla T$ is a vector pointing in the direction of greatest temperature increase. This illustrates how spatial variation of a scalar field produces a vector field."
+      },
+      {
+        "type": "definition",
+        "content": "**Linear vs angular quantities**: displacement, velocity, acceleration, force, momentum are polar vectors (true vectors). Angular displacement, angular velocity, angular acceleration, torque, angular momentum are axial vectors (pseudovectors) — they behave differently under reflection."
+      },
+      {
+        "type": "definition",
+        "content": "**Pressure vs stress**: pressure is a scalar (normal force per unit area, same in all directions). Stress is a tensor (has 9 components in 3D). Normal stress is pressure-like, shear stress has direction. In fluids at rest, pressure is the only stress."
+      },
+      {
+        "type": "definition",
+        "content": "**Vector fields vs scalar fields**: a scalar field assigns a number to each point in space (temperature, pressure, potential). A vector field assigns a vector to each point (velocity field, electric field, gravitational field). The gradient of a scalar field is a vector field."
+      },
+      {
+        "type": "fact",
+        "content": "**Scalars vs vectors (classified)**\n\n| Property | Scalar | Vector |\n|---|---|---|\n| Definition | Magnitude only | Magnitude + direction |\n| Examples | Mass, time, energy, temperature | Force, velocity, momentum |\n| Addition | Arithmetic | Triangle/parallelogram laws |\n| Fields | Scalar field assigns a number | Vector field assigns an arrow |"
+      },
+      {
+        "type": "fact",
+        "content": "**Types of vectors (classified)**\n\n| Type | Meaning | Example |\n|---|---|---|\n| Unit vector | Magnitude 1, direction only | î, ĵ, k̂ |\n| Equal vectors | Same magnitude and direction | Parallel arrows |\n| Free vector | Movable, same effect anywhere | Pure direction arrows |\n| Position vector | From origin to point | r = xî + yĵ |"
+      },
+      {
+        "type": "fact",
+        "content": "**Vector types — classified**\n\n| Type | Definition | Example |\n|---|---|---|\n| Unit vector | Magnitude one | Direction marker |\n| Position vector | From origin to point | r = xi + yj |\n| Null vector | Zero magnitude, any direction | Result of equal opposites |"
+      },
+      {
+        "type": "fact",
+        "content": "A vector has magnitude and direction (displacement, velocity, force); a scalar has magnitude only (mass, time). Vectors add by the triangle, parallelogram or polygon law. Any vector splits into perpendicular components (Ax = A cos θ, Ay = A sin θ) which is how projectile problems are solved. The scalar (dot) product gives work; the vector (cross) product gives torque and magnetic force."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Vector addition (Wikimedia Commons)\n\n![Vector addition (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Vector_addition.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "**The three addition laws** answer one question — 'what is the single vector that has the same effect as several together?' (1) **Triangle law** (two vectors): place them head-to-tail; the resultant runs from the free tail to the free head. (2) **Parallelogram law** (two vectors from one point): draw both from a common origin; the diagonal through that origin is the resultant. (3) **Polygon law** (three or more): place all head-to-tail in order; the closing side taken in reverse is the resultant."
+      },
+      {
+        "type": "fact",
+        "content": "**Bounds on the resultant:** $|P - Q| \\le R \\le P + Q$ for any angle — a quick sanity check and a frequent MCQ. For three vectors, $R$ lies between the sum and appropriate differences; a closed triangle guarantees $R = 0$."
+      },
+      {
+        "type": "fact",
+        "content": "**Choosing a method:** (1) two vectors with a known angle → master formula; (2) perpendicular components → Pythagoras; (3) three or more vectors, roughly at right angles → component method; (4) checking equilibrium → closed polygon / Lami's theorem; (5) graphical answer required → scale drawing (parallelogram or polygon)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** state and prove the triangle/parallelogram law; derive $R$ and $\\alpha$; solve numericals on resultant and equilibrium; state Lami's theorem; define equilibrant; find the angle between two equal vectors whose resultant equals either vector ($120°$)."
+      },
+      {
+        "type": "fact",
+        "content": "**Dot vs cross product (classified)**\n\n| Property | Dot product (A·B) | Cross product (A×B) |\n|---|---|---|\n| Result | Scalar | Vector |\n| Magnitude | AB cosθ | AB sinθ |\n| Zero when | Perpendicular | Parallel |\n| Max when | Parallel | Perpendicular |\n| Use | Work, power | Torque, magnetic force |"
+      },
+      {
+        "type": "fact",
+        "content": "**Product identities**\n\n| Identity | Statement | Use |\n|---|---|---|\n| Commutativity | A·B = B·A; A×B = −B×A | Order matters in cross |\n| Distribution | Over addition for both | Expanding |\n| |A×B|² + (A·B)² = A²B² | Lagrange identity | Angle derivation |\n| Unit vectors | î·î = 1, î×î = 0 | Component algebra |"
+      },
+      {
+        "type": "fact",
+        "content": "**Two products — classified side by side**\n\n| Feature | Dot product | Cross product |\n|---|---|---|\n| Result | Scalar | Vector (perpendicular) |\n| Formula | AB cos(theta) | AB sin(theta) n-hat |\n| Zero when | Perpendicular | Parallel |\n| Commutative | Yes | No (anti) |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Two Ways to Multiply Vectors\n\nVectors refuse ordinary multiplication: $A \\times B$ is ambiguous until you decide what you want. The **dot (scalar) product** answers \"how much of A lies along B?\" — yielding a number. The **cross (vector) product** answers \"how much do A and B twist around each other?\" — yielding a perpendicular vector. Each has its own physics."
+      },
+      {
+        "type": "fact",
+        "content": "The distinction between scalars and vectors is one of the most fundamental classifications in all of physics. Every equation in mechanics, electromagnetism, and thermodynamics relies on knowing which quantities are vectors and which are scalars."
+      },
+      {
+        "type": "fact",
+        "content": "Gibbs and Heaviside independently developed modern vector analysis in the 1880s, stripping it from the more cumbersome quaternion system invented by Hamilton. This made physics education dramatically more accessible."
+      },
+      {
+        "type": "fact",
+        "content": "NEB exam tip: scalar/vector classification questions appear almost every year. Memorize the canonical lists: scalars (mass, energy, temperature, speed, distance, volume, density) and vectors (displacement, velocity, acceleration, force, momentum, weight)."
+      },
+      {
+        "type": "fact",
+        "content": "The concept of a vector extends far beyond physics — in mathematics, vectors represent elements of any vector space, including polynomials, functions, and complex numbers. The physics definition is a specific application of this broader mathematical idea."
+      },
+      {
+        "type": "fact",
+        "content": "Air traffic controllers use vector addition continuously: the aircraft's velocity relative to the ground equals its airspeed vector plus the wind velocity vector. A 500 km/h plane heading north into a 100 km/h west wind has a ground track of roughly 510 km/h at 11.3° west of north."
+      },
+      {
+        "type": "fact",
+        "content": "Work is defined as the dot product of force and displacement ($W = \\vec{F}\\cdot\\vec{d}$), which is inherently a scalar. This is why energy, despite being associated with directional forces, is a scalar quantity."
+      },
+      {
+        "type": "fact",
+        "content": "In NEB numerical problems involving resultants, remember the three special cases: parallel ($\\theta=0°, R=P+Q$), perpendicular ($\\theta=90°, R=\\sqrt{P^2+Q^2}$), and anti-parallel ($\\theta=180°, R=|P-Q|$). These cover roughly half of all exam problems."
+      },
+      {
+        "type": "fact",
+        "content": "The zero vector $\\vec{0}$ is unique: it is the only vector with undefined direction, and it is parallel to every vector (since $\\vec{0} \\times \\vec{A} = \\vec{0}$ for any $\\vec{A}$)."
+      },
+      {
+        "type": "fact",
+        "content": "The parallelogram of forces was stated by Isaac Newton in the *Principia* (1687); Simon Stevin had already used the triangle of forces for inclined-plane problems a century earlier."
+      },
+      {
+        "type": "fact",
+        "content": "Surveyors' 'traverse closure' is the polygon law in action: after measuring a circuit of angles and distances, the failure of the final polygon to close (closure error) quantifies the survey's accuracy."
+      },
+      {
+        "type": "fact",
+        "content": "Structural engineers analyse every truss joint with the polygon law (method of joints) — if the force polygon at a joint doesn't close, the structure fails."
+      },
+      {
+        "type": "fact",
+        "content": "Three mutually perpendicular unit vectors $\\hat{i}, \\hat{j}, \\hat{k}$ plus the polygon law let any 3D force system be reduced to three scalar equations — the basis of all statics software."
+      },
+      {
+        "type": "fact",
+        "content": "The right-hand rule: curl fingers from A⃗ to B⃗ and the thumb gives the direction of A⃗×B⃗ — the same rule that fixes angular velocity and magnetic force directions."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Vector quantity**: a physical quantity that requires both magnitude and direction for complete specification, and which obeys the triangle law of vector addition. Examples: **displacement** $\\vec{s}$, **velocity** $\\vec{v}$, **acceleration** $\\vec{a}$, **force** $\\vec{F}$. Vectors are written with an arrow, e.g. $\\vec{A}$."
+      },
+      {
+        "type": "formula",
+        "content": "A vector is represented graphically by a **directed line segment** — the length of the arrow represents the magnitude and the arrowhead indicates the direction. The **magnitude** (or modulus) of $\\vec{A}$ is denoted $|\\vec{A}|$ or simply $A$, and is always a non-negative scalar."
+      },
+      {
+        "type": "formula",
+        "content": "**Position vector**: the vector from the origin $O$ to a point $P(x, y, z)$ is $\\vec{r} = x\\hat{i} + y\\hat{j} + z\\hat{k}$. It specifies the location of point $P$ relative to the origin and is fundamental in describing motion."
+      },
+      {
+        "type": "formula",
+        "content": "**Displacement vs distance**: distance is the total path length traveled (scalar), while displacement is the straight-line change in position from initial to final point (vector). For a round trip, distance $> 0$ but displacement $= \\vec{0}$."
+      },
+      {
+        "type": "formula",
+        "content": "Two vectors are **equal** if and only if they have the same magnitude and the same direction. Thus $\\vec{A} = \\vec{B}$ implies $|\\vec{A}| = |\\vec{B}|$ and their directions coincide, regardless of where they are positioned."
+      },
+      {
+        "type": "formula",
+        "content": "**Dimensional formula** of a vector matches its physical quantity: velocity vector $[\\vec{v}] = LT^{-1}$, force vector $[\\vec{F}] = MLT^{-2}$. The direction component is dimensionless."
+      },
+      {
+        "type": "formula",
+        "content": "The **negative of a vector** $\\vec{A}$ is $-\\vec{A}$: it has the same magnitude as $\\vec{A}$ but points in the opposite direction. If $\\vec{A}$ points east, $-\\vec{A}$ points west."
+      },
+      {
+        "type": "formula",
+        "content": "Scalars can be zero (e.g., mass $= 0$ is unphysical but temperature $= 0\\,\\text{K}$ is the absolute zero). Vectors can be **zero vectors** $\\vec{0}$ (null vector) — a vector with zero magnitude and indeterminate direction."
+      },
+      {
+        "type": "formula",
+        "content": "**Work is a scalar from vector dot product**: work $W = \\vec{F} \\cdot \\vec{d}$ is a scalar because the dot product of two vectors is a scalar. The angle between force and displacement determines the sign — positive work when force aids motion, negative when it opposes."
+      },
+      {
+        "type": "formula",
+        "content": "**Power is scalar, force is vector**: power $P = \\vec{F} \\cdot \\vec{v}$ is the rate of doing work — a scalar. It depends on the component of force along velocity. A force perpendicular to velocity does zero work and delivers zero power."
+      },
+      {
+        "type": "formula",
+        "content": "**Area is a vector in 3D**: an oriented surface area is represented by a vector $\\vec{A} = A\\hat{n}$ perpendicular to the surface. This is essential for flux calculations: electric flux $\\Phi_E = \\vec{E} \\cdot \\vec{A}$, magnetic flux $\\Phi_B = \\vec{B} \\cdot \\vec{A}$."
+      },
+      {
+        "type": "formula",
+        "content": "**Density vs mass**: mass is a scalar (extensive property). Density is a scalar (intensive property). Neither has direction. Mass flow rate $\\dot{m}$ is a scalar, but mass flux $\\vec{j}_m = \\rho \\vec{v}$ is a vector."
+      },
+      {
+        "type": "formula",
+        "content": "**Energy is always scalar**: kinetic energy $K = \\frac{1}{2}mv^2 = \\frac{1}{2}m(\\vec{v}\\cdot\\vec{v})$ is scalar because it depends on speed squared. Potential energy is scalar. Total mechanical energy is scalar. No form of energy is a vector."
+      },
+      {
+        "type": "formula",
+        "content": "**Scalars and vectors:** a scalar has only magnitude (mass, time, speed, energy, temperature); a vector has magnitude AND direction (displacement, velocity, force, momentum, electric field). Vectors are written $\\vec{A}$ or bold **A**, with magnitude $|\\vec{A}| = A$."
+      },
+      {
+        "type": "formula",
+        "content": "**The master formula** (obtained from either the triangle or parallelogram derivation): $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$ with direction $\\alpha = \\tan^{-1}\\!\\left(\\dfrac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$. Every special case follows from it."
+      },
+      {
+        "type": "formula",
+        "content": "**Special cases from the master formula:** $\\theta = 0°$: $R_{max} = P + Q$; $\\theta = 90°$: $R = \\sqrt{P^2+Q^2}$ (Pythagoras); $\\theta = 180°$: $R_{min} = |P - Q|$; $P = Q$: $R = 2P\\cos(\\theta/2)$ and the resultant bisects the angle; $P = Q$, $\\theta = 120°$: $R = P$ — three equal forces at 120° are in equilibrium."
+      },
+      {
+        "type": "formula",
+        "content": "**Equilibrium:** vectors placed head-to-tail that close into a polygon give $\\vec{R} = \\vec{0}$ — the body is in equilibrium. For three concurrent forces this is the triangle of forces; quantitatively, **Lami's theorem**: $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$ (each force over the sine of the angle between the other two)."
+      },
+      {
+        "type": "formula",
+        "content": "**Resultant vs equilibrant:** the resultant $\\vec{R}$ replaces all vectors; the equilibrant $\\vec{E} = -\\vec{R}$ balances them. Equal magnitude, opposite direction — a favourite 2-mark definition pair in NEB."
+      },
+      {
+        "type": "formula",
+        "content": "**Resolution connects the laws:** for many vectors the fastest route is resolving each into $x$ and $y$ components, then $R_x = \\sum F_{ix}$, $R_y = \\sum F_{iy}$, $R = \\sqrt{R_x^2 + R_y^2}$. The polygon law is the graphical twin of this algebraic method."
+      },
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2023)\n\n### 2.1 Scalar (dot) product\n\n$$\\vec A \\cdot \\vec B = AB\\cos\\theta$$\n- Result: a **scalar**; maximum when parallel ($\\cos 0 = 1$), zero when perpendicular, negative when θ > 90°.\n- Component extraction: $A_x = \\vec A \\cdot \\hat i$.\n- Commutative: $\\vec A\\cdot\\vec B = \\vec B\\cdot\\vec A$.\n- In components: $\\vec A\\cdot\\vec B = A_xB_x + A_yB_y + A_zB_z$.\n- Angle between vectors: $\\cos\\theta = \\dfrac{\\vec A\\cdot\\vec B}{AB}$.\n\n**Physics examples:** work $W = \\vec F\\cdot\\vec s$; power $P = \\vec F\\cdot\\vec v$; magnetic flux $\\phi = \\vec B\\cdot\\vec A$.\n\n### 2.2 Vector (cross) product\n\n$$\\vec A \\times \\vec B = AB\\sin\\theta\\ \\hat n$$\n- Result: a **vector** of magnitude $AB\\sin\\theta$, direction $\\hat n$ **perpendicular to both** by the right-hand rule (curl from $\\vec A$ to $\\vec B$; thumb gives $\\hat n$).\n- **Anti-commutative:** $\\vec A\\times\\vec B = -\\vec B\\times\\vec A$.\n- Zero when parallel ($\\sin 0 = 0$); maximum when perpendicular.\n- Magnitude equals the **area of the parallelogram** formed by A and B.\n\n**Physics examples:** torque $\\vec\\tau = \\vec r\\times\\vec F$; angular momentum $\\vec L = \\vec r\\times\\vec p$; magnetic force $\\vec F = q\\vec v\\times\\vec B$.\n\n### 2.3 Comparison table\n\n| Property | Dot product | Cross product |\n|---|---|---|\n| Result | Scalar | Vector (perpendicular to both) |\n| Formula | $AB\\cos\\theta$ | $AB\\sin\\theta\\ \\hat n$ |\n| Zero when | Perpendicular (θ = 90°) | Parallel (θ = 0° or 180°) |\n| Maximum when | Parallel | Perpendicular |\n| Commutative? | Yes | No — it anticommutes |\n| Examples | Work, power, flux | Torque, angular momentum, magnetic force |"
+      },
+      {
+        "type": "formula",
+        "content": "## 3. Worked Numericals\n\n**Q1:** Find the angle between $\\vec A = 2\\hat i + 3\\hat j$ and $\\vec B = 4\\hat i - \\hat j$.\n$\\vec A\\cdot\\vec B = 8 - 3 = 5$; $A = \\sqrt{13} = 3.61$; $B = \\sqrt{17} = 4.12$.\n$\\cos\\theta = 5/(3.61 \\times 4.12) = 5/14.9 = 0.336 → \\theta ≈ 70.4°$.\n\n**Q2:** Find $|\\vec A\\times\\vec B|$ for $A = 5$, $B = 3$, θ = 30°.\n$|\\vec A\\times\\vec B| = 5 \\times 3 \\times \\sin 30° = 7.5$ (direction perpendicular to both by the right-hand rule).\n\n**Q3:** Show $\\hat i\\times\\hat j = \\hat k$, $\\hat j\\times\\hat k = \\hat i$, $\\hat k\\times\\hat i = \\hat j$ — cyclic; reversing the order flips the sign ($\\hat j\\times\\hat i = -\\hat k$). Dot products: $\\hat i\\cdot\\hat i = 1$, $\\hat i\\cdot\\hat j = 0$."
+      },
+      {
+        "type": "formula",
+        "content": "## 4. Conceptual Relationships\n\n- **To Topic 3:** the dot product generalises \"component of A along B\"; the cross product's parallelogram area echoes the parallelogram law.\n- **To Topic 4:** $A_x = \\vec A\\cdot\\hat i$ — resolution is dot products with unit vectors.\n- **To Work/Energy (Unit 5):** work is a dot product — only the force component along displacement counts.\n- **To Circular Motion/Rotation:** torque and angular momentum are cross products — the reason their directions follow the right-hand rule."
+      },
+      {
+        "type": "formula",
+        "content": "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Vectors | Products | Define scalar product (dot product) and vector product (cross product) of two vectors. Give one example of each in physics. | 3 | Definition |\n\n### 5.2 Model answer\n\n**Q (3m, 2023):** The **scalar (dot) product** of two vectors $\\vec A$ and $\\vec B$ is $\\vec A\\cdot\\vec B = AB\\cos\\theta$ — a scalar, maximum when the vectors are parallel and zero when perpendicular. *Example:* work done by a force, $W = \\vec F\\cdot\\vec s = Fs\\cos\\theta$. The **vector (cross) product** is $\\vec A\\times\\vec B = AB\\sin\\theta\\ \\hat n$ — a vector of magnitude $AB\\sin\\theta$ directed perpendicular to both vectors by the right-hand rule, and it anticommutes ($\\vec A\\times\\vec B = -\\vec B\\times\\vec A$). *Example:* torque about a point, $\\vec\\tau = \\vec r\\times\\vec F$.\n\n### 5.3 Common examination mistakes\n\n1. Using cos for the cross product or sin for the dot product — cos pairs with dot, sin with cross.\n2. Saying the cross product \"commutes\" — it **anticommutes**; the order fixes the direction.\n3. Forgetting the right-hand-rule direction when only the magnitude is asked — state both.\n4. Treating the dot product's result as a vector.\n5. Mixing component formulas: dot adds products of like components; cross needs the determinant form."
+      },
+      {
+        "type": "formula",
+        "content": "Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)"
+      },
+      {
+        "type": "formula",
+        "content": "Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction"
+      },
+      {
+        "type": "formula",
+        "content": "Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)"
+      },
+      {
+        "type": "formula",
+        "content": "Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$"
+      },
+      {
+        "type": "formula",
+        "content": "Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$"
+      },
+      {
+        "type": "formula",
+        "content": "Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$"
+      },
+      {
+        "type": "formula",
+        "content": "Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1."
+      }
+    ],
+    "definitions": [
+      {
+        "type": "definition",
+        "content": "**Scalar quantity**: a physical quantity specified completely by its magnitude alone. Examples include **mass** ($m = 5\\,\\text{kg}$), **temperature** ($T = 300\\,\\text{K}$), **speed** ($v = 60\\,\\text{km/h}$), and **energy** ($E = 500\\,\\text{J}$). Scalars add like ordinary numbers."
+      },
+      {
+        "type": "definition",
+        "content": "**Key distinction**: speed is a scalar (magnitude only), while velocity is a vector (magnitude + direction). You can travel at $60\\,\\text{km/h}$ in any direction, but a velocity of $60\\,\\text{km/h}$ east is fundamentally different from $60\\,\\text{km/h}$ north."
+      },
+      {
+        "type": "definition",
+        "content": "**Physical significance check**: any quantity that is added according to the triangle/parallelogram law of vectors is a vector quantity. Electric current, despite having direction, is a scalar because it does not obey vector addition rules."
+      },
+      {
+        "type": "definition",
+        "content": "**Invariance under coordinate rotation**: a scalar is invariant under rotation of axes — its value doesn't change. A vector's components change, but its magnitude and physical direction remain the same. This is the fundamental difference: scalars are rank-0 tensors, vectors are rank-1 tensors."
+      },
+      {
+        "type": "definition",
+        "content": "**Temperature vs temperature gradient**: temperature is a scalar, but the temperature gradient $\\nabla T$ is a vector pointing in the direction of greatest temperature increase. This illustrates how spatial variation of a scalar field produces a vector field."
+      },
+      {
+        "type": "definition",
+        "content": "**Linear vs angular quantities**: displacement, velocity, acceleration, force, momentum are polar vectors (true vectors). Angular displacement, angular velocity, angular acceleration, torque, angular momentum are axial vectors (pseudovectors) — they behave differently under reflection."
+      },
+      {
+        "type": "definition",
+        "content": "**Pressure vs stress**: pressure is a scalar (normal force per unit area, same in all directions). Stress is a tensor (has 9 components in 3D). Normal stress is pressure-like, shear stress has direction. In fluids at rest, pressure is the only stress."
+      },
+      {
+        "type": "definition",
+        "content": "**Vector fields vs scalar fields**: a scalar field assigns a number to each point in space (temperature, pressure, potential). A vector field assigns a vector to each point (velocity field, electric field, gravitational field). The gradient of a scalar field is a vector field."
+      }
+    ],
+    "confusions": [
+      {
+        "misconception": "Distance is the same as displacement",
+        "clarification": "Distance is the total path length (scalar, always positive). Displacement is the straight-line change in position (vector, can be zero even after traveling far). They are equal only for straight-line motion without reversal."
+      },
+      {
+        "misconception": "Speed and velocity are the same",
+        "clarification": "Speed is the scalar rate of distance covered ($v = d/t$). Velocity is the vector rate of displacement ($\\vec{v} = \\Delta\\vec{r}/\\Delta t$). Speed is the magnitude of velocity — $v = |\\vec{v}|$."
+      },
+      {
+        "misconception": "All quantities with direction are vectors",
+        "clarification": "A quantity must also obey vector addition (triangle law) to be a vector. Electric current has direction but adds algebraically, so it is a scalar. Stress has direction but is a tensor, not a vector."
+      },
+      {
+        "misconception": "A vector's position in space matters for equality",
+        "clarification": "Two vectors are equal if they have the same magnitude and direction, regardless of where they are drawn. A free vector can be translated parallel to itself without changing its identity."
+      },
+      {
+        "misconception": "Zero magnitude means the vector has no direction at all",
+        "clarification": "The zero vector $\\vec{0}$ has zero magnitude but its direction is conventionally considered indeterminate. It is the additive identity — $\\vec{A} + \\vec{0} = \\vec{A}$."
+      },
+      {
+        "misconception": "Mass is a vector because it has magnitude",
+        "clarification": "Mass is purely a scalar; it has magnitude but no direction. The idea of 'mass in a direction' is physically meaningless."
+      },
+      {
+        "misconception": "Temperature difference is a vector because it has direction (hot to cold)",
+        "clarification": "Temperature difference is a scalar. While heat flows from hot to cold, that flow direction is described by the heat flux vector, not the temperature difference itself."
+      },
+      {
+        "misconception": "Any rotating quantity must be a vector",
+        "clarification": "Finite rotations do not commute and therefore are not vectors. Only infinitesimal rotations obey vector addition rules. Angular velocity $\\vec{\\omega}$ is a vector because it represents an infinitesimal rotation rate."
+      },
+      {
+        "misconception": "Electric field intensity is a scalar because it has magnitude and direction",
+        "clarification": "Electric field $\\vec{E}$ is a vector. Electric potential $V$ is a scalar. Don't confuse the field (vector) with the potential (scalar). The field is $\\vec{E} = -\\nabla V$, the gradient of the potential."
+      },
+      {
+        "misconception": "Pressure exerts force in one direction only",
+        "clarification": "Pressure is a scalar that acts equally in all directions. The force due to pressure on a surface element is $d\\vec{F} = -p\\,d\\vec{A}$ where $d\\vec{A}$ is the area vector perpendicular to the surface."
+      },
+      {
+        "misconception": "A vector's magnitude can be negative",
+        "clarification": "Magnitude is always non-negative ($|\\vec{A}| \\geq 0$). Negative components do not mean negative magnitude. The components $A_x, A_y, A_z$ can be negative, but $|\\vec{A}| = \\sqrt{A_x^2 + A_y^2 + A_z^2}$ is always positive."
+      },
+      {
+        "misconception": "Scalars obey vector addition",
+        "clarification": "Scalars obey ordinary algebraic addition, not vector addition. Two scalars add by simple arithmetic — $5\\,\\text{kg} + 3\\,\\text{kg} = 8\\,\\text{kg}$. No angle or direction is involved."
+      },
+      {
+        "misconception": "❌ 'The triangle law and parallelogram law give different resultants.' ✅ They are mathematically EQUIVALENT",
+        "clarification": "the triangle is half the parallelogram, so the same diagonal/resultant appears in both."
+      },
+      {
+        "misconception": "❌ Measuring the angle between the two sides INSIDE the parallelogram. ✅ $\\theta$ is the angle between the vectors placed TAIL-TO-TAIL at the common origin",
+        "clarification": "not the parallelogram's obtuse interior angle."
+      },
+      {
+        "misconception": "❌ 'The resultant of three vectors is always bigger than each.' ✅ Not necessarily",
+        "clarification": "vectors can partially or fully cancel; a closed polygon gives $\\vec{R} = \\vec{0}$, smaller than every individual magnitude."
+      },
+      {
+        "misconception": "❌ 'The equilibrant is another name for the resultant.' ✅ They are OPPOSITE",
+        "clarification": "equilibrant $\\vec{E} = -\\vec{R}$. Same magnitude, opposite direction — the force that balances the system."
+      },
+      {
+        "misconception": "Confusion about Scalar and vector products",
+        "clarification": "❌ Applying Lami's theorem to any three forces. ✅ Lami's theorem applies ONLY to three CONCURRENT forces IN EQUILIBRIUM; each force is divided by the sine of the angle between the OTHER two."
+      },
+      {
+        "misconception": "Confusion about Scalar and vector products",
+        "clarification": "❌ 'Adding vectors means adding magnitudes.' ✅ $|\\vec{P} + \\vec{Q}| \\ne P + Q$ in general; only the cross-term $2PQ\\cos\\theta$ distinguishes vector addition from arithmetic addition."
+      },
+      {
+        "misconception": "**Dot vs cross zero",
+        "clarification": "** the dot product vanishes for perpendicular vectors; the cross product vanishes for parallel vectors — opposite conditions."
+      },
+      {
+        "misconception": "**Area interpretation",
+        "clarification": "** |A⃗ × B⃗| is the parallelogram area with sides A and B; |A⃗ · B⃗| is not an area."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Classify quantities by asking 'does direction matter?' — work and speed are scalars; momentum and velocity are vectors.",
+    "Component method beats law-of-parallelogram for non-special angles: resolve, add, recombine.",
+    "Exam Tip 1: Focus on numerical problems from Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+    "Exam Tip 2: Practice previous year questions on Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+    "Exam Tip 4: Learn the derivations for Collinear and non-collinear vectors, coplanar and non-coplanar vectors thoroughly",
+    "Exam Tip 5: Review common mistakes related to Collinear and non-collinear vectors, coplanar and non-coplanar vectors",
+    "Trick 1: 'Resultant equals either vector' + 'equal vectors' ⇒ angle 120° instantly.",
+    "Trick 2: For max/min resultant MCQs: $R_{max} = P+Q$ at 0°, $R_{min} = |P-Q|$ at 180°.",
+    "Trick 3: Perpendicular vectors ⇒ drop straight to Pythagoras; don't write the full formula.",
+    "Trick 4: In Lami's theorem problems, compute the three angles as 180° minus the geometry angles first — the sine values then fall out.",
+    "Trick 5: To test equilibrium quickly, resolve into components: both $\\sum F_x = 0$ and $\\sum F_y = 0$ must hold.",
+    "Exam Tip 1: The parallelogram-law derivation (with figure, perpendicular drop, and the $\\sin^2+\\cos^2=1$ step) is a guaranteed derivation question — rehearse it in full written form.",
+    "Exam Tip 2: Numericals often combine resolution with the polygon law: resolve first, add components, only then quote $R$ and $\\alpha$.",
+    "Exam Tip 3: In 'show that the system is in equilibrium' questions, demonstrate the closed polygon OR both component sums equal to zero.",
+    "Exam Tip 4: Always state the direction of the resultant (angle with a named vector) — magnitude alone loses a mark.",
+    "\"Dot-cos-scalar; cross-sin-vector — and cross flips sign when you swap.\"",
+    "Most-tested: the definition question (2023). Also expect numericals on the angle between vectors via the dot product."
+  ],
+  "timeSavers": [
+    "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity.",
+    "The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction.",
+    "Resultant of two equal vectors at θ bisects the angle — a handy shortcut.",
+    "Vector addition: triangle and parallelogram laws.",
+    "Parallelogram resultant: R = √(A² + B² + 2AB cos θ) — 3 N and 4 N at 90° give exactly 5 N; at 0° they give 7 N and at 180° they give 1 N, the whole range the formula spans.",
+    "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+    "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers.",
+    "Triangle, parallelogram and polygon laws are three views of the same addition rule — use whichever suits the number of vectors.",
+    "The cross-term $2PQ\\cos\\theta$ is what makes vector addition different from ordinary addition.",
+    "A closed polygon of vectors ⇒ zero resultant ⇒ equilibrium.",
+    "Lami's theorem works only for three concurrent forces in equilibrium.",
+    "The equilibrant equals the resultant in magnitude but points the opposite way.",
+    "For three or more vectors, the component method is usually faster than the graphical polygon.",
+    "Right-hand rule for cross-product direction — describe it in words in exam answers.",
+    "Dot: AB cosθ (scalar); cross: AB sinθ n̂ (vector).",
+    "Applications: work (dot), torque (cross).",
+    "Concept 1: Triangle law — head-to-tail addition; resultant is the closing vector.",
+    "Concept 2: Parallelogram law — diagonal through the common origin; analytically identical to the triangle law.",
+    "Concept 3: Polygon law — generalisation to any number of coplanar vectors; closure ⇒ equilibrium.",
+    "Concept 4: Resultant formula and its special cases ($0°$, $90°$, $180°$, equal vectors, 120°).",
+    "Concept 5: Lami's theorem and the equilibrant — the quantitative and graphical language of equilibrium.",
+    "Dot: A⃗·B⃗ = AB cos θ — scalar, commutative, zero at 90°; examples: work, power, flux.",
+    "Cross: A⃗×B⃗ = AB sin θ n̂ — perpendicular vector, anticommutes, zero at 0°/180°; examples: torque, angular momentum, magnetic force.",
+    "Component dot: A⃗·B⃗ = AₓBₓ + A_yB_y + A_zB_z; cos θ = A⃗·B⃗/(AB).",
+    "Verified PYQ: define dot and cross products with one physics example each (2023, 3m).",
+    "**cos for projection, sin for rotation:** the dot product measures alignment; the cross product measures perpendicular twist.",
+    "Scalars are specified by magnitude alone while vectors require magnitude and direction and obey vector addition.",
+    "Two vectors are equal only when they have the same magnitude and the same direction regardless of their points of application.",
+    "Statement 1: Two vectors are added by the triangle law; the resultant runs from the free tail to the free head in the head-to-tail construction.",
+    "Statement 2: The diagonal of the parallelogram through the common origin represents the resultant of two vectors drawn from that origin."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Collinear and non-collinear vectors, coplanar and non-coplanar vectors with suitable example.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Collinear and non-collinear vectors, coplanar and non-coplanar vectors.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Collinear and non-collinear vectors, coplanar and non-coplanar vectors.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Collinear and non-collinear vectors, coplanar and non-coplanar vectors.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Collinear and non-collinear vectors, coplanar and non-coplanar vectors?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. State the triangle law of vector addition and derive $R = \\sqrt{P^2+Q^2+2PQ\\cos\\theta}$.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Show that the parallelogram law and the triangle law are equivalent.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Two forces of 7 N and 5 N act at 60°. Find the magnitude and direction of the resultant.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. State Lami's theorem and use it to find the tensions in two strings supporting a 50 N weight at 45° each.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. Define the equilibrant of a system of forces and distinguish it from the resultant.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): Find the angle between A⃗ = 2î + 3ĵ and B⃗ = 4î − ĵ.** — A⃗·B⃗ = 8 − 3 = 5; A = √13 = 3.61; B = √17 = 4.12; cos θ = 5/14.9 = 0.336 → θ ≈ 70.4°.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "If |A + B| = |A − B|, then A and B are:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Antiparallel",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "Cosθ = 0.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A unit vector has magnitude:",
+      "options": [
+        "0",
+        "1",
+        "Varies",
+        "∞"
+      ],
+      "answer": "B",
+      "explanation": "Pure direction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Collinear and non-collinear vectors, coplanar and non-coplanar vectors is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two equal vectors have a resultant equal to either vector. The angle between them is:",
+      "options": [
+        "60°",
+        "90°",
+        "120°",
+        "180°"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The magnitude of the resultant of two forces P and Q is ALWAYS:",
+      "options": [
+        "Greater than P + Q",
+        "Between |P − Q| and P + Q",
+        "Equal to P + Q",
+        "Less than |P − Q|"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If a number of vectors are represented head-to-tail by the sides of a polygon, the resultant is represented by:",
+      "options": [
+        "The longest side",
+        "Any diagonal",
+        "The closing side taken in the opposite order",
+        "The sum of all sides' lengths"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Three concurrent forces in equilibrium satisfy:",
+      "options": [
+        "F₁ + F₂ = F₃ always",
+        "Lami's theorem",
+        "F₁F₂ = F₃",
+        "The polygon law cannot apply"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The equilibrant of a force system has magnitude equal to the resultant and direction:",
+      "options": [
+        "The same as the resultant",
+        "Opposite to the resultant",
+        "Perpendicular to the resultant",
+        "Undetermined"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A×A equals:",
+      "options": [
+        "A²",
+        "0",
+        "A",
+        "1"
+      ],
+      "answer": "B",
+      "explanation": "sin0 = 0.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Work is an example of:",
+      "options": [
+        "Cross product",
+        "Dot product",
+        "Tensor",
+        "Gradient"
+      ],
+      "answer": "B",
+      "explanation": "F·d scalar.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Scalar and vector products is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity.",
+      "The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction.",
+      "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+      "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers.",
+      "**Relation:** Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+      "**Relation:** Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+      "**Relation:** Position vector: r = xi + yj + zk; |r| = √(x² + y² + z²)",
+      "**Relation:** Master formula: $R = \\sqrt{P^2 + Q^2 + 2PQ\\cos\\theta}$",
+      "**Relation:** Direction: $\\alpha = \\tan^{-1}\\!\\left(\\frac{Q\\sin\\theta}{P + Q\\cos\\theta}\\right)$ from $\\vec{P}$",
+      "**Relation:** Equal vectors: $R = 2P\\cos(\\theta/2)$; $R = P$ when $\\theta = 120°$",
+      "**Relation:** Resultant bounds: |P − Q| ≤ R ≤ P + Q — 5 N and 3 N give 2 to 8 N; the bounds come straight from cos θ = ±1.",
+      "**Relation:** Lami's theorem (equilibrium of 3 concurrent forces): $\\frac{F_1}{\\sin\\alpha} = \\frac{F_2}{\\sin\\beta} = \\frac{F_3}{\\sin\\gamma}$"
+    ],
+    "saq5Marks": [
+      "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity.",
+      "The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction.",
+      "Resultant of two equal vectors at θ bisects the angle — a handy shortcut.",
+      "**Key relation:** Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+      "**Key relation:** Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction"
+    ],
+    "laq8Marks": [
+      "Scalars carry magnitude only (mass 5 kg, energy 20 J); vectors carry magnitude AND direction (velocity 5 m/s north) — direction is the entire difference between speed and velocity.",
+      "The unit vector is pure direction: â = a/|a| — every vector decomposes into magnitude × unit vector; the zero vector is the exception with arbitrary direction.",
+      "Resultant of two equal vectors at θ bisects the angle — a handy shortcut.",
+      "**Key relation:** Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)",
+      "**Key relation:** Null vector: a + (−a) = 0 — magnitude zero, arbitrary direction",
+      "Scalars add arithmetically (mass, time, energy); vectors add geometrically (displacement, force, velocity) — the entire chapter is this distinction's consequences.",
+      "Angle between vectors is measured TAIL to TAIL — a common diagram error that flips sign answers.",
+      "**Relation:** Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction)"
+    ],
+    "mcqCheck": {
+      "question": "If |A + B| = |A − B|, then A and B are:",
+      "options": [
+        "Parallel",
+        "Perpendicular",
+        "Antiparallel",
+        "Equal"
+      ],
+      "answer": "B",
+      "explanation": "Cosθ = 0."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: If |A + B| = |A − B|, then A and B are:",
+    "saq": "5-mark SAQ: Collinear and non-collinear vectors, coplanar and non-coplanar vectors is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Vector classification: collinear (parallel/antiparallel lines), coplanar (same plane), unit (â = a/|a|), equal (same magnitude + direction). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Scalar and vector products\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 4,
+    "authoredNotesMerged": 64,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/vectors/01-scalars-and-vectors.json",
+      "content/notes/concepts/class-11/physics/vectors/03-scalar-vector-products.json",
+      "content/notes/concepts/class-11/physics/vectors/03-scalar-and-vector-products.json"
+    ]
+  },
+  "emptySlots": []
+}

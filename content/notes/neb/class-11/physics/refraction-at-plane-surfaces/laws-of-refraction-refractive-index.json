@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "refraction-at-plane-surfaces",
+  "unitTitle": "Refraction at Plane Surfaces",
+  "topicSlug": "laws-of-refraction-refractive-index",
+  "topicTitle": "Laws of refraction: refractive index",
+  "syllabusOrder": 70,
+  "neb": {
+    "priorityScore": 58,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 4,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Wave and Optics",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/01-laws-of-refraction-and-refractive-index.json",
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/01-laws-refraction-refractive-index.json",
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/01-laws-of-refraction-refractive-index.json"
+    ],
+    "noteArchives": [
+      "refraction-at-plane-surfaces/01-laws-of-refraction-and-refractive-index.json",
+      "refraction-at-plane-surfaces/01-laws-of-refraction-refractive-index.json",
+      "refraction-at-plane-surfaces/01-laws-refraction-refractive-index.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/refraction-at-plane-surfaces/topics/laws-of-refraction-refractive-index",
+    "legendHref": "/legend/class-11-notes/physics/refraction-at-plane-surfaces/laws-of-refraction-refractive-index",
+    "exercisesHref": "/class-11-notes/physics/chapters/refraction-at-plane-surfaces/topics/laws-of-refraction-refractive-index/exercises"
+  },
+  "notes": [
+    "**Snell's law (First law of refraction):** When light passes obliquely from one medium to another, $\\frac{\\sin i}{\\sin r} = \\text{constant} = \\frac{n_2}{n_1}$, where $i$ is the angle of incidence, $r$ is the angle of refraction, and $n_1$, $n_2$ are the refractive indices of the first and second media respectively. This law is the basis of all refraction phenomena.",
+    "### Deep dive: why light bends — speed change at the boundary\n\nRefraction happens because light travels slower in a medium ($v = c/n$); crossing into glass at an angle bends the ray toward the normal, exactly as a marching band slows on one side and wheels around. Snell's law $n_1\\sin i = n_2\\sin r$ follows from Fermat's principle of least time. The refractive index depends on wavelength (dispersion), so blue bends more than red — prisms split white light. Two invariants connect the two media: $n_1 v_1 = n_2 v_2$ (frequency unchanged, wavelength scales as $\\lambda_n = \\lambda/n$) and $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$. When $\\sin\\theta$ on the dense side would exceed 1, refraction becomes impossible and total internal reflection takes over — the working principle of optical fibres.",
+    "**Refractive indices (sodium D line, 589 nm)**\n\n| Medium | n | Speed of light |\n|---|---|---|\n| Vacuum | 1 (exactly) | 3.00&#215;10&#8312; m/s |\n| Air | 1.0003 | &#8776; same as vacuum |\n| Water | 1.33 | 2.26&#215;10&#8312; m/s |\n| Crown glass | 1.52 | 1.97&#215;10&#8312; m/s |\n| Diamond | 2.42 | 1.24&#215;10&#8312; m/s |",
+    "**What changes and what does not across a boundary**\n\n| Quantity | Changes? | Relation |\n|---|---|---|\n| Frequency | no | set by the source |\n| Speed | yes | $v = c/n$ |\n| Wavelength | yes | $\\lambda_n = \\lambda/n$ |\n| Direction | yes (if oblique) | $n_1\\sin i = n_2\\sin r$ |",
+    "```svg Refraction at a plane surface — toward the normal in glass\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><rect x=\"0\" y=\"140\" width=\"640\" height=\"140\" fill=\"#eff6ff\"/><line x1=\"0\" y1=\"140\" x2=\"640\" y2=\"140\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"320\" y1=\"30\" x2=\"320\" y2=\"270\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M140 60 L 320 140\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M320 140 L 440 260\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"150\" y=\"50\" fill=\"#1d4ed8\">incident (air)</text><text x=\"450\" y=\"255\" fill=\"#166534\">refracted (glass)</text><text x=\"335\" y=\"55\" fill=\"#6b7280\">normal</text><text x=\"320\" y=\"275\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">n&#8321; sin i = n&#8322; sin r; slower medium bends the ray toward the normal</text></svg>\n```",
+    "**Refractive index definition:** $n = \\frac{c}{v}$, where $c = 3.00 \\times 10^8\\,\\text{m/s}$ is the speed of light in vacuum and $v$ is its speed in the medium. Since $v < c$ always, $n > 1$ for all real materials. Higher $n$ means light travels slower in that medium.",
+    "**Relative refractive index:** $n_{21} = \\frac{n_2}{n_1} = \\frac{v_1}{v_2}$. This is the refractive index of medium 2 as seen from medium 1. When light enters a denser medium ($n_2 > n_1$), it bends TOWARD the normal. When entering a rarer medium, it bends AWAY from the normal.",
+    "**Laws of reflection (concurrent with refraction):** The incident ray, reflected ray, and normal all lie in the same plane. The angle of incidence equals the angle of reflection ($i = r$). These laws apply at both the reflecting and refracting surfaces.",
+    "**Dispersion of light:** White light splits into its constituent colors when refracted because different wavelengths travel at different speeds in a medium. Red (long λ) has $n_{red} < n_{blue}$ (short λ). This is why prisms disperse white light into a spectrum.",
+    "**Rainbow formation (primary rainbow):** Water droplets act as spherical prisms. Light enters, refracts, reflects once inside the droplet, then refracts again on exit. Red emerges at about 42° and violet at about 40° from the backscattering direction. The secondary rainbow (24°) forms from two internal reflections.",
+    "**Dispersive power of a material:** $\\omega = \\frac{n_F - n_C}{n_D}$, where $n_F$, $n_C$, $n_D$ are the refractive indices for blue (Fraunhofer F), red (Fraunhofer C), and yellow (Fraunhofer D, sodium D line) light respectively. Higher ω means more dispersion.",
+    "**Abbe number:** $V_D = \\frac{n_D - 1}{n_F - n_C}$. This is the reciprocal of dispersive power, scaled and shifted. Gases have $V_D \\gg 1$ (negligible dispersion). Crown glass has $V_D \\approx 60$, flint glass $V_D \\approx 30$.",
+    "**Limiting cases of Snell's law:** When $i = 0°$: $r = 0°$ (normal incidence, no bending). When $n_2 \\ll n_1$: the ray undergoes total internal reflection if $i > 90°$, which is impossible, so this explains why very high-index materials can guide light.",
+    "**Critical angle derivation:** At the critical angle, $r = 90°$, so $\\sin i_c = \\frac{1}{n_2/n_1} = \\frac{n_1}{n_2}$. In terms of refractive indices: $\\sin i_c = \\frac{n_{rarer}}{n_{denser}}$. For glass ($n = 1.52$): $i_c = \\arcsin(1/1.52) \\approx 41.1°$.",
+    "**Total Internal Reflection (TIR):** When $i > i_c$, no refracted ray exists. 100% of the light is reflected back into the denser medium. This is COMPLETELY different from ordinary reflection at a surface where typically 85-95% is reflected.",
+    "**NEB exam focus:** Apply Snell's law to find angles of incidence and refraction. Calculate refractive indices from speed of light data. Understand the conditions for TIR and calculate critical angles. Draw accurate ray diagrams showing refraction at plane surfaces.",
+    "**Evanescent wave and frustrated TIR:** Just below the critical angle, an evanescent wave penetrates the rarer medium and decays exponentially. If another medium is brought within ~1 wavelength, this wave can transfer energy — this is the principle behind atomic force microscopy and photon tunneling sensors.",
+    "**Practical applications — prisms:** At least 40° apex angle prisms rely on TIR (as in Porro prisms and binocular roof prisms). Right-angle prisms use TIR at two internal surfaces. This provides 100% reflection without coating, unlike mirrors which lose 10-15% per reflection.",
+    "**Astronomical applications — refractive index of air:** Even air has $n \\approx 1.0003$ at STP. This causes atmospheric refraction, making stars appear ~0.5° higher than their true positions. This effect must be corrected in precise astronomical measurements.",
+    "**Biological applications — eye lens:** The human crystalline lens has varying refractive index from center to periphery and from front to back, allowing it to focus light onto the retina for all distances. The cornea contributes ~70% of the eye's refractive power ($n_{cornea} \\approx 1.376$).",
+    "**Wave optical interpretation:** The phase change upon reflection depends on the relative indices. When reflecting off a medium with higher $n$, there is a 180° phase shift (equivalent to a path difference of λ/2). This determines whether thin film interference is constructive or destructive.",
+    "```svg Marching-band picture of refraction\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><rect x=\"0\" y=\"110\" width=\"640\" height=\"110\" fill=\"#fefce8\"/><line x1=\"0\" y1=\"110\" x2=\"640\" y2=\"110\" stroke=\"#a16207\" stroke-width=\"2\"/><g fill=\"#1d4ed8\"><circle cx=\"200\" cy=\"70\" r=\"5\"/><circle cx=\"230\" cy=\"70\" r=\"5\"/><circle cx=\"260\" cy=\"70\" r=\"5\"/><circle cx=\"290\" cy=\"70\" r=\"5\"/></g><g fill=\"#166534\"><circle cx=\"290\" cy=\"150\" r=\"5\"/><circle cx=\"310\" cy=\"150\" r=\"5\"/><circle cx=\"330\" cy=\"150\" r=\"5\"/><circle cx=\"350\" cy=\"150\" r=\"5\"/></g><text x=\"200\" y=\"50\" fill=\"#1d4ed8\">fast rows in air</text><text x=\"360\" y=\"180\" fill=\"#166534\">slow rows in glass: row pivots &#8594; ray bends</text><text x=\"320\" y=\"210\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">one side slows first, so the wavefront turns — Snell's law in pictures</text></svg>\n```",
+    "## Refraction at plane surfaces",
+    "Light bends when it changes speed between media: n₁ sin i = n₂ sin r (Snell). Going into a denser medium it bends toward the normal. Refractive index n = c/v = real depth/apparent depth, which is why a pool looks shallower. Total internal reflection happens above the critical angle (sin c = 1/n) - the basis of optical fibres and sparkle in diamonds.",
+    "### Diagram: Laws of refraction and refractive index - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of refraction and refractive index - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of refraction and refractive index - figure 3</text>\n</svg>\n```",
+    "### Diagram: Laws of refraction and refractive index - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of refraction and refractive index - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of refraction and refractive index - figure 4</text>\n</svg>\n```",
+    "### Diagram: Laws of refraction and refractive index - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of refraction and refractive index - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of refraction and refractive index - figure 5</text>\n</svg>\n```",
+    "**Refraction.** Light bends while crossing obliquely between media of different optical density because its speed changes; it bends towards the normal entering a denser medium and away from it leaving.",
+    "**Snell's law.** For a ray crossing the boundary, n₁ sin i = n₂ sin r, with the incident ray, refracted ray and normal all in one plane and sin i/sin r constant for the pair of media.",
+    "**Refractive index.** The absolute index of a medium is n = c/v; the relative index of medium 2 w.r.t. 1 is n₂₁ = v₁/v₂ = sin i/sin r = 1/n₁₂.",
+    "**Apparent depth.** Viewed normally, a depth t appears as t/n; the normal shift is t(1 − 1/n) — the standard numerical on river depth and pooled objects.",
+    "**Dispersion's origin.** Because v depends on wavelength, n_violet > n_red; white light refracting at a surface separates colour — the seed of the prism spectrum.",
+    "Refraction bends a ray toward the normal when it enters a slower medium. The index is the vacuum speed divided by the speed in the medium, and Snell's law uses that index. Frequency stays the same, so a higher index means a shorter wavelength.",
+    "**Refraction — laws and indices classified**\n\n| Item | Statement | Note |\n|---|---|---|\n| First law | Incident, normal, refracted coplanar | Always |\n| Second law | n1 sin i = n2 sin r | Snell |\n| Relative index | n21 = n2/n1 | Reverses both ways |",
+    "### Diagram: Laws refraction refractive index - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws refraction refractive index - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws refraction refractive index - figure 1</text>\n</svg>\n```",
+    "### Diagram: Laws refraction refractive index - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws refraction refractive index - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws refraction refractive index - figure 2</text>\n</svg>\n```",
+    "### Diagram: Laws refraction refractive index - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws refraction refractive index - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws refraction refractive index - figure 3</text>\n</svg>\n```",
+    "### Diagram: Laws refraction refractive index - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws refraction refractive index - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws refraction refractive index - figure 4</text>\n</svg>\n```",
+    "### Diagram: Laws refraction refractive index - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws refraction refractive index - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws refraction refractive index - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Light Changes Direction (and Speed)\n\nLight bends entering water because it slows down. Refraction's two laws — and the refractive index that measures the slowing — govern lenses, prisms, mirages, fibre optics and why a swimming pool looks shallower than it is.",
+    "## 2. Fundamental Concepts (NEB 2022, 2023, 2024)\n\n### 2.1 Laws of refraction\n\n1. **First law:** the incident ray, the refracted ray and the normal at the point of incidence lie in the **same plane**.\n2. **Second law (Snell's law):** the ratio of the sine of the angle of incidence to the sine of the angle of refraction is a constant for a given pair of media and colour of light:\n$$\\frac{\\sin i}{\\sin r} = n_{21} = \\text{constant} \\quad\\text{or}\\quad n_1\\sin i = n_2\\sin r$$\n\n### 2.2 Refractive index\n\n- **Absolute refractive index** of a medium: $n = \\dfrac{c}{v}$ — the ratio of the speed of light in vacuum to its speed in the medium (n ≥ 1).\n- **Relative refractive index:** $n_{21} = \\dfrac{n_2}{n_1} = \\dfrac{v_1}{v_2}$.\n- Typical values: vacuum 1, air 1.0003, water 4/3, glass 1.5, diamond 2.42.\n- **Denser medium** = larger n = slower light.\n\n### 2.3 Worked numericals\n\n**Q (3m, 2023 & 2024):** State Snell's law of refraction. If the refractive index of glass is 1.5, find the speed of light in glass.\n- Snell's law: $n_1\\sin i = n_2\\sin r$ — the ratio sin i/sin r is constant for a given pair of media.\n- $v = \\dfrac{c}{n} = \\dfrac{3\\times10^8}{1.5} = 2\\times10^8$ m/s.\n\n**Q (3m, 2024):** State Snell's law. A ray of light travelling in water (n = 4/3) is incident on glass (n = 3/2) at an angle of incidence 60°. Find the angle of refraction.\n- $n_w\\sin i = n_g\\sin r$: $\\frac{4}{3}\\sin 60° = \\frac{3}{2}\\sin r$\n- $\\sin r = \\frac{4}{3}\\times 0.866 \\times \\frac{2}{3} = 0.770$ → $r ≈ 50.3°$\n\n**Q (NEB-style):** Light enters from air into a medium at 45° and refracts at 30°. Find the refractive index and speed of light in it.\n$n = \\frac{\\sin 45°}{\\sin 30°} = \\frac{0.707}{0.5} = 1.41$; $v = \\frac{3\\times10^8}{1.41} ≈ 2.1\\times10^8$ m/s.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 71:** the relative index n₂₁ = v₁/v₂ chains across media.\n- **To Topic 73:** Snell's law with sin r = 1 defines the critical angle.\n- **To Fermat/least time:** light bends because it \"chooses\" the fastest path — refraction is a speed effect.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Optics | Refraction | State Snell's law of refraction. If the refractive index of glass is 1.5, find the speed of light in glass. | 3 | Statement + numerical |\n| 2080/2024 | Optics | Refraction | State Snell's law. A ray of light travelling in water (n = 4/3) is incident on glass (n = 3/2) at an angle of incidence 60°. Find the angle of refraction. | 3 | Statement + numerical |\n\n### 4.2 Common examination mistakes\n\n1. Confusing the angle with the normal — all angles in refraction are measured from the normal.\n2. Using n = v/c instead of n = c/v.\n3. Forgetting that Snell's law constant depends on the *pair* of media and the colour of light.",
+    "```svg Snell's law at an air–glass boundary\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><rect x=\"0\" y=\"130\" width=\"640\" height=\"130\" fill=\"#eff6ff\"/><line x1=\"0\" y1=\"130\" x2=\"640\" y2=\"130\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><line x1=\"320\" y1=\"30\" x2=\"320\" y2=\"250\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M140 60 L 320 130\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M320 130 L 430 250\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"150\" y=\"50\" fill=\"#1d4ed8\">incident</text><text x=\"445\" y=\"245\" fill=\"#166534\">refracted</text><text x=\"320\" y=\"275\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">n&#8321;sin i = n&#8322;sin r</text></svg>\n```",
+    "**Refraction — laws classified**\n\n| Law | Statement | Formula |\n|---|---|---|\n| First | Ray, normal, surface coplanar | Geometry |\n| Second | sin i / sin r = n2/n1 | Snell |\n| Refractive index | n = c/v | Speed ratio |",
+    "### Diagram: Laws of refraction refractive index - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of refraction refractive index - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of refraction refractive index - figure 2</text>\n</svg>\n```",
+    "### Diagram: Laws of refraction refractive index - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of refraction refractive index - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of refraction refractive index - figure 3</text>\n</svg>\n```",
+    "### Diagram: Laws of refraction refractive index - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of refraction refractive index - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of refraction refractive index - figure 4</text>\n</svg>\n```",
+    "### Diagram: Laws of refraction refractive index - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Laws of refraction refractive index - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Laws of refraction refractive index - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Laws of refraction: refractive index is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "Laws of Refraction is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "**Refraction** obeys two laws: the incident ray, refracted ray and normal are coplanar, and **Snell's law** holds — $\\frac{\\sin i}{\\sin r} = n_{21}$, a constant for the given pair of media and colour. The **refractive index** $n = c/v$ compares light's vacuum speed with its speed in the medium: glass (n = 1.5) slows light to $2\\times10^8$ m/s (NEB 2023 and 2024, 3m). For a ray crossing water (4/3) into glass (3/2) at 60°, Snell's law gives r ≈ 50.3° (NEB 2024, 3m). Denser optics mean slower light, bending towards the normal; the index chains across media and sets the critical angle for total internal reflection."
+  ],
+  "specificConditions": [
+    "Snell's Law Validity: Applies to isotropic media, light ray (not wavefront), and transparent interface. Not valid for anisotropic crystals or absorbing media.",
+    "Small Angle Approximation: For small angles, sin θ ≈ tan θ ≈ θ (radians), so apparent depth formula simplifies.",
+    "Normal Incidence: i = 0 → r = 0 — no bending at normal incidence, only speed changes."
+  ],
+  "importantStatements": [
+    "Snell's law states that the ratio of the sines of the angles of incidence and refraction equals the ratio of wave speeds, i.e. the relative refractive index.",
+    "Light travelling from a denser to a rarer medium undergoes total internal reflection when the angle of incidence exceeds the critical angle.",
+    "Refraction bends a ray toward the normal when it enters a slower medium. The index is the vacuum speed divided by the speed in the medium, and Snell's law uses that index. Frequency stays the same, so a higher index means a shorter wavelength.",
+    "The working relations are n1 sin i = n2 sin r and n = c / v. Name each symbol, convert the data into SI units, and only then substitute.",
+    "A ray in air meets glass of index 1.50 at 45° to the normal. Find sin r. n1 sin i = n2 sin r, with n1 = 1. sin 45° = 0.707.",
+    "\"The ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of media and colour of light.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "### Deep dive: why light bends — speed change at the boundary\n\nRefraction happens because light travels slower in a medium ($v = c/n$); crossing into glass at an angle bends the ray toward the normal, exactly as a marching band slows on one side and wheels around. Snell's law $n_1\\sin i = n_2\\sin r$ follows from Fermat's principle of least time. The refractive index depends on wavelength (dispersion), so blue bends more than red — prisms split white light. Two invariants connect the two media: $n_1 v_1 = n_2 v_2$ (frequency unchanged, wavelength scales as $\\lambda_n = \\lambda/n$) and $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$. When $\\sin\\theta$ on the dense side would exceed 1, refraction becomes impossible and total internal reflection takes over — the working principle of optical fibres."
+      },
+      {
+        "type": "fact",
+        "content": "**Refractive indices (sodium D line, 589 nm)**\n\n| Medium | n | Speed of light |\n|---|---|---|\n| Vacuum | 1 (exactly) | 3.00&#215;10&#8312; m/s |\n| Air | 1.0003 | &#8776; same as vacuum |\n| Water | 1.33 | 2.26&#215;10&#8312; m/s |\n| Crown glass | 1.52 | 1.97&#215;10&#8312; m/s |\n| Diamond | 2.42 | 1.24&#215;10&#8312; m/s |"
+      },
+      {
+        "type": "fact",
+        "content": "**What changes and what does not across a boundary**\n\n| Quantity | Changes? | Relation |\n|---|---|---|\n| Frequency | no | set by the source |\n| Speed | yes | $v = c/n$ |\n| Wavelength | yes | $\\lambda_n = \\lambda/n$ |\n| Direction | yes (if oblique) | $n_1\\sin i = n_2\\sin r$ |"
+      },
+      {
+        "type": "fact",
+        "content": "**Laws of reflection (concurrent with refraction):** The incident ray, reflected ray, and normal all lie in the same plane. The angle of incidence equals the angle of reflection ($i = r$). These laws apply at both the reflecting and refracting surfaces."
+      },
+      {
+        "type": "fact",
+        "content": "**Dispersion of light:** White light splits into its constituent colors when refracted because different wavelengths travel at different speeds in a medium. Red (long λ) has $n_{red} < n_{blue}$ (short λ). This is why prisms disperse white light into a spectrum."
+      },
+      {
+        "type": "fact",
+        "content": "**Rainbow formation (primary rainbow):** Water droplets act as spherical prisms. Light enters, refracts, reflects once inside the droplet, then refracts again on exit. Red emerges at about 42° and violet at about 40° from the backscattering direction. The secondary rainbow (24°) forms from two internal reflections."
+      },
+      {
+        "type": "fact",
+        "content": "**Limiting cases of Snell's law:** When $i = 0°$: $r = 0°$ (normal incidence, no bending). When $n_2 \\ll n_1$: the ray undergoes total internal reflection if $i > 90°$, which is impossible, so this explains why very high-index materials can guide light."
+      },
+      {
+        "type": "fact",
+        "content": "**Total Internal Reflection (TIR):** When $i > i_c$, no refracted ray exists. 100% of the light is reflected back into the denser medium. This is COMPLETELY different from ordinary reflection at a surface where typically 85-95% is reflected."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** Apply Snell's law to find angles of incidence and refraction. Calculate refractive indices from speed of light data. Understand the conditions for TIR and calculate critical angles. Draw accurate ray diagrams showing refraction at plane surfaces."
+      },
+      {
+        "type": "fact",
+        "content": "**Evanescent wave and frustrated TIR:** Just below the critical angle, an evanescent wave penetrates the rarer medium and decays exponentially. If another medium is brought within ~1 wavelength, this wave can transfer energy — this is the principle behind atomic force microscopy and photon tunneling sensors."
+      },
+      {
+        "type": "fact",
+        "content": "**Practical applications — prisms:** At least 40° apex angle prisms rely on TIR (as in Porro prisms and binocular roof prisms). Right-angle prisms use TIR at two internal surfaces. This provides 100% reflection without coating, unlike mirrors which lose 10-15% per reflection."
+      },
+      {
+        "type": "fact",
+        "content": "**Astronomical applications — refractive index of air:** Even air has $n \\approx 1.0003$ at STP. This causes atmospheric refraction, making stars appear ~0.5° higher than their true positions. This effect must be corrected in precise astronomical measurements."
+      },
+      {
+        "type": "fact",
+        "content": "**Biological applications — eye lens:** The human crystalline lens has varying refractive index from center to periphery and from front to back, allowing it to focus light onto the retina for all distances. The cornea contributes ~70% of the eye's refractive power ($n_{cornea} \\approx 1.376$)."
+      },
+      {
+        "type": "fact",
+        "content": "**Wave optical interpretation:** The phase change upon reflection depends on the relative indices. When reflecting off a medium with higher $n$, there is a 180° phase shift (equivalent to a path difference of λ/2). This determines whether thin film interference is constructive or destructive."
+      },
+      {
+        "type": "fact",
+        "content": "## Refraction at plane surfaces"
+      },
+      {
+        "type": "fact",
+        "content": "Light bends when it changes speed between media: n₁ sin i = n₂ sin r (Snell). Going into a denser medium it bends toward the normal. Refractive index n = c/v = real depth/apparent depth, which is why a pool looks shallower. Total internal reflection happens above the critical angle (sin c = 1/n) - the basis of optical fibres and sparkle in diamonds."
+      },
+      {
+        "type": "fact",
+        "content": "**Refraction.** Light bends while crossing obliquely between media of different optical density because its speed changes; it bends towards the normal entering a denser medium and away from it leaving."
+      },
+      {
+        "type": "fact",
+        "content": "**Snell's law.** For a ray crossing the boundary, n₁ sin i = n₂ sin r, with the incident ray, refracted ray and normal all in one plane and sin i/sin r constant for the pair of media."
+      },
+      {
+        "type": "fact",
+        "content": "**Refractive index.** The absolute index of a medium is n = c/v; the relative index of medium 2 w.r.t. 1 is n₂₁ = v₁/v₂ = sin i/sin r = 1/n₁₂."
+      },
+      {
+        "type": "fact",
+        "content": "**Apparent depth.** Viewed normally, a depth t appears as t/n; the normal shift is t(1 − 1/n) — the standard numerical on river depth and pooled objects."
+      },
+      {
+        "type": "fact",
+        "content": "**Dispersion's origin.** Because v depends on wavelength, n_violet > n_red; white light refracting at a surface separates colour — the seed of the prism spectrum."
+      },
+      {
+        "type": "fact",
+        "content": "Refraction bends a ray toward the normal when it enters a slower medium. The index is the vacuum speed divided by the speed in the medium, and Snell's law uses that index. Frequency stays the same, so a higher index means a shorter wavelength."
+      },
+      {
+        "type": "fact",
+        "content": "**Refraction — laws and indices classified**\n\n| Item | Statement | Note |\n|---|---|---|\n| First law | Incident, normal, refracted coplanar | Always |\n| Second law | n1 sin i = n2 sin r | Snell |\n| Relative index | n21 = n2/n1 | Reverses both ways |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Light Changes Direction (and Speed)\n\nLight bends entering water because it slows down. Refraction's two laws — and the refractive index that measures the slowing — govern lenses, prisms, mirages, fibre optics and why a swimming pool looks shallower than it is."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 71:** the relative index n₂₁ = v₁/v₂ chains across media.\n- **To Topic 73:** Snell's law with sin r = 1 defines the critical angle.\n- **To Fermat/least time:** light bends because it \"chooses\" the fastest path — refraction is a speed effect."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Optics | Refraction | State Snell's law of refraction. If the refractive index of glass is 1.5, find the speed of light in glass. | 3 | Statement + numerical |\n| 2080/2024 | Optics | Refraction | State Snell's law. A ray of light travelling in water (n = 4/3) is incident on glass (n = 3/2) at an angle of incidence 60°. Find the angle of refraction. | 3 | Statement + numerical |\n\n### 4.2 Common examination mistakes\n\n1. Confusing the angle with the normal — all angles in refraction are measured from the normal.\n2. Using n = v/c instead of n = c/v.\n3. Forgetting that Snell's law constant depends on the *pair* of media and the colour of light."
+      },
+      {
+        "type": "fact",
+        "content": "**Refraction — laws classified**\n\n| Law | Statement | Formula |\n|---|---|---|\n| First | Ray, normal, surface coplanar | Geometry |\n| Second | sin i / sin r = n2/n1 | Snell |\n| Refractive index | n = c/v | Speed ratio |"
+      },
+      {
+        "type": "fact",
+        "content": "Snell's law was first quantitatively formulated by Willebrord Snellius (Snell) in 1621, though the law was known to Ibn al-Haytham (Alhazen) in the 11th century. Fermat's principle of least time provides the variational derivation of Snell's law."
+      },
+      {
+        "type": "fact",
+        "content": "The refractive index varies with wavelength (dispersion) because the polarization response of matter to electric fields depends on frequency. This is fundamental to fiber optics, laser technology, and understanding celestial atmospherics."
+      },
+      {
+        "type": "fact",
+        "content": "In special relativity, vacuum ($n = 1$) is the only medium where phase velocity equals the universal speed limit $c$. In other media, $v = c/n < c$, but signal velocity can still propagate at speeds approaching $c$."
+      },
+      {
+        "type": "fact",
+        "content": "Metamaterials engineered at optical frequencies can have negative refractive index ($n < 0$), leading to backwards radiation where the wave vector points opposite to the energy flow. This enables perfect lenses and novel waveguides."
+      },
+      {
+        "type": "fact",
+        "content": "The Abbe number $V_D$ is the primary specification for choosing optical glass. High-dispersion (low $V_D$) glasses like flint are used for prisms. Low-dispersion (high $V_D$) glasses like crown minimize chromatic aberration in lenses."
+      },
+      {
+        "type": "fact",
+        "content": "This topic is a cornerstone of the physics curriculum and appears consistently in examinations."
+      },
+      {
+        "type": "fact",
+        "content": "Understanding laws of refraction builds the foundation for more advanced topics in mathematics."
+      },
+      {
+        "type": "fact",
+        "content": "Real-world applications of laws of refraction span engineering, physics, economics, and computer science."
+      },
+      {
+        "type": "fact",
+        "content": "Diamond's n = 2.42 gives a critical angle of only 24.4° — light bounces inside almost completely, creating the sparkle."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "**Snell's law (First law of refraction):** When light passes obliquely from one medium to another, $\\frac{\\sin i}{\\sin r} = \\text{constant} = \\frac{n_2}{n_1}$, where $i$ is the angle of incidence, $r$ is the angle of refraction, and $n_1$, $n_2$ are the refractive indices of the first and second media respectively. This law is the basis of all refraction phenomena."
+      },
+      {
+        "type": "formula",
+        "content": "**Refractive index definition:** $n = \\frac{c}{v}$, where $c = 3.00 \\times 10^8\\,\\text{m/s}$ is the speed of light in vacuum and $v$ is its speed in the medium. Since $v < c$ always, $n > 1$ for all real materials. Higher $n$ means light travels slower in that medium."
+      },
+      {
+        "type": "formula",
+        "content": "**Relative refractive index:** $n_{21} = \\frac{n_2}{n_1} = \\frac{v_1}{v_2}$. This is the refractive index of medium 2 as seen from medium 1. When light enters a denser medium ($n_2 > n_1$), it bends TOWARD the normal. When entering a rarer medium, it bends AWAY from the normal."
+      },
+      {
+        "type": "formula",
+        "content": "**Dispersive power of a material:** $\\omega = \\frac{n_F - n_C}{n_D}$, where $n_F$, $n_C$, $n_D$ are the refractive indices for blue (Fraunhofer F), red (Fraunhofer C), and yellow (Fraunhofer D, sodium D line) light respectively. Higher ω means more dispersion."
+      },
+      {
+        "type": "formula",
+        "content": "**Abbe number:** $V_D = \\frac{n_D - 1}{n_F - n_C}$. This is the reciprocal of dispersive power, scaled and shifted. Gases have $V_D \\gg 1$ (negligible dispersion). Crown glass has $V_D \\approx 60$, flint glass $V_D \\approx 30$."
+      },
+      {
+        "type": "formula",
+        "content": "**Critical angle derivation:** At the critical angle, $r = 90°$, so $\\sin i_c = \\frac{1}{n_2/n_1} = \\frac{n_1}{n_2}$. In terms of refractive indices: $\\sin i_c = \\frac{n_{rarer}}{n_{denser}}$. For glass ($n = 1.52$): $i_c = \\arcsin(1/1.52) \\approx 41.1°$."
+      },
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2022, 2023, 2024)\n\n### 2.1 Laws of refraction\n\n1. **First law:** the incident ray, the refracted ray and the normal at the point of incidence lie in the **same plane**.\n2. **Second law (Snell's law):** the ratio of the sine of the angle of incidence to the sine of the angle of refraction is a constant for a given pair of media and colour of light:\n$$\\frac{\\sin i}{\\sin r} = n_{21} = \\text{constant} \\quad\\text{or}\\quad n_1\\sin i = n_2\\sin r$$\n\n### 2.2 Refractive index\n\n- **Absolute refractive index** of a medium: $n = \\dfrac{c}{v}$ — the ratio of the speed of light in vacuum to its speed in the medium (n ≥ 1).\n- **Relative refractive index:** $n_{21} = \\dfrac{n_2}{n_1} = \\dfrac{v_1}{v_2}$.\n- Typical values: vacuum 1, air 1.0003, water 4/3, glass 1.5, diamond 2.42.\n- **Denser medium** = larger n = slower light.\n\n### 2.3 Worked numericals\n\n**Q (3m, 2023 & 2024):** State Snell's law of refraction. If the refractive index of glass is 1.5, find the speed of light in glass.\n- Snell's law: $n_1\\sin i = n_2\\sin r$ — the ratio sin i/sin r is constant for a given pair of media.\n- $v = \\dfrac{c}{n} = \\dfrac{3\\times10^8}{1.5} = 2\\times10^8$ m/s.\n\n**Q (3m, 2024):** State Snell's law. A ray of light travelling in water (n = 4/3) is incident on glass (n = 3/2) at an angle of incidence 60°. Find the angle of refraction.\n- $n_w\\sin i = n_g\\sin r$: $\\frac{4}{3}\\sin 60° = \\frac{3}{2}\\sin r$\n- $\\sin r = \\frac{4}{3}\\times 0.866 \\times \\frac{2}{3} = 0.770$ → $r ≈ 50.3°$\n\n**Q (NEB-style):** Light enters from air into a medium at 45° and refracts at 30°. Find the refractive index and speed of light in it.\n$n = \\frac{\\sin 45°}{\\sin 30°} = \\frac{0.707}{0.5} = 1.41$; $v = \\frac{3\\times10^8}{1.41} ≈ 2.1\\times10^8$ m/s."
+      },
+      {
+        "type": "formula",
+        "content": "Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth"
+      },
+      {
+        "type": "formula",
+        "content": "Lateral shift (glass slab): d = t sin(i − r)/cos r"
+      },
+      {
+        "type": "formula",
+        "content": "Critical angle: sin C = 1/n (denser-to-rarer)"
+      },
+      {
+        "type": "formula",
+        "content": "Application formula for Laws of Refraction"
+      },
+      {
+        "type": "formula",
+        "content": "Derivation result for Laws of Refraction"
+      },
+      {
+        "type": "formula",
+        "content": "- n₁ sin i = n₂ sin r\n- n = c/v; n₂₁ = n₂/n₁ = v₁/v₂\n- n_water = 4/3; n_glass = 1.5; n_diamond = 2.42"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Snell's law is $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$ with no mention of which is larger. ✅ Snell's law shows that when $n_2 > n_1$",
+        "clarification": "$\\sin\\theta_2 < \\sin\\theta_1$, so $r < i$ (ray bends toward normal). When $n_2 < n_1$ — $r > i$ (ray bends away from normal). The direction of bending is determined by the relative densities."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "❌ The refractive index $n$ can be less than 1. ✅ For real materials at optical frequencies, $n > 1$ because $v < c$. In some special cases (metamaterials at microwave frequencies), engineered materials can have $n < 1$, but this doesn't apply to standard optical media."
+      },
+      {
+        "misconception": "❌ A larger refractive index means faster light in that medium. ✅ LARGER refractive index means SLOWER light. The relationship is $n = c/v$",
+        "clarification": "larger $n$ means smaller $v$. Diamond ($n \\approx 2.4$) is optically the fastest glass."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "❌ The critical angle formula is $\\sin\\theta_c = \\frac{n_1}{n_2}$. ✅ The correct formula is $\\sin\\theta_c = \\frac{n_2}{n_1}$ where $n_1 > n_2$ (denser to rarer). Using $\\frac{n_1}{n_2} \\approx \\frac{1.52}{1} = 1.52 > 1$ would give $\\sin\\theta_c > 1$, which is impossible for real angles."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "❌ Total internal reflection means all light is absorbed and disappears. ✅ TIR means ALL light is REFLECTED back. No transmission occurs, but the light energy is preserved in the reflected beam."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "❌ Dispersion only happens with prisms. ✅ Dispersion occurs at EVERY refracting surface. Prisms make dispersion visible because they have large apex angles, but rainbows form from millions of tiny atmospheric droplets acting as prisms."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "❌ The angle of refraction is always greater than the angle of incidence. ✅ Refraction angle is SMALLER than incidence angle when entering denser medium, and LARGER when entering rarer medium. The ray bends toward normal in denser medium, away in rarer medium."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "Carefully distinguish between similar-looking concepts in laws of refraction."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "Pay attention to the conditions under which formulas and theorems apply."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "Practice with multiple examples to solidify your understanding."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "A symbol is not a number until the unit is named."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "A proportional relation is not an equality until the constant is included."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "A vector answer needs a direction as well as a magnitude."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "A special case, such as a right angle or a steady temperature, has to be stated before it is used."
+      },
+      {
+        "misconception": "Confusion about Laws of refraction: refractive index",
+        "clarification": "**Angles from the normal, never from the surface.**"
+      },
+      {
+        "misconception": "**Denser ≠ heavier",
+        "clarification": "** 'optically denser' means larger n and slower light — not mass density."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Apparent-depth problems: n = real/apparent — one ratio solves pool, coin-in-water and slab questions.",
+    "Critical angle: only for dense-to-rare transitions; quote sin C = 1/n and compute in one step.",
+    "Exam Tip 1: Focus on numerical problems from Laws of refraction: refractive index",
+    "Exam Tip 2: Practice previous year questions on Laws of refraction: refractive index",
+    "Exam Tip 4: Learn the derivations for Laws of refraction: refractive index thoroughly",
+    "Exam Tip 5: Review common mistakes related to Laws of refraction: refractive index",
+    "Slab lateral shift d = t sin(i − r)/cos r — substitute and compute; at i = 0 the shift is zero.",
+    "Multiple media chains: multiply refractive indices pairwise (n₁₃ = n₁₂ × n₂₃) — relative indices chain like ratios.",
+    "TIR needs BOTH conditions stated — angle and direction of density change.",
+    "Practice previous year questions on Laws of Refraction",
+    "Learn the derivations for Laws of Refraction thoroughly",
+    "Review common mistakes related to Laws of Refraction",
+    "\"v = c/n is the one-line speed answer; keep sin 60° = 0.866 handy.\"",
+    "State the law in words AND symbols — both parts carry marks."
+  ],
+  "timeSavers": [
+    "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+    "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes.",
+    "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design.",
+    "Snell's law n₁ sin i = n₂ sin r with n = c/v: glass (n = 1.5) slows light to 2 × 10⁸ m/s — the speed ratio IS the bending ratio, the two faces of one definition.",
+    "Total internal reflection: beyond C where sin C = 1/n — glass's C = 41.8°; rays inside glass striking shallower than 41.8° from the normal reflect completely, the fibre-optic principle.",
+    "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+    "Bending toward the normal means entering a denser (slower) medium; Snell's law quantifies what Huygens' construction explains.",
+    "n₁ sin i = n₂ sin r: angles from the normal; into a denser medium the ray bends toward it — air (1.00) to water (1.33) at 45° gives r = 32°.",
+    "n = c/v: refractive index as the speed ratio — water's 1.33 means light travels 2.25 × 10⁸ m/s there; the faster the medium, the smaller n, the less the bend.",
+    "Convert units before substituting: angles in degrees into sin directly; n values are ratios, wavelength-dependent (blue bends more than red in the same glass).",
+    "Quote the unit with the result: 'r = 32°' for angles; 'n = 1.33' for indices — neither carries a unit, and pretending otherwise confuses the marker.",
+    "Snell's law with n = c/v: the SAME quantity enters as a speed ratio and as a bending law — n_water = 1.33 means light at 2.25 × 10⁸ m/s and sin r = sin i/1.33.",
+    "TIR condition: i > C with sin C = 1/n (dense-to-rare only) — water-to-air C = 48.6°; an underwater lamp shining up at 50° from vertical reflects back into the pool entirely.",
+    "Refractive index measures optical density via speed ratio n = c/v; it also equals real/apparent depth — two independent definitions, one number.",
+    "Lateral shift through a slab grows with thickness and incidence angle but vanishes at normal incidence — the slab displaces without deviating.",
+    "Snell's law: n₁ sin i = n₂ sin r; n = c/v.",
+    "Light bends towards the normal entering a denser (higher-n) medium.",
+    "Verified PYQs: Snell + speed in glass 2023 3m and 2024 3m; Snell + water-glass numerical 2024 3m.",
+    "**Refraction is a speed change:** n compares light's speed in vacuum with its speed in the medium.",
+    "Snell's law states that the ratio of the sines of the angles of incidence and refraction equals the ratio of wave speeds, i.e. the relative refractive index.",
+    "Light travelling from a denser to a rarer medium undergoes total internal reflection when the angle of incidence exceeds the critical angle.",
+    "Refraction bends a ray toward the normal when it enters a slower medium. The index is the vacuum speed divided by the speed in the medium, and Snell's law uses that index. Frequency stays the same, so a higher index means a shorter wavelength.",
+    "The working relations are n1 sin i = n2 sin r and n = c / v. Name each symbol, convert the data into SI units, and only then substitute.",
+    "A ray in air meets glass of index 1.50 at 45° to the normal. Find sin r. n1 sin i = n2 sin r, with n1 = 1. sin 45° = 0.707.",
+    "\"The ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of media and colour of light.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Laws of refraction: refractive index with suitable example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Laws of refraction: refractive index.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Laws of refraction: refractive index.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Laws of refraction: refractive index.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Laws of refraction: refractive index?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Laws of Refraction with suitable example.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Laws of Refraction.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Laws of Refraction.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Laws of Refraction.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Laws of Refraction?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (2m): The speed of light in a liquid is 2.25×10⁸ m/s. Find its refractive index.** — n = c/v = 3×10⁸/2.25×10⁸ = 1.33 ≈ 4/3 (the liquid is water-like).",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Laws of refraction: refractive index is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Light travelling from glass to air above C undergoes:",
+      "options": [
+        "Refraction",
+        "Absorption",
+        "Total internal reflection",
+        "Dispersion"
+      ],
+      "answer": "C",
+      "explanation": "No refracted ray.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Laws of Refraction is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "When light enters from air to glass, it bends:",
+      "options": [
+        "Towards normal",
+        "Away from normal",
+        "No bending",
+        "Parallel to surface"
+      ],
+      "answer": "A",
+      "explanation": "Glass is optically denser — light bends towards normal.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Refractive index μ = c/v means:",
+      "options": [
+        "Light faster in medium",
+        "Light slower in medium",
+        "Speed unchanged",
+        "Light stops"
+      ],
+      "answer": "B",
+      "explanation": "μ > 1 means v = c/μ < c — light slower in medium.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Apparent depth of object in water (μ=1.33) viewed from air:",
+      "options": [
+        "Real depth × 1.33",
+        "Real depth / 1.33",
+        "Real depth",
+        "Real depth × 2"
+      ],
+      "answer": "B",
+      "explanation": "d_app = d_real/μ when viewing from rarer medium.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Lateral shift in glass slab: emergent ray is:",
+      "options": [
+        "Parallel to incident ray",
+        "Perpendicular to incident ray",
+        "At angle to incident ray",
+        "Absorbed"
+      ],
+      "answer": "A",
+      "explanation": "For parallel faces, emergent ray ∥ incident ray with lateral displacement.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Snell's law: sin i/sin r =",
+      "options": [
+        "μ₁/μ₂",
+        "μ₂/μ₁",
+        "v₂/v₁",
+        "Both B and C"
+      ],
+      "answer": "D",
+      "explanation": "₂₁μ = sin i/sin r = v₁/v₂ = μ₂/μ₁.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+      "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes.",
+      "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+      "Bending toward the normal means entering a denser (slower) medium; Snell's law quantifies what Huygens' construction explains.",
+      "Snell's Law Validity: Applies to isotropic media, light ray (not wavefront), and transparent interface. Not valid for anisotropic crystals or absorbing media.",
+      "Small Angle Approximation: For small angles, sin θ ≈ tan θ ≈ θ (radians), so apparent depth formula simplifies.",
+      "Normal Incidence: i = 0 → r = 0 — no bending at normal incidence, only speed changes.",
+      "**Relation:** Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+      "**Relation:** Lateral shift (glass slab): d = t sin(i − r)/cos r",
+      "**Relation:** Critical angle: sin C = 1/n (denser-to-rarer)",
+      "**Relation:** Application formula for Laws of Refraction",
+      "**Relation:** Derivation result for Laws of Refraction"
+    ],
+    "saq5Marks": [
+      "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+      "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes.",
+      "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design.",
+      "**Key relation:** Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+      "**Key relation:** Lateral shift (glass slab): d = t sin(i − r)/cos r"
+    ],
+    "laq8Marks": [
+      "Two laws of refraction: (1) the incident ray, refracted ray and normal lie in one plane; (2) n₁ sin i = n₂ sin r — angles measured from the normal.",
+      "Refractive index is the speed ratio: n = c/v — glass n = 1.5 means light slows to 2 × 10⁸ m/s and the wavelength shrinks to λ₀/n while frequency never changes.",
+      "Optical fibres use continuous TIR at grazing incidence — explain the core-and-cladding design.",
+      "**Key relation:** Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth",
+      "**Key relation:** Lateral shift (glass slab): d = t sin(i − r)/cos r",
+      "Refraction happens because light CHANGES SPEED at the interface — frequency stays constant, wavelength changes (λ_medium = λ/n).",
+      "Bending toward the normal means entering a denser (slower) medium; Snell's law quantifies what Huygens' construction explains.",
+      "Snell's Law Validity: Applies to isotropic media, light ray (not wavefront), and transparent interface. Not valid for anisotropic crystals or absorbing media."
+    ],
+    "mcqCheck": {
+      "question": "The critical angle for a medium of n = 2 is:",
+      "options": [
+        "30°",
+        "45°",
+        "60°",
+        "90°"
+      ],
+      "answer": "A",
+      "explanation": "sin C = 1/2."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The critical angle for a medium of n = 2 is:",
+    "saq": "5-mark SAQ: Laws of refraction: refractive index is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Snell's law: n₁ sin i = n₂ sin r; n = c/v = real depth/apparent depth. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Laws of refraction: refractive index\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 49,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/01-laws-of-refraction-and-refractive-index.json",
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/01-laws-refraction-refractive-index.json",
+      "content/notes/concepts/class-11/physics/refraction-at-plane-surfaces/01-laws-of-refraction-refractive-index.json"
+    ]
+  },
+  "emptySlots": []
+}

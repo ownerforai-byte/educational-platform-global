@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "faunal-diversity",
+  "unitTitle": "Faunal Diversity",
+  "topicSlug": "earthworm-excretory-system-types-of-nephridia-structure-and-arrangement-of-septal-nephridia-nerv",
+  "topicTitle": "Earthworm: Excretory system (types of nephridia, structure and arrangement of septal nephridia); nervous system (central and peripheral, working mechanism)",
+  "syllabusOrder": 44,
+  "neb": {
+    "priorityScore": 85,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 34,
+    "estimatedUnitMarks": 20,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Zoology (Section II)",
+    "contentAreaMarks": 38,
+    "relevance": 96,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/faunal-diversity/07-earthworm-excretory-system-types-of-nephridia-structure-and-arrangement-of-septal-nephridia-nerv.json"
+    ],
+    "noteArchives": [
+      "faunal-diversity/07-earthworm-excretory-system-types-of-nephridia-structure-and-arrangement-of-septal-nephridia-nerv.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/faunal-diversity/topics/earthworm-excretory-system-types-of-nephridia-structure-and-arrangement-of-septal-nephridia-nerv",
+    "legendHref": "/legend/class-11-notes/biology/faunal-diversity/earthworm-excretory-system-types-of-nephridia-structure-and-arrangement-of-septal-nephridia-nerv",
+    "exercisesHref": "/class-11-notes/biology/chapters/faunal-diversity/topics/earthworm-excretory-system-types-of-nephridia-structure-and-arrangement-of-septal-nephridia-nerv/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — The Worm's Working Systems\n\nCompleting the earthworm anatomy: the **excretory system of nephridia** (with the septal nephridia in detail), the **central nervous system** of a double ventral nerve cord with ganglia, and the **reproductive system** of a simultaneous hermaphrodite that still cross-fertilises.",
+    "## 2. Excretory System — Types of Nephridia\n\nNephridia are the excretory organs; Pheretima has **three types**:\n\n| Type | Location | Opening | Structure |\n|---|---|---|---|\n| **Septal nephridia** | Attached to the **posterior faces of septa** of segments 15 to the last | Open into the **alimentary canal** (enteronephric) — via the septal excretory ducts into the intestine | Nephrostome (ciliated funnel) → neck → body of lobe (short straight lobe + long twisted lobe with 4 loops) → duct |\n| **Integumentary nephridia** | Attached to the body wall, in all segments except the first two | Open to the **exterior** at nephridiopores (exonephric) | Small, \"v\" shaped, without nephrostome |\n| **Pharyngeal nephridia** | Three paired tufts in segments **4, 5 and 6** | Ducts open into the **buccal cavity/pharynx** (enteronephric) | Tufted, without nephrostome |\n\n### 2.1 Structure and arrangement of septal nephridia (in detail)\n\nEach septal nephridium hangs from the posterior face of an intersegmental septum (from segment 15 onward), 40–50 per segment, opening into the alimentary canal:\n1. **Nephrostome:** ciliated funnel opening into the coelom, collects coelomic fluid.\n2. **Neck:** short tube leading from the nephrostome.\n3. **Body of the nephridium:** a **short straight lobe** and a **long twisted lobe** whose internal loop is coiled four times, with a ciliated inner canal.\n4. **Septal excretory duct:** receives the nephridium's efferent duct and opens into the intestine.\n\n**Function:** collect coelomic fluid and waste from the blood, convert to **hypotonic urine** (conserving salts), excrete urea and ammonia; enteronephric types conserve water by excreting into the gut.",
+    "```svg Septal nephridium — structure and placement\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Septal nephridium — the filter unit</text><line x1=\"80\" y1=\"140\" x2=\"560\" y2=\"140\" stroke=\"#57534e\" stroke-width=\"4\"/><line x1=\"80\" y1=\"260\" x2=\"560\" y2=\"260\" stroke=\"#57534e\" stroke-width=\"4\"/><text x=\"600\" y=\"145\" font-size=\"12\" fill=\"#44403c\">septum</text><circle cx=\"180\" cy=\"185\" r=\"22\" fill=\"#fee2e2\" stroke=\"#dc2626\" stroke-width=\"2.5\"/><text x=\"180\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">nephrostome (ciliated funnel)</text><line x1=\"200\" y1=\"180\" x2=\"280\" y2=\"180\" stroke=\"#dc2626\" stroke-width=\"4\"/><path d=\"M 280 180 q 20 0 30 -25 q 15 -35 40 -35\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"330\" y=\"105\" font-size=\"12\" fill=\"#7f1d1d\">neck &#8594; body of nephridium</text><path d=\"M 350 120 q 30 30 10 60 q -15 25 15 40\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"4\"/><text x=\"420\" y=\"200\" font-size=\"12\" fill=\"#7f1d1d\">lobes with ciliated tubules</text><line x1=\"400\" y1=\"225\" x2=\"490\" y2=\"225\" stroke=\"#1d4ed8\" stroke-width=\"4\"/><text x=\"500\" y=\"230\" font-size=\"12\" fill=\"#1e3a8a\">duct opens to intestine</text><text x=\"320\" y=\"310\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Septal nephridia (each septum, 15th onward) discharge into the intestine — water is recycled,</text><text x=\"320\" y=\"332\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">only wastes leave. Enteronephric: a desert-worm economy in a soil animal.</text></svg>\n```",
+    "## 3. Nervous System\n\n- **Central nervous system:** a **ventral nerve cord** (double) running from segment 4 to the last, with a **ganglion in each segment**; anteriorly it divides around the pharynx into a circumpharyngeal ring with a **dorsal \"brain\" (supra-pharyngeal ganglia)** in segment 3 and **sub-pharyngeal ganglia** in segment 4.\n- **Peripheral nervous system:** nerves from the ganglia to body wall, gut, and organs.\n- **Sympathetic nervous system:** plexus in the gut wall.\n- **Sense organs:** photoreceptors (dorsal epidermis), tactile and chemoreceptor cells — no eyes.\n\nReflex action is mediated segmentally; the ventral cord permits coordinated peristaltic locomotion.",
+    "**Nephridia types — the three-way classification**\n\n| Type | Where found | Opens into | Function note |\n|---|---|---|---|\n| Septal | Behind each septum from 15th segment | Intestine (enteronephric) | Most numerous; water conservation |\n| Pharyngeal | Pharyngeal region (4-6 segments) | Pharynx/buccal cavity | Also enteronephric |\n| Integumentary | Body wall in most segments | Exterior via nephridiopore | Excretes to outside directly |",
+    "## 4. Reproductive System\n\nPheretima is a **simultaneous hermaphrodite** but practises **cross-fertilisation** by copulation.\n\n**Male organs:**\n- **Two testes** in segments 10 and 11, with **testis sacs**.\n- **Two seminal vesicles** in segments 9 and 12 — store and mature sperm.\n- **Two vasa deferentia** run to segment 18, opening at the male genital pores.\n- **Prostate glands** (one pair, large) with accessory gland masses also open at segment 18.\n\n**Female organs:**\n- **One pair of ovaries** in segment 13 (attached to the septum 12/13).\n- **Oviducal funnels** with ciliated oviducts opening at the female pore on segment 14.\n- **Four pairs of spermathecae** in segments 6–9 — receive and store the partner's sperm during copulation.\n\n**Copulation and cocoon formation:**\n1. Two worms exchange sperm through the spermathecal pores during copulation (ventral surfaces apposed, heads at opposite ends).\n2. The clitellum secretes a mucus band that hardens into a **cocoon**; as it slides forward it receives ova from the female pore (segment 14) and stored sperm from the spermathecae.\n3. Fertilisation occurs **in the cocoon**; each cocoon yields 1–20 young (often 2); development is **direct** — no larva.",
+    "## 5. Conceptual Relationships\n\n- **Topic 43 → here:** the organ systems complete the earthworm's anatomy.\n- **Here → ecology:** enteronephric excretion conserves water — an adaptation to soil life; castings enrich soil.\n- **Here → evolution:** hermaphroditism with cross-fertilisation suits a slow, dispersed animal.\n- **Here → medicine:** the giant nephridia of some annelids inspired early nephron studies.",
+    "## 6. Exam Orientation\n\n### 6.1 Previous year questions\n\nNo earthworm system question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 6.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe the types of nephridia in Pheretima.**\nAnswer: (1) **Septal nephridia** — attached to the posterior faces of septa from segment 15 onward, 40–50 per segment; open into the alimentary canal (enteronephric); each has a ciliated nephrostome, neck, a body of short straight and long twisted lobes, and a septal excretory duct into the intestine. (2) **Integumentary nephridia** — small, on the body wall of all segments except the first two; open to the exterior (exonephric). (3) **Pharyngeal nephridia** — three paired tufts in segments 4, 5 and 6; ducts open into the pharynx region (enteronephric).\n\n**Q2 (3m) — Describe the arrangement of septal nephridia.**\nAnswer: Each septal nephridium hangs from the posterior face of an intersegmental septum from segment 15 onward, 40–50 per segment. It consists of a ciliated **nephrostome** opening into the coelom, a **neck**, and a body composed of a **short straight lobe** and a **long twisted lobe** whose internal loop is coiled four times; its efferent duct joins the **septal excretory duct**, which opens into the intestine. They excrete into the gut (enteronephric), conserving water.\n\n**Q3 (3m) — Describe the reproductive system of Pheretima and how the cocoon is formed.**\nAnswer: Pheretima is a simultaneous hermaphrodite. **Male:** two testes in testis sacs (segments 10, 11), two seminal vesicles (9, 12), two vasa deferentia and prostate glands opening at the male pores (segment 18). **Female:** one pair of ovaries (segment 13), oviducts opening at segment 14, and **four pairs of spermathecae** (segments 6–9) storing the partner's sperm. **Cocoon:** after cross-copulation, the clitellum secretes a mucus band that hardens into a cocoon; as it slides forward it collects ova (segment 14) and stored sperm; fertilisation occurs in the cocoon, which yields 1–20 young by direct development.\n\n### 6.3 Common examination mistakes\n\n1. Saying septal nephridia open to the exterior — they open into the **alimentary canal** (enteronephric).\n2. Placing septal nephridia from segment 5 — they begin at **segment 15**.\n3. Saying Pheretima self-fertilises — it is hermaphrodite but **cross-fertilises** by copulation.\n4. Giving two pairs of spermathecae — there are **four pairs** (segments 6–9).\n5. Placing the ventral nerve cord dorsally — the \"brain\" is dorsal, the cord is **ventral**.",
+    "## Earthworm (Pheretima posthuma)",
+    "Earthworm is a segmented annelid that lives in moist soil. Externally it has a clitellum (glandular band for cocoon formation) and setae for grip. Its closed circulatory system has hearts pumping blood; nephridia excrete; it is hermaphroditic, with both male and female organs. Its burrowing aerates soil, making it valuable for agriculture.",
+    "## Diagrams",
+    "### Diagram: Earthworm (Oligochaeta) anatomy (Wikimedia Commons)\n\n![Earthworm (Oligochaeta) anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Oligochaeta_anatomy.svg)",
+    "### Diagram: Earthworm head (Wikimedia Commons)\n\n![Earthworm head (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Earthworm_head.svg)"
+  ],
+  "summary": [
+    "The earthworm's working systems complete its anatomy. Excretion runs on three types of nephridia — septal nephridia hanging from septa from segment 15, 40–50 per segment, each with a ciliated nephrostome, neck, straight and four-looped twisted lobes, discharging into the intestine; integumentary nephridia on the body wall opening to the exterior; and pharyngeal tufts in segments 4–6 — together excreting hypotonic urine that conserves salts. The nervous system is a double ventral nerve cord with segmental ganglia, a dorsal brain and sub-pharyngeal ganglia, plus photoreceptors without eyes. The hermaphrodite reproductive system — testes in 10 and 11, seminal vesicles, prostates at 18, ovaries in 13, four pairs of spermathecae — still cross-fertilises: clitellar mucus forms a cocoon in which fertilisation and direct development occur."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"A hermaphrodite that still crosses: the worm's compromise between scarcity and dispersal.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Worm's Working Systems\n\nCompleting the earthworm anatomy: the **excretory system of nephridia** (with the septal nephridia in detail), the **central nervous system** of a double ventral nerve cord with ganglia, and the **reproductive system** of a simultaneous hermaphrodite that still cross-fertilises."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Excretory System — Types of Nephridia\n\nNephridia are the excretory organs; Pheretima has **three types**:\n\n| Type | Location | Opening | Structure |\n|---|---|---|---|\n| **Septal nephridia** | Attached to the **posterior faces of septa** of segments 15 to the last | Open into the **alimentary canal** (enteronephric) — via the septal excretory ducts into the intestine | Nephrostome (ciliated funnel) → neck → body of lobe (short straight lobe + long twisted lobe with 4 loops) → duct |\n| **Integumentary nephridia** | Attached to the body wall, in all segments except the first two | Open to the **exterior** at nephridiopores (exonephric) | Small, \"v\" shaped, without nephrostome |\n| **Pharyngeal nephridia** | Three paired tufts in segments **4, 5 and 6** | Ducts open into the **buccal cavity/pharynx** (enteronephric) | Tufted, without nephrostome |\n\n### 2.1 Structure and arrangement of septal nephridia (in detail)\n\nEach septal nephridium hangs from the posterior face of an intersegmental septum (from segment 15 onward), 40–50 per segment, opening into the alimentary canal:\n1. **Nephrostome:** ciliated funnel opening into the coelom, collects coelomic fluid.\n2. **Neck:** short tube leading from the nephrostome.\n3. **Body of the nephridium:** a **short straight lobe** and a **long twisted lobe** whose internal loop is coiled four times, with a ciliated inner canal.\n4. **Septal excretory duct:** receives the nephridium's efferent duct and opens into the intestine.\n\n**Function:** collect coelomic fluid and waste from the blood, convert to **hypotonic urine** (conserving salts), excrete urea and ammonia; enteronephric types conserve water by excreting into the gut."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Nervous System\n\n- **Central nervous system:** a **ventral nerve cord** (double) running from segment 4 to the last, with a **ganglion in each segment**; anteriorly it divides around the pharynx into a circumpharyngeal ring with a **dorsal \"brain\" (supra-pharyngeal ganglia)** in segment 3 and **sub-pharyngeal ganglia** in segment 4.\n- **Peripheral nervous system:** nerves from the ganglia to body wall, gut, and organs.\n- **Sympathetic nervous system:** plexus in the gut wall.\n- **Sense organs:** photoreceptors (dorsal epidermis), tactile and chemoreceptor cells — no eyes.\n\nReflex action is mediated segmentally; the ventral cord permits coordinated peristaltic locomotion."
+      },
+      {
+        "type": "fact",
+        "content": "**Nephridia types — the three-way classification**\n\n| Type | Where found | Opens into | Function note |\n|---|---|---|---|\n| Septal | Behind each septum from 15th segment | Intestine (enteronephric) | Most numerous; water conservation |\n| Pharyngeal | Pharyngeal region (4-6 segments) | Pharynx/buccal cavity | Also enteronephric |\n| Integumentary | Body wall in most segments | Exterior via nephridiopore | Excretes to outside directly |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Reproductive System\n\nPheretima is a **simultaneous hermaphrodite** but practises **cross-fertilisation** by copulation.\n\n**Male organs:**\n- **Two testes** in segments 10 and 11, with **testis sacs**.\n- **Two seminal vesicles** in segments 9 and 12 — store and mature sperm.\n- **Two vasa deferentia** run to segment 18, opening at the male genital pores.\n- **Prostate glands** (one pair, large) with accessory gland masses also open at segment 18.\n\n**Female organs:**\n- **One pair of ovaries** in segment 13 (attached to the septum 12/13).\n- **Oviducal funnels** with ciliated oviducts opening at the female pore on segment 14.\n- **Four pairs of spermathecae** in segments 6–9 — receive and store the partner's sperm during copulation.\n\n**Copulation and cocoon formation:**\n1. Two worms exchange sperm through the spermathecal pores during copulation (ventral surfaces apposed, heads at opposite ends).\n2. The clitellum secretes a mucus band that hardens into a **cocoon**; as it slides forward it receives ova from the female pore (segment 14) and stored sperm from the spermathecae.\n3. Fertilisation occurs **in the cocoon**; each cocoon yields 1–20 young (often 2); development is **direct** — no larva."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Conceptual Relationships\n\n- **Topic 43 → here:** the organ systems complete the earthworm's anatomy.\n- **Here → ecology:** enteronephric excretion conserves water — an adaptation to soil life; castings enrich soil.\n- **Here → evolution:** hermaphroditism with cross-fertilisation suits a slow, dispersed animal.\n- **Here → medicine:** the giant nephridia of some annelids inspired early nephron studies."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Exam Orientation\n\n### 6.1 Previous year questions\n\nNo earthworm system question exists in the authored bank. Questions below are **NEB-style practice**, clearly labelled.\n\n### 6.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Describe the types of nephridia in Pheretima.**\nAnswer: (1) **Septal nephridia** — attached to the posterior faces of septa from segment 15 onward, 40–50 per segment; open into the alimentary canal (enteronephric); each has a ciliated nephrostome, neck, a body of short straight and long twisted lobes, and a septal excretory duct into the intestine. (2) **Integumentary nephridia** — small, on the body wall of all segments except the first two; open to the exterior (exonephric). (3) **Pharyngeal nephridia** — three paired tufts in segments 4, 5 and 6; ducts open into the pharynx region (enteronephric).\n\n**Q2 (3m) — Describe the arrangement of septal nephridia.**\nAnswer: Each septal nephridium hangs from the posterior face of an intersegmental septum from segment 15 onward, 40–50 per segment. It consists of a ciliated **nephrostome** opening into the coelom, a **neck**, and a body composed of a **short straight lobe** and a **long twisted lobe** whose internal loop is coiled four times; its efferent duct joins the **septal excretory duct**, which opens into the intestine. They excrete into the gut (enteronephric), conserving water.\n\n**Q3 (3m) — Describe the reproductive system of Pheretima and how the cocoon is formed.**\nAnswer: Pheretima is a simultaneous hermaphrodite. **Male:** two testes in testis sacs (segments 10, 11), two seminal vesicles (9, 12), two vasa deferentia and prostate glands opening at the male pores (segment 18). **Female:** one pair of ovaries (segment 13), oviducts opening at segment 14, and **four pairs of spermathecae** (segments 6–9) storing the partner's sperm. **Cocoon:** after cross-copulation, the clitellum secretes a mucus band that hardens into a cocoon; as it slides forward it collects ova (segment 14) and stored sperm; fertilisation occurs in the cocoon, which yields 1–20 young by direct development.\n\n### 6.3 Common examination mistakes\n\n1. Saying septal nephridia open to the exterior — they open into the **alimentary canal** (enteronephric).\n2. Placing septal nephridia from segment 5 — they begin at **segment 15**.\n3. Saying Pheretima self-fertilises — it is hermaphrodite but **cross-fertilises** by copulation.\n4. Giving two pairs of spermathecae — there are **four pairs** (segments 6–9).\n5. Placing the ventral nerve cord dorsally — the \"brain\" is dorsal, the cord is **ventral**."
+      },
+      {
+        "type": "fact",
+        "content": "## Earthworm (Pheretima posthuma)"
+      },
+      {
+        "type": "fact",
+        "content": "Earthworm is a segmented annelid that lives in moist soil. Externally it has a clitellum (glandular band for cocoon formation) and setae for grip. Its closed circulatory system has hearts pumping blood; nephridia excrete; it is hermaphroditic, with both male and female organs. Its burrowing aerates soil, making it valuable for agriculture."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Earthworm (Oligochaeta) anatomy (Wikimedia Commons)\n\n![Earthworm (Oligochaeta) anatomy (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Oligochaeta_anatomy.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Earthworm head (Wikimedia Commons)\n\n![Earthworm head (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Earthworm_head.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "Earthworm urine is hypotonic — the nephridia reabsorb salts before excreting, an adaptation to soil life."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Septal: segment 15 onward, nephrostome, enteronephric."
+      },
+      {
+        "type": "formula",
+        "content": "Integumentary: all but the first two segments, no funnel, exonephric."
+      },
+      {
+        "type": "formula",
+        "content": "Pharyngeal: segments 4, 5, 6, no funnel, enteronephric."
+      },
+      {
+        "type": "formula",
+        "content": "Ganglia: cerebral in 3, sub-pharyngeal in 4, then one ganglion per segment."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Earthworm: Excretory system (types of nephridia, structure and arrangement of septal nephridia); nervous system (central and peripheral, working mechanism)",
+        "clarification": "Enteronephric ducts open into the gut. Exonephric ducts open on the skin. Septal nephridia are enteronephric. Integumentary nephridia are exonephric."
+      },
+      {
+        "misconception": "Confusion about Earthworm: Excretory system (types of nephridia, structure and arrangement of septal nephridia); nervous system (central and peripheral, working mechanism)",
+        "clarification": "Integumentary and pharyngeal nephridia have no nephrostome. Only septal nephridia collect coelomic fluid through a ciliated funnel."
+      },
+      {
+        "misconception": "Confusion about Earthworm: Excretory system (types of nephridia, structure and arrangement of septal nephridia); nervous system (central and peripheral, working mechanism)",
+        "clarification": "The earthworm's nerve cord is ventral and solid. The frog's is dorsal and hollow. 'Nerve cord' alone is not a shared structure."
+      },
+      {
+        "misconception": "Confusion about Earthworm: Excretory system (types of nephridia, structure and arrangement of septal nephridia); nervous system (central and peripheral, working mechanism)",
+        "clarification": "The brain is the supra-pharyngeal ganglia in segment 3, not a swelling of the ventral cord in the clitellum."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Septal into gut, integumentary to skin, pharyngeal to mouth.\"",
+    "No verified PYQ in the bank; practise nephridia types, nervous system and reproduction as NEB-style practice."
+  ],
+  "timeSavers": [
+    "Nephridia types: septal (septa from 15, enteronephric, nephrostome + twisted lobe, 40–50/segment), integumentary (body wall, exonephric, all segments except first two), pharyngeal (tufts in 4, 5, 6, ducts to pharynx).",
+    "Septal nephridium: nephrostome → neck → short straight lobe + long twisted lobe (4 loops) → septal excretory duct → intestine; excretes hypotonic urine, conserves salts.",
+    "Nervous: dorsal supra-pharyngeal ganglia (3) + sub-pharyngeal ganglia (4) + double ventral nerve cord with segmental ganglia; photoreceptors, no eyes.",
+    "Reproductive: hermaphrodite; testes 10, 11; seminal vesicles 9, 12; prostate glands + male pores 18; ovaries 13, female pore 14, four pairs spermathecae 6–9; cross-fertilisation; cocoon from clitellum mucus, direct development.",
+    "Do not give every nephridium a nephrostome. That mistake collapses the three types into one.",
+    "Supra-intestinal ducts are part of the septal system. They are not a fourth kind of nephridium.",
+    "Segment numbers again: nephridia types are located by segment — septal from 15, pharyngeal in 4–6.",
+    "**Enteronephric excretion conserves water:** excreting into the gut lets the worm reabsorb water and salts — a soil adaptation; integumentary nephridia handle the exonephric route.",
+    "\"A hermaphrodite that still crosses: the worm's compromise between scarcity and dispersal.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Short answer (2m):** How many spermathecae does Pheretima have and where?\n\n**Answer.** **Four pairs**, located in **segments 6–9** (i.e. in the intersegmental grooves of 5/6, 6/7, 7/8, 8/9). Each spermatheca **stores the partner's sperm** received during copulation, releasing it later to fertilise the ova as the cocoon is formed.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Septal nephridia of Pheretima",
+      "options": [
+        "Open on the skin and have no funnel",
+        "Have a nephrostome and discharge into the intestine",
+        "Occur only in segments 4, 5 and 6",
+        "Are the brain of the worm"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Pharyngeal nephridia lie in segments",
+      "options": [
+        "4, 5 and 6",
+        "14, 15 and 16",
+        "10 and 11 only",
+        "The last three segments only"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The cerebral ganglia sit",
+      "options": [
+        "In the clitellum",
+        "Inside the gizzard",
+        "On the pharynx in segment 3",
+        "In the ventral cord of segment 18"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Integumentary nephridia are",
+      "options": [
+        "Enteronephric and funnelled",
+        "Present only in segment 15",
+        "The same organ as the typhlosole",
+        "Exonephric and without a nephrostome"
+      ],
+      "answer": "D",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Nephridia types: septal (septa from 15, enteronephric, nephrostome + twisted lobe, 40–50/segment), integumentary (body wall, exonephric, all segments except first two), pharyngeal (tufts in 4, 5, 6, ducts to pharynx).",
+      "Septal nephridium: nephrostome → neck → short straight lobe + long twisted lobe (4 loops) → septal excretory duct → intestine; excretes hypotonic urine, conserves salts.",
+      "Nervous: dorsal supra-pharyngeal ganglia (3) + sub-pharyngeal ganglia (4) + double ventral nerve cord with segmental ganglia; photoreceptors, no eyes.",
+      "Reproductive: hermaphrodite; testes 10, 11; seminal vesicles 9, 12; prostate glands + male pores 18; ovaries 13, female pore 14, four pairs spermathecae 6–9; cross-fertilisation; cocoon from clitellum mucus, direct development.",
+      "**Enteronephric excretion conserves water:** excreting into the gut lets the worm reabsorb water and salts — a soil adaptation; integumentary nephridia handle the exonephric route.",
+      "**Relation:** Septal: segment 15 onward, nephrostome, enteronephric.",
+      "**Relation:** Integumentary: all but the first two segments, no funnel, exonephric.",
+      "**Relation:** Pharyngeal: segments 4, 5, 6, no funnel, enteronephric.",
+      "**Relation:** Ganglia: cerebral in 3, sub-pharyngeal in 4, then one ganglion per segment.",
+      "**1. Topic Introduction — The Worm's Working Systems** — explain with the correct term, relation and one example.",
+      "**2. Excretory System — Types of Nephridia** — explain with the correct term, relation and one example.",
+      "**3. Nervous System** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Nephridia types: septal (septa from 15, enteronephric, nephrostome + twisted lobe, 40–50/segment), integumentary (body wall, exonephric, all segments except first two), pharyngeal (tufts in 4, 5, 6, ducts to pharynx).",
+      "Septal nephridium: nephrostome → neck → short straight lobe + long twisted lobe (4 loops) → septal excretory duct → intestine; excretes hypotonic urine, conserves salts.",
+      "Nervous: dorsal supra-pharyngeal ganglia (3) + sub-pharyngeal ganglia (4) + double ventral nerve cord with segmental ganglia; photoreceptors, no eyes.",
+      "Reproductive: hermaphrodite; testes 10, 11; seminal vesicles 9, 12; prostate glands + male pores 18; ovaries 13, female pore 14, four pairs spermathecae 6–9; cross-fertilisation; cocoon from clitellum mucus, direct development.",
+      "Do not give every nephridium a nephrostome. That mistake collapses the three types into one."
+    ],
+    "laq8Marks": [
+      "Nephridia types: septal (septa from 15, enteronephric, nephrostome + twisted lobe, 40–50/segment), integumentary (body wall, exonephric, all segments except first two), pharyngeal (tufts in 4, 5, 6, ducts to pharynx).",
+      "Septal nephridium: nephrostome → neck → short straight lobe + long twisted lobe (4 loops) → septal excretory duct → intestine; excretes hypotonic urine, conserves salts.",
+      "Nervous: dorsal supra-pharyngeal ganglia (3) + sub-pharyngeal ganglia (4) + double ventral nerve cord with segmental ganglia; photoreceptors, no eyes.",
+      "Reproductive: hermaphrodite; testes 10, 11; seminal vesicles 9, 12; prostate glands + male pores 18; ovaries 13, female pore 14, four pairs spermathecae 6–9; cross-fertilisation; cocoon from clitellum mucus, direct development.",
+      "Do not give every nephridium a nephrostome. That mistake collapses the three types into one.",
+      "**Enteronephric excretion conserves water:** excreting into the gut lets the worm reabsorb water and salts — a soil adaptation; integumentary nephridia handle the exonephric route.",
+      "**Relation:** Septal: segment 15 onward, nephrostome, enteronephric.",
+      "**Relation:** Integumentary: all but the first two segments, no funnel, exonephric."
+    ],
+    "mcqCheck": {
+      "question": "Septal nephridia of Pheretima",
+      "options": [
+        "Open on the skin and have no funnel",
+        "Have a nephrostome and discharge into the intestine",
+        "Occur only in segments 4, 5 and 6",
+        "Are the brain of the worm"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Septal nephridia of Pheretima",
+    "saq": "5-mark SAQ: The earthworm's working systems complete its anatomy. Excretion runs on three types of nephridia — septal nephridia hanging from septa from segment 15, 40–50 per segment, each with a ciliated nephrostome, neck, straight and four-looped twisted lobes, discharging into the intestine; integumentary nephridia on the body wall opening to the exterior; and pharyngeal tufts in segments 4–6 — together excreting hypotonic urine that conserves salts. The nervous system is a double ventral nerve cord with segmental ganglia, a dorsal brain and sub-pharyngeal ganglia, plus photoreceptors without eyes. The hermaphrodite reproductive system — testes in 10 and 11, seminal vesicles, prostates at 18, ovaries in 13, four pairs of spermathecae — still cross-fertilises: clitellar mucus forms a cocoon in which fertilisation and direct development occur. Use Septal: segment 15 onward, nephrostome, enteronephric.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Earthworm: Excretory system (types of nephridia, structure and arrangement of septal nephridia); nervous system (central and peripheral, working mechanism)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 13,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/faunal-diversity/07-earthworm-excretory-system-types-of-nephridia-structure-and-arrangement-of-septal-nephridia-nerv.json"
+    ]
+  },
+  "emptySlots": []
+}

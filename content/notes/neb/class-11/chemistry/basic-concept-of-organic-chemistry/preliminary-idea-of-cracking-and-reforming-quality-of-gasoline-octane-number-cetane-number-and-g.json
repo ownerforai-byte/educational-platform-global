@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "basic-concept-of-organic-chemistry",
+  "unitTitle": "Basic Concept of Organic Chemistry",
+  "topicSlug": "preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g",
+  "topicTitle": "Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+  "syllabusOrder": 102,
+  "neb": {
+    "priorityScore": 57,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 84,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/basic-concept-of-organic-chemistry/05-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-gasoline-additive.json",
+      "content/notes/concepts/class-11/chemistry/basic-concept-of-organic-chemistry/07-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g.json"
+    ],
+    "noteArchives": [
+      "basic-concept-of-organic-chemistry/07-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g.json",
+      "basic-concept-of-organic-chemistry/05-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-gasoline-additive.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/basic-concept-of-organic-chemistry/topics/preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g",
+    "legendHref": "/legend/class-11-notes/chemistry/basic-concept-of-organic-chemistry/preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/basic-concept-of-organic-chemistry/topics/preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g/exercises"
+  },
+  "notes": [
+    "Organic chemistry: study of carbon compounds.",
+    "Carbon: tetravalent, forms 4 bonds.",
+    "Functional groups: -OH (alcohol), -COOH (carboxylic acid), etc.",
+    "```svg Cracking and reforming — cut the chain, or rearrange it\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#1d4ed8\" stroke-width=\"2\"><line x1=\"80\" y1=\"90\" x2=\"220\" y2=\"90\"/></g><g fill=\"#1d4ed8\"><circle cx=\"80\" cy=\"90\" r=\"6\"/><circle cx=\"150\" cy=\"90\" r=\"6\"/><circle cx=\"220\" cy=\"90\" r=\"6\"/></g><path d=\"M150 90 L 150 60\" stroke=\"#991b1b\" stroke-width=\"3\"/><text x=\"150\" y=\"45\" text-anchor=\"middle\" fill=\"#991b1b\">crack</text><text x=\"150\" y=\"125\" text-anchor=\"middle\" fill=\"#374151\">C&#8321;&#8320; &#8594; C&#8328; + C&#8322; (shorter chains)</text><g stroke=\"#166534\" stroke-width=\"2\"><line x1=\"400\" y1=\"90\" x2=\"540\" y2=\"90\"/></g><g fill=\"#166534\"><circle cx=\"400\" cy=\"90\" r=\"6\"/><circle cx=\"470\" cy=\"90\" r=\"6\"/><circle cx=\"540\" cy=\"90\" r=\"6\"/></g><path d=\"M470 90 C 470 55, 540 55, 540 90\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2.5\"/><text x=\"470\" y=\"45\" text-anchor=\"middle\" fill=\"#a16207\">reform (branch/ring)</text><text x=\"470\" y=\"125\" text-anchor=\"middle\" fill=\"#374151\">same C count, better octane</text><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#374151\">octane number: iso-octane = 100, n-heptane = 0</text><text x=\"320\" y=\"240\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">branching and aromatics raise the number; lead additives banned</text></svg>\n```",
+    "Homologous series: same functional group, differ by CH₂.",
+    "### Deep dive — cracking, reforming and the octane number\n\n**Cracking** breaks big alkane molecules into smaller, more useful ones by heat and catalyst: C₁₀H₂₂ → C₈H₁₈ + C₂H₄ (petrol + alkene feedstock). **Reforming** rearranges straight-chain alkanes into branched and aromatic isomers without changing carbon count: hexane → benzene + hydrogen (aromatisation); it upgrades quality, not quantity. **Octane number** measures knock resistance with iso-octane (2,2,4-trimethylpentane) = 100 and n-heptane = 0; petrol quoted as 87 octane knocks like an 87% iso-octane blend. Branching, aromatics and oxygenates (ethanol, MTBE) raise the number; lead additives did too, now banned for health.",
+    "**Cracking vs reforming vs octane rating**\n\n| Process | What changes | Purpose | Example |\n|---|---|---|---|\n| Cracking | Chain length decreases | Petrol + alkene feedstock | C&#8321;&#8320;H&#8322;&#8322; &#8594; C&#8328;H&#8321;&#8328; + C&#8322;H&#8324; |\n| Reforming | Structure only (isomerisation) | Raise octane; make aromatics | Hexane &#8594; benzene + H&#8322; |\n| Octane number | Knock resistance scale | Grade petrol | iso-octane 100; n-heptane 0 |",
+    "## Basic organic chemistry",
+    "Carbon forms four covalent bonds and catenates into chains and rings. Tetravalency plus isomerism gives millions of compounds. Functional groups (-OH alcohol, -CHO aldehyde, -COOH acid, -NH2 amine, -X halide) decide reactions. IUPAC names combine root (carbon count) + suffix (group) + prefixes. Homologous series share a general formula, differ by CH2, and show gradual property trends.",
+    "### Diagram: Preliminary idea of cracking and reforming quality - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Preliminary idea of cracking and reforming quality - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Preliminary idea of cracking and reforming quality - figure 2</text>\n</svg>\n```",
+    "### Diagram: Preliminary idea of cracking and reforming quality - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Preliminary idea of cracking and reforming quality - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Preliminary idea of cracking and reforming quality - figure 3</text>\n</svg>\n```",
+    "### Diagram: Preliminary idea of cracking and reforming quality - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Preliminary idea of cracking and reforming quality - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Preliminary idea of cracking and reforming quality - figure 4</text>\n</svg>\n```",
+    "### Diagram: Preliminary idea of cracking and reforming quality - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Preliminary idea of cracking and reforming quality - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Preliminary idea of cracking and reforming quality - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Making Petrol Behave\n\nCrude oil gives long-chain hydrocarbons; engines want branched ones. **Cracking** breaks big molecules into useful small ones, **reforming** reshapes straight chains into branched/aromatic ones, and the **octane number** measures the result. For diesel the logic reverses — the **cetane number** rewards straight chains. Additives (once TEL, now oxygenates) fine-tune the fuel.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Cracking\n\n- **Cracking:** decomposition of **large hydrocarbon molecules into smaller, more useful ones** by heat, with or without a catalyst.\n- **Thermal cracking:** high temperature (~500–700 °C) and pressure.\n- **Catalytic cracking:** lower temperature (~450–500 °C) with a **zeolite/aluminosilicate catalyst** — better yields of branched alkanes and aromatics; the main petroleum-refining workhorse.\n- Example: **C₁₀H₂₂ → C₈H₁₈ + C₂H₄** (decane → octane + ethene). Products: petrol-range alkanes + valuable alkenes for the chemical industry.\n\n### 2.2 Reforming\n\n- **Reforming:** conversion of **straight-chain alkanes into branched-chain alkanes and aromatics** (same carbon count, new skeleton) to raise octane number.\n- Catalytic reforming (\"platforming\"): **Pt catalyst, ~500 °C**, modest pressure. e.g. n-hexane → benzene + H₂; n-heptane → toluene + H₂.\n\n### 2.3 Octane number (rating)\n\n- Measures a petrol's resistance to **knocking** — premature, explosive auto-ignition that wastes power and damages engines.\n- Scale: **iso-octane (2,2,4-trimethylpentane) = 100** (branched, burns smoothly); **n-heptane = 0** (straight, knocks badly).\n- A petrol's octane number = % of iso-octane in an iso-octane/n-heptane mix that knocks identically. **Branched and aromatic = high octane; straight = low.**\n\n### 2.4 Cetane number (diesel's mirror)\n\n- Diesel engines ignite fuel by **compression**, so they want fuel that ignites **readily** — the opposite preference.\n- Scale: **n-cetane (n-hexadecane, straight C₁₆) = 100** (ignites easily); **α-methylnaphthalene = 0**.\n- Straight-chain alkanes = high cetane (good diesel, bad petrol); branched/aromatic = high octane (good petrol, poor diesel).\n\n### 2.5 Gasoline additives\n\n- **TEL (tetraethyl lead, Pb(C₂H₅)₄):** historic anti-knock additive, raised octane at tiny doses — **phased out worldwide** because lead poisons people and catalysts.\n- Modern octane boosters: **MTBE** (being restricted for groundwater), **ethanol** (renewable blend, common today), plus detergents and antioxidants.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Cracking** | Breaking large hydrocarbons into smaller ones by heat/catalyst | C₁₀H₂₂ → C₈H₁₈ + C₂H₄ |\n| **Reforming** | Restructuring straight chains into branched/aromatics | n-hexane → benzene |\n| **Knocking** | Premature auto-ignition of fuel causing engine judder | reduced by branched fuels |\n| **Octane number** | Knock resistance; iso-octane = 100, n-heptane = 0 | 92-octane petrol |\n| **Cetane number** | Ignition quality of diesel; n-cetane = 100 | straight alkanes high |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why branched fuels resist knocking\n\n- In a straight-chain alkane, compression and heat ignite the end gases **before the spark** — a pressure spike = knock. Branched molecules burn more slowly and uniformly, waiting for the flame front — high octane. This single idea explains cracking/reforming/additives alike: **all three create or preserve branching.**\n\n### 4.2 Cracking vs reforming — different jobs\n\n- Cracking **changes molecular size** (big → small; also makes alkenes as chemical feedstock). Reforming **keeps size, changes shape** (straight → branched/aromatic). Refineries run both: cracking supplies molecules, reforming upgrades them.\n\n### 4.3 The petrol/diesel seesaw\n\n- The same structural feature helps one fuel and hurts the other: branching raises octane (petrol) and lowers cetane (diesel). Straight-run kerosene/diesel fractions suit diesel engines; petrol needs the branched fraction.",
+    "## 5. Comparison Tables\n\n**Cracking vs reforming**\n\n| Basis | Cracking | Reforming |\n|---|---|---|\n| change | big molecules → small | shape change at same size |\n| products | petrol-range alkanes + alkenes | branched alkanes, aromatics |\n| conditions | ~500–700 °C (thermal) or ~450–500 °C + zeolite | ~500 °C + Pt |\n| purpose | size + feedstock alkenes | raise octane number |\n\n**Octane vs cetane**\n\n| Basis | Octane number (petrol) | Cetane number (diesel) |\n|---|---|---|\n| measures | knock resistance | ignition readiness |\n| 100 standard | iso-octane (2,2,4-trimethylpentane) | n-cetane (n-hexadecane) |\n| 0 standard | n-heptane | α-methylnaphthalene |\n| good structure | branched, aromatic | straight-chain |",
+    "## 6. Common Confusions\n\n**Octane number is not the % of octane in the fuel:** it is the % of iso-octane in the *comparison mixture* that matches the fuel's knocking — a fuel's own octane content is irrelevant to the rating.",
+    "**Cracking and reforming are not synonyms:** cracking cuts molecules apart; reforming rearranges them. Different chemistry, different catalysts, different products.",
+    "**Higher cetane = easier ignition = good diesel; higher octane = harder ignition = good petrol:** the two scales reward opposite behaviour — never mix them up.",
+    "## 7. Exam Application\n\n**NEB-style (3m): What is cracking? Describe catalytic cracking with an example and state its importance.** — **Cracking** is the decomposition of **large hydrocarbon molecules into smaller, more useful ones** by the action of heat, with or without a catalyst. In **catalytic cracking** the heavy fraction is heated to about **450–500 °C** over a **zeolite (aluminosilicate) catalyst**, which lets the process run at lower temperature than thermal cracking and gives better yields of branched alkanes and aromatics. Example: **C₁₀H₂₂ → C₈H₁₈ + C₂H₄** (decane → octane + ethene). **Importance:** (i) converts surplus heavy fractions into **petrol-range fuels**; (ii) supplies **alkenes** (ethene, propene) — the feedstock of the polymer and chemical industries; (iii) raises the octane number of the product by producing branched chains.",
+    "**NEB-style (3m): Define octane number. Why is iso-octane rated 100 and n-heptane 0?** — The **octane number** of a petrol measures its resistance to **knocking** (premature auto-ignition), defined as the percentage of **iso-octane (2,2,4-trimethylpentane)** in a mixture with **n-heptane** that knocks at the same compression ratio as the petrol. **Iso-octane = 100:** its highly **branched** structure burns smoothly and uniformly, resisting premature ignition. **n-Heptane = 0:** its straight chain ignites spontaneously under compression, knocking violently. Thus branched/aromatic fuels have high octane numbers and straight-chain fuels low ones.",
+    "**NEB-style (2m): What is reforming? Why does it improve petrol quality?** — **Reforming** is the conversion of **straight-chain alkanes into branched-chain alkanes and aromatic hydrocarbons** of the same carbon number, catalysed by **platinum at about 500 °C** (platforming), e.g. n-hexane → benzene + H₂. It improves petrol because **branched and aromatic structures resist knocking**, so the **octane number** of the fuel rises without changing its boiling range.",
+    "**NEB-style (2m): Distinguish between octane number and cetane number.** — The **octane number** rates **petrol's knock resistance**: iso-octane = 100, n-heptane = 0; **branched/aromatic** fuels score high. The **cetane number** rates **diesel's ignition readiness** (compression ignition): n-cetane (straight C₁₆) = 100, α-methylnaphthalene = 0; **straight-chain** alkanes score high. The two scales are opposites — a structure that improves one rating worsens the other.",
+    "```svg Octane number vs cetane number — petrol vs diesel quality\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"60\" y=\"70\" width=\"240\" height=\"110\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">octane number (petrol)</text><text x=\"180\" y=\"125\" fill=\"#374151\">resistance to knocking</text><text x=\"180\" y=\"150\" fill=\"#374151\">iso-octane = 100, n-heptane = 0</text><rect x=\"340\" y=\"70\" width=\"240\" height=\"110\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"100\" fill=\"#a16207\">cetane number (diesel)</text><text x=\"460\" y=\"125\" fill=\"#374151\">ease of ignition</text><text x=\"460\" y=\"150\" fill=\"#374151\">n-cetane = 100, &#945;-methylnaphthalene = 0</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\">higher octane wanted in petrol engines; higher cetane in diesel engines</text></svg>\n```"
+  ],
+  "summary": [
+    "Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nIdeal gas law assumes no intermolecular forces.\n\nVan der Waals equation corrects for real gas behavior.",
+    "Refining chemistry reshapes molecules to suit engines. **Cracking** breaks large hydrocarbons into smaller useful ones — thermally (~500–700 °C) or catalytically (zeolite, ~450–500 °C), e.g. **C₁₀H₂₂ → C₈H₁₈ + C₂H₄** — supplying petrol-range alkanes and alkene feedstock. **Reforming** (Pt, ~500 °C) keeps the size and changes the shape: straight chains become branched alkanes and aromatics (n-hexane → benzene). **Octane number** measures petrol's knock resistance on the scale **iso-octane = 100, n-heptane = 0** — branching and aromaticity score high because branched molecules burn smoothly instead of auto-igniting. **Cetane number** measures diesel's ignition readiness on the scale **n-cetane = 100, α-methylnaphthalene = 0** — straight chains score high, the exact opposite preference. **Additives** fine-tune the fuel: TEL (Pb(C₂H₅)₄) once supplied cheap octane but is banned for lead poisoning, replaced by MTBE and ethanol blending."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Key statement for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive.",
+    "\"Octane number measures the knock resistance of petrol on a scale of iso-octane = 100 to n-heptane = 0; cetane number measures the ignition quality of diesel on a scale of n-cetane = 100 to α-methylnaphthalene = 0.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Organic chemistry: study of carbon compounds."
+      },
+      {
+        "type": "fact",
+        "content": "Carbon: tetravalent, forms 4 bonds."
+      },
+      {
+        "type": "fact",
+        "content": "Functional groups: -OH (alcohol), -COOH (carboxylic acid), etc."
+      },
+      {
+        "type": "fact",
+        "content": "Homologous series: same functional group, differ by CH₂."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — cracking, reforming and the octane number\n\n**Cracking** breaks big alkane molecules into smaller, more useful ones by heat and catalyst: C₁₀H₂₂ → C₈H₁₈ + C₂H₄ (petrol + alkene feedstock). **Reforming** rearranges straight-chain alkanes into branched and aromatic isomers without changing carbon count: hexane → benzene + hydrogen (aromatisation); it upgrades quality, not quantity. **Octane number** measures knock resistance with iso-octane (2,2,4-trimethylpentane) = 100 and n-heptane = 0; petrol quoted as 87 octane knocks like an 87% iso-octane blend. Branching, aromatics and oxygenates (ethanol, MTBE) raise the number; lead additives did too, now banned for health."
+      },
+      {
+        "type": "fact",
+        "content": "**Cracking vs reforming vs octane rating**\n\n| Process | What changes | Purpose | Example |\n|---|---|---|---|\n| Cracking | Chain length decreases | Petrol + alkene feedstock | C&#8321;&#8320;H&#8322;&#8322; &#8594; C&#8328;H&#8321;&#8328; + C&#8322;H&#8324; |\n| Reforming | Structure only (isomerisation) | Raise octane; make aromatics | Hexane &#8594; benzene + H&#8322; |\n| Octane number | Knock resistance scale | Grade petrol | iso-octane 100; n-heptane 0 |"
+      },
+      {
+        "type": "fact",
+        "content": "Carbon forms four covalent bonds and catenates into chains and rings. Tetravalency plus isomerism gives millions of compounds. Functional groups (-OH alcohol, -CHO aldehyde, -COOH acid, -NH2 amine, -X halide) decide reactions. IUPAC names combine root (carbon count) + suffix (group) + prefixes. Homologous series share a general formula, differ by CH2, and show gradual property trends."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Making Petrol Behave\n\nCrude oil gives long-chain hydrocarbons; engines want branched ones. **Cracking** breaks big molecules into useful small ones, **reforming** reshapes straight chains into branched/aromatic ones, and the **octane number** measures the result. For diesel the logic reverses — the **cetane number** rewards straight chains. Additives (once TEL, now oxygenates) fine-tune the fuel."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Cracking\n\n- **Cracking:** decomposition of **large hydrocarbon molecules into smaller, more useful ones** by heat, with or without a catalyst.\n- **Thermal cracking:** high temperature (~500–700 °C) and pressure.\n- **Catalytic cracking:** lower temperature (~450–500 °C) with a **zeolite/aluminosilicate catalyst** — better yields of branched alkanes and aromatics; the main petroleum-refining workhorse.\n- Example: **C₁₀H₂₂ → C₈H₁₈ + C₂H₄** (decane → octane + ethene). Products: petrol-range alkanes + valuable alkenes for the chemical industry.\n\n### 2.2 Reforming\n\n- **Reforming:** conversion of **straight-chain alkanes into branched-chain alkanes and aromatics** (same carbon count, new skeleton) to raise octane number.\n- Catalytic reforming (\"platforming\"): **Pt catalyst, ~500 °C**, modest pressure. e.g. n-hexane → benzene + H₂; n-heptane → toluene + H₂.\n\n### 2.3 Octane number (rating)\n\n- Measures a petrol's resistance to **knocking** — premature, explosive auto-ignition that wastes power and damages engines.\n- Scale: **iso-octane (2,2,4-trimethylpentane) = 100** (branched, burns smoothly); **n-heptane = 0** (straight, knocks badly).\n- A petrol's octane number = % of iso-octane in an iso-octane/n-heptane mix that knocks identically. **Branched and aromatic = high octane; straight = low.**\n\n### 2.4 Cetane number (diesel's mirror)\n\n- Diesel engines ignite fuel by **compression**, so they want fuel that ignites **readily** — the opposite preference.\n- Scale: **n-cetane (n-hexadecane, straight C₁₆) = 100** (ignites easily); **α-methylnaphthalene = 0**.\n- Straight-chain alkanes = high cetane (good diesel, bad petrol); branched/aromatic = high octane (good petrol, poor diesel).\n\n### 2.5 Gasoline additives\n\n- **TEL (tetraethyl lead, Pb(C₂H₅)₄):** historic anti-knock additive, raised octane at tiny doses — **phased out worldwide** because lead poisons people and catalysts.\n- Modern octane boosters: **MTBE** (being restricted for groundwater), **ethanol** (renewable blend, common today), plus detergents and antioxidants."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Cracking** | Breaking large hydrocarbons into smaller ones by heat/catalyst | C₁₀H₂₂ → C₈H₁₈ + C₂H₄ |\n| **Reforming** | Restructuring straight chains into branched/aromatics | n-hexane → benzene |\n| **Knocking** | Premature auto-ignition of fuel causing engine judder | reduced by branched fuels |\n| **Octane number** | Knock resistance; iso-octane = 100, n-heptane = 0 | 92-octane petrol |\n| **Cetane number** | Ignition quality of diesel; n-cetane = 100 | straight alkanes high |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why branched fuels resist knocking\n\n- In a straight-chain alkane, compression and heat ignite the end gases **before the spark** — a pressure spike = knock. Branched molecules burn more slowly and uniformly, waiting for the flame front — high octane. This single idea explains cracking/reforming/additives alike: **all three create or preserve branching.**\n\n### 4.2 Cracking vs reforming — different jobs\n\n- Cracking **changes molecular size** (big → small; also makes alkenes as chemical feedstock). Reforming **keeps size, changes shape** (straight → branched/aromatic). Refineries run both: cracking supplies molecules, reforming upgrades them.\n\n### 4.3 The petrol/diesel seesaw\n\n- The same structural feature helps one fuel and hurts the other: branching raises octane (petrol) and lowers cetane (diesel). Straight-run kerosene/diesel fractions suit diesel engines; petrol needs the branched fraction."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Cracking vs reforming**\n\n| Basis | Cracking | Reforming |\n|---|---|---|\n| change | big molecules → small | shape change at same size |\n| products | petrol-range alkanes + alkenes | branched alkanes, aromatics |\n| conditions | ~500–700 °C (thermal) or ~450–500 °C + zeolite | ~500 °C + Pt |\n| purpose | size + feedstock alkenes | raise octane number |\n\n**Octane vs cetane**\n\n| Basis | Octane number (petrol) | Cetane number (diesel) |\n|---|---|---|\n| measures | knock resistance | ignition readiness |\n| 100 standard | iso-octane (2,2,4-trimethylpentane) | n-cetane (n-hexadecane) |\n| 0 standard | n-heptane | α-methylnaphthalene |\n| good structure | branched, aromatic | straight-chain |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Octane number is not the % of octane in the fuel:** it is the % of iso-octane in the *comparison mixture* that matches the fuel's knocking — a fuel's own octane content is irrelevant to the rating."
+      },
+      {
+        "type": "fact",
+        "content": "**Cracking and reforming are not synonyms:** cracking cuts molecules apart; reforming rearranges them. Different chemistry, different catalysts, different products."
+      },
+      {
+        "type": "fact",
+        "content": "**Higher cetane = easier ignition = good diesel; higher octane = harder ignition = good petrol:** the two scales reward opposite behaviour — never mix them up."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): What is cracking? Describe catalytic cracking with an example and state its importance.** — **Cracking** is the decomposition of **large hydrocarbon molecules into smaller, more useful ones** by the action of heat, with or without a catalyst. In **catalytic cracking** the heavy fraction is heated to about **450–500 °C** over a **zeolite (aluminosilicate) catalyst**, which lets the process run at lower temperature than thermal cracking and gives better yields of branched alkanes and aromatics. Example: **C₁₀H₂₂ → C₈H₁₈ + C₂H₄** (decane → octane + ethene). **Importance:** (i) converts surplus heavy fractions into **petrol-range fuels**; (ii) supplies **alkenes** (ethene, propene) — the feedstock of the polymer and chemical industries; (iii) raises the octane number of the product by producing branched chains."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Define octane number. Why is iso-octane rated 100 and n-heptane 0?** — The **octane number** of a petrol measures its resistance to **knocking** (premature auto-ignition), defined as the percentage of **iso-octane (2,2,4-trimethylpentane)** in a mixture with **n-heptane** that knocks at the same compression ratio as the petrol. **Iso-octane = 100:** its highly **branched** structure burns smoothly and uniformly, resisting premature ignition. **n-Heptane = 0:** its straight chain ignites spontaneously under compression, knocking violently. Thus branched/aromatic fuels have high octane numbers and straight-chain fuels low ones."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): What is reforming? Why does it improve petrol quality?** — **Reforming** is the conversion of **straight-chain alkanes into branched-chain alkanes and aromatic hydrocarbons** of the same carbon number, catalysed by **platinum at about 500 °C** (platforming), e.g. n-hexane → benzene + H₂. It improves petrol because **branched and aromatic structures resist knocking**, so the **octane number** of the fuel rises without changing its boiling range."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Distinguish between octane number and cetane number.** — The **octane number** rates **petrol's knock resistance**: iso-octane = 100, n-heptane = 0; **branched/aromatic** fuels score high. The **cetane number** rates **diesel's ignition readiness** (compression ignition): n-cetane (straight C₁₆) = 100, α-methylnaphthalene = 0; **straight-chain** alkanes score high. The two scales are opposites — a structure that improves one rating worsens the other."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive."
+      },
+      {
+        "type": "fact",
+        "content": "Modern pump petrol is typically 87–95 octane; the lead additive TEL that once supplied cheap octane is now banned everywhere because leaded exhaust poisoned a generation of children."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive)"
+      },
+      {
+        "type": "formula",
+        "content": "- Cracking: C₁₀H₂₂ → C₈H₁₈ + C₂H₄\n- Reforming: C₆H₁₄ (n-hexane) → C₆H₆ (benzene) + 4H₂\n- TEL: Pb(C₂H₅)₄\n- Octane scale: iso-octane (2,2,4-trimethylpentane) = 100; n-heptane = 0\n- Cetane scale: n-cetane (C₁₆H₃₄) = 100; α-methylnaphthalene = 0"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+      },
+      {
+        "misconception": "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+        "clarification": "not that we lack good instruments."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ de Broglie wavelength applies only to light. ✅ All matter has wave nature; detectable mainly for small masses like electrons."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Quantum number l can be any integer. ✅ l ranges from 0 to n−1."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Magnetic quantum number ml determines energy. ✅ ml determines orbital orientation, not energy (in absence of magnetic field)."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Spin quantum number ms can be ±½ or any value. ✅ ms is always +½ or −½."
+      },
+      {
+        "misconception": "❌ Aufbau principle means filling from bottom to top of the diagram. ✅ Fill lowest-energy orbitals first",
+        "clarification": "1s→2s→2p→3s→3p→4s→3d→4p→..."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Pauli exclusion allows two electrons per orbital with any spin. ✅ Two electrons in same orbital must have opposite spins."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Hund's rule means pair electrons before spreading. ✅ Electrons fill degenerate orbitals singly first with parallel spins."
+      },
+      {
+        "misconception": "❌ The mole is just a number like dozen. ✅ 1 mole = 6.022×10²³ particles (Avogadro constant)",
+        "clarification": "a bridge between atomic and macroscopic scales."
+      },
+      {
+        "misconception": "❌ Molar mass and molecular mass are the same thing. ✅ Molecular mass is in amu; molar mass is in g/mol",
+        "clarification": "numerically equal but different units."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Limiting reagent is the reactant with smallest mass. ✅ Limiting reagent is the one that produces the least product (determined by moles, not mass)."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ % yield can exceed 100%. ✅ % yield >100% indicates impure product or incomplete drying."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Molarity and molality are the same. ✅ Molarity = mol/L solution (changes with T); Molality = mol/kg solvent (temperature-independent)."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ A strong acid completely ionizes in water. ✅ Strong acids (HCl, HNO₃, H₂SO₄) are ~100% ionized; weak acids partially ionize."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ pH can be negative. ✅ pH < 0 is possible for concentrations >1M (e.g., 2M HCl has pH ≈ −0.3)."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Kc changes when concentration changes. ✅ Kc is constant at constant temperature; only temperature changes K."
+      },
+      {
+        "misconception": "Confusion about Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive",
+        "clarification": "❌ Adding catalyst shifts equilibrium position. ✅ Catalyst speeds both forward and backward reactions equally; no shift in equilibrium."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Memory hook: 'petrol = octane (branched good), diesel = cetane (straight good)' — one line answers four different MCQ patterns.",
+    "TEL (Pb(C₂H₅)₄) raised octane but was banned for lead poisoning; modern answers should name MTBE or ethanol blending instead.",
+    "Cracking vs reforming + octane/cetane numbers + gasoline additives (TEL, MTBE) — cover all four terms.",
+    "Cracking = size down (C10H22 -> C8H18 + C2H4); reforming = shape change (Pt, 500 C). Octane: iso-octane 100 / n-heptane 0; cetane: n-cetane 100 / alpha-methylnaphthalene 0. Branched = octane up, cetane down.",
+    "Quote both standards of each scale by name — \"iso-octane = 100, n-heptane = 0\" and \"n-cetane = 100, α-methylnaphthalene = 0\" are the mark-bearing phrases."
+  ],
+  "timeSavers": [
+    "Core point for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive.",
+    "Petrol quality = octane number; diesel quality = cetane number — don't mix them.",
+    "Important note regarding 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive.",
+    "Octane number scale: n-heptane = 0 (knocks badly), iso-octane (2,2,4-trimethylpentane) = 100; a petrol rated 90 behaves like a mixture of 90% iso-octane and 10% n-heptane.",
+    "Cracking vs reforming: C₁₀H₂₂ → C₈H₁₈ + C₂H₄ (cracking splits); hexane → cyclohexane → benzene (reforming reshapes to aromatics, raising octane).",
+    "Cetane number is the diesel twin: n-cetane (=100, ignites readily) vs α-methylnaphthalene (=0); diesel wants HIGH cetane while petrol wants HIGH octane — the two scales point in opposite structural directions (long straight chains for diesel, branched for petrol).",
+    "Cracking: large hydrocarbons -> smaller useful ones by heat (~500-700 C thermal) or catalyst (catalytic: zeolite, ~450-500 C); C10H22 -> C8H18 + C2H4; gives petrol-range alkanes + alkenes feedstock. Reforming: straight-chain -> branched/aromatic same carbon number (Pt, ~500 C, platforming); n-hexane -> benzene + H2. Knocking = premature auto-ignition; branched burns smoothly. Octane number: knock resistance; iso-octane (2,2,4-trimethylpentane) = 100, n-heptane = 0; branched/aromatic high. Cetane number: diesel ignition quality; n-cetane (straight C16) = 100, alpha-methylnaphthalene = 0; straight chains high — opposite of octane. Additives: TEL Pb(C2H5)4 historic anti-knock (phased out, lead poisoning), now MTBE/ethanol.",
+    "Octane number measures knock resistance; branched/aromatic chains score higher.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "All three petrol technologies are the same idea in different clothes: create or preserve branching, because branched molecules burn smoothly and straight molecules knock.",
+    "Key statement for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive.",
+    "\"Octane number measures the knock resistance of petrol on a scale of iso-octane = 100 to n-heptane = 0; cetane number measures the ignition quality of diesel on a scale of n-cetane = 100 to α-methylnaphthalene = 0.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Practice drawing Lewis structures for ionic and covalent compounds.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using the mole concept to convert between mass, moles, and particles.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Why was TEL phased out? Name a modern additive.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating percent yield from experimental data.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice converting between molarity and molality.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Give the cracking equation of C₁₀H₂₂.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Why was TEL phased out? Name a modern additive.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating pH of strong acid and strong base solutions.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using pH, pOH, Ka, and Kb relationships.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating ΔH using Hess's law and standard enthalpies of formation.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice determining spontaneity using ΔG = ΔH − TΔS.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice assigning oxidation numbers in compounds and ions.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice balancing redox reactions by ion-electron method.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating cell potential using standard electrode potentials.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice using Faraday's laws to calculate mass deposited during electrolysis.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Higher octane number means:",
+      "options": [
+        "Worse fuel",
+        "Better knock resistance",
+        "Higher density",
+        "More paraffin"
+      ],
+      "answer": "B",
+      "explanation": "Less knocking.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Cetane number applies to:",
+      "options": [
+        "Petrol",
+        "Diesel",
+        "Kerosene",
+        "LPG"
+      ],
+      "answer": "B",
+      "explanation": "Ignition quality.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Cracking of a long alkane gives:",
+      "options": [
+        "Longer chains",
+        "Smaller alkanes + alkenes",
+        "Only CO₂",
+        "Aromatics only"
+      ],
+      "answer": "B",
+      "explanation": "Split products.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Reforming improves:",
+      "options": [
+        "Colour",
+        "Octane number",
+        "Density",
+        "Odour"
+      ],
+      "answer": "B",
+      "explanation": "Branched isomers burn better.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Core point for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive.",
+      "Octane number scale: n-heptane = 0 (knocks badly), iso-octane (2,2,4-trimethylpentane) = 100; a petrol rated 90 behaves like a mixture of 90% iso-octane and 10% n-heptane.",
+      "Cracking vs reforming: C₁₀H₂₂ → C₈H₁₈ + C₂H₄ (cracking splits); hexane → cyclohexane → benzene (reforming reshapes to aromatics, raising octane).",
+      "Cetane number is the diesel twin: n-cetane (=100, ignites readily) vs α-methylnaphthalene (=0); diesel wants HIGH cetane while petrol wants HIGH octane — the two scales point in opposite structural directions (long straight chains for diesel, branched for petrol).",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive)",
+      "**Relation:** - Cracking: C₁₀H₂₂ → C₈H₁₈ + C₂H₄\n- Reforming: C₆H₁₄ (n-hexane) → C₆H₆ (benzene) + 4H₂\n- TEL: Pb(C₂H₅)₄\n- Octane scale: iso-octane (2,2,4-trimethylpentane) = 100; n-heptane = 0\n- Cetane scale: n-cetane (C₁₆H₃₄) = 100; α-methylnaphthalene = 0",
+      "**Deep dive — cracking, reforming and the octane number** — explain with the correct term, relation and one example.",
+      "**Basic organic chemistry** — explain with the correct term, relation and one example.",
+      "**Diagram: Preliminary idea of cracking and reforming quality - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Preliminary idea of cracking and reforming quality - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Preliminary idea of cracking and reforming quality - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Preliminary idea of cracking and reforming quality - figure 5** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Core point for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive.",
+      "Petrol quality = octane number; diesel quality = cetane number — don't mix them.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive)",
+      "**Key relation:** - Cracking: C₁₀H₂₂ → C₈H₁₈ + C₂H₄\n- Reforming: C₆H₁₄ (n-hexane) → C₆H₆ (benzene) + 4H₂\n- TEL: Pb(C₂H₅)₄\n- Octane scale: iso-octane (2,2,4-trimethylpentane) = 100; n-heptane = 0\n- Cetane scale: n-cetane (C₁₆H₃₄) = 100; α-methylnaphthalene = 0",
+      "Octane number scale: n-heptane = 0 (knocks badly), iso-octane (2,2,4-trimethylpentane) = 100; a petrol rated 90 behaves like a mixture of 90% iso-octane and 10% n-heptane."
+    ],
+    "laq8Marks": [
+      "Core point for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive.",
+      "Petrol quality = octane number; diesel quality = cetane number — don't mix them.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive)",
+      "**Key relation:** - Cracking: C₁₀H₂₂ → C₈H₁₈ + C₂H₄\n- Reforming: C₆H₁₄ (n-hexane) → C₆H₆ (benzene) + 4H₂\n- TEL: Pb(C₂H₅)₄\n- Octane scale: iso-octane (2,2,4-trimethylpentane) = 100; n-heptane = 0\n- Cetane scale: n-cetane (C₁₆H₃₄) = 100; α-methylnaphthalene = 0",
+      "Octane number scale: n-heptane = 0 (knocks badly), iso-octane (2,2,4-trimethylpentane) = 100; a petrol rated 90 behaves like a mixture of 90% iso-octane and 10% n-heptane.",
+      "Cracking vs reforming: C₁₀H₂₂ → C₈H₁₈ + C₂H₄ (cracking splits); hexane → cyclohexane → benzene (reforming reshapes to aromatics, raising octane).",
+      "Cetane number is the diesel twin: n-cetane (=100, ignites readily) vs α-methylnaphthalene (=0); diesel wants HIGH cetane while petrol wants HIGH octane — the two scales point in opposite structural directions (long straight chains for diesel, branched for petrol).",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive)"
+    ],
+    "mcqCheck": {
+      "question": "Higher octane number means:",
+      "options": [
+        "Worse fuel",
+        "Better knock resistance",
+        "Higher density",
+        "More paraffin"
+      ],
+      "answer": "B",
+      "explanation": "Less knocking."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Higher octane number means:",
+    "saq": "5-mark SAQ: Atomic structure: From Rutherford's nuclear model through Bohr's quantized orbits to the modern quantum mechanical model, understanding electron configuration using four quantum numbers is fundamental.\n\nStoichiometry: The mole concept bridges atomic and macroscopic scales; limiting reagent determines theoretical yield; concentration expressed as molarity or molality.\n\nChemical equilibrium: Dynamic equilibrium has equal forward and backward rates; Kc/Kp are temperature-dependent; Le Chatelier's principle predicts response to stress.\n\nThermodynamics: First law (energy conservation); enthalpy changes in reactions; Gibbs free energy determines spontaneity; entropy of universe always increases.\n\nOxidation-reduction: Redox involves electron transfer; oxidation numbers track electron flow; electrochemical cells convert chemical to electrical energy; Faraday's laws quantify electrolysis.\n\nStates of matter: Gas laws relate P, V, T, n; kinetic theory explains gas behavior; real gases deviate due to intermolecular forces and molecular volume.\n\nSolutions: Molarity and molality express concentration; colligative properties depend on particle number; Raoult's law describes vapor pressure of ideal solutions.\n\nChemical bonding: Ionic bonds form from electron transfer; covalent bonds from sharing; VSEPR predicts molecular geometry; hybridization explains bonding orbitals.\n\nOrganic chemistry basics: Carbon's tetravalency and catenation enable millions of compounds; functional groups determine reactivity; IUPAC nomenclature provides systematic naming.\n\nHydrocarbons: Alkanes (CnH2n+2) are saturated; alkenes (CnH2n) have C=C; alkynes (CnH2n-2) have C≡C; aromatic compounds based on benzene ring.\n\nPeriodic table: Elements arranged by atomic number; periodic trends in radius, ionization energy, electronegativity; s, p, d, f blocks based on orbital type.\n\nApplied chemistry: Petrochemical industry, polymer science, green chemistry principles; importance of sustainable chemical manufacturing for environmental protection.\n\nIdeal gas law assumes no intermolecular forces.\n\nVan der Waals equation corrects for real gas behavior. Use $F = m \\cdot a$ (relevant formula for 05 preliminary idea of cracking and reforming quality of gasoline octane number cetane number and gasoline additive). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Preliminary idea of cracking and reforming, quality of gasoline, octane number, cetane number and gasoline additive\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 26,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/basic-concept-of-organic-chemistry/05-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-gasoline-additive.json",
+      "content/notes/concepts/class-11/chemistry/basic-concept-of-organic-chemistry/07-preliminary-idea-of-cracking-and-reforming-quality-of-gasoline-octane-number-cetane-number-and-g.json"
+    ]
+  },
+  "emptySlots": []
+}

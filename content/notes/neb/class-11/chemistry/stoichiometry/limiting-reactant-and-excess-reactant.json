@@ -1,0 +1,556 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "stoichiometry",
+  "unitTitle": "Stoichiometry",
+  "topicSlug": "limiting-reactant-and-excess-reactant",
+  "topicTitle": "Limiting reactant and excess reactant",
+  "syllabusOrder": 10,
+  "neb": {
+    "priorityScore": 66,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Physical Chemistry",
+    "contentAreaMarks": 28,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/stoichiometry/06-limiting-reactant-and-excess-reactant.json",
+      "content/notes/concepts/class-11/chemistry/stoichiometry/05-limiting-reactant.json"
+    ],
+    "noteArchives": [
+      "stoichiometry/05-limiting-reactant.json",
+      "stoichiometry/06-limiting-reactant-and-excess-reactant.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/stoichiometry/topics/limiting-reactant-and-excess-reactant",
+    "legendHref": "/legend/class-11-notes/chemistry/stoichiometry/limiting-reactant-and-excess-reactant",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/stoichiometry/topics/limiting-reactant-and-excess-reactant/exercises"
+  },
+  "notes": [
+    "**Scope.** Limiting reactant and excess reactant — Stoichiometry, Chemistry (class-11-notes).",
+    "**Tested.** define it · list: limiting reactant, excess reactant · one worked example · one misconception each.",
+    "# Limiting reactant and excess reactant\n\n## 1. Topic Introduction\nIn a chemical reaction, reactants rarely appear in the exact mole ratio dictated by the balanced equation. One reactant runs out first — the **limiting reactant** (or limiting reagent) — and stops the reaction. The other reactant(s) are present in **excess** and remain partly unreacted. Identifying the limiting reactant is the gatekeeper of every stoichiometric calculation: product amounts, theoretical yield, and excess remaining all depend on it.\n\n**Why it matters.** In industry, the limiting reactant is often the expensive one (e.g., catalyst, rare metal) while the excess reactant is cheap (air, water, excess acid). Optimising the excess saves money and reduces waste. In the lab, running with a slight excess of one reagent ensures the expensive one is fully consumed.\n\n**What you will learn:** (i) concept of limiting and excess reactant; (ii) how to identify the limiting reactant by the mole/coefficient method; (iii) calculating product mass from the limiting reactant; (iv) calculating excess reactant remaining; (iv) real-world examples (combustion, ammonia synthesis, titration).\n\n**Learning outcomes.** You can: identify the limiting reactant from given masses/volumes; calculate theoretical yield based on the limiting reactant; determine the mass/amount of excess reactant remaining; explain why excess air is used in combustion and why it has limits.",
+    "## 2. Fundamental Conceptual Understanding\n\n### What limiting reactant is\nThe reactant that is completely consumed first in a chemical reaction, determining the maximum amount of product that can be formed. Once it is used up, the reaction stops regardless of how much other reactants remain.\n\n### Why it exists\nReactants are almost never mixed in the exact stoichiometric ratio. One will run out first — this is the limiting reactant. The reaction cannot proceed beyond the point where this reactant is exhausted because there are no more particles of it to collide and react.\n\n### How it works\nThe balanced equation gives the ideal mole ratio. You compare the actual mole ratio of the reactants provided to the ideal ratio. The reactant whose mole/coefficient ratio is smaller is the limiting one — it has fewer \"reaction turns\" available.\n\n### Where it occurs\nEvery reaction vessel: industrial reactors (Haber process, Contact process), car engines (fuel + air), lab titrations, baking (flour vs baking soda), biological cells (substrate vs enzyme).\n\n### What its components are\nBalanced equation, mole ratios (coefficients), actual amounts of reactants (mass, volume, concentration), product formed, excess remaining.\n\n### How components interact\nMoles of each reactant ÷ its stoichiometric coefficient → the smaller quotient wins (limiting). Product moles = limiting reactant moles × (product coefficient / limiting coefficient). Excess remaining = initial excess moles − (limiting moles × mole ratio of excess/limiting).\n\n### What makes it biologically important\nEnzyme kinetics: substrate is often limiting; enzyme is in excess. Metabolic pathways: rate-limiting step determined by limiting substrate. Drug dosage: active ingredient limiting, excipients in excess.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Limiting reactant (reagent) | Reactant completely consumed first; determines max product | Found by comparing moles/coefficient; smallest wins | Controls theoretical yield; basis of all stoichiometry |\n| Excess reactant (reagent) | Reactant present in amount greater than stoichiometric requirement | Remains partly unreacted after reaction stops | Cost optimisation; safety (e.g., excess air prevents CO) |\n| Theoretical yield | Maximum product possible if limiting reactant fully converts | Calculated from limiting reactant moles × mole ratio | Benchmark for % yield; process efficiency metric |\n| Actual yield | Product actually isolated in lab/industry | Measured experimentally | Always ≤ theoretical; losses = yield gap |\n| % yield | (Actual yield ÷ Theoretical yield) × 100 | ≤ 100% normally; >100% indicates impurity | Process efficiency; industrial target >90% |\n| Stoichiometric coefficient | Number in balanced equation giving mole ratio | Used as divisor in limiting reactant identification | Converts mass → moles → reaction \"turns\" |\n| Mole ratio | Ratio of coefficients of any two species in balanced equation | e.g., 2H₂ + O₂ → 2H₂O gives H₂:O₂:H₂O = 2:1:2 | The bridge from limiting reactant to product |\n\n**Keywords:** limiting reactant, excess reactant, theoretical yield, actual yield, percentage yield, stoichiometric coefficient, mole ratio, mole/coefficient method, excess remaining, industrial optimisation.",
+    "## 4. Detailed Explanation\n\n### 4.1 The mole/coefficient method (the universal algorithm)\n**Step 1:** Write the balanced chemical equation.\n**Step 2:** Convert given amounts of ALL reactants to moles (mass → n = m/M; gas volume → n = V/22.4; solution → n = M × V).\n**Step 3:** For each reactant, divide its moles by its stoichiometric coefficient from the balanced equation.\n**Step 4:** The reactant with the SMALLEST quotient is the limiting reactant.\n**Step 5:** All product calculations use the limiting reactant's moles and the mole ratio.\n**Step 6:** Excess reactant remaining = initial moles − (limiting moles × mole ratio of excess/limiting).\n\n### 4.2 Worked example 1: Ammonia synthesis\n**Reaction:** N₂(g) + 3H₂(g) → 2NH₃(g)\n**Given:** 3 mol N₂ and 6 mol H₂ mixed.\n- N₂: 3 mol ÷ 1 = 3\n- H₂: 6 mol ÷ 3 = 2\n- **Limiting: H₂** (smaller quotient = 2)\n- NH₃ produced: 2 mol H₂ × (2 mol NH₃ / 3 mol H₂) = 1.33 mol NH₃ = 22.6 g\n- N₂ consumed: 2 mol H₂ × (1 mol N₂ / 3 mol H₂) = 0.67 mol N₂\n- N₂ excess remaining: 3 − 0.67 = 2.33 mol = 65.2 g\n\n### 4.3 Worked example 2: Water formation from elements\n**Reaction:** 2H₂(g) + O₂(g) → 2H₂O(l)\n**Given:** 4 g H₂ (2 mol) and 32 g O₂ (1 mol)\n- H₂: 2 mol ÷ 2 = 1\n- O₂: 1 mol ÷ 1 = 1\n- **Both equal → stoichiometric mixture** (no limiting, no excess)\n- H₂O produced: 2 mol H₂ → 2 mol H₂O = 36 g\n\n### 4.4 Worked example 3: Combustion with excess air\n**Reaction:** 2C₈H₁₈(l) + 25O₂(g) → 16CO₂(g) + 18H₂O(g)\n**Given:** 114 g octane (1 mol) burned in 500 g air (≈17.2 mol O₂)\n- C₈H₁₈: 1 mol ÷ 2 = 0.5\n- O₂: 17.2 mol ÷ 25 = 0.69\n- **Limiting: C₈H₁₈** (0.5 < 0.69)\n- CO₂ produced: 1 mol C₈H₁₈ × (16/2) = 8 mol CO₂ = 352 g\n- O₂ consumed: 1 mol C₈H₁₈ × (25/2) = 12.5 mol O₂ = 400 g\n- O₂ excess: 17.2 − 12.5 = 4.7 mol = 150 g\n\n### 4.5 Comparison table\n| Aspect | Limiting reactant | Excess reactant |\n|--------|-------------------|-----------------|\n| Definition | Consumed completely | Partially remains |\n| Identification | Smallest (moles/coefficient) | Larger (moles/coefficient) |\n| Product calculation | Based on this | Not used for product |\n| Remaining after reaction | Zero | Initial − consumed |\n| Industrial role | Often expensive reagent | Often cheap (air, water, acid) |\n| Safety | Depletion stops reaction | Prevents dangerous incomplete combustion |\n\n### 4.6 Percentage purity correction\nIf a sample is impure, correct mass before mole calculation:\n- Pure mass = impure mass × (purity% / 100)\n- Then n = pure mass / M\n- All subsequent calculations use this corrected mole value.\n\n### 4.7 Industrial context\n- **Haber process:** H₂ often limiting (from natural gas); N₂ from air (excess). Optimal H₂:N₂ = 3:1.\n- **Contact process:** SO₂ limiting; O₂ from air (excess ~2× stoichiometric).\n- **Cement kiln:** CaCO₃ limiting; fuel in excess to ensure complete calcination.\n- **Combustion engines:** Fuel limiting; air in excess (λ = 1.1–1.3) to minimise CO/HC emissions.\n- **Titration:** Analyte limiting; titrant added until equivalence (stoichiometric point).",
+    "## 5. Biological Examples\n\n| Example | Sector | Chemistry | Why it matters |\n|---------|--------|-----------|----------------|\n| Enzyme-substrate | Biochemistry | Substrate (limiting) + enzyme (excess) → product | Michaelis-Menten kinetics; Vmax when substrate saturates enzyme |\n| Photosynthesis | Plant biology | CO₂ often limiting in C3 plants; light excess at midday | CO₂ fertilisation increases yield |\n| Cellular respiration | Metabolism | Glucose limiting; O₂ excess (from blood) | Hypoxia = O₂ becomes limiting, shifts to anaerobic |\n| Drug metabolism | Pharmacology | Drug (limiting) + CYP enzymes (excess) → metabolites | Dose = limiting reactant; enzyme induction changes \"excess\" |\n| Fertiliser application | Agriculture | N (urea) often limiting for cereals; P, K in excess | N dose determines yield; P/K build soil bank |\n| Food digestion | Nutrition | Enzymes in excess; substrates limiting | Chewing increases surface area → faster limiting reactant consumption |\n\n**Nepal context:**\n- Urea application: N is limiting nutrient for rice/wheat; P and K often in excess in Terai soils.\n- Biogas digester: Organic waste (limiting) + methanogens (excess) → CH₄ + CO₂.\n- Cement plant (Hetauda): Limestone (limiting) + coal (excess fuel) → clinker.\n- Brick kilns: Coal limiting; air excess (but too much cools kiln).",
+    "## 6. Chemical Processes and Mechanisms\n\n### Process: Identifying limiting reactant (step-by-step)\n1. **Definition:** Determining which reactant will be consumed first in a chemical reaction.\n2. **Location:** Reaction vessel (lab, industrial reactor, engine cylinder).\n3. **Requirements:** Balanced equation, amounts of all reactants (mass, volume, concentration).\n4. **Components:** Balanced equation, stoichiometric coefficients, actual moles of each reactant.\n5. **Sequential steps:** (i) Balance equation; (ii) Convert all reactants to moles; (iii) Divide each by its coefficient; (iv) Smallest quotient = limiting; (vi) Product from limiting; (vii) Excess remaining = initial − consumed.\n6. **Result:** Limiting reactant identified, theoretical yield calculated, excess quantified.\n7. **Significance:** Every quantitative chemistry problem starts here; errors here propagate.\n\n### Process: Excess reactant management (industrial)\n1. **Definition:** Optimising the amount of excess reactant to maximise yield, minimise cost, and ensure safety.\n2. **Location:** Industrial reactor design (Haber, Contact, cement, combustion).\n3. **Requirements:** Cost of reactants, safety constraints, equilibrium limitations, separation costs.\n4. **Components:** Fresh feed, recycle stream, purge stream, reactor, separator.\n5. **Sequential steps:** (i) Set target conversion; (ii) Calculate stoichiometric requirement; (iii) Add excess (typically 10–50% for gases, more for liquids); (iv) Separate product; (vi) Recycle unreacted excess; (vii) Purge inerts to prevent buildup.\n6. **Result:** Optimised feed ratio, high yield, minimal waste, safe operation.\n7. **Significance:** Excess is not waste — it's a process variable that is optimised economically.",
+    "## 7. Diagrams and Visual Understanding\n\n- **D1 (authored SVG)** — Limiting reactant decision tree (Fig. 6.1): flow from mass → moles → divide by coefficient → compare → identify limiting → product from limiting.\n- **D2 (authored SVG)** — Ammonia synthesis limiting reactant (Fig. 6.2): N₂ + 3H₂ → 2NH₃ with 3 mol N₂ and 6 mol H₂, showing quotients 3 vs 2.\n- **D3 (curated)** — Industrial ammonia reactor feed ratio (Fig. 6.3): H₂:N₂ = 3:1 with recycle loop.\n- **D4 (curated)** — Combustion engine air-fuel ratio (Fig. 6.4): stoichiometric 14.7:1 vs actual 14.7:1.1–1.3.\n\nFig. 6.1 — Limiting reactant decision tree (authored SVG).\n\n```svg Limiting reactant decision tree\n<svg viewBox=\"0 0 800 600\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>Limiting reactant identification</title>\n<rect x=\"0\" y=\"0\" width=\"800\" height=\"600\" fill=\"#ffffff\"/>\n<g font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\">\n<rect x=\"250\" y=\"30\" width=\"300\" height=\"50\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/>\n<text x=\"400\" y=\"62\" fill=\"#713f12\">BALANCED EQUATION</text>\n<line x1=\"400\" y1=\"80\" x2=\"400\" y2=\"120\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<rect x=\"250\" y=\"120\" width=\"300\" height=\"50\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#0369a1\" stroke-width=\"2\"/>\n<text x=\"400\" y=\"152\" fill=\"#0369a1\">Convert ALL reactants to MOLES</text><text x=\"400\" y=\"170\" font-size=\"12\" fill=\"#475569\">n = m/M | V/22.4 | M×V</text>\n<line x1=\"400\" y1=\"180\" x2=\"400\" y2=\"220\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<rect x=\"250\" y=\"220\" width=\"300\" height=\"50\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/>\n<text x=\"400\" y=\"252\" fill=\"#713f12\">Divide moles by COEFFICIENT</text><text x=\"400\" y=\"270\" font-size=\"12\" fill=\"#475569\">moles / stoich. number</text>\n<line x1=\"400\" y1=\"280\" x2=\"400\" y2=\"320\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<rect x=\"250\" y=\"320\" width=\"300\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"400\" y=\"352\" fill=\"#991b1b\">SMALLEST quotient = LIMITING</text>\n<line x1=\"400\" y1=\"380\" x2=\"400\" y2=\"420\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<rect x=\"250\" y=\"420\" width=\"300\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<text x=\"400\" y=\"452\" fill=\"#14532d\">Product from LIMITING reactant</text>\n<line x1=\"400\" y1=\"470\" x2=\"400\" y2=\"510\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#arr)\"/>\n<rect x=\"250\" y=\"510\" width=\"300\" height=\"50\" rx=\"8\" fill=\"#fef3c7\" stroke=\"#b45309\" stroke-width=\"2\"/>\n<text x=\"400\" y=\"542\" fill=\"#713f12\">Excess remaining = initial − consumed</text>\n</g>\n<defs>\n<marker id=\"arr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L0,6 L9,3 Z\" fill=\"#64748b\"/></marker>\n</defs>\n</svg>\n```",
+    "## 8. Conceptual Relationships\n\n### Within this topic\n- Balanced equation → mole ratios → limiting reactant identification → theoretical yield → % yield → excess remaining. All sequential.\n- Percentage purity correction feeds into mole calculation before limiting reactant step.\n\n### To other units\n- **Stoichiometry:** This is the core algorithm for all mass-mass, mass-volume, volume-volume problems.\n- **Chemical Equilibrium:** Limiting reactant determines initial conditions for ICE tables.\n- **Applied Chemistry & Modern Manufactures:** Haber process (H₂ limiting, N₂ excess), Contact process (SO₂ limiting, O₂ excess), cement (CaCO₃ limiting).\n- **Organic Chemistry:** Reaction yields, limiting reagent in multi-step synthesis.\n\n### To real life\n- Cooking: flour vs baking powder (flour usually excess, baking powder limiting for rise).\n- Car fuel: petrol limiting, air excess (λ = 1.1–1.3).\n- Medicine: drug dose limiting, body enzymes excess.\n- Environment: CO₂ limiting for photosynthesis (fertilisation effect); nutrient limiting in lakes (eutrophication).",
+    "## 9. Important Facts and Scientific Terminology\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Mole/coefficient method | Divide each reactant's moles by its stoichiometric coefficient | Smallest quotient identifies limiting reactant | Universal algorithm for all stoichiometry |\n| Theoretical yield | Maximum product from limiting reactant | n_product = n_limiting × (coeff_product / coeff_limiting) | Benchmark for % yield |\n| Actual yield | Product actually isolated | Measured experimentally; always ≤ theoretical | Real-world efficiency |\n| % yield | (actual / theoretical) × 100 | >100% = impure product or incomplete drying | Process efficiency metric |\n| Excess reactant remaining | Initial moles − moles consumed | Consumed = n_limiting × (coeff_excess / coeff_limiting) | Cost, separation, recycle |\n| Purity correction | pure mass = impure mass × (%purity/100) | Must be done BEFORE mole calculation | Impure samples common in industry/lab |\n| Air excess factor (λ) | Actual air / stoichiometric air | λ = 1.1–1.3 for combustion; λ > 1 ensures complete combustion | Safety (CO prevention) vs efficiency (heat loss) |\n| Recycle ratio | Unreacted feed recycled / fresh feed | Haber process: unreacted H₂/N₂ recycled | Improves overall conversion to >98% |\n| Purge stream | Removes inerts from recycle loop | Prevents inert buildup in recycle | Process stability |\n| Atom economy | MW(product) / ΣMW(reactants) × 100 | Different from % yield; theoretical max based on atoms | Green chemistry metric |\n\n**Memory tricks:**\n- \"Trick 1: Convert BOTH reactants to moles, divide each by its stoichiometric coefficient — the SMALLER quotient is the limiting reactant. Never compare masses directly.\"\n- \"Trick 2: Product yield is always computed from the LIMITING reactant, never from the excess one.\"\n- \"Trick 3: Amount of excess left over = initial moles of excess − moles consumed (consumed = limiting moles × mole ratio of excess/limiting).\"\n- \"Trick 4: If % purity given, first convert impure mass to pure mass (× purity fraction) BEFORE the mole calculation.\"\n- \"Trick 5: % yield > 100% in an exam answer means the product is wet/impure — state this as the reason if asked.\"",
+    "## 10. Topic Mastery Check\n\n### Important definitions\n1. **Limiting reactant** — reactant completely consumed first; determines maximum product.\n2. **Excess reactant** — reactant present in amount greater than stoichiometric requirement; remains partly unreacted.\n3. **Theoretical yield** — maximum product possible from limiting reactant (100% conversion).\n4. **Actual yield** — product actually isolated experimentally.\n5. **% yield** — (actual yield ÷ theoretical yield) × 100.\n6. **Mole/coefficient method** — divide each reactant's moles by its coefficient; smallest = limiting.\n7. **Excess reactant remaining** — initial moles − (limiting moles × mole ratio of excess/limiting).\n\n### Key concepts to remember\n- Limiting reactant has the smallest (moles ÷ coefficient).\n- Product always calculated from limiting reactant.\n- Excess remaining = initial − consumed; consumed = limiting moles × (coeff_excess/coeff_limiting).\n- Purity correction: pure mass = impure mass × (%purity/100) — do this FIRST.\n- % yield > 100% = impure product or wet solid.\n- Excess air in combustion: prevents CO, but too much wastes heat.\n\n### Important classifications\n- Reactants: Limiting (controls yield) vs Excess (remains).\n- Yields: Theoretical (max possible) vs Actual (isolated) vs % yield (efficiency).\n- Purity: Pure sample (direct moles) vs Impure sample (correct first).\n\n### Important comparisons\n| Basis | Limiting reactant | Excess reactant |\n|-------|-------------------|-----------------|\n| Consumed? | Completely | Partially |\n| Mole/coefficient | Smallest | Larger |\n| Product based on? | Yes | No |\n| Remains after? | Zero | Initial − consumed |\n| Industrial cost | Often high (optimise) | Often low (air, water) |\n\n### Common conceptual confusions\n- Comparing masses directly instead of moles/coefficient — WRONG (masses don't reflect mole ratios).\n- Calculating product from excess reactant — WRONG (excess doesn't determine yield).\n- Forgetting purity correction — impure sample gives wrong moles.\n- Reporting % yield > 100% without explanation — means impure/wet product.\n- Thinking excess reactant is \"waste\" — it's often optimised (safety, equilibrium shift).\n- Not accounting for volume change in gas reactions — mole ratios = volume ratios only at same T,P.\n\n### Short-answer questions\n1. Define limiting reactant and excess reactant.\n2. How do you identify the limiting reactant using the mole/coefficient method?\n3. 2H₂ + O₂ → 2H₂O: 3 mol H₂ and 2 mol O₂. Which is limiting? How much H₂O forms?\n4. What is the formula for excess reactant remaining?\n5. Why must purity correction be done before mole calculation?\n6. What does % yield > 100% indicate?\n7. N₂ + 3H₂ → 2NH₃: 4 mol N₂ and 9 mol H₂. Limiting? NH₃ produced? Excess N₂?\n\n### Long-answer questions\n1. Explain the mole/coefficient method for identifying the limiting reactant with a worked example.\n2. 100 g CaCO₃ heated gives 47.6 g CaO. Calculate % yield. (M_CaCO₃ = 100, M_CaO = 56)\n3. 0.25 mol ethene hydrated to ethanol, only 9.2 g obtained. Calculate % yield. (M_ethanol = 46)\n4. Distinguish between % yield and atom economy. Give limitations of each.\n5. Why is excess air used in combustion? What are disadvantages of too much excess?\n\n### Conceptual questions\n1. Can a reaction have no limiting reactant? When?\n2. Why is it wrong to compare masses directly to find limiting reactant?\n3. How does percentage purity affect the limiting reactant determination?\n4. Is the excess reactant always \"waste\"? Give industrial examples where excess is beneficial.\n5. In a reversible reaction, does limiting reactant concept still apply?\n\n### Application-based questions\n1. 8 g H₂ and 32 g O₂ react. Identify limiting, find H₂O mass, excess remaining.\n2. 5 g impure CaCO₃ (80% pure) heated. What mass of CaO obtained at 90% yield?\n3. N₂ + 3H₂ → 2NH₃: 28 g N₂ + 6 g H₂. Limiting? NH₃ mass? Excess N₂ mass?\n4. A student reports 105% yield. What are two possible explanations?\n5. 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O: 30 g ethane + 200 g O₂. Limiting? CO₂ mass?\n\n### Answers\n1. Limiting = consumed first, controls yield; Excess = remains after reaction stops.\n2. Convert all to moles ÷ coefficient; smallest = limiting.\n3. H₂: 3/2 = 1.5; O₂: 2/1 = 2 → H₂ limiting. H₂O = 3 mol = 54 g.\n4. Excess remaining = initial moles − (limiting moles × coeff_excess/coeff_limiting).\n5. Impurities don't react; mass includes non-reacting material → wrong moles.\n6. Product impure (wetted, by-product) or incomplete drying — not >100% true yield.\n7. N₂: 4/1 = 4; H₂: 9/3 = 3 → H₂ limiting. NH₃ = 9 × 2/3 = 6 mol = 102 g. N₂ consumed = 9 × 1/3 = 3 mol; excess N₂ = 4 − 3 = 1 mol = 28 g.\n8. Stoichiometric mix (both quotients equal) — e.g., 2H₂ + O₂ with 2 mol H₂ and 1 mol O₂.\n9. Mass doesn't reflect mole ratios; 32 g O₂ = 1 mol, 4 g H₂ = 2 mol — same mass ratio but different mole ratio.\n10. Purity reduces effective mass; e.g., 80% pure 10 g = 8 g reactant; skipping gives 10 g → wrong limiting ID.\n11. No — impure product (residual solvent, by-product) or incomplete drying adds mass.\n12. No — excess air prevents CO (safety), shifts equilibrium (Le Chatelier), but too much loses heat.\n13. Yes — initial amounts determine limiting; equilibrium constant determines final extent.\n14. H₂: 8/2 = 4 mol; O₂: 32/32 = 1 mol → O₂ limiting. H₂O = 2 mol = 36 g. H₂ consumed = 2 mol = 4 g; excess H₂ = 2 mol = 4 g.\n15. Pure CaCO₃ = 5×0.8 = 4 g = 0.04 mol → theoretical CaO = 0.04 × 56 = 2.24 g; actual = 2.24×0.9 = 2.016 g.\n16. N₂: 28/28 = 1 mol; H₂: 6/2 = 3 mol → N₂: 1/1 = 1; H₂: 3/3 = 1 → stoichiometric! NH₃ = 2 mol = 34 g; no excess.\n17. (a) Product wet/impure; (b) by-product co-precipitated; (c) balance error; (d) incomplete reaction of impurity adding mass.\n18. C₂H₆: 30/30 = 1 mol; O₂: 200/32 = 6.25 mol. C₂H₆: 1/2 = 0.5; O₂: 6.25/7 = 0.89 → C₂H₆ limiting. CO₂ = 1 × 4/2 = 2 mol = 88 g.",
+    "## 11. NEB Previous Year Questions (PYQs)\n\n| Year | Unit | Topic | Question | Marks | Type |\n|------|------|-------|----------|-------|------|\n| 2079 | Stoichiometry | Limiting reactant and excess reactant | Explain how the limiting reactant is identified from mole ratios. | 2 | Short |\n| 2078 | Stoichiometry | Limiting reactant and excess reactant | N₂ + 3H₂ → 2NH₃: 3 mol N₂ and 6 mol H₂ mixed. Find limiting, NH₃ mass, excess left. | 3 | Short |\n| 2077 | Stoichiometry | Limiting reactant and excess reactant | Calculate mass of water when 4 g H₂ reacts with 32 g O₂; identify excess. | 3 | Short |\n| 2076 | Stoichiometry | Limiting reactant and excess reactant | Why is excess air supplied in combustion? Disadvantages of too much? | 3 | Short |\n| 2075 | Stoichiometry | Limiting reactant and excess reactant | State the limitations of the limiting-reactant concept. | 2 | Short |\n\n### PYQ Solutions\n\n**Q: Explain how the limiting reactant is identified from mole ratios. (2 marks)**\n**Answer:** Convert masses of all reactants to moles. Divide each by its stoichiometric coefficient. The reactant with the smallest quotient is the limiting reactant.\n**Keywords:** moles, coefficient, smallest quotient.\n\n**Q: N₂ + 3H₂ → 2NH₃: 3 mol N₂ and 6 mol H₂. Find limiting, NH₃ mass, excess left. (3 marks)**\n**Answer:** N₂: 3/1 = 3; H₂: 6/3 = 2 → H₂ limiting. NH₃ = 6 × 2/3 = 4 mol = 68 g. N₂ consumed = 6 × 1/3 = 2 mol; excess N₂ = 3 − 2 = 1 mol = 28 g.\n**Keywords:** quotient comparison, H₂ limiting, 68 g NH₃, 28 g N₂ excess.\n\n**Q: Calculate mass of water when 4 g H₂ reacts with 32 g O₂; identify excess. (3 marks)**\n**Answer:** H₂ = 2 mol; O₂ = 1 mol. Quotients: H₂: 2/2 = 1; O₂: 1/1 = 1 → stoichiometric mixture (no limiting/excess). H₂O = 2 mol = 36 g. No excess.\n**Keywords:** stoichiometric mixture, 36 g H₂O, no excess.\n\n**Q: Why is excess air supplied in combustion? Disadvantages of too much? (3 marks)**\n**Answer:** Excess air ensures complete combustion (prevents CO, unburnt hydrocarbons). Disadvantages: carries away heat (lowers flame temperature, reduces efficiency), increases NOx formation, larger flue gas handling equipment.\n**Keywords:** complete combustion, CO prevention, heat loss, NOx, equipment cost.",
+    "## 12. Summary and Self-check\nThe limiting reactant (smallest mole/coefficient) controls theoretical yield; all products calculated from it. Excess reactant remains: initial − consumed (consumed = limiting moles × excess/limiting ratio). Purity correction (impure mass × %/100) must precede mole calculation. % yield = (actual/theoretical)×100; >100% = impure/wet product. Industrial excess optimisation: air in combustion (λ=1.1–1.3), recycle in Haber/Contact processes.\n\n**Self-check.** (1) N₂ + 3H₂ → 2NH₃: 4 mol N₂, 9 mol H₂ → limiting? NH₃? excess? (2) 100 g CaCO₃ → 47.6 g CaO → % yield? (3) Why purity correction first? (4) % yield > 100% meaning? (5) Excess air in combustion: pros/cons?\n\n**Common confusions.** Mass comparison instead of mole/coefficient; product from excess; forgetting purity; % yield >100% as valid; excess as waste rather than optimised variable.",
+    "## 13. Sources\n- NEB/CDC Grade 11 Chemistry (Stoichiometry unit)\n- OpenStax Chemistry 2e, Chapter 4 (Stoichiometry)\n- Atkins & de Paula, Physical Chemistry (limiting reactant, yield)\n- Industrial Chemistry texts (Haber, Contact, cement processes)",
+    "## Stoichiometry",
+    "Stoichiometry computes amounts from balanced equations: mole ratios from coefficients, mass/moles/volume conversions, limiting reagent (the reactant that runs out first), theoretical versus actual yield, and percentage yield. Molarity M = mol solute / L solution for concentration; dilution uses M1V1 = M2V2. Empirical formula comes from percentage composition; molecular formula = (empirical)n from molar mass.",
+    "### Diagram: Limiting reactant and excess reactant - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limiting reactant and excess reactant - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limiting reactant and excess reactant - figure 2</text>\n</svg>\n```",
+    "### Diagram: Limiting reactant and excess reactant - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limiting reactant and excess reactant - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limiting reactant and excess reactant - figure 3</text>\n</svg>\n```",
+    "### Diagram: Limiting reactant and excess reactant - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limiting reactant and excess reactant - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limiting reactant and excess reactant - figure 4</text>\n</svg>\n```",
+    "### Diagram: Limiting reactant and excess reactant - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limiting reactant and excess reactant - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limiting reactant and excess reactant - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Reactant That Runs Out First\n\nReal reactions mix measured amounts of two reactants, and they almost never match the stoichiometric ratio. The reactant consumed completely first — the **limiting reactant** — decides how far the reaction goes and how much product forms. Everything left over is the **excess reactant**.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Identification algorithm\n\n1. Balance the equation.\n2. Convert each reactant's amount to **moles**.\n3. Divide each by its **coefficient** (mol ÷ coefficient).\n4. The **smallest quotient** marks the limiting reactant; all product yields follow from it.\n\n### 2.2 Worked numericals\n\n**Q (NEB 2023, 3m):** 4.8 g of magnesium is burnt in 6.4 g of oxygen. Identify the limiting reactant and calculate the mass of MgO formed. (Mg = 24, O = 16)\n- 2Mg + O₂ → 2MgO\n- n(Mg) = 4.8/24 = 0.20 mol → 0.20/2 = 0.10\n- n(O₂) = 6.4/32 = 0.20 mol → 0.20/1 = 0.20\n- Mg has the smaller quotient → **Mg is limiting**\n- n(MgO) = n(Mg) = 0.20 mol → m = 0.20 × 40 = **8.0 g MgO** (O₂ left: 0.20 − 0.10 = 0.10 mol = 3.2 g)\n\n**Q (NEB 2024, 3m):** 10 g of H₂ reacts with 64 g of O₂ to form water. Which is the limiting reagent, and what is the maximum mass of water formed?\n- 2H₂ + O₂ → 2H₂O\n- n(H₂) = 10/2 = 5 mol → 5/2 = 2.5\n- n(O₂) = 64/32 = 2 mol → 2/1 = 2\n- O₂ has the smaller quotient → **O₂ is limiting**\n- n(H₂O) = 2 × 2 = 4 mol → m = 4 × 18 = **72 g water** (H₂ left: 5 − 4 = 1 mol = 2 g)\n\n**Q (NEB-style):** 28 g of N₂ reacts with 6 g of H₂ (N₂ + 3H₂ → 2NH₃). Find the limiting reactant and mass of NH₃ formed. (N = 14, H = 1)\n- n(N₂) = 28/28 = 1 mol → 1/1 = 1; n(H₂) = 6/2 = 3 mol → 3/3 = 1 — equal quotients: **neither is in excess; both fully consumed**\n- n(NH₃) = 2 mol → m = 2 × 17 = **34 g NH₃**\n\n### 2.3 Limiting vs excess reactant — similarities and differences\n\n**Similarities:** both are reactants consumed by the same reaction; both are measured in moles before comparing.\n**Differences:** the limiting reactant is **completely consumed** and sets the product ceiling; the excess reactant is **partly left over** and its leftover mass is recoverable. Product yield is calculated from the limiting reactant only — never from the excess.\n\n### 2.4 Why the concept matters\n\n- Industrial economics: you feed the cheaper reactant in excess to burn up the expensive one.\n- Air is free: combustion problems always have O₂ in excess, fuel limiting.\n- Pollution: incomplete consumption of the excess (e.g. unburnt fuel) causes emissions.",
+    "## 3. Conceptual Relationships\n\n- **To mole calculations (Topic 5):** the identification algorithm is two mole hops plus a comparison.\n- **To yield (Topic 7):** theoretical yield is computed from the limiting reactant.\n- **To equilibrium (Unit 8):** limiting vs excess sets initial concentrations.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2023 | Stoichiometry | Limiting reactant | 4.8 g Mg burnt in 6.4 g O₂ — limiting reactant and mass of MgO. | 3 | Numerical |\n| 2080/2024 | Stoichiometry | Limiting reagent | 10 g H₂ + 64 g O₂ → water — limiting reagent and maximum mass of water. | 3 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Identify limiting reactant from a mole table (2m).\n2. Mass of product + mass of excess left (3m).\n3. N₂ + H₂ ammonia synthesis (3m).\n\n### 4.3 Common examination mistakes\n\n1. Comparing raw moles instead of mol ÷ coefficient.\n2. Computing product from the excess reactant.\n3. Forgetting to state the leftover mass when asked \"how much of the excess remains\".",
+    "```svg Limiting reactant — the smaller n/coefficient runs out first\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"220\" height=\"90\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"100\" fill=\"#1d4ed8\">N&#8322; + 3H&#8322;</text><text x=\"180\" y=\"125\" fill=\"#374151\" font-size=\"12\">2 mol N&#8322;, 3 mol H&#8322;</text><text x=\"180\" y=\"145\" fill=\"#374151\" font-size=\"12\">n/coef: 1 vs 1 &#8594; tie? try 2 and 4</text><rect x=\"360\" y=\"70\" width=\"210\" height=\"90\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"465\" y=\"100\" fill=\"#166534\">limiting: H&#8322;</text><text x=\"465\" y=\"125\" fill=\"#374151\" font-size=\"12\">3/3 = 1 &lt; 2/1 = 2</text><text x=\"465\" y=\"145\" fill=\"#374151\" font-size=\"12\">NH&#8323; = 3/1 = 2 mol</text></g><text x=\"320\" y=\"225\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">divide moles by coefficient; smallest quotient = limiting reactant</text></svg>\n```",
+    "```svg Mole-based calculation flow — limiting reactant controls the yield\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">1. balance the equation</text><text x=\"60\" y=\"100\">2. convert all reactants to moles</text><text x=\"60\" y=\"130\">3. divide by coefficient &#8594; smallest = limiting reactant</text><text x=\"60\" y=\"160\">4. product moles from the limiting reactant only</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">yield% = actual / theoretical &#215; 100</text></svg>\n```",
+    "**Limiting reactant — decision steps classified**\n\n| Step | Action | Verdict |\n|---|---|---|\n| Balance | Coefficients right | Foundation |\n| Convert | Each reactant to moles | Compare |\n| Divide | moles / coefficient | Smallest = limiting |",
+    "### Diagram: Limiting reactant and excess reactant - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limiting reactant and excess reactant - figure 3 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limiting reactant and excess reactant - figure 3</text>\n</svg>\n```",
+    "### Diagram: Limiting reactant and excess reactant - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limiting reactant and excess reactant - figure 4 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limiting reactant and excess reactant - figure 4</text>\n</svg>\n```",
+    "### Diagram: Limiting reactant and excess reactant - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Limiting reactant and excess reactant - figure 5 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Limiting reactant and excess reactant - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The limiting reactant (smallest mole/coefficient) controls theoretical yield; excess reactant remains. Theoretical yield from limiting reactant; % yield = (actual/theoretical)×100. Purity correction (impure mass × %/100) must precede mole calc. Industrial excess optimisation: air in combustion (λ=1.1–1.3), recycle in Haber/Contact processes. Figures: decision tree, ammonia synthesis, recycle loop, air-fuel ratio.",
+    "The **limiting reactant** — identified by dividing each reactant's moles by its equation coefficient and taking the smallest quotient — is completely consumed and caps the product yield; the excess reactant is partly left over. 4.8 g Mg + 6.4 g O₂: Mg limiting → 8.0 g MgO (NEB 2023). 10 g H₂ + 64 g O₂: O₂ limiting → 72 g H₂O with 2 g H₂ left (NEB 2024). Product calculations must always start from the limiting reactant, never the excess."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"The limiting reactant is completely consumed and determines the maximum amount of product.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Scope.** Limiting reactant and excess reactant — Stoichiometry, Chemistry (class-11-notes)."
+      },
+      {
+        "type": "fact",
+        "content": "**Tested.** define it · list: limiting reactant, excess reactant · one worked example · one misconception each."
+      },
+      {
+        "type": "fact",
+        "content": "# Limiting reactant and excess reactant\n\n## 1. Topic Introduction\nIn a chemical reaction, reactants rarely appear in the exact mole ratio dictated by the balanced equation. One reactant runs out first — the **limiting reactant** (or limiting reagent) — and stops the reaction. The other reactant(s) are present in **excess** and remain partly unreacted. Identifying the limiting reactant is the gatekeeper of every stoichiometric calculation: product amounts, theoretical yield, and excess remaining all depend on it.\n\n**Why it matters.** In industry, the limiting reactant is often the expensive one (e.g., catalyst, rare metal) while the excess reactant is cheap (air, water, excess acid). Optimising the excess saves money and reduces waste. In the lab, running with a slight excess of one reagent ensures the expensive one is fully consumed.\n\n**What you will learn:** (i) concept of limiting and excess reactant; (ii) how to identify the limiting reactant by the mole/coefficient method; (iii) calculating product mass from the limiting reactant; (iv) calculating excess reactant remaining; (iv) real-world examples (combustion, ammonia synthesis, titration).\n\n**Learning outcomes.** You can: identify the limiting reactant from given masses/volumes; calculate theoretical yield based on the limiting reactant; determine the mass/amount of excess reactant remaining; explain why excess air is used in combustion and why it has limits."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Conceptual Understanding\n\n### What limiting reactant is\nThe reactant that is completely consumed first in a chemical reaction, determining the maximum amount of product that can be formed. Once it is used up, the reaction stops regardless of how much other reactants remain.\n\n### Why it exists\nReactants are almost never mixed in the exact stoichiometric ratio. One will run out first — this is the limiting reactant. The reaction cannot proceed beyond the point where this reactant is exhausted because there are no more particles of it to collide and react.\n\n### How it works\nThe balanced equation gives the ideal mole ratio. You compare the actual mole ratio of the reactants provided to the ideal ratio. The reactant whose mole/coefficient ratio is smaller is the limiting one — it has fewer \"reaction turns\" available.\n\n### Where it occurs\nEvery reaction vessel: industrial reactors (Haber process, Contact process), car engines (fuel + air), lab titrations, baking (flour vs baking soda), biological cells (substrate vs enzyme).\n\n### What its components are\nBalanced equation, mole ratios (coefficients), actual amounts of reactants (mass, volume, concentration), product formed, excess remaining.\n\n### How components interact\nMoles of each reactant ÷ its stoichiometric coefficient → the smaller quotient wins (limiting). Product moles = limiting reactant moles × (product coefficient / limiting coefficient). Excess remaining = initial excess moles − (limiting moles × mole ratio of excess/limiting).\n\n### What makes it biologically important\nEnzyme kinetics: substrate is often limiting; enzyme is in excess. Metabolic pathways: rate-limiting step determined by limiting substrate. Drug dosage: active ingredient limiting, excipients in excess."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Limiting reactant (reagent) | Reactant completely consumed first; determines max product | Found by comparing moles/coefficient; smallest wins | Controls theoretical yield; basis of all stoichiometry |\n| Excess reactant (reagent) | Reactant present in amount greater than stoichiometric requirement | Remains partly unreacted after reaction stops | Cost optimisation; safety (e.g., excess air prevents CO) |\n| Theoretical yield | Maximum product possible if limiting reactant fully converts | Calculated from limiting reactant moles × mole ratio | Benchmark for % yield; process efficiency metric |\n| Actual yield | Product actually isolated in lab/industry | Measured experimentally | Always ≤ theoretical; losses = yield gap |\n| % yield | (Actual yield ÷ Theoretical yield) × 100 | ≤ 100% normally; >100% indicates impurity | Process efficiency; industrial target >90% |\n| Stoichiometric coefficient | Number in balanced equation giving mole ratio | Used as divisor in limiting reactant identification | Converts mass → moles → reaction \"turns\" |\n| Mole ratio | Ratio of coefficients of any two species in balanced equation | e.g., 2H₂ + O₂ → 2H₂O gives H₂:O₂:H₂O = 2:1:2 | The bridge from limiting reactant to product |\n\n**Keywords:** limiting reactant, excess reactant, theoretical yield, actual yield, percentage yield, stoichiometric coefficient, mole ratio, mole/coefficient method, excess remaining, industrial optimisation."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 The mole/coefficient method (the universal algorithm)\n**Step 1:** Write the balanced chemical equation.\n**Step 2:** Convert given amounts of ALL reactants to moles (mass → n = m/M; gas volume → n = V/22.4; solution → n = M × V).\n**Step 3:** For each reactant, divide its moles by its stoichiometric coefficient from the balanced equation.\n**Step 4:** The reactant with the SMALLEST quotient is the limiting reactant.\n**Step 5:** All product calculations use the limiting reactant's moles and the mole ratio.\n**Step 6:** Excess reactant remaining = initial moles − (limiting moles × mole ratio of excess/limiting).\n\n### 4.2 Worked example 1: Ammonia synthesis\n**Reaction:** N₂(g) + 3H₂(g) → 2NH₃(g)\n**Given:** 3 mol N₂ and 6 mol H₂ mixed.\n- N₂: 3 mol ÷ 1 = 3\n- H₂: 6 mol ÷ 3 = 2\n- **Limiting: H₂** (smaller quotient = 2)\n- NH₃ produced: 2 mol H₂ × (2 mol NH₃ / 3 mol H₂) = 1.33 mol NH₃ = 22.6 g\n- N₂ consumed: 2 mol H₂ × (1 mol N₂ / 3 mol H₂) = 0.67 mol N₂\n- N₂ excess remaining: 3 − 0.67 = 2.33 mol = 65.2 g\n\n### 4.3 Worked example 2: Water formation from elements\n**Reaction:** 2H₂(g) + O₂(g) → 2H₂O(l)\n**Given:** 4 g H₂ (2 mol) and 32 g O₂ (1 mol)\n- H₂: 2 mol ÷ 2 = 1\n- O₂: 1 mol ÷ 1 = 1\n- **Both equal → stoichiometric mixture** (no limiting, no excess)\n- H₂O produced: 2 mol H₂ → 2 mol H₂O = 36 g\n\n### 4.4 Worked example 3: Combustion with excess air\n**Reaction:** 2C₈H₁₈(l) + 25O₂(g) → 16CO₂(g) + 18H₂O(g)\n**Given:** 114 g octane (1 mol) burned in 500 g air (≈17.2 mol O₂)\n- C₈H₁₈: 1 mol ÷ 2 = 0.5\n- O₂: 17.2 mol ÷ 25 = 0.69\n- **Limiting: C₈H₁₈** (0.5 < 0.69)\n- CO₂ produced: 1 mol C₈H₁₈ × (16/2) = 8 mol CO₂ = 352 g\n- O₂ consumed: 1 mol C₈H₁₈ × (25/2) = 12.5 mol O₂ = 400 g\n- O₂ excess: 17.2 − 12.5 = 4.7 mol = 150 g\n\n### 4.5 Comparison table\n| Aspect | Limiting reactant | Excess reactant |\n|--------|-------------------|-----------------|\n| Definition | Consumed completely | Partially remains |\n| Identification | Smallest (moles/coefficient) | Larger (moles/coefficient) |\n| Product calculation | Based on this | Not used for product |\n| Remaining after reaction | Zero | Initial − consumed |\n| Industrial role | Often expensive reagent | Often cheap (air, water, acid) |\n| Safety | Depletion stops reaction | Prevents dangerous incomplete combustion |\n\n### 4.6 Percentage purity correction\nIf a sample is impure, correct mass before mole calculation:\n- Pure mass = impure mass × (purity% / 100)\n- Then n = pure mass / M\n- All subsequent calculations use this corrected mole value.\n\n### 4.7 Industrial context\n- **Haber process:** H₂ often limiting (from natural gas); N₂ from air (excess). Optimal H₂:N₂ = 3:1.\n- **Contact process:** SO₂ limiting; O₂ from air (excess ~2× stoichiometric).\n- **Cement kiln:** CaCO₃ limiting; fuel in excess to ensure complete calcination.\n- **Combustion engines:** Fuel limiting; air in excess (λ = 1.1–1.3) to minimise CO/HC emissions.\n- **Titration:** Analyte limiting; titrant added until equivalence (stoichiometric point)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Biological Examples\n\n| Example | Sector | Chemistry | Why it matters |\n|---------|--------|-----------|----------------|\n| Enzyme-substrate | Biochemistry | Substrate (limiting) + enzyme (excess) → product | Michaelis-Menten kinetics; Vmax when substrate saturates enzyme |\n| Photosynthesis | Plant biology | CO₂ often limiting in C3 plants; light excess at midday | CO₂ fertilisation increases yield |\n| Cellular respiration | Metabolism | Glucose limiting; O₂ excess (from blood) | Hypoxia = O₂ becomes limiting, shifts to anaerobic |\n| Drug metabolism | Pharmacology | Drug (limiting) + CYP enzymes (excess) → metabolites | Dose = limiting reactant; enzyme induction changes \"excess\" |\n| Fertiliser application | Agriculture | N (urea) often limiting for cereals; P, K in excess | N dose determines yield; P/K build soil bank |\n| Food digestion | Nutrition | Enzymes in excess; substrates limiting | Chewing increases surface area → faster limiting reactant consumption |\n\n**Nepal context:**\n- Urea application: N is limiting nutrient for rice/wheat; P and K often in excess in Terai soils.\n- Biogas digester: Organic waste (limiting) + methanogens (excess) → CH₄ + CO₂.\n- Cement plant (Hetauda): Limestone (limiting) + coal (excess fuel) → clinker.\n- Brick kilns: Coal limiting; air excess (but too much cools kiln)."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Chemical Processes and Mechanisms\n\n### Process: Identifying limiting reactant (step-by-step)\n1. **Definition:** Determining which reactant will be consumed first in a chemical reaction.\n2. **Location:** Reaction vessel (lab, industrial reactor, engine cylinder).\n3. **Requirements:** Balanced equation, amounts of all reactants (mass, volume, concentration).\n4. **Components:** Balanced equation, stoichiometric coefficients, actual moles of each reactant.\n5. **Sequential steps:** (i) Balance equation; (ii) Convert all reactants to moles; (iii) Divide each by its coefficient; (iv) Smallest quotient = limiting; (vi) Product from limiting; (vii) Excess remaining = initial − consumed.\n6. **Result:** Limiting reactant identified, theoretical yield calculated, excess quantified.\n7. **Significance:** Every quantitative chemistry problem starts here; errors here propagate.\n\n### Process: Excess reactant management (industrial)\n1. **Definition:** Optimising the amount of excess reactant to maximise yield, minimise cost, and ensure safety.\n2. **Location:** Industrial reactor design (Haber, Contact, cement, combustion).\n3. **Requirements:** Cost of reactants, safety constraints, equilibrium limitations, separation costs.\n4. **Components:** Fresh feed, recycle stream, purge stream, reactor, separator.\n5. **Sequential steps:** (i) Set target conversion; (ii) Calculate stoichiometric requirement; (iii) Add excess (typically 10–50% for gases, more for liquids); (iv) Separate product; (vi) Recycle unreacted excess; (vii) Purge inerts to prevent buildup.\n6. **Result:** Optimised feed ratio, high yield, minimal waste, safe operation.\n7. **Significance:** Excess is not waste — it's a process variable that is optimised economically."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Conceptual Relationships\n\n### Within this topic\n- Balanced equation → mole ratios → limiting reactant identification → theoretical yield → % yield → excess remaining. All sequential.\n- Percentage purity correction feeds into mole calculation before limiting reactant step.\n\n### To other units\n- **Stoichiometry:** This is the core algorithm for all mass-mass, mass-volume, volume-volume problems.\n- **Chemical Equilibrium:** Limiting reactant determines initial conditions for ICE tables.\n- **Applied Chemistry & Modern Manufactures:** Haber process (H₂ limiting, N₂ excess), Contact process (SO₂ limiting, O₂ excess), cement (CaCO₃ limiting).\n- **Organic Chemistry:** Reaction yields, limiting reagent in multi-step synthesis.\n\n### To real life\n- Cooking: flour vs baking powder (flour usually excess, baking powder limiting for rise).\n- Car fuel: petrol limiting, air excess (λ = 1.1–1.3).\n- Medicine: drug dose limiting, body enzymes excess.\n- Environment: CO₂ limiting for photosynthesis (fertilisation effect); nutrient limiting in lakes (eutrophication)."
+      },
+      {
+        "type": "fact",
+        "content": "## 9. Important Facts and Scientific Terminology\n\n| Term | Scientific meaning | Explanation | Importance |\n|------|-------------------|-------------|-------------|\n| Mole/coefficient method | Divide each reactant's moles by its stoichiometric coefficient | Smallest quotient identifies limiting reactant | Universal algorithm for all stoichiometry |\n| Theoretical yield | Maximum product from limiting reactant | n_product = n_limiting × (coeff_product / coeff_limiting) | Benchmark for % yield |\n| Actual yield | Product actually isolated | Measured experimentally; always ≤ theoretical | Real-world efficiency |\n| % yield | (actual / theoretical) × 100 | >100% = impure product or incomplete drying | Process efficiency metric |\n| Excess reactant remaining | Initial moles − moles consumed | Consumed = n_limiting × (coeff_excess / coeff_limiting) | Cost, separation, recycle |\n| Purity correction | pure mass = impure mass × (%purity/100) | Must be done BEFORE mole calculation | Impure samples common in industry/lab |\n| Air excess factor (λ) | Actual air / stoichiometric air | λ = 1.1–1.3 for combustion; λ > 1 ensures complete combustion | Safety (CO prevention) vs efficiency (heat loss) |\n| Recycle ratio | Unreacted feed recycled / fresh feed | Haber process: unreacted H₂/N₂ recycled | Improves overall conversion to >98% |\n| Purge stream | Removes inerts from recycle loop | Prevents inert buildup in recycle | Process stability |\n| Atom economy | MW(product) / ΣMW(reactants) × 100 | Different from % yield; theoretical max based on atoms | Green chemistry metric |\n\n**Memory tricks:**\n- \"Trick 1: Convert BOTH reactants to moles, divide each by its stoichiometric coefficient — the SMALLER quotient is the limiting reactant. Never compare masses directly.\"\n- \"Trick 2: Product yield is always computed from the LIMITING reactant, never from the excess one.\"\n- \"Trick 3: Amount of excess left over = initial moles of excess − moles consumed (consumed = limiting moles × mole ratio of excess/limiting).\"\n- \"Trick 4: If % purity given, first convert impure mass to pure mass (× purity fraction) BEFORE the mole calculation.\"\n- \"Trick 5: % yield > 100% in an exam answer means the product is wet/impure — state this as the reason if asked.\""
+      },
+      {
+        "type": "fact",
+        "content": "## 10. Topic Mastery Check\n\n### Important definitions\n1. **Limiting reactant** — reactant completely consumed first; determines maximum product.\n2. **Excess reactant** — reactant present in amount greater than stoichiometric requirement; remains partly unreacted.\n3. **Theoretical yield** — maximum product possible from limiting reactant (100% conversion).\n4. **Actual yield** — product actually isolated experimentally.\n5. **% yield** — (actual yield ÷ theoretical yield) × 100.\n6. **Mole/coefficient method** — divide each reactant's moles by its coefficient; smallest = limiting.\n7. **Excess reactant remaining** — initial moles − (limiting moles × mole ratio of excess/limiting).\n\n### Key concepts to remember\n- Limiting reactant has the smallest (moles ÷ coefficient).\n- Product always calculated from limiting reactant.\n- Excess remaining = initial − consumed; consumed = limiting moles × (coeff_excess/coeff_limiting).\n- Purity correction: pure mass = impure mass × (%purity/100) — do this FIRST.\n- % yield > 100% = impure product or wet solid.\n- Excess air in combustion: prevents CO, but too much wastes heat.\n\n### Important classifications\n- Reactants: Limiting (controls yield) vs Excess (remains).\n- Yields: Theoretical (max possible) vs Actual (isolated) vs % yield (efficiency).\n- Purity: Pure sample (direct moles) vs Impure sample (correct first).\n\n### Important comparisons\n| Basis | Limiting reactant | Excess reactant |\n|-------|-------------------|-----------------|\n| Consumed? | Completely | Partially |\n| Mole/coefficient | Smallest | Larger |\n| Product based on? | Yes | No |\n| Remains after? | Zero | Initial − consumed |\n| Industrial cost | Often high (optimise) | Often low (air, water) |\n\n### Common conceptual confusions\n- Comparing masses directly instead of moles/coefficient — WRONG (masses don't reflect mole ratios).\n- Calculating product from excess reactant — WRONG (excess doesn't determine yield).\n- Forgetting purity correction — impure sample gives wrong moles.\n- Reporting % yield > 100% without explanation — means impure/wet product.\n- Thinking excess reactant is \"waste\" — it's often optimised (safety, equilibrium shift).\n- Not accounting for volume change in gas reactions — mole ratios = volume ratios only at same T,P.\n\n### Short-answer questions\n1. Define limiting reactant and excess reactant.\n2. How do you identify the limiting reactant using the mole/coefficient method?\n3. 2H₂ + O₂ → 2H₂O: 3 mol H₂ and 2 mol O₂. Which is limiting? How much H₂O forms?\n4. What is the formula for excess reactant remaining?\n5. Why must purity correction be done before mole calculation?\n6. What does % yield > 100% indicate?\n7. N₂ + 3H₂ → 2NH₃: 4 mol N₂ and 9 mol H₂. Limiting? NH₃ produced? Excess N₂?\n\n### Long-answer questions\n1. Explain the mole/coefficient method for identifying the limiting reactant with a worked example.\n2. 100 g CaCO₃ heated gives 47.6 g CaO. Calculate % yield. (M_CaCO₃ = 100, M_CaO = 56)\n3. 0.25 mol ethene hydrated to ethanol, only 9.2 g obtained. Calculate % yield. (M_ethanol = 46)\n4. Distinguish between % yield and atom economy. Give limitations of each.\n5. Why is excess air used in combustion? What are disadvantages of too much excess?\n\n### Conceptual questions\n1. Can a reaction have no limiting reactant? When?\n2. Why is it wrong to compare masses directly to find limiting reactant?\n3. How does percentage purity affect the limiting reactant determination?\n4. Is the excess reactant always \"waste\"? Give industrial examples where excess is beneficial.\n5. In a reversible reaction, does limiting reactant concept still apply?\n\n### Application-based questions\n1. 8 g H₂ and 32 g O₂ react. Identify limiting, find H₂O mass, excess remaining.\n2. 5 g impure CaCO₃ (80% pure) heated. What mass of CaO obtained at 90% yield?\n3. N₂ + 3H₂ → 2NH₃: 28 g N₂ + 6 g H₂. Limiting? NH₃ mass? Excess N₂ mass?\n4. A student reports 105% yield. What are two possible explanations?\n5. 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O: 30 g ethane + 200 g O₂. Limiting? CO₂ mass?\n\n### Answers\n1. Limiting = consumed first, controls yield; Excess = remains after reaction stops.\n2. Convert all to moles ÷ coefficient; smallest = limiting.\n3. H₂: 3/2 = 1.5; O₂: 2/1 = 2 → H₂ limiting. H₂O = 3 mol = 54 g.\n4. Excess remaining = initial moles − (limiting moles × coeff_excess/coeff_limiting).\n5. Impurities don't react; mass includes non-reacting material → wrong moles.\n6. Product impure (wetted, by-product) or incomplete drying — not >100% true yield.\n7. N₂: 4/1 = 4; H₂: 9/3 = 3 → H₂ limiting. NH₃ = 9 × 2/3 = 6 mol = 102 g. N₂ consumed = 9 × 1/3 = 3 mol; excess N₂ = 4 − 3 = 1 mol = 28 g.\n8. Stoichiometric mix (both quotients equal) — e.g., 2H₂ + O₂ with 2 mol H₂ and 1 mol O₂.\n9. Mass doesn't reflect mole ratios; 32 g O₂ = 1 mol, 4 g H₂ = 2 mol — same mass ratio but different mole ratio.\n10. Purity reduces effective mass; e.g., 80% pure 10 g = 8 g reactant; skipping gives 10 g → wrong limiting ID.\n11. No — impure product (residual solvent, by-product) or incomplete drying adds mass.\n12. No — excess air prevents CO (safety), shifts equilibrium (Le Chatelier), but too much loses heat.\n13. Yes — initial amounts determine limiting; equilibrium constant determines final extent.\n14. H₂: 8/2 = 4 mol; O₂: 32/32 = 1 mol → O₂ limiting. H₂O = 2 mol = 36 g. H₂ consumed = 2 mol = 4 g; excess H₂ = 2 mol = 4 g.\n15. Pure CaCO₃ = 5×0.8 = 4 g = 0.04 mol → theoretical CaO = 0.04 × 56 = 2.24 g; actual = 2.24×0.9 = 2.016 g.\n16. N₂: 28/28 = 1 mol; H₂: 6/2 = 3 mol → N₂: 1/1 = 1; H₂: 3/3 = 1 → stoichiometric! NH₃ = 2 mol = 34 g; no excess.\n17. (a) Product wet/impure; (b) by-product co-precipitated; (c) balance error; (d) incomplete reaction of impurity adding mass.\n18. C₂H₆: 30/30 = 1 mol; O₂: 200/32 = 6.25 mol. C₂H₆: 1/2 = 0.5; O₂: 6.25/7 = 0.89 → C₂H₆ limiting. CO₂ = 1 × 4/2 = 2 mol = 88 g."
+      },
+      {
+        "type": "fact",
+        "content": "## 11. NEB Previous Year Questions (PYQs)\n\n| Year | Unit | Topic | Question | Marks | Type |\n|------|------|-------|----------|-------|------|\n| 2079 | Stoichiometry | Limiting reactant and excess reactant | Explain how the limiting reactant is identified from mole ratios. | 2 | Short |\n| 2078 | Stoichiometry | Limiting reactant and excess reactant | N₂ + 3H₂ → 2NH₃: 3 mol N₂ and 6 mol H₂ mixed. Find limiting, NH₃ mass, excess left. | 3 | Short |\n| 2077 | Stoichiometry | Limiting reactant and excess reactant | Calculate mass of water when 4 g H₂ reacts with 32 g O₂; identify excess. | 3 | Short |\n| 2076 | Stoichiometry | Limiting reactant and excess reactant | Why is excess air supplied in combustion? Disadvantages of too much? | 3 | Short |\n| 2075 | Stoichiometry | Limiting reactant and excess reactant | State the limitations of the limiting-reactant concept. | 2 | Short |\n\n### PYQ Solutions\n\n**Q: Explain how the limiting reactant is identified from mole ratios. (2 marks)**\n**Answer:** Convert masses of all reactants to moles. Divide each by its stoichiometric coefficient. The reactant with the smallest quotient is the limiting reactant.\n**Keywords:** moles, coefficient, smallest quotient.\n\n**Q: N₂ + 3H₂ → 2NH₃: 3 mol N₂ and 6 mol H₂. Find limiting, NH₃ mass, excess left. (3 marks)**\n**Answer:** N₂: 3/1 = 3; H₂: 6/3 = 2 → H₂ limiting. NH₃ = 6 × 2/3 = 4 mol = 68 g. N₂ consumed = 6 × 1/3 = 2 mol; excess N₂ = 3 − 2 = 1 mol = 28 g.\n**Keywords:** quotient comparison, H₂ limiting, 68 g NH₃, 28 g N₂ excess.\n\n**Q: Calculate mass of water when 4 g H₂ reacts with 32 g O₂; identify excess. (3 marks)**\n**Answer:** H₂ = 2 mol; O₂ = 1 mol. Quotients: H₂: 2/2 = 1; O₂: 1/1 = 1 → stoichiometric mixture (no limiting/excess). H₂O = 2 mol = 36 g. No excess.\n**Keywords:** stoichiometric mixture, 36 g H₂O, no excess.\n\n**Q: Why is excess air supplied in combustion? Disadvantages of too much? (3 marks)**\n**Answer:** Excess air ensures complete combustion (prevents CO, unburnt hydrocarbons). Disadvantages: carries away heat (lowers flame temperature, reduces efficiency), increases NOx formation, larger flue gas handling equipment.\n**Keywords:** complete combustion, CO prevention, heat loss, NOx, equipment cost."
+      },
+      {
+        "type": "fact",
+        "content": "## 12. Summary and Self-check\nThe limiting reactant (smallest mole/coefficient) controls theoretical yield; all products calculated from it. Excess reactant remains: initial − consumed (consumed = limiting moles × excess/limiting ratio). Purity correction (impure mass × %/100) must precede mole calculation. % yield = (actual/theoretical)×100; >100% = impure/wet product. Industrial excess optimisation: air in combustion (λ=1.1–1.3), recycle in Haber/Contact processes.\n\n**Self-check.** (1) N₂ + 3H₂ → 2NH₃: 4 mol N₂, 9 mol H₂ → limiting? NH₃? excess? (2) 100 g CaCO₃ → 47.6 g CaO → % yield? (3) Why purity correction first? (4) % yield > 100% meaning? (5) Excess air in combustion: pros/cons?\n\n**Common confusions.** Mass comparison instead of mole/coefficient; product from excess; forgetting purity; % yield >100% as valid; excess as waste rather than optimised variable."
+      },
+      {
+        "type": "fact",
+        "content": "## 13. Sources\n- NEB/CDC Grade 11 Chemistry (Stoichiometry unit)\n- OpenStax Chemistry 2e, Chapter 4 (Stoichiometry)\n- Atkins & de Paula, Physical Chemistry (limiting reactant, yield)\n- Industrial Chemistry texts (Haber, Contact, cement processes)"
+      },
+      {
+        "type": "fact",
+        "content": "Stoichiometry computes amounts from balanced equations: mole ratios from coefficients, mass/moles/volume conversions, limiting reagent (the reactant that runs out first), theoretical versus actual yield, and percentage yield. Molarity M = mol solute / L solution for concentration; dilution uses M1V1 = M2V2. Empirical formula comes from percentage composition; molecular formula = (empirical)n from molar mass."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Reactant That Runs Out First\n\nReal reactions mix measured amounts of two reactants, and they almost never match the stoichiometric ratio. The reactant consumed completely first — the **limiting reactant** — decides how far the reaction goes and how much product forms. Everything left over is the **excess reactant**."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Identification algorithm\n\n1. Balance the equation.\n2. Convert each reactant's amount to **moles**.\n3. Divide each by its **coefficient** (mol ÷ coefficient).\n4. The **smallest quotient** marks the limiting reactant; all product yields follow from it.\n\n### 2.2 Worked numericals\n\n**Q (NEB 2023, 3m):** 4.8 g of magnesium is burnt in 6.4 g of oxygen. Identify the limiting reactant and calculate the mass of MgO formed. (Mg = 24, O = 16)\n- 2Mg + O₂ → 2MgO\n- n(Mg) = 4.8/24 = 0.20 mol → 0.20/2 = 0.10\n- n(O₂) = 6.4/32 = 0.20 mol → 0.20/1 = 0.20\n- Mg has the smaller quotient → **Mg is limiting**\n- n(MgO) = n(Mg) = 0.20 mol → m = 0.20 × 40 = **8.0 g MgO** (O₂ left: 0.20 − 0.10 = 0.10 mol = 3.2 g)\n\n**Q (NEB 2024, 3m):** 10 g of H₂ reacts with 64 g of O₂ to form water. Which is the limiting reagent, and what is the maximum mass of water formed?\n- 2H₂ + O₂ → 2H₂O\n- n(H₂) = 10/2 = 5 mol → 5/2 = 2.5\n- n(O₂) = 64/32 = 2 mol → 2/1 = 2\n- O₂ has the smaller quotient → **O₂ is limiting**\n- n(H₂O) = 2 × 2 = 4 mol → m = 4 × 18 = **72 g water** (H₂ left: 5 − 4 = 1 mol = 2 g)\n\n**Q (NEB-style):** 28 g of N₂ reacts with 6 g of H₂ (N₂ + 3H₂ → 2NH₃). Find the limiting reactant and mass of NH₃ formed. (N = 14, H = 1)\n- n(N₂) = 28/28 = 1 mol → 1/1 = 1; n(H₂) = 6/2 = 3 mol → 3/3 = 1 — equal quotients: **neither is in excess; both fully consumed**\n- n(NH₃) = 2 mol → m = 2 × 17 = **34 g NH₃**\n\n### 2.3 Limiting vs excess reactant — similarities and differences\n\n**Similarities:** both are reactants consumed by the same reaction; both are measured in moles before comparing.\n**Differences:** the limiting reactant is **completely consumed** and sets the product ceiling; the excess reactant is **partly left over** and its leftover mass is recoverable. Product yield is calculated from the limiting reactant only — never from the excess.\n\n### 2.4 Why the concept matters\n\n- Industrial economics: you feed the cheaper reactant in excess to burn up the expensive one.\n- Air is free: combustion problems always have O₂ in excess, fuel limiting.\n- Pollution: incomplete consumption of the excess (e.g. unburnt fuel) causes emissions."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To mole calculations (Topic 5):** the identification algorithm is two mole hops plus a comparison.\n- **To yield (Topic 7):** theoretical yield is computed from the limiting reactant.\n- **To equilibrium (Unit 8):** limiting vs excess sets initial concentrations."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2023 | Stoichiometry | Limiting reactant | 4.8 g Mg burnt in 6.4 g O₂ — limiting reactant and mass of MgO. | 3 | Numerical |\n| 2080/2024 | Stoichiometry | Limiting reagent | 10 g H₂ + 64 g O₂ → water — limiting reagent and maximum mass of water. | 3 | Numerical |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Identify limiting reactant from a mole table (2m).\n2. Mass of product + mass of excess left (3m).\n3. N₂ + H₂ ammonia synthesis (3m).\n\n### 4.3 Common examination mistakes\n\n1. Comparing raw moles instead of mol ÷ coefficient.\n2. Computing product from the excess reactant.\n3. Forgetting to state the leftover mass when asked \"how much of the excess remains\"."
+      },
+      {
+        "type": "fact",
+        "content": "**Limiting reactant — decision steps classified**\n\n| Step | Action | Verdict |\n|---|---|---|\n| Balance | Coefficients right | Foundation |\n| Convert | Each reactant to moles | Compare |\n| Divide | moles / coefficient | Smallest = limiting |"
+      },
+      {
+        "type": "fact",
+        "content": "Limiting reactant = smallest (moles ÷ stoichiometric coefficient)."
+      },
+      {
+        "type": "fact",
+        "content": "Theoretical yield from limiting reactant only."
+      },
+      {
+        "type": "fact",
+        "content": "Excess remaining = initial − (limiting moles × coeff_excess/coeff_limiting)."
+      },
+      {
+        "type": "fact",
+        "content": "% yield = (actual ÷ theoretical) × 100; >100% = impure/wet product."
+      },
+      {
+        "type": "fact",
+        "content": "Purity correction: pure mass = impure mass × (%/100) BEFORE mole calc."
+      },
+      {
+        "type": "fact",
+        "content": "In industrial ammonia synthesis, H₂ is usually fed slightly in excess because N₂ from air is cheaper."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs."
+      },
+      {
+        "type": "formula",
+        "content": "Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass."
+      },
+      {
+        "type": "formula",
+        "content": "Solution mole bridge: n = M × V(L) — 250 mL of 0.2 M HCl carries 0.05 mol; titration stoichiometry starts here."
+      },
+      {
+        "type": "formula",
+        "content": "Limiting test: compute n_i ÷ coefficient for each reactant — the SMALLEST quotient marks the limiting reagent; e.g. 1 mol N₂ (÷1 = 1) vs 1.5 mol H₂ (÷3 = 0.5) makes hydrogen limiting, capping NH₃ at 1 mol."
+      },
+      {
+        "type": "formula",
+        "content": "n_product = n_limiting × (coeff_product / coeff_limiting)"
+      },
+      {
+        "type": "formula",
+        "content": "excess remaining = n_initial − n_limiting × (coeff_excess / coeff_limiting)"
+      },
+      {
+        "type": "formula",
+        "content": "% yield = (actual / theoretical) × 100"
+      },
+      {
+        "type": "formula",
+        "content": "pure mass = impure mass × (%purity / 100)"
+      },
+      {
+        "type": "formula",
+        "content": "atom economy = MW(product) / Σ MW(reactants) × 100"
+      },
+      {
+        "type": "formula",
+        "content": "- Quotient = n(reactant) ÷ coefficient\n- Product moles = limiting moles × (product coefficient ÷ limiting coefficient)\n- Excess left = n(initial) − n(consumed)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Limiting reactant and excess reactant",
+        "clarification": "❌ Compare masses directly to find limiting reactant. ✅ Must convert to moles and divide by coefficient."
+      },
+      {
+        "misconception": "Confusion about Limiting reactant and excess reactant",
+        "clarification": "❌ Calculate product from excess reactant. ✅ Product always from limiting reactant."
+      },
+      {
+        "misconception": "Confusion about Limiting reactant and excess reactant",
+        "clarification": "❌ Forget purity correction for impure samples. ✅ Pure mass = impure mass × (%/100) first."
+      },
+      {
+        "misconception": "Confusion about Limiting reactant and excess reactant",
+        "clarification": "❌ % yield > 100% is possible for efficient reactions. ✅ Means product impure/wet; true yield ≤ 100%."
+      },
+      {
+        "misconception": "Confusion about Limiting reactant and excess reactant",
+        "clarification": "❌ Excess reactant is waste. ✅ Often optimised for safety (excess air), equilibrium shift, or complete conversion."
+      },
+      {
+        "misconception": "Confusion about Limiting reactant and excess reactant",
+        "clarification": "❌ Limiting reactant concept fails for reversible reactions. ✅ Still applies to initial amounts; equilibrium determines final extent."
+      },
+      {
+        "misconception": "**Limiting vs excess",
+        "clarification": "** limiting = runs out first, controls yield; excess = left over, irrelevant to yield."
+      },
+      {
+        "misconception": "**\"Smallest quotient\" vs \"smallest moles\"",
+        "clarification": "** 0.2 mol with coefficient 1 beats 0.2 mol with coefficient 2 — always divide by the coefficient first."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Divide each mole by its coefficient — smallest quotient = limiting.\"",
+    "Name the limiting reactant explicitly before computing — the method mark depends on it.",
+    "NEB gives method marks for the mole table — always show n, coefficient, quotient columns."
+  ],
+  "timeSavers": [
+    "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+    "Excess reactant = larger quotient; remains after reaction stops.",
+    "Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100.",
+    "Purity correction: pure mass = impure mass × (%/100) BEFORE mole calculation.",
+    "% yield > 100% = impure/wet product; true yield ≤ 100%.",
+    "Excess reactant remaining = initial − consumed; report it when asked.",
+    "Limiting reactant sets maximum product.",
+    "Compare mole/coefficient ratios, not masses.",
+    "**mol ÷ coefficient** — the only valid comparison; raw mole counts mislead.",
+    "Identification: mol ÷ coefficient, smallest wins. Yield follows the limiting reactant. Mg/O₂ (2023): Mg limiting, 8 g MgO. H₂/O₂ (2024): O₂ limiting, 72 g H₂O.",
+    "Verified PYQs: 2023 (3m) Mg/O₂ → 8 g MgO; 2024 (3m) H₂/O₂ → 72 g H₂O.",
+    "\"The limiting reactant is completely consumed and determines the maximum amount of product.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "SHORT (2 marks): Define limiting reactant and excess reactant.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (2 marks): State the mole/coefficient method for identifying limiting reactant.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (3 marks): N₂ + 3H₂ → 2NH₃: 3 mol N₂, 6 mol H₂. Find limiting, NH₃ mass, excess left.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (3 marks): Calculate water mass from 4 g H₂ + 32 g O₂; identify excess.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "SHORT (3 marks): Why is excess air supplied in combustion? Disadvantages of too much?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Explain mole/coefficient method with worked example.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): 100 g CaCO₃ → 47.6 g CaO. Calculate % yield.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): 0.25 mol ethene hydrated, 9.2 g ethanol obtained. Calculate % yield.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Distinguish % yield and atom economy; limitations of each.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "LONG (5 marks): Excess air in combustion: pros, cons, optimal range.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB 2023 (3m): 4.8 g of magnesium is burnt in 6.4 g of oxygen. Identify the limiting reactant and calculate the mass of MgO formed. (Mg = 24, O = 16)** — 2Mg + O₂ → 2MgO. n(Mg) = 0.20 mol (quotient 0.10); n(O₂) = 0.20 mol (quotient 0.20). **Mg is limiting.** n(MgO) = 0.20 mol → m = 0.20 × 40 = **8.0 g MgO**; O₂ left = 0.10 mol = 3.2 g.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "In 2H₂ + O₂ → 2H₂O, 3 mol H₂ and 2 mol O₂ are mixed. The limiting reagent is:",
+      "options": [
+        "H₂",
+        "O₂",
+        "Neither — both finish together",
+        "H₂O"
+      ],
+      "answer": "A",
+      "explanation": "3 mol H₂ needs only 1.5 mol O₂; H₂ runs out first.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The theoretical yield is always calculated from:",
+      "options": [
+        "The excess reagent",
+        "The limiting reagent",
+        "The product's molar mass alone",
+        "The total mass of the mixture"
+      ],
+      "answer": "B",
+      "explanation": "Only the limiting reagent is fully consumed; it fixes the product amount.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "2 mol Al reacts with 2 mol Cl₂: 2Al + 3Cl₂ → 2AlCl₃. Limiting reagent:",
+      "options": [
+        "Al",
+        "Cl₂",
+        "AlCl₃",
+        "None"
+      ],
+      "answer": "B",
+      "explanation": "2 mol Al need 3 mol Cl₂; only 2 mol Cl₂ available, so Cl₂ limits.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The limiting reactant is the one that:",
+      "options": [
+        "Is cheapest",
+        "Runs out first",
+        "Has larger mass",
+        "Has larger moles"
+      ],
+      "answer": "B",
+      "explanation": "It caps the yield.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Compare reactants by:",
+      "options": [
+        "Mass",
+        "Moles only",
+        "Moles ÷ coefficient",
+        "Volume"
+      ],
+      "answer": "C",
+      "explanation": "The quotient rule.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "4.8 g Mg + 6.4 g O₂: limiting reactant is:",
+      "options": [
+        "Mg",
+        "O₂",
+        "Both",
+        "Neither"
+      ],
+      "answer": "A",
+      "explanation": "Quotient 0.10 vs 0.20.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Mass of MgO formed in the above:",
+      "options": [
+        "4 g",
+        "8 g",
+        "12 g",
+        "16 g"
+      ],
+      "answer": "B",
+      "explanation": "0.2 mol × 40.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "10 g H₂ + 64 g O₂: limiting reagent is:",
+      "options": [
+        "H₂",
+        "O₂",
+        "Both",
+        "Neither"
+      ],
+      "answer": "B",
+      "explanation": "Quotient 2 vs 2.5.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Maximum water from 10 g H₂ + 64 g O₂:",
+      "options": [
+        "36 g",
+        "54 g",
+        "72 g",
+        "90 g"
+      ],
+      "answer": "C",
+      "explanation": "4 mol × 18.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Product yield is computed from:",
+      "options": [
+        "Excess reactant",
+        "Limiting reactant",
+        "Total mass",
+        "Catalyst"
+      ],
+      "answer": "B",
+      "explanation": "The ceiling setter.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If quotients are equal, the mixture is:",
+      "options": [
+        "Limiting in both",
+        "Stoichiometric — nothing left",
+        "Impossible",
+        "All excess"
+      ],
+      "answer": "B",
+      "explanation": "Both fully consumed.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+      "Excess reactant = larger quotient; remains after reaction stops.",
+      "Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100.",
+      "Purity correction: pure mass = impure mass × (%/100) BEFORE mole calculation.",
+      "% yield > 100% = impure/wet product; true yield ≤ 100%.",
+      "**mol ÷ coefficient** — the only valid comparison; raw mole counts mislead.",
+      "**Relation:** Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+      "**Relation:** Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass.",
+      "**Relation:** Solution mole bridge: n = M × V(L) — 250 mL of 0.2 M HCl carries 0.05 mol; titration stoichiometry starts here.",
+      "**Relation:** Limiting test: compute n_i ÷ coefficient for each reactant — the SMALLEST quotient marks the limiting reagent; e.g. 1 mol N₂ (÷1 = 1) vs 1.5 mol H₂ (÷3 = 0.5) makes hydrogen limiting, capping NH₃ at 1 mol.",
+      "**Relation:** n_product = n_limiting × (coeff_product / coeff_limiting)",
+      "**Relation:** excess remaining = n_initial − n_limiting × (coeff_excess / coeff_limiting)"
+    ],
+    "saq5Marks": [
+      "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+      "Excess reactant = larger quotient; remains after reaction stops.",
+      "Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100.",
+      "Purity correction: pure mass = impure mass × (%/100) BEFORE mole calculation.",
+      "% yield > 100% = impure/wet product; true yield ≤ 100%."
+    ],
+    "laq8Marks": [
+      "Limiting reactant = smallest (moles ÷ coefficient); controls all product amounts.",
+      "Excess reactant = larger quotient; remains after reaction stops.",
+      "Theoretical yield from limiting reactant only; % yield = (actual/theoretical)×100.",
+      "Purity correction: pure mass = impure mass × (%/100) BEFORE mole calculation.",
+      "% yield > 100% = impure/wet product; true yield ≤ 100%.",
+      "**mol ÷ coefficient** — the only valid comparison; raw mole counts mislead.",
+      "**Relation:** Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.",
+      "**Relation:** Gas mole bridge: n = V/22.4 L at STP — 5.6 L of H₂ is 0.25 mol; gases enter stoichiometry through volume, not mass."
+    ],
+    "mcqCheck": {
+      "question": "In 2H₂ + O₂ → 2H₂O, 3 mol H₂ and 2 mol O₂ are mixed. The limiting reagent is:",
+      "options": [
+        "H₂",
+        "O₂",
+        "Neither — both finish together",
+        "H₂O"
+      ],
+      "answer": "A",
+      "explanation": "3 mol H₂ needs only 1.5 mol O₂; H₂ runs out first."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: In 2H₂ + O₂ → 2H₂O, 3 mol H₂ and 2 mol O₂ are mixed. The limiting reagent is:",
+    "saq": "5-mark SAQ: The limiting reactant (smallest mole/coefficient) controls theoretical yield; excess reactant remains. Theoretical yield from limiting reactant; % yield = (actual/theoretical)×100. Purity correction (impure mass × %/100) must precede mole calc. Industrial excess optimisation: air in combustion (λ=1.1–1.3), recycle in Haber/Contact processes. Figures: decision tree, ammonia synthesis, recycle loop, air-fuel ratio. Use Mole bridge: n = m/M — convert every reactant to moles before comparing; 28 g N₂ is 1 mol and 6 g H₂ is 3 mol, the numbers the ratio test needs.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Limiting reactant and excess reactant\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 31,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/stoichiometry/06-limiting-reactant-and-excess-reactant.json",
+      "content/notes/concepts/class-11/chemistry/stoichiometry/05-limiting-reactant.json"
+    ]
+  },
+  "emptySlots": []
+}

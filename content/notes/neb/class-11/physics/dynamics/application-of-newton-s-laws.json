@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "dynamics",
+  "unitTitle": "Dynamics",
+  "topicSlug": "application-of-newton-s-laws",
+  "topicTitle": "Application of Newton's laws",
+  "syllabusOrder": 13,
+  "neb": {
+    "priorityScore": 75,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Applying · Higher Ability",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/dynamics/03-newton-laws-application.json",
+      "content/notes/concepts/class-11/physics/dynamics/01-newtons-laws-of-motion.json",
+      "content/notes/concepts/class-11/physics/dynamics/03-application-of-newton-s-laws.json"
+    ],
+    "noteArchives": [
+      "dynamics/01-newtons-laws-of-motion.json",
+      "dynamics/03-newton-laws-application.json",
+      "dynamics/03-application-of-newton-s-laws-2.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/dynamics/topics/application-of-newton-s-laws",
+    "legendHref": "/legend/class-11-notes/physics/dynamics/application-of-newton-s-laws",
+    "exercisesHref": "/class-11-notes/physics/chapters/dynamics/topics/application-of-newton-s-laws/exercises"
+  },
+  "notes": [
+    "**The problem-solving framework (the 'FBD method'):** (1) isolate the body, (2) draw ALL forces acting ON it (weight, normal, friction, tension, applied), (3) choose axes (one along acceleration), (4) write ΣF = ma for each axis, (5) solve. Every single NEB numerical follows this pattern.",
+    "**Elevator weight paradox:** in an accelerating upward elevator, the normal force N = m(g + a) — you feel heavier. Accelerating downward: N = m(g − a) — you feel lighter. Free fall (a = g): N = 0 (weightlessness). The weight mg never changes; what changes is the apparent weight (the normal force).",
+    "**Atwood's machine (two masses on a pulley):** acceleration a = (m₁ − m₂)g/(m₁ + m₂); tension T = 2m₁m₂g/(m₁ + m₂). The string is massless and inextensible; the pulley is frictionless — if not, extra terms appear.",
+    "**Connected bodies (push and pull):** a single force F applied to a system of masses (m₁, m₂, m₃) gives a = F/(m₁ + m₂ + m₃). The contact force between m₁ and m₂ is the force needed to accelerate the trailing masses: N = (m₂ + m₃) × a.",
+    "**Inclined plane:** weight components: mg sin θ down the slope, mg cos θ into the plane. Normal N = mg cos θ. With friction: net force down slope = mg sin θ − μmg cos θ. The body slides when sin θ > μ cos θ, i.e., tan θ > μ — the critical angle depends only on μ, NOT on mass.",
+    "**Worked example:** a 5 kg block on a 30° rough slope (μ = 0.3) — does it slide? tan 30° = 0.577 > 0.3 → yes. Acceleration: a = g(sin 30° − 0.3 cos 30°) = 9.8(0.5 − 0.26) = 2.35 m/s² down the slope.",
+    "**Apparent weight in fluids:** an object submerged in a liquid appears lighter by the buoyant force (Archimedes): apparent weight = mg − ρVg. This is still a Newton's second law application: ΣF = mg − ρVg = ma.",
+    "**NEB exam focus:** elevator problems, Atwood's machine, connected bodies on horizontal surfaces, inclined plane with/without friction, apparent weight in accelerating systems — all use the same FBD → ΣF = ma framework.",
+    "**Applied dynamics setups (classified)**\n\n| Setup | Key equation | Watch for |\n|---|---|---|\n| Lift accelerating up | N = m(g + a) | Apparent weight rises |\n| Lift accelerating down | N = m(g − a) | N = 0 at a = g |\n| Atwood machine | a = (m₂−m₁)g/(m₁+m₂) | Tension same both sides |\n| Body on incline | a = g(sinθ − μcosθ) | Sign of motion |",
+    "**Free-body diagram discipline**\n\n| Step | Action | Error avoided |\n|---|---|---|\n| 1 | Isolate the body | Mixing systems |\n| 2 | Draw only real forces | Inventing ma arrows |\n| 3 | Choose axes along motion | Extra algebra |\n| 4 | Apply F = ma per axis | Sign slips |",
+    "```svg Lift frame: real forces only\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"240\" y=\"90\" width=\"160\" height=\"70\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#374151\"/><circle cx=\"320\" cy=\"125\" r=\"12\" fill=\"#fefce8\" stroke=\"#a16207\"/><path d=\"M320 113 L 320 55\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M320 137 L 320 180\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"360\" y=\"60\" fill=\"#1d4ed8\" font-size=\"12\">N = m(g±a)</text><text x=\"360\" y=\"178\" fill=\"#991b1b\" font-size=\"12\">mg</text><text x=\"320\" y=\"30\" fill=\"#6b7280\" font-size=\"12\">two real forces; nothing else</text></g></svg>\n```",
+    "**Applied dynamics — problem classes classified**\n\n| Class | Set-up | Key equation |\n|---|---|---|\n| Inclined plane | Resolve weight | mg sin vs friction |\n| Pulley | Same tension, same a | T - mg = ma |\n| Lift | Normal varies with a | R = m(g + a) up |",
+    "## Newton's laws and momentum",
+    "Newton's first law: an object stays at rest or uniform motion unless a net force acts. Second law: F = ma (net force = rate of change of momentum). Third law: every action has an equal and opposite reaction. Momentum p = mv, impulse = Ft = Δp, and momentum is conserved in collisions (elastic: KE kept; inelastic: KE lost). Friction opposes relative motion; equilibrium means net force and torque are zero. A free-body diagram is the first step of every problem.",
+    "## Diagrams",
+    "### Diagram: Free-body diagram (Wikimedia Commons)\n\n![Free-body diagram (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Free_body_diagram.svg)",
+    "### Diagram: Newton laws application - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Newton laws application - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Newton laws application - figure 3</text>\n</svg>\n```",
+    "### Diagram: Newton laws application - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Newton laws application - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Newton laws application - figure 4</text>\n</svg>\n```",
+    "### Diagram: Newton laws application - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Newton laws application - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Newton laws application - figure 5</text>\n</svg>\n```",
+    "Newton's first law says a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. A frame in which this is true is an inertial frame.",
+    "The second law gives the size and direction of the effect. The net force equals the rate of change of momentum. When the mass is constant this is F_net = ma, and the acceleration points the same way as the net force.",
+    "The third law says forces come in pairs. If body A pushes body B, body B pushes body A with the same magnitude and the opposite direction. The two forces act on different bodies, so they do not cancel on one free-body diagram.",
+    "Mass measures inertia. For the same net force, a larger mass has a smaller acceleration. Weight is the gravitational force W = mg and is not the same quantity as mass.",
+    "A free-body diagram shows only the forces acting on the body you chose. Contact forces such as the normal force and friction are drawn at the surface. The weight is drawn at the centre of gravity, downward.",
+    "The normal force from a table and the weight of a book are not a third-law pair. The third-law partner of the book's weight is the gravitational pull of the book on the Earth.",
+    "**Newton&#8217;s three laws (classified)**\n\n| Law | Statement | Everyday example |\n|---|---|---|\n| First (inertia) | Body keeps state unless net force acts | Passengers lurch when bus brakes |\n| Second | F = ma; rate of change of momentum | Push a loaded trolley |\n| Third | Equal and opposite reaction pairs | Walking pushes ground back |\n| Frame note | First law defines inertial frames | Accelerating bus is non-inertial |",
+    "**Force pairs bookkeeping**\n\n| Pair | Action | Reaction |\n|---|---|---|\n| Book–table | Weight of book on table | Normal force on book? No — contact pair |\n| Book–Earth | Earth pulls book | Book pulls Earth |\n| Walking | Foot pushes ground backward | Ground pushes foot forward |\n| Rocket | Gas pushed down | Rocket pushed up |",
+    "```svg Third law pair: two bodies, two forces, one interaction\n<svg viewBox=\"0 0 640 200\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"200\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"180\" y=\"80\" width=\"110\" height=\"50\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><rect x=\"350\" y=\"80\" width=\"110\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><path d=\"M295 105 L 345 105\" stroke=\"#374151\" stroke-width=\"2.5\"/><path d=\"M345 125 L 295 125\" stroke=\"#374151\" stroke-width=\"2.5\"/><text x=\"320\" y=\"95\" fill=\"#374151\" font-size=\"12\">F₁₂</text><text x=\"320\" y=\"145\" fill=\"#374151\" font-size=\"12\">F₂₁</text><text x=\"320\" y=\"180\" fill=\"#6b7280\" font-size=\"12\">equal, opposite, on different bodies — never cancel</text></g></svg>\n```",
+    "**Newton's laws — classified by role**\n\n| Law | Statement | Role |\n|---|---|---|\n| First | No net force, no change of motion | Defines inertia |\n| Second | F = ma | Quantifies force |\n| Third | Equal opposite pairs on different bodies | Explains recoil |",
+    "### Diagram: Newtons laws of motion - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Newtons laws of motion - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Newtons laws of motion - figure 3</text>\n</svg>\n```",
+    "### Diagram: Newtons laws of motion - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Newtons laws of motion - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Newtons laws of motion - figure 4</text>\n</svg>\n```",
+    "### Diagram: Newtons laws of motion - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Newtons laws of motion - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Newtons laws of motion - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Newton's Laws at Work\n\nThe three laws are the operating system of mechanics; their applications — frictionless inclines, connected bodies, lifts, mass vs weight — are NEB's most repeated theory questions. This topic states the laws with examples (NEB 2021, 2022, 2024), applies them, and separates mass from weight (NEB 2020).",
+    "## 2. Newton's Three Laws (NEB 2021, 2022, 2024)\n\n| Law | Statement | Example |\n|---|---|---|\n| **First law (inertia)** | A body remains at rest or in uniform straight-line motion unless a net external force compels otherwise | A book on a table stays put; passengers lurch forward when a bus brakes |\n| **Second law** | The rate of change of momentum is proportional to the applied net force and in its direction: $\\vec F = d\\vec p/dt = m\\vec a$ | Pushing an empty cart accelerates it more than a loaded one with the same force |\n| **Third law** | To every action there is an equal and opposite reaction (on **different bodies**) | Rocket exhaust; walking (foot pushes ground back, ground pushes foot forward); recoil |\n\n**Second law defines the unit of force (NEB 2014):** one **newton (N)** is the force that gives a 1 kg mass an acceleration of 1 m/s² — $1\\,\\text{N} = 1\\,\\text{kg·m/s}^2$.\n\n### 2.1 Mass vs weight (NEB 2020)\n\n| Mass | Weight |\n|---|---|\n| Quantity of matter; intrinsic | Gravitational force on the body: $W = mg$ |\n| Scalar; never changes with location | Vector; varies with g (Moon: 1/6) |\n| SI unit: kg | SI unit: N |\n| Measured by a beam balance | Measured by a spring balance |\n\n### 2.2 Standard applications\n\n- **Block on a smooth incline:** $a = g\\sin\\theta$ down the plane.\n- **Block on a rough incline:** $a = g(\\sin\\theta - \\mu\\cos\\theta)$.\n- **Lift problems:** apparent weight $R = m(g + a)$ accelerating up; $R = m(g - a)$ accelerating down; weightlessness when $a = g$ downward.\n- **Connected bodies over a pulley:** $a = \\frac{(m_1 - m_2)g}{m_1 + m_2}$, tension $T = \\frac{2m_1m_2g}{m_1 + m_2}$.\n- **Terminal velocity (NEB 2021):** when the viscous drag plus upthrust balances weight, net force is zero and the falling body moves at constant **terminal velocity** — factors: fluid viscosity, body size/radius, density difference.",
+    "## 3. Worked Numericals\n\n**Q1 (3m, 2023):** A body of mass 5 kg changes velocity from 2 m/s to 10 m/s in 4 s under constant net force. Find the force.\n$F = m\\Delta v/\\Delta t = 5 \\times 8/4 = $ **10 N**.\n\n**Q2:** A 60 kg person stands in a lift accelerating upward at 2 m/s². Find the normal reaction.\n$R = m(g + a) = 60(9.8 + 2) = 708$ N — the person feels heavier.",
+    "## 4. Conceptual Relationships\n\n- **To Topic 11:** the second law's momentum form underpins impulse and conservation.\n- **To Topic 15 (friction):** friction is a contact force applied through the laws; incline problems combine both.\n- **To Circular Motion:** centripetal force is the second law applied to curved paths.\n- **To Gravitation:** weight is the gravitational force; g's variation is Unit 8 material.",
+    "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Dynamics | Newton's laws | State Newton's three laws of motion. Give an example of each. | 3 | Statement |\n| 2078/2022 | Dynamics | Newton's laws | State Newton's three laws of motion with one example each. | 3 | Statement |\n| 2077/2021 | Mechanics | Newton's laws | State Newton's three laws of motion. | 3 | Statement |\n| 2076/2020 | Dynamics | Mass/weight | Differentiate between mass and weight. | 2 | Difference |\n| 2079/2023 | Mechanics | Second law | A body of mass 5 kg moving under a constant net force changes its velocity from 2 m/s to 10 m/s in 4 s. Calculate the force acting on it. | 3 | Numerical |\n| 2071/2014 | Dynamics | Second law | State Newton's second law of motion and hence define the unit of force. | 2 | Definition |\n| 2077/2021 | Dynamics | Terminal velocity | Define terminal velocity. What are the factors affecting it? | 2 | Definition |\n\n### 5.2 Model answers\n\n**Three laws (3m, 2022/2024):** see the table in §2 — state each law precisely and attach one example (inertia: bus braking; second law: same force, lighter cart accelerates more; third law: rocket recoil).\n\n**Mass vs weight (2m, 2020):** see the table in §2.1 — mass is intrinsic (kg, invariant); weight is the gravitational force $W = mg$ (N, varies with g).\n\n**Second law + unit (2m, 2014):** The rate of change of momentum is proportional to the applied force and takes place in its direction: $\\vec F = d\\vec p/dt$. The unit of force, the **newton**, is the force producing 1 m/s² in 1 kg: $1\\,\\text{N} = 1\\,\\text{kg·m/s}^2$.\n\n**Terminal velocity (2m, 2021):** the constant maximum velocity of a body falling through a fluid, reached when the viscous drag plus upthrust equals the weight (net force zero). Factors: viscosity of the fluid, size/radius of the body, and the density difference between body and fluid.\n\n### 5.3 Common examination mistakes\n\n1. Saying action and reaction \"cancel\" — they act on **different bodies** and never cancel.\n2. Confusing mass (kg) with weight (N) in numericals.\n3. Omitting an example when the question demands one.\n4. Writing the second law without \"rate of change of **momentum**\".\n5. Forgetting the lift's apparent weight changes with acceleration, not with speed.",
+    "```svg Lift problem — apparent weight changes with acceleration\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"120\" y=\"80\" width=\"120\" height=\"110\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"180\" y=\"140\" fill=\"#1d4ed8\">lift a&#8593;</text><text x=\"180\" y=\"215\" fill=\"#1d4ed8\">R = m(g+a)</text><rect x=\"400\" y=\"80\" width=\"120\" height=\"110\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"460\" y=\"140\" fill=\"#a16207\">lift a&#8595;</text><text x=\"460\" y=\"215\" fill=\"#a16207\">R = m(g&#8722;a)</text></g></svg>\n```",
+    "### Diagram: Application of newton s laws - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of newton s laws - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of newton s laws - figure 3</text>\n</svg>\n```",
+    "### Diagram: Application of newton s laws - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of newton s laws - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of newton s laws - figure 4</text>\n</svg>\n```",
+    "### Diagram: Application of newton s laws - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Application of newton s laws - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Application of newton s laws - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Newton's second law (ΣF = ma) applied through free-body diagrams solves every mechanics problem: elevators (apparent weight), Atwood's machine, connected bodies, inclined planes (smooth and rough), and objects in fluids. The key is correct isolation of the body and accurate force identification.",
+    "Newton's Laws of Motion (Foundations of Dynamics) covers essential principles and applications.",
+    "Newton's three laws run mechanics. **Inertia:** without net external force a body keeps its state — the lurching bus passenger. **Second law:** force is the rate of change of momentum, $\\vec F = d\\vec p/dt$, defining the newton (1 kg·m/s²) and, at constant mass, $F = ma$. **Third law:** action and reaction are equal, opposite and on different bodies — rocket recoil, walking, gun kick. Applications follow mechanically: mass (kg, invariant) versus weight ($W = mg$, varies with g); lifts changing apparent weight by $m(g \\pm a)$; smooth and rough inclines ($g\\sin\\theta$, $g(\\sin\\theta - \\mu\\cos\\theta)$); pulley systems; and terminal velocity when drag balances weight. NEB has asked the three laws in 2021, 2022 and 2024 — a guaranteed three marks for precise statements with examples."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Newton's second law: the net force on a body equals the rate of change of its momentum (ΣF = dp/dt); for constant mass, ΣF = ma.",
+    "Every force has an identifiable agent — if you cannot name the agent, the force does not exist (no 'force of motion').",
+    "Static equilibrium (a = 0) requires ΣF = 0 — forces exist but balance.",
+    "The apparent weight of a body equals the normal force exerted by its support — it changes with acceleration.",
+    "In an accelerating reference frame, pseudo-forces appear — but Newton's laws in their standard form hold only in inertial frames.",
+    "Newton's first law says a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. A frame in which this is true is an inertial frame.",
+    "The second law gives the size and direction of the effect. The net force equals the rate of change of momentum. When the mass is constant this is F_net = ma, and the acceleration points the same way as the net force.",
+    "The third law says forces come in pairs. If body A pushes body B, body B pushes body A with the same magnitude and the opposite direction. The two forces act on different bodies, so they do not cancel on one free-body diagram.",
+    "\"Forces come in pairs; single forces are bookkeeping errors.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**The problem-solving framework (the 'FBD method'):** (1) isolate the body, (2) draw ALL forces acting ON it (weight, normal, friction, tension, applied), (3) choose axes (one along acceleration), (4) write ΣF = ma for each axis, (5) solve. Every single NEB numerical follows this pattern."
+      },
+      {
+        "type": "fact",
+        "content": "**Elevator weight paradox:** in an accelerating upward elevator, the normal force N = m(g + a) — you feel heavier. Accelerating downward: N = m(g − a) — you feel lighter. Free fall (a = g): N = 0 (weightlessness). The weight mg never changes; what changes is the apparent weight (the normal force)."
+      },
+      {
+        "type": "fact",
+        "content": "**Atwood's machine (two masses on a pulley):** acceleration a = (m₁ − m₂)g/(m₁ + m₂); tension T = 2m₁m₂g/(m₁ + m₂). The string is massless and inextensible; the pulley is frictionless — if not, extra terms appear."
+      },
+      {
+        "type": "fact",
+        "content": "**Connected bodies (push and pull):** a single force F applied to a system of masses (m₁, m₂, m₃) gives a = F/(m₁ + m₂ + m₃). The contact force between m₁ and m₂ is the force needed to accelerate the trailing masses: N = (m₂ + m₃) × a."
+      },
+      {
+        "type": "fact",
+        "content": "**Inclined plane:** weight components: mg sin θ down the slope, mg cos θ into the plane. Normal N = mg cos θ. With friction: net force down slope = mg sin θ − μmg cos θ. The body slides when sin θ > μ cos θ, i.e., tan θ > μ — the critical angle depends only on μ, NOT on mass."
+      },
+      {
+        "type": "fact",
+        "content": "**Worked example:** a 5 kg block on a 30° rough slope (μ = 0.3) — does it slide? tan 30° = 0.577 > 0.3 → yes. Acceleration: a = g(sin 30° − 0.3 cos 30°) = 9.8(0.5 − 0.26) = 2.35 m/s² down the slope."
+      },
+      {
+        "type": "fact",
+        "content": "**Apparent weight in fluids:** an object submerged in a liquid appears lighter by the buoyant force (Archimedes): apparent weight = mg − ρVg. This is still a Newton's second law application: ΣF = mg − ρVg = ma."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB exam focus:** elevator problems, Atwood's machine, connected bodies on horizontal surfaces, inclined plane with/without friction, apparent weight in accelerating systems — all use the same FBD → ΣF = ma framework."
+      },
+      {
+        "type": "fact",
+        "content": "**Applied dynamics setups (classified)**\n\n| Setup | Key equation | Watch for |\n|---|---|---|\n| Lift accelerating up | N = m(g + a) | Apparent weight rises |\n| Lift accelerating down | N = m(g − a) | N = 0 at a = g |\n| Atwood machine | a = (m₂−m₁)g/(m₁+m₂) | Tension same both sides |\n| Body on incline | a = g(sinθ − μcosθ) | Sign of motion |"
+      },
+      {
+        "type": "fact",
+        "content": "**Free-body diagram discipline**\n\n| Step | Action | Error avoided |\n|---|---|---|\n| 1 | Isolate the body | Mixing systems |\n| 2 | Draw only real forces | Inventing ma arrows |\n| 3 | Choose axes along motion | Extra algebra |\n| 4 | Apply F = ma per axis | Sign slips |"
+      },
+      {
+        "type": "fact",
+        "content": "**Applied dynamics — problem classes classified**\n\n| Class | Set-up | Key equation |\n|---|---|---|\n| Inclined plane | Resolve weight | mg sin vs friction |\n| Pulley | Same tension, same a | T - mg = ma |\n| Lift | Normal varies with a | R = m(g + a) up |"
+      },
+      {
+        "type": "fact",
+        "content": "Newton's first law: an object stays at rest or uniform motion unless a net force acts. Second law: F = ma (net force = rate of change of momentum). Third law: every action has an equal and opposite reaction. Momentum p = mv, impulse = Ft = Δp, and momentum is conserved in collisions (elastic: KE kept; inelastic: KE lost). Friction opposes relative motion; equilibrium means net force and torque are zero. A free-body diagram is the first step of every problem."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Free-body diagram (Wikimedia Commons)\n\n![Free-body diagram (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Free_body_diagram.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "Newton's first law says a body stays at rest, or keeps moving in a straight line at constant speed, unless a net external force acts on it. A frame in which this is true is an inertial frame."
+      },
+      {
+        "type": "fact",
+        "content": "The second law gives the size and direction of the effect. The net force equals the rate of change of momentum. When the mass is constant this is F_net = ma, and the acceleration points the same way as the net force."
+      },
+      {
+        "type": "fact",
+        "content": "The third law says forces come in pairs. If body A pushes body B, body B pushes body A with the same magnitude and the opposite direction. The two forces act on different bodies, so they do not cancel on one free-body diagram."
+      },
+      {
+        "type": "fact",
+        "content": "Mass measures inertia. For the same net force, a larger mass has a smaller acceleration. Weight is the gravitational force W = mg and is not the same quantity as mass."
+      },
+      {
+        "type": "fact",
+        "content": "A free-body diagram shows only the forces acting on the body you chose. Contact forces such as the normal force and friction are drawn at the surface. The weight is drawn at the centre of gravity, downward."
+      },
+      {
+        "type": "fact",
+        "content": "The normal force from a table and the weight of a book are not a third-law pair. The third-law partner of the book's weight is the gravitational pull of the book on the Earth."
+      },
+      {
+        "type": "fact",
+        "content": "**Newton&#8217;s three laws (classified)**\n\n| Law | Statement | Everyday example |\n|---|---|---|\n| First (inertia) | Body keeps state unless net force acts | Passengers lurch when bus brakes |\n| Second | F = ma; rate of change of momentum | Push a loaded trolley |\n| Third | Equal and opposite reaction pairs | Walking pushes ground back |\n| Frame note | First law defines inertial frames | Accelerating bus is non-inertial |"
+      },
+      {
+        "type": "fact",
+        "content": "**Force pairs bookkeeping**\n\n| Pair | Action | Reaction |\n|---|---|---|\n| Book–table | Weight of book on table | Normal force on book? No — contact pair |\n| Book–Earth | Earth pulls book | Book pulls Earth |\n| Walking | Foot pushes ground backward | Ground pushes foot forward |\n| Rocket | Gas pushed down | Rocket pushed up |"
+      },
+      {
+        "type": "fact",
+        "content": "**Newton's laws — classified by role**\n\n| Law | Statement | Role |\n|---|---|---|\n| First | No net force, no change of motion | Defines inertia |\n| Second | F = ma | Quantifies force |\n| Third | Equal opposite pairs on different bodies | Explains recoil |"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Newton's Laws at Work\n\nThe three laws are the operating system of mechanics; their applications — frictionless inclines, connected bodies, lifts, mass vs weight — are NEB's most repeated theory questions. This topic states the laws with examples (NEB 2021, 2022, 2024), applies them, and separates mass from weight (NEB 2020)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Worked Numericals\n\n**Q1 (3m, 2023):** A body of mass 5 kg changes velocity from 2 m/s to 10 m/s in 4 s under constant net force. Find the force.\n$F = m\\Delta v/\\Delta t = 5 \\times 8/4 = $ **10 N**.\n\n**Q2:** A 60 kg person stands in a lift accelerating upward at 2 m/s². Find the normal reaction.\n$R = m(g + a) = 60(9.8 + 2) = 708$ N — the person feels heavier."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Conceptual Relationships\n\n- **To Topic 11:** the second law's momentum form underpins impulse and conservation.\n- **To Topic 15 (friction):** friction is a contact force applied through the laws; incline problems combine both.\n- **To Circular Motion:** centripetal force is the second law applied to curved paths.\n- **To Gravitation:** weight is the gravitational force; g's variation is Unit 8 material."
+      },
+      {
+        "type": "fact",
+        "content": "Newton's second law (ΣF = ma) is the master equation of mechanics — it connects forces to motion."
+      },
+      {
+        "type": "fact",
+        "content": "Every mechanics problem in the NEB exam can be solved by drawing a correct FBD and applying ΣF = ma."
+      },
+      {
+        "type": "fact",
+        "content": "The apparent weight of a body depends on the acceleration of its support — the basis of weightlessness in orbit."
+      },
+      {
+        "type": "fact",
+        "content": "In the absence of friction, all bodies slide down a slope at the same rate regardless of mass — a parallel to Galileo's free-fall result."
+      },
+      {
+        "type": "fact",
+        "content": "The tension in a string transmits force between bodies — it is the mechanism by which connected bodies influence each other's motion."
+      },
+      {
+        "type": "fact",
+        "content": "F = ma defines the unit: 1 N is the force that gives 1 kg an acceleration of 1 m/s² — the equation is also the newton's birth certificate."
+      },
+      {
+        "type": "fact",
+        "content": "W = mg makes weight frame-independent only in inertial frames: in a lift accelerating up at a, the floor pushes N = m(g + a) — the 'heavier' feeling is real N, unchanged g."
+      },
+      {
+        "type": "fact",
+        "content": "Astronauts float not because gravity is absent (it is ~90% of surface g at ISS height) but because they are in continuous free fall."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Newton's Three Laws (NEB 2021, 2022, 2024)\n\n| Law | Statement | Example |\n|---|---|---|\n| **First law (inertia)** | A body remains at rest or in uniform straight-line motion unless a net external force compels otherwise | A book on a table stays put; passengers lurch forward when a bus brakes |\n| **Second law** | The rate of change of momentum is proportional to the applied net force and in its direction: $\\vec F = d\\vec p/dt = m\\vec a$ | Pushing an empty cart accelerates it more than a loaded one with the same force |\n| **Third law** | To every action there is an equal and opposite reaction (on **different bodies**) | Rocket exhaust; walking (foot pushes ground back, ground pushes foot forward); recoil |\n\n**Second law defines the unit of force (NEB 2014):** one **newton (N)** is the force that gives a 1 kg mass an acceleration of 1 m/s² — $1\\,\\text{N} = 1\\,\\text{kg·m/s}^2$.\n\n### 2.1 Mass vs weight (NEB 2020)\n\n| Mass | Weight |\n|---|---|\n| Quantity of matter; intrinsic | Gravitational force on the body: $W = mg$ |\n| Scalar; never changes with location | Vector; varies with g (Moon: 1/6) |\n| SI unit: kg | SI unit: N |\n| Measured by a beam balance | Measured by a spring balance |\n\n### 2.2 Standard applications\n\n- **Block on a smooth incline:** $a = g\\sin\\theta$ down the plane.\n- **Block on a rough incline:** $a = g(\\sin\\theta - \\mu\\cos\\theta)$.\n- **Lift problems:** apparent weight $R = m(g + a)$ accelerating up; $R = m(g - a)$ accelerating down; weightlessness when $a = g$ downward.\n- **Connected bodies over a pulley:** $a = \\frac{(m_1 - m_2)g}{m_1 + m_2}$, tension $T = \\frac{2m_1m_2g}{m_1 + m_2}$.\n- **Terminal velocity (NEB 2021):** when the viscous drag plus upthrust balances weight, net force is zero and the falling body moves at constant **terminal velocity** — factors: fluid viscosity, body size/radius, density difference."
+      },
+      {
+        "type": "formula",
+        "content": "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Dynamics | Newton's laws | State Newton's three laws of motion. Give an example of each. | 3 | Statement |\n| 2078/2022 | Dynamics | Newton's laws | State Newton's three laws of motion with one example each. | 3 | Statement |\n| 2077/2021 | Mechanics | Newton's laws | State Newton's three laws of motion. | 3 | Statement |\n| 2076/2020 | Dynamics | Mass/weight | Differentiate between mass and weight. | 2 | Difference |\n| 2079/2023 | Mechanics | Second law | A body of mass 5 kg moving under a constant net force changes its velocity from 2 m/s to 10 m/s in 4 s. Calculate the force acting on it. | 3 | Numerical |\n| 2071/2014 | Dynamics | Second law | State Newton's second law of motion and hence define the unit of force. | 2 | Definition |\n| 2077/2021 | Dynamics | Terminal velocity | Define terminal velocity. What are the factors affecting it? | 2 | Definition |\n\n### 5.2 Model answers\n\n**Three laws (3m, 2022/2024):** see the table in §2 — state each law precisely and attach one example (inertia: bus braking; second law: same force, lighter cart accelerates more; third law: rocket recoil).\n\n**Mass vs weight (2m, 2020):** see the table in §2.1 — mass is intrinsic (kg, invariant); weight is the gravitational force $W = mg$ (N, varies with g).\n\n**Second law + unit (2m, 2014):** The rate of change of momentum is proportional to the applied force and takes place in its direction: $\\vec F = d\\vec p/dt$. The unit of force, the **newton**, is the force producing 1 m/s² in 1 kg: $1\\,\\text{N} = 1\\,\\text{kg·m/s}^2$.\n\n**Terminal velocity (2m, 2021):** the constant maximum velocity of a body falling through a fluid, reached when the viscous drag plus upthrust equals the weight (net force zero). Factors: viscosity of the fluid, size/radius of the body, and the density difference between body and fluid.\n\n### 5.3 Common examination mistakes\n\n1. Saying action and reaction \"cancel\" — they act on **different bodies** and never cancel.\n2. Confusing mass (kg) with weight (N) in numericals.\n3. Omitting an example when the question demands one.\n4. Writing the second law without \"rate of change of **momentum**\".\n5. Forgetting the lift's apparent weight changes with acceleration, not with speed."
+      },
+      {
+        "type": "formula",
+        "content": "Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y"
+      },
+      {
+        "type": "formula",
+        "content": "Elevator apparent weight: N = m(g ± a) where + is upward acceleration, − is downward"
+      },
+      {
+        "type": "formula",
+        "content": "Atwood's machine: a = (m₁ − m₂)g/(m₁ + m₂); T = 2m₁m₂g/(m₁ + m₂)"
+      },
+      {
+        "type": "formula",
+        "content": "Smooth inclined plane: a = g sin θ down the slope; N = mg cos θ"
+      },
+      {
+        "type": "formula",
+        "content": "Rough inclined plane: a = g(sin θ − μ cos θ); slides when tan θ > μ"
+      },
+      {
+        "type": "formula",
+        "content": "F = ma: net force equals mass times acceleration — 2 kg under 6 N net accelerates at 3 m/s²; the 'net' is the whole point of the equation."
+      },
+      {
+        "type": "formula",
+        "content": "W = mg: weight is a force, not a mass — a 60 kg person weighs 60 × 9.8 = 588 N; on the Moon (g = 1.6) the same person weighs 96 N with unchanged mass."
+      },
+      {
+        "type": "formula",
+        "content": "a = F_net/m: acceleration is inversely proportional to mass for a fixed net force — double the load and the same engine gives half the acceleration."
+      },
+      {
+        "type": "formula",
+        "content": "- F = ma = dp/dt; 1 N = 1 kg·m/s²\n- W = mg\n- Lift: R = m(g ± a)\n- Smooth incline: a = g sin θ; rough incline: a = g(sin θ − μ cos θ)\n- Pulley: a = (m₁−m₂)g/(m₁+m₂); T = 2m₁m₂g/(m₁+m₂)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Application of Newton's laws",
+        "clarification": "❌ 'The normal force is always mg.' ✅ N = mg only on a horizontal surface with no vertical acceleration. On a slope N = mg cos θ; in an accelerating elevator N = m(g ± a)."
+      },
+      {
+        "misconception": "❌ 'Friction always opposes motion.' ✅ Friction opposes RELATIVE motion (or its tendency). Static friction can act in the direction of motion",
+        "clarification": "e.g., the static friction on your feet pushes you forward when walking."
+      },
+      {
+        "misconception": "❌ 'The tension in a string equals the weight of the hanging mass.' ✅ Only if the system is in equilibrium. In an accelerating Atwood's machine, T ≠ mg",
+        "clarification": "use ΣF = ma on each mass to find T."
+      },
+      {
+        "misconception": "Confusion about Application of Newton's laws",
+        "clarification": "❌ 'Action and reaction forces cancel each other.' ✅ They act on DIFFERENT bodies, so they never cancel in a single FBD. Include only forces acting ON the body you are analyzing."
+      },
+      {
+        "misconception": "❌ 'Heavier bodies slide slower down a slope.' ✅ a = g(sin θ − μ cos θ) has no mass term",
+        "clarification": "all bodies slide at the same rate (if μ is the same), just like free fall."
+      },
+      {
+        "misconception": "❌ 'A body at rest has no forces acting on it.' ✅ Static equilibrium means ΣF = 0, not zero forces",
+        "clarification": "weight and normal (and possibly friction and tension) all act, they just balance."
+      },
+      {
+        "misconception": "Confusion about Application of Newton's laws",
+        "clarification": "The first law is not a special case you may skip. It tells you which frames the second law may use."
+      },
+      {
+        "misconception": "Confusion about Application of Newton's laws",
+        "clarification": "Action and reaction never cancel each other, because they are drawn on two different bodies."
+      },
+      {
+        "misconception": "Confusion about Application of Newton's laws",
+        "clarification": "A constant velocity does not need a forward force once friction is zero."
+      },
+      {
+        "misconception": "Confusion about Application of Newton's laws",
+        "clarification": "Mass stays the same when you go to the Moon. Weight does not."
+      },
+      {
+        "misconception": "**Action–reaction pairs vs equilibrium",
+        "clarification": "** action and reaction act on different bodies (never cancel); balanced forces act on the same body (do cancel)."
+      },
+      {
+        "misconception": "**Mass vs weight",
+        "clarification": "** mass is intrinsic (kg); weight is a force (N) that changes with g — 60 kg weighs 589 N on Earth but ~98 N on the Moon."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Elevator shortcut: apparent weight = m(g ± a) — just add or subtract ma from the real weight.",
+    "Atwood shortcut: a = (m₁ − m₂)g/(m₁ + m₂) — the net driving force is the weight difference; total inertia is the total mass.",
+    "Incline shortcut: a = g sin θ (smooth) — the acceleration depends only on g and θ, not on mass.",
+    "Connected bodies shortcut: first find a = F/m_total, then use a to find internal contact forces.",
+    "Equilibrium shortcut: if a body is at rest OR moving at constant velocity, ΣF = 0 — same condition.",
+    "The FBD carries marks — draw it clearly, label all forces, and show the coordinate axes.",
+    "Elevator and Atwood problems appear almost every year — master both.",
+    "Inclined plane problems (smooth and rough) are standard — know the mg sin θ and mg cos θ decomposition.",
+    "Connected-body problems test both system thinking (find a) and isolation thinking (find contact forces).",
+    "Apparent weight in fluids and elevators uses the same ΣF = ma framework — recognize the pattern.",
+    "Recall the formula for Newton's Laws of Motion (Foundations of Dynamics).",
+    "F_net, not one force, equals ma: sum the free-body diagram first — 10 N forward minus 4 N friction is what accelerates, and forgetting the 4 N doubles the answer's error.",
+    "Third-law pairs act on two different bodies: they never appear together in one free-body diagram and can never cancel each other on a single object — the commonest conceptual trap in the chapter.",
+    "Definition, then formula, then substitution.",
+    "A vector answer is incomplete without its direction.",
+    "\"Inertia stays, F = ma changes, pairs answer.\"",
+    "Most-repeated: state the three laws with examples. Learn the lift and incline formulas — they feed numericals."
+  ],
+  "timeSavers": [
+    "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve.",
+    "The normal force adapts to the situation — it is NOT always mg.",
+    "Tension in an accelerating string differs from the weight of the attached mass.",
+    "Action-reaction pairs act on different bodies — never cancel in a single FBD.",
+    "On a frictionless incline, all bodies slide at the same rate (independent of mass).",
+    "Always draw the FBD BEFORE writing equations — a wrong diagram guarantees a wrong answer.",
+    "Choose one axis along the direction of acceleration — this makes ma appear on only one axis.",
+    "Check units: forces in newtons, masses in kg, accelerations in m/s².",
+    "Static equilibrium (a = 0) is just ΣF = ma with a = 0 → ΣF = 0 — the same framework.",
+    "NEB frequently asks: 'Draw the free body diagram and find the acceleration' — the FBD itself carries marks.",
+    "The FBD is the single most important tool in mechanics — invest time in drawing it correctly.",
+    "Always check: does the body accelerate? If yes, ΣF = ma; if no, ΣF = 0 — same law, different cases.",
+    "The normal force is a constraint force — it adjusts to prevent penetration, and equals mg only in the simplest case.",
+    "Tension in a massless string is uniform throughout; in a massive string, it varies along the length.",
+    "NEB marks are awarded for the FBD, the equations, and the final answer — skip none of these.",
+    "Newton's second law (ΣF = ma) is the master equation connecting forces to motion in mechanics.",
+    "The free-body diagram (FBD) is the essential first step — it identifies all forces acting on a single body.",
+    "Apparent weight changes with acceleration: N = m(g ± a) — the basis of weightlessness.",
+    "Atwood's machine and connected bodies demonstrate how tension transmits force between bodies.",
+    "On an inclined plane, weight decomposes into mg sin θ (along slope) and mg cos θ (into slope).",
+    "Second law: F_net = ma — the SUM of all forces, vector-summed, drives the acceleration; one force alone rarely does.",
+    "Draw forces on one body only: the free-body diagram excludes forces the body exerts on other objects — third-law partners belong to somebody else's diagram.",
+    "Convert units before substituting: mass in grams (500 g = 0.5 kg) and forces in kgf (1 kgf = 9.8 N) must reach SI before F = ma is applied.",
+    "Quote the unit with the result: 'a = 3 m/s² up the incline' — the direction statement is part of a vector answer, the unit is part of any answer.",
+    "Smooth means friction is taken as zero.",
+    "g is about 9.8 m/s^2, and 10 m/s^2 is the usual classroom estimate.",
+    "Newton's Laws of Motion (Foundations of Dynamics) is based on fundamental principles.",
+    "If the body does not accelerate vertically, the vertical forces balance.",
+    "A net force of zero means the velocity is constant, which includes staying at rest.",
+    "Newton's first law (inertia) — a body stays at rest or in uniform motion unless a net force acts; it holds only in inertial frames. Example: passengers lurch forward when a bus brakes — their bodies obey inertia while the bus does not."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A 60 kg woman stands on a scale in a lift moving upward at 3 m/s². What does the scale read? What if the lift cable breaks?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Two masses 5 kg and 3 kg hang over a frictionless pulley. Find the acceleration and tension.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A block slides down a smooth 45° incline. Find the time to travel 4 m from rest.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 40 N force pushes two blocks (3 kg and 7 kg) on a smooth horizontal surface. Find the contact force between them.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A 2 kg block rests on a 30° rough slope (μ = 0.4). Does it slide? If so, find the acceleration.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q1. Define Newton's Laws of Motion (Foundations of Dynamics).",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Problem on Newton's Laws of Motion (Foundations of Dynamics).",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Which law fixes the direction of the acceleration?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Why do the two forces of a third-law pair not cancel?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "What is drawn on a free-body diagram?",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A 2 kg block on a smooth 30° incline — find its acceleration.** — a = g sin θ = 9.8 × 0.5 = 4.9 m/s² down the plane; the component of weight along the plane drives it.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "A block of mass 5 kg rests on a smooth inclined plane at 30°. Its acceleration down the plane is: (g = 10 m/s²)",
+      "options": [
+        "5 m/s²",
+        "10 m/s²",
+        "5√3 m/s²",
+        "2.5 m/s²"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A 60 kg person stands on a scale in an elevator moving downward at constant speed. The scale reads:",
+      "options": [
+        "0 N",
+        "600 N",
+        "1200 N",
+        "300 N"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two masses 4 kg and 6 kg are connected by a string over a frictionless pulley. The acceleration is: (g = 10 m/s²)",
+      "options": [
+        "2 m/s²",
+        "4 m/s²",
+        "6 m/s²",
+        "10 m/s²"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A 10 N force acts on a 2 kg body at rest on a smooth horizontal surface. After 3 s, the velocity is:",
+      "options": [
+        "5 m/s",
+        "10 m/s",
+        "15 m/s",
+        "30 m/s"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A body slides down a rough inclined plane at constant speed. Which statement is true?",
+      "options": [
+        "The net force is mg sin θ",
+        "The net force is zero",
+        "The friction is zero",
+        "The acceleration is g sin θ"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "When the mass is constant, the second law is",
+      "options": [
+        "F_net = ma",
+        "F = mv",
+        "a = m/F",
+        "W = m/g"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A third-law pair acts on",
+      "options": [
+        "The same free-body diagram",
+        "Two different bodies",
+        "Only bodies at rest",
+        "Only the heavier body"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "On a smooth horizontal table the vertical acceleration is",
+      "options": [
+        "g",
+        "Zero, if normal balances weight",
+        "Always upward",
+        "Equal to the pull"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Inertia is measured by",
+      "options": [
+        "Mass",
+        "Weight",
+        "Speed",
+        "Friction"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A block of mass 5 kg rests on a smooth inclined plane at 30°. Its acceleration down the plane is: (g = 10 m/s²)",
+      "options": [
+        "5 m/s²",
+        "10 m/s²",
+        "5√3 m/s²",
+        "2.5 m/s²"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A 60 kg person stands on a scale in an elevator moving downward at constant speed. The scale reads:",
+      "options": [
+        "0 N",
+        "600 N",
+        "1200 N",
+        "300 N"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two masses 4 kg and 6 kg are connected by a string over a frictionless pulley. The acceleration is: (g = 10 m/s²)",
+      "options": [
+        "2 m/s²",
+        "4 m/s²",
+        "6 m/s²",
+        "10 m/s²"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve.",
+      "The normal force adapts to the situation — it is NOT always mg.",
+      "Tension in an accelerating string differs from the weight of the attached mass.",
+      "Action-reaction pairs act on different bodies — never cancel in a single FBD.",
+      "On a frictionless incline, all bodies slide at the same rate (independent of mass).",
+      "Newton's second law (ΣF = ma) is the master equation connecting forces to motion in mechanics.",
+      "The free-body diagram (FBD) is the essential first step — it identifies all forces acting on a single body.",
+      "Apparent weight changes with acceleration: N = m(g ± a) — the basis of weightlessness.",
+      "Atwood's machine and connected bodies demonstrate how tension transmits force between bodies.",
+      "On an inclined plane, weight decomposes into mg sin θ (along slope) and mg cos θ (into slope).",
+      "**Relation:** Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y",
+      "**Relation:** Elevator apparent weight: N = m(g ± a) where + is upward acceleration, − is downward"
+    ],
+    "saq5Marks": [
+      "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve.",
+      "The normal force adapts to the situation — it is NOT always mg.",
+      "Tension in an accelerating string differs from the weight of the attached mass.",
+      "Action-reaction pairs act on different bodies — never cancel in a single FBD.",
+      "On a frictionless incline, all bodies slide at the same rate (independent of mass)."
+    ],
+    "laq8Marks": [
+      "The FBD method is universal: isolate → draw forces → choose axes → ΣF = ma → solve.",
+      "The normal force adapts to the situation — it is NOT always mg.",
+      "Tension in an accelerating string differs from the weight of the attached mass.",
+      "Action-reaction pairs act on different bodies — never cancel in a single FBD.",
+      "On a frictionless incline, all bodies slide at the same rate (independent of mass).",
+      "Newton's second law (ΣF = ma) is the master equation connecting forces to motion in mechanics.",
+      "The free-body diagram (FBD) is the essential first step — it identifies all forces acting on a single body.",
+      "Apparent weight changes with acceleration: N = m(g ± a) — the basis of weightlessness."
+    ],
+    "mcqCheck": {
+      "question": "A block of mass 5 kg rests on a smooth inclined plane at 30°. Its acceleration down the plane is: (g = 10 m/s²)",
+      "options": [
+        "5 m/s²",
+        "10 m/s²",
+        "5√3 m/s²",
+        "2.5 m/s²"
+      ],
+      "answer": "A"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: A block of mass 5 kg rests on a smooth inclined plane at 30°. Its acceleration down the plane is: (g = 10 m/s²)",
+    "saq": "5-mark SAQ: Newton's second law (ΣF = ma) applied through free-body diagrams solves every mechanics problem: elevators (apparent weight), Atwood's machine, connected bodies, inclined planes (smooth and rough), and objects in fluids. The key is correct isolation of the body and accurate force identification. Use Newton's second law (vector): ΣF = ma → ΣF_x = ma_x, ΣF_y = ma_y. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Application of Newton's laws\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 3,
+    "wiredArchiveFiles": 3,
+    "authoredNotesMerged": 41,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/dynamics/03-newton-laws-application.json",
+      "content/notes/concepts/class-11/physics/dynamics/01-newtons-laws-of-motion.json",
+      "content/notes/concepts/class-11/physics/dynamics/03-application-of-newton-s-laws.json"
+    ]
+  },
+  "emptySlots": []
+}

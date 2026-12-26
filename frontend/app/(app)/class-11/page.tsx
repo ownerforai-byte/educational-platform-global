@@ -10,6 +10,7 @@ import {
   Trophy,
   ArrowRight,
   Lightbulb,
+  Target,
 } from "lucide-react";
 import { SYLLABUS } from "@/lib/core/syllabus";
 import { getSubjectVisual } from "@/lib/ui/subject-visuals";
@@ -79,6 +80,14 @@ const CLASS_11_SUBJECTS = [
 ];
 
 const SPECIAL_MODULES = [
+  {
+    title: "Class 11 Topic Hub (NEB Priority)",
+    description: "All 425 syllabus topics of the 6 subjects in NEB priority order, each with a 1-mark answer blueprint, legend & key facts and PYQ-style practice.",
+    href: "/topics/class-11",
+    icon: Target,
+    badge: "NEB Priority",
+    color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  },
   {
     title: "Class 11 Subject Notes",
     description: "Complete chapter-by-chapter theory notes organized by official CDC curriculum order.",

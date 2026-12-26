@@ -720,6 +720,17 @@ export function buildSiteIndex(): SiteIndexGroup[] {
         meta: "Theory",
       },
       {
+        name: "Class 11 Topics (NEB Priority)",
+        opening: "All 425 topics of the 6 Class 11 subjects — one canonical NEB note per topic, ordered by NEB priority within each subject, with 1-mark answer blueprints, legend & key facts, exam shortcuts, time-saving notes and PYQ-style practice.",
+        href: "/topics/class-11",
+        meta: "NEB",
+        links: [
+          { label: "Physics", href: "/topics/class-11/physics/gravitation/newton-s-law-of-gravitation" },
+          { label: "Chemistry", href: "/topics/class-11/chemistry/stoichiometry/calculations-based-on-mole-concept" },
+          { label: "Mathematics", href: "/topics/class-11/mathematics/calculus/continuity-of-a-function-types-of-discontinuity-graphs-of-discontinuous-function" },
+        ],
+      },
+      {
         name: "Notes Archive",
         opening: "The imported notes collection, grouped by class and subject.",
         href: "/notes",

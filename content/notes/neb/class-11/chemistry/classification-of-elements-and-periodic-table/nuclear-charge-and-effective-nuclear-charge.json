@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "classification-of-elements-and-periodic-table",
+  "unitTitle": "Classification of Elements and Periodic Table",
+  "topicSlug": "nuclear-charge-and-effective-nuclear-charge",
+  "topicTitle": "Nuclear charge and effective nuclear charge",
+  "syllabusOrder": 25,
+  "neb": {
+    "priorityScore": 57,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Physical Chemistry",
+    "contentAreaMarks": 28,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/04-nuclear-charge-and-effective-nuclear-charge.json"
+    ],
+    "noteArchives": [
+      "classification-of-elements-and-periodic-table/04-nuclear-charge-and-effective-nuclear-charge.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/classification-of-elements-and-periodic-table/topics/nuclear-charge-and-effective-nuclear-charge",
+    "legendHref": "/legend/class-11-notes/chemistry/classification-of-elements-and-periodic-table/nuclear-charge-and-effective-nuclear-charge",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/classification-of-elements-and-periodic-table/topics/nuclear-charge-and-effective-nuclear-charge/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — The Tug-of-War Inside Every Atom\n\nEvery periodic trend — radius, ionisation energy, electron affinity, metallic character — is one contest: the **nuclear charge pulling electrons in** versus **inner-electron shielding pushing the outer experience out**. The score of that contest is the **effective nuclear charge (Z_eff)**. Define it, compute it, and the whole of Unit 4's trend section becomes derivation instead of memorisation.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Nuclear charge (Z)\n\n- **Z = number of protons** in the nucleus = the element's atomic number.\n- It is the true pull available: +Z on every electron (Coulomb attraction).\n\n### 2.2 Shielding (screening) effect\n\nInner-shell electrons sit **between** the nucleus and the valence electrons, repelling the outer electrons and **cancelling part of the nuclear pull**. The outer electron feels less than +Z — it is *shielded*.\n\n### 2.3 Effective nuclear charge (Z_eff)\n\n**Z_eff = Z − σ** (σ = screening constant, the shielding contribution of the intervening electrons).\n\n- Example, Na (Z = 11): the single 3s valence electron is shielded by 10 inner electrons → Z_eff ≈ 11 − 10 = **+1** (simple estimate) — Na's valence electron is held loosely, hence low ionisation energy and high reactivity.\n- Example, Cl (Z = 17): 7 valence electrons shield each other poorly (same shell) → Z_eff ≈ 17 − 10 − (small same-shell contribution) ≈ **+7** — the outer electron is gripped tightly; Cl is a strong electron acceptor.\n\n### 2.4 Slater's rules (elementary estimate)\n\nApproximate σ for a valence electron:\n1. **Same-shell** (n) other electrons: contribute **0.35** each (0.30 for 1s).\n2. **(n − 1) shell** electrons: contribute **0.85** each.\n3. **Deeper shells** (n − 2 and in): contribute **1.00** each.\n\nThen Z_eff = Z − σ. (NEB needs only the concept and the simple Z − σ form; Slater's numbers are the bonus that shows *how* the estimate is made.)",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Nuclear charge (Z)** | Number of protons; the total positive pull | Na: Z = 11 |\n| **Shielding effect** | Reduction of nuclear pull by inner electrons | 10 inner e⁻ shield Na's 3s electron |\n| **Screening constant (σ)** | Total shielding contribution | Na: σ ≈ 10 (simple) |\n| **Effective nuclear charge** | Net pull felt by an electron: Z − σ | Na valence: ≈ +1 |\n| **Penetration** | Ability of an orbital's electron to approach the nucleus | s > p > d > f |",
+    "## 4. Detailed Explanation\n\n### 4.1 Worked estimates (the 2m template)\n\n**Q: Estimate Z_eff for the valence electron of Li (Z = 3) and F (Z = 9).**\n- Li: 1s² shields the 2s¹ electron → Z_eff = 3 − 2 = **+1**.\n- F: 1s² shields; the other six 2p electrons add small same-shell shielding → Z_eff = 9 − 2 − 6(0.35) ≈ **+5.2**.\nResult: F's valence electron is pulled ~5× harder than Li's — one line that explains F's tiny radius, huge ionisation energy and electronegativity, and Li's readiness to lose its electron.\n\n### 4.2 Z_eff across a period (left → right)\n\nElectrons enter the **same shell**; same-shell electrons shield each other poorly (0.35 each) while Z grows by +1 per step → **Z_eff rises steadily** (Na +1 → Cl +7 roughly). Consequences: radius shrinks, ionisation energy climbs, electronegativity climbs, metallic character falls.\n\n### 4.3 Z_eff down a group (top → bottom)\n\nEach step adds a **whole new inner shell** (σ jumps by ~8–10) while Z's increase is fully cancelled → **Z_eff on the valence shell stays nearly constant**. But n grows, so the valence electrons sit farther out: radius grows, ionisation energy falls, metallic character rises.\n\n### 4.4 Penetration and the s < p < d < f energy order\n\nWithin the same shell, an **s** electron penetrates closest to the nucleus (feels the largest Z_eff), then p, then d, then f. That is why 4s fills before 3d (Aufbau) and why subshell energies split — Z_eff is the physical content of the (n + l) rule.",
+    "**Z_eff across period 3 — the numbers behind the trends**\n\n| Element | Z | σ (approx) | Z_eff | Radius (pm) |\n|---|---|---|---|---|\n| Na | 11 | 8.8 | 2.2 | 186 |\n| Mg | 12 | 9.15 | 2.85 | 160 |\n| Al | 13 | 9.5 | 3.5 | 143 |\n| S | 16 | 10.55 | 5.45 | 104 |\n| Cl | 17 | 10.9 | 6.1 | 99 |",
+    "## 5. Comparison Tables\n\n**Nuclear charge vs effective nuclear charge**\n\n| Basis | Nuclear charge (Z) | Effective nuclear charge (Z_eff) |\n|---|---|---|\n| Definition | Total proton count | Net pull after shielding: Z − σ |\n| Value | Fixed by the element | Less than Z; depends on the electron watched |\n| Changes across a period | +1 per element | Rises (poor same-shell shielding) |\n| Changes down a group | Rises | Nearly constant on the valence shell |\n| Role | Identity of the element | Predicts trends (radius, IE, EA) |\n\n**Similarity:** both measure pull on electrons; Z_eff is simply Z corrected for the shield.\n\n**Z_eff behaviour — period vs group**\n\n| Direction | Z | σ | Z_eff (valence) | Result |\n|---|---|---|---|---|\n| Across a period | ↑ +1/step | ↑ slightly (same shell) | **↑** | Radius ↓, IE ↑, EN ↑ |\n| Down a group | ↑ | ↑↑ (new shell) | **≈ constant** | Radius ↑, IE ↓, EN ↓ |",
+    "## 6. Common Confusions\n\n**Z_eff is electron-specific:** the inner 1s electrons of Na feel Z_eff ≈ +10.9, not +1 — always say *which electron* you are computing for.",
+    "**Down a group Z grows but Z_eff does not:** the new shell's shielding cancels the extra protons; students who quote \"Z increases so pull increases down a group\" get the trend backwards.",
+    "**Shielding vs penetration:** shielding is what *other electrons do to you*; penetration is how *close you get* despite them. s penetrates best and is least shielded.",
+    "## 7. Exam Application\n\n**NEB-style (2m): Why is the first ionisation energy of Na much lower than that of Mg?** — Both valence electrons sit in n = 3, but Mg's extra proton raises Z_eff on 3s (Mg ≈ +2 vs Na ≈ +1) while shielding is nearly equal; the stronger net pull holds Mg's 3s² pair more tightly → higher IE.",
+    "```svg Z_eff — across a period it climbs; down a group it stays put\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"60\" y1=\"240\" x2=\"300\" y2=\"240\"/><line x1=\"60\" y1=\"240\" x2=\"60\" y2=\"60\"/><line x1=\"360\" y1=\"240\" x2=\"600\" y2=\"240\"/><line x1=\"360\" y1=\"240\" x2=\"360\" y2=\"60\"/></g><line x1=\"75\" y1=\"200\" x2=\"290\" y2=\"80\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"180\" y=\"270\" text-anchor=\"middle\" fill=\"#111827\">across a period: Z_eff &#8597; strongly</text><line x1=\"380\" y1=\"150\" x2=\"590\" y2=\"150\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"480\" y=\"270\" text-anchor=\"middle\" fill=\"#111827\">down a group: Z_eff &#8776; constant</text><text x=\"90\" y=\"52\" fill=\"#6b7280\" font-size=\"12\">Z_eff</text><text x=\"320\" y=\"292\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"13\">Z_eff = Z &#8722; &#963;; radius, IE, EN all follow this one number</text></svg>\n```",
+    "**NEB-style (2m): The atomic radius of Na is greater than that of Mg although Mg has more protons. Explain.** — Across period 3, Z_eff rises (Na ≈ +1 → Mg ≈ +2); the same shell is pulled inward more strongly in Mg → smaller radius. (The other half of NEB 2022's irregularity pair — see topic 26.)",
+    "**NEB-style (3m): Define effective nuclear charge and explain its variation across a period and down a group.** — Z_eff = Z − σ, the net nuclear pull an electron feels after shielding by intervening electrons. **Across a period:** electrons enter the same shell, same-shell shielding is poor, so Z_eff rises → radius falls, IE rises. **Down a group:** each element adds an inner shell whose strong shielding cancels the added protons, so valence Z_eff stays nearly constant while n grows → radius grows, IE falls.",
+    "## Periodic classification",
+    "Mendeleev ordered elements by atomic mass and predicted gaps; the modern periodic law orders by atomic number, which fixes his errors. Periods are horizontal (shell number), groups vertical (valence electrons). Across a period, size decreases, ionisation energy and electronegativity rise, metallic character falls; down a group, size rises and metallic character increases. Blocks s, p, d, f group elements by subshell being filled, and anomalies (e.g. Cr, Cu) follow from extra stability of half/full subshells.",
+    "### Diagram: Nuclear charge and effective nuclear charge - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear charge and effective nuclear charge - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear charge and effective nuclear charge - figure 2</text>\n</svg>\n```",
+    "### Diagram: Nuclear charge and effective nuclear charge - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear charge and effective nuclear charge - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear charge and effective nuclear charge - figure 3</text>\n</svg>\n```",
+    "### Diagram: Nuclear charge and effective nuclear charge - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear charge and effective nuclear charge - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear charge and effective nuclear charge - figure 4</text>\n</svg>\n```",
+    "### Diagram: Nuclear charge and effective nuclear charge - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear charge and effective nuclear charge - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear charge and effective nuclear charge - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Every periodic trend is the contest between **nuclear charge Z** (the proton count, the total pull) and **shielding σ** (inner electrons cancelling part of that pull); the score is **Z_eff = Z − σ**, the net pull an electron actually feels. Across a period, electrons enter the same shell and shield each other poorly, so Z_eff climbs (Na ≈ +1 → Cl ≈ +7): radii shrink, ionisation energies and electronegativity rise, metallic character falls. Down a group, each new inner shell shields almost completely, so valence Z_eff stays nearly constant while n grows: radii and reactivity of metals rise, ionisation energy falls. Penetration (s > p > d > f) is the same physics inside a shell and explains 4s-before-3d. Compute one Z_eff and the trend table of topic 26 writes itself."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"The effective nuclear charge is the net positive charge experienced by an electron after shielding by the intervening electrons.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Tug-of-War Inside Every Atom\n\nEvery periodic trend — radius, ionisation energy, electron affinity, metallic character — is one contest: the **nuclear charge pulling electrons in** versus **inner-electron shielding pushing the outer experience out**. The score of that contest is the **effective nuclear charge (Z_eff)**. Define it, compute it, and the whole of Unit 4's trend section becomes derivation instead of memorisation."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Nuclear charge (Z)\n\n- **Z = number of protons** in the nucleus = the element's atomic number.\n- It is the true pull available: +Z on every electron (Coulomb attraction).\n\n### 2.2 Shielding (screening) effect\n\nInner-shell electrons sit **between** the nucleus and the valence electrons, repelling the outer electrons and **cancelling part of the nuclear pull**. The outer electron feels less than +Z — it is *shielded*.\n\n### 2.3 Effective nuclear charge (Z_eff)\n\n**Z_eff = Z − σ** (σ = screening constant, the shielding contribution of the intervening electrons).\n\n- Example, Na (Z = 11): the single 3s valence electron is shielded by 10 inner electrons → Z_eff ≈ 11 − 10 = **+1** (simple estimate) — Na's valence electron is held loosely, hence low ionisation energy and high reactivity.\n- Example, Cl (Z = 17): 7 valence electrons shield each other poorly (same shell) → Z_eff ≈ 17 − 10 − (small same-shell contribution) ≈ **+7** — the outer electron is gripped tightly; Cl is a strong electron acceptor.\n\n### 2.4 Slater's rules (elementary estimate)\n\nApproximate σ for a valence electron:\n1. **Same-shell** (n) other electrons: contribute **0.35** each (0.30 for 1s).\n2. **(n − 1) shell** electrons: contribute **0.85** each.\n3. **Deeper shells** (n − 2 and in): contribute **1.00** each.\n\nThen Z_eff = Z − σ. (NEB needs only the concept and the simple Z − σ form; Slater's numbers are the bonus that shows *how* the estimate is made.)"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Nuclear charge (Z)** | Number of protons; the total positive pull | Na: Z = 11 |\n| **Shielding effect** | Reduction of nuclear pull by inner electrons | 10 inner e⁻ shield Na's 3s electron |\n| **Screening constant (σ)** | Total shielding contribution | Na: σ ≈ 10 (simple) |\n| **Effective nuclear charge** | Net pull felt by an electron: Z − σ | Na valence: ≈ +1 |\n| **Penetration** | Ability of an orbital's electron to approach the nucleus | s > p > d > f |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Worked estimates (the 2m template)\n\n**Q: Estimate Z_eff for the valence electron of Li (Z = 3) and F (Z = 9).**\n- Li: 1s² shields the 2s¹ electron → Z_eff = 3 − 2 = **+1**.\n- F: 1s² shields; the other six 2p electrons add small same-shell shielding → Z_eff = 9 − 2 − 6(0.35) ≈ **+5.2**.\nResult: F's valence electron is pulled ~5× harder than Li's — one line that explains F's tiny radius, huge ionisation energy and electronegativity, and Li's readiness to lose its electron.\n\n### 4.2 Z_eff across a period (left → right)\n\nElectrons enter the **same shell**; same-shell electrons shield each other poorly (0.35 each) while Z grows by +1 per step → **Z_eff rises steadily** (Na +1 → Cl +7 roughly). Consequences: radius shrinks, ionisation energy climbs, electronegativity climbs, metallic character falls.\n\n### 4.3 Z_eff down a group (top → bottom)\n\nEach step adds a **whole new inner shell** (σ jumps by ~8–10) while Z's increase is fully cancelled → **Z_eff on the valence shell stays nearly constant**. But n grows, so the valence electrons sit farther out: radius grows, ionisation energy falls, metallic character rises.\n\n### 4.4 Penetration and the s < p < d < f energy order\n\nWithin the same shell, an **s** electron penetrates closest to the nucleus (feels the largest Z_eff), then p, then d, then f. That is why 4s fills before 3d (Aufbau) and why subshell energies split — Z_eff is the physical content of the (n + l) rule."
+      },
+      {
+        "type": "fact",
+        "content": "**Z_eff across period 3 — the numbers behind the trends**\n\n| Element | Z | σ (approx) | Z_eff | Radius (pm) |\n|---|---|---|---|---|\n| Na | 11 | 8.8 | 2.2 | 186 |\n| Mg | 12 | 9.15 | 2.85 | 160 |\n| Al | 13 | 9.5 | 3.5 | 143 |\n| S | 16 | 10.55 | 5.45 | 104 |\n| Cl | 17 | 10.9 | 6.1 | 99 |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Nuclear charge vs effective nuclear charge**\n\n| Basis | Nuclear charge (Z) | Effective nuclear charge (Z_eff) |\n|---|---|---|\n| Definition | Total proton count | Net pull after shielding: Z − σ |\n| Value | Fixed by the element | Less than Z; depends on the electron watched |\n| Changes across a period | +1 per element | Rises (poor same-shell shielding) |\n| Changes down a group | Rises | Nearly constant on the valence shell |\n| Role | Identity of the element | Predicts trends (radius, IE, EA) |\n\n**Similarity:** both measure pull on electrons; Z_eff is simply Z corrected for the shield.\n\n**Z_eff behaviour — period vs group**\n\n| Direction | Z | σ | Z_eff (valence) | Result |\n|---|---|---|---|---|\n| Across a period | ↑ +1/step | ↑ slightly (same shell) | **↑** | Radius ↓, IE ↑, EN ↑ |\n| Down a group | ↑ | ↑↑ (new shell) | **≈ constant** | Radius ↑, IE ↓, EN ↓ |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Z_eff is electron-specific:** the inner 1s electrons of Na feel Z_eff ≈ +10.9, not +1 — always say *which electron* you are computing for."
+      },
+      {
+        "type": "fact",
+        "content": "**Down a group Z grows but Z_eff does not:** the new shell's shielding cancels the extra protons; students who quote \"Z increases so pull increases down a group\" get the trend backwards."
+      },
+      {
+        "type": "fact",
+        "content": "**Shielding vs penetration:** shielding is what *other electrons do to you*; penetration is how *close you get* despite them. s penetrates best and is least shielded."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (2m): Why is the first ionisation energy of Na much lower than that of Mg?** — Both valence electrons sit in n = 3, but Mg's extra proton raises Z_eff on 3s (Mg ≈ +2 vs Na ≈ +1) while shielding is nearly equal; the stronger net pull holds Mg's 3s² pair more tightly → higher IE."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): The atomic radius of Na is greater than that of Mg although Mg has more protons. Explain.** — Across period 3, Z_eff rises (Na ≈ +1 → Mg ≈ +2); the same shell is pulled inward more strongly in Mg → smaller radius. (The other half of NEB 2022's irregularity pair — see topic 26.)"
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Define effective nuclear charge and explain its variation across a period and down a group.** — Z_eff = Z − σ, the net nuclear pull an electron feels after shielding by intervening electrons. **Across a period:** electrons enter the same shell, same-shell shielding is poor, so Z_eff rises → radius falls, IE rises. **Down a group:** each element adds an inner shell whose strong shielding cancels the added protons, so valence Z_eff stays nearly constant while n grows → radius grows, IE falls."
+      },
+      {
+        "type": "fact",
+        "content": "Mendeleev ordered elements by atomic mass and predicted gaps; the modern periodic law orders by atomic number, which fixes his errors. Periods are horizontal (shell number), groups vertical (valence electrons). Across a period, size decreases, ionisation energy and electronegativity rise, metallic character falls; down a group, size rises and metallic character increases. Blocks s, p, d, f group elements by subshell being filled, and anomalies (e.g. Cr, Cu) follow from extra stability of half/full subshells."
+      },
+      {
+        "type": "fact",
+        "content": "Slater's rules (1930) remain the standard pencil-and-paper Z_eff estimate; modern Hartree–Fock calculations confirm the same period/group behaviour."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Z vs Z_eff",
+        "clarification": "** Z is the total proton count and never changes with position; Z_eff is what a *particular* electron actually feels — quoting one where the other is asked loses the mark."
+      },
+      {
+        "misconception": "**Same-shell shielding is weak (0.35)",
+        "clarification": "** that is the entire reason Z_eff rises across a period; treating all shielding as equal makes the trend disappear."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Z_eff = Z − σ; across = up, down = flat.\" Same-shell shielders count little (0.35); inner shells count much (0.85/1.0). Name the electron you are computing for.",
+    "Always pair the definition with one computed example (Na ≈ +1) — a bare definition rarely earns full 2m. Link Z_eff to the trend asked (radius/IE/EN) in the same sentence."
+  ],
+  "timeSavers": [
+    "Z = proton count; shielding σ = inner electrons' cancelling effect; Z_eff = Z − σ. Across a period Z_eff rises (poor same-shell shielding) → radius ↓, IE ↑, electronegativity ↑, metallic character ↓. Down a group Z_eff ≈ constant (new shell shields fully) → radius ↑, IE ↓, metallic character ↑. Penetration order s > p > d > f underlies 4s-before-3d. Estimates: Na ≈ +1, Cl ≈ +7, Li +1, F ≈ +5.",
+    "Cl > F in electron affinity (small F interelectronic repulsion) is the classic anomaly.",
+    "No verified PYQ located for this topic; the concept backs NEB 2022 3m (ionisation and radius irregularities, anchored under topic 26). Other items are NEB-style practice.",
+    "**One tug-of-war explains every trend:** Z↑ pulling vs n↑/shielding pushing. Across a period the pull wins; down a group the shielding wins. All of topic 26 derives from this sentence.",
+    "\"The effective nuclear charge is the net positive charge experienced by an electron after shielding by the intervening electrons.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Define nuclear charge and effective nuclear charge with one example.** — **Nuclear charge (Z):** the total positive charge of the nucleus = proton count (Na: Z = 11). **Effective nuclear charge (Z_eff):** the net pull an electron actually feels after shielding by intervening electrons, Z_eff = Z − σ (Na's valence 3s electron: σ ≈ 10, Z_eff ≈ +1).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Explain why Z_eff increases across a period but remains nearly constant down a group.** — **Across a period:** each added proton is matched by an electron in the **same shell**; same-shell electrons shield poorly (≈0.35 each), so the net pull on the valence shell grows (Na ≈ +1 → Cl ≈ +7). **Down a group:** each step adds a complete **inner shell** whose electrons shield strongly (≈0.85–1.00 each), cancelling the added protons; the valence shell's Z_eff stays roughly constant while n — and the radius — grow.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Using Slater's rules, estimate Z_eff for a valence electron of Li (Z = 3).** — The 2s¹ electron is shielded by the two 1s electrons (n−1 shell): σ = 2 × 0.85 = 1.7 → Z_eff = 3 − 1.7 = **+1.3** (simple estimate: 3 − 2 = +1). The small net pull explains lithium's low ionisation energy.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): How does Z_eff account for the decrease in atomic radii across period 3?** — Na → Cl: electrons enter the same n = 3 shell while Z grows 11 → 17; same-shell shielding is weak, so Z_eff rises by ~6. The stronger net pull drags the same shell inward — radius falls steadily from Na (186 pm) to Cl (99 pm).",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Effective nuclear charge is given by:",
+      "options": [
+        "Z + σ",
+        "Z − σ",
+        "Z × σ",
+        "Z/σ"
+      ],
+      "answer": "B",
+      "explanation": "Net pull after shielding.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Across a period, Z_eff on the valence shell:",
+      "options": [
+        "Decreases",
+        "Increases",
+        "Stays constant",
+        "Becomes zero"
+      ],
+      "answer": "B",
+      "explanation": "Same-shell shielding is poor.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Down a group, Z_eff on the valence shell:",
+      "options": [
+        "Increases strongly",
+        "Decreases strongly",
+        "Remains nearly constant",
+        "Doubles"
+      ],
+      "answer": "C",
+      "explanation": "New shells shield the added protons.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The approximate Z_eff on sodium's valence electron (simple estimate) is:",
+      "options": [
+        "+11",
+        "+1",
+        "+3",
+        "+10"
+      ],
+      "answer": "B",
+      "explanation": "11 − 10 inner electrons = +1.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which orbital's electron penetrates closest to the nucleus?",
+      "options": [
+        "s",
+        "p",
+        "d",
+        "f"
+      ],
+      "answer": "A",
+      "explanation": "s > p > d > f penetration.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In Slater's rules, an (n−1)-shell electron contributes:",
+      "options": [
+        "1.00",
+        "0.85",
+        "0.35",
+        "0.30"
+      ],
+      "answer": "B",
+      "explanation": "Same shell 0.35; deeper 1.00.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The rise of Z_eff across period 3 explains:",
+      "options": [
+        "Increasing atomic radius",
+        "Decreasing atomic radius",
+        "Constant radius",
+        "Increasing metallic character"
+      ],
+      "answer": "B",
+      "explanation": "Stronger pull drags the shell inward.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "4s fills before 3d because the 4s electron:",
+      "options": [
+        "Has lower n",
+        "Penetrates more and feels greater Z_eff",
+        "Is heavier",
+        "Has higher l"
+      ],
+      "answer": "B",
+      "explanation": "Penetration beats the higher n.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Z = proton count; shielding σ = inner electrons' cancelling effect; Z_eff = Z − σ. Across a period Z_eff rises (poor same-shell shielding) → radius ↓, IE ↑, electronegativity ↑, metallic character ↓. Down a group Z_eff ≈ constant (new shell shields fully) → radius ↑, IE ↓, metallic character ↑. Penetration order s > p > d > f underlies 4s-before-3d. Estimates: Na ≈ +1, Cl ≈ +7, Li +1, F ≈ +5.",
+      "**One tug-of-war explains every trend:** Z↑ pulling vs n↑/shielding pushing. Across a period the pull wins; down a group the shielding wins. All of topic 26 derives from this sentence.",
+      "**Relation:** - Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f",
+      "**1. Topic Introduction — The Tug-of-War Inside Every Atom** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Periodic classification** — explain with the correct term, relation and one example.",
+      "**Diagram: Nuclear charge and effective nuclear charge - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Z = proton count; shielding σ = inner electrons' cancelling effect; Z_eff = Z − σ. Across a period Z_eff rises (poor same-shell shielding) → radius ↓, IE ↑, electronegativity ↑, metallic character ↓. Down a group Z_eff ≈ constant (new shell shields fully) → radius ↑, IE ↓, metallic character ↑. Penetration order s > p > d > f underlies 4s-before-3d. Estimates: Na ≈ +1, Cl ≈ +7, Li +1, F ≈ +5.",
+      "Cl > F in electron affinity (small F interelectronic repulsion) is the classic anomaly.",
+      "**Key relation:** - Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f",
+      "**One tug-of-war explains every trend:** Z↑ pulling vs n↑/shielding pushing. Across a period the pull wins; down a group the shielding wins. All of topic 26 derives from this sentence.",
+      "**Relation:** - Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f"
+    ],
+    "laq8Marks": [
+      "Z = proton count; shielding σ = inner electrons' cancelling effect; Z_eff = Z − σ. Across a period Z_eff rises (poor same-shell shielding) → radius ↓, IE ↑, electronegativity ↑, metallic character ↓. Down a group Z_eff ≈ constant (new shell shields fully) → radius ↑, IE ↓, metallic character ↑. Penetration order s > p > d > f underlies 4s-before-3d. Estimates: Na ≈ +1, Cl ≈ +7, Li +1, F ≈ +5.",
+      "Cl > F in electron affinity (small F interelectronic repulsion) is the classic anomaly.",
+      "**Key relation:** - Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f",
+      "**One tug-of-war explains every trend:** Z↑ pulling vs n↑/shielding pushing. Across a period the pull wins; down a group the shielding wins. All of topic 26 derives from this sentence.",
+      "**Relation:** - Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f",
+      "**1. Topic Introduction — The Tug-of-War Inside Every Atom** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Effective nuclear charge is given by:",
+      "options": [
+        "Z + σ",
+        "Z − σ",
+        "Z × σ",
+        "Z/σ"
+      ],
+      "answer": "B",
+      "explanation": "Net pull after shielding."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Effective nuclear charge is given by:",
+    "saq": "5-mark SAQ: Every periodic trend is the contest between **nuclear charge Z** (the proton count, the total pull) and **shielding σ** (inner electrons cancelling part of that pull); the score is **Z_eff = Z − σ**, the net pull an electron actually feels. Across a period, electrons enter the same shell and shield each other poorly, so Z_eff climbs (Na ≈ +1 → Cl ≈ +7): radii shrink, ionisation energies and electronegativity rise, metallic character falls. Down a group, each new inner shell shields almost completely, so valence Z_eff stays nearly constant while n grows: radii and reactivity of metals rise, ionisation energy falls. Penetration (s > p > d > f) is the same physics inside a shell and explains 4s-before-3d. Compute one Z_eff and the trend table of topic 26 writes itself. Use - Z_eff = Z − σ\n- Slater contributions: same shell 0.35 (1s: 0.30); (n−1) shell 0.85; deeper 1.00\n- Penetration order: s > p > d > f. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Nuclear charge and effective nuclear charge\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 19,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/classification-of-elements-and-periodic-table/04-nuclear-charge-and-effective-nuclear-charge.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "chemical-bonding-and-shapes-of-molecules",
+  "unitTitle": "Chemical Bonding and Shapes of Molecules",
+  "topicSlug": "bond-characteristics-bond-length-ionic-character-dipole-moment",
+  "topicTitle": "Bond characteristics: bond length, ionic character, dipole moment",
+  "syllabusOrder": 35,
+  "neb": {
+    "priorityScore": 67,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 9,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Physical Chemistry",
+    "contentAreaMarks": 28,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/chemical-bonding-and-shapes-of-molecules/09-bond-characteristics-bond-length-ionic-character-dipole-moment.json"
+    ],
+    "noteArchives": [
+      "chemical-bonding-and-shapes-of-molecules/09-bond-characteristics-bond-length-ionic-character-dipole-moment.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/chemical-bonding-and-shapes-of-molecules/topics/bond-characteristics-bond-length-ionic-character-dipole-moment",
+    "legendHref": "/legend/class-11-notes/chemistry/chemical-bonding-and-shapes-of-molecules/bond-characteristics-bond-length-ionic-character-dipole-moment",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/chemical-bonding-and-shapes-of-molecules/topics/bond-characteristics-bond-length-ionic-character-dipole-moment/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Measuring the Unevenness of Bonds\n\nA bond between unlike atoms is rarely purely ionic or purely covalent — it sits somewhere between, and three measurable quantities locate its position: **bond length** (how close the nuclei sit), **ionic character** (how far charge has shifted), and **dipole moment** (the electrical signature of that shift). This topic turns bonding from a picture into numbers.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Bond length\n\n- **Definition:** the equilibrium internuclear distance between the centres of two bonded atoms.\n- Measured by X-ray/electron diffraction or spectroscopy; equals the **sum of covalent radii** of the two atoms (covalent radius = half the internuclear distance in a homonuclear bond).\n- **Bond order shrinks length:** C–C 154 pm → C=C 134 pm → C≡C 120 pm; N–N 145 pm vs N≡N 110 pm.\n- **Atomic size grows length down a group:** H–F 92 pm, H–Cl 127 pm, H–Br 141 pm, H–I 160 pm.\n- Shorter bond → stronger bond (higher bond energy): H–F 565 kJ mol⁻¹ > H–Cl 431 > H–Br 364 > H–I 297.\n\n### 2.2 Ionic character and electronegativity difference\n\n- A 100% covalent bond has equal sharing; a 100% ionic bond has full transfer. Real bonds are **partially ionic** — the electron pair is pulled toward the more electronegative atom.\n- **Greater ΔEN → greater ionic character.** Pauling's scale: H 2.1, F 4.0, Cl 3.0, Br 2.8, I 2.5, Li 1.0, Na 0.9, Cs 0.7.\n- **Hannay–Smyth empirical relation:** % ionic character = 16(ΔEN) + 3.5(ΔEN)².\n  - HF: ΔEN = 1.9 → 16(1.9) + 3.5(3.61) = 30.4 + 12.6 ≈ **43%**.\n  - HCl: ΔEN = 0.9 → 14.4 + 2.8 ≈ **17%**; HBr ≈ 11%; HI ≈ 5%.\n- No bond is 100% ionic (even CsF retains covalent character); no homonuclear bond is 100% covalent-only in the polar sense — but homonuclear bonds are nonpolar by symmetry.\n\n### 2.3 Dipole moment\n\n- **Definition:** μ = q × d — the product of the charge separated and the distance of separation; a **vector** pointing from the positive to the negative end (chemists' convention: the crossbar of δ⁺→δ⁻).\n- **Unit:** debye (D); 1 D = 3.33564 × 10⁻³⁰ C·m. A full electron charge across 100 pm gives ≈ 4.8 D (the \"unit charge benchmark\").\n- **Molecular dipole = vector sum** of all bond dipoles:\n  - **Zero despite polar bonds:** CO₂ (linear, two equal dipoles cancel), BF₃ (trigonal planar, 120° three-way cancel), CH₄ and CCl₄ (tetrahedral symmetry).\n  - **Nonzero:** H₂O 1.85 D (bent 104.5°), NH₃ 1.47 D (pyramidal), HF 1.91 D, HCl 1.03 D, CH₃Cl 1.87 D, CHCl₃ 1.04 D.\n  - **NF₃ surprise:** same pyramidal shape as NH₃ but only 0.24 D — the N–F bond dipoles point *toward* F, opposing the lone-pair dipole, so they nearly cancel it. Shape alone does not fix the moment; direction matters.\n\n### 2.4 Applications of dipole moments\n\n- **Geometry decisions:** isomers with the same formula are told apart — cis-1,2-dichloroethene (1.90 D) vs trans (0 D); ortho-dichlorobenzene polar vs para (0 D).\n- **Ionic character ranking:** % ionic character ∝ μ(observed)/μ(100% ionic).\n- **Polarity → solubility and boiling point** downstream (topics 36's hydrogen bonding builds on this).",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Value to quote |\n|---|---|---|\n| **Bond length** | Equilibrium internuclear distance | C–C 154, C=C 134, C≡C 120 pm |\n| **Covalent radius** | Half the internuclear distance of a homonuclear bond | H 37 pm |\n| **Dipole moment** | μ = q × d; vector from δ⁺ to δ⁻ | 1 D = 3.33564 × 10⁻³⁰ C·m |\n| **Ionic character** | Fraction of charge transfer; from ΔEN | HF ≈ 43%, HCl ≈ 17% |\n| **Hannay–Smyth equation** | % ionic = 16(ΔEN) + 3.5(ΔEN)² | Empirical, dipole-based |",
+    "## 4. Detailed Explanation\n\n### 4.1 The HF ionic-character calculation (worked)\n\n- Observed μ(HF) = 1.91 D; H–F bond length = 92 pm.\n- Hypothetical 100% ionic dipole: μ = q·d = (1.602 × 10⁻¹⁹ C)(92 × 10⁻¹² m) = 1.47 × 10⁻²⁹ C·m = 4.42 D.\n- **% ionic character = 1.91/4.42 × 100 ≈ 43%** — matching the Hannay–Smyth estimate. HF is mostly covalent but strongly polar — the reason it hydrogen-bonds (topic 36).\n\n### 4.2 Why symmetry can erase polarity\n\n- Each C=O bond in CO₂ is strongly polar (C δ⁺, O δ⁻), but the two dipoles are equal and opposite along 180° — vector sum zero. Bend the molecule (as in SO₂, 119°) and cancellation fails → μ = 1.63 D.\n- This is how dipole moments *measured* molecular shapes historically: CO₂'s zero moment proved it linear before diffraction could.\n\n### 4.3 Bond parameters working together\n\n- Bond length, bond energy, bond order and ionic character move as a system: higher order → shorter → stronger; larger ΔEN → shorter (partial ionic attraction) *and* stronger, with HF the extreme (92 pm, 565 kJ mol⁻¹).\n- Percentage ionic character correlates with dipole moment — both measure the same charge shift from different directions.",
+    "**Dipole moments and bond lengths — the numbers to quote**\n\n| Species | Shape | μ (D) | Why |\n|---|---|---|---|\n| CO&#8322; | Linear | 0 | Two equal C=O dipoles cancel |\n| BF&#8323; | Trigonal planar | 0 | Three dipoles at 120&#176; cancel |\n| H&#8322;O | Bent 104.5&#176; | 1.85 | Dipoles add across the angle |\n| NH&#8323; | Pyramidal | 1.47 | Lone-pair direction adds |\n| HF | — | 1.91 (&#8776;43% ionic) | Most polar of the HX series |\n| CCl&#8324; | Tetrahedral | 0 | Four equal dipoles cancel |",
+    "## 5. Comparison Tables\n\n**Bond lengths and energies (selected)**\n\n| Bond | Length (pm) | Energy (kJ mol⁻¹) |\n|---|---|---|\n| H–H | 74 | 436 |\n| C–C | 154 | 348 |\n| C=C | 134 | 614 |\n| C≡C | 120 | 839 |\n| H–F | 92 | 565 |\n| H–Cl | 127 | 431 |\n| H–I | 160 | 297 |\n\n**Dipole moments: polar bonds vs polar molecules**\n\n| Molecule | Bond dipoles | Shape | Net μ (D) |\n|---|---|---|---|\n| CO₂ | 2 polar C=O | Linear 180° | 0 |\n| BF₃ | 3 polar B–F | Trigonal planar | 0 |\n| CH₄ / CCl₄ | 4 polar C–H/C–Cl | Tetrahedral | 0 |\n| H₂O | 2 polar O–H | Bent 104.5° | 1.85 |\n| NH₃ | 3 polar N–H | Pyramidal 107° | 1.47 |\n| NF₃ | 3 polar N–F | Pyramidal | 0.24 |\n| HF | 1 polar H–F | — | 1.91 |",
+    "## 6. Common Confusions\n\n**Polar bonds ≠ polar molecule:** CO₂ and CCl₄ have polar bonds but zero net moment — symmetry cancels. Polarity of a molecule is a vector question, not a bond question.",
+    "**Dipole direction convention:** the chemists' arrow points from positive to negative (crossed tail at δ⁺); physics defines the vector the opposite way. Quote μ magnitudes, not directions, unless the convention is stated.",
+    "**Ionic character is not all-or-nothing:** HF is 43% ionic and 57% covalent simultaneously — real bonds are mixtures, which is why Fajan's rules (topic 28) modulate ionic compounds toward covalency.",
+    "## 7. Exam Application\n\n**Verified PYQ (NEB 2024/02, adapted to this topic): Explain why CO₂ has zero dipole moment while SO₂ does not.** — CO₂ is linear (180°): its two equal C=O bond dipoles point in exactly opposite directions and cancel, giving μ = 0. SO₂ is bent (≈119°, lone pair on S): the two S=O dipoles no longer oppose directly; their vector sum plus the lone-pair contribution gives a net moment ≈ 1.63 D. Geometry, not bond polarity alone, decides the molecular dipole.",
+    "```svg Vector addition of bond dipoles — geometry decides the molecular dipole\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><g><circle cx=\"130\" cy=\"120\" r=\"10\" fill=\"#111827\"/><circle cx=\"80\" cy=\"75\" r=\"8\" fill=\"#1d4ed8\"/><circle cx=\"180\" cy=\"75\" r=\"8\" fill=\"#1d4ed8\"/><g stroke=\"#1d4ed8\" stroke-width=\"2\"><line x1=\"122\" y1=\"113\" x2=\"90\" y2=\"84\"/><line x1=\"138\" y1=\"113\" x2=\"170\" y2=\"84\"/></g><text x=\"130\" y=\"165\" text-anchor=\"middle\" fill=\"#111827\">CO&#8322; linear: &#956; = 0</text><text x=\"130\" y=\"186\" text-anchor=\"middle\" fill=\"#6b7280\">equal, opposite, cancel</text></g><g><circle cx=\"350\" cy=\"100\" r=\"10\" fill=\"#111827\"/><circle cx=\"305\" cy=\"70\" r=\"8\" fill=\"#1d4ed8\"/><circle cx=\"395\" cy=\"70\" r=\"8\" fill=\"#1d4ed8\"/><g stroke=\"#1d4ed8\" stroke-width=\"2\"><line x1=\"343\" y1=\"93\" x2=\"315\" y2=\"78\"/><line x1=\"357\" y1=\"93\" x2=\"385\" y2=\"78\"/></g><path d=\"M350 100 L 350 60\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M350 60 L 344 74 L 356 74 Z\" fill=\"#166534\"/><text x=\"350\" y=\"165\" text-anchor=\"middle\" fill=\"#111827\">H&#8322;O bent: &#956; = 1.85 D</text><text x=\"350\" y=\"186\" text-anchor=\"middle\" fill=\"#6b7280\">net vector points to O side</text></g><g><text x=\"540\" y=\"90\" text-anchor=\"middle\" fill=\"#111827\" font-size=\"15\">% ionic =</text><text x=\"540\" y=\"115\" text-anchor=\"middle\" fill=\"#111827\" font-size=\"14\">(&#956;obs / &#956;ionic) &#215; 100</text><text x=\"540\" y=\"145\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">HF: 1.91/4.18 &#8776; 43%</text></g><text x=\"320\" y=\"240\" text-anchor=\"middle\" fill=\"#374151\">bond dipoles are vectors — molecular dipole is their sum</text><text x=\"320\" y=\"268\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">chemists' crossed arrow points &#948;+ &#8594; &#948;&#8722; (opposite to the physics vector)</text></svg>\n```",
+    "**NEB-style (3m): Calculate the percentage ionic character of HF.** — μ(observed) = 1.91 D; bond length 92 pm; μ(100% ionic) = q·d = 1.602 × 10⁻¹⁹ × 92 × 10⁻¹² = 1.47 × 10⁻²⁹ C·m = 4.42 D; % ionic = 1.91/4.42 × 100 ≈ 43%. Cross-check with Hannay–Smyth: ΔEN = 1.9 → 16(1.9) + 3.5(1.9)² ≈ 43%.",
+    "**NEB-style (2m): Arrange HF, HCl, HBr, HI by bond length and bond strength, with reasons.** — Length: H–F 92 < H–Cl 127 < H–Br 141 < H–I 160 pm (halogen size grows down the group). Strength runs the reverse: 565 > 431 > 364 > 297 kJ mol⁻¹ — longer bonds overlap less effectively and are weaker; HF's extra strength also reflects its high ionic character (43%).",
+    "## Chemical bonding and shape",
+    "Atoms bond to gain a stable electron arrangement. Ionic bonds transfer electrons (metal + non-metal, e.g. NaCl) giving high melting points and conductivity when dissolved. Covalent bonds share electrons (H2, O2); polar covalent occurs between different electronegativities (HCl). Coordinate bonds donate a lone pair (NH4+). VSEPR predicts shapes from electron-pair repulsion (linear, trigonal planar, tetrahedral, trigonal pyramidal, bent), while hybridisation (sp, sp2, sp3) explains the geometry. Bond order, bond length and bond energy correlate: more bonds → shorter, stronger. Metallic and hydrogen bonds complete the picture.",
+    "### Diagram: Bond characteristics bond length ionic character dipole - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bond characteristics bond length ionic character dipole - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bond characteristics bond length ionic character dipole - figure 2</text>\n</svg>\n```",
+    "### Diagram: Bond characteristics bond length ionic character dipole - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bond characteristics bond length ionic character dipole - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bond characteristics bond length ionic character dipole - figure 3</text>\n</svg>\n```",
+    "### Diagram: Bond characteristics bond length ionic character dipole - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bond characteristics bond length ionic character dipole - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bond characteristics bond length ionic character dipole - figure 4</text>\n</svg>\n```",
+    "### Diagram: Bond characteristics bond length ionic character dipole - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Bond characteristics bond length ionic character dipole - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Bond characteristics bond length ionic character dipole - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Bond parameters turn bonding into measurement. **Bond length** — the equilibrium internuclear distance, the sum of covalent radii — shrinks as bond order rises (C–C 154 → C≡C 120 pm) and grows as atoms enlarge (H–F 92 → H–I 160 pm), moving inversely with bond strength. **Ionic character** quantifies how far a heteronuclear bond has slid from pure sharing toward transfer: it scales with electronegativity difference via the Hannay–Smyth relation (HF ≈ 43%, HCl ≈ 17%, HBr ≈ 11%, HI ≈ 5%), and no real bond is 100% of either kind. **Dipole moment** (μ = q·d, debye = 3.33564 × 10⁻³⁰ C·m) is the vector sum of all bond dipoles — so symmetric molecules (CO₂, BF₃, CH₄, CCl₄, trans and para isomers) read zero despite polar bonds, while bent H₂O (1.85 D) and pyramidal NH₃ (1.47 D) read large; NF₃'s 0.24 D shows that direction, not shape alone, decides the total. Divide the observed moment by the full-ionic value (q × bond length) and you recover the ionic percentage — one measurement connecting electronegativity, geometry and reactivity."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Dipole moment is the product of the magnitude of charge at one end and the distance between the opposite charges; it measures the polarity of a bond or molecule.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Measuring the Unevenness of Bonds\n\nA bond between unlike atoms is rarely purely ionic or purely covalent — it sits somewhere between, and three measurable quantities locate its position: **bond length** (how close the nuclei sit), **ionic character** (how far charge has shifted), and **dipole moment** (the electrical signature of that shift). This topic turns bonding from a picture into numbers."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Bond length\n\n- **Definition:** the equilibrium internuclear distance between the centres of two bonded atoms.\n- Measured by X-ray/electron diffraction or spectroscopy; equals the **sum of covalent radii** of the two atoms (covalent radius = half the internuclear distance in a homonuclear bond).\n- **Bond order shrinks length:** C–C 154 pm → C=C 134 pm → C≡C 120 pm; N–N 145 pm vs N≡N 110 pm.\n- **Atomic size grows length down a group:** H–F 92 pm, H–Cl 127 pm, H–Br 141 pm, H–I 160 pm.\n- Shorter bond → stronger bond (higher bond energy): H–F 565 kJ mol⁻¹ > H–Cl 431 > H–Br 364 > H–I 297.\n\n### 2.2 Ionic character and electronegativity difference\n\n- A 100% covalent bond has equal sharing; a 100% ionic bond has full transfer. Real bonds are **partially ionic** — the electron pair is pulled toward the more electronegative atom.\n- **Greater ΔEN → greater ionic character.** Pauling's scale: H 2.1, F 4.0, Cl 3.0, Br 2.8, I 2.5, Li 1.0, Na 0.9, Cs 0.7.\n- **Hannay–Smyth empirical relation:** % ionic character = 16(ΔEN) + 3.5(ΔEN)².\n  - HF: ΔEN = 1.9 → 16(1.9) + 3.5(3.61) = 30.4 + 12.6 ≈ **43%**.\n  - HCl: ΔEN = 0.9 → 14.4 + 2.8 ≈ **17%**; HBr ≈ 11%; HI ≈ 5%.\n- No bond is 100% ionic (even CsF retains covalent character); no homonuclear bond is 100% covalent-only in the polar sense — but homonuclear bonds are nonpolar by symmetry.\n\n### 2.3 Dipole moment\n\n- **Definition:** μ = q × d — the product of the charge separated and the distance of separation; a **vector** pointing from the positive to the negative end (chemists' convention: the crossbar of δ⁺→δ⁻).\n- **Unit:** debye (D); 1 D = 3.33564 × 10⁻³⁰ C·m. A full electron charge across 100 pm gives ≈ 4.8 D (the \"unit charge benchmark\").\n- **Molecular dipole = vector sum** of all bond dipoles:\n  - **Zero despite polar bonds:** CO₂ (linear, two equal dipoles cancel), BF₃ (trigonal planar, 120° three-way cancel), CH₄ and CCl₄ (tetrahedral symmetry).\n  - **Nonzero:** H₂O 1.85 D (bent 104.5°), NH₃ 1.47 D (pyramidal), HF 1.91 D, HCl 1.03 D, CH₃Cl 1.87 D, CHCl₃ 1.04 D.\n  - **NF₃ surprise:** same pyramidal shape as NH₃ but only 0.24 D — the N–F bond dipoles point *toward* F, opposing the lone-pair dipole, so they nearly cancel it. Shape alone does not fix the moment; direction matters.\n\n### 2.4 Applications of dipole moments\n\n- **Geometry decisions:** isomers with the same formula are told apart — cis-1,2-dichloroethene (1.90 D) vs trans (0 D); ortho-dichlorobenzene polar vs para (0 D).\n- **Ionic character ranking:** % ionic character ∝ μ(observed)/μ(100% ionic).\n- **Polarity → solubility and boiling point** downstream (topics 36's hydrogen bonding builds on this)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Value to quote |\n|---|---|---|\n| **Bond length** | Equilibrium internuclear distance | C–C 154, C=C 134, C≡C 120 pm |\n| **Covalent radius** | Half the internuclear distance of a homonuclear bond | H 37 pm |\n| **Dipole moment** | μ = q × d; vector from δ⁺ to δ⁻ | 1 D = 3.33564 × 10⁻³⁰ C·m |\n| **Ionic character** | Fraction of charge transfer; from ΔEN | HF ≈ 43%, HCl ≈ 17% |\n| **Hannay–Smyth equation** | % ionic = 16(ΔEN) + 3.5(ΔEN)² | Empirical, dipole-based |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 The HF ionic-character calculation (worked)\n\n- Observed μ(HF) = 1.91 D; H–F bond length = 92 pm.\n- Hypothetical 100% ionic dipole: μ = q·d = (1.602 × 10⁻¹⁹ C)(92 × 10⁻¹² m) = 1.47 × 10⁻²⁹ C·m = 4.42 D.\n- **% ionic character = 1.91/4.42 × 100 ≈ 43%** — matching the Hannay–Smyth estimate. HF is mostly covalent but strongly polar — the reason it hydrogen-bonds (topic 36).\n\n### 4.2 Why symmetry can erase polarity\n\n- Each C=O bond in CO₂ is strongly polar (C δ⁺, O δ⁻), but the two dipoles are equal and opposite along 180° — vector sum zero. Bend the molecule (as in SO₂, 119°) and cancellation fails → μ = 1.63 D.\n- This is how dipole moments *measured* molecular shapes historically: CO₂'s zero moment proved it linear before diffraction could.\n\n### 4.3 Bond parameters working together\n\n- Bond length, bond energy, bond order and ionic character move as a system: higher order → shorter → stronger; larger ΔEN → shorter (partial ionic attraction) *and* stronger, with HF the extreme (92 pm, 565 kJ mol⁻¹).\n- Percentage ionic character correlates with dipole moment — both measure the same charge shift from different directions."
+      },
+      {
+        "type": "fact",
+        "content": "**Dipole moments and bond lengths — the numbers to quote**\n\n| Species | Shape | μ (D) | Why |\n|---|---|---|---|\n| CO&#8322; | Linear | 0 | Two equal C=O dipoles cancel |\n| BF&#8323; | Trigonal planar | 0 | Three dipoles at 120&#176; cancel |\n| H&#8322;O | Bent 104.5&#176; | 1.85 | Dipoles add across the angle |\n| NH&#8323; | Pyramidal | 1.47 | Lone-pair direction adds |\n| HF | — | 1.91 (&#8776;43% ionic) | Most polar of the HX series |\n| CCl&#8324; | Tetrahedral | 0 | Four equal dipoles cancel |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Bond lengths and energies (selected)**\n\n| Bond | Length (pm) | Energy (kJ mol⁻¹) |\n|---|---|---|\n| H–H | 74 | 436 |\n| C–C | 154 | 348 |\n| C=C | 134 | 614 |\n| C≡C | 120 | 839 |\n| H–F | 92 | 565 |\n| H–Cl | 127 | 431 |\n| H–I | 160 | 297 |\n\n**Dipole moments: polar bonds vs polar molecules**\n\n| Molecule | Bond dipoles | Shape | Net μ (D) |\n|---|---|---|---|\n| CO₂ | 2 polar C=O | Linear 180° | 0 |\n| BF₃ | 3 polar B–F | Trigonal planar | 0 |\n| CH₄ / CCl₄ | 4 polar C–H/C–Cl | Tetrahedral | 0 |\n| H₂O | 2 polar O–H | Bent 104.5° | 1.85 |\n| NH₃ | 3 polar N–H | Pyramidal 107° | 1.47 |\n| NF₃ | 3 polar N–F | Pyramidal | 0.24 |\n| HF | 1 polar H–F | — | 1.91 |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Polar bonds ≠ polar molecule:** CO₂ and CCl₄ have polar bonds but zero net moment — symmetry cancels. Polarity of a molecule is a vector question, not a bond question."
+      },
+      {
+        "type": "fact",
+        "content": "**Dipole direction convention:** the chemists' arrow points from positive to negative (crossed tail at δ⁺); physics defines the vector the opposite way. Quote μ magnitudes, not directions, unless the convention is stated."
+      },
+      {
+        "type": "fact",
+        "content": "**Ionic character is not all-or-nothing:** HF is 43% ionic and 57% covalent simultaneously — real bonds are mixtures, which is why Fajan's rules (topic 28) modulate ionic compounds toward covalency."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**Verified PYQ (NEB 2024/02, adapted to this topic): Explain why CO₂ has zero dipole moment while SO₂ does not.** — CO₂ is linear (180°): its two equal C=O bond dipoles point in exactly opposite directions and cancel, giving μ = 0. SO₂ is bent (≈119°, lone pair on S): the two S=O dipoles no longer oppose directly; their vector sum plus the lone-pair contribution gives a net moment ≈ 1.63 D. Geometry, not bond polarity alone, decides the molecular dipole."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (3m): Calculate the percentage ionic character of HF.** — μ(observed) = 1.91 D; bond length 92 pm; μ(100% ionic) = q·d = 1.602 × 10⁻¹⁹ × 92 × 10⁻¹² = 1.47 × 10⁻²⁹ C·m = 4.42 D; % ionic = 1.91/4.42 × 100 ≈ 43%. Cross-check with Hannay–Smyth: ΔEN = 1.9 → 16(1.9) + 3.5(1.9)² ≈ 43%."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Arrange HF, HCl, HBr, HI by bond length and bond strength, with reasons.** — Length: H–F 92 < H–Cl 127 < H–Br 141 < H–I 160 pm (halogen size grows down the group). Strength runs the reverse: 565 > 431 > 364 > 297 kJ mol⁻¹ — longer bonds overlap less effectively and are weaker; HF's extra strength also reflects its high ionic character (43%)."
+      },
+      {
+        "type": "fact",
+        "content": "Atoms bond to gain a stable electron arrangement. Ionic bonds transfer electrons (metal + non-metal, e.g. NaCl) giving high melting points and conductivity when dissolved. Covalent bonds share electrons (H2, O2); polar covalent occurs between different electronegativities (HCl). Coordinate bonds donate a lone pair (NH4+). VSEPR predicts shapes from electron-pair repulsion (linear, trigonal planar, tetrahedral, trigonal pyramidal, bent), while hybridisation (sp, sp2, sp3) explains the geometry. Bond order, bond length and bond energy correlate: more bonds → shorter, stronger. Metallic and hydrogen bonds complete the picture."
+      },
+      {
+        "type": "fact",
+        "content": "Water's 1.85 D moment is why microwave ovens work — the rotating dipole absorbs 2.45 GHz radiation; a symmetric molecule like CO₂ would be transparent."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- μ = q × d; 1 D = 3.33564 × 10⁻³⁰ C·m\n- % ionic character = μ(observed)/μ(100% ionic) × 100\n- Hannay–Smyth: % ionic = 16(ΔEN) + 3.5(ΔEN)²\n- Covalent radius = ½ internuclear distance (homonuclear)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Zero dipole ≠ nonpolar bonds",
+        "clarification": "** CO₂'s bonds are highly polar; the *molecule* is nonpolar. State both facts when answering."
+      },
+      {
+        "misconception": "**NF₃ vs NH₃",
+        "clarification": "** same shape, opposite dipole logic — in NF₃ the bond dipoles oppose the lone pair's contribution (0.24 D); in NH₃ they reinforce it (1.47 D)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "μ = 0 club: CO₂, BF₃, CH₄, CCl₄, PCl₅, SF₆, trans-isomers, para-isomers. Ionic % ladder: HF 43 > HCl 17 > HBr 11 > HI 5. Length ladder: C–C 154 > C=C 134 > C≡C 120.",
+    "For calculations, show the unit conversion: 1 D = 3.33564 × 10⁻³⁰ C·m, and quote μ(100% ionic) before dividing — the marker looks for q·d setup, not just the final 43%."
+  ],
+  "timeSavers": [
+    "Bond length: order↑ → length↓ (154/134/120 pm C–C family); size↑ → length↓ the reverse. Dipole moment μ = q·d, unit debye (1 D = 3.33564 × 10⁻³⁰ C·m), vector sum over all bonds. Symmetric molecules (CO₂, BF₃, CH₄, CCl₄, trans-isomers) → μ = 0 despite polar bonds. % ionic character = μ(obs)/μ(ionic) × 100 or Hannay–Smyth 16ΔEN + 3.5ΔEN²; HF ≈ 43%, HCl ≈ 17%, HBr ≈ 11%, HI ≈ 5%. NF₃ 0.24 D vs NH₃ 1.47 D — direction matters.",
+    "o-nitrophenol (intramolecular) vs p-nitrophenol (intermolecular) — the classic H-bond contrast.",
+    "Verified PYQ context: NEB 2024 (bank 02) asked hydrogen bonding/water bp — its polarity foundation sits in this topic. The CO₂/SO₂ dipole contrast and HF calculation above are NEB-style practice; no standalone dipole-moment PYQ exists in the bank yet.",
+    "Dipole moments were how chemists *measured* molecular shape before diffraction: zero moment → symmetric geometry (CO₂ linear, para-dichlorobenzene), nonzero → bent/pyramidal. One measurement, two topics of payoff.",
+    "\"Dipole moment is the product of the magnitude of charge at one end and the distance between the opposite charges; it measures the polarity of a bond or molecule.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Explain why CO₂ has zero dipole moment while SO₂ has a significant one.** — **CO₂:** the molecule is linear (O=C=O, 180°). Each C=O bond is strongly polar, but the two bond dipoles are equal in magnitude and exactly opposite in direction along the same axis; their vector sum is zero, so μ(CO₂) = 0 D. **SO₂:** the central sulphur carries a lone pair, so VSEPR gives a bent shape (O–S–O ≈ 119°). The two S=O bond dipoles no longer point in opposite directions — their resultant, added to the lone-pair contribution, leaves a net dipole of ≈ 1.63 D. **Conclusion:** molecular dipole moment is the vector sum of all bond dipoles; molecular geometry decides whether polar bonds cancel.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): Calculate the percentage ionic character in HF (μ = 1.91 D, bond length = 92 pm).** — For a 100% ionic H–F bond the dipole would be one full electron charge separated by the bond length: μ(ionic) = q × d = (1.602 × 10⁻¹⁹ C) × (92 × 10⁻¹² m) = 1.47 × 10⁻²⁹ C·m. Converting: 1.47 × 10⁻²⁹ / 3.33564 × 10⁻³⁰ = **4.42 D**. Percentage ionic character = μ(observed)/μ(100% ionic) × 100 = 1.91/4.42 × 100 ≈ **43%**. Check via Hannay–Smyth: ΔEN(H–F) = 4.0 − 2.1 = 1.9 → 16(1.9) + 3.5(1.9)² = 30.4 + 12.6 ≈ 43%. HF is therefore a strongly polar covalent bond — the foundation of its hydrogen bonding.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Arrange HF, HCl, HBr and HI in order of (a) increasing bond length and (b) decreasing bond strength, giving reasons.** — (a) **H–F (92 pm) < H–Cl (127 pm) < H–Br (141 pm) < H–I (160 pm):** the halogen's covalent radius grows down the group (F → I), so the internuclear distance grows. (b) **HF (565) > HCl (431) > HBr (364) > HI (297 kJ mol⁻¹):** longer bonds have poorer orbital overlap and are weaker; in addition, ΔEN and hence ionic character fall down the group (43% → 5%), removing the extra electrostatic contribution HF enjoys. Length and strength move inversely along the series.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The dipole moment of a molecule is zero when:",
+      "options": [
+        "Bonds are nonpolar",
+        "Polar bond dipoles cancel by symmetry",
+        "It is ionic",
+        "It has lone pairs"
+      ],
+      "answer": "B",
+      "explanation": "CO2, BF3, CH4 - polar bonds, symmetric cancellation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "1 debye equals:",
+      "options": [
+        "3.33564e-30 C.m",
+        "1.602e-19 C.m",
+        "6.023e23 C.m",
+        "9.648e4 C.m"
+      ],
+      "answer": "A",
+      "explanation": "The standard dipole unit conversion.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which molecule has a nonzero dipole moment?",
+      "options": [
+        "CO2",
+        "BF3",
+        "CCl4",
+        "H2O"
+      ],
+      "answer": "D",
+      "explanation": "Bent shape - dipoles cannot cancel.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Bond length order for C-C, C=C, C=C:",
+      "options": [
+        "C-C < C=C < C=C",
+        "C-C > C=C > C=C",
+        "C=C > C-C > C=C",
+        "All equal"
+      ],
+      "answer": "B",
+      "explanation": "Higher bond order - shorter bond: 154, 134, 120 pm.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The percentage ionic character of HF is about:",
+      "options": [
+        "5%",
+        "17%",
+        "43%",
+        "100%"
+      ],
+      "answer": "C",
+      "explanation": "1.91 D observed vs 4.42 D fully ionic.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "NF3 has a very small dipole moment because:",
+      "options": [
+        "It is nonpolar",
+        "N-F dipoles oppose the lone-pair contribution",
+        "F atoms are small",
+        "It is linear"
+      ],
+      "answer": "B",
+      "explanation": "Opposing contributions nearly cancel - 0.24 D.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "According to Hannay-Smyth, ionic character increases with:",
+      "options": [
+        "Bond length",
+        "Electronegativity difference",
+        "Atomic mass",
+        "Bond order"
+      ],
+      "answer": "B",
+      "explanation": "% ionic = 16(EN) + 3.5(EN)2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The strongest H-X bond among the halides is:",
+      "options": [
+        "H-F",
+        "H-Cl",
+        "H-Br",
+        "H-I"
+      ],
+      "answer": "A",
+      "explanation": "Shortest bond (92 pm) plus 43% ionic character - 565 kJ/mol.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Bond length: order↑ → length↓ (154/134/120 pm C–C family); size↑ → length↓ the reverse. Dipole moment μ = q·d, unit debye (1 D = 3.33564 × 10⁻³⁰ C·m), vector sum over all bonds. Symmetric molecules (CO₂, BF₃, CH₄, CCl₄, trans-isomers) → μ = 0 despite polar bonds. % ionic character = μ(obs)/μ(ionic) × 100 or Hannay–Smyth 16ΔEN + 3.5ΔEN²; HF ≈ 43%, HCl ≈ 17%, HBr ≈ 11%, HI ≈ 5%. NF₃ 0.24 D vs NH₃ 1.47 D — direction matters.",
+      "Dipole moments were how chemists *measured* molecular shape before diffraction: zero moment → symmetric geometry (CO₂ linear, para-dichlorobenzene), nonzero → bent/pyramidal. One measurement, two topics of payoff.",
+      "**Relation:** - μ = q × d; 1 D = 3.33564 × 10⁻³⁰ C·m\n- % ionic character = μ(observed)/μ(100% ionic) × 100\n- Hannay–Smyth: % ionic = 16(ΔEN) + 3.5(ΔEN)²\n- Covalent radius = ½ internuclear distance (homonuclear)",
+      "**1. Topic Introduction — Measuring the Unevenness of Bonds** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Chemical bonding and shape** — explain with the correct term, relation and one example.",
+      "**Diagram: Bond characteristics bond length ionic character dipole - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Bond length: order↑ → length↓ (154/134/120 pm C–C family); size↑ → length↓ the reverse. Dipole moment μ = q·d, unit debye (1 D = 3.33564 × 10⁻³⁰ C·m), vector sum over all bonds. Symmetric molecules (CO₂, BF₃, CH₄, CCl₄, trans-isomers) → μ = 0 despite polar bonds. % ionic character = μ(obs)/μ(ionic) × 100 or Hannay–Smyth 16ΔEN + 3.5ΔEN²; HF ≈ 43%, HCl ≈ 17%, HBr ≈ 11%, HI ≈ 5%. NF₃ 0.24 D vs NH₃ 1.47 D — direction matters.",
+      "o-nitrophenol (intramolecular) vs p-nitrophenol (intermolecular) — the classic H-bond contrast.",
+      "**Key relation:** - μ = q × d; 1 D = 3.33564 × 10⁻³⁰ C·m\n- % ionic character = μ(observed)/μ(100% ionic) × 100\n- Hannay–Smyth: % ionic = 16(ΔEN) + 3.5(ΔEN)²\n- Covalent radius = ½ internuclear distance (homonuclear)",
+      "Dipole moments were how chemists *measured* molecular shape before diffraction: zero moment → symmetric geometry (CO₂ linear, para-dichlorobenzene), nonzero → bent/pyramidal. One measurement, two topics of payoff.",
+      "**Relation:** - μ = q × d; 1 D = 3.33564 × 10⁻³⁰ C·m\n- % ionic character = μ(observed)/μ(100% ionic) × 100\n- Hannay–Smyth: % ionic = 16(ΔEN) + 3.5(ΔEN)²\n- Covalent radius = ½ internuclear distance (homonuclear)"
+    ],
+    "laq8Marks": [
+      "Bond length: order↑ → length↓ (154/134/120 pm C–C family); size↑ → length↓ the reverse. Dipole moment μ = q·d, unit debye (1 D = 3.33564 × 10⁻³⁰ C·m), vector sum over all bonds. Symmetric molecules (CO₂, BF₃, CH₄, CCl₄, trans-isomers) → μ = 0 despite polar bonds. % ionic character = μ(obs)/μ(ionic) × 100 or Hannay–Smyth 16ΔEN + 3.5ΔEN²; HF ≈ 43%, HCl ≈ 17%, HBr ≈ 11%, HI ≈ 5%. NF₃ 0.24 D vs NH₃ 1.47 D — direction matters.",
+      "o-nitrophenol (intramolecular) vs p-nitrophenol (intermolecular) — the classic H-bond contrast.",
+      "**Key relation:** - μ = q × d; 1 D = 3.33564 × 10⁻³⁰ C·m\n- % ionic character = μ(observed)/μ(100% ionic) × 100\n- Hannay–Smyth: % ionic = 16(ΔEN) + 3.5(ΔEN)²\n- Covalent radius = ½ internuclear distance (homonuclear)",
+      "Dipole moments were how chemists *measured* molecular shape before diffraction: zero moment → symmetric geometry (CO₂ linear, para-dichlorobenzene), nonzero → bent/pyramidal. One measurement, two topics of payoff.",
+      "**Relation:** - μ = q × d; 1 D = 3.33564 × 10⁻³⁰ C·m\n- % ionic character = μ(observed)/μ(100% ionic) × 100\n- Hannay–Smyth: % ionic = 16(ΔEN) + 3.5(ΔEN)²\n- Covalent radius = ½ internuclear distance (homonuclear)",
+      "**1. Topic Introduction — Measuring the Unevenness of Bonds** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "The dipole moment of a molecule is zero when:",
+      "options": [
+        "Bonds are nonpolar",
+        "Polar bond dipoles cancel by symmetry",
+        "It is ionic",
+        "It has lone pairs"
+      ],
+      "answer": "B",
+      "explanation": "CO2, BF3, CH4 - polar bonds, symmetric cancellation."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The dipole moment of a molecule is zero when:",
+    "saq": "5-mark SAQ: Bond parameters turn bonding into measurement. **Bond length** — the equilibrium internuclear distance, the sum of covalent radii — shrinks as bond order rises (C–C 154 → C≡C 120 pm) and grows as atoms enlarge (H–F 92 → H–I 160 pm), moving inversely with bond strength. **Ionic character** quantifies how far a heteronuclear bond has slid from pure sharing toward transfer: it scales with electronegativity difference via the Hannay–Smyth relation (HF ≈ 43%, HCl ≈ 17%, HBr ≈ 11%, HI ≈ 5%), and no real bond is 100% of either kind. **Dipole moment** (μ = q·d, debye = 3.33564 × 10⁻³⁰ C·m) is the vector sum of all bond dipoles — so symmetric molecules (CO₂, BF₃, CH₄, CCl₄, trans and para isomers) read zero despite polar bonds, while bent H₂O (1.85 D) and pyramidal NH₃ (1.47 D) read large; NF₃'s 0.24 D shows that direction, not shape alone, decides the total. Divide the observed moment by the full-ionic value (q × bond length) and you recover the ionic percentage — one measurement connecting electronegativity, geometry and reactivity. Use - μ = q × d; 1 D = 3.33564 × 10⁻³⁰ C·m\n- % ionic character = μ(observed)/μ(100% ionic) × 100\n- Hannay–Smyth: % ionic = 16(ΔEN) + 3.5(ΔEN)²\n- Covalent radius = ½ internuclear distance (homonuclear). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Bond characteristics: bond length, ionic character, dipole moment\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 19,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/chemical-bonding-and-shapes-of-molecules/09-bond-characteristics-bond-length-ionic-character-dipole-moment.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "chemistry-of-metals",
+  "unitTitle": "Chemistry of Metals",
+  "topicSlug": "metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom",
+  "topicTitle": "Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+  "syllabusOrder": 79,
+  "neb": {
+    "priorityScore": 71,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Inorganic Chemistry",
+    "contentAreaMarks": 20,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/01-metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom.json"
+    ],
+    "noteArchives": [
+      "chemistry-of-metals/01-metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/chemistry-of-metals/topics/metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom",
+    "legendHref": "/legend/class-11-notes/chemistry/chemistry-of-metals/metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/chemistry-of-metals/topics/metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Where Metals Come From\n\nOnly a handful of metals — gold, platinum, some copper and silver — occur native. Everything else sits in the crust as **ores**: ionic compounds (oxides, sulphides, carbonates, chlorides) from which the metal must be won. **Metallurgy** is the whole science of that winning: concentrate the ore, convert it to a reducible form, reduce it, refine it. The three broad routes — **hydrometallurgy** (aqueous chemistry), **pyrometallurgy** (heat), **electrometallurgy** (electricity) — are the map for this entire unit.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Metallurgy and its types\n\n- **Metallurgy** = the science and technology of extracting metals from their ores and preparing them for use.\n- **Hydrometallurgy** — extraction through aqueous solution chemistry: leaching the ore with a solvent (acid, cyanide), then precipitating or displacing the metal. Example: gold and silver by cyanide leaching (MacArthur–Forrest), copper by leaching with dilute H₂SO₄ followed by displacement with scrap iron.\n- **Pyrometallurgy** — extraction at high temperature: roasting, smelting, reduction in a blast furnace, converting. Example: iron from haematite in the blast furnace; copper from copper pyrites.\n- **Electrometallurgy** — extraction or refining by electrolysis: the most active metals (Na, K, Mg, Ca, Al) cannot be reduced by carbon or hydrogen and are won by electrolysis of their molten salts. Example: Downs cell for sodium, Hall–Héroult for aluminium.\n\n### 2.2 The steps common to all routes\n\n1. **Mining and crushing** of the ore.\n2. **Concentration (dressing)** — separate the wanted mineral from gangue: gravity washing, magnetic separation (magnetite), froth flotation (sulphides).\n3. **Conversion to a reducible compound** — calcination or roasting.\n4. **Reduction** to the metal — carbon (coke), thermite, or electrolysis.\n5. **Refining** — poling, liquation, electrolytic refinement.\n\n### 2.3 Why the route depends on reactivity\n\n- Metals high in the activity series (Na, K, Ca, Mg, Al): strong affinity for oxygen, carbon cannot reduce their oxides → **electrometallurgy**.\n- Middle of the series (Zn, Fe, Pb, Cu): oxides reducible by carbon at furnace temperature → **pyrometallurgy**.\n- Low in the series (Ag, Au, Pt): occur native or are won by solution chemistry → **hydrometallurgy**.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Metallurgy** | Science of extracting metals from ores and refining them | Iron from haematite |\n| **Hydrometallurgy** | Extraction via aqueous solution chemistry | Au by cyanide leaching |\n| **Pyrometallurgy** | Extraction by high-temperature processes | Blast-furnace iron |\n| **Electrometallurgy** | Extraction or refining by electrolysis | Na in the Downs cell |\n| **Ore** | Mineral from which a metal is extracted profitably | Haematite Fe₂O₃ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why active metals demand electricity\n\n- ΔG for M + ½O₂ → MO is strongly negative for Na, Mg, Al — carbon reduction would need temperatures at which carbides form and the oxide still wins. Electrolysis forces the reaction backwards by electrical work: at the cathode the metal ion is reduced directly from the **molten salt** (water would hydrogen-evolve first).\n- Aluminium is the boundary case: its oxide is reducible in principle (thermite proves it — Al takes oxygen from Fe₂O₃), but carbon reduction of Al₂O₃ needs ~2000 °C and forms Al₄C₃, so industry uses electrolysis of Al₂O₃ dissolved in molten cryolite at ~950 °C.\n\n### 4.2 Why sulphide ores get roasted and carbonate ores get calcined\n\n- A sulphide is not directly reducible by carbon; roasting turns it into the oxide (which is): 2ZnS + 3O₂ → 2ZnO + 2SO₂.\n- A carbonate releases CO₂ on heating, leaving the porous oxide: ZnCO₃ → ZnO + CO₂. Both products — the oxide — then reduce with coke.\n\n### 4.3 The economic meaning of \"ore\"\n\n- A mineral becomes an **ore** only when extraction is profitable: bauxite is an ore of aluminium, clay (also Al₂O₃·2SiO₂·2H₂O chemistry) is not — the separation cost is too high. Grade, location and the price of the metal all enter.",
+    "## 5. Comparison Tables\n\n**The three branches of metallurgy**\n\n| Basis | Hydrometallurgy | Pyrometallurgy | Electrometallurgy |\n|---|---|---|---|\n| Agent | Aqueous solvent + displacer | Heat, coke, flux | Electric current |\n| Temperature | Room to ~100 °C | 500–2000 °C | 600–950 °C (molten salt) |\n| Typical metals | Au, Ag, Cu (leaching) | Fe, Cu, Zn, Pb | Na, K, Mg, Ca, Al |\n| Example equation | 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ | Fe₂O₃ + 3CO → 2Fe + 3CO₂ | 2NaCl(l) → 2Na + Cl₂ |",
+    "## 6. Common Confusions\n\n**Ore vs mineral:** every ore is a mineral, but not every mineral is an ore — bauxite is an ore of Al, clay is a mineral of Al but not an ore, because extraction is not profitable.",
+    "**Electrometallurgy is not electrorefining:** extraction electrolysis pulls the metal out of a molten salt (Downs, Hall–Héroult); electrorefining purifies an already-extracted metal from an aqueous solution (copper). Both are electrolysis, different steps of metallurgy.",
+    "**Aluminium is not \"too reactive for electrolysis\":** it is too reactive for *carbon* reduction at practical temperatures; the thermite reaction shows Al reduces Fe₂O₃ violently. The choice of electrolysis is economic and chemical (carbide formation), not a absolutes statement.",
+    "## 7. Exam Application\n\n**NEB-style (3m): What is metallurgy? Name its three types with one example of each.** — **Metallurgy** is the science of the processes by which a metal is extracted from its ore and refined for use. **Hydrometallurgy** extracts the metal through aqueous solution chemistry — gold is leached with dilute NaCN with air present, 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻, and the complex is displaced with zinc. **Pyrometallurgy** extracts the metal at high temperature — iron is won by reducing roasted haematite with CO in the blast furnace, Fe₂O₃ + 3CO → 2Fe + 3CO₂. **Electrometallurgy** extracts (or refines) the metal by electrolysis — sodium is obtained by electrolysis of molten NaCl in the Downs cell, 2NaCl(l) → 2Na(cathode) + Cl₂(anode).",
+    "**NEB-style (2m): Why are alkali metals extracted by electrometallurgy and not by carbon reduction?** — Alkali metals sit at the very top of the activity series: their oxides/chlorides are extremely stable (very negative ΔG of formation), so carbon cannot reduce them at any practical temperature — the metal would rather stay bonded. Their ions also cannot be reduced from aqueous solution, because water is reduced to H₂ first. Hence the metal is won by electrolysis of the **molten** salt, where the cation is discharged directly at the cathode (Downs cell for Na: 2NaCl(l) → 2Na + Cl₂).",
+    "```svg Metallurgy pipeline — ore to pure metal\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"40\" y=\"85\" width=\"100\" height=\"50\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"90\" y=\"115\" fill=\"#a16207\">ore</text><rect x=\"180\" y=\"85\" width=\"100\" height=\"50\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"230\" y=\"115\" fill=\"#a16207\">concentration</text><rect x=\"320\" y=\"85\" width=\"100\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"370\" y=\"115\" fill=\"#991b1b\">extraction</text><rect x=\"460\" y=\"85\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"520\" y=\"115\" fill=\"#166534\">refining</text></g><g stroke=\"#374151\" stroke-width=\"2.5\"><line x1=\"145\" y1=\"110\" x2=\"175\" y2=\"110\"/><line x1=\"285\" y1=\"110\" x2=\"315\" y2=\"110\"/><line x1=\"425\" y1=\"110\" x2=\"455\" y2=\"110\"/></g><text x=\"320\" y=\"190\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">mineral (naturally occurring) &#8594; ore (profitably extractable) &#8594; pure metal</text></svg>\n```",
+    "## Chemistry of metals",
+    "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis.",
+    "### Diagram: Metals and metallurgical principles definition of metallurgy - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metals and metallurgical principles definition of metallurgy - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metals and metallurgical principles definition of metallurgy - figure 2</text>\n</svg>\n```",
+    "### Diagram: Metals and metallurgical principles definition of metallurgy - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metals and metallurgical principles definition of metallurgy - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metals and metallurgical principles definition of metallurgy - figure 3</text>\n</svg>\n```",
+    "### Diagram: Metals and metallurgical principles definition of metallurgy - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metals and metallurgical principles definition of metallurgy - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metals and metallurgical principles definition of metallurgy - figure 4</text>\n</svg>\n```",
+    "### Diagram: Metals and metallurgical principles definition of metallurgy - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metals and metallurgical principles definition of metallurgy - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metals and metallurgical principles definition of metallurgy - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "**Metallurgy** is the science of winning a metal from its ore and refining it; its three branches map onto the activity series. **Hydrometallurgy** uses aqueous chemistry — gold is dissolved by cyanide leaching (2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻) and knocked out of solution by zinc. **Pyrometallurgy** uses heat and coke — the blast furnace reduces roasted haematite with carbon monoxide (Fe₂O₃ + 3CO → 2Fe + 3CO₂). **Electrometallurgy** uses electrolysis of molten salts for the metals carbon cannot touch — sodium in the Downs cell, aluminium in Hall–Héroult cryolite melt. The five common steps are crushing, concentration, calcination/roasting, reduction and refining; and an ore is defined economically — a mineral becomes an ore only when its extraction pays (bauxite yes, clay no)."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Metals high in the activity series are extracted by electrolysis of their molten salts, middle metals by carbon reduction, and noble metals occur native or are won by hydrometallurgy.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Where Metals Come From\n\nOnly a handful of metals — gold, platinum, some copper and silver — occur native. Everything else sits in the crust as **ores**: ionic compounds (oxides, sulphides, carbonates, chlorides) from which the metal must be won. **Metallurgy** is the whole science of that winning: concentrate the ore, convert it to a reducible form, reduce it, refine it. The three broad routes — **hydrometallurgy** (aqueous chemistry), **pyrometallurgy** (heat), **electrometallurgy** (electricity) — are the map for this entire unit."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Metallurgy and its types\n\n- **Metallurgy** = the science and technology of extracting metals from their ores and preparing them for use.\n- **Hydrometallurgy** — extraction through aqueous solution chemistry: leaching the ore with a solvent (acid, cyanide), then precipitating or displacing the metal. Example: gold and silver by cyanide leaching (MacArthur–Forrest), copper by leaching with dilute H₂SO₄ followed by displacement with scrap iron.\n- **Pyrometallurgy** — extraction at high temperature: roasting, smelting, reduction in a blast furnace, converting. Example: iron from haematite in the blast furnace; copper from copper pyrites.\n- **Electrometallurgy** — extraction or refining by electrolysis: the most active metals (Na, K, Mg, Ca, Al) cannot be reduced by carbon or hydrogen and are won by electrolysis of their molten salts. Example: Downs cell for sodium, Hall–Héroult for aluminium.\n\n### 2.2 The steps common to all routes\n\n1. **Mining and crushing** of the ore.\n2. **Concentration (dressing)** — separate the wanted mineral from gangue: gravity washing, magnetic separation (magnetite), froth flotation (sulphides).\n3. **Conversion to a reducible compound** — calcination or roasting.\n4. **Reduction** to the metal — carbon (coke), thermite, or electrolysis.\n5. **Refining** — poling, liquation, electrolytic refinement.\n\n### 2.3 Why the route depends on reactivity\n\n- Metals high in the activity series (Na, K, Ca, Mg, Al): strong affinity for oxygen, carbon cannot reduce their oxides → **electrometallurgy**.\n- Middle of the series (Zn, Fe, Pb, Cu): oxides reducible by carbon at furnace temperature → **pyrometallurgy**.\n- Low in the series (Ag, Au, Pt): occur native or are won by solution chemistry → **hydrometallurgy**."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Metallurgy** | Science of extracting metals from ores and refining them | Iron from haematite |\n| **Hydrometallurgy** | Extraction via aqueous solution chemistry | Au by cyanide leaching |\n| **Pyrometallurgy** | Extraction by high-temperature processes | Blast-furnace iron |\n| **Electrometallurgy** | Extraction or refining by electrolysis | Na in the Downs cell |\n| **Ore** | Mineral from which a metal is extracted profitably | Haematite Fe₂O₃ |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why active metals demand electricity\n\n- ΔG for M + ½O₂ → MO is strongly negative for Na, Mg, Al — carbon reduction would need temperatures at which carbides form and the oxide still wins. Electrolysis forces the reaction backwards by electrical work: at the cathode the metal ion is reduced directly from the **molten salt** (water would hydrogen-evolve first).\n- Aluminium is the boundary case: its oxide is reducible in principle (thermite proves it — Al takes oxygen from Fe₂O₃), but carbon reduction of Al₂O₃ needs ~2000 °C and forms Al₄C₃, so industry uses electrolysis of Al₂O₃ dissolved in molten cryolite at ~950 °C.\n\n### 4.2 Why sulphide ores get roasted and carbonate ores get calcined\n\n- A sulphide is not directly reducible by carbon; roasting turns it into the oxide (which is): 2ZnS + 3O₂ → 2ZnO + 2SO₂.\n- A carbonate releases CO₂ on heating, leaving the porous oxide: ZnCO₃ → ZnO + CO₂. Both products — the oxide — then reduce with coke.\n\n### 4.3 The economic meaning of \"ore\"\n\n- A mineral becomes an **ore** only when extraction is profitable: bauxite is an ore of aluminium, clay (also Al₂O₃·2SiO₂·2H₂O chemistry) is not — the separation cost is too high. Grade, location and the price of the metal all enter."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**The three branches of metallurgy**\n\n| Basis | Hydrometallurgy | Pyrometallurgy | Electrometallurgy |\n|---|---|---|---|\n| Agent | Aqueous solvent + displacer | Heat, coke, flux | Electric current |\n| Temperature | Room to ~100 °C | 500–2000 °C | 600–950 °C (molten salt) |\n| Typical metals | Au, Ag, Cu (leaching) | Fe, Cu, Zn, Pb | Na, K, Mg, Ca, Al |\n| Example equation | 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ | Fe₂O₃ + 3CO → 2Fe + 3CO₂ | 2NaCl(l) → 2Na + Cl₂ |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Ore vs mineral:** every ore is a mineral, but not every mineral is an ore — bauxite is an ore of Al, clay is a mineral of Al but not an ore, because extraction is not profitable."
+      },
+      {
+        "type": "fact",
+        "content": "**Electrometallurgy is not electrorefining:** extraction electrolysis pulls the metal out of a molten salt (Downs, Hall–Héroult); electrorefining purifies an already-extracted metal from an aqueous solution (copper). Both are electrolysis, different steps of metallurgy."
+      },
+      {
+        "type": "fact",
+        "content": "**Aluminium is not \"too reactive for electrolysis\":** it is too reactive for *carbon* reduction at practical temperatures; the thermite reaction shows Al reduces Fe₂O₃ violently. The choice of electrolysis is economic and chemical (carbide formation), not a absolutes statement."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): What is metallurgy? Name its three types with one example of each.** — **Metallurgy** is the science of the processes by which a metal is extracted from its ore and refined for use. **Hydrometallurgy** extracts the metal through aqueous solution chemistry — gold is leached with dilute NaCN with air present, 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻, and the complex is displaced with zinc. **Pyrometallurgy** extracts the metal at high temperature — iron is won by reducing roasted haematite with CO in the blast furnace, Fe₂O₃ + 3CO → 2Fe + 3CO₂. **Electrometallurgy** extracts (or refines) the metal by electrolysis — sodium is obtained by electrolysis of molten NaCl in the Downs cell, 2NaCl(l) → 2Na(cathode) + Cl₂(anode)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Why are alkali metals extracted by electrometallurgy and not by carbon reduction?** — Alkali metals sit at the very top of the activity series: their oxides/chlorides are extremely stable (very negative ΔG of formation), so carbon cannot reduce them at any practical temperature — the metal would rather stay bonded. Their ions also cannot be reduced from aqueous solution, because water is reduced to H₂ first. Hence the metal is won by electrolysis of the **molten** salt, where the cation is discharged directly at the cathode (Downs cell for Na: 2NaCl(l) → 2Na + Cl₂)."
+      },
+      {
+        "type": "fact",
+        "content": "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis."
+      },
+      {
+        "type": "fact",
+        "content": "About 90% of the world's gold was leached with cyanide solutions; a heap-leach pad can extract a gram of gold from a tonne of ore and still turn a profit."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ All atoms are identical in an element. ✅ Isotopes have same protons but different neutrons."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Atoms are indivisible. ✅ Atoms consist of protons, neutrons, and electrons."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Electrons orbit in fixed paths like planets. ✅ Electrons exist in probability clouds (orbitals)."
+      },
+      {
+        "misconception": "❌ Heisenberg uncertainty means we cannot measure position and momentum precisely simultaneously",
+        "clarification": "not that we lack good instruments."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ de Broglie wavelength applies only to light. ✅ All matter has wave nature; detectable mainly for small masses like electrons."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Quantum number l can be any integer. ✅ l ranges from 0 to n−1."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Magnetic quantum number ml determines energy. ✅ ml determines orbital orientation, not energy (in absence of magnetic field)."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Spin quantum number ms can be ±½ or any value. ✅ ms is always +½ or −½."
+      },
+      {
+        "misconception": "❌ Aufbau principle means filling from bottom to top of the diagram. ✅ Fill lowest-energy orbitals first",
+        "clarification": "1s→2s→2p→3s→3p→4s→3d→4p→..."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Pauli exclusion allows two electrons per orbital with any spin. ✅ Two electrons in same orbital must have opposite spins."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Hund's rule means pair electrons before spreading. ✅ Electrons fill degenerate orbitals singly first with parallel spins."
+      },
+      {
+        "misconception": "❌ The mole is just a number like dozen. ✅ 1 mole = 6.022×10²³ particles (Avogadro constant)",
+        "clarification": "a bridge between atomic and macroscopic scales."
+      },
+      {
+        "misconception": "❌ Molar mass and molecular mass are the same thing. ✅ Molecular mass is in amu; molar mass is in g/mol",
+        "clarification": "numerically equal but different units."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Limiting reagent is the reactant with smallest mass. ✅ Limiting reagent is the one that produces the least product (determined by moles, not mass)."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ % yield can exceed 100%. ✅ % yield >100% indicates impure product or incomplete drying."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Molarity and molality are the same. ✅ Molarity = mol/L solution (changes with T); Molality = mol/kg solvent (temperature-independent)."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ A strong acid completely ionizes in water. ✅ Strong acids (HCl, HNO₃, H₂SO₄) are ~100% ionized; weak acids partially ionize."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ pH can be negative. ✅ pH < 0 is possible for concentrations >1M (e.g., 2M HCl has pH ≈ −0.3)."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Kc changes when concentration changes. ✅ Kc is constant at constant temperature; only temperature changes K."
+      },
+      {
+        "misconception": "Confusion about Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)",
+        "clarification": "❌ Adding catalyst shifts equilibrium position. ✅ Catalyst speeds both forward and backward reactions equally; no shift in equilibrium."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Three routes by height in the activity series: top -> electrolysis, middle -> coke, bottom -> leaching/native. One equation per route: Au+CN-, Fe2O3+CO, NaCl(l) electrolysis. Ore = profitable mineral.",
+    "When asked to \"name the types of metallurgy\", give all three with one concrete example equation each — a bare list of names usually scores half."
+  ],
+  "timeSavers": [
+    "Metallurgy = extracting + refining metals from ores. Three types: hydrometallurgy (aqueous; Au cyanide leaching 2Au + 4CN- + O2 + 2H2O -> 2[Au(CN)2]- + 4OH-, displacement with Zn), pyrometallurgy (heat/coke; blast furnace Fe2O3 + 3CO -> 2Fe + 3CO2), electrometallurgy (electrolysis of molten salts; Downs Na, Hall-Heroult Al). Route follows activity series: very active Na/K/Mg/Ca/Al -> electrolysis; middle Zn/Fe/Pb/Cu -> carbon reduction; noble Ag/Au/Pt -> native or hydrometallurgy. Steps: crushing -> concentration -> calcination/roasting -> reduction -> refining. Ore = profitable mineral (bauxite yes, clay no). Al boundary case: thermite shows Al reduces Fe2O3, but carbon reduction of Al2O3 impractical (2000 C, Al4C3) -> electrolysis in cryolite.",
+    "Classify metallurgy into hydrometallurgy, pyrometallurgy, electrometallurgy — the definition trio.",
+    "Verified PYQs in the bank for this unit belong to rows 80-84 (NEB 2024 froth flotation, calcination vs roasting, Hall-Heroult, alloys, electrorefining Cu; NEB 2022 aluminium; NEB 2023/2024 Down's process); no PYQ on the general definition of metallurgy, so items here are NEB-style practice.",
+    "The activity series is really a ΔG ladder: the more negative the oxide's free energy of formation, the harder carbon must fight to take the oxygen away — electrometallurgy is simply paying for the reversal with electrons instead of coke.",
+    "\"Metals high in the activity series are extracted by electrolysis of their molten salts, middle metals by carbon reduction, and noble metals occur native or are won by hydrometallurgy.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): What is metallurgy? Name its three types with one example of each.** — **Metallurgy** is the science of extracting metals from their ores and preparing the pure metal for use; it covers concentration of the ore, conversion to a reducible compound, reduction and refining. **Hydrometallurgy** — extraction through aqueous solution chemistry: gold ore is leached with dilute NaCN in the presence of air, 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻, and gold is then displaced from the complex by zinc, 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻. **Pyrometallurgy** — extraction at high temperature with coke and flux: roasted haematite is reduced in the blast furnace, Fe₂O₃ + 3CO → 2Fe + 3CO₂. **Electrometallurgy** — extraction or refining by electrolysis: sodium is liberated from molten NaCl in the Downs cell, 2NaCl(l) → 2Na(cathode) + Cl₂(anode), because carbon cannot reduce so stable a chloride.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Why is aluminium extracted by electrolysis although aluminium is a strong reducing agent in the thermite reaction?** — In the thermite reaction aluminium takes oxygen from iron(III) oxide, 2Al + Fe₂O₃ → Al₂O₃ + 2Fe, showing Al has greater affinity for oxygen than iron. But to reduce **its own** oxide Al₂O₃, carbon would have to compete with one of the most negative free energies of formation known, needing ~2000 °C, at which the product aluminium forms carbide Al₄C₃ and the process is uneconomic. Therefore the oxide is dissolved in molten cryolite (Na₃AlF₆, which lowers the melting point to ~950 °C) and aluminium is deposited at the cathode by electrolysis — the electrical work replaces the impossible chemical reduction.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The first step in metallurgy is:",
+      "options": [
+        "Reduction",
+        "Concentration of ore",
+        "Refining",
+        "Uses"
+      ],
+      "answer": "B",
+      "explanation": "Remove gangue first.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Hydrometallurgy uses:",
+      "options": [
+        "Heat",
+        "Aqueous solutions",
+        "Electricity only",
+        "Vacuum"
+      ],
+      "answer": "B",
+      "explanation": "Leaching methods.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Metallurgy = extracting + refining metals from ores. Three types: hydrometallurgy (aqueous; Au cyanide leaching 2Au + 4CN- + O2 + 2H2O -> 2[Au(CN)2]- + 4OH-, displacement with Zn), pyrometallurgy (heat/coke; blast furnace Fe2O3 + 3CO -> 2Fe + 3CO2), electrometallurgy (electrolysis of molten salts; Downs Na, Hall-Heroult Al). Route follows activity series: very active Na/K/Mg/Ca/Al -> electrolysis; middle Zn/Fe/Pb/Cu -> carbon reduction; noble Ag/Au/Pt -> native or hydrometallurgy. Steps: crushing -> concentration -> calcination/roasting -> reduction -> refining. Ore = profitable mineral (bauxite yes, clay no). Al boundary case: thermite shows Al reduces Fe2O3, but carbon reduction of Al2O3 impractical (2000 C, Al4C3) -> electrolysis in cryolite.",
+      "The activity series is really a ΔG ladder: the more negative the oxide's free energy of formation, the harder carbon must fight to take the oxygen away — electrometallurgy is simply paying for the reversal with electrons instead of coke.",
+      "**Relation:** - 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy)",
+      "**1. Topic Introduction — Where Metals Come From** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Chemistry of metals** — explain with the correct term, relation and one example.",
+      "**Diagram: Metals and metallurgical principles definition of metallurgy - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Metallurgy = extracting + refining metals from ores. Three types: hydrometallurgy (aqueous; Au cyanide leaching 2Au + 4CN- + O2 + 2H2O -> 2[Au(CN)2]- + 4OH-, displacement with Zn), pyrometallurgy (heat/coke; blast furnace Fe2O3 + 3CO -> 2Fe + 3CO2), electrometallurgy (electrolysis of molten salts; Downs Na, Hall-Heroult Al). Route follows activity series: very active Na/K/Mg/Ca/Al -> electrolysis; middle Zn/Fe/Pb/Cu -> carbon reduction; noble Ag/Au/Pt -> native or hydrometallurgy. Steps: crushing -> concentration -> calcination/roasting -> reduction -> refining. Ore = profitable mineral (bauxite yes, clay no). Al boundary case: thermite shows Al reduces Fe2O3, but carbon reduction of Al2O3 impractical (2000 C, Al4C3) -> electrolysis in cryolite.",
+      "Classify metallurgy into hydrometallurgy, pyrometallurgy, electrometallurgy — the definition trio.",
+      "**Key relation:** - 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy)",
+      "The activity series is really a ΔG ladder: the more negative the oxide's free energy of formation, the harder carbon must fight to take the oxygen away — electrometallurgy is simply paying for the reversal with electrons instead of coke.",
+      "**Relation:** - 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy)"
+    ],
+    "laq8Marks": [
+      "Metallurgy = extracting + refining metals from ores. Three types: hydrometallurgy (aqueous; Au cyanide leaching 2Au + 4CN- + O2 + 2H2O -> 2[Au(CN)2]- + 4OH-, displacement with Zn), pyrometallurgy (heat/coke; blast furnace Fe2O3 + 3CO -> 2Fe + 3CO2), electrometallurgy (electrolysis of molten salts; Downs Na, Hall-Heroult Al). Route follows activity series: very active Na/K/Mg/Ca/Al -> electrolysis; middle Zn/Fe/Pb/Cu -> carbon reduction; noble Ag/Au/Pt -> native or hydrometallurgy. Steps: crushing -> concentration -> calcination/roasting -> reduction -> refining. Ore = profitable mineral (bauxite yes, clay no). Al boundary case: thermite shows Al reduces Fe2O3, but carbon reduction of Al2O3 impractical (2000 C, Al4C3) -> electrolysis in cryolite.",
+      "Classify metallurgy into hydrometallurgy, pyrometallurgy, electrometallurgy — the definition trio.",
+      "**Key relation:** - 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy)",
+      "The activity series is really a ΔG ladder: the more negative the oxide's free energy of formation, the harder carbon must fight to take the oxygen away — electrometallurgy is simply paying for the reversal with electrons instead of coke.",
+      "**Relation:** - 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy)",
+      "**1. Topic Introduction — Where Metals Come From** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "The first step in metallurgy is:",
+      "options": [
+        "Reduction",
+        "Concentration of ore",
+        "Refining",
+        "Uses"
+      ],
+      "answer": "B",
+      "explanation": "Remove gangue first."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The first step in metallurgy is:",
+    "saq": "5-mark SAQ: **Metallurgy** is the science of winning a metal from its ore and refining it; its three branches map onto the activity series. **Hydrometallurgy** uses aqueous chemistry — gold is dissolved by cyanide leaching (2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻) and knocked out of solution by zinc. **Pyrometallurgy** uses heat and coke — the blast furnace reduces roasted haematite with carbon monoxide (Fe₂O₃ + 3CO → 2Fe + 3CO₂). **Electrometallurgy** uses electrolysis of molten salts for the metals carbon cannot touch — sodium in the Downs cell, aluminium in Hall–Héroult cryolite melt. The five common steps are crushing, concentration, calcination/roasting, reduction and refining; and an ore is defined economically — a mineral becomes an ore only when its extraction pays (bauxite yes, clay no). Use - 2Au + 4CN⁻ + O₂ + 2H₂O → 2[Au(CN)₂]⁻ + 4OH⁻ (leaching)\n- 2[Au(CN)₂]⁻ + Zn → 2Au + [Zn(CN)₄]²⁻ (displacement)\n- Fe₂O₃ + 3CO → 2Fe + 3CO₂ (pyrometallurgy)\n- 2NaCl(l) —electrolysis→ 2Na + Cl₂ (electrometallurgy). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Metals and metallurgical principles: definition of metallurgy and its types (hydrometallurgy, pyrometallurgy, electrometallurgy)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 17,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/01-metals-and-metallurgical-principles-definition-of-metallurgy-and-its-types-hydrometallurgy-pyrom.json"
+    ]
+  },
+  "emptySlots": []
+}

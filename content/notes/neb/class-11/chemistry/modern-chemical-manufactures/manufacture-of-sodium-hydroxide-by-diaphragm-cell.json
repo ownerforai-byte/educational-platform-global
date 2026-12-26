@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "modern-chemical-manufactures",
+  "unitTitle": "Modern Chemical Manufactures",
+  "topicSlug": "manufacture-of-sodium-hydroxide-by-diaphragm-cell",
+  "topicTitle": "Manufacture of sodium hydroxide by Diaphragm Cell",
+  "syllabusOrder": 138,
+  "neb": {
+    "priorityScore": 69,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 11,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Applied Chemistry",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 84,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/modern-chemical-manufactures/04-manufacture-of-sodium-hydroxide-by-diaphragm-cell.json"
+    ],
+    "noteArchives": [
+      "modern-chemical-manufactures/04-manufacture-of-sodium-hydroxide-by-diaphragm-cell.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/modern-chemical-manufactures/topics/manufacture-of-sodium-hydroxide-by-diaphragm-cell",
+    "legendHref": "/legend/class-11-notes/chemistry/modern-chemical-manufactures/manufacture-of-sodium-hydroxide-by-diaphragm-cell",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/modern-chemical-manufactures/topics/manufacture-of-sodium-hydroxide-by-diaphragm-cell/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Sodium Hydroxide by the Diaphragm Cell\n\nCaustic soda is manufactured by **electrolysing concentrated brine** in the diaphragm cell: chlorine at the anode, hydrogen at the cathode, and sodium hydroxide accumulating in the cathode compartment — with an **asbestos diaphragm** keeping the three products apart. The cell is simultaneously an electrochemistry lesson and a separation problem.",
+    "## 2. Theorem Mirror\n\n- **Overall:** 2NaCl + 2H₂O --electrolysis--> 2NaOH + Cl₂(g) + H₂(g).\n- **Anode (graphite or coated titanium):** 2Cl⁻ → Cl₂ + 2e⁻ — chlorine gas evolved.\n- **Cathode (steel mesh):** 2H₂O + 2e⁻ → H₂ + 2OH⁻ — hydrogen evolved and OH⁻ generated; Na⁺ migrates in, giving NaOH solution (~10–12%).\n- **Diaphragm (asbestos):** a porous barrier that lets brine percolate from anode to cathode compartment while **preventing the Cl₂ from mixing with the NaOH** — without it, Cl₂ + 2NaOH → NaCl + NaClO + H₂O (and further to NaClO₃) would consume the products.\n- **Concentrated brine (25–30%):** ensures Cl⁻ discharges at the anode in preference to OH⁻ (high [Cl⁻] wins the competition); the NaOH solution is evaporated to commercial strength.",
+    "## 3. Deep Conceptual — The Cell Is Three Products and a Separation Problem\n\n- The electrolysis of brine produces **three sellable products at three electrodes/spaces:** Cl₂ (anode space), H₂ (cathode space), NaOH (cathode solution). Their values differ (chlorine often drives the economics — PVC, bleach, disinfectants), and the cell's design is dictated by the fact that **each product destroys another if they meet:** Cl₂ + NaOH → hypochlorite; Cl₂ + H₂ → explosive HCl mixture (photochemically). The diaphragm is therefore not a detail — it is the *product specification*.\n- **The discharge competitions are the cell's electrochemistry:** at the anode, Cl⁻ vs OH⁻ — concentrated brine tips the choice to Cl₂ (dilute NaCl solution would give O₂ instead — the concentration dependence of discharge is the lesson); at the cathode, H₂O (as H⁺) discharges far more readily than Na⁺ — sodium metal is never produced in aqueous cells, which is why the *molten* Downs cell exists for Na metal and this cell exists for NaOH. Two cells, two products, one ionic difference.",
+    "## 4. Deep Conceptual — Why the Diaphragm Must Percolate\n\n- The diaphragm is porous and brine **flows through it** from anode to cathode side: the flow's purpose is to sweep Na⁺ (and NaOH) to the cathode side while its bulk keeps the hydroxide from back-diffusing to the anode. **The design tension:** too little flow ⟹ OH⁻ back-diffuses and is oxidised (losing product, contaminating Cl₂); too much flow ⟹ NaOH arrives over-diluted and evaporation costs rise. The percolation rate is a tuned operating variable, not a passive property.\n- **The cell's outputs are graded by their separation quality:** the NaOH leaves containing residual NaCl (diaphragm cells give ~10–12% NaOH with ~1% NaCl), which membrane and mercury cells improved upon — the evolution of cell technology is a history of improving product separation.",
+    "### Deep dive — the diaphragm cell: keeping the products apart\n\nBrine is electrolysed: at the **cathode** 2H₂O + 2e⁻ → H₂ + 2OH⁻ (NaOH forms in the catholyte); at the **anode** 2Cl⁻ → Cl₂ + 2e⁻. The whole engineering problem is keeping the three products separated — NaOH meeting Cl₂ makes bleach (NaClO), and Cl₂ meeting H₂ is explosive. The **diaphragm** (asbestos or polymer) between the electrodes lets ions pass under hydrostatic flow but slows mixing; brine flows anode → cathode, so Cl₂ stays in the anolyte and OH⁻ accumulates in the catholyte. Cell liquor leaves at ~10–12% NaOH with salt, concentrated and the salt crystallises out. Products: Cl₂ (PVC, bleach, water treatment), H₂ (fuel, hydrogenation), NaOH (soap, paper, alumina). Mercury-cell and membrane-cell are the alternatives; the membrane cell is the modern green choice.",
+    "**Diaphragm cell — electrode reactions and products**\n\n| Location | Reaction | Product | Use |\n|---|---|---|---|\n| Anode (+) | 2Cl&#8315; &#8594; Cl&#8322; + 2e&#8315; | Chlorine | PVC, bleach, disinfectant |\n| Cathode (&#8722;) | 2H&#8322;O + 2e&#8315; &#8594; H&#8322; + 2OH&#8315; | Hydrogen + OH&#8315; | Fuel, hydrogenation; NaOH |\n| Diaphragm | Ion passage only | Separates Cl&#8322;/H&#8322;/NaOH | Prevents NaClO and explosive mix |\n| Cell liquor | &#8776;10&#8211;12% NaOH + NaCl | Concentrated; salt removed | Commercial caustic soda |",
+    "## 5. Worked Example Types\n\n- **Type A — cell description:** electrodes, half-equations, diaphragm role.\n- **Type B — the discharge competition:** why Cl₂ at the anode, H₂ at the cathode.\n- **Type C — the no-diaphragm consequence:** write the parasitic reaction.\n- **Type D — the two-cell contrast:** aqueous diaphragm cell vs molten Downs cell.",
+    "## 6. Common Confusions\n\n**\"Sodium metal forms at the cathode\":** never in aqueous solution — water discharges first; Na metal requires molten NaCl (Downs). **\"The diaphragm is an insulator\":** it is a *selective barrier* — ions and brine pass; the gases and products must not mix.",
+    "```svg Diaphragm cell — anode, cathode, and the barrier between\n<svg viewBox=\"0 0 640 300\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#ffffff\"/><rect x=\"90\" y=\"70\" width=\"460\" height=\"150\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><rect x=\"315\" y=\"70\" width=\"10\" height=\"150\" fill=\"#a16207\"/><text x=\"322\" y=\"60\" text-anchor=\"middle\" fill=\"#a16207\">diaphragm</text><g><rect x=\"120\" y=\"100\" width=\"16\" height=\"90\" fill=\"#991b1b\"/><text x=\"128\" y=\"240\" text-anchor=\"middle\" fill=\"#991b1b\">anode (+)</text><text x=\"200\" y=\"120\" text-anchor=\"middle\" fill=\"#111827\">Cl&#8315; &#8594; Cl&#8322;&#8593;</text></g><g><rect x=\"505\" y=\"100\" width=\"16\" height=\"90\" fill=\"#1d4ed8\"/><text x=\"513\" y=\"240\" text-anchor=\"middle\" fill=\"#1d4ed8\">cathode (&#8722;)</text><text x=\"440\" y=\"120\" text-anchor=\"middle\" fill=\"#111827\">H&#8322;&#8593; + OH&#8315;</text></g><path d=\"M250 145 L 310 145\" stroke=\"#374151\" stroke-width=\"2\"/><path d=\"M310 145 L 298 139 L 298 151 Z\" fill=\"#374151\"/><text x=\"280\" y=\"132\" text-anchor=\"middle\" fill=\"#374151\" font-size=\"11\">brine flow</text><text x=\"320\" y=\"285\" text-anchor=\"middle\" fill=\"#6b7280\">NaOH + Cl&#8322; would make NaClO; H&#8322; + Cl&#8322; is explosive — separation is the design</text></svg>\n```",
+    "## Chemical manufactures",
+    "Industrial processes: Haber-Bosch for ammonia (N2 + 3H2 ⇌ 2NH3, iron catalyst, high pressure, moderate heat); Contact for sulphuric acid (SO2 oxidised over V2O5); Ostwald for nitric acid (NH3 oxidised over platinum); Solvay for soda ash; cement from limestone and clay; glass from silica, soda and lime; and paper from cellulose. Each balances thermodynamics (equilibrium), kinetics (catalyst/temperature) and economics.",
+    "### Diagram: Manufacture of sodium hydroxide by diaphragm cell - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Manufacture of sodium hydroxide by diaphragm cell - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Manufacture of sodium hydroxide by diaphragm cell - figure 2</text>\n</svg>\n```",
+    "### Diagram: Manufacture of sodium hydroxide by diaphragm cell - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Manufacture of sodium hydroxide by diaphragm cell - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Manufacture of sodium hydroxide by diaphragm cell - figure 3</text>\n</svg>\n```",
+    "### Diagram: Manufacture of sodium hydroxide by diaphragm cell - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Manufacture of sodium hydroxide by diaphragm cell - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Manufacture of sodium hydroxide by diaphragm cell - figure 4</text>\n</svg>\n```",
+    "### Diagram: Manufacture of sodium hydroxide by diaphragm cell - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Manufacture of sodium hydroxide by diaphragm cell - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Manufacture of sodium hydroxide by diaphragm cell - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The diaphragm cell electrolyses concentrated brine into three sellable products — Cl₂ at the anode, H₂ at the cathode, NaOH in the catholyte — whose mutual incompatibility makes the asbestos diaphragm the product specification itself. Concentration wins the anode for chlorine, water wins the cathode against sodium (hence the molten Downs cell for Na metal), percolation through the barrier is a tuned variable, and the residual NaCl in the product is the separator's imperfection that the modern ion-exchange membrane finally removed. Fixed-ratio co-production means the plant's economics beat to chlorine's drum."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "The diaphragm is not a detail - it is the product specification."
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Sodium Hydroxide by the Diaphragm Cell\n\nCaustic soda is manufactured by **electrolysing concentrated brine** in the diaphragm cell: chlorine at the anode, hydrogen at the cathode, and sodium hydroxide accumulating in the cathode compartment — with an **asbestos diaphragm** keeping the three products apart. The cell is simultaneously an electrochemistry lesson and a separation problem."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Theorem Mirror\n\n- **Overall:** 2NaCl + 2H₂O --electrolysis--> 2NaOH + Cl₂(g) + H₂(g).\n- **Anode (graphite or coated titanium):** 2Cl⁻ → Cl₂ + 2e⁻ — chlorine gas evolved.\n- **Cathode (steel mesh):** 2H₂O + 2e⁻ → H₂ + 2OH⁻ — hydrogen evolved and OH⁻ generated; Na⁺ migrates in, giving NaOH solution (~10–12%).\n- **Diaphragm (asbestos):** a porous barrier that lets brine percolate from anode to cathode compartment while **preventing the Cl₂ from mixing with the NaOH** — without it, Cl₂ + 2NaOH → NaCl + NaClO + H₂O (and further to NaClO₃) would consume the products.\n- **Concentrated brine (25–30%):** ensures Cl⁻ discharges at the anode in preference to OH⁻ (high [Cl⁻] wins the competition); the NaOH solution is evaporated to commercial strength."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Deep Conceptual — The Cell Is Three Products and a Separation Problem\n\n- The electrolysis of brine produces **three sellable products at three electrodes/spaces:** Cl₂ (anode space), H₂ (cathode space), NaOH (cathode solution). Their values differ (chlorine often drives the economics — PVC, bleach, disinfectants), and the cell's design is dictated by the fact that **each product destroys another if they meet:** Cl₂ + NaOH → hypochlorite; Cl₂ + H₂ → explosive HCl mixture (photochemically). The diaphragm is therefore not a detail — it is the *product specification*.\n- **The discharge competitions are the cell's electrochemistry:** at the anode, Cl⁻ vs OH⁻ — concentrated brine tips the choice to Cl₂ (dilute NaCl solution would give O₂ instead — the concentration dependence of discharge is the lesson); at the cathode, H₂O (as H⁺) discharges far more readily than Na⁺ — sodium metal is never produced in aqueous cells, which is why the *molten* Downs cell exists for Na metal and this cell exists for NaOH. Two cells, two products, one ionic difference."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Deep Conceptual — Why the Diaphragm Must Percolate\n\n- The diaphragm is porous and brine **flows through it** from anode to cathode side: the flow's purpose is to sweep Na⁺ (and NaOH) to the cathode side while its bulk keeps the hydroxide from back-diffusing to the anode. **The design tension:** too little flow ⟹ OH⁻ back-diffuses and is oxidised (losing product, contaminating Cl₂); too much flow ⟹ NaOH arrives over-diluted and evaporation costs rise. The percolation rate is a tuned operating variable, not a passive property.\n- **The cell's outputs are graded by their separation quality:** the NaOH leaves containing residual NaCl (diaphragm cells give ~10–12% NaOH with ~1% NaCl), which membrane and mercury cells improved upon — the evolution of cell technology is a history of improving product separation."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive — the diaphragm cell: keeping the products apart\n\nBrine is electrolysed: at the **cathode** 2H₂O + 2e⁻ → H₂ + 2OH⁻ (NaOH forms in the catholyte); at the **anode** 2Cl⁻ → Cl₂ + 2e⁻. The whole engineering problem is keeping the three products separated — NaOH meeting Cl₂ makes bleach (NaClO), and Cl₂ meeting H₂ is explosive. The **diaphragm** (asbestos or polymer) between the electrodes lets ions pass under hydrostatic flow but slows mixing; brine flows anode → cathode, so Cl₂ stays in the anolyte and OH⁻ accumulates in the catholyte. Cell liquor leaves at ~10–12% NaOH with salt, concentrated and the salt crystallises out. Products: Cl₂ (PVC, bleach, water treatment), H₂ (fuel, hydrogenation), NaOH (soap, paper, alumina). Mercury-cell and membrane-cell are the alternatives; the membrane cell is the modern green choice."
+      },
+      {
+        "type": "fact",
+        "content": "**Diaphragm cell — electrode reactions and products**\n\n| Location | Reaction | Product | Use |\n|---|---|---|---|\n| Anode (+) | 2Cl&#8315; &#8594; Cl&#8322; + 2e&#8315; | Chlorine | PVC, bleach, disinfectant |\n| Cathode (&#8722;) | 2H&#8322;O + 2e&#8315; &#8594; H&#8322; + 2OH&#8315; | Hydrogen + OH&#8315; | Fuel, hydrogenation; NaOH |\n| Diaphragm | Ion passage only | Separates Cl&#8322;/H&#8322;/NaOH | Prevents NaClO and explosive mix |\n| Cell liquor | &#8776;10&#8211;12% NaOH + NaCl | Concentrated; salt removed | Commercial caustic soda |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Worked Example Types\n\n- **Type A — cell description:** electrodes, half-equations, diaphragm role.\n- **Type B — the discharge competition:** why Cl₂ at the anode, H₂ at the cathode.\n- **Type C — the no-diaphragm consequence:** write the parasitic reaction.\n- **Type D — the two-cell contrast:** aqueous diaphragm cell vs molten Downs cell."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**\"Sodium metal forms at the cathode\":** never in aqueous solution — water discharges first; Na metal requires molten NaCl (Downs). **\"The diaphragm is an insulator\":** it is a *selective barrier* — ions and brine pass; the gases and products must not mix."
+      },
+      {
+        "type": "fact",
+        "content": "Industrial processes: Haber-Bosch for ammonia (N2 + 3H2 ⇌ 2NH3, iron catalyst, high pressure, moderate heat); Contact for sulphuric acid (SO2 oxidised over V2O5); Ostwald for nitric acid (NH3 oxidised over platinum); Solvay for soda ash; cement from limestone and clay; glass from silica, soda and lime; and paper from cellulose. Each balances thermodynamics (equilibrium), kinetics (catalyst/temperature) and economics."
+      },
+      {
+        "type": "fact",
+        "content": "Chlorine often drives the cell's economics - PVC, bleach and disinfectants pay for the caustic soda."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Brine electrolysis gives Na metal at the cathode. ✅ In aqueous NaCl, water is reduced",
+        "clarification": "H₂ evolves and NaOH forms; Na metal needs fused NaCl (Down's cell)."
+      },
+      {
+        "misconception": "Confusion about Manufacture of sodium hydroxide by Diaphragm Cell",
+        "clarification": "❌ The diaphragm is there to increase current. ✅ It separates Cl₂ (anode) from NaOH/H₂ (cathode) so the products do not recombine to bleach/hypochlorite."
+      },
+      {
+        "misconception": "Confusion about Manufacture of sodium hydroxide by Diaphragm Cell",
+        "clarification": "❌ Chlorine and NaOH leave together as one product. ✅ They are the two co-products collected at opposite sides of the cell."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Half-equations at each electrode + the diaphragm's parasitic reaction - the four lines that score every mark.",
+    "State the brine concentration AND its reason (discharge competition) - the reason is the mark."
+  ],
+  "timeSavers": [
+    "Overall: 2NaCl + 2H2O -> 2NaOH + Cl2 + H2 (electrolysis). Anode (graphite/Ti): 2Cl- -> Cl2 + 2e-. Cathode (steel mesh): 2H2O + 2e- -> H2 + 2OH-; NaOH ~10-12% with ~1% NaCl. Diaphragm (asbestos): porous, brine percolates anode->cathode; prevents Cl2 + NaOH -> NaCl + NaClO (+NaClO3). Concentrated brine (25-30%) ensures Cl- beats OH- at the anode. Water discharges before Na+ at the cathode - Na metal needs the molten Downs cell. Percolation rate is a tuned variable: too slow = OH- back-diffusion, too fast = dilute NaOH.",
+    "The three co-products (NaOH, Cl₂, H₂) each have separate markets — mention chlor-alkali economics.",
+    "NEB-style practice; no verified PYQ found for this row's topic.",
+    "The cell is three products and a separation problem - each product destroys another if they meet, so the diaphragm IS the product specification.",
+    "The diaphragm is not a detail - it is the product specification."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (5m): Describe the diaphragm cell for manufacturing sodium hydroxide, giving the electrode reactions and the role of the diaphragm.** — **The cell:** a steel tank with a **graphite (or coated titanium) anode** and a **steel mesh cathode**, separated by a porous **asbestos diaphragm**; concentrated brine (25–30% NaCl) is fed to the anode compartment and percolates through the diaphragm. **Anode:** 2Cl⁻ → Cl₂ + 2e⁻ — chlorine gas collected above the anode compartment. **Cathode:** 2H₂O + 2e⁻ → H₂ + 2OH⁻ — hydrogen gas evolves and OH⁻ accumulates in the catholyte; Na⁺ migrating through the diaphragm gives **NaOH solution (~10–12%)**, evaporated to commercial strength. **Diaphragm's role:** it permits ion flow and brine percolation but prevents Cl₂ from contacting the NaOH — otherwise Cl₂ + 2NaOH → NaCl + NaClO + H₂O (and on to NaClO₃) would destroy both products; it also keeps H₂ and Cl₂ apart (explosive mixture). **Deep point:** the cell is three products (Cl₂, H₂, NaOH) and one separation problem — the diaphragm's porosity, percolation and placement are the engineering answer to a chemical incompatibility, which is why describing the barrier earns as many marks as the electrodes.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (5m): In the electrolysis of brine, why is chlorine discharged at the anode rather than oxygen, and hydrogen rather than sodium at the cathode? What does the answer imply about making sodium metal?** — **Anode competition:** both Cl⁻ and OH⁻ could oxidise; in **concentrated** brine (25–30%) the high chloride concentration and its lower discharge overpotential tip the selection to Cl₂ — in dilute NaCl solution the OH⁻ would win and oxygen would evolve instead. Discharge order at the anode is a competition governed by concentration and overpotential, not a fixed list. **Cathode competition:** Na⁺ and H₂O (via H⁺) compete for reduction — **water is reduced far more readily than Na⁺** (sodium's position in the activity series means its ions hold their electrons), so H₂ evolves and Na⁺ merely spectates, pairing with the generated OH⁻ as NaOH. **Implication:** sodium metal can never be obtained from aqueous solution — the water always wins the cathode; metallic sodium requires the **molten** NaCl of the Downs cell, where there is no water to compete. **Deep point:** the two cells (diaphragm and Downs) are the same ionic competition answered by removing one competitor — the presence or absence of water is the entire difference between making NaOH and making Na.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (5m): The diaphragm cell's sodium hydroxide product contains about 1% sodium chloride. Explain the origin of this contamination and one quality consequence, and name a cell design that reduces it.** — **Origin:** the diaphragm is porous — Na⁺ and Cl⁻ both migrate/percolate through it with the brine flow; the chloride that reaches the catholyte cannot be discharged (water wins the cathode) and simply accumulates in the NaOH solution. Complete exclusion is impossible with a purely mechanical barrier. **Quality consequence:** for uses demanding salt-free caustic (rayon, some pharmaceuticals, electrolytic industries), residual NaCl causes problems — it must be removed by crystallisation of the evaporated liquor (NaCl is less soluble in concentrated NaOH and crystallises out) or the product is sold at \"technical\" grade. **Better designs:** the **membrane cell** replaces the porous asbestos with an ion-selective membrane (cation-exchange, passing Na⁺ but not Cl⁻), giving ~50% NaOH with only ppm-level chloride — the modern standard; the **mercury cell** (historical) produced very pure NaOH but is retired for environmental reasons. **Deep point:** the product's purity is the separator's selectivity — the history of chlor-alkali technology is the search for a barrier that passes Na⁺ but not Cl⁻, and the ion-exchange membrane is that answer.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (6m): The diaphragm cell produces three products. Name them, state one major use of each, and explain why the plant's economics are often said to be driven by the chlorine.** — **Products:** (1) **chlorine** (anode) — PVC (vinyl chloride), bleaching powder, water disinfection, CFC-replacement refrigerants; (2) **hydrogen** (cathode) — fuel, hydrogenation of oils, methanol synthesis; (3) **sodium hydroxide** (catholyte) — soap, paper pulping, textiles, alumina refining. **Why chlorine drives the economics:** the three are produced in *fixed stoichiometric ratio* (2NaOH : 1Cl₂ : 1H₂) — the plant cannot make one without the others. Chlorine's markets (PVC above all) are typically the largest and most price-elastic, so when PVC demand is high the cell-house runs flat out and caustic floods the market (lowering its price); when chlorine demand sags, caustic becomes scarce and dear. **The co-product coupling:** this \"chlor-alkali balance\" is a textbook case of fixed-ratio co-production — the demand curves of unrelated industries (construction via PVC, paper via NaOH) are chained by one electrolysis equation. **Deep point:** no single-product plant logic applies — the diaphragm cell's business plan is the simultaneous marketing of three commodities whose ratio chemistry fixes and whose prices move independently, and the chlorine leg usually sets the tempo.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "In brine electrolysis, chlorine is liberated at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Diaphragm",
+        "Bottom"
+      ],
+      "answer": "B",
+      "explanation": "Oxidation site.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The diaphragm prevents:",
+      "options": [
+        "Water flow",
+        "Cl₂ reacting with NaOH",
+        "Na⁺ movement",
+        "Heat loss"
+      ],
+      "answer": "B",
+      "explanation": "Would form bleach.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Overall: 2NaCl + 2H2O -> 2NaOH + Cl2 + H2 (electrolysis). Anode (graphite/Ti): 2Cl- -> Cl2 + 2e-. Cathode (steel mesh): 2H2O + 2e- -> H2 + 2OH-; NaOH ~10-12% with ~1% NaCl. Diaphragm (asbestos): porous, brine percolates anode->cathode; prevents Cl2 + NaOH -> NaCl + NaClO (+NaClO3). Concentrated brine (25-30%) ensures Cl- beats OH- at the anode. Water discharges before Na+ at the cathode - Na metal needs the molten Downs cell. Percolation rate is a tuned variable: too slow = OH- back-diffusion, too fast = dilute NaOH.",
+      "The cell is three products and a separation problem - each product destroys another if they meet, so the diaphragm IS the product specification.",
+      "**Relation:** - Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+      "**1. Topic Introduction — Sodium Hydroxide by the Diaphragm Cell** — explain with the correct term, relation and one example.",
+      "**2. Theorem Mirror** — explain with the correct term, relation and one example.",
+      "**3. Deep Conceptual — The Cell Is Three Products and a Separation Problem** — explain with the correct term, relation and one example.",
+      "**4. Deep Conceptual — Why the Diaphragm Must Percolate** — explain with the correct term, relation and one example.",
+      "**Deep dive — the diaphragm cell: keeping the products apart** — explain with the correct term, relation and one example.",
+      "**5. Worked Example Types** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**Chemical manufactures** — explain with the correct term, relation and one example.",
+      "**Diagram: Manufacture of sodium hydroxide by diaphragm cell - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Overall: 2NaCl + 2H2O -> 2NaOH + Cl2 + H2 (electrolysis). Anode (graphite/Ti): 2Cl- -> Cl2 + 2e-. Cathode (steel mesh): 2H2O + 2e- -> H2 + 2OH-; NaOH ~10-12% with ~1% NaCl. Diaphragm (asbestos): porous, brine percolates anode->cathode; prevents Cl2 + NaOH -> NaCl + NaClO (+NaClO3). Concentrated brine (25-30%) ensures Cl- beats OH- at the anode. Water discharges before Na+ at the cathode - Na metal needs the molten Downs cell. Percolation rate is a tuned variable: too slow = OH- back-diffusion, too fast = dilute NaOH.",
+      "The three co-products (NaOH, Cl₂, H₂) each have separate markets — mention chlor-alkali economics.",
+      "**Key relation:** - Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+      "The cell is three products and a separation problem - each product destroys another if they meet, so the diaphragm IS the product specification.",
+      "**Relation:** - Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O"
+    ],
+    "laq8Marks": [
+      "Overall: 2NaCl + 2H2O -> 2NaOH + Cl2 + H2 (electrolysis). Anode (graphite/Ti): 2Cl- -> Cl2 + 2e-. Cathode (steel mesh): 2H2O + 2e- -> H2 + 2OH-; NaOH ~10-12% with ~1% NaCl. Diaphragm (asbestos): porous, brine percolates anode->cathode; prevents Cl2 + NaOH -> NaCl + NaClO (+NaClO3). Concentrated brine (25-30%) ensures Cl- beats OH- at the anode. Water discharges before Na+ at the cathode - Na metal needs the molten Downs cell. Percolation rate is a tuned variable: too slow = OH- back-diffusion, too fast = dilute NaOH.",
+      "The three co-products (NaOH, Cl₂, H₂) each have separate markets — mention chlor-alkali economics.",
+      "**Key relation:** - Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+      "The cell is three products and a separation problem - each product destroys another if they meet, so the diaphragm IS the product specification.",
+      "**Relation:** - Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+      "**1. Topic Introduction — Sodium Hydroxide by the Diaphragm Cell** — explain with the correct term, relation and one example.",
+      "**2. Theorem Mirror** — explain with the correct term, relation and one example.",
+      "**3. Deep Conceptual — The Cell Is Three Products and a Separation Problem** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "In brine electrolysis, chlorine is liberated at the:",
+      "options": [
+        "Cathode",
+        "Anode",
+        "Diaphragm",
+        "Bottom"
+      ],
+      "answer": "B",
+      "explanation": "Oxidation site."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: In brine electrolysis, chlorine is liberated at the:",
+    "saq": "5-mark SAQ: The diaphragm cell electrolyses concentrated brine into three sellable products — Cl₂ at the anode, H₂ at the cathode, NaOH in the catholyte — whose mutual incompatibility makes the asbestos diaphragm the product specification itself. Concentration wins the anode for chlorine, water wins the cathode against sodium (hence the molten Downs cell for Na metal), percolation through the barrier is a tuned variable, and the residual NaCl in the product is the separator's imperfection that the modern ion-exchange membrane finally removed. Fixed-ratio co-production means the plant's economics beat to chlorine's drum. Use - Anode: 2Cl⁻ → Cl₂ + 2e⁻; Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻\n- Parasitic: Cl₂ + 2NaOH → NaCl + NaClO + H₂O. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Manufacture of sodium hydroxide by Diaphragm Cell\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 15,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/modern-chemical-manufactures/04-manufacture-of-sodium-hydroxide-by-diaphragm-cell.json"
+    ]
+  },
+  "emptySlots": []
+}

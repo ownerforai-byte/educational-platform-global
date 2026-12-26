@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "bio-inorganic-chemistry",
+  "unitTitle": "Bio-inorganic Chemistry",
+  "topicSlug": "importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr",
+  "topicTitle": "Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+  "syllabusOrder": 93,
+  "neb": {
+    "priorityScore": 52,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 3,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Inorganic Chemistry",
+    "contentAreaMarks": 20,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/02-metal-ions-biological-systems.json",
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/03-importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr.json"
+    ],
+    "noteArchives": [
+      "bio-inorganic-chemistry/03-importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr.json",
+      "bio-inorganic-chemistry/02-metal-ions-biological-systems.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/bio-inorganic-chemistry/topics/importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr",
+    "legendHref": "/legend/class-11-notes/chemistry/bio-inorganic-chemistry/importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/bio-inorganic-chemistry/topics/importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr/exercises"
+  },
+  "notes": [
+    "Biological inorganic chemistry: metals in biology.",
+    "Hemoglobin: Fe²⁺ transports O₂.",
+    "Chlorophyll: Mg²⁺ in photosynthesis.",
+    "Enzymes: metal ion cofactors (Zn, Fe, Cu).",
+    "**Metal ions in biology — classified by function**\n\n| Ion | System | Job |\n|---|---|---|\n| Fe2+ | Haemoglobin | Binds O2 reversibly |\n| Mg2+ | Chlorophyll | Light harvesting |\n| Ca2+ | Bones, signalling | Structure and trigger |\n| Zn2+ | Carbonic anhydrase | Hydration of CO2 |",
+    "## Bio-inorganic chemistry",
+    "Metals and non-metals are essential in living systems: iron in haemoglobin carries oxygen, magnesium sits at the centre of chlorophyll, zinc and copper power enzymes, calcium builds bones and triggers muscle action, sodium and potassium maintain nerve impulses, and iodine is needed for thyroid hormones. Deficiency causes anaemia (Fe), goitre (I), weak bones (Ca); excess can be toxic. Chelation and ion balance are central in biology and medicine.",
+    "### Diagram: Metal ions biological systems - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 1 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 1</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 2 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 2</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 3 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 3</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 4 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 4</text>\n</svg>\n```",
+    "### Diagram: Metal ions biological systems - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Metal ions biological systems - figure 5 trend sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">down the group</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">property</text>\n  <polyline points=\"80,80 180,110 280,140 380,175 460,205\" fill=\"none\" stroke=\"#b7791f\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gradual change</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Metal ions biological systems - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — One Ion, One Job\n\nThis topic walks the roster: **Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr** — each metal ion with its own address in the body. The exam's centre of gravity is the two flagship complexes (Fe²⁺ in haemoglobin, Mg²⁺ in chlorophyll) plus the electrolyte pair (Na⁺/K⁺) and the structural ion (Ca²⁺). Learn each ion as a one-line job description and the whole topic collapses into a table.",
+    "## 2. Fundamental Concepts\n\n### 2.1 The electrolyte pair: Na⁺ and K⁺\n\n- **Na⁺** — the principal **extracellular** cation: controls fluid balance and osmotic pressure of blood, and carries nerve impulses (rising phase of the action potential).\n- **K⁺** — the principal **intracellular** cation: sets the resting membrane potential, activates several enzymes.\n- Their gradients across the nerve membrane are maintained by the **Na⁺/K⁺ pump** (3 Na⁺ out : 2 K⁺ in per ATP — the next topic).\n\n### 2.2 The structural and signalling ions: Ca²⁺ and Mg²⁺\n\n- **Ca²⁺** — bones and teeth as **hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂** (~99 % of body Ca); triggers **muscle contraction**; essential for **blood clotting**; intracellular messenger.\n- **Mg²⁺** — the central ion of **chlorophyll** (plants); in animals an **enzyme activator** (phosphatases, ATP-using enzymes) — Mg²⁺ complexes ATP.\n\n### 2.3 The transport and catalytic metals: Fe, Cu, Zn, Ni, Co, Cr\n\n- **Fe²⁺** — haemoglobin (each of 4 haem groups binds one O₂) and myoglobin; **Fe³⁺/Fe²⁺** cycling in cytochromes for respiration. Deficiency → anaemia.\n- **Cu** — **haemocyanin**, the blue oxygen carrier of molluscs and crustaceans; cytochrome oxidase cofactor.\n- **Zn²⁺** — **carbonic anhydrase** (CO₂ hydration) and carboxypeptidase; insulin storage; wound healing; Zn²⁺ (d¹⁰) works by Lewis acidity, not redox.\n- **Ni** — **urease** (the enzyme that hydrolyses urea) is a nickel metalloenzyme.\n- **Co** — **vitamin B₁₂ (cyanocobalamin)**; red blood cell formation; deficiency → pernicious anaemia.\n- **Cr** — part of **glucose tolerance factor**, which assists insulin in glucose uptake.\n\n### 2.4 Carbon monoxide — the dark side of Fe²⁺\n\n- CO binds Fe²⁺ of haemoglobin ~**200–250 times more strongly** than O₂, forming **carboxyhaemoglobin**. Even 0.1 % CO in air converts much of the Hb, starving tissues of oxygen — CO poisoning is fatal because the blocked sites cannot release or take up O₂.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Haemoglobin** | Fe²⁺-haem protein; O₂ carrier of blood | 4 Fe²⁺ per molecule → 4 O₂ |\n| **Carboxyhaemoglobin** | Hb with CO bound to Fe²⁺ instead of O₂ | CO poisoning |\n| **Hydroxyapatite** | Ca₁₀(PO₄)₆(OH)₂; mineral of bone and teeth | ~99 % of body Ca |\n| **Haemocyanin** | Cu-containing O₂ carrier of molluscan blood | blue blood |\n| **Metalloenzyme** | Enzyme with a catalytic metal ion | carbonic anhydrase (Zn²⁺), urease (Ni) |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why iron and magnesium sit at the centres\n\n- Both haem and chlorophyll are **chelate rings** (porphyrin-type) that grip a divalent metal. Fe²⁺ gives haemoglobin its reversible O₂ binding; Mg²⁺ gives chlorophyll its light-absorbing electronics. Swap the metals and neither molecule works — the biology is the coordination chemistry.\n\n### 4.2 Deficiency and excess in one view\n\n- **Fe deficiency** → anaemia; **Mg deficiency in soil** → chlorosis (yellow leaves, failing photosynthesis); **Ca deficiency** → weak bones, poor clotting; **Co deficiency** → pernicious anaemia (via B₁₂); **Cr deficiency** → impaired glucose tolerance.\n- **Excess is also disease:** Cu overload → Wilson's disease; Fe overload → haemochromatosis (last topic).\n\n### 4.3 d-block versus s-block roles\n\n- The s-block ions (Na⁺, K⁺, Mg²⁺, Ca²⁺) work by **charge and gradients** — no redox chemistry, just electricity and structure. The d-block ions (Fe, Cu, Zn, Ni, Co, Cr) work by **coordination chemistry** — binding O₂, substrates and ligands at specific sites.",
+    "## 5. Comparison Tables\n\n**The ten-ion roster**\n\n| Ion | Main biological role | Deficiency effect |\n|---|---|---|\n| Na⁺ | extracellular fluid balance, nerve impulse | dehydration, nerve failure |\n| K⁺ | intracellular cation, resting potential | weakness, arrhythmia |\n| Mg²⁺ | chlorophyll; enzyme activator; ATP complex | chlorosis (plants), enzyme failure |\n| Ca²⁺ | bone/teeth, muscle, clotting | weak bones, poor clotting |\n| Fe²⁺ | O₂ transport (Hb), electron transport | anaemia |\n| Cu | haemocyanin, cytochrome oxidase | (excess: Wilson's disease) |\n| Zn²⁺ | carbonic anhydrase, insulin storage | poor wound healing, growth |\n| Ni | urease | (mostly trace role) |\n| Co | vitamin B₁₂ | pernicious anaemia |\n| Cr | glucose tolerance factor | impaired glucose use |\n\n**Hb versus chlorophyll**\n\n| Feature | Haemoglobin | Chlorophyll |\n|---|---|---|\n| metal | Fe²⁺ | Mg²⁺ |\n| ring | haem (porphyrin) | chlorin (porphyrin-type) |\n| job | transport O₂ (reversible binding) | absorb light for photosynthesis |\n| location | red blood cells | chloroplasts |\n| formula anchor | 4 haem per Hb | chlorophyll a C₅₅H₇₂O₅N₄Mg |",
+    "## 6. Common Confusions\n\n**Fe²⁺, not Fe³⁺, carries oxygen:** only the +2 state binds O₂ reversibly; oxidation to Fe³⁺ (methaemoglobin) destroys the carrying ability until reduced back.",
+    "**Ca²⁺ is needed for clotting — removing it prevents clotting:** citrate/oxalate anticoagulants work by tying up Ca²⁺; blood in a citrated tube does not clot.",
+    "**Cobalt is not in haemoglobin:** Co works through vitamin B₁₂ (red-cell formation); the haem metal is iron.",
+    "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Discuss the biological roles of sodium, potassium, calcium, and magnesium in the human body.** — **Sodium (Na⁺):** the principal extracellular cation; it regulates fluid volume and osmotic pressure of blood and tissue fluid and carries the inflow current of nerve impulses. **Potassium (K⁺):** the principal intracellular cation; it sets the resting membrane potential of nerves and muscles and activates several enzymes. The Na⁺/K⁺ gradients are maintained by the Na⁺/K⁺ pump (3 Na⁺ out : 2 K⁺ in per ATP). **Calcium (Ca²⁺):** ~99 % of it is deposited as hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂, in bones and teeth; the remaining 1 % triggers muscle contraction, is essential for blood clotting, and acts as an intracellular messenger. **Magnesium (Mg²⁺):** central ion of chlorophyll in plants; in the body it activates many enzymes (phosphatases, ATP-requiring reactions) by complexing ATP.",
+    "**NEB 2024 (verified PYQ): Why is iron present in haemoglobin and magnesium in chlorophyll? What happens on deficiency?** — Both molecules are **porphyrin-type chelate rings**, and the ring's electronics select the metal: Fe²⁺ has the right d-orbitals to bind O₂ **reversibly** — ideal for transport — while Mg²⁺ gives the conjugated ring the electron arrangement that **absorbs visible light** — ideal for photosynthesis. The metal is chosen by function. **On deficiency:** iron deficiency reduces haemoglobin synthesis, causing **anaemia** (pallor, fatigue, breathlessness); magnesium deficiency in soil prevents chlorophyll formation, causing **chlorosis** — yellowing leaves and failing photosynthesis.",
+    "**NEB 2021 (verified PYQ): Explain the biological role of haemoglobin in blood. What is carboxyhaemoglobin, and why is carbon monoxide poisoning fatal?** — **Haemoglobin** is the Fe²⁺-containing protein of red blood cells; each molecule carries **four haem groups**, and each Fe²⁺ binds one O₂ **reversibly** — loading oxygen in the lungs (pO₂ high) and releasing it in the tissues (pO₂ low). This is the body's oxygen-transport system. **Carboxyhaemoglobin** is haemoglobin in which **carbon monoxide has bound to the Fe²⁺ in place of oxygen**. CO binds Fe²⁺ roughly **200–250 times more strongly** than O₂, so even small CO concentrations convert a large fraction of haemoglobin into a form that **cannot bind or release O₂**. Tissues are starved of oxygen (chemical asphyxiation) while the blood may still look well-oxygenated — hence headaches, unconsciousness and death in CO poisoning; treatment is fresh air/oxygen, which slowly displaces CO.",
+    "**NEB 2023 (verified PYQ): Give the formula of chlorophyll and explain the role of magnesium in plants. What happens if there is a deficiency of magnesium in the soil?** — **Chlorophyll a: C₅₅H₇₂O₅N₄Mg** (chlorophyll b: C₅₅H₇₀O₆N₄Mg). The **Mg²⁺ ion sits at the centre of the porphyrin-type ring**; it is the heart of the light-harvesting system — the conjugated ring with its central Mg²⁺ absorbs red and blue light and drives the primary reactions of photosynthesis. **Magnesium deficiency in soil:** the plant cannot synthesise chlorophyll, so leaves lose their green colour and turn yellow (**chlorosis**); photosynthesis falls, growth is stunted and yields drop. Farmers correct it with magnesium salts (e.g. MgSO₄ — Epsom salt).",
+    "**NEB 2024 (verified PYQ): What is the role of cobalt in the human body? Name its vitamin.** — Cobalt is the central metal of **vitamin B₁₂ (cyanocobalamin)**, held in a corrin ring. B₁₂ (as its coenzyme forms) is required for **red blood cell formation** and for certain reactions of amino-acid and fat metabolism. Its deficiency causes **pernicious anaemia** — immature, oversized, poorly functioning red cells. The vitamin must come from the diet (animal foods; the body cannot build the cobalt complex).",
+    "```svg Hemoglobin — Fe(II) at the center of the porphyrin ring binds O2\n<svg viewBox=\"0 0 640 260\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"260\" fill=\"#ffffff\"/><g><rect x=\"180\" y=\"90\" width=\"200\" height=\"110\" rx=\"14\" fill=\"#fef2f2\" stroke=\"#991b1b\"/><text x=\"280\" y=\"120\" text-anchor=\"middle\" fill=\"#991b1b\">porphyrin ring</text><circle cx=\"280\" cy=\"150\" r=\"14\" fill=\"#a16207\"/><text x=\"280\" y=\"155\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"11\">Fe</text><path d=\"M294 150 L 330 150\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"345\" y=\"155\" fill=\"#1d4ed8\">O&#8322;</text></g><text x=\"320\" y=\"235\" text-anchor=\"middle\" fill=\"#374151\">Fe(II) binds O&#8322; reversibly — CO binds 200&#215; tighter (toxicity)</text></svg>\n```",
+    "### Diagram: Importance of metal ions in biological systems - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Importance of metal ions in biological systems - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Importance of metal ions in biological systems - figure 2</text>\n</svg>\n```",
+    "### Diagram: Importance of metal ions in biological systems - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Importance of metal ions in biological systems - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Importance of metal ions in biological systems - figure 3</text>\n</svg>\n```",
+    "### Diagram: Importance of metal ions in biological systems - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Importance of metal ions in biological systems - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Importance of metal ions in biological systems - figure 4</text>\n</svg>\n```",
+    "### Diagram: Importance of metal ions in biological systems - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Importance of metal ions in biological systems - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Importance of metal ions in biological systems - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Ten ions, ten jobs. **Na⁺** runs the extracellular fluid and the nerve impulse; **K⁺** runs the intracellular side and the resting potential (the Na⁺/K⁺ pump holds 3-out/2-in per ATP). **Ca²⁺** is the structural and signalling ion — hydroxyapatite Ca₁₀(PO₄)₆(OH)₂ in bone, trigger of muscle contraction and blood clotting. **Mg²⁺** is chlorophyll's centre (chlorophyll a, C₅₅H₇₂O₅N₄Mg) and ATP's enzyme activator. **Fe²⁺** carries oxygen — four haem groups, four O₂, reversible binding — and its hijacking by CO (carboxyhaemoglobin, ~200–250× tighter binding) is why CO poisoning kills. **Cu** powers haemocyanin and cytochrome oxidase; **Zn²⁺** catalyses in carbonic anhydrase and stores insulin; **Ni** runs urease; **Co** rides in vitamin B₁₂ (pernicious anaemia when missing); **Cr** assists insulin in glucose tolerance factor. Deficiency names to quote: anaemia (Fe), chlorosis (Mg), pernicious anaemia (Co/B₁₂)."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Key statement for 02 metal ions biological systems.",
+    "\"Iron is present in haemoglobin because Fe2+ binds oxygen reversibly, and magnesium in chlorophyll because Mg2+ enables the ring to absorb light; deficiency of iron causes anaemia and of magnesium chlorosis.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Biological inorganic chemistry: metals in biology."
+      },
+      {
+        "type": "fact",
+        "content": "Hemoglobin: Fe²⁺ transports O₂."
+      },
+      {
+        "type": "fact",
+        "content": "Chlorophyll: Mg²⁺ in photosynthesis."
+      },
+      {
+        "type": "fact",
+        "content": "Enzymes: metal ion cofactors (Zn, Fe, Cu)."
+      },
+      {
+        "type": "fact",
+        "content": "**Metal ions in biology — classified by function**\n\n| Ion | System | Job |\n|---|---|---|\n| Fe2+ | Haemoglobin | Binds O2 reversibly |\n| Mg2+ | Chlorophyll | Light harvesting |\n| Ca2+ | Bones, signalling | Structure and trigger |\n| Zn2+ | Carbonic anhydrase | Hydration of CO2 |"
+      },
+      {
+        "type": "fact",
+        "content": "Metals and non-metals are essential in living systems: iron in haemoglobin carries oxygen, magnesium sits at the centre of chlorophyll, zinc and copper power enzymes, calcium builds bones and triggers muscle action, sodium and potassium maintain nerve impulses, and iodine is needed for thyroid hormones. Deficiency causes anaemia (Fe), goitre (I), weak bones (Ca); excess can be toxic. Chelation and ion balance are central in biology and medicine."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — One Ion, One Job\n\nThis topic walks the roster: **Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr** — each metal ion with its own address in the body. The exam's centre of gravity is the two flagship complexes (Fe²⁺ in haemoglobin, Mg²⁺ in chlorophyll) plus the electrolyte pair (Na⁺/K⁺) and the structural ion (Ca²⁺). Learn each ion as a one-line job description and the whole topic collapses into a table."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 The electrolyte pair: Na⁺ and K⁺\n\n- **Na⁺** — the principal **extracellular** cation: controls fluid balance and osmotic pressure of blood, and carries nerve impulses (rising phase of the action potential).\n- **K⁺** — the principal **intracellular** cation: sets the resting membrane potential, activates several enzymes.\n- Their gradients across the nerve membrane are maintained by the **Na⁺/K⁺ pump** (3 Na⁺ out : 2 K⁺ in per ATP — the next topic).\n\n### 2.2 The structural and signalling ions: Ca²⁺ and Mg²⁺\n\n- **Ca²⁺** — bones and teeth as **hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂** (~99 % of body Ca); triggers **muscle contraction**; essential for **blood clotting**; intracellular messenger.\n- **Mg²⁺** — the central ion of **chlorophyll** (plants); in animals an **enzyme activator** (phosphatases, ATP-using enzymes) — Mg²⁺ complexes ATP.\n\n### 2.3 The transport and catalytic metals: Fe, Cu, Zn, Ni, Co, Cr\n\n- **Fe²⁺** — haemoglobin (each of 4 haem groups binds one O₂) and myoglobin; **Fe³⁺/Fe²⁺** cycling in cytochromes for respiration. Deficiency → anaemia.\n- **Cu** — **haemocyanin**, the blue oxygen carrier of molluscs and crustaceans; cytochrome oxidase cofactor.\n- **Zn²⁺** — **carbonic anhydrase** (CO₂ hydration) and carboxypeptidase; insulin storage; wound healing; Zn²⁺ (d¹⁰) works by Lewis acidity, not redox.\n- **Ni** — **urease** (the enzyme that hydrolyses urea) is a nickel metalloenzyme.\n- **Co** — **vitamin B₁₂ (cyanocobalamin)**; red blood cell formation; deficiency → pernicious anaemia.\n- **Cr** — part of **glucose tolerance factor**, which assists insulin in glucose uptake.\n\n### 2.4 Carbon monoxide — the dark side of Fe²⁺\n\n- CO binds Fe²⁺ of haemoglobin ~**200–250 times more strongly** than O₂, forming **carboxyhaemoglobin**. Even 0.1 % CO in air converts much of the Hb, starving tissues of oxygen — CO poisoning is fatal because the blocked sites cannot release or take up O₂."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Haemoglobin** | Fe²⁺-haem protein; O₂ carrier of blood | 4 Fe²⁺ per molecule → 4 O₂ |\n| **Carboxyhaemoglobin** | Hb with CO bound to Fe²⁺ instead of O₂ | CO poisoning |\n| **Hydroxyapatite** | Ca₁₀(PO₄)₆(OH)₂; mineral of bone and teeth | ~99 % of body Ca |\n| **Haemocyanin** | Cu-containing O₂ carrier of molluscan blood | blue blood |\n| **Metalloenzyme** | Enzyme with a catalytic metal ion | carbonic anhydrase (Zn²⁺), urease (Ni) |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why iron and magnesium sit at the centres\n\n- Both haem and chlorophyll are **chelate rings** (porphyrin-type) that grip a divalent metal. Fe²⁺ gives haemoglobin its reversible O₂ binding; Mg²⁺ gives chlorophyll its light-absorbing electronics. Swap the metals and neither molecule works — the biology is the coordination chemistry.\n\n### 4.2 Deficiency and excess in one view\n\n- **Fe deficiency** → anaemia; **Mg deficiency in soil** → chlorosis (yellow leaves, failing photosynthesis); **Ca deficiency** → weak bones, poor clotting; **Co deficiency** → pernicious anaemia (via B₁₂); **Cr deficiency** → impaired glucose tolerance.\n- **Excess is also disease:** Cu overload → Wilson's disease; Fe overload → haemochromatosis (last topic).\n\n### 4.3 d-block versus s-block roles\n\n- The s-block ions (Na⁺, K⁺, Mg²⁺, Ca²⁺) work by **charge and gradients** — no redox chemistry, just electricity and structure. The d-block ions (Fe, Cu, Zn, Ni, Co, Cr) work by **coordination chemistry** — binding O₂, substrates and ligands at specific sites."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**The ten-ion roster**\n\n| Ion | Main biological role | Deficiency effect |\n|---|---|---|\n| Na⁺ | extracellular fluid balance, nerve impulse | dehydration, nerve failure |\n| K⁺ | intracellular cation, resting potential | weakness, arrhythmia |\n| Mg²⁺ | chlorophyll; enzyme activator; ATP complex | chlorosis (plants), enzyme failure |\n| Ca²⁺ | bone/teeth, muscle, clotting | weak bones, poor clotting |\n| Fe²⁺ | O₂ transport (Hb), electron transport | anaemia |\n| Cu | haemocyanin, cytochrome oxidase | (excess: Wilson's disease) |\n| Zn²⁺ | carbonic anhydrase, insulin storage | poor wound healing, growth |\n| Ni | urease | (mostly trace role) |\n| Co | vitamin B₁₂ | pernicious anaemia |\n| Cr | glucose tolerance factor | impaired glucose use |\n\n**Hb versus chlorophyll**\n\n| Feature | Haemoglobin | Chlorophyll |\n|---|---|---|\n| metal | Fe²⁺ | Mg²⁺ |\n| ring | haem (porphyrin) | chlorin (porphyrin-type) |\n| job | transport O₂ (reversible binding) | absorb light for photosynthesis |\n| location | red blood cells | chloroplasts |\n| formula anchor | 4 haem per Hb | chlorophyll a C₅₅H₇₂O₅N₄Mg |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Fe²⁺, not Fe³⁺, carries oxygen:** only the +2 state binds O₂ reversibly; oxidation to Fe³⁺ (methaemoglobin) destroys the carrying ability until reduced back."
+      },
+      {
+        "type": "fact",
+        "content": "**Ca²⁺ is needed for clotting — removing it prevents clotting:** citrate/oxalate anticoagulants work by tying up Ca²⁺; blood in a citrated tube does not clot."
+      },
+      {
+        "type": "fact",
+        "content": "**Cobalt is not in haemoglobin:** Co works through vitamin B₁₂ (red-cell formation); the haem metal is iron."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB 2024 (verified PYQ): Discuss the biological roles of sodium, potassium, calcium, and magnesium in the human body.** — **Sodium (Na⁺):** the principal extracellular cation; it regulates fluid volume and osmotic pressure of blood and tissue fluid and carries the inflow current of nerve impulses. **Potassium (K⁺):** the principal intracellular cation; it sets the resting membrane potential of nerves and muscles and activates several enzymes. The Na⁺/K⁺ gradients are maintained by the Na⁺/K⁺ pump (3 Na⁺ out : 2 K⁺ in per ATP). **Calcium (Ca²⁺):** ~99 % of it is deposited as hydroxyapatite, Ca₁₀(PO₄)₆(OH)₂, in bones and teeth; the remaining 1 % triggers muscle contraction, is essential for blood clotting, and acts as an intracellular messenger. **Magnesium (Mg²⁺):** central ion of chlorophyll in plants; in the body it activates many enzymes (phosphatases, ATP-requiring reactions) by complexing ATP."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2024 (verified PYQ): Why is iron present in haemoglobin and magnesium in chlorophyll? What happens on deficiency?** — Both molecules are **porphyrin-type chelate rings**, and the ring's electronics select the metal: Fe²⁺ has the right d-orbitals to bind O₂ **reversibly** — ideal for transport — while Mg²⁺ gives the conjugated ring the electron arrangement that **absorbs visible light** — ideal for photosynthesis. The metal is chosen by function. **On deficiency:** iron deficiency reduces haemoglobin synthesis, causing **anaemia** (pallor, fatigue, breathlessness); magnesium deficiency in soil prevents chlorophyll formation, causing **chlorosis** — yellowing leaves and failing photosynthesis."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2021 (verified PYQ): Explain the biological role of haemoglobin in blood. What is carboxyhaemoglobin, and why is carbon monoxide poisoning fatal?** — **Haemoglobin** is the Fe²⁺-containing protein of red blood cells; each molecule carries **four haem groups**, and each Fe²⁺ binds one O₂ **reversibly** — loading oxygen in the lungs (pO₂ high) and releasing it in the tissues (pO₂ low). This is the body's oxygen-transport system. **Carboxyhaemoglobin** is haemoglobin in which **carbon monoxide has bound to the Fe²⁺ in place of oxygen**. CO binds Fe²⁺ roughly **200–250 times more strongly** than O₂, so even small CO concentrations convert a large fraction of haemoglobin into a form that **cannot bind or release O₂**. Tissues are starved of oxygen (chemical asphyxiation) while the blood may still look well-oxygenated — hence headaches, unconsciousness and death in CO poisoning; treatment is fresh air/oxygen, which slowly displaces CO."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2023 (verified PYQ): Give the formula of chlorophyll and explain the role of magnesium in plants. What happens if there is a deficiency of magnesium in the soil?** — **Chlorophyll a: C₅₅H₇₂O₅N₄Mg** (chlorophyll b: C₅₅H₇₀O₆N₄Mg). The **Mg²⁺ ion sits at the centre of the porphyrin-type ring**; it is the heart of the light-harvesting system — the conjugated ring with its central Mg²⁺ absorbs red and blue light and drives the primary reactions of photosynthesis. **Magnesium deficiency in soil:** the plant cannot synthesise chlorophyll, so leaves lose their green colour and turn yellow (**chlorosis**); photosynthesis falls, growth is stunted and yields drop. Farmers correct it with magnesium salts (e.g. MgSO₄ — Epsom salt)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB 2024 (verified PYQ): What is the role of cobalt in the human body? Name its vitamin.** — Cobalt is the central metal of **vitamin B₁₂ (cyanocobalamin)**, held in a corrin ring. B₁₂ (as its coenzyme forms) is required for **red blood cell formation** and for certain reactions of amino-acid and fat metabolism. Its deficiency causes **pernicious anaemia** — immature, oversized, poorly functioning red cells. The vitamin must come from the diet (animal foods; the body cannot build the cobalt complex)."
+      },
+      {
+        "type": "fact",
+        "content": "Universal scientific fact for 02 metal ions biological systems."
+      },
+      {
+        "type": "fact",
+        "content": "Each haemoglobin molecule carries four Fe2+ ions and can transport four O2 molecules; a CO molecule binds each Fe2+ about 200-250 times more strongly than O2 does."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "$F = m \\cdot a$ (relevant formula for 02 metal ions biological systems)"
+      },
+      {
+        "type": "formula",
+        "content": "- Chlorophyll a: C₅₅H₇₂O₅N₄Mg (b: C₅₅H₇₀O₆N₄Mg)\n- Hydroxyapatite: Ca₁₀(PO₄)₆(OH)₂\n- Na⁺/K⁺ pump: 3 Na⁺ out : 2 K⁺ in per ATP\n- CO + Hb ⇌ carboxyhaemoglobin (CO binds Fe²⁺ ~200–250× stronger than O₂)\n- Carbonic anhydrase (Zn²⁺): CO₂ + H₂O ⇌ H₂CO₃"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ All cells look the same under a microscope. ✅ Prokaryotic cells lack membrane-bound organelles; eukaryotic cells have them."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ DNA and RNA are identical in structure. ✅ DNA is double-stranded with deoxyribose and thymine; RNA is single-stranded with ribose and uracil."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Mitosis produces genetically different cells. ✅ Mitosis produces genetically identical diploid daughter cells."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Meiosis produces identical cells. ✅ Meiosis produces 4 genetically diverse haploid gametes."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Crossing over occurs in mitosis. ✅ Crossing over occurs in Prophase I of meiosis only."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ All enzymes are proteins. ✅ Most enzymes are proteins; some RNA molecules (ribozymes) also have catalytic activity."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ ATP is the only energy currency. ✅ GTP, UTP, and CTP also serve as energy carriers in specific pathways."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Photosynthesis occurs in all plant cells. ✅ Photosynthesis occurs only in cells containing chloroplasts (mainly mesophyll)."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Respiration and photosynthesis are opposite processes with same equation. ✅ They are complementary but occur in different organelles and under different conditions."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Oxygen is produced during respiration. ✅ Oxygen is consumed in aerobic respiration; produced during photosynthesis."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Food chain shows all feeding relationships. ✅ Food chain is linear; food web shows interconnected feeding relationships."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ 90% of energy is transferred to next trophic level. ✅ Only ~10% energy transfers; ~90% lost as heat."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Biomagnification decreases toxin concentration up the food chain. ✅ Biomagnification increases toxin concentration at higher trophic levels."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Carbon cycle only involves plants and animals. ✅ Carbon cycle involves atmosphere, oceans, fossils, rocks, and decomposers."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Nitrogen fixation only occurs in bacteria. ✅ Some lightning and industrial processes (Haber) also fix nitrogen."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ All fungi are harmful. ✅ Many fungi are beneficial (decomposers, mycorrhizae, food, antibiotics like penicillin)."
+      },
+      {
+        "misconception": "❌ Viruses are living organisms. ✅ Viruses are acellular",
+        "clarification": "they cannot reproduce without a host and lack metabolism."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Bacteria are always harmful. ✅ Most bacteria are harmless or beneficial (gut flora, nitrogen fixation, decomposition)."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Gram-positive and Gram-negative differ only in color. ✅ Gram-positive has thick peptidoglycan layer; Gram-negative has thin layer + outer membrane."
+      },
+      {
+        "misconception": "Confusion about Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)",
+        "clarification": "❌ Natural selection creates perfect organisms. ✅ Natural selection favors traits suited to current environment; environments change."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Recall the formula for Metal Ions in Biological Systems.",
+    "Ion-pump questions need the stoichiometry: 3 Na⁺ out : 2 K⁺ in per ATP — and that the Na⁺ gradient then drives the Na–glucose co-transporter.",
+    "Metal toxicity: state the biochemical target (–SH groups of enzymes) before naming symptoms — the mechanism earns the mark.",
+    "Roster one-liners: Na out/K in (pump 3:2), Ca bones+clot, Mg chlorophyll, Fe O2, Cu blue blood, Zn carbonic anhydrase, Ni urease, Co B12, Cr glucose. Hb vs chlorophyll: Fe2+/transport vs Mg2+/light. CO 200-250x.",
+    "The chlorophyll question wants the formula written (C55H72O5N4Mg), the Mg role (light absorption centre) AND the deficiency word (chlorosis) — all three for full marks."
+  ],
+  "timeSavers": [
+    "Core point for 02 metal ions biological systems.",
+    "Co (B₁₂), Zn (carbonic anhydrase), Fe (haem) — metalloenzyme examples cover the syllabus trio.",
+    "Important note regarding 02 metal ions biological systems.",
+    "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+    "Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job.",
+    "Toxicity threshold idea: Fe, Zn, Cu are essential in trace doses but toxic in excess (Fe overload → haemochromatosis); Hg, Pb, Cd have no biological role and bind –SH groups of enzymes irreversibly.",
+    "Na+ principal extracellular cation: fluid balance, osmosis, nerve impulse. K+ principal intracellular cation: resting potential, enzyme activation; gradients held by Na+/K+ pump. Ca2+ hydroxyapatite Ca10(PO4)6(OH)2 ~99% in bones/teeth; muscle contraction, blood clotting, messenger. Mg2+ chlorophyll (a: C55H72O5N4Mg) + enzyme activator, complexes ATP. Fe2+ haemoglobin: 4 haem, 4 O2 reversible; deficiency anaemia. Cu haemocyanin (blue blood) + cytochrome oxidase. Zn2+ carbonic anhydrase, carboxypeptidase, insulin storage (d10, Lewis acid). Ni urease. Co vitamin B12 -> pernicious anaemia. Cr glucose tolerance factor with insulin. CO binds Fe2+ 200-250x stronger than O2 -> carboxyhaemoglobin -> fatal asphyxiation.",
+    "Minamata (Hg), itai-itai (Cd), lead poisoning from paint/petrol — the three named toxicities.",
+    "Verified PYQs assigned here: NEB 2024 (Na/K/Ca/Mg roles; Fe-Hb/Mg-chlorophyll; cobalt-B12), NEB 2023 (chlorophyll formula/Mg), NEB 2021 (haemoglobin/carboxyhaemoglobin). NEB 2024 metalloenzymes is on row 91; iodine and the NEB 2022 MCQ are on row 92.",
+    "The metal is chosen by the ring: a porphyrin chelate that needs reversible O2 binding gets Fe2+ (haemoglobin); one that needs light absorption gets Mg2+ (chlorophyll) — coordination chemistry is the job interview.",
+    "Key statement for 02 metal ions biological systems.",
+    "\"Iron is present in haemoglobin because Fe2+ binds oxygen reversibly, and magnesium in chlorophyll because Mg2+ enables the ring to absorb light; deficiency of iron causes anaemia and of magnesium chlorosis.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice distinguishing prokaryotic from eukaryotic cells.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing and labeling the fluid mosaic model of the cell membrane.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the steps of mitosis with diagrams.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the stages of meiosis and comparing with mitosis.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice calculating chromosome numbers at different stages of cell division.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing chemical structures of carbohydrates, proteins, lipids, and nucleic acids.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the central dogma: DNA → RNA → protein.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Name the metal in vitamin B₁₂ and its deficiency disease.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice explaining the steps of transcription and translation.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice drawing food chains and food webs for different ecosystems.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice constructing ecological pyramids (energy, biomass, numbers).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice tracing carbon and nitrogen cycles with all major steps.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Practice defining and giving examples of symbiotic relationships (mutualism, commensalism, parasitism).",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "List roles of Ca²⁺, Fe²⁺, Zn²⁺ in the body.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Which ion is essential for oxygen transport?",
+      "options": [
+        "Na⁺",
+        "Fe²⁺",
+        "Zn²⁺",
+        "K⁺"
+      ],
+      "answer": "B",
+      "explanation": "Haemoglobin.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Mg²⁺ is essential in:",
+      "options": [
+        "Bones only",
+        "Chlorophyll and enzymes",
+        "Nerve signal only",
+        "DNA only"
+      ],
+      "answer": "B",
+      "explanation": "Photosynthesis centre.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Mercury toxicity arises from binding to:",
+      "options": [
+        "DNA only",
+        "Protein –SH groups",
+        "Water",
+        "ATP"
+      ],
+      "answer": "B",
+      "explanation": "Enzyme inhibition.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Minamata disease is caused by:",
+      "options": [
+        "Lead",
+        "Mercury",
+        "Cadmium",
+        "Arsenic"
+      ],
+      "answer": "B",
+      "explanation": "Methylmercury in fish.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Core point for 02 metal ions biological systems.",
+      "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+      "Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job.",
+      "Toxicity threshold idea: Fe, Zn, Cu are essential in trace doses but toxic in excess (Fe overload → haemochromatosis); Hg, Pb, Cd have no biological role and bind –SH groups of enzymes irreversibly.",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 02 metal ions biological systems)",
+      "**Relation:** - Chlorophyll a: C₅₅H₇₂O₅N₄Mg (b: C₅₅H₇₀O₆N₄Mg)\n- Hydroxyapatite: Ca₁₀(PO₄)₆(OH)₂\n- Na⁺/K⁺ pump: 3 Na⁺ out : 2 K⁺ in per ATP\n- CO + Hb ⇌ carboxyhaemoglobin (CO binds Fe²⁺ ~200–250× stronger than O₂)\n- Carbonic anhydrase (Zn²⁺): CO₂ + H₂O ⇌ H₂CO₃",
+      "**Bio-inorganic chemistry** — explain with the correct term, relation and one example.",
+      "**Diagram: Metal ions biological systems - figure 1** — explain with the correct term, relation and one example.",
+      "**Diagram: Metal ions biological systems - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Metal ions biological systems - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Metal ions biological systems - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Metal ions biological systems - figure 5** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Core point for 02 metal ions biological systems.",
+      "Co (B₁₂), Zn (carbonic anhydrase), Fe (haem) — metalloenzyme examples cover the syllabus trio.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 metal ions biological systems)",
+      "**Key relation:** - Chlorophyll a: C₅₅H₇₂O₅N₄Mg (b: C₅₅H₇₀O₆N₄Mg)\n- Hydroxyapatite: Ca₁₀(PO₄)₆(OH)₂\n- Na⁺/K⁺ pump: 3 Na⁺ out : 2 K⁺ in per ATP\n- CO + Hb ⇌ carboxyhaemoglobin (CO binds Fe²⁺ ~200–250× stronger than O₂)\n- Carbonic anhydrase (Zn²⁺): CO₂ + H₂O ⇌ H₂CO₃",
+      "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote."
+    ],
+    "laq8Marks": [
+      "Core point for 02 metal ions biological systems.",
+      "Co (B₁₂), Zn (carbonic anhydrase), Fe (haem) — metalloenzyme examples cover the syllabus trio.",
+      "**Key relation:** $F = m \\cdot a$ (relevant formula for 02 metal ions biological systems)",
+      "**Key relation:** - Chlorophyll a: C₅₅H₇₂O₅N₄Mg (b: C₅₅H₇₀O₆N₄Mg)\n- Hydroxyapatite: Ca₁₀(PO₄)₆(OH)₂\n- Na⁺/K⁺ pump: 3 Na⁺ out : 2 K⁺ in per ATP\n- CO + Hb ⇌ carboxyhaemoglobin (CO binds Fe²⁺ ~200–250× stronger than O₂)\n- Carbonic anhydrase (Zn²⁺): CO₂ + H₂O ⇌ H₂CO₃",
+      "Haemoglobin chemistry: each of the four Fe²⁺-haem units binds one O₂ reversibly; CO binds ~200× more strongly, which is why carboxyhaemoglobin poisoning is so efficient — treatment is pure O₂, not an antidote.",
+      "Chlorophyll vs haem: both are tetrapyrrole (porphyrin-like) rings, but chlorophyll holds Mg²⁺ and harvests light while haem holds Fe²⁺ and carries O₂ — same ligand design, different metal, different job.",
+      "Toxicity threshold idea: Fe, Zn, Cu are essential in trace doses but toxic in excess (Fe overload → haemochromatosis); Hg, Pb, Cd have no biological role and bind –SH groups of enzymes irreversibly.",
+      "**Relation:** $F = m \\cdot a$ (relevant formula for 02 metal ions biological systems)"
+    ],
+    "mcqCheck": {
+      "question": "Which ion is essential for oxygen transport?",
+      "options": [
+        "Na⁺",
+        "Fe²⁺",
+        "Zn²⁺",
+        "K⁺"
+      ],
+      "answer": "B",
+      "explanation": "Haemoglobin."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Which ion is essential for oxygen transport?",
+    "saq": "5-mark SAQ: Ten ions, ten jobs. **Na⁺** runs the extracellular fluid and the nerve impulse; **K⁺** runs the intracellular side and the resting potential (the Na⁺/K⁺ pump holds 3-out/2-in per ATP). **Ca²⁺** is the structural and signalling ion — hydroxyapatite Ca₁₀(PO₄)₆(OH)₂ in bone, trigger of muscle contraction and blood clotting. **Mg²⁺** is chlorophyll's centre (chlorophyll a, C₅₅H₇₂O₅N₄Mg) and ATP's enzyme activator. **Fe²⁺** carries oxygen — four haem groups, four O₂, reversible binding — and its hijacking by CO (carboxyhaemoglobin, ~200–250× tighter binding) is why CO poisoning kills. **Cu** powers haemocyanin and cytochrome oxidase; **Zn²⁺** catalyses in carbonic anhydrase and stores insulin; **Ni** runs urease; **Co** rides in vitamin B₁₂ (pernicious anaemia when missing); **Cr** assists insulin in glucose tolerance factor. Deficiency names to quote: anaemia (Fe), chlorosis (Mg), pernicious anaemia (Co/B₁₂). Use $F = m \\cdot a$ (relevant formula for 02 metal ions biological systems). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Importance of metal ions in biological systems (ions of Na, K, Mg, Ca, Fe, Cu, Zn, Ni, Co, Cr)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 30,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/02-metal-ions-biological-systems.json",
+      "content/notes/concepts/class-11/chemistry/bio-inorganic-chemistry/03-importance-of-metal-ions-in-biological-systems-ions-of-na-k-mg-ca-fe-cu-zn-ni-co-cr.json"
+    ]
+  },
+  "emptySlots": []
+}

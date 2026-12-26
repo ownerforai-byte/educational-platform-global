@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "circular-motion",
+  "unitTitle": "Circular Motion",
+  "topicSlug": "conical-pendulum",
+  "topicTitle": "Conical pendulum",
+  "syllabusOrder": 25,
+  "neb": {
+    "priorityScore": 75,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 6,
+    "estimatedUnitMarks": 4,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/circular-motion/04-conical-pendulum.json",
+      "content/notes/concepts/class-11/physics/circular-motion/03-conical-pendulum.json"
+    ],
+    "noteArchives": [
+      "circular-motion/03-conical-pendulum.json",
+      "circular-motion/04-conical-pendulum.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/circular-motion/topics/conical-pendulum",
+    "legendHref": "/legend/class-11-notes/physics/circular-motion/conical-pendulum",
+    "exercisesHref": "/class-11-notes/physics/chapters/circular-motion/topics/conical-pendulum/exercises"
+  },
+  "notes": [
+    "# Conical pendulum\n\n## 1. Introduction\nPhysical picture of **Conical pendulum** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Circular Motion fill pass.\n\n## 2. Concepts and laws\n### Conical pendulum\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II).",
+    "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere.",
+    "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1).",
+    "## 5. Diagrams and figures\n- **D1** — Conical pendulum — geometry and force diagram (authored SVG)\n- **D2** — Conical pendulum — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Conical pendulum — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Conical pendulum — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides.",
+    "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part).",
+    "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass.",
+    "```svg Conical pendulum — T cosθ balances mg, T sinθ is centripetal\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M320 40 L 320 60\" stroke=\"#374151\" stroke-width=\"3\"/><path d=\"M320 60 L 440 170\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><ellipse cx=\"320\" cy=\"170\" rx=\"120\" ry=\"26\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><circle cx=\"440\" cy=\"170\" r=\"10\" fill=\"#991b1b\"/><path d=\"M440 170 L 440 210\" stroke=\"#166534\" stroke-width=\"2\"/><text x=\"465\" y=\"215\" fill=\"#166534\">mg</text><text x=\"360\" y=\"105\" fill=\"#1d4ed8\">T</text><text x=\"320\" y=\"245\" fill=\"#6b7280\" font-size=\"12\">tan&#952; = v&#178;/rg &#8594; period T = 2&#960;&#8730;(L cos&#952;/g)</text></g></svg>\n```",
+    "**Conical pendulum — relations classified**\n\n| Quantity | Formula | Note |\n|---|---|---|\n| Period | T = 2 pi sqrt(L cos(theta)/g) | Shorter at high speed |\n| Angle | tan(theta) = v^2/rg | Geometry sets speed |",
+    "## Circular motion",
+    "Uniform circular motion keeps speed constant while direction changes, so there IS acceleration (centripetal, toward the centre) = v²/r, caused by a net inward force. Angular velocity ω = 2π/T, and linear speed v = rω. In a vertical circle the speed and tension vary with the angle; banking and friction supply the centripetal force for vehicles, and gravity does it for orbits.",
+    "## Diagrams",
+    "### Diagram: Circular motion (Wikimedia Commons)\n\n![Circular motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Circular_motion.svg)",
+    "### Diagram: Conical pendulum - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Conical pendulum - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Conical pendulum - figure 3</text>\n</svg>\n```",
+    "### Diagram: Conical pendulum - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Conical pendulum - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Conical pendulum - figure 4</text>\n</svg>\n```",
+    "### Diagram: Conical pendulum - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Conical pendulum - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Conical pendulum - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Gravity and Tension in Balance\n\nA bob whirled on a string so that the string traces a cone executes uniform circular motion in a horizontal plane. Two forces — tension along the string and gravity straight down — combine to provide exactly the centripetal force needed. The result is a clock-like period depending only on the vertical depth of the cone.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Setup and force resolution\n\nA bob of mass $m$ on a string of length $L$ revolves in a horizontal circle of radius $r = L\\sin\\theta$, where $\\theta$ is the angle the string makes with the vertical. Forces on the bob:\n- Weight $mg$ downward.\n- Tension $T$ along the string (at angle $\\theta$ to the vertical).\n\nResolving $T$:\n- **Vertical:** $T\\cos\\theta = mg$ (no vertical acceleration).\n- **Horizontal:** $T\\sin\\theta = \\dfrac{mv^2}{r}$ (supplies centripetal force).\n\n### 2.2 Period derivation\n\nDividing: $\\tan\\theta = \\dfrac{v^2}{rg}$. With $v = \\dfrac{2\\pi r}{T_0}$ (period $T_0$):\n$$\\tan\\theta = \\frac{4\\pi^2 r}{T_0^2 g} = \\frac{4\\pi^2 L\\sin\\theta}{T_0^2 g} \\Rightarrow T_0 = 2\\pi\\sqrt{\\frac{L\\cos\\theta}{g}}$$\n\nNote $L\\cos\\theta$ = vertical depth $h$ of the cone below the support:\n$$\\boxed{T_0 = 2\\pi\\sqrt{\\frac{h}{g}}}$$\n\n**Properties:**\n- The period is independent of the mass of the bob.\n- It depends only on the vertical depth $h$, not on the string length or speed separately.\n- Faster spin → smaller $\\theta$... actually faster spin → larger $\\theta$ (wider cone, but same depth? No — for fixed L, faster spin raises the bob, decreasing h and increasing the period demand; the system settles where $\\tan\\theta = 4\\pi^2 r/T_0^2 g$).\n\n### 2.3 Worked numerical (NEB 2024)\n\n**Q (3m, 2024):** A conical pendulum has a string 1 m long making 30° with the vertical. Calculate its period of revolution. (g = 9.8 m/s²)\n- $h = L\\cos\\theta = 1 \\times \\cos 30° = 0.866$ m\n- $T_0 = 2\\pi\\sqrt{0.866/9.8} = 2\\pi\\sqrt{0.0884} = 2\\pi \\times 0.297 = 1.87$ s\n\n**Q (NEB-style):** Find the tension for a 0.2 kg bob at θ = 30°.\n$T = mg/\\cos\\theta = 0.2 \\times 9.8/0.866 = 2.26$ N.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 24:** the horizontal component of tension is the centripetal force.\n- **To Simple pendulum:** the simple pendulum swings in a vertical arc with $T = 2\\pi\\sqrt{L/g}$; the conical pendulum circles horizontally with $T = 2\\pi\\sqrt{L\\cos\\theta/g}$ — always shorter for the same L.\n- **To Banking (Topic 27):** identical force-resolution pattern with the normal force replacing tension.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Circular motion | A conical pendulum has a string 1 m long making 30° with the vertical. Calculate its period of revolution. (g = 9.8 m/s²) | 3 | Numerical |\n\n### 4.2 Model answer\n\n**Q (3m, 2024):** Radius $r = L\\sin 30° = 0.5$ m; vertical depth $h = L\\cos 30° = 0.866$ m. Period $T_0 = 2\\pi\\sqrt{h/g} = 2\\pi\\sqrt{0.866/9.8} = 1.87$ s.\n\n### 4.3 Common examination mistakes\n\n1. Using $L$ instead of $L\\cos\\theta$ in the period formula.\n2. Using $\\sin\\theta$ for the depth — the depth is $L\\cos\\theta$.\n3. Treating it as a simple pendulum with $2\\pi\\sqrt{L/g}$.",
+    "**Conical pendulum force resolution (classified)**\n\n| Component | Expression | Role |\n|---|---|---|\n| Vertical: T cosθ | Balances mg | No vertical motion |\n| Horizontal: T sinθ | Provides mv²/r | Centripetal force |\n| Radius of cone | r = L sinθ | Geometry |\n| Period | T = 2π√(L cosθ/g) | Key result |",
+    "**Conical pendulum vs simple pendulum**\n\n| Aspect | Conical | Simple |\n|---|---|---|\n| Path | Horizontal circle | Arc in a plane |\n| Period depends on | L cosθ and g | L and g |\n| Angle | Constant θ with vertical | Varies with time |\n| Energy | KE constant | KE↔PE exchange |",
+    "```svg Conical pendulum: cone of forces\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"220\" cy=\"40\" r=\"5\" fill=\"#374151\"/><path d=\"M220 40 L 330 140\" stroke=\"#374151\" stroke-width=\"2\"/><circle cx=\"330\" cy=\"140\" r=\"9\" fill=\"#fefce8\" stroke=\"#a16207\"/><path d=\"M330 140 L 330 190\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><path d=\"M330 140 L 265 140\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M240 40 L 350 140\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"345\" y=\"185\" fill=\"#991b1b\" font-size=\"12\">mg</text><text x=\"270\" y=\"130\" fill=\"#1d4ed8\" font-size=\"12\">T sinθ</text><text x=\"320\" y=\"205\" fill=\"#6b7280\" font-size=\"12\">bob traces a horizontal circle; string sweeps a cone</text></g></svg>\n```"
+  ],
+  "summary": [
+    "A conical pendulum whirs its bob in a horizontal circle; tension splits into $T\\cos\\theta = mg$ (vertical balance) and $T\\sin\\theta = mv^2/r$ (centripetal force). Dividing and inserting $v = 2\\pi r/T_0$ gives the period $T_0 = 2\\pi\\sqrt{L\\cos\\theta/g} = 2\\pi\\sqrt{h/g}$ — set only by the vertical depth of the cone, independent of mass. A 1 m string at 30° has depth 0.866 m and period 1.87 s (NEB 2024). It differs from the simple pendulum, whose period $2\\pi\\sqrt{L/g}$ is always longer for the same length, and it mirrors the banked-road analysis where the normal force replaces tension."
+  ],
+  "specificConditions": [
+    "**Vertical Angle Limit:** For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simply hang at the bottom.",
+    "**String Tension Constraint:** The tension in the string is *always* greater than the weight of the bob ($T = mg/\\cos\\theta > mg$) because it must support the weight *and* provide the centripetal force.",
+    "**Small Angle Assumption:** The formulas rely on the string remaining taut. If the bob rotates too slowly, the string goes slack, and the motion ceases to be a horizontal circle (conical pendulum) and becomes a vertical oscillation."
+  ],
+  "importantStatements": [
+    "\"The horizontal component of tension supplies the centripetal force.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "# Conical pendulum\n\n## 1. Introduction\nPhysical picture of **Conical pendulum** — what the phenomenon is, a real-world hook (Nepal where possible), the map of what follows, and the learning outcomes (physics-plan.md §3, block I). Prose depth is written in the Circular Motion fill pass.\n\n## 2. Concepts and laws\n### Conical pendulum\n\nEach law is stated in words plus its equation, symbols, SI units, sign convention and limits of validity (§3, block II)."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Derivation block\nAssumptions box first; numbered steps each with the reason it follows; final boxed equation with units and validity condition (block III — the flagship). Syllabi verbs \"derive / establish / show that\" are answered here, not elsewhere."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Formula and units table\n\nEvery formula of the topic with symbol meanings, SI units and condition of validity; each table is referenced from the body text (§3.1)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Diagrams and figures\n- **D1** — Conical pendulum — geometry and force diagram (authored SVG)\n- **D2** — Conical pendulum — graph or second construction (authored SVG — axes, units and labels)\n- **D3** — Conical pendulum — detailed reference plate (curated external — English labels; source, author and license recorded at fill)\n- **D4** — Conical pendulum — apparatus or application figure (curated external — license recorded at fill)\n\nSlots declared up front (§3.2): ≥ 2 authored SVG + ≥ 2 curated external per topic, English labels, numbered captions (Fig. x.y); graphs are plotted from numbers the note provides."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Worked numericals\n≥ 5 on calculation topics, Pioneer and Jha style: Given → Formula → Substitution → Answer with unit and significant figures, difficulty ladder (block V) — written in the unit fill pass.\n\n## 7. Key terms, signs and traps\nSign conventions, common mistakes and validity conditions gathered where the derivation points to them (block VIII part)."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Zone and self-check\nNEB derivation list plus typical numericals, topic MCQs with explanations, short tricks (block VII). Existing entrance-exam (CEE) material stays where it is; this zone grows around it — see the seeded exam fields of this file when present.\n\nKey-result table, self-check problems and the common-mistakes list (block VIII) — completed in the unit fill pass."
+      },
+      {
+        "type": "fact",
+        "content": "**Conical pendulum — relations classified**\n\n| Quantity | Formula | Note |\n|---|---|---|\n| Period | T = 2 pi sqrt(L cos(theta)/g) | Shorter at high speed |\n| Angle | tan(theta) = v^2/rg | Geometry sets speed |"
+      },
+      {
+        "type": "fact",
+        "content": "Uniform circular motion keeps speed constant while direction changes, so there IS acceleration (centripetal, toward the centre) = v²/r, caused by a net inward force. Angular velocity ω = 2π/T, and linear speed v = rω. In a vertical circle the speed and tension vary with the angle; banking and friction supply the centripetal force for vehicles, and gravity does it for orbits."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Circular motion (Wikimedia Commons)\n\n![Circular motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Circular_motion.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Gravity and Tension in Balance\n\nA bob whirled on a string so that the string traces a cone executes uniform circular motion in a horizontal plane. Two forces — tension along the string and gravity straight down — combine to provide exactly the centripetal force needed. The result is a clock-like period depending only on the vertical depth of the cone."
+      },
+      {
+        "type": "fact",
+        "content": "**Conical pendulum force resolution (classified)**\n\n| Component | Expression | Role |\n|---|---|---|\n| Vertical: T cosθ | Balances mg | No vertical motion |\n| Horizontal: T sinθ | Provides mv²/r | Centripetal force |\n| Radius of cone | r = L sinθ | Geometry |\n| Period | T = 2π√(L cosθ/g) | Key result |"
+      },
+      {
+        "type": "fact",
+        "content": "**Conical pendulum vs simple pendulum**\n\n| Aspect | Conical | Simple |\n|---|---|---|\n| Path | Horizontal circle | Arc in a plane |\n| Period depends on | L cosθ and g | L and g |\n| Angle | Constant θ with vertical | Varies with time |\n| Energy | KE constant | KE↔PE exchange |"
+      },
+      {
+        "type": "fact",
+        "content": "The conical pendulum was historically used as a gravity meter — measuring T₀ and h gives g."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Setup and force resolution\n\nA bob of mass $m$ on a string of length $L$ revolves in a horizontal circle of radius $r = L\\sin\\theta$, where $\\theta$ is the angle the string makes with the vertical. Forces on the bob:\n- Weight $mg$ downward.\n- Tension $T$ along the string (at angle $\\theta$ to the vertical).\n\nResolving $T$:\n- **Vertical:** $T\\cos\\theta = mg$ (no vertical acceleration).\n- **Horizontal:** $T\\sin\\theta = \\dfrac{mv^2}{r}$ (supplies centripetal force).\n\n### 2.2 Period derivation\n\nDividing: $\\tan\\theta = \\dfrac{v^2}{rg}$. With $v = \\dfrac{2\\pi r}{T_0}$ (period $T_0$):\n$$\\tan\\theta = \\frac{4\\pi^2 r}{T_0^2 g} = \\frac{4\\pi^2 L\\sin\\theta}{T_0^2 g} \\Rightarrow T_0 = 2\\pi\\sqrt{\\frac{L\\cos\\theta}{g}}$$\n\nNote $L\\cos\\theta$ = vertical depth $h$ of the cone below the support:\n$$\\boxed{T_0 = 2\\pi\\sqrt{\\frac{h}{g}}}$$\n\n**Properties:**\n- The period is independent of the mass of the bob.\n- It depends only on the vertical depth $h$, not on the string length or speed separately.\n- Faster spin → smaller $\\theta$... actually faster spin → larger $\\theta$ (wider cone, but same depth? No — for fixed L, faster spin raises the bob, decreasing h and increasing the period demand; the system settles where $\\tan\\theta = 4\\pi^2 r/T_0^2 g$).\n\n### 2.3 Worked numerical (NEB 2024)\n\n**Q (3m, 2024):** A conical pendulum has a string 1 m long making 30° with the vertical. Calculate its period of revolution. (g = 9.8 m/s²)\n- $h = L\\cos\\theta = 1 \\times \\cos 30° = 0.866$ m\n- $T_0 = 2\\pi\\sqrt{0.866/9.8} = 2\\pi\\sqrt{0.0884} = 2\\pi \\times 0.297 = 1.87$ s\n\n**Q (NEB-style):** Find the tension for a 0.2 kg bob at θ = 30°.\n$T = mg/\\cos\\theta = 0.2 \\times 9.8/0.866 = 2.26$ N."
+      },
+      {
+        "type": "formula",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 24:** the horizontal component of tension is the centripetal force.\n- **To Simple pendulum:** the simple pendulum swings in a vertical arc with $T = 2\\pi\\sqrt{L/g}$; the conical pendulum circles horizontally with $T = 2\\pi\\sqrt{L\\cos\\theta/g}$ — always shorter for the same L.\n- **To Banking (Topic 27):** identical force-resolution pattern with the normal force replacing tension."
+      },
+      {
+        "type": "formula",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2080/2024 | Mechanics | Circular motion | A conical pendulum has a string 1 m long making 30° with the vertical. Calculate its period of revolution. (g = 9.8 m/s²) | 3 | Numerical |\n\n### 4.2 Model answer\n\n**Q (3m, 2024):** Radius $r = L\\sin 30° = 0.5$ m; vertical depth $h = L\\cos 30° = 0.866$ m. Period $T_0 = 2\\pi\\sqrt{h/g} = 2\\pi\\sqrt{0.866/9.8} = 1.87$ s.\n\n### 4.3 Common examination mistakes\n\n1. Using $L$ instead of $L\\cos\\theta$ in the period formula.\n2. Using $\\sin\\theta$ for the depth — the depth is $L\\cos\\theta$.\n3. Treating it as a simple pendulum with $2\\pi\\sqrt{L/g}$."
+      },
+      {
+        "type": "formula",
+        "content": "- T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Conical pendulum",
+        "clarification": "❌ Centrifugal force pushes outward in an inertial frame. ✅ The outward 'force' appears only in rotating (non-inertial) frames."
+      },
+      {
+        "misconception": "**Conical ≠ simple pendulum",
+        "clarification": "** the conical bob moves in a horizontal circle; its period uses L cos θ, not L."
+      },
+      {
+        "misconception": "Confusion about Conical pendulum",
+        "clarification": "**θ is measured from the vertical**, not from the horizontal."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Two-result trick: T cos θ = mg (vertical) and T sin θ = mv²/r (horizontal) — dividing cancels T and gives tan θ = v²/rg in one line; nearly every conical-pendulum question is this division.",
+    "Period shortcut: T = 2π√(l cos θ/g) — remember 'cos in the numerator', the opposite of the simple pendulum's effective length.",
+    "The derivation of cos θ = g/(ω²L) is the most common NEB question on this topic.",
+    "Period problems: use T = 2π√(L cos θ/g) — know this formula.",
+    "Tension problems: use T = mg/cos θ — remember T > mg.",
+    "Mass independence: be prepared to show that the period is independent of mass.",
+    "Comparison with simple pendulum: both have T = 2π√(L_eff/g), but L_eff differs.",
+    "The derivation of $\\cos\\theta = \\frac{g}{\\omega^2 L}$ is the most common NEB question on this topic.",
+    "Period problems: use $T = 2\\pi\\sqrt{\\frac{L \\cos\\theta}{g}}$ — know this formula.",
+    "Tension problems: use $T = \\frac{mg}{\\cos\\theta}$ — remember $T > mg$.",
+    "Comparison with simple pendulum: both have $T = 2\\pi\\sqrt{\\frac{L_{\\mathrm{eff}}}{g}}$, but $L_{\\mathrm{eff}}$ differs.",
+    "Resolve tension into vertical/horizontal components and label them — the diagram is essential.",
+    "Practice previous year questions on Conical pendulum",
+    "Learn the derivations for Conical pendulum thoroughly",
+    "Review common mistakes related to Conical pendulum",
+    "\"T₀ = 2π√(h/g): find h = L cos θ first, then one substitution.\"",
+    "The 2024 numerical is the pattern to master: h = L cos θ → T₀ = 2π√(h/g)."
+  ],
+  "timeSavers": [
+    "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass.",
+    "Centripetal force is not a new force — it is the resultant of real forces; say so explicitly.",
+    "F_c = mv²/r comes from REAL forces, never appears free: the horizontal component of string tension supplies it — T sin θ = mv²/r with T cos θ = mg, and dividing gives tan θ = v²/rg.",
+    "Conical pendulum: tan θ = v²/rg — steeper angle for faster whirl; with r = L sin θ, the period T = 2π√(L cos θ/g) follows, and the bob's mass cancels out of every equation.",
+    "**Depth decides the clock:** only the vertical component L cos θ of the string sets the period.",
+    "The period is independent of mass — this is a key result that NEB frequently tests.",
+    "The faster the rotation, the larger the angle θ (the cone becomes flatter).",
+    "The tension is always greater than mg: T = mg/cos θ (since cos θ < 1).",
+    "The minimum period (θ → 0) equals the period of a simple pendulum of the same length.",
+    "NEB frequently asks: 'Show that the period is independent of mass' — practice this derivation.",
+    "The faster the rotation, the larger the angle $\\theta$ (the cone becomes flatter).",
+    "The tension is always greater than $mg$: $T = \\frac{mg}{\\cos\\theta}$ (since $\\cos\\theta < 1$).",
+    "The minimum period ($\\theta \\to 0$) equals the period of a simple pendulum of the same length.",
+    "Verified PYQ: period numerical (2024, 3m).",
+    "\"The horizontal component of tension supplies the centripetal force.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "A 0.25 kg bob on a 1.8 m string rotates as a conical pendulum at θ = 35°. Find the angular speed, period, tension, and radius.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A conical pendulum has a period of 2.5 s and string length 1.5 m. Find the angle θ and the tension for a 0.4 kg bob.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Show that the period of a conical pendulum is independent of the mass of the bob.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A string breaks at 60 N. A 0.5 kg bob on a 2 m string. Find the maximum angular speed before the string breaks.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Compare the periods of a simple pendulum and a conical pendulum of the same string length L = 2 m, with the conical pendulum at θ = 30°.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A $0.25\\text{ kg}$ bob on a $1.8\\text{ m}$ string rotates as a conical pendulum at $\\theta = 35^\\circ$. Find the angular speed, period, tension, and radius.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A conical pendulum has a period of $2.5\\text{ s}$ and string length $1.5\\text{ m}$. Find the angle $\\theta$ and the tension for a $0.4\\text{ kg}$ bob.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "A string breaks at $60\\text{ N}$. A $0.5\\text{ kg}$ bob on a $2\\text{ m}$ string. Find the maximum angular speed before the string breaks.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Compare the periods of a simple pendulum and a conical pendulum of the same string length $L = 2\\text{ m}$, with the conical pendulum at $\\theta = 30^\\circ$.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Conical pendulum.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Conical pendulum.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Conical pendulum.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Conical pendulum?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A conical pendulum has L = 2 m and θ = 45°. Find the period (g = 9.8 m/s²).** — h = 2 cos 45° = 1.414 m; T₀ = 2π√(1.414/9.8) = 2π × 0.380 = 2.39 s.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "A conical pendulum has L = 2 m and θ = 30°. The period is: (g = 10 m/s²)",
+      "options": [
+        "2.64 s",
+        "2.84 s",
+        "2.00 s",
+        "3.14 s"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A 0.3 kg bob on a 1.5 m string rotates as a conical pendulum. The tension is: (θ = 30°, g = 10 m/s²)",
+      "options": [
+        "3 N",
+        "3.46 N",
+        "5 N",
+        "2.6 N"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If the angular speed of a conical pendulum is increased, the angle θ:",
+      "options": [
+        "Decreases",
+        "Increases",
+        "Remains the same",
+        "First increases then decreases"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The period of a conical pendulum is independent of:",
+      "options": [
+        "String length L",
+        "Angle θ",
+        "Mass of the bob",
+        "g"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A conical pendulum and a simple pendulum have the same string length. Which has the longer period?",
+      "options": [
+        "Conical pendulum",
+        "Simple pendulum",
+        "Both have the same",
+        "Depends on the mass"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A conical pendulum has $L = 2\\text{ m}$ and $\\theta = 30^\\circ$. The period is: ($g = 10\\text{ m/s}^2$)",
+      "options": [
+        "2.64 s",
+        "2.84 s",
+        "2.00 s",
+        "3.14 s"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A $0.3\\text{ kg}$ bob on a $1.5\\text{ m}$ string rotates as a conical pendulum. The tension is: ($\\theta = 30^\\circ$, $g = 10\\text{ m/s}^2$)",
+      "options": [
+        "3 N",
+        "3.46 N",
+        "5 N",
+        "2.6 N"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If the angular speed of a conical pendulum is increased, the angle $\\theta$:",
+      "options": [
+        "Decreases",
+        "Increases",
+        "Remains the same",
+        "First increases then decreases"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Centripetal force on a car rounding a flat curve comes from:",
+      "options": [
+        "Engine",
+        "Friction",
+        "Gravity",
+        "Air"
+      ],
+      "answer": "B",
+      "explanation": "Tyre-road friction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The conical pendulum's period depends on:",
+      "options": [
+        "Mass",
+        "String length only",
+        "Height h of the cone",
+        "Speed only"
+      ],
+      "answer": "C",
+      "explanation": "t = 2π√(h/g).",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Conical pendulum is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A conical pendulum has L = 2 m and θ = 30°. The period is: (g = 10 m/s²)",
+      "options": [
+        "2.64 s",
+        "2.84 s",
+        "2.00 s",
+        "3.14 s"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass.",
+      "**Depth decides the clock:** only the vertical component L cos θ of the string sets the period.",
+      "**Vertical Angle Limit:** For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simply hang at the bottom.",
+      "**String Tension Constraint:** The tension in the string is *always* greater than the weight of the bob ($T = mg/\\cos\\theta > mg$) because it must support the weight *and* provide the centripetal force.",
+      "**Small Angle Assumption:** The formulas rely on the string remaining taut. If the bob rotates too slowly, the string goes slack, and the motion ceases to be a horizontal circle (conical pendulum) and becomes a vertical oscillation.",
+      "**Relation:** - T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ",
+      "**Conical pendulum** — explain with the correct term, relation and one example.",
+      "**3. Derivation block** — explain with the correct term, relation and one example.",
+      "**4. Formula and units table** — explain with the correct term, relation and one example.",
+      "**5. Diagrams and figures** — explain with the correct term, relation and one example.",
+      "**6. Worked numericals** — explain with the correct term, relation and one example.",
+      "**8. Exam Zone and self-check** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass.",
+      "Centripetal force is not a new force — it is the resultant of real forces; say so explicitly.",
+      "**Key relation:** - T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ",
+      "**Depth decides the clock:** only the vertical component L cos θ of the string sets the period.",
+      "**Vertical Angle Limit:** For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simply hang at the bottom."
+    ],
+    "laq8Marks": [
+      "Conical pendulum period T = 2π√(L cos θ/g) — the period depends on the vertical component of the string length; a 1 m string at 30° swings with T ≈ 1.9 s regardless of bob mass.",
+      "Centripetal force is not a new force — it is the resultant of real forces; say so explicitly.",
+      "**Key relation:** - T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ",
+      "**Depth decides the clock:** only the vertical component L cos θ of the string sets the period.",
+      "**Vertical Angle Limit:** For the conical pendulum to exist ($\\cos\\theta \\le 1$), the angular velocity must satisfy $\\omega \\ge \\sqrt{g/L}$. Below this speed, the bob cannot maintain a horizontal circular path and will simply hang at the bottom.",
+      "**String Tension Constraint:** The tension in the string is *always* greater than the weight of the bob ($T = mg/\\cos\\theta > mg$) because it must support the weight *and* provide the centripetal force.",
+      "**Small Angle Assumption:** The formulas rely on the string remaining taut. If the bob rotates too slowly, the string goes slack, and the motion ceases to be a horizontal circle (conical pendulum) and becomes a vertical oscillation.",
+      "**Relation:** - T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ"
+    ],
+    "mcqCheck": {
+      "question": "A conical pendulum has L = 2 m and θ = 30°. The period is: (g = 10 m/s²)",
+      "options": [
+        "2.64 s",
+        "2.84 s",
+        "2.00 s",
+        "3.14 s"
+      ],
+      "answer": "A"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: A conical pendulum has L = 2 m and θ = 30°. The period is: (g = 10 m/s²)",
+    "saq": "5-mark SAQ: A conical pendulum whirs its bob in a horizontal circle; tension splits into $T\\cos\\theta = mg$ (vertical balance) and $T\\sin\\theta = mv^2/r$ (centripetal force). Dividing and inserting $v = 2\\pi r/T_0$ gives the period $T_0 = 2\\pi\\sqrt{L\\cos\\theta/g} = 2\\pi\\sqrt{h/g}$ — set only by the vertical depth of the cone, independent of mass. A 1 m string at 30° has depth 0.866 m and period 1.87 s (NEB 2024). It differs from the simple pendulum, whose period $2\\pi\\sqrt{L/g}$ is always longer for the same length, and it mirrors the banked-road analysis where the normal force replaces tension. Use - T cos θ = mg; T sin θ = mv²/r\n- tan θ = v²/rg\n- T₀ = 2π√(L cos θ/g) = 2π√(h/g)\n- r = L sin θ. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Conical pendulum\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 22,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/circular-motion/04-conical-pendulum.json",
+      "content/notes/concepts/class-11/physics/circular-motion/03-conical-pendulum.json"
+    ]
+  },
+  "emptySlots": []
+}

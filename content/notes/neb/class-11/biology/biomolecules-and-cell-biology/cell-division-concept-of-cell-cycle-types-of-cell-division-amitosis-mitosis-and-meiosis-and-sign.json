@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "biomolecules-and-cell-biology",
+  "unitTitle": "Biomolecules and Cell Biology",
+  "topicSlug": "cell-division-concept-of-cell-cycle-types-of-cell-division-amitosis-mitosis-and-meiosis-and-sign",
+  "topicTitle": "Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+  "syllabusOrder": 4,
+  "neb": {
+    "priorityScore": 52,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 15,
+    "estimatedUnitMarks": 9,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Botany (Section I)",
+    "contentAreaMarks": 37,
+    "relevance": 100,
+    "pyqEvidenceScore": 0,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/biomolecules-and-cell-biology/04-cell-division-concept-of-cell-cycle-types-of-cell-division-amitosis-mitosis-and-meiosis-and-sign.json",
+      "content/notes/concepts/class-11/biology/biomolecules-and-cell-biology/04-cell-division-concept-of-cell-cycle-types-of-cell-division-and-significances.json"
+    ],
+    "noteArchives": [
+      "biomolecules-and-cell-biology/04-cell-division-concept-of-cell-cycle-types-of-cell-division-amitosis-mitosis-and-meiosis-and-sign.json",
+      "biomolecules-and-cell-biology/04-cell-division-concept-of-cell-cycle-types-of-cell-division-and-significances.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/biomolecules-and-cell-biology/topics/cell-division-concept-of-cell-cycle-types-of-cell-division-amitosis-mitosis-and-meiosis-and-sign",
+    "legendHref": "/legend/class-11-notes/biology/biomolecules-and-cell-biology/cell-division-concept-of-cell-cycle-types-of-cell-division-amitosis-mitosis-and-meiosis-and-sign",
+    "exercisesHref": "/class-11-notes/biology/chapters/biomolecules-and-cell-biology/topics/cell-division-concept-of-cell-cycle-types-of-cell-division-amitosis-mitosis-and-meiosis-and-sign/exercises"
+  },
+  "notes": [
+    "DETAILED CELL DIVISION: the full cell cycle and every mitotic/meiotic phase.",
+    "Interphase (90% of the cycle): G1 (growth, organelle duplication, protein synthesis), S (DNA replication — each chromosome now has 2 sister chromatids), G2 (preparation for mitosis, checkpoint).",
+    "Checkpoints: G1/S (DNA damage, nutrients), G2/M (replication complete), M (spindle attachment) — failures cause cancer.",
+    "Mitosis phases (PMAT): Prophase (chromatin → chromosomes, spindle forms, nuclear envelope breaks), Metaphase (chromosomes align at the equatorial plate, spindle fibres attached to centromeres), Anaphase (centromeres split, sister chromatids pulled to opposite poles), Telophase (chromosomes decondense, nuclear envelopes reform, cytokinesis).",
+    "Cytokinesis: animal cells — cleavage furrow (actin); plant cells — cell plate → new wall.",
+    "Meiosis: two divisions. Meiosis I (reductional): Prophase I (chromosomes pair = synapsis; crossing over between non-sister chromatids), Metaphase I (homologous pairs at the equator; independent assortment), Anaphase I (homologs separate), Telophase I. Meiosis II (equational): like mitosis but no DNA replication; sister chromatids separate.",
+    "Outcome: meiosis → 4 haploid (n) genetically distinct cells; mitosis → 2 diploid (2n) identical cells.",
+    "Crossing over (Prophase I) + independent assortment (Metaphase I) = the two sources of meiotic variation.",
+    "Amitosis (direct division): simple karyokinesis; rare — described in some protozoans, yeasts/some fungi and certain pathological or regenerating cells.",
+    "Errors: mitotic errors → uncontrolled division = cancer; meiotic non-disjunction → aneuploidy (e.g., Down syndrome = usually trisomy 21).",
+    "Significance: mitosis = growth, repair, asexual reproduction; meiosis = gamete formation + genetic diversity.",
+    "NEB focus: the full cell cycle, all mitotic and meiotic phases, variation, and errors.",
+    "Cell cycle: interphase (G1 growth, S DNA replication, G2 preparation) + M phase (mitosis).",
+    "Amitosis (direct division): simple splitting of the nucleus; rare, described in some protozoans and fungi.",
+    "Mitosis: one division producing two genetically identical diploid (2n) daughter cells; phases — prophase, metaphase, anaphase, telophase (PMAT).",
+    "Meiosis: two successive divisions producing four genetically diverse haploid (n) gametes; involves crossing over (Prophase I) and independent assortment.",
+    "Chromosome: chromatin condensed; the centromere joins sister chromatids.",
+    "Significance of mitosis: growth, asexual reproduction, tissue repair.",
+    "Significance of meiosis: gamete formation, reduction of chromosome number, genetic variation (crossing over, independent assortment).",
+    "Errors in mitosis → uncontrolled division = cancer; errors in meiosis → non-disjunction (e.g. Down syndrome, trisomy 21).",
+    "# Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances\n\n## 1. Introduction\nEvery cell in your body — all ~3×10¹³ of them — descends from one fertilised egg by repeated division, and every grain of rice starts as a zygote that divided the same way. **Cell division** is how life grows, repairs and reproduces; the **cell cycle** is the ordered programme (grow → copy DNA → split) that keeps it faithful. Get it right and a cut heals, a seedling rises, a species continues. Get it wrong and the failures have names: cancer (checkpoints broken), Down syndrome (chromosomes mis-segregated).\n\nNepal reads this chapter in its fields and clinics: onion root tips in a school lab show mitosis on demand; a maternity ward explains why a mother's age matters for trisomy risk; hybrid maize seed exists because breeders manipulate meiosis. NEB loves this topic — PMAT sequences, mitosis-vs-meiosis tables and significance lists return every year.\n\n**What you will learn:** (i) the cell cycle and its checkpoints; (ii) amitosis (direct division); (iii) mitosis phase-by-phase with diagrams; (iv) meiosis I and II with crossing over and assortment; (v) cytokinesis (furrow vs cell plate); (vi) the significance of each type — with validity-kept corrections on oogenesis, Down syndrome and amitosis.\n\n**Learning outcomes.** You can: draw the cell-cycle wheel with phase events; narrate PMAT and meiosis I/II in order; state what is reductional and what is equational; and explain two significance points per division type.",
+    "## 2. Hierarchy body — cycle first, then the three divisions\n\n### Concept of cell cycle\n1. **Two eras.** Interphase (the working life: G1 growth, S DNA replication, G2 preparation — roughly 90% of the cycle) and M phase (mitosis + cytokinesis). A cell spends most of its life *not* dividing.\n2. **Checkpoints guard the order.** G1/S (is DNA fit to copy?), G2/M (is copying complete?), spindle assembly (are all chromosomes attached?). The p53 protein can halt or sentence a damaged cell — broken checkpoints are the road to cancer.\n3. **Regulators.** Cyclins and cyclin-dependent kinases (CDKs) drive the cycle forward; growth factors permit it. Onion root-tip cells cycle continuously; your neurons exited to G0 permanently.\n4. **Chromosome arithmetic.** Human somatic cell: 2n = 46. S phase doubles DNA (still 46 chromosomes, each with 2 chromatids); division distributes them.\n\n### Amitosis (direct division)\n1. **Mechanism.** Nucleus elongates and pinches in two, then cytoplasm splits — no spindle, no chromosome condensation visible.\n2. **Where.** Described in some protozoans, yeasts/some fungi, and certain pathological or regenerating cells (validity-kept: binucleate liver cells more often arise by cytokinesis failure, so liver is no longer cited as the classic example).\n3. **Exam note.** One line suffices: define + contrast with mitosis (no phases, no spindle).\n\n### Mitosis (equational division)\n1. **Prophase.** Chromatin condenses into visible chromosomes; nucleolus vanishes; spindle forms (centrioles in animals, spindle-pole bodies in plants).\n2. **Metaphase.** Chromosomes line the equatorial plate, centromeres on the line — the best stage to count chromosomes and see karyotypes.\n3. **Anaphase.** Sister chromatids separate (now daughter chromosomes) and move to opposite poles — the defining motion of mitosis.\n4. **Telophase + cytokinesis.** Nuclear envelopes reform; cytoplasm splits by furrow (animals) or cell plate (plants, built by Golgi vesicles).\n5. **Result.** One 2n cell → two genetically identical 2n cells. Growth, repair, asexual reproduction.",
+    "### Meiosis (reductional division)\n1. **Why two divisions.** One DNA replication (S phase) followed by meiosis I (homologues separate: 2n → n, reductional) and meiosis II (sisters separate: equational, like mitosis). No S phase between the two — the single most-tested fact of the topic.\n2. **Prophase I (the long one).** Leptotene → zygotene (synapsis: homologues pair) → pachytene (crossing over between non-sister chromatids exchanges segments) → diplotene → diakinesis. Crossing over is variation's first engine.\n3. **Metaphase I vs metaphase (mitosis).** Homologous *pairs* line up (not single chromosomes); orientation of each pair is random — independent assortment, variation's second engine.\n4. **Anaphase I / telophase I.** Homologues separate (sisters stay together) → two haploid (n) cells, each chromosome still two-chromatid.\n5. **Meiosis II.** Runs like mitosis in both n cells: sisters separate → four haploid (n) cells, each chromosome one chromatid.\n6. **Gamete maths (validity-kept).** Spermatogenesis: 1 primary spermatocyte → 4 sperms. Oogenesis: 1 primary oocyte → 1 functional ovum (n) + usually 2–3 polar bodies — and meiosis II in the oocyte completes only if fertilisation occurs.\n7. **Errors matter.** Non-disjunction (homologues failing to separate) yields aneuploid gametes: fertilisation can give trisomy 21 (Down syndrome) — usually full trisomy (~95% of cases; translocation and mosaic forms also occur).\n\n### Cytokinesis and significances\n1. **Furrow vs cell plate.** Animal cells pinch via an actin-myosin furrow; plant cells build a Golgi-vesicle cell plate from the centre out (the rigid wall cannot pinch).\n2. **Mitosis significance.** Growth, repair/healing, replacement (skin, gut lining, blood), asexual reproduction, and genetic stability (identical copies).\n3. **Meiosis significance.** Halves the number (2n → n) so fertilisation restores it; crossing over + assortment generate variation; the raw material of evolution and breeding.\n4. **Amitosis significance.** Quick, cheap division where fidelity matters less — microbial growth spurts, some regenerating tissues.",
+    "```svg Mitosis vs meiosis — the outcome comparison\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Mitosis vs meiosis — what each produces</text><circle cx=\"150\" cy=\"120\" r=\"26\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"150\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">2n</text><line x1=\"150\" y1=\"150\" x2=\"150\" y2=\"195\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"110\" cy=\"235\" r=\"20\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><circle cx=\"195\" cy=\"235\" r=\"20\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"152\" y=\"290\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Mitosis: 1 division</text><text x=\"152\" y=\"312\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">2 identical 2n cells — growth, repair</text><circle cx=\"450\" cy=\"120\" r=\"26\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2.5\"/><text x=\"450\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#831843\">2n</text><line x1=\"450\" y1=\"150\" x2=\"450\" y2=\"180\" stroke=\"#475569\" stroke-width=\"2.5\"/><circle cx=\"415\" cy=\"205\" r=\"16\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/><circle cx=\"490\" cy=\"205\" r=\"16\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/><line x1=\"415\" y1=\"225\" x2=\"395\" y2=\"262\" stroke=\"#475569\" stroke-width=\"2\"/><line x1=\"490\" y1=\"225\" x2=\"510\" y2=\"262\" stroke=\"#475569\" stroke-width=\"2\"/><circle cx=\"390\" cy=\"285\" r=\"13\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/><circle cx=\"428\" cy=\"285\" r=\"13\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/><circle cx=\"495\" cy=\"285\" r=\"13\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/><circle cx=\"533\" cy=\"285\" r=\"13\" fill=\"#f9a8d4\" stroke=\"#db2777\" stroke-width=\"2\"/><text x=\"460\" y=\"330\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#831843\">Meiosis: 2 divisions</text><text x=\"460\" y=\"352\" text-anchor=\"middle\" font-size=\"12\" fill=\"#831843\">4 different n cells — gametes, variation</text></svg>\n```",
+    "## 3. Classified tables\n\n**Table 1 — Cell-cycle phases**\n\n| Phase | Event | Checkpoint after it |\n|---|---|---|\n| G1 | Growth, organelle duplication | G1/S: DNA fit to copy? (p53 acts) |\n| S | DNA replication (2n→2n, chromatids doubled) | — |\n| G2 | Preparation, protein synthesis | G2/M: copying complete? |\n| M (mitosis + cytokinesis) | Chromosomes split, cytoplasm divides | Spindle: all attached? |\n| G0 | Permanent exit (neurons, muscle) | — |\n\n**Table 2 — Mitosis (PMAT) at a glance**\n\n| Stage | Chromosome behaviour | How to recognise it |\n|---|---|---|\n| Prophase | Condensation; spindle forms | Threads appear, nucleolus gone |\n| Metaphase | Line the plate | Straight row — count here |\n| Anaphase | Sisters separate to poles | V shapes moving apart |\n| Telophase | Envelopes reform | Two nuclei forming |\n\n**Table 3 — Mitosis vs meiosis**\n\n| Feature | Mitosis | Meiosis |\n|---|---|---|\n| Divisions | One | Two (no S between) |\n| Products | 2 diploid (2n), identical | 4 haploid (n), all different |\n| Homologue pairing / crossing over | Absent | Prophase I: synapsis + crossing over |\n| Metaphase line-up | Single chromosomes | Homologous pairs (assortment) |\n| Anaphase separates | Sister chromatids | Homologues (I), then sisters (II) |\n| Purpose | Growth, repair, asexual reproduction | Gametes, variation |\n| Example site | Onion root tip, skin | Anther, ovary/testis |\n\n**Table 4 — Summary and marks map**\n\n| Sub-topic | One-line essence | NEB marks trend |\n|---|---|---|\n| Cell cycle | G1-S-G2-M + 3 checkpoints | Wheel drawing + checkpoint reasons |\n| Amitosis | Direct pinch, no spindle | One-line contrast |\n| Mitosis | PMAT + furrow/plate → 2×2n | Stage ID + significance |\n| Meiosis | No S between; crossing over; assortment | I-vs-II + variation logic |\n| Errors | Non-disjunction → trisomy 21 (~95% full) | Qualified, not absolute |",
+    "## 4. Diagrams and figures\n\nFig. 6.1 — Cell-cycle wheel (authored SVG; ~90% is interphase).\n\n```svg Cell cycle wheel with checkpoints\n<svg viewBox=\"0 0 900 640\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>Cell cycle wheel</title>\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"640\" fill=\"#ffffff\"/>\n<circle cx=\"450\" cy=\"300\" r=\"190\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"3\"/>\n<path d=\"M450 110 A190 190 0 0 1 614 214 L450 300 Z\" fill=\"#bbf7d0\"/>\n<path d=\"M614 214 A190 190 0 0 1 614 386 L450 300 Z\" fill=\"#86efac\"/>\n<path d=\"M614 386 A190 190 0 0 1 450 490 L450 300 Z\" fill=\"#4ade80\"/>\n<path d=\"M450 490 A190 190 0 1 1 449 109 L450 300 Z\" fill=\"#fef9c3\"/>\n<text x=\"520\" y=\"180\" font-size=\"17\" font-weight=\"bold\" fill=\"#14532d\">M</text>\n<text x=\"610\" y=\"300\" font-size=\"17\" font-weight=\"bold\" fill=\"#14532d\">G1</text>\n<text x=\"540\" y=\"420\" font-size=\"17\" font-weight=\"bold\" fill=\"#14532d\">S</text>\n<text x=\"330\" y=\"300\" font-size=\"17\" font-weight=\"bold\" fill=\"#713f12\">G2</text>\n<circle cx=\"450\" cy=\"300\" r=\"58\" fill=\"#ffffff\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<text x=\"450\" y=\"295\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">M phase</text>\n<text x=\"450\" y=\"318\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">mitosis + split</text>\n<g font-size=\"14\" fill=\"#0f172a\">\n<text x=\"120\" y=\"120\" font-weight=\"bold\" fill=\"#14532d\">G1 — grow</text>\n<text x=\"120\" y=\"145\" fill=\"#475569\">organelles duplicate</text>\n<text x=\"660\" y=\"120\" font-weight=\"bold\" fill=\"#14532d\">S — synthesise</text>\n<text x=\"660\" y=\"145\" fill=\"#475569\">DNA replicates</text>\n<text x=\"660\" y=\"500\" font-weight=\"bold\" fill=\"#713f12\">G2 — get ready</text>\n<text x=\"660\" y=\"525\" fill=\"#475569\">proteins for division</text>\n<text x=\"120\" y=\"500\" font-weight=\"bold\" fill=\"#7f1d1d\">Checkpoints ◆</text>\n<text x=\"120\" y=\"525\" fill=\"#475569\">G1/S · G2/M · spindle</text>\n</g>\n<text x=\"450\" y=\"560\" text-anchor=\"middle\" font-size=\"15\" fill=\"#14532d\">Interphase ≈ 90% of the cycle — division is the brief finale</text>\n<text x=\"450\" y=\"600\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Broken checkpoints (p53) → uncontrolled division → cancer</text>\n</svg>\n```\n\nFig. 6.2 — Mitosis vs meiosis flow (authored SVG; follow the chromosome counts).\n\n```svg Mitosis versus meiosis flow\n<svg viewBox=\"0 0 900 640\" role=\"img\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>Mitosis versus meiosis</title>\n<rect x=\"0\" y=\"0\" width=\"900\" height=\"640\" fill=\"#ffffff\"/>\n<rect x=\"60\" y=\"40\" width=\"340\" height=\"60\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/>\n<text x=\"230\" y=\"77\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#1e3a8a\">MITOSIS: 2n → 2n + 2n</text>\n<rect x=\"500\" y=\"40\" width=\"340\" height=\"60\" rx=\"10\" fill=\"#fae8ff\" stroke=\"#a21caf\" stroke-width=\"2\"/>\n<text x=\"670\" y=\"77\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#701a75\">MEIOSIS: 2n → n+n+n+n</text>\n<g font-size=\"15\" text-anchor=\"middle\" fill=\"#0f172a\">\n<rect x=\"60\" y=\"140\" width=\"340\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"230\" y=\"172\">PMAT once (sisters split)</text>\n<rect x=\"60\" y=\"210\" width=\"340\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"230\" y=\"242\">furrow / cell plate</text>\n<rect x=\"60\" y=\"280\" width=\"340\" height=\"52\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"230\" y=\"312\" font-weight=\"bold\">2 identical diploid cells</text>\n<rect x=\"500\" y=\"140\" width=\"340\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#a21caf\" stroke-width=\"2\"/><text x=\"670\" y=\"172\">Meiosis I: homologues split (2n→n)</text>\n<text x=\"670\" y=\"215\" font-size=\"13\" fill=\"#701a75\">crossing over + assortment = variation</text>\n<rect x=\"500\" y=\"240\" width=\"340\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#a21caf\" stroke-width=\"2\"/><text x=\"670\" y=\"272\">Meiosis II: sisters split (no S!)</text>\n<rect x=\"500\" y=\"310\" width=\"340\" height=\"52\" rx=\"8\" fill=\"#fae8ff\" stroke=\"#a21caf\" stroke-width=\"2\"/><text x=\"670\" y=\"342\" font-weight=\"bold\">4 different haploid cells</text>\n</g>\n<rect x=\"60\" y=\"380\" width=\"780\" height=\"150\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#15803d\" stroke-width=\"2\"/>\n<text x=\"450\" y=\"415\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#14532d\">Memory hooks</text>\n<text x=\"450\" y=\"445\" text-anchor=\"middle\" font-size=\"15\" fill=\"#14532d\">ONE replication, TWO divisions · reduction happens in I, sisters part in II</text>\n<text x=\"450\" y=\"475\" text-anchor=\"middle\" font-size=\"15\" fill=\"#14532d\">sperm: 1 → 4 · egg: 1 → 1 + polar bodies (II finishes only on fertilisation)</text>\n<text x=\"450\" y=\"505\" text-anchor=\"middle\" font-size=\"15\" fill=\"#14532d\">non-disjunction → aneuploid gametes → trisomy 21 (Down, ~95% full form)</text>\n<text x=\"450\" y=\"600\" text-anchor=\"middle\" font-size=\"14\" fill=\"#475569\">Onion root tip = mitosis on demand · anther smear = meiosis on demand</text>\n</svg>\n```\n\nFig. 6.3 — Cell-cycle phases wheel (curated external).\n\n![Circular cell cycle diagram marking G1, S, G2, mitosis and cytokinesis](https://commons.wikimedia.org/wiki/Special:FilePath/The%20Cell%20Cycle.svg)\n*Fig. 6.3 — Cell-cycle wheel (G1, S, G2, M, C). Source: Wikimedia Commons, \"The Cell Cycle.svg\" by George Weller (uploaded by Famedog); license CC BY-SA 3.0. File page: https://commons.wikimedia.org/wiki/File:The_Cell_Cycle.svg*\n\nFig. 6.4 — Mitosis stages plate (curated external).\n\n![Sequence of mitosis stages from prophase to cytokinesis](https://commons.wikimedia.org/wiki/Special:FilePath/Mitosis%20Stages.svg)\n*Fig. 6.4 — Mitosis stages (prophase → cytokinesis). Source: Wikimedia Commons, \"Mitosis Stages.svg\" by Ali Zifan; license CC BY-SA 4.0. File page: https://commons.wikimedia.org/wiki/File:Mitosis_Stages.svg*\n\nFig. 6.5 — Meiosis I and II plate (curated external).\n\n![Cell changes during prophase, metaphase, anaphase and telophase of meiosis I and II](https://commons.wikimedia.org/wiki/Special:FilePath/Meiosis%20I%20&%20II.jpg)\n*Fig. 6.5 — Meiosis I vs II stage-by-stage. Source: Wikimedia Commons, \"Meiosis I & II.jpg\" by SCB2024; license CC0 1.0 Universal. File page: https://commons.wikimedia.org/wiki/File:Meiosis_I_%26_II.jpg*",
+    "## 5. Worked examples and applications\n1. **Root-tip squash.** Onion root tip + acetocarmine stain + warm + squash: prophase threads, metaphase plates, anaphase Vs — all of Table 2 in one slide, because the meristem cycles continuously.\n2. **Counting the 90%.** In 100 root-tip cells, ~90 sit in interphase. The wheel (Fig. 6.1) predicts the slide — phase duration reads as cell frequency.\n3. **Karyotype reading.** A metaphase spread with three copies of chromosome 21 = trisomy 21 — diagnosis read straight off a metaphase plate.\n4. **Hybrid maize.** Breeders cross inbred lines; meiosis shuffles parental genomes (assortment + crossing over), and the F1 out-yields both — variation monetised.\n5. **Cutting propagation.** A rose stem cutting roots because mitosis rebuilds meristems genetically identical to the parent — cloning by PMAT.\n6. **Cancer in one line.** A p53 mutation breaks the G1/S checkpoint: damaged DNA copies anyway — uncontrolled mitosis is the disease.\n7. **Age and trisomy.** Non-disjunction risk rises with maternal age because oocytes pause in prophase I from foetal life until ovulation — decades of waiting, one segregation error.",
+    "**Deep dive — why meiosis matters more than mitosis.** Mitosis copies; meiosis shuffles. Crossing over in Prophase I and independent assortment in Metaphase I mean no two gametes carry the same gene combination — a human can make over 8 million genetically different gametes before fertilisation multiplies the variety again. Without that reshuffling, selection would have nothing new to select; meiosis is the engine that keeps evolution running.",
+    "## 6. Key terms and statements\n- **Cell cycle** — G1 → S → G2 → M: grow, replicate, prepare, divide; interphase ≈ 90%.\n- **Checkpoint** — G1/S, G2/M, spindle-assembly controls; p53 can halt a damaged cell.\n- **Amitosis** — direct nuclear + cytoplasmic pinching without spindle or visible phases.\n- **Mitosis (PMAT)** — prophase, metaphase, anaphase, telophase + cytokinesis; 2n → 2×2n identical.\n- **Meiosis I / II** — reductional (homologues split, 2n→n) / equational (sisters split); no S phase between.\n- **Synapsis / crossing over** — homologue pairing / non-sister segment exchange in prophase I.\n- **Independent assortment** — random orientation of homologue pairs at metaphase I.\n- **Cytokinesis** — furrow (animals) vs cell plate (plants).\n- **Non-disjunction** — homologue segregation failure → aneuploid gametes (e.g., trisomy 21).\n- **Polar bodies** — oogenesis discards 2–3 tiny cells per one ovum; meiosis II completes only on fertilisation.",
+    "## 7. Exam Zone\n**NEB map.** Stage identification from diagrams (PMAT + meiosis I/II) is the top diagram question. Tables (mitosis vs meiosis, cycle phases) are long-answer staples. Significance lists (three divisions × two points) are short-note favourites. Reason questions: no S between divisions; variation from meiosis; cancer from broken checkpoints; maternal age and trisomy.\n\n**Short tricks.** \"PMAT = People Meet And Talk\". \"2n→n needs TWO divisions, ONE replication\". \"I reduces, II equates\". \"Furrow-animals, Plate-plants\". Oogenesis: \"1 + 2–3, only on fertilisation\".\n\n**Sources for the facts above:** OpenStax *Biology 2e* §11 (meiosis); U. Minnesota *Human Biology* §5.2; Oregon State cell-cycle checkpoints review; MedlinePlus Genetics (TP53); CDC (Down syndrome types); 2023 trisomy-21 review; hepatocyte polyploidisation review (amitosis wording); unit validation card (kept corrections).\n\n## 8. Summary and self-check\nThe cycle runs G1–S–G2–M (≈90% interphase) under three checkpoints (p53-guarded). Amitosis pinches directly without a spindle. Mitosis walks PMAT and splits cytoplasm by furrow (animals) or cell plate (plants): 2n → two identical 2n — growth, repair, cloning. Meiosis runs one replication then two divisions with no S between: prophase-I crossing over and metaphase-I assortment create variation; meiosis I reduces (2n→n), meiosis II equates sisters; spermatogenesis yields 4 sperms, oogenesis 1 ovum + 2–3 polar bodies (II completes only on fertilisation). Non-disjunction gives trisomy 21 (usually full, ~95%). Figures: cycle wheel, PMAT/meiosis flows, three reference plates.\n\n**Self-check.** (1) Draw the cycle wheel with one event per phase. (2) Why is there no S phase between meiosis I and II — what would happen if there were? (3) Contrast furrow and cell plate formation. (4) Derive \"4 sperms, 1 ovum\" from the two meiotic divisions. (5) Link p53 failure to cancer in two sentences. (6) Name the two engines of meiotic variation and their phases.\n\n**Common confusions.** Chromatids ≠ chromosomes after anaphase (each chromatid becomes a chromosome) · 2n→n happens in meiosis I, not II · crossing over exchanges non-sister segments of homologues, not sisters · \"reductional\" describes number, not size · amitosis is rare and specific — never cite liver cells as the example.",
+    "### Extra depth — the mitotic stages in sequence\n**Prophase:** chromosomes condense and become visible; spindle fibres form from centrosomes; nuclear envelope and nucleolus disappear. **Metaphase:** chromosomes line up on the equatorial plate, each attached to spindle fibres from opposite poles at its centromere — the best stage to count chromosomes. **Anaphase:** centromeres split; sister chromatids move to opposite poles (this is where chromatids become chromosomes). **Telophase:** nuclear envelopes reform around the two chromosome clusters; chromosomes decondense. **Cytokinesis:** in animals a cleavage furrow pinches the cell; in plants a cell plate forms from Golgi vesicles.",
+    "### Extra depth — mitosis vs meiosis, the decisive table\n| Feature | Mitosis | Meiosis |\n| --- | --- | --- |\n| Divisions | One | Two (Meiosis I + II) |\n| Daughter cells | 2, diploid (2n) | 4, haploid (n) |\n| Chromosome number | Conserved | Halved |\n| Crossing over | Absent | Present (pachytene, Prophase I) |\n| Pairing (synapsis) | Absent | Present (homologous pairs) |\n| Occurs in | Somatic cells | Germ cells |\n| Significance | Growth, repair, asexual reproduction | Gamete formation, genetic variation |\nSimilarities: both preceded by DNA replication in S phase, both use spindle fibres, both end with cytokinesis.",
+    "### Extra depth — significance and control\nMitosis gives growth (1 zygote → ~10¹⁴ cells), wound repair and asexual reproduction; its loss of control is cancer — unregulated mitosis. Meiosis halves the chromosome number so fertilisation restores diploidy, and its crossing over plus independent assortment generate the variation natural selection acts on. Amitosis (direct division) — simple nuclear constriction without spindle — occurs in ageing cells, cartilage and some protozoa; it is rare and considered primitive.",
+    "## Diagrams",
+    "### Diagram: Mitosis stages (Wikimedia Commons)\n\n![Mitosis stages (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Mitosis_Stages.svg)",
+    "### Diagram: Mitosis cell sequence (Wikimedia Commons)\n\n![Mitosis cell sequence (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Mitosis_cells_sequence.svg)",
+    "### Diagram: Metaphase of mitosis (Wikimedia Commons)\n\n![Metaphase of mitosis (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Metaphase.svg)",
+    "### Diagram: Meiosis main steps (Wikimedia Commons)\n\n![Meiosis main steps (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Meiosis_main_steps.svg)",
+    "### Diagram: Mitosis vs. Meiosis (Wikimedia Commons)\n\n![Mitosis vs. Meiosis (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Mitosis_vs._Meiosis.png)",
+    "### Diagram: Chromosomal crossover (Wikimedia Commons)\n\n![Chromosomal crossover (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Chromosomal_Crossover.svg)",
+    "## Why cells divide",
+    "Division grows the body (multicellular organisms), repairs worn-out tissue, and reproduces (single-celled organisms). In mitosis, one cell gives two identical diploid daughter cells - same chromosome number - used for growth and repair. In meiosis, one cell gives four non-identical haploid gametes - half the chromosome number - used for sexual reproduction and genetic variation.",
+    "## Mitosis vs meiosis at a glance",
+    "- **Mitosis**: one division, 2 daughter cells, diploid (2n), genetically identical, for growth/repair.",
+    "- **Meiosis**: two divisions, 4 daughter cells, haploid (n), genetically varied via crossing over, for gametes.",
+    "- **Significance**: mitosis maintains chromosome number and heals; meiosis halves it and creates variation, which drives evolution and diversity.",
+    "## The cell cycle",
+    "A cell spends most of its life in interphase (G1 growth, S DNA copying, G2 preparation) and only a short time in M phase (nuclear division + cytokinesis). Checkpoints verify DNA is intact before the cell commits to dividing.",
+    "### Diagram: Anaphase of mitosis (Wikimedia Commons)",
+    "![Anaphase](https://commons.wikimedia.org/wiki/Special:FilePath/Anaphase.svg)",
+    "### Diagram: Meiosis overview (Wikimedia Commons)",
+    "![Meiosis overview](https://commons.wikimedia.org/wiki/Special:FilePath/Meiosis_Wikipedia.jpg)",
+    "## 1. Topic Introduction — How Life Copies Itself at the Cellular Level\n\nA cell's life is a cycle of growth, DNA copying and division. Every scar that heals, every root that grows, every sperm and egg that carries your genes to the next generation is the result of **cell division**.\n\n- **Why it matters:** growth, repair, reproduction and heredity all pass through this topic; it also explains cancer (uncontrolled division) and genetic variation (crossing over).\n- **The one-sentence core:** **mitosis copies a cell exactly; meiosis halves the chromosome number and shuffles genes.**\n- **Connections:** chromosomes from Topic 3 are the actors here; meiosis connects directly to heredity and evolution (variation), and mitosis to growth and healing.",
+    "## 2. The Cell Cycle — The Cell's Life Story\n\n### 2.1 Definition and the grand division\n\nThe **cell cycle** (Howard and Pelc, 1953) is the sequence of events from the formation of a cell to its own division into two daughter cells. It has two great phases:\n\n$$\\text{Cell cycle} = \\underbrace{I_1 + S + I_2}_{\\text{Interphase (I-phase)}} + \\underbrace{\\text{M phase}}_{\\text{Division}} + C \\text{(cytokinesis)}$$\n\n| Phase | Name | Duration (typical 24 h human cell) | What happens |\n|---|---|---|---|\n| **G₁** | First gap (post-mitotic) | ~11 h | Growth; RNA and proteins synthesised; organelles multiply; cell decides to divide or exit (G₀) |\n| **S** | Synthesis | ~8 h | **DNA replication** — each chromosome is duplicated into two sister chromatids; histones synthesised |\n| **G₂** | Second gap (pre-mitotic) | ~4 h | Further growth; spindle proteins, microtubules and RNA made; cell checks DNA for errors |\n| **M** | Mitotic phase | ~1 h | Karyokinesis (nuclear division): prophase → metaphase → anaphase → telophase, then **cytokinesis** |\n\n**Interphase misconception:** interphase is NOT a resting phase — it is the most metabolically active period (DNA replication and growth happen here); only *division* is absent.\n\n### 2.2 Checkpoints and G₀\n\n- **Checkpoints** (G₁/S, G2/M, spindle checkpoint) verify that DNA is intact and complete before the next step — the cell's quality control.\n- Cells that permanently leave the cycle enter **G₀** (quiescent phase): mature neurons and muscle cells stay in G₀; liver cells can re-enter the cycle on injury.\n- **Cancer = checkpoint failure:** cells escape control and divide endlessly. This single sentence is the conceptual bridge between cell division and oncology.",
+    "## 3. Amitosis — Direct Division\n\n**Definition:** direct, simple splitting of the nucleus (and then cytoplasm) **without spindle formation, without chromosome condensation** — described by Remak (1841).\n\n| Feature | Detail |\n|---|---|\n| Where | Prokaryotes, some yeast, degenerating/old cells, foetal membranes, cartilage cells |\n| Mechanism | Nucleus elongates, constricts in the middle; cytoplasm divides; two nuclei form |\n| Result | Two cells with roughly equal but imprecisely distributed nuclear material |\n| Significance | Fast, low-cost division for simple/fast-growing or dying tissues |\n| Drawback | Unequal distribution of chromatin; no genetic precision |",
+    "## 4. Mitosis — Equational Division\n\n### 4.1 Definition\n\n**Mitosis** (Flemming, 1882; Greek *mitos* = thread) is the division of a somatic cell into **two daughter cells with the same chromosome number as the parent** (2n → 2n). It has **karyokinesis** (nuclear division) followed by **cytokinesis** (cytoplasmic division).\n\n### 4.2 The four stages — what happens and why\n\n| Stage | Key events | Structures to name |\n|---|---|---|\n| **Prophase** | Chromatin condenses into visible chromosomes (each = 2 sister chromatids joined at the centromere); nucleolus disappears; nuclear envelope breaks down; spindle begins; centrioles move to poles (animals) | Sister chromatids, centromere, spindle |\n| **Metaphase** | Chromosomes line up on the **equatorial (metaphase) plate**; spindle fibres from both poles attach to kinetochores; the best stage to count and study chromosomes (karyotyping) | Equatorial plate, kinetochore fibres, polar fibres |\n| **Anaphase** | **Centromeres split**; sister chromatids separate and move to opposite poles (appears V-, J- or L-shaped by centromere position); poles move apart | Daughter chromosomes, spindle elongation |\n| **Telophase** | Chromosomes decondense; nuclear envelopes reform around each set; nucleoli reappear; spindle dissolves | Two daughter nuclei |\n\n### 4.3 Cytokinesis — two different solutions\n\n| Basis | Plant cytokinesis | Animal cytokinesis |\n|---|---|---|\n| Mechanism | **Cell plate** forms from Golgi vesicles at the equator, growing outward until it fuses with the wall | **Cleavage furrow**: actin–myosin ring contracts, pinching the membrane inward |\n| Direction | Centripetal (inside → outside) | Centripetal (outside → inside) |\n| Why the difference | Rigid wall cannot be pinched | No wall, flexible membrane |\n\n### 4.4 Significance of mitosis (exam list — give the reason with each)\n\n1. **Growth** of multicellular organisms (zygote → body by repeated mitosis).\n2. **Repair and healing** — replacement of worn-out and wounded cells.\n3. **Genetic stability** — exact copies: daughter cells keep the same chromosome number and gene set.\n4. **Asexual reproduction** — binary fission, budding, vegetative propagation are mitotic.\n5. **Regeneration** — replacement of lost parts (lizard tail, planaria).\n6. **Maintains the surface-area-to-volume ratio** of tissues by renewing cells.",
+    "## 5. Meiosis — Reductional Division\n\n### 5.1 Definition\n\n**Meiosis** (Farmer and Moore, 1905; Greek *meion* = to lessen) is a **single DNA replication followed by two divisions**, producing **four haploid (n) cells** from one diploid (2n) cell. It occurs only in **germ (reproductive) cells** — sporocytes in plants, gamete-forming cells in animals. It consists of **meiosis I (reductional)** and **meiosis II (equational)**, with a brief **interkinesis** between them (no DNA replication in interkinesis — key point).\n\n### 5.2 Meiosis I — the reduction\n\n| Stage | Key events |\n|---|---|\n| **Prophase I** (longest, most complex — 5 substages) | See below |\n| **Metaphase I** | **Homologous pairs (bivalents/tetrads)** align on the equatorial plate in **two rows**; spindle attaches to kinetochores of homologs (not sister chromatids) |\n| **Anaphase I** | **Whole homologous chromosomes separate** to opposite poles — **centromeres do NOT split**; sister chromatids stay together |\n| **Telophase I** | Haploid set (each chromosome still double-stranded) reaches each pole; nuclear envelope may re-form; cytokinesis follows |\n\n**Prophase I substages (the most examined sequence in this topic):**\n\n| Substage | Events |\n|---|---|\n| **Leptotene** | Chromosomes condense and become visible |\n| **Zygotene** | **Synapsis** — homologous chromosomes pair; a **synaptonemal complex** forms |\n| **Pachytene** | **Crossing over** — non-sister chromatids of the bivalent exchange segments at **recombination nodules**; visible **chiasmata** appear; recombinase (Reca) enzymes act |\n| **Diplotene** | Synaptonemal complex dissolves; chiasmata clearly visible; homologs begin to separate (oocytes of some vertebrates stay here for years — dictyotene) |\n| **Diakinesis** | Terminalisation of chiasmata; chromosomes fully condensed; nucleolus and envelope disappear; spindle forms |\n\n### 5.3 Meiosis II — the equational division\n\nAfter interkinesis (no DNA replication), each haploid cell divides like a mitosis: **prophase II → metaphase II (chromosomes in single row) → anaphase II (centromeres split, sister chromatids separate) → telophase II**. Result: **four haploid cells**.\n\n### 5.4 Significance of meiosis (exam list)\n\n1. **Maintains the chromosome number constant** across generations — 2n gamete-forming cells → n gametes; fertilisation restores 2n.\n2. **Creates genetic variation** by crossing over (pachytene) and independent assortment (metaphase I orientation) — the raw material of evolution.\n3. **Forms gametes/spores** for sexual reproduction.\n4. **Repairs defects and aids adaptation** through recombination.\n5. **Aids speciation** — variation on which natural selection acts.\n\n### 5.5 Mitosis vs Meiosis — the guaranteed master table\n\n| Basis | Mitosis | Meiosis |\n|---|---|---|\n| Occurrence | Somatic (body) cells, throughout life | Germ cells, only at reproduction |\n| Divisions | One (DNA replicated once, divided once) | Two (DNA replicated once, divided twice) |\n| Daughter cells | 2 | 4 |\n| Chromosome number | Conserved (2n → 2n) — equational | Halved (2n → n) — reductional |\n| Pairing of homologs | No synapsis | Synapsis and bivalent formation |\n| Crossing over | Absent | Present (pachytene) — variation |\n| Metaphase arrangement | Chromosomes in one row | Meiosis I: pairs in two rows; Meiosis II: one row |\n| Anaphase separation | Sister chromatids (centromere splits) | I: homologs (centromere intact); II: sister chromatids |\n| Duration of prophase | Short, simple | Long, five substages |\n| Genetic result | Identical daughter cells | Genetically different haploid cells |\n| Role | Growth, repair, asexual reproduction | Gamete/spore formation, variation |",
+    "## 6. Conceptual Relationships\n\n- **Topic 3 → here:** the spindle is built from microtubules; the Golgi makes the plant cell plate; chromosomes come from nuclear chromatin.\n- **Here → heredity (Class 12):** segregation of homologs (meiosis I) and independent assortment are the physical basis of Mendel's laws.\n- **Here → evolution:** crossing over and independent assortment generate the variation natural selection acts on.\n- **Here → health:** loss of mitotic control = cancer; failure of meiotic segregation (nondisjunction) = chromosomal disorders (Down syndrome, trisomy 21).\n- **Here → reproduction:** gametogenesis in animals and sporogenesis in plants are meiotic; fertilisation reverses the reduction.",
+    "## 7. Exam Orientation\n\n### 7.1 Previous year questions\n\nNo cell-division question is present in the authored solved-paper bank for class 11 biology (the 2021–2024 bank questions for this unit cover biomolecules, cells and enzymes). The questions below are **NEB-style practice questions, not verified PYQs** — clearly distinguished as required.\n\n### 7.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — Define the cell cycle. Describe the events of interphase.**\nAnswer: The cell cycle is the sequence of changes a cell undergoes from its formation to its own division. **Interphase** (the metabolically active \"resting\" phase, ~23 h of a 24 h cycle) has three sub-phases: **G₁** — growth, RNA/protein synthesis, organelle multiplication; **S** — DNA replication, producing two sister chromatids per chromosome; **G₂** — spindle-protein synthesis and final preparation for mitosis.\n\n**Q2 (5m) — Describe the stages of mitosis with diagrams.**\nAnswer: Draw the four stages. **Prophase:** condensation into two-chromatid chromosomes, nuclear envelope and nucleolus disappear, spindle forms. **Metaphase:** chromosomes align on the equatorial plate, kinetochore fibres from both poles attach. **Anaphase:** centromeres split, sister chromatids move to opposite poles. **Telophase:** envelopes and nucleoli reform, chromosomes decondense. End with cytokinesis: cell plate (plants) vs cleavage furrow (animals).\n\n**Q3 (5m) — Describe prophase I of meiosis and state its significance.**\nAnswer: Five substages — **leptotene** (chromosomes visible), **zygotene** (synapsis of homologs, synaptonemal complex), **pachytene** (crossing over at recombination nodules, chiasmata appear), **diplotene** (complex dissolves, chiasmata visible), **diakinesis** (terminalisation, spindle forms). Significance: crossing over produces new gene combinations — the source of genetic variation.\n\n**Q4 (3m) — Give four differences between mitosis and meiosis.**\nAnswer: Any four table rows — occurrence (somatic vs germ cells), divisions (one vs two), products (2 identical 2n vs 4 varied n cells), crossing over (absent vs present), metaphase arrangement (one row vs pairs in two rows).\n\n**Q5 (3m) — Why is meiosis significant for a species?**\nAnswer: (1) It halves the chromosome number so fertilisation can restore it — chromosome constancy across generations; (2) crossing over and independent assortment create genetic variation; (3) variation gives natural selection material to act on, enabling adaptation and evolution.\n\n**Q6 (2m) — Why is interphase not a \"resting phase\"?**\nAnswer: Because DNA replication (S phase), massive protein/RNA synthesis and growth (G₁, G₂) all occur then — the cell is metabolically at its busiest; only nuclear division is absent.\n\n**Q7 (2m) — How does cytokinesis differ in plant and animal cells?**\nAnswer: Plants: a **cell plate** of Golgi vesicles forms at the equator and grows outward (centripetal) to become the middle lamella + wall. Animals: an **actin–myosin contractile ring** pinches the membrane inward as a cleavage furrow.\n\n### 7.3 Common examination mistakes\n\n1. Saying DNA replicates \"before meiosis II\" — replication happens **only before meiosis I**; interkinesis has none.\n2. Splitting centromeres in anaphase I — homologs separate whole; centromeres split only in anaphase II (and mitosis).\n3. Drawing metaphase I chromosomes in a single row — they align as **pairs in two rows**.\n4. Confusing **chiasmata** (visible X-shaped contact points) with **crossing over** (the exchange event at pachytene).\n5. Writing \"meiosis produces gametes\" for plants without mentioning **spores** (meiosis makes spores in plants; gametes form by mitosis in the gametophyte).\n6. Calling amitosis the main division of prokaryotes without noting its imprecision (unequal chromatin distribution)."
+  ],
+  "summary": [
+    "The cell cycle runs G1–S–G2–M (≈90% interphase) under G1/S, G2/M and spindle checkpoints guarded by p53. Amitosis pinches directly without a spindle (rare; never cite liver cells). Mitosis walks PMAT with furrow (animals) or cell-plate (plants) cytokinesis: 2n → two identical 2n for growth, repair and cloning. Meiosis runs one S phase then two divisions with no S between: prophase-I crossing over plus metaphase-I assortment create variation; meiosis I reduces homologues (2n→n), meiosis II separates sisters; spermatogenesis gives 4 sperms, oogenesis 1 ovum + usually 2–3 polar bodies (II completes only on fertilisation). Non-disjunction yields trisomy 21 (usually full, ~95%). Figures: cycle wheel, mitosis-vs-meiosis flow, cell-cycle/mitosis/meiosis reference plates.",
+    "The cell cycle runs through interphase — G₁ growth, S DNA replication, G₂ preparation — into the M phase. Amitosis is a rare, imprecise direct splitting. Mitosis (prophase → metaphase → anaphase → telophase, then cytokinesis by cell plate in plants or cleavage furrow in animals) produces two genetically identical diploid cells for growth, repair and asexual reproduction. Meiosis — one replication followed by two divisions — produces four genetically unique haploid cells: prophase I (leptotene, zygotene synapsis, pachytene crossing over, diplotene, diakinesis), metaphase I with bivalents in two rows, anaphase I separating whole homologs, then the equational meiosis II. Meiosis keeps chromosome numbers constant across generations and generates the variation on which evolution acts; its failure (nondisjunction) and mitosis's failure (checkpoint loss → cancer) show why precise division matters."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "Mitosis maintains a species' diploid chromosome number.",
+    "Meiosis halves the genome and shuffles alleles, creating variation.",
+    "The cell cycle is controlled by checkpoints that stop M phase if DNA is damaged.",
+    "Crossing over occurs only in Prophase I of meiosis.",
+    "Meiosis is essential for sexual reproduction because it halves the genome.",
+    "Genetic recombination during meiosis increases biological variation.",
+    "The cell cycle is controlled by internal checkpoints that stop the M phase if DNA is damaged.",
+    "\"Mitosis preserves the individual; meiosis preserves the species — and gives it room to evolve.\"",
+    "\"Interphase is the working phase; mitosis is the distributing phase.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "DETAILED CELL DIVISION: the full cell cycle and every mitotic/meiotic phase."
+      },
+      {
+        "type": "fact",
+        "content": "Interphase (90% of the cycle): G1 (growth, organelle duplication, protein synthesis), S (DNA replication — each chromosome now has 2 sister chromatids), G2 (preparation for mitosis, checkpoint)."
+      },
+      {
+        "type": "fact",
+        "content": "Checkpoints: G1/S (DNA damage, nutrients), G2/M (replication complete), M (spindle attachment) — failures cause cancer."
+      },
+      {
+        "type": "fact",
+        "content": "Mitosis phases (PMAT): Prophase (chromatin → chromosomes, spindle forms, nuclear envelope breaks), Metaphase (chromosomes align at the equatorial plate, spindle fibres attached to centromeres), Anaphase (centromeres split, sister chromatids pulled to opposite poles), Telophase (chromosomes decondense, nuclear envelopes reform, cytokinesis)."
+      },
+      {
+        "type": "fact",
+        "content": "Cytokinesis: animal cells — cleavage furrow (actin); plant cells — cell plate → new wall."
+      },
+      {
+        "type": "fact",
+        "content": "Meiosis: two divisions. Meiosis I (reductional): Prophase I (chromosomes pair = synapsis; crossing over between non-sister chromatids), Metaphase I (homologous pairs at the equator; independent assortment), Anaphase I (homologs separate), Telophase I. Meiosis II (equational): like mitosis but no DNA replication; sister chromatids separate."
+      },
+      {
+        "type": "fact",
+        "content": "Outcome: meiosis → 4 haploid (n) genetically distinct cells; mitosis → 2 diploid (2n) identical cells."
+      },
+      {
+        "type": "fact",
+        "content": "Crossing over (Prophase I) + independent assortment (Metaphase I) = the two sources of meiotic variation."
+      },
+      {
+        "type": "fact",
+        "content": "Amitosis (direct division): simple karyokinesis; rare — described in some protozoans, yeasts/some fungi and certain pathological or regenerating cells."
+      },
+      {
+        "type": "fact",
+        "content": "Errors: mitotic errors → uncontrolled division = cancer; meiotic non-disjunction → aneuploidy (e.g., Down syndrome = usually trisomy 21)."
+      },
+      {
+        "type": "fact",
+        "content": "Significance: mitosis = growth, repair, asexual reproduction; meiosis = gamete formation + genetic diversity."
+      },
+      {
+        "type": "fact",
+        "content": "NEB focus: the full cell cycle, all mitotic and meiotic phases, variation, and errors."
+      },
+      {
+        "type": "fact",
+        "content": "Cell cycle: interphase (G1 growth, S DNA replication, G2 preparation) + M phase (mitosis)."
+      },
+      {
+        "type": "fact",
+        "content": "Amitosis (direct division): simple splitting of the nucleus; rare, described in some protozoans and fungi."
+      },
+      {
+        "type": "fact",
+        "content": "Mitosis: one division producing two genetically identical diploid (2n) daughter cells; phases — prophase, metaphase, anaphase, telophase (PMAT)."
+      },
+      {
+        "type": "fact",
+        "content": "Meiosis: two successive divisions producing four genetically diverse haploid (n) gametes; involves crossing over (Prophase I) and independent assortment."
+      },
+      {
+        "type": "fact",
+        "content": "Chromosome: chromatin condensed; the centromere joins sister chromatids."
+      },
+      {
+        "type": "fact",
+        "content": "Significance of mitosis: growth, asexual reproduction, tissue repair."
+      },
+      {
+        "type": "fact",
+        "content": "Significance of meiosis: gamete formation, reduction of chromosome number, genetic variation (crossing over, independent assortment)."
+      },
+      {
+        "type": "fact",
+        "content": "Errors in mitosis → uncontrolled division = cancer; errors in meiosis → non-disjunction (e.g. Down syndrome, trisomy 21)."
+      },
+      {
+        "type": "fact",
+        "content": "# Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances\n\n## 1. Introduction\nEvery cell in your body — all ~3×10¹³ of them — descends from one fertilised egg by repeated division, and every grain of rice starts as a zygote that divided the same way. **Cell division** is how life grows, repairs and reproduces; the **cell cycle** is the ordered programme (grow → copy DNA → split) that keeps it faithful. Get it right and a cut heals, a seedling rises, a species continues. Get it wrong and the failures have names: cancer (checkpoints broken), Down syndrome (chromosomes mis-segregated).\n\nNepal reads this chapter in its fields and clinics: onion root tips in a school lab show mitosis on demand; a maternity ward explains why a mother's age matters for trisomy risk; hybrid maize seed exists because breeders manipulate meiosis. NEB loves this topic — PMAT sequences, mitosis-vs-meiosis tables and significance lists return every year.\n\n**What you will learn:** (i) the cell cycle and its checkpoints; (ii) amitosis (direct division); (iii) mitosis phase-by-phase with diagrams; (iv) meiosis I and II with crossing over and assortment; (v) cytokinesis (furrow vs cell plate); (vi) the significance of each type — with validity-kept corrections on oogenesis, Down syndrome and amitosis.\n\n**Learning outcomes.** You can: draw the cell-cycle wheel with phase events; narrate PMAT and meiosis I/II in order; state what is reductional and what is equational; and explain two significance points per division type."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Hierarchy body — cycle first, then the three divisions\n\n### Concept of cell cycle\n1. **Two eras.** Interphase (the working life: G1 growth, S DNA replication, G2 preparation — roughly 90% of the cycle) and M phase (mitosis + cytokinesis). A cell spends most of its life *not* dividing.\n2. **Checkpoints guard the order.** G1/S (is DNA fit to copy?), G2/M (is copying complete?), spindle assembly (are all chromosomes attached?). The p53 protein can halt or sentence a damaged cell — broken checkpoints are the road to cancer.\n3. **Regulators.** Cyclins and cyclin-dependent kinases (CDKs) drive the cycle forward; growth factors permit it. Onion root-tip cells cycle continuously; your neurons exited to G0 permanently.\n4. **Chromosome arithmetic.** Human somatic cell: 2n = 46. S phase doubles DNA (still 46 chromosomes, each with 2 chromatids); division distributes them.\n\n### Amitosis (direct division)\n1. **Mechanism.** Nucleus elongates and pinches in two, then cytoplasm splits — no spindle, no chromosome condensation visible.\n2. **Where.** Described in some protozoans, yeasts/some fungi, and certain pathological or regenerating cells (validity-kept: binucleate liver cells more often arise by cytokinesis failure, so liver is no longer cited as the classic example).\n3. **Exam note.** One line suffices: define + contrast with mitosis (no phases, no spindle).\n\n### Mitosis (equational division)\n1. **Prophase.** Chromatin condenses into visible chromosomes; nucleolus vanishes; spindle forms (centrioles in animals, spindle-pole bodies in plants).\n2. **Metaphase.** Chromosomes line the equatorial plate, centromeres on the line — the best stage to count chromosomes and see karyotypes.\n3. **Anaphase.** Sister chromatids separate (now daughter chromosomes) and move to opposite poles — the defining motion of mitosis.\n4. **Telophase + cytokinesis.** Nuclear envelopes reform; cytoplasm splits by furrow (animals) or cell plate (plants, built by Golgi vesicles).\n5. **Result.** One 2n cell → two genetically identical 2n cells. Growth, repair, asexual reproduction."
+      },
+      {
+        "type": "fact",
+        "content": "### Meiosis (reductional division)\n1. **Why two divisions.** One DNA replication (S phase) followed by meiosis I (homologues separate: 2n → n, reductional) and meiosis II (sisters separate: equational, like mitosis). No S phase between the two — the single most-tested fact of the topic.\n2. **Prophase I (the long one).** Leptotene → zygotene (synapsis: homologues pair) → pachytene (crossing over between non-sister chromatids exchanges segments) → diplotene → diakinesis. Crossing over is variation's first engine.\n3. **Metaphase I vs metaphase (mitosis).** Homologous *pairs* line up (not single chromosomes); orientation of each pair is random — independent assortment, variation's second engine.\n4. **Anaphase I / telophase I.** Homologues separate (sisters stay together) → two haploid (n) cells, each chromosome still two-chromatid.\n5. **Meiosis II.** Runs like mitosis in both n cells: sisters separate → four haploid (n) cells, each chromosome one chromatid.\n6. **Gamete maths (validity-kept).** Spermatogenesis: 1 primary spermatocyte → 4 sperms. Oogenesis: 1 primary oocyte → 1 functional ovum (n) + usually 2–3 polar bodies — and meiosis II in the oocyte completes only if fertilisation occurs.\n7. **Errors matter.** Non-disjunction (homologues failing to separate) yields aneuploid gametes: fertilisation can give trisomy 21 (Down syndrome) — usually full trisomy (~95% of cases; translocation and mosaic forms also occur).\n\n### Cytokinesis and significances\n1. **Furrow vs cell plate.** Animal cells pinch via an actin-myosin furrow; plant cells build a Golgi-vesicle cell plate from the centre out (the rigid wall cannot pinch).\n2. **Mitosis significance.** Growth, repair/healing, replacement (skin, gut lining, blood), asexual reproduction, and genetic stability (identical copies).\n3. **Meiosis significance.** Halves the number (2n → n) so fertilisation restores it; crossing over + assortment generate variation; the raw material of evolution and breeding.\n4. **Amitosis significance.** Quick, cheap division where fidelity matters less — microbial growth spurts, some regenerating tissues."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Classified tables\n\n**Table 1 — Cell-cycle phases**\n\n| Phase | Event | Checkpoint after it |\n|---|---|---|\n| G1 | Growth, organelle duplication | G1/S: DNA fit to copy? (p53 acts) |\n| S | DNA replication (2n→2n, chromatids doubled) | — |\n| G2 | Preparation, protein synthesis | G2/M: copying complete? |\n| M (mitosis + cytokinesis) | Chromosomes split, cytoplasm divides | Spindle: all attached? |\n| G0 | Permanent exit (neurons, muscle) | — |\n\n**Table 2 — Mitosis (PMAT) at a glance**\n\n| Stage | Chromosome behaviour | How to recognise it |\n|---|---|---|\n| Prophase | Condensation; spindle forms | Threads appear, nucleolus gone |\n| Metaphase | Line the plate | Straight row — count here |\n| Anaphase | Sisters separate to poles | V shapes moving apart |\n| Telophase | Envelopes reform | Two nuclei forming |\n\n**Table 3 — Mitosis vs meiosis**\n\n| Feature | Mitosis | Meiosis |\n|---|---|---|\n| Divisions | One | Two (no S between) |\n| Products | 2 diploid (2n), identical | 4 haploid (n), all different |\n| Homologue pairing / crossing over | Absent | Prophase I: synapsis + crossing over |\n| Metaphase line-up | Single chromosomes | Homologous pairs (assortment) |\n| Anaphase separates | Sister chromatids | Homologues (I), then sisters (II) |\n| Purpose | Growth, repair, asexual reproduction | Gametes, variation |\n| Example site | Onion root tip, skin | Anther, ovary/testis |\n\n**Table 4 — Summary and marks map**\n\n| Sub-topic | One-line essence | NEB marks trend |\n|---|---|---|\n| Cell cycle | G1-S-G2-M + 3 checkpoints | Wheel drawing + checkpoint reasons |\n| Amitosis | Direct pinch, no spindle | One-line contrast |\n| Mitosis | PMAT + furrow/plate → 2×2n | Stage ID + significance |\n| Meiosis | No S between; crossing over; assortment | I-vs-II + variation logic |\n| Errors | Non-disjunction → trisomy 21 (~95% full) | Qualified, not absolute |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Worked examples and applications\n1. **Root-tip squash.** Onion root tip + acetocarmine stain + warm + squash: prophase threads, metaphase plates, anaphase Vs — all of Table 2 in one slide, because the meristem cycles continuously.\n2. **Counting the 90%.** In 100 root-tip cells, ~90 sit in interphase. The wheel (Fig. 6.1) predicts the slide — phase duration reads as cell frequency.\n3. **Karyotype reading.** A metaphase spread with three copies of chromosome 21 = trisomy 21 — diagnosis read straight off a metaphase plate.\n4. **Hybrid maize.** Breeders cross inbred lines; meiosis shuffles parental genomes (assortment + crossing over), and the F1 out-yields both — variation monetised.\n5. **Cutting propagation.** A rose stem cutting roots because mitosis rebuilds meristems genetically identical to the parent — cloning by PMAT.\n6. **Cancer in one line.** A p53 mutation breaks the G1/S checkpoint: damaged DNA copies anyway — uncontrolled mitosis is the disease.\n7. **Age and trisomy.** Non-disjunction risk rises with maternal age because oocytes pause in prophase I from foetal life until ovulation — decades of waiting, one segregation error."
+      },
+      {
+        "type": "fact",
+        "content": "**Deep dive — why meiosis matters more than mitosis.** Mitosis copies; meiosis shuffles. Crossing over in Prophase I and independent assortment in Metaphase I mean no two gametes carry the same gene combination — a human can make over 8 million genetically different gametes before fertilisation multiplies the variety again. Without that reshuffling, selection would have nothing new to select; meiosis is the engine that keeps evolution running."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Key terms and statements\n- **Cell cycle** — G1 → S → G2 → M: grow, replicate, prepare, divide; interphase ≈ 90%.\n- **Checkpoint** — G1/S, G2/M, spindle-assembly controls; p53 can halt a damaged cell.\n- **Amitosis** — direct nuclear + cytoplasmic pinching without spindle or visible phases.\n- **Mitosis (PMAT)** — prophase, metaphase, anaphase, telophase + cytokinesis; 2n → 2×2n identical.\n- **Meiosis I / II** — reductional (homologues split, 2n→n) / equational (sisters split); no S phase between.\n- **Synapsis / crossing over** — homologue pairing / non-sister segment exchange in prophase I.\n- **Independent assortment** — random orientation of homologue pairs at metaphase I.\n- **Cytokinesis** — furrow (animals) vs cell plate (plants).\n- **Non-disjunction** — homologue segregation failure → aneuploid gametes (e.g., trisomy 21).\n- **Polar bodies** — oogenesis discards 2–3 tiny cells per one ovum; meiosis II completes only on fertilisation."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Zone\n**NEB map.** Stage identification from diagrams (PMAT + meiosis I/II) is the top diagram question. Tables (mitosis vs meiosis, cycle phases) are long-answer staples. Significance lists (three divisions × two points) are short-note favourites. Reason questions: no S between divisions; variation from meiosis; cancer from broken checkpoints; maternal age and trisomy.\n\n**Short tricks.** \"PMAT = People Meet And Talk\". \"2n→n needs TWO divisions, ONE replication\". \"I reduces, II equates\". \"Furrow-animals, Plate-plants\". Oogenesis: \"1 + 2–3, only on fertilisation\".\n\n**Sources for the facts above:** OpenStax *Biology 2e* §11 (meiosis); U. Minnesota *Human Biology* §5.2; Oregon State cell-cycle checkpoints review; MedlinePlus Genetics (TP53); CDC (Down syndrome types); 2023 trisomy-21 review; hepatocyte polyploidisation review (amitosis wording); unit validation card (kept corrections).\n\n## 8. Summary and self-check\nThe cycle runs G1–S–G2–M (≈90% interphase) under three checkpoints (p53-guarded). Amitosis pinches directly without a spindle. Mitosis walks PMAT and splits cytoplasm by furrow (animals) or cell plate (plants): 2n → two identical 2n — growth, repair, cloning. Meiosis runs one replication then two divisions with no S between: prophase-I crossing over and metaphase-I assortment create variation; meiosis I reduces (2n→n), meiosis II equates sisters; spermatogenesis yields 4 sperms, oogenesis 1 ovum + 2–3 polar bodies (II completes only on fertilisation). Non-disjunction gives trisomy 21 (usually full, ~95%). Figures: cycle wheel, PMAT/meiosis flows, three reference plates.\n\n**Self-check.** (1) Draw the cycle wheel with one event per phase. (2) Why is there no S phase between meiosis I and II — what would happen if there were? (3) Contrast furrow and cell plate formation. (4) Derive \"4 sperms, 1 ovum\" from the two meiotic divisions. (5) Link p53 failure to cancer in two sentences. (6) Name the two engines of meiotic variation and their phases.\n\n**Common confusions.** Chromatids ≠ chromosomes after anaphase (each chromatid becomes a chromosome) · 2n→n happens in meiosis I, not II · crossing over exchanges non-sister segments of homologues, not sisters · \"reductional\" describes number, not size · amitosis is rare and specific — never cite liver cells as the example."
+      },
+      {
+        "type": "fact",
+        "content": "### Extra depth — the mitotic stages in sequence\n**Prophase:** chromosomes condense and become visible; spindle fibres form from centrosomes; nuclear envelope and nucleolus disappear. **Metaphase:** chromosomes line up on the equatorial plate, each attached to spindle fibres from opposite poles at its centromere — the best stage to count chromosomes. **Anaphase:** centromeres split; sister chromatids move to opposite poles (this is where chromatids become chromosomes). **Telophase:** nuclear envelopes reform around the two chromosome clusters; chromosomes decondense. **Cytokinesis:** in animals a cleavage furrow pinches the cell; in plants a cell plate forms from Golgi vesicles."
+      },
+      {
+        "type": "fact",
+        "content": "### Extra depth — mitosis vs meiosis, the decisive table\n| Feature | Mitosis | Meiosis |\n| --- | --- | --- |\n| Divisions | One | Two (Meiosis I + II) |\n| Daughter cells | 2, diploid (2n) | 4, haploid (n) |\n| Chromosome number | Conserved | Halved |\n| Crossing over | Absent | Present (pachytene, Prophase I) |\n| Pairing (synapsis) | Absent | Present (homologous pairs) |\n| Occurs in | Somatic cells | Germ cells |\n| Significance | Growth, repair, asexual reproduction | Gamete formation, genetic variation |\nSimilarities: both preceded by DNA replication in S phase, both use spindle fibres, both end with cytokinesis."
+      },
+      {
+        "type": "fact",
+        "content": "### Extra depth — significance and control\nMitosis gives growth (1 zygote → ~10¹⁴ cells), wound repair and asexual reproduction; its loss of control is cancer — unregulated mitosis. Meiosis halves the chromosome number so fertilisation restores diploidy, and its crossing over plus independent assortment generate the variation natural selection acts on. Amitosis (direct division) — simple nuclear constriction without spindle — occurs in ageing cells, cartilage and some protozoa; it is rare and considered primitive."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Mitosis stages (Wikimedia Commons)\n\n![Mitosis stages (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Mitosis_Stages.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Mitosis cell sequence (Wikimedia Commons)\n\n![Mitosis cell sequence (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Mitosis_cells_sequence.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Metaphase of mitosis (Wikimedia Commons)\n\n![Metaphase of mitosis (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Metaphase.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Meiosis main steps (Wikimedia Commons)\n\n![Meiosis main steps (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Meiosis_main_steps.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Mitosis vs. Meiosis (Wikimedia Commons)\n\n![Mitosis vs. Meiosis (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Mitosis_vs._Meiosis.png)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Chromosomal crossover (Wikimedia Commons)\n\n![Chromosomal crossover (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Chromosomal_Crossover.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "Division grows the body (multicellular organisms), repairs worn-out tissue, and reproduces (single-celled organisms). In mitosis, one cell gives two identical diploid daughter cells - same chromosome number - used for growth and repair. In meiosis, one cell gives four non-identical haploid gametes - half the chromosome number - used for sexual reproduction and genetic variation."
+      },
+      {
+        "type": "fact",
+        "content": "## Mitosis vs meiosis at a glance"
+      },
+      {
+        "type": "fact",
+        "content": "- **Mitosis**: one division, 2 daughter cells, diploid (2n), genetically identical, for growth/repair."
+      },
+      {
+        "type": "fact",
+        "content": "- **Meiosis**: two divisions, 4 daughter cells, haploid (n), genetically varied via crossing over, for gametes."
+      },
+      {
+        "type": "fact",
+        "content": "- **Significance**: mitosis maintains chromosome number and heals; meiosis halves it and creates variation, which drives evolution and diversity."
+      },
+      {
+        "type": "fact",
+        "content": "A cell spends most of its life in interphase (G1 growth, S DNA copying, G2 preparation) and only a short time in M phase (nuclear division + cytokinesis). Checkpoints verify DNA is intact before the cell commits to dividing."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Anaphase of mitosis (Wikimedia Commons)"
+      },
+      {
+        "type": "fact",
+        "content": "![Anaphase](https://commons.wikimedia.org/wiki/Special:FilePath/Anaphase.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Meiosis overview (Wikimedia Commons)"
+      },
+      {
+        "type": "fact",
+        "content": "![Meiosis overview](https://commons.wikimedia.org/wiki/Special:FilePath/Meiosis_Wikipedia.jpg)"
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — How Life Copies Itself at the Cellular Level\n\nA cell's life is a cycle of growth, DNA copying and division. Every scar that heals, every root that grows, every sperm and egg that carries your genes to the next generation is the result of **cell division**.\n\n- **Why it matters:** growth, repair, reproduction and heredity all pass through this topic; it also explains cancer (uncontrolled division) and genetic variation (crossing over).\n- **The one-sentence core:** **mitosis copies a cell exactly; meiosis halves the chromosome number and shuffles genes.**\n- **Connections:** chromosomes from Topic 3 are the actors here; meiosis connects directly to heredity and evolution (variation), and mitosis to growth and healing."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. The Cell Cycle — The Cell's Life Story\n\n### 2.1 Definition and the grand division\n\nThe **cell cycle** (Howard and Pelc, 1953) is the sequence of events from the formation of a cell to its own division into two daughter cells. It has two great phases:\n\n$$\\text{Cell cycle} = \\underbrace{I_1 + S + I_2}_{\\text{Interphase (I-phase)}} + \\underbrace{\\text{M phase}}_{\\text{Division}} + C \\text{(cytokinesis)}$$\n\n| Phase | Name | Duration (typical 24 h human cell) | What happens |\n|---|---|---|---|\n| **G₁** | First gap (post-mitotic) | ~11 h | Growth; RNA and proteins synthesised; organelles multiply; cell decides to divide or exit (G₀) |\n| **S** | Synthesis | ~8 h | **DNA replication** — each chromosome is duplicated into two sister chromatids; histones synthesised |\n| **G₂** | Second gap (pre-mitotic) | ~4 h | Further growth; spindle proteins, microtubules and RNA made; cell checks DNA for errors |\n| **M** | Mitotic phase | ~1 h | Karyokinesis (nuclear division): prophase → metaphase → anaphase → telophase, then **cytokinesis** |\n\n**Interphase misconception:** interphase is NOT a resting phase — it is the most metabolically active period (DNA replication and growth happen here); only *division* is absent.\n\n### 2.2 Checkpoints and G₀\n\n- **Checkpoints** (G₁/S, G2/M, spindle checkpoint) verify that DNA is intact and complete before the next step — the cell's quality control.\n- Cells that permanently leave the cycle enter **G₀** (quiescent phase): mature neurons and muscle cells stay in G₀; liver cells can re-enter the cycle on injury.\n- **Cancer = checkpoint failure:** cells escape control and divide endlessly. This single sentence is the conceptual bridge between cell division and oncology."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Amitosis — Direct Division\n\n**Definition:** direct, simple splitting of the nucleus (and then cytoplasm) **without spindle formation, without chromosome condensation** — described by Remak (1841).\n\n| Feature | Detail |\n|---|---|\n| Where | Prokaryotes, some yeast, degenerating/old cells, foetal membranes, cartilage cells |\n| Mechanism | Nucleus elongates, constricts in the middle; cytoplasm divides; two nuclei form |\n| Result | Two cells with roughly equal but imprecisely distributed nuclear material |\n| Significance | Fast, low-cost division for simple/fast-growing or dying tissues |\n| Drawback | Unequal distribution of chromatin; no genetic precision |"
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Mitosis: 2n → 2 daughter cells of 2n"
+      },
+      {
+        "type": "formula",
+        "content": "Meiosis: one 2n cell → four haploid (n) gametes, after one DNA replication and two divisions; e.g. human 2n = 46 → four gametes of n = 23, halving the count so fertilisation can restore 46."
+      },
+      {
+        "type": "formula",
+        "content": "Crossing over (Prophase I) + independent assortment (Metaphase I) → variation"
+      },
+      {
+        "type": "formula",
+        "content": "Chromosome count: after S each chromosome = 2 chromatids"
+      },
+      {
+        "type": "formula",
+        "content": "Mitosis: 2n parent → 2 daughter cells of 2n"
+      },
+      {
+        "type": "formula",
+        "content": "Meiosis: 2n parent → 4 gametes of n"
+      },
+      {
+        "type": "formula",
+        "content": "Crossing over adds to independent assortment → variation"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "Mitosis maintains the chromosome number (2n → 2n); meiosis halves it (2n → n)."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "Crossing over and independent assortment occur in MEIOSIS only, not mitosis."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "In Anaphase I of meiosis, HOMOLOGOUS chromosomes separate; in Anaphase of mitosis and Anaphase II of meiosis, SISTER CHROMATIDs separate."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "DNA replication happens ONLY in the S phase; meiosis has one S phase then two divisions."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "G2 is not a \"resting\" phase; DNA has already doubled in S and the cell is preparing for M."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "Non-disjunction = a homologous pair (or chromatid pair) fails to separate → one cell gets both, the other gets none."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "Sister chromatids separate in Anaphase of mitosis and in Anaphase II of meiosis; homologous chromosomes separate in Anaphase I."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "Meiosis produces 4 haploid cells; mitosis produces 2 diploid cells."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "G2 is not a resting phase; DNA has already doubled in S, cells grow in G1."
+      },
+      {
+        "misconception": "Confusion about Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances",
+        "clarification": "Non-disjunction means a pair fails to separate; it can happen in meiosis I or II."
+      },
+      {
+        "misconception": "**Chromatid vs chromosome",
+        "clarification": "** after S phase, each chromosome consists of two sister chromatids joined at one centromere — it is still ONE chromosome. The count changes only when centromeres split (anaphase)."
+      },
+      {
+        "misconception": "**Mitosis vs meiosis II",
+        "clarification": "** both split centromeres and separate sister chromatids, but meiosis II starts from haploid, recombined cells and follows meiosis I without new DNA replication."
+      },
+      {
+        "misconception": "**Crossing over vs independent assortment",
+        "clarification": "** crossing over = physical exchange between non-sister chromatids (pachytene); independent assortment = random orientation of bivalents at metaphase I. Both create variation, by different mechanisms."
+      },
+      {
+        "misconception": "**Interkinesis vs interphase",
+        "clarification": "** interkinesis between meiosis I and II has NO DNA replication; interphase of the cell cycle always includes S phase."
+      },
+      {
+        "misconception": "**Amitosis vs binary fission",
+        "clarification": "** related but not identical — amitosis is the imprecise direct nuclear division seen in some eukaryotic cells; bacterial binary fission is precise DNA replication followed by septation."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "PMAT = Prophase, Metaphase, Anaphase, Telophase.",
+    "MITO = 2 identical (2n); MEI = 4 different (n).",
+    "Crossing over happens only in Prophase I (pachytene, between non-sister chromatids of homologous chromosomes) — Prophase II has no pairing, so no crossing over; confusing the two prophases is the standard exam trap.",
+    "Anaphase I = homologs separate; Anaphase (mitosis/II) = chromatids separate.",
+    "No S phase → no DNA duplication → division fails.",
+    "Animal = furrow; Plant = cell plate.",
+    "MITO = two identical cells (2n); MEI = 4 different gametes (n).",
+    "Draw and label all four mitotic phases.",
+    "Draw a full meiosis diagram (mark crossing over + independent assortment).",
+    "Tabulate mitosis vs meiosis (6 points).",
+    "Explain how meiosis creates variation (two mechanisms).",
+    "Describe cell-cycle checkpoints and the cause of cancer.",
+    "Prophase I order: \"**L**eap **Z**ebra **P**igs **D**ance **D**aily\" — Leptotene, Zygotene, Pachytene, Diplotene, Diakinesis.",
+    "\"Mitosis = Multiplication (identical); Meiosis = Me-half\" — number halved.",
+    "\"Centromere splits in A-II, not A-I\" — the single most-dropped mark in meiosis answers.",
+    "Most-tested: mitosis stages, prophase I substages, mitosis vs meiosis table, significance lists.",
+    "Diagram-worthy: all four mitosis stages, metaphase I (two rows) vs metaphase II (one row), crossing over with chiasma, cell plate vs cleavage furrow."
+  ],
+  "timeSavers": [
+    "Cell cycle: G1 growth → S DNA replication → G2 preparation → M division; ~90% of the cycle is interphase.",
+    "Checkpoints: G1/S (damage, p53), G2/M (replication complete), spindle (attachment) — each blocks progression until verified.",
+    "PMAT: Prophase condense, Metaphase align, Anaphase separate, Telophase reform — one identifying event per phase.",
+    "Meiosis I halves the number (2n → n, homologues separate); Meiosis II splits chromatids — two divisions, one duplication.",
+    "Crossing over occurs in Prophase I only; independent assortment occurs in Metaphase I — variation sources stay phase-locked.",
+    "NEB expects labelled mitosis diagrams plus a full meiosis diagram with crossing over marked.",
+    "The mitosis vs meiosis comparison table (6 points) is a very common question.",
+    "Explain the two sources of meiotic variation (crossing over + independent assortment).",
+    "Relate checkpoint failure to cancer and non-disjunction to Down syndrome.",
+    "Distinguish what separates in Anaphase I vs Anaphase (mitosis/II).",
+    "Note the cytokinesis difference (furrow vs cell plate).",
+    "NEB often asks for labelled mitosis diagrams plus a mitosis/meiosis comparison table.",
+    "Mention the G1/S/G2/M checkpoints and their role in preventing cancer.",
+    "Learn the PMAT sequence and draw each phase from memory.",
+    "Keep a mitosis vs meiosis comparison table (6 points).",
+    "Memorise that crossing over occurs in Prophase I.",
+    "Relate checkpoint failure to cancer and non-disjunction to aneuploidy.",
+    "Note the cytokinesis difference (animal furrow vs plant cell plate).",
+    "Keep a mitosis vs meiosis comparison table.",
+    "Memorise that crossing over occurs in Prophase I of meiosis.",
+    "Cell cycle (G1, S, G2, M) — interphase occupies ~90% of the cycle: G1 grows and makes proteins, S replicates DNA exactly once, G2 prepares machinery, and M (mitosis) divides; G0 is a resting state some cells (neurons) never leave. Example: intestinal lining cells complete a full cycle in ~12 hours while neurons stay permanently in G0 — same cycle, different exit decisions.",
+    "Checkpoints — G1/S checks DNA damage and size, G2/M verifies complete replication, and the spindle checkpoint verifies chromosome attachment before anaphase; p53 halts the cycle at G1/S when DNA is damaged. Example: cervical cancer begins when HPV disables p53, removing the G1 checkpoint — the cell divides with broken DNA.",
+    "PMAT phases — Prophase (chromosomes condense, spindle forms, nuclear envelope breaks), Metaphase (chromosomes align on the equator), Anaphase (sister chromatids separate to poles), Telophase (two nuclei reform) followed by cytokinesis. Example: colchicine arrests cells at metaphase by preventing spindle microtubule assembly — the standard trick for harvesting metaphase chromosomes in karyotyping.",
+    "Meiosis I and II — Meiosis I is reductional (homologous pairs separate, centromeres intact, 2n → n) while Meiosis II is equational (sister chromatids separate, like mitosis); crossing over in Prophase I and independent assortment in Metaphase I generate variation. Example: a human cell makes 4 genetically different haploid gametes from one meiosis — two divisions, one duplication.",
+    "Crossing over — during Prophase I, homologous chromosomes pair (synapsis) in bivalents and exchange segments at chiasmata, recombining maternal and paternal alleles; the enzyme complex responsible is the recombination nodule. Example: a single meiosis in a maize cell can create hundreds of new allele combinations — the raw material selection acts on.",
+    "Independent assortment — in Metaphase I, each bivalent aligns independently, so n pairs give 2ⁿ possible gamete chromosome combinations; for humans n = 23 → 8.4 million combinations per parent. Example: siblings who are not identical twins differ largely because of this random alignment — each conception is a fresh genetic lottery.",
+    "Cytokinesis (furrow vs cell plate) — animal cells constrict an actin-myosin contractile ring producing a cleavage furrow; plant cells build a cell plate from Golgi vesicles at the equator, later becoming the middle lamella. Example: the two daughter plant cells stay joined by the new wall — visible as the 'brick' pattern of onion tissue.",
+    "Non-disjunction — failure of homologues (Meiosis I) or sister chromatids (Meiosis II) to separate yields gametes with n+1 or n−1 chromosomes; fertilisation then produces trisomy or monosomy. Example: trisomy 21 (Down syndrome) most often arises from maternal non-disjunction in Meiosis I — risk rising with maternal age.",
+    "Cancer — uncontrolled mitosis from checkpoint failure and oncogene activation; cancer cells ignore density-dependent inhibition, are immortal (telomerase) and metastasise. Example: HeLa cells, taken from Henrietta Lacks in 1951, still divide in labs worldwide — checkpoint failure made them biologically immortal.",
+    "Amitosis — direct nuclear division by simple constriction without spindle formation or chromosome condensation, seen in bacteria and degenerating tissues. Example: the macronucleus of Paramecium divides amitotically while its micronucleus uses true mitosis — one cell running both systems."
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Q.** State and explain the main idea of \"Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances\" with one example.\n\n**Answer.** **Main idea:** the cell cycle (G1 → S → G2 → M) is a controlled production line; division comes in three types that serve different jobs — **amitosis** (direct cleavage, no spindle — e.g. old or degenerating cells), **mitosis** (one division → **two identical diploid cells** for growth and repair) and **meiosis** (two divisions, one DNA replication → **four different haploid cells** for gametes and variation).\n\n**Example:** a human skin cell repairing a cut performs **mitosis** — 46 chromosomes copy in S phase, PMAT separates them, and two identical 46-chromosome cells result; a germ cell performs **meiosis**, halving to 23 and shuffling genes so no two sperm are alike.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Compare \"Cell division\" with the related idea from a neighbouring unit.\n\n**Answer.** **Cell division (this topic)** is the **mechanics** — how the cycle's checkpoints copy and separate chromosomes, and how mitosis and meiosis differ in divisions, outcomes and sources of variation.\n\nThe neighbouring unit's related idea is **genetics/heredity** (Mendel's laws): meiosis is the **physical basis** of those laws — homologous pairs separate at Anaphase I (segregation), and independent assortment at Metaphase I produces the 9:3:3:1 ratios Mendel measured.\n\nSo cell division supplies the **cellular machinery**; genetics describes the **statistical consequence** in offspring. Crossing over in Prophase I is the bridge — a division event that becomes an inheritance pattern.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Solve / apply for \"Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances\" and verify the answer is plausible.\n\n**Answer.** **Task:** a cell (2n = 4) undergoes meiosis. Track chromosomes and chromatids at each stage and verify the outcome.\n\n| Stage | Chromosomes | Chromatids |\n|---|---|---|\n| After S phase | 4 | 8 |\n| Metaphase I | 4 (2 bivalents) | 8 |\n| Anaphase I — homologs separate | 2 per pole | 4 per pole |\n| End of meiosis I | 2 (n) | 4 |\n| Anaphase II — chromatids separate | 2 per pole | 2 per pole |\n| End of meiosis II | 4 gametes × **1 chromosome set (n = 2)** | 1 chromatid = 1 chromosome each |\n\n**Verification:** one DNA replication (S), two divisions, chromosome number halved 2n→n, four genetically different products — exactly what meiosis predicts; plausible.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** How is Anaphase I of meiosis different from Anaphase of mitosis?\n\n**Answer.** **Anaphase I (meiosis):** **homologous chromosomes separate** — whole chromosomes (each still of two sister chromatids) move to opposite poles; the centromeres do **not** split; chromosome number halves (2n → n).\n\n**Anaphase (mitosis):** **sister chromatids separate** — centromeres split and each chromatid becomes an independent chromosome; the chromosome number stays 2n in both daughter cells.\n\nOne separates *partners*, the other separates *copies*.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Explain why meiosis produces genetic variation (two mechanisms).\n\n**Answer.** 1. **Crossing over (Prophase I):** non-sister chromatids of a bivalent exchange segments at chiasmata, recombining maternal and paternal alleles onto single chromosomes — new gene combinations never present in either parent.\n\n2. **Independent assortment (Metaphase I):** each homologous pair lines up at the equator independently of every other pair, so maternal and paternal chromosomes are dealt to the poles at random — with n pairs, **2ⁿ possible gamete chromosome combinations** (2²³ ≈ 8.4 million in humans, before crossing over).\n\n(Random fertilisation of two such gametes adds a further layer on top.)",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** What would happen if the S phase did not occur?\n\n**Answer.** **No DNA replication** — each chromosome would remain a single unreplicated chromatid entering M phase. Mitosis would then separate chromosomes that were never copied: daughter cells would receive **incomplete genetic material** (roughly half the required DNA per chromosome set) and most would die or malfunction. The cell cycle's checkpoints would normally **block entry into M phase** until replication is complete — S phase is what guarantees each daughter cell a full, identical genome.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Describe the G1/S, G2/M, and M checkpoints and their role in preventing cancer.\n\n**Answer.** 1. **G1/S checkpoint (restriction point):** verifies cell size, nutrients, DNA integrity and growth signals before committing to DNA replication; damaged DNA here halts the cycle (p53 pathway) or triggers repair/apoptosis.\n2. **G2/M checkpoint:** confirms **replication is complete and error-free** and the cell is big enough before mitosis begins.\n3. **M (spindle assembly) checkpoint:** every kinetochore must be attached to spindle fibres from both poles before anaphase — preventing mis-segregation (aneuploidy).\n\n**Role in cancer:** cancer is uncontrolled division caused by **checkpoint failure** — loss-of-function mutations in tumour-suppressor genes (e.g. **p53**, the guardian that blocks G1/S on DNA damage) or gain-of-function in proto-oncogenes remove the brakes, so damaged cells keep cycling and accumulate further mutations. Intact checkpoints either repair or kill the cell; broken checkpoints breed tumours.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** How is the anaphase of meiosis I different from that of mitosis?\n\n**Answer.** **Meiosis I anaphase:** **homologous chromosomes separate** — whole chromosomes (each still of two sister chromatids) move to opposite poles; centromeres do **not** split; the chromosome number halves (2n → n).\n\n**Mitosis anaphase:** **sister chromatids separate** — centromeres split and each chromatid becomes an independent chromosome; the chromosome number stays 2n in both daughter cells.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Explain why meiosis produces genetic variation.\n\n**Answer.** **Two mechanisms:**\n\n1. **Crossing over (Prophase I):** non-sister chromatids of paired homologues exchange segments at chiasmata — maternal and paternal alleles are recombined onto single chromosomes.\n2. **Independent assortment (Metaphase I):** each bivalent orients independently at the equator, so maternal and paternal chromosomes are distributed to the poles at random — 2ⁿ combinations (≈8.4 million in humans).\n\nRandom fertilisation of two such varied gametes multiplies the possibilities again.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Differentiate amitosis, mitosis and meiosis (3 points each).\n\n**Answer.** **Amitosis:**\n1. Direct cleavage of nucleus and cytoplasm, **no spindle, no chromosome condensation**;\n2. occurs in degenerating/old cells, some protozoa;\n3. unequal, imprecise distribution — least common.\n\n**Mitosis:**\n1. **One division**, chromosomes condense and a spindle forms;\n2. **two daughter cells identical to the parent (2n → 2n)**;\n3. serves growth, repair and asexual reproduction.\n\n**Meiosis:**\n1. **Two successive divisions after one S phase**;\n2. **four haploid, genetically different cells (2n → n)**;\n3. produces gametes and generates variation (crossing over + independent assortment).",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Draw the cell-cycle wheel and name one event per phase.\n\n**Answer.** **G1** — growth; proteins and organelles made; cell commits at the G1/S restriction point.\n**S** — **DNA replication**: every chromosome copied into two sister chromatids.\n**G2** — preparation for division; repair of replication errors; spindle proteins made (G2/M checkpoint).\n**M** — **mitosis + cytokinesis**: PMAT separates the copied chromosomes into two identical cells.\n\n(Then back to G1 — or to G0, the resting state, for cells like neurons.)",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Why is there no S phase between meiosis I and II?\n\n**Answer.** Because **replication already happened once** — before meiosis I. Each chromosome entering meiosis II is still the pair of sister chromatids created in the pre-meiotic S phase; meiosis II exists precisely to **separate those chromatids** (like a mitosis without prior copying). A second S phase would re-double the DNA and destroy the halving that meiosis achieved — gametes would end up diploid again.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Distinguish mitosis from meiosis on four features.\n\n**Answer.**\n\n| Feature | Mitosis | Meiosis |\n|---|---|---|\n| Divisions | **One** | **Two** (after one S phase) |\n| Daughter cells | **2, identical to parent (2n → 2n)** | **4, different (2n → n)** |\n| Pairing/crossing over | None | **Synapsis + crossing over** in Prophase I |\n| Significance | Growth, repair, asexual reproduction | **Gamete formation and variation** |",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Describe mitosis with labelled diagrams and state its significance.\n\n**Answer.** **Stages (PMAT):**\n\n1. **Prophase** — chromosomes condense and become visible (each = 2 sister chromatids); nuclear envelope and nucleolus break down; spindle fibres form from the poles.\n2. **Metaphase** — chromosomes line up **single file on the equator**, each kinetochore attached to spindle fibres from opposite poles (metaphase plate).\n3. **Anaphase** — **centromeres split**; sister chromatids are pulled to opposite poles as independent chromosomes.\n4. **Telophase** — nuclear envelopes re-form around each pole set; chromosomes decondense; nucleoli reappear.\n5. **Cytokinesis** — animal cells: **cleavage furrow** pinches inward; plant cells: a **cell plate** builds the new wall.\n\n*Diagrams:* one panel per stage, spindle poles, equator, separated chromatids labelled.\n\n**Significance:**\n1. **Growth** — a zygote becomes a multicellular body by mitotic multiplication.\n2. **Repair and replacement** — wounds heal, blood and skin cells are renewed.\n3. **Asexual reproduction** — clones in yeast, hydra budding, vegetative propagation.\n4. **Genetic constancy** — each daughter cell receives an identical chromosome set, preserving the body's information.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** Describe meiosis I and II and explain how meiosis creates variation.\n\n**Answer.** **Meiosis I (reductional):**\n1. **Prophase I** — homologues **synapse** into bivalents; **crossing over** exchanges segments at chiasmata (sub-stages: leptonema → zygonema → pachynema → diplonema → diakinesis).\n2. **Metaphase I** — bivalents line up as pairs on the equator, **independent assortment** deciding each orientation.\n3. **Anaphase I** — **homologues separate** to the poles (centromeres intact).\n4. **Telophase I** — two haploid cells, chromosomes still double-stranded.\n\n**Meiosis II (equational — like mitosis):**\n5. **Prophase II/Metaphase II** — chromosomes line up singly.\n6. **Anaphase II** — **sister chromatids separate**.\n7. **Telophase II + cytokinesis** — **four haploid cells**, each different.\n\n**Sources of variation:**\n- **Crossing over** recombines maternal and paternal alleles;\n- **independent assortment** deals whole chromosomes at random (2ⁿ combinations);\n- **random fertilisation** then combines two such gametes.\n\n**Significance:** halves the chromosome number so fertilisation restores diploidy, and manufactures the variation on which natural selection acts.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "In Anaphase I of meiosis, what separates?",
+      "options": [
+        "Sister chromatids",
+        "Homologous chromosomes",
+        "Centromeres",
+        "Nuclear envelopes"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Cytokinesis in animal cells occurs by:",
+      "options": [
+        "Cell plate",
+        "Cleavage furrow",
+        "Binary fission",
+        "Growth"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The two sources of meiotic variation are:",
+      "options": [
+        "Crossing over + independent assortment",
+        "Mutation + drift",
+        "G1 + S",
+        "Anaphase + telophase"
+      ],
+      "answer": "A",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Down syndrome is caused by:",
+      "options": [
+        "Mitotic error",
+        "Meiotic non-disjunction (trisomy 21)",
+        "A virus",
+        "Poor diet"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The number of daughter cells produced by meiosis is:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "1"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Crossing over occurs during:",
+      "options": [
+        "Prophase of mitosis",
+        "Prophase I of meiosis",
+        "Metaphase II of meiosis",
+        "Telophase of mitosis"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If a species has 2n = 46, a sperm cell contains:",
+      "options": [
+        "46",
+        "23",
+        "92",
+        "48"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The \"direct division\" or amitosis is best observed in:",
+      "options": [
+        "Onion root tip",
+        "Human oocyte",
+        "Liver cells of some animals",
+        "Human sperm"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "DNA replication in the cell cycle occurs in",
+      "options": [
+        "G1 phase",
+        "S phase",
+        "G2 phase",
+        "M phase"
+      ],
+      "answer": "B",
+      "explanation": "S (synthesis) phase duplicates DNA before division.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "No S phase occurs between",
+      "options": [
+        "G1 and G2",
+        "Mitosis and cytokinesis",
+        "Meiosis I and meiosis II",
+        "G2 and mitosis"
+      ],
+      "answer": "C",
+      "explanation": "One replication serves both meiotic divisions.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Crossing over takes place in",
+      "options": [
+        "Prophase of mitosis",
+        "Prophase I (pachytene)",
+        "Metaphase II",
+        "Anaphase I"
+      ],
+      "answer": "B",
+      "explanation": "Non-sister chromatids exchange segments at pachytene.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Plant cytokinesis proceeds by",
+      "options": [
+        "Cleavage furrow",
+        "Cell plate from Golgi vesicles",
+        "Binary fission",
+        "Budding"
+      ],
+      "answer": "B",
+      "explanation": "The rigid wall cannot pinch; Golgi vesicles build the plate.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Cell cycle: G1 growth → S DNA replication → G2 preparation → M division; ~90% of the cycle is interphase.",
+      "Checkpoints: G1/S (damage, p53), G2/M (replication complete), spindle (attachment) — each blocks progression until verified.",
+      "PMAT: Prophase condense, Metaphase align, Anaphase separate, Telophase reform — one identifying event per phase.",
+      "Meiosis I halves the number (2n → n, homologues separate); Meiosis II splits chromatids — two divisions, one duplication.",
+      "Crossing over occurs in Prophase I only; independent assortment occurs in Metaphase I — variation sources stay phase-locked.",
+      "Cell cycle (G1, S, G2, M) — interphase occupies ~90% of the cycle: G1 grows and makes proteins, S replicates DNA exactly once, G2 prepares machinery, and M (mitosis) divides; G0 is a resting state some cells (neurons) never leave. Example: intestinal lining cells complete a full cycle in ~12 hours while neurons stay permanently in G0 — same cycle, different exit decisions.",
+      "Checkpoints — G1/S checks DNA damage and size, G2/M verifies complete replication, and the spindle checkpoint verifies chromosome attachment before anaphase; p53 halts the cycle at G1/S when DNA is damaged. Example: cervical cancer begins when HPV disables p53, removing the G1 checkpoint — the cell divides with broken DNA.",
+      "PMAT phases — Prophase (chromosomes condense, spindle forms, nuclear envelope breaks), Metaphase (chromosomes align on the equator), Anaphase (sister chromatids separate to poles), Telophase (two nuclei reform) followed by cytokinesis. Example: colchicine arrests cells at metaphase by preventing spindle microtubule assembly — the standard trick for harvesting metaphase chromosomes in karyotyping.",
+      "Meiosis I and II — Meiosis I is reductional (homologous pairs separate, centromeres intact, 2n → n) while Meiosis II is equational (sister chromatids separate, like mitosis); crossing over in Prophase I and independent assortment in Metaphase I generate variation. Example: a human cell makes 4 genetically different haploid gametes from one meiosis — two divisions, one duplication.",
+      "Crossing over — during Prophase I, homologous chromosomes pair (synapsis) in bivalents and exchange segments at chiasmata, recombining maternal and paternal alleles; the enzyme complex responsible is the recombination nodule. Example: a single meiosis in a maize cell can create hundreds of new allele combinations — the raw material selection acts on.",
+      "Independent assortment — in Metaphase I, each bivalent aligns independently, so n pairs give 2ⁿ possible gamete chromosome combinations; for humans n = 23 → 8.4 million combinations per parent. Example: siblings who are not identical twins differ largely because of this random alignment — each conception is a fresh genetic lottery.",
+      "Cytokinesis (furrow vs cell plate) — animal cells constrict an actin-myosin contractile ring producing a cleavage furrow; plant cells build a cell plate from Golgi vesicles at the equator, later becoming the middle lamella. Example: the two daughter plant cells stay joined by the new wall — visible as the 'brick' pattern of onion tissue."
+    ],
+    "saq5Marks": [
+      "Cell cycle: G1 growth → S DNA replication → G2 preparation → M division; ~90% of the cycle is interphase.",
+      "Checkpoints: G1/S (damage, p53), G2/M (replication complete), spindle (attachment) — each blocks progression until verified.",
+      "PMAT: Prophase condense, Metaphase align, Anaphase separate, Telophase reform — one identifying event per phase.",
+      "Meiosis I halves the number (2n → n, homologues separate); Meiosis II splits chromatids — two divisions, one duplication.",
+      "Crossing over occurs in Prophase I only; independent assortment occurs in Metaphase I — variation sources stay phase-locked."
+    ],
+    "laq8Marks": [
+      "Cell cycle: G1 growth → S DNA replication → G2 preparation → M division; ~90% of the cycle is interphase.",
+      "Checkpoints: G1/S (damage, p53), G2/M (replication complete), spindle (attachment) — each blocks progression until verified.",
+      "PMAT: Prophase condense, Metaphase align, Anaphase separate, Telophase reform — one identifying event per phase.",
+      "Meiosis I halves the number (2n → n, homologues separate); Meiosis II splits chromatids — two divisions, one duplication.",
+      "Crossing over occurs in Prophase I only; independent assortment occurs in Metaphase I — variation sources stay phase-locked.",
+      "Cell cycle (G1, S, G2, M) — interphase occupies ~90% of the cycle: G1 grows and makes proteins, S replicates DNA exactly once, G2 prepares machinery, and M (mitosis) divides; G0 is a resting state some cells (neurons) never leave. Example: intestinal lining cells complete a full cycle in ~12 hours while neurons stay permanently in G0 — same cycle, different exit decisions.",
+      "Checkpoints — G1/S checks DNA damage and size, G2/M verifies complete replication, and the spindle checkpoint verifies chromosome attachment before anaphase; p53 halts the cycle at G1/S when DNA is damaged. Example: cervical cancer begins when HPV disables p53, removing the G1 checkpoint — the cell divides with broken DNA.",
+      "PMAT phases — Prophase (chromosomes condense, spindle forms, nuclear envelope breaks), Metaphase (chromosomes align on the equator), Anaphase (sister chromatids separate to poles), Telophase (two nuclei reform) followed by cytokinesis. Example: colchicine arrests cells at metaphase by preventing spindle microtubule assembly — the standard trick for harvesting metaphase chromosomes in karyotyping."
+    ],
+    "mcqCheck": {
+      "question": "In Anaphase I of meiosis, what separates?",
+      "options": [
+        "Sister chromatids",
+        "Homologous chromosomes",
+        "Centromeres",
+        "Nuclear envelopes"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: In Anaphase I of meiosis, what separates?",
+    "saq": "5-mark SAQ: The cell cycle runs G1–S–G2–M (≈90% interphase) under G1/S, G2/M and spindle checkpoints guarded by p53. Amitosis pinches directly without a spindle (rare; never cite liver cells). Mitosis walks PMAT with furrow (animals) or cell-plate (plants) cytokinesis: 2n → two identical 2n for growth, repair and cloning. Meiosis runs one S phase then two divisions with no S between: prophase-I crossing over plus metaphase-I assortment create variation; meiosis I reduces homologues (2n→n), meiosis II separates sisters; spermatogenesis gives 4 sperms, oogenesis 1 ovum + usually 2–3 polar bodies (II completes only on fertilisation). Non-disjunction yields trisomy 21 (usually full, ~95%). Figures: cycle wheel, mitosis-vs-meiosis flow, cell-cycle/mitosis/meiosis reference plates. Use Mitosis: 2n → 2 daughter cells of 2n. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Cell division: Concept of cell cycle, types of cell division (amitosis, mitosis and meiosis) and significances\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 59,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/biomolecules-and-cell-biology/04-cell-division-concept-of-cell-cycle-types-of-cell-division-amitosis-mitosis-and-meiosis-and-sign.json",
+      "content/notes/concepts/class-11/biology/biomolecules-and-cell-biology/04-cell-division-concept-of-cell-cycle-types-of-cell-division-and-significances.json"
+    ]
+  },
+  "emptySlots": []
+}

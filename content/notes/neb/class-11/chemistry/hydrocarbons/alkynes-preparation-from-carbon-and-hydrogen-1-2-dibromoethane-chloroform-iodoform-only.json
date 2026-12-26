@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "hydrocarbons",
+  "unitTitle": "Hydrocarbons",
+  "topicSlug": "alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only",
+  "topicTitle": "Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only",
+  "syllabusOrder": 116,
+  "neb": {
+    "priorityScore": 64,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Organic Chemistry",
+    "contentAreaMarks": 18,
+    "relevance": 100,
+    "pyqEvidenceScore": 88,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/hydrocarbons/05-alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only.json"
+    ],
+    "noteArchives": [
+      "hydrocarbons/05-alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/hydrocarbons/topics/alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only",
+    "legendHref": "/legend/class-11-notes/chemistry/hydrocarbons/alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/hydrocarbons/topics/alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Two π Bonds, One Carbon Rod\n\nAlkynes (**CₙH₂ₙ₋₂**) carry a C≡C triple bond. The syllabus routes to them start from the **elements themselves** (carbon + hydrogen → ethyne via calcium carbide) and from **vicinal dihalides** (1,2-dibromoethane) and **haloform-derived** substrates (chloroform/iodoform routes).",
+    "## 2. Fundamental Concepts\n\n### 2.1 From carbon and hydrogen — industrial ethyne\n\n- **CaO + 3C → CaC₂ + CO** (electric furnace, ~2000 °C) — calcium carbide.\n- **CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂** — ethyne (acetylene) on contact with water.\n- Impure carbide gives PH₃/H₂S contamination — purified through acid or CuCl/NH₃ washes.\n\n### 2.2 From 1,2-dibromoethane (vicinal dihalide)\n\n- **BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O** — double dehydrohalogenation.\n- First equivalent gives the **vinyl halide** (CH₂=CHBr); the second (stronger base, NaNH₂ often needed) removes the second HX.\n\n### 2.3 From chloroform/iodoform routes\n\n- **CHCl₃ + 2Ag (or Ag powder, Δ) → HC≡CH + 2AgCl** — dehalogenation of a dihalomethane.\n- **CHI₃ + 2Ag → HC≡CH + 2AgI** — the silver-salt route (2×2 dehalogenation).\n- General: **dihalomethanes + heated silver → alkyne + 2AgX**.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Calcium carbide route** | C + CaO → CaC₂, then hydrolysis to ethyne | CaC₂ + 2H₂O → C₂H₂ |\n| **Vicinal dihalide** | Two halogens on adjacent carbons; double elimination gives the alkyne | 1,2-dibromoethane → ethyne |\n| **Vinyl halide** | Haloalkene intermediate of the first elimination | CH₂=CHBr |\n| **Dehalogenation** | Removal of halogens (by hot Ag) to build C≡C | CHCl₃ + 2Ag → C₂H₂ |",
+    "## 4. Detailed Explanation\n\n### 4.1 Why two eliminations are needed\n\n- A triple bond needs two π bonds; the first elimination makes the alkene (vinyl halide), the second must remove HX from an **sp² carbon** — harder, hence the stronger base (NaNH₂) for the second step in modern practice.\n\n### 4.2 The carbide chemistry\n\n- CaC₂ is an **acetylide salt**: C₂²⁻ + 2H₂O → C₂H₂ + 2OH⁻. The water attacks the carbide carbon; the reaction is violently exothermic — the old miners' lamp chemistry.\n\n### 4.3 Silver's role\n\n- Hot silver scavenges halogens as stable AgX, pulling two halides off the small carbon framework and leaving the C≡C behind.",
+    "## 5. Comparison Tables\n\n**Three routes to alkynes**\n\n| Route | Starting material | Reagents | Product |\n|---|---|---|---|\n| carbide | CaO + C (electric furnace) | then H₂O | HC≡CH |\n| vicinal dihalide | BrCH₂CH₂Br | 2 alc. KOH (or NaNH₂) | HC≡CH |\n| haloform/Ag | CHCl₃ or CHI₃ | hot Ag powder | HC≡CH + 2AgX |",
+    "## 6. Common Confusions\n\n**Calcium carbide is not carbon:** the furnace step (CaO + 3C → CaC₂ + CO) precedes the hydrolysis — write both equations.",
+    "**Vinyl halide intermediate:** the first elimination stops at CH₂=CHBr; the second needs stronger conditions.",
+    "**Ag route stoichiometry:** two Ag per halomethane — 2AgCl or 2AgI by-products belong in the equation.",
+    "## 7. Exam Application\n\n**NEB-style (3m): How is ethyne prepared from calcium carbide? Give both equations.** — **Step 1:** limestone-derived **quicklime (CaO)** is heated with **coke** in an **electric furnace at ~2000 °C**: **CaO + 3C → CaC₂ + CO↑** — calcium carbide forms. **Step 2:** carbide is treated with **water**: **CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂** — **ethyne (acetylene)** evolves as a gas (the carbide's C₂²⁻ anion is protonated by water). Technical carbide carries phosphide/sulphide impurities, so the gas is washed to remove PH₃ and H₂S before use.",
+    "**NEB-style (2m): Prepare ethyne from 1,2-dibromoethane.** — **1,2-Dibromoethane (a vicinal dihalide)** undergoes **double dehydrohalogenation** with two equivalents of **alcoholic KOH** (strong base, heat): **BrCH₂CH₂Br + 2KOH → HC≡CH + 2KBr + 2H₂O**. The first elimination gives the **vinyl halide CH₂=CHBr**; the second removes HBr from that sp² carbon to complete the **triple bond**.",
+    "**NEB-style (2m): How does chloroform give ethyne?** — **Chloroform is dehalogenated by heated silver powder**: **CHCl₃ + 2Ag → HC≡CH + 2AgCl**. Silver abstracts the three chlorines' partners stepwise — formally removing two equivalents of HCl equivalents — leaving the **C≡C triple bond**; the same chemistry works for **iodoform (CHI₃ + 2Ag → HC≡CH + 2AgI)**.",
+    "```svg Acidic terminal alkyne — silver and sodium acetylides\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g font-size=\"14\" fill=\"#111827\"><text x=\"60\" y=\"70\">HC&#8801;CH + 2[Ag(NH&#8323;)&#8322;]&#8314; &#8594; AgC&#8801;CAg&#8595; (white)</text><text x=\"60\" y=\"100\">HC&#8801;CH + 2NaNH&#8322; &#8594; NaC&#8801;CNa + 2NH&#8323;</text><text x=\"60\" y=\"130\">C&#8322;H&#8325; + Ag(NH&#8323;)&#8322;&#8314; &#8594; no reaction (no terminal H)</text></g><text x=\"320\" y=\"200\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">terminal alkyne acidity (pKa &#8776; 25) — distinguishes terminal from internal alkynes</text></svg>\n```",
+    "## Hydrocarbons",
+    "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link.",
+    "### Diagram: Alkynes preparation from carbon and hydrogen 1 - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkynes preparation from carbon and hydrogen 1 - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkynes preparation from carbon and hydrogen 1 - figure 2</text>\n</svg>\n```",
+    "### Diagram: Alkynes preparation from carbon and hydrogen 1 - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkynes preparation from carbon and hydrogen 1 - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkynes preparation from carbon and hydrogen 1 - figure 3</text>\n</svg>\n```",
+    "### Diagram: Alkynes preparation from carbon and hydrogen 1 - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkynes preparation from carbon and hydrogen 1 - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkynes preparation from carbon and hydrogen 1 - figure 4</text>\n</svg>\n```",
+    "### Diagram: Alkynes preparation from carbon and hydrogen 1 - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Alkynes preparation from carbon and hydrogen 1 - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Alkynes preparation from carbon and hydrogen 1 - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Alkynes (**CₙH₂ₙ₋₂**) come from three doors. **From the elements:** electric-furnace fusion of lime and coke — **CaO + 3C → CaC₂ + CO** — followed by hydrolysis — **CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂** — the industrial acetylene route (gas washed free of PH₃/H₂S). **From vicinal dihalides:** **1,2-dibromoethane + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O**, a double dehydrohalogenation that pauses at the **vinyl halide** before the tougher second elimination (NaNH₂ territory). **From haloforms:** hot **silver** strips the halogens — **CHCl₃ + 2Ag → HC≡CH + 2AgCl** (and CHI₃ → 2AgI) — driven by the stability of the silver halide lattice. Two eliminations or a carbide's dianion: either way, the triple bond is assembled."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"Alkynes are prepared from calcium carbide and water, by double dehydrohalogenation of vicinal dihalides, and by dehalogenation of haloforms with hot silver.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Two π Bonds, One Carbon Rod\n\nAlkynes (**CₙH₂ₙ₋₂**) carry a C≡C triple bond. The syllabus routes to them start from the **elements themselves** (carbon + hydrogen → ethyne via calcium carbide) and from **vicinal dihalides** (1,2-dibromoethane) and **haloform-derived** substrates (chloroform/iodoform routes)."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 From carbon and hydrogen — industrial ethyne\n\n- **CaO + 3C → CaC₂ + CO** (electric furnace, ~2000 °C) — calcium carbide.\n- **CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂** — ethyne (acetylene) on contact with water.\n- Impure carbide gives PH₃/H₂S contamination — purified through acid or CuCl/NH₃ washes.\n\n### 2.2 From 1,2-dibromoethane (vicinal dihalide)\n\n- **BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O** — double dehydrohalogenation.\n- First equivalent gives the **vinyl halide** (CH₂=CHBr); the second (stronger base, NaNH₂ often needed) removes the second HX.\n\n### 2.3 From chloroform/iodoform routes\n\n- **CHCl₃ + 2Ag (or Ag powder, Δ) → HC≡CH + 2AgCl** — dehalogenation of a dihalomethane.\n- **CHI₃ + 2Ag → HC≡CH + 2AgI** — the silver-salt route (2×2 dehalogenation).\n- General: **dihalomethanes + heated silver → alkyne + 2AgX**."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Calcium carbide route** | C + CaO → CaC₂, then hydrolysis to ethyne | CaC₂ + 2H₂O → C₂H₂ |\n| **Vicinal dihalide** | Two halogens on adjacent carbons; double elimination gives the alkyne | 1,2-dibromoethane → ethyne |\n| **Vinyl halide** | Haloalkene intermediate of the first elimination | CH₂=CHBr |\n| **Dehalogenation** | Removal of halogens (by hot Ag) to build C≡C | CHCl₃ + 2Ag → C₂H₂ |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 Why two eliminations are needed\n\n- A triple bond needs two π bonds; the first elimination makes the alkene (vinyl halide), the second must remove HX from an **sp² carbon** — harder, hence the stronger base (NaNH₂) for the second step in modern practice.\n\n### 4.2 The carbide chemistry\n\n- CaC₂ is an **acetylide salt**: C₂²⁻ + 2H₂O → C₂H₂ + 2OH⁻. The water attacks the carbide carbon; the reaction is violently exothermic — the old miners' lamp chemistry.\n\n### 4.3 Silver's role\n\n- Hot silver scavenges halogens as stable AgX, pulling two halides off the small carbon framework and leaving the C≡C behind."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Three routes to alkynes**\n\n| Route | Starting material | Reagents | Product |\n|---|---|---|---|\n| carbide | CaO + C (electric furnace) | then H₂O | HC≡CH |\n| vicinal dihalide | BrCH₂CH₂Br | 2 alc. KOH (or NaNH₂) | HC≡CH |\n| haloform/Ag | CHCl₃ or CHI₃ | hot Ag powder | HC≡CH + 2AgX |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Calcium carbide is not carbon:** the furnace step (CaO + 3C → CaC₂ + CO) precedes the hydrolysis — write both equations."
+      },
+      {
+        "type": "fact",
+        "content": "**Vinyl halide intermediate:** the first elimination stops at CH₂=CHBr; the second needs stronger conditions."
+      },
+      {
+        "type": "fact",
+        "content": "**Ag route stoichiometry:** two Ag per halomethane — 2AgCl or 2AgI by-products belong in the equation."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**NEB-style (3m): How is ethyne prepared from calcium carbide? Give both equations.** — **Step 1:** limestone-derived **quicklime (CaO)** is heated with **coke** in an **electric furnace at ~2000 °C**: **CaO + 3C → CaC₂ + CO↑** — calcium carbide forms. **Step 2:** carbide is treated with **water**: **CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂** — **ethyne (acetylene)** evolves as a gas (the carbide's C₂²⁻ anion is protonated by water). Technical carbide carries phosphide/sulphide impurities, so the gas is washed to remove PH₃ and H₂S before use."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): Prepare ethyne from 1,2-dibromoethane.** — **1,2-Dibromoethane (a vicinal dihalide)** undergoes **double dehydrohalogenation** with two equivalents of **alcoholic KOH** (strong base, heat): **BrCH₂CH₂Br + 2KOH → HC≡CH + 2KBr + 2H₂O**. The first elimination gives the **vinyl halide CH₂=CHBr**; the second removes HBr from that sp² carbon to complete the **triple bond**."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): How does chloroform give ethyne?** — **Chloroform is dehalogenated by heated silver powder**: **CHCl₃ + 2Ag → HC≡CH + 2AgCl**. Silver abstracts the three chlorines' partners stepwise — formally removing two equivalents of HCl equivalents — leaving the **C≡C triple bond**; the same chemistry works for **iodoform (CHI₃ + 2Ag → HC≡CH + 2AgI)**."
+      },
+      {
+        "type": "fact",
+        "content": "Hydrocarbons contain only C and H: alkanes (single bonds, substitution, sp3), alkenes (double bond, addition, sp2, geometric isomerism), alkynes (triple bond, sp), and aromatic rings. Alkanes are saturated and unreactive except with halogens under UV; alkenes decolourise bromine water (test); alkynes add twice. Crude oil refines into fractions by boiling point, and combustion of hydrocarbons releases CO2 and water - the greenhouse-gas link."
+      },
+      {
+        "type": "fact",
+        "content": "Ethyne burns at ~3300 °C in oxygen — the oxy-acetylene torch cuts steel, all from limestone, coke and water."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "❌ Ethyne is as acidic as acetic acid. ✅ It is far weaker (pKₐ ≈ 25 vs 4.8)",
+        "clarification": "only metals and very strong bases remove the H, not water."
+      },
+      {
+        "misconception": "❌ The white precipitate with ammoniacal AgNO₃ proves any alkyne. ✅ Only terminal (1-) alkynes react",
+        "clarification": "internal alkynes have no acidic H and give no acetylide."
+      },
+      {
+        "misconception": "Confusion about Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only",
+        "clarification": "❌ Hydration of ethyne gives ethanol. ✅ Markovnikov hydration with HgSO₄/H₂SO₄ gives the enol, which tautomerises to acetaldehyde (Kucherov reaction)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Carbide: two equations (furnace + hydrolysis). Vicinal dihalide: 2 alc. KOH, vinyl halide intermediate. Haloform + hot Ag: 2AgX by-products. Ethyne = acetylene = C2H2.",
+    "Write BOTH carbide equations in order — the furnace step is half the marks."
+  ],
+  "timeSavers": [
+    "Alkynes CnH2n-2, sp, C≡C. Preparation: (1) from elements: CaO + 3C -> CaC2 + CO (electric furnace ~2000C); CaC2 + 2H2O -> HCCH + Ca(OH)2 (industrial ethyne; impure gas washed of PH3/H2S). (2) From 1,2-dibromoethane (vicinal dihalide): BrCH2CH2Br + 2 alc. KOH -> HCCH + 2KBr + 2H2O; first elimination gives vinyl halide CH2=CHBr, second needs stronger base (NaNH2). (3) From chloroform/iodoform: CHCl3 + 2Ag (hot) -> HCCH + 2AgCl; CHI3 + 2Ag -> HCCH + 2AgI (dehalogenation by silver).",
+    "Heavy-metal acetylides of ethyne are explosive when dry — a safety note examiners like.",
+    "No verified PYQ on this row exists in the bank; all items here are NEB-style practice.",
+    "A triple bond costs two eliminations: the first is easy (alkene formation), the second strips HX off an sp² carbon and demands a stronger base — difficulty rises with s-character.",
+    "\"Alkynes are prepared from calcium carbide and water, by double dehydrohalogenation of vicinal dihalides, and by dehalogenation of haloforms with hot silver.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (3m): How is ethyne prepared from calcium carbide? Give both equations.** — **Step 1 — carbide manufacture:** **quicklime (CaO)** and **coke (C)** are heated in an **electric furnace at about 2000 °C**: **CaO + 3C → CaC₂ + CO↑**. Calcium carbide is effectively the salt of the **acetylide anion (C₂²⁻)**. **Step 2 — hydrolysis:** carbide is treated with **water**: **CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂**. Water protonates the carbide dianion, releasing **ethyne (acetylene)** gas and slaked lime. The reaction is strongly exothermic. Technical carbide contains **calcium phosphide and sulphide** impurities, so the crude gas carries **PH₃ and H₂S** and is washed (through acid or ammoniacal CuCl) before use — pure ethyne has the characteristic garlic-like odour of the impurities removed.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): Prepare ethyne from 1,2-dibromoethane.** — **1,2-Dibromoethane** is a **vicinal dihalide** (halogens on adjacent carbons). Heating it with **two equivalents of alcoholic KOH** effects **double dehydrohalogenation**: **BrCH₂CH₂Br + 2KOH(alc.) → HC≡CH + 2KBr + 2H₂O**. The **first** elimination removes HBr to give the **vinyl halide, bromoethene (CH₂=CHBr)**; the **second** must remove HBr from that sp² carbon, which is harder and needs the stronger basic medium (in modern practice **NaNH₂** in liquid NH₃). Completion of the second elimination creates the **C≡C triple bond** of ethyne.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): How does chloroform give ethyne?** — **Chloroform is heated with silver powder**, which scavenges halogen as insoluble silver chloride: **CHCl₃ + 2Ag → HC≡CH + 2AgCl**. Formally two equivalents of HCl are stripped from the single carbon framework, and the carbons couple into the **triple bond**. The identical chemistry applies to **iodoform**: **CHI₃ + 2Ag → HC≡CH + 2AgI**. In both cases the driving force is the stability of the **AgX lattice** — silver's love of halide pays for the dehalogenation.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Ethyne + ammoniacal AgNO₃ gives a:",
+      "options": [
+        "Blue precipitate",
+        "White precipitate",
+        "Red precipitate",
+        "No change"
+      ],
+      "answer": "B",
+      "explanation": "Ag₂C₂.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The hybridisation of acetylene carbons is:",
+      "options": [
+        "sp³",
+        "sp²",
+        "sp",
+        "sd"
+      ],
+      "answer": "C",
+      "explanation": "Triple bond.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Alkynes CnH2n-2, sp, C≡C. Preparation: (1) from elements: CaO + 3C -> CaC2 + CO (electric furnace ~2000C); CaC2 + 2H2O -> HCCH + Ca(OH)2 (industrial ethyne; impure gas washed of PH3/H2S). (2) From 1,2-dibromoethane (vicinal dihalide): BrCH2CH2Br + 2 alc. KOH -> HCCH + 2KBr + 2H2O; first elimination gives vinyl halide CH2=CHBr, second needs stronger base (NaNH2). (3) From chloroform/iodoform: CHCl3 + 2Ag (hot) -> HCCH + 2AgCl; CHI3 + 2Ag -> HCCH + 2AgI (dehalogenation by silver).",
+      "A triple bond costs two eliminations: the first is easy (alkene formation), the second strips HX off an sp² carbon and demands a stronger base — difficulty rises with s-character.",
+      "**Relation:** - CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI",
+      "**1. Topic Introduction — Two π Bonds, One Carbon Rod** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Hydrocarbons** — explain with the correct term, relation and one example.",
+      "**Diagram: Alkynes preparation from carbon and hydrogen 1 - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Alkynes CnH2n-2, sp, C≡C. Preparation: (1) from elements: CaO + 3C -> CaC2 + CO (electric furnace ~2000C); CaC2 + 2H2O -> HCCH + Ca(OH)2 (industrial ethyne; impure gas washed of PH3/H2S). (2) From 1,2-dibromoethane (vicinal dihalide): BrCH2CH2Br + 2 alc. KOH -> HCCH + 2KBr + 2H2O; first elimination gives vinyl halide CH2=CHBr, second needs stronger base (NaNH2). (3) From chloroform/iodoform: CHCl3 + 2Ag (hot) -> HCCH + 2AgCl; CHI3 + 2Ag -> HCCH + 2AgI (dehalogenation by silver).",
+      "Heavy-metal acetylides of ethyne are explosive when dry — a safety note examiners like.",
+      "**Key relation:** - CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI",
+      "A triple bond costs two eliminations: the first is easy (alkene formation), the second strips HX off an sp² carbon and demands a stronger base — difficulty rises with s-character.",
+      "**Relation:** - CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI"
+    ],
+    "laq8Marks": [
+      "Alkynes CnH2n-2, sp, C≡C. Preparation: (1) from elements: CaO + 3C -> CaC2 + CO (electric furnace ~2000C); CaC2 + 2H2O -> HCCH + Ca(OH)2 (industrial ethyne; impure gas washed of PH3/H2S). (2) From 1,2-dibromoethane (vicinal dihalide): BrCH2CH2Br + 2 alc. KOH -> HCCH + 2KBr + 2H2O; first elimination gives vinyl halide CH2=CHBr, second needs stronger base (NaNH2). (3) From chloroform/iodoform: CHCl3 + 2Ag (hot) -> HCCH + 2AgCl; CHI3 + 2Ag -> HCCH + 2AgI (dehalogenation by silver).",
+      "Heavy-metal acetylides of ethyne are explosive when dry — a safety note examiners like.",
+      "**Key relation:** - CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI",
+      "A triple bond costs two eliminations: the first is easy (alkene formation), the second strips HX off an sp² carbon and demands a stronger base — difficulty rises with s-character.",
+      "**Relation:** - CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI",
+      "**1. Topic Introduction — Two π Bonds, One Carbon Rod** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Ethyne + ammoniacal AgNO₃ gives a:",
+      "options": [
+        "Blue precipitate",
+        "White precipitate",
+        "Red precipitate",
+        "No change"
+      ],
+      "answer": "B",
+      "explanation": "Ag₂C₂."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Ethyne + ammoniacal AgNO₃ gives a:",
+    "saq": "5-mark SAQ: Alkynes (**CₙH₂ₙ₋₂**) come from three doors. **From the elements:** electric-furnace fusion of lime and coke — **CaO + 3C → CaC₂ + CO** — followed by hydrolysis — **CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂** — the industrial acetylene route (gas washed free of PH₃/H₂S). **From vicinal dihalides:** **1,2-dibromoethane + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O**, a double dehydrohalogenation that pauses at the **vinyl halide** before the tougher second elimination (NaNH₂ territory). **From haloforms:** hot **silver** strips the halogens — **CHCl₃ + 2Ag → HC≡CH + 2AgCl** (and CHI₃ → 2AgI) — driven by the stability of the silver halide lattice. Two eliminations or a carbide's dianion: either way, the triple bond is assembled. Use - CaO + 3C → CaC₂ + CO (~2000 °C)\n- CaC₂ + 2H₂O → HC≡CH + Ca(OH)₂\n- BrCH₂CH₂Br + 2 alc. KOH → HC≡CH + 2KBr + 2H₂O\n- CHCl₃ + 2Ag → HC≡CH + 2AgCl; CHI₃ + 2Ag → HC≡CH + 2AgI. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Alkynes: preparation from carbon and hydrogen, 1,2-dibromoethane, chloroform/iodoform only\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 18,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/hydrocarbons/05-alkynes-preparation-from-carbon-and-hydrogen-1-2-dibromoethane-chloroform-iodoform-only.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "nuclear-physics",
+  "unitTitle": "Nuclear Physics",
+  "topicSlug": "nuclear-density-mass-number-atomic-number",
+  "topicTitle": "Nuclear density; mass number; atomic number",
+  "syllabusOrder": 106,
+  "neb": {
+    "priorityScore": 42,
+    "priorityTier": "low",
+    "priorityRankInSubject": 0,
+    "unitHours": 4,
+    "estimatedUnitMarks": 2,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Modern Physics",
+    "contentAreaMarks": 9,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/nuclear-physics/02-nuclear-density-mass-number-atomic-number.json"
+    ],
+    "noteArchives": [
+      "nuclear-physics/02-nuclear-density-mass-number-atomic-number.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/nuclear-physics/topics/nuclear-density-mass-number-atomic-number",
+    "legendHref": "/legend/class-11-notes/physics/nuclear-physics/nuclear-density-mass-number-atomic-number",
+    "exercisesHref": "/class-11-notes/physics/chapters/nuclear-physics/topics/nuclear-density-mass-number-atomic-number/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — The Atom's ID Card\n\nTwo integers — Z and A — identify any nucleus completely. Z fixes the element and its chemistry; A fixes the isotope and its nuclear behaviour. And the pair explains why all nuclear matter packs to the same astonishing density.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Atomic number and mass number\n\n- **Atomic number Z:** the number of protons — defines the element and its position in the periodic table; equals the nuclear charge +Ze and, for a neutral atom, the electron count.\n- **Mass number A:** the total number of nucleons (protons + neutrons); A = Z + N.\n- Notation: $_{Z}^{A}X$ — e.g. $_{92}^{238}U$ has Z = 92, A = 238, N = 146.\n\n### 2.2 Nuclear radius and density\n\nNuclear radius grows with the cube root of mass number:\n$$R = R_0 A^{1/3}, \\qquad R_0 ≈ 1.2 \\text{ fm} = 1.2\\times10^{-15} \\text{ m}$$\nNuclear volume $V = \\frac{4}{3}\\pi R^3 \\propto A$, and mass ∝ A, so:\n$$\\rho = \\frac{Am_n}{\\frac{4}{3}\\pi R_0^3 A} = \\frac{m_n}{\\frac{4}{3}\\pi R_0^3} ≈ 2\\times10^{17} \\text{ kg/m}^3 \\quad \\text{(constant!)}$$\n— nuclear matter is incompressible: every nucleus packs nucleons at the same density.\n\n### 2.3 Worked numericals\n\n**Q (NEB-style):** Find the radius of the $_{92}^{238}U$ nucleus.\n$$R = 1.2\\times10^{-15} \\times 238^{1/3} = 1.2\\times10^{-15} \\times 6.2 ≈ 7.4\\times10^{-15} \\text{ m} = 7.4 \\text{ fm}$$\n\n**Q (NEB-style):** Compare the densities of $_{1}^{1}H$ and $_{92}^{238}U$ nuclei.\nBoth ≈ 2×10¹⁷ kg/m³ — density is independent of A; only the radius grows.",
+    "### Deep dive: Z, A and the density that never changes\n\nThe atomic number Z counts protons and fixes the element's identity; the mass number A counts nucleons (protons + neutrons). Isotopes share Z but differ in A (¹H, ²H, ³H); isobars share A but differ in Z (¹⁴C and ¹⁴N). Nuclear mass is measured in atomic mass units, 1 u = 1.6605×10⁻²⁷ kg. The striking fact is that nuclear density is *independent of A*: radius grows as $R = R_0A^{1/3}$, so volume grows as A while mass grows as A — their ratio stays $\\rho \\approx 2.3\\times10^{17}$ kg/m³ for every nucleus from helium to uranium. Nucleons are incompressible: squeezing more into a nucleus just makes it bigger, not denser.",
+    "**Z, A, N — the nuclear bookkeeping**\n\n| Symbol | Meaning | Example (²³⁸U) |\n|---|---|---|\n| Z (atomic number) | proton count = element identity | 92 |\n| N (neutron number) | neutron count | 146 |\n| A (mass number) | Z + N nucleons | 238 |\n| Isotope | same Z, different A | ²³⁵U vs ²³⁸U |\n| Isobar | same A, different Z | ¹⁴C vs ¹⁴N |",
+    "**Nuclear size and density formulas**\n\n| Quantity | Formula | Value |\n|---|---|---|\n| Nuclear radius | $R = R_0A^{1/3}$, $R_0 = 1.2$ fm | grows slowly with A |\n| Nuclear volume | $V = \\frac{4}{3}\\pi R³ ∪ A$ | proportional to A |\n| Nuclear density | $\\rho = \\dfrac{1.66×10^−27 A}{\\frac{4}{3}\\pi R_0³A}$ | &#8776; 2.3&#215;10&#185;&#8311; kg/m&#179;, constant |\n| 1 u | 1.6605&#215;10&#8315;&#178;&#8311; kg | 931.5 MeV/c&#178; |",
+    "```svg Radius grows as A^(1/3) — density stays constant\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><circle cx=\"140\" cy=\"130\" r=\"30\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"140\" y=\"190\" fill=\"#1d4ed8\">A = 4 (He)</text><circle cx=\"320\" cy=\"130\" r=\"48\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"320\" y=\"210\" fill=\"#1d4ed8\">A = 16 (O)</text><circle cx=\"510\" cy=\"130\" r=\"75\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"510\" y=\"235\" fill=\"#1d4ed8\">A = 64 (Cu-ish)</text></g><text x=\"320\" y=\"45\" text-anchor=\"middle\" fill=\"#374151\">R &#8746; A^(1/3): double A, radius grows only 26%</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"12\">mass &#8746; A and volume &#8746; A &#8594; density constant &#8776; 2.3&#215;10&#185;&#8311; kg/m&#179;</text></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 105:** Rutherford's discovery motivates R ∝ A^(1/3) from scattering data.\n- **To Topic 107:** same Z, different A = isotopes; same A, different Z = isobars.\n- **To Topic 109:** A and Z enter the mass-defect formula directly.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the R = R₀A^(1/3) numericals and the constant-density argument as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Define Z and A with an example (2m).\n2. Show nuclear density is independent of A (3m).\n3. Radius numerical for a named nucleus (2–3m).\n\n### 4.3 Common examination mistakes\n\n1. Using R ∝ A instead of R ∝ A^(1/3).\n2. Confusing Z (protons) with A (nucleons).\n3. Forgetting fm = 10⁻¹⁵ m in radius calculations.",
+    "```svg Isotopes vs isobars — same Z vs same A\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"70\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"100\" fill=\"#1d4ed8\">isotopes</text><text x=\"185\" y=\"125\" fill=\"#374151\" font-size=\"12\">same Z, different A</text><text x=\"185\" y=\"150\" fill=\"#374151\" font-size=\"12\">&#185;H, &#178;H, &#179;H</text><rect x=\"340\" y=\"70\" width=\"230\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#166534\"/><text x=\"455\" y=\"100\" fill=\"#166534\">isobars</text><text x=\"455\" y=\"125\" fill=\"#374151\" font-size=\"12\">same A, different Z</text><text x=\"455\" y=\"150\" fill=\"#374151\" font-size=\"12\">&#185;&#8308;C and &#185;&#8308;N</text></g><text x=\"320\" y=\"215\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">Z fixes the element; A fixes the mass</text></svg>\n```",
+    "## Nuclear physics",
+    "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards.",
+    "### Diagram: Nuclear density mass number atomic number - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear density mass number atomic number - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear density mass number atomic number - figure 3</text>\n</svg>\n```",
+    "### Diagram: Nuclear density mass number atomic number - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear density mass number atomic number - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear density mass number atomic number - figure 4</text>\n</svg>\n```",
+    "### Diagram: Nuclear density mass number atomic number - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Nuclear density mass number atomic number - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Nuclear density mass number atomic number - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Every nucleus is labelled by **atomic number Z** (protons — fixes the element and chemistry) and **mass number A** (protons + neutrons; A = Z + N), written $_{Z}^{A}X$ (uranium-238: Z = 92, N = 146). Scattering data show the radius grows as $R = 1.2A^{1/3}$ fm, so volume ∝ A while mass ∝ A — hence **nuclear density ≈ 2×10¹⁷ kg/m³ is the same for every nucleus**: nuclear matter is effectively incompressible. A uranium nucleus (R ≈ 7.4 fm) and a carbon nucleus (R ≈ 2.7 fm) differ in size, not in density."
+  ],
+  "specificConditions": [
+    "Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed.",
+    "Approximate Radius Formula: R = R₀A^(1/3) is empirical, valid for A > ~10. Very light nuclei show deviations.",
+    "Atomic Mass Unit: 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c². Carbon-12 defined as exactly 12 u."
+  ],
+  "importantStatements": [
+    "\"The mass number A equals the number of protons plus neutrons; the atomic number Z equals the number of protons.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Atom's ID Card\n\nTwo integers — Z and A — identify any nucleus completely. Z fixes the element and its chemistry; A fixes the isotope and its nuclear behaviour. And the pair explains why all nuclear matter packs to the same astonishing density."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: Z, A and the density that never changes\n\nThe atomic number Z counts protons and fixes the element's identity; the mass number A counts nucleons (protons + neutrons). Isotopes share Z but differ in A (¹H, ²H, ³H); isobars share A but differ in Z (¹⁴C and ¹⁴N). Nuclear mass is measured in atomic mass units, 1 u = 1.6605×10⁻²⁷ kg. The striking fact is that nuclear density is *independent of A*: radius grows as $R = R_0A^{1/3}$, so volume grows as A while mass grows as A — their ratio stays $\\rho \\approx 2.3\\times10^{17}$ kg/m³ for every nucleus from helium to uranium. Nucleons are incompressible: squeezing more into a nucleus just makes it bigger, not denser."
+      },
+      {
+        "type": "fact",
+        "content": "**Z, A, N — the nuclear bookkeeping**\n\n| Symbol | Meaning | Example (²³⁸U) |\n|---|---|---|\n| Z (atomic number) | proton count = element identity | 92 |\n| N (neutron number) | neutron count | 146 |\n| A (mass number) | Z + N nucleons | 238 |\n| Isotope | same Z, different A | ²³⁵U vs ²³⁸U |\n| Isobar | same A, different Z | ¹⁴C vs ¹⁴N |"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 105:** Rutherford's discovery motivates R ∝ A^(1/3) from scattering data.\n- **To Topic 107:** same Z, different A = isotopes; same A, different Z = isobars.\n- **To Topic 109:** A and Z enter the mass-defect formula directly."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the R = R₀A^(1/3) numericals and the constant-density argument as **NEB-style practice** (2–3m).\n\n### 4.2 Likely question forms\n\n1. Define Z and A with an example (2m).\n2. Show nuclear density is independent of A (3m).\n3. Radius numerical for a named nucleus (2–3m).\n\n### 4.3 Common examination mistakes\n\n1. Using R ∝ A instead of R ∝ A^(1/3).\n2. Confusing Z (protons) with A (nucleons).\n3. Forgetting fm = 10⁻¹⁵ m in radius calculations."
+      },
+      {
+        "type": "fact",
+        "content": "The nucleus holds protons and neutrons bound by the strong force; mass defect Δm = Zmp + Nmn − M converts to binding energy E = Δmc². Radioactivity: alpha (helium nucleus), beta (electron/positron), gamma (photon) decay with half-life T½ (N = N0(1/2)^(t/T½)). Fission splits heavy nuclei releasing energy (reactors); fusion joins light ones (stars, and the sun's proton-proton chain). Radiation harms cells, so shielding and distance are safeguards."
+      },
+      {
+        "type": "fact",
+        "content": "A sugar-cube of nuclear matter would mass about a billion tonnes."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Atomic number and mass number\n\n- **Atomic number Z:** the number of protons — defines the element and its position in the periodic table; equals the nuclear charge +Ze and, for a neutral atom, the electron count.\n- **Mass number A:** the total number of nucleons (protons + neutrons); A = Z + N.\n- Notation: $_{Z}^{A}X$ — e.g. $_{92}^{238}U$ has Z = 92, A = 238, N = 146.\n\n### 2.2 Nuclear radius and density\n\nNuclear radius grows with the cube root of mass number:\n$$R = R_0 A^{1/3}, \\qquad R_0 ≈ 1.2 \\text{ fm} = 1.2\\times10^{-15} \\text{ m}$$\nNuclear volume $V = \\frac{4}{3}\\pi R^3 \\propto A$, and mass ∝ A, so:\n$$\\rho = \\frac{Am_n}{\\frac{4}{3}\\pi R_0^3 A} = \\frac{m_n}{\\frac{4}{3}\\pi R_0^3} ≈ 2\\times10^{17} \\text{ kg/m}^3 \\quad \\text{(constant!)}$$\n— nuclear matter is incompressible: every nucleus packs nucleons at the same density.\n\n### 2.3 Worked numericals\n\n**Q (NEB-style):** Find the radius of the $_{92}^{238}U$ nucleus.\n$$R = 1.2\\times10^{-15} \\times 238^{1/3} = 1.2\\times10^{-15} \\times 6.2 ≈ 7.4\\times10^{-15} \\text{ m} = 7.4 \\text{ fm}$$\n\n**Q (NEB-style):** Compare the densities of $_{1}^{1}H$ and $_{92}^{238}U$ nuclei.\nBoth ≈ 2×10¹⁷ kg/m³ — density is independent of A; only the radius grows."
+      },
+      {
+        "type": "formula",
+        "content": "**Nuclear size and density formulas**\n\n| Quantity | Formula | Value |\n|---|---|---|\n| Nuclear radius | $R = R_0A^{1/3}$, $R_0 = 1.2$ fm | grows slowly with A |\n| Nuclear volume | $V = \\frac{4}{3}\\pi R³ ∪ A$ | proportional to A |\n| Nuclear density | $\\rho = \\dfrac{1.66×10^−27 A}{\\frac{4}{3}\\pi R_0³A}$ | &#8776; 2.3&#215;10&#185;&#8311; kg/m&#179;, constant |\n| 1 u | 1.6605&#215;10&#8315;&#178;&#8311; kg | 931.5 MeV/c&#178; |"
+      },
+      {
+        "type": "formula",
+        "content": "- A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Z defines the element; A defines the isotope**",
+        "clarification": "chemistry follows Z, nuclear behaviour follows A."
+      },
+      {
+        "misconception": "**Radius grows as A^(1/3), not A**",
+        "clarification": "that cube root is why density stays constant."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"R/R₀ = A^(1/3) — cube-root the mass number.\"",
+    "Show the density derivation in two lines: mass ∝ A, volume ∝ A."
+  ],
+  "timeSavers": [
+    "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei.",
+    "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts.",
+    "No verified PYQ; NEB-style practice (definitions 2m, density 3m, radius 2–3m).",
+    "**Nuclear matter is incompressible** — mass ∝ volume at fixed density.",
+    "\"The mass number A equals the number of protons plus neutrons; the atomic number Z equals the number of protons.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Numerical (2m): Find the radius of $_{6}^{12}C$.** — R = 1.2 × 12^(1/3) = 1.2 × 2.29 ≈ 2.7 fm.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Nuclear density is approximately:",
+      "options": [
+        "10³ kg/m³",
+        "10¹⁷ kg/m³",
+        "10²⁰ kg/m³",
+        "10⁻¹⁷ kg/m³"
+      ],
+      "answer": "B",
+      "explanation": "ρ ≈ 2.3 × 10¹⁷ kg/m³ — same for all nuclei.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Nuclear density depends on mass number A as:",
+      "options": [
+        "ρ ∝ A",
+        "ρ ∝ A^(1/3)",
+        "ρ ∝ A⁰ (independent)",
+        "ρ ∝ 1/A"
+      ],
+      "answer": "C",
+      "explanation": "ρ = 3m_p/(4πR₀³) — independent of A.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Isotopes have same:",
+      "options": [
+        "A",
+        "Z",
+        "N",
+        "Mass"
+      ],
+      "answer": "B",
+      "explanation": "Isotopes have same atomic number Z but different A.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "1 atomic mass unit equals:",
+      "options": [
+        "931.5 MeV",
+        "931.5 MeV/c²",
+        "1.66 × 10⁻²⁷ kg",
+        "Both B and C"
+      ],
+      "answer": "D",
+      "explanation": "1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c².",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Nuclear radius R = R₀A^(1/3) means volume is proportional to:",
+      "options": [
+        "A",
+        "A^(1/3)",
+        "A²",
+        "1/A"
+      ],
+      "answer": "A",
+      "explanation": "V = (4/3)πR₀³A — volume directly proportional to mass number.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei.",
+      "**Nuclear matter is incompressible** — mass ∝ volume at fixed density.",
+      "Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed.",
+      "Approximate Radius Formula: R = R₀A^(1/3) is empirical, valid for A > ~10. Very light nuclei show deviations.",
+      "Atomic Mass Unit: 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c². Carbon-12 defined as exactly 12 u.",
+      "**Relation:** - A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³",
+      "**1. Topic Introduction — The Atom's ID Card** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**Deep dive: Z, A and the density that never changes** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**Nuclear physics** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei.",
+      "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts.",
+      "**Key relation:** - A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³",
+      "**Nuclear matter is incompressible** — mass ∝ volume at fixed density.",
+      "Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed."
+    ],
+    "laq8Marks": [
+      "A = Z + N; R = 1.2A^(1/3) fm; ρ ≈ 2×10¹⁷ kg/m³ for all nuclei.",
+      "Nuclear density being constant explains R ∝ A^(1/3) — connect the two facts.",
+      "**Key relation:** - A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³",
+      "**Nuclear matter is incompressible** — mass ∝ volume at fixed density.",
+      "Constant Nuclear Density: The result ρ ≈ constant applies to all nuclei (light and heavy) — strong evidence that nuclear force saturates and nucleons are tightly packed.",
+      "Approximate Radius Formula: R = R₀A^(1/3) is empirical, valid for A > ~10. Very light nuclei show deviations.",
+      "Atomic Mass Unit: 1 u = 1.6605 × 10⁻²⁷ kg = 931.5 MeV/c². Carbon-12 defined as exactly 12 u.",
+      "**Relation:** - A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³"
+    ],
+    "mcqCheck": {
+      "question": "Nuclear density is approximately:",
+      "options": [
+        "10³ kg/m³",
+        "10¹⁷ kg/m³",
+        "10²⁰ kg/m³",
+        "10⁻¹⁷ kg/m³"
+      ],
+      "answer": "B",
+      "explanation": "ρ ≈ 2.3 × 10¹⁷ kg/m³ — same for all nuclei."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Nuclear density is approximately:",
+    "saq": "5-mark SAQ: Every nucleus is labelled by **atomic number Z** (protons — fixes the element and chemistry) and **mass number A** (protons + neutrons; A = Z + N), written $_{Z}^{A}X$ (uranium-238: Z = 92, N = 146). Scattering data show the radius grows as $R = 1.2A^{1/3}$ fm, so volume ∝ A while mass ∝ A — hence **nuclear density ≈ 2×10¹⁷ kg/m³ is the same for every nucleus**: nuclear matter is effectively incompressible. A uranium nucleus (R ≈ 7.4 fm) and a carbon nucleus (R ≈ 2.7 fm) differ in size, not in density. Use - A = Z + N\n- R = 1.2×10⁻¹⁵ A^(1/3) m\n- ρ = 3m_n/(4πR₀³) ≈ 2×10¹⁷ kg/m³. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Nuclear density; mass number; atomic number\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 14,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/nuclear-physics/02-nuclear-density-mass-number-atomic-number.json"
+    ]
+  },
+  "emptySlots": []
+}

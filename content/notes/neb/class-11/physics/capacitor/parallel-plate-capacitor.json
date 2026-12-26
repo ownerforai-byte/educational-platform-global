@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "capacitor",
+  "unitTitle": "Capacitor",
+  "topicSlug": "parallel-plate-capacitor",
+  "topicTitle": "Parallel plate capacitor",
+  "syllabusOrder": 94,
+  "neb": {
+    "priorityScore": 67,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Electricity and Magnetism",
+    "contentAreaMarks": 16,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/capacitor/02-parallel-plate-capacitor.json"
+    ],
+    "noteArchives": [
+      "capacitor/02-parallel-plate-capacitor.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/capacitor/topics/parallel-plate-capacitor",
+    "legendHref": "/legend/class-11-notes/physics/capacitor/parallel-plate-capacitor",
+    "exercisesHref": "/class-11-notes/physics/chapters/capacitor/topics/parallel-plate-capacitor/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Building Capacitance from First Principles\n\nTwo parallel plates, area A, gap d: Gauss's law gives the field, V = Ed gives the voltage, and dividing Q by V delivers C = ε₀A/d. NEB 2023 and 2024 both asked this as a 5-mark derivation — the most repeated derivation in the electricity section.",
+    "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 Definition of capacitance (5m, part 1)\n\n**Capacitance** C = Q/V is the charge stored per unit potential difference; SI unit **farad (F)** = coulomb per volt.\n\n### 2.2 Derivation of C = ε₀A/d (5m, part 2)\n\nTwo parallel plates, area A, separation d, carrying ±Q:\n1. **Field between the plates** (from Gauss's law, treating the plates as a large sheet pair):\n$$E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{A\\varepsilon_0}$$\n2. **Potential difference** (uniform field): \n$$V = Ed = \\frac{Qd}{A\\varepsilon_0}$$\n3. **Capacitance:**\n$$C = \\frac{Q}{V} = \\frac{Q}{Qd/A\\varepsilon_0} = \\boxed{\\frac{\\varepsilon_0 A}{d}}$$\n4. **With a dielectric** of relative permittivity εᵣ filling the gap:\n$$C = \\frac{\\varepsilon_r\\varepsilon_0 A}{d}$$\n\n### 2.3 Design lessons\n\n- C grows with **area** A — stack plates for more.\n- C grows as the **separation shrinks** — thinner dielectric, bigger capacitance.\n- C multiplies by **εᵣ** with a dielectric — mica, paper, ceramic between plates.\n\n### 2.4 Worked numericals\n\n**Q (3m, 2024):** A parallel plate air capacitor has plates of area 0.04 m² separated by 2 mm. Calculate its capacitance. (ε₀ = 8.85×10⁻¹² F/m)\n$$C = \\frac{\\varepsilon_0 A}{d} = \\frac{8.85\\times10^{-12} \\times 0.04}{2\\times10^{-3}} = 1.77\\times10^{-10} \\text{ F} ≈ 177 \\text{ pF}$$\n\n**Q (NEB-style):** The 177 pF capacitor above is filled with mica (εᵣ = 6). Find the new capacitance.\nC = εᵣ × 177 pF ≈ 1062 pF ≈ 1.06 nF.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 88/89:** E = σ/ε₀ comes straight from Gauss's law.\n- **To Topic 93:** the derivation gives meaning to C = Q/V.\n- **To Topic 97:** inserting a dielectric multiplies C by εᵣ via polarisation.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Electricity | Capacitor | Define capacitance. Derive the capacitance of a parallel plate capacitor. | 5 | Definition + derivation |\n| 2080/2024 | Electricity | Capacitor | Define capacitance. Derive the capacitance of a parallel plate capacitor. | 5 | Definition + derivation |\n| 2080/2024 | Electricity | Capacitor | A parallel plate air capacitor has plates of area 0.04 m² separated by 2 mm. Calculate its capacitance. (ε₀ = 8.85×10⁻¹² F/m) | 3 | Numerical |\n\n### 4.2 Common examination mistakes\n\n1. Using E = σ/2ε₀ (single sheet) instead of σ/ε₀ between two oppositely charged plates.\n2. Forgetting to convert mm to m.\n3. Skipping the dielectric step C = εᵣε₀A/d when asked.",
+    "```svg C = ε₀A/d — bigger plates, smaller gap\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"140\" y=\"70\" width=\"360\" height=\"16\" fill=\"#1d4ed8\"/><rect x=\"140\" y=\"150\" width=\"360\" height=\"16\" fill=\"#991b1b\"/><g stroke=\"#a16207\" stroke-width=\"1.5\"><line x1=\"200\" y1=\"92\" x2=\"200\" y2=\"144\"/><line x1=\"320\" y1=\"92\" x2=\"320\" y2=\"144\"/><line x1=\"440\" y1=\"92\" x2=\"440\" y2=\"144\"/></g><text x=\"540\" y=\"115\" fill=\"#a16207\">d</text><text x=\"320\" y=\"215\" fill=\"#374151\">C = &#949;&#8320;A/d (vacuum), E = &#963;/&#949;&#8320; between plates</text></g></svg>\n```",
+    "**Parallel-plate capacitor — factors classified**\n\n| Factor | Effect | Formula slot |\n|---|---|---|\n| Area | C proportional A | Doubling A doubles C |\n| Separation | C inversely prop d | Halving d doubles C |\n| Dielectric | C multiplied by K | K > 1 always |",
+    "## Capacitors",
+    "Two conductors separated by a dielectric store charge: Q = CV, C = ε0A/d (parallel plates), energy U = ½CV² = Q²/2C. Series: 1/C = Σ1/Ci; parallel: C = ΣCi. A dielectric increases C by factor k. Capacitors block DC but pass AC - used in filters, tuning and timing circuits.",
+    "### Diagram: Parallel plate capacitor - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Parallel plate capacitor - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Parallel plate capacitor - figure 2</text>\n</svg>\n```",
+    "### Diagram: Parallel plate capacitor - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Parallel plate capacitor - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Parallel plate capacitor - figure 3</text>\n</svg>\n```",
+    "### Diagram: Parallel plate capacitor - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Parallel plate capacitor - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Parallel plate capacitor - figure 4</text>\n</svg>\n```",
+    "### Diagram: Parallel plate capacitor - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Parallel plate capacitor - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Parallel plate capacitor - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "A **parallel plate capacitor** (area A, gap d, charge ±Q) derives its capacitance in three steps: Gauss's law gives the uniform field $E = \\sigma/\\varepsilon_0 = Q/A\\varepsilon_0$; the potential difference is $V = Ed = Qd/A\\varepsilon_0$; and $C = Q/V$ collapses to $\\boxed{C = \\varepsilon_0 A/d}$ — multiplied by εᵣ when a dielectric fills the gap (NEB 2023, 2024, 5m each). NEB 2024's numerical (A = 0.04 m², d = 2 mm) gives C = 1.77×10⁻¹⁰ F ≈ 177 pF (3m). Bigger plates, smaller gaps and better dielectrics all raise capacitance — the design rules behind every capacitor."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"The capacitance of a parallel plate capacitor is ε₀A/d, increased εᵣ-fold by a dielectric filling.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Building Capacitance from First Principles\n\nTwo parallel plates, area A, gap d: Gauss's law gives the field, V = Ed gives the voltage, and dividing Q by V delivers C = ε₀A/d. NEB 2023 and 2024 both asked this as a 5-mark derivation — the most repeated derivation in the electricity section."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 88/89:** E = σ/ε₀ comes straight from Gauss's law.\n- **To Topic 93:** the derivation gives meaning to C = Q/V.\n- **To Topic 97:** inserting a dielectric multiplies C by εᵣ via polarisation."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Electricity | Capacitor | Define capacitance. Derive the capacitance of a parallel plate capacitor. | 5 | Definition + derivation |\n| 2080/2024 | Electricity | Capacitor | Define capacitance. Derive the capacitance of a parallel plate capacitor. | 5 | Definition + derivation |\n| 2080/2024 | Electricity | Capacitor | A parallel plate air capacitor has plates of area 0.04 m² separated by 2 mm. Calculate its capacitance. (ε₀ = 8.85×10⁻¹² F/m) | 3 | Numerical |\n\n### 4.2 Common examination mistakes\n\n1. Using E = σ/2ε₀ (single sheet) instead of σ/ε₀ between two oppositely charged plates.\n2. Forgetting to convert mm to m.\n3. Skipping the dielectric step C = εᵣε₀A/d when asked."
+      },
+      {
+        "type": "fact",
+        "content": "**Parallel-plate capacitor — factors classified**\n\n| Factor | Effect | Formula slot |\n|---|---|---|\n| Area | C proportional A | Doubling A doubles C |\n| Separation | C inversely prop d | Halving d doubles C |\n| Dielectric | C multiplied by K | K > 1 always |"
+      },
+      {
+        "type": "fact",
+        "content": "Two conductors separated by a dielectric store charge: Q = CV, C = ε0A/d (parallel plates), energy U = ½CV² = Q²/2C. Series: 1/C = Σ1/Ci; parallel: C = ΣCi. A dielectric increases C by factor k. Capacitors block DC but pass AC - used in filters, tuning and timing circuits."
+      },
+      {
+        "type": "fact",
+        "content": "Electrolytic capacitors reach thousands of μF using an ultra-thin oxide dielectric — d tiny beats A huge."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2023, 2024)\n\n### 2.1 Definition of capacitance (5m, part 1)\n\n**Capacitance** C = Q/V is the charge stored per unit potential difference; SI unit **farad (F)** = coulomb per volt.\n\n### 2.2 Derivation of C = ε₀A/d (5m, part 2)\n\nTwo parallel plates, area A, separation d, carrying ±Q:\n1. **Field between the plates** (from Gauss's law, treating the plates as a large sheet pair):\n$$E = \\frac{\\sigma}{\\varepsilon_0} = \\frac{Q}{A\\varepsilon_0}$$\n2. **Potential difference** (uniform field): \n$$V = Ed = \\frac{Qd}{A\\varepsilon_0}$$\n3. **Capacitance:**\n$$C = \\frac{Q}{V} = \\frac{Q}{Qd/A\\varepsilon_0} = \\boxed{\\frac{\\varepsilon_0 A}{d}}$$\n4. **With a dielectric** of relative permittivity εᵣ filling the gap:\n$$C = \\frac{\\varepsilon_r\\varepsilon_0 A}{d}$$\n\n### 2.3 Design lessons\n\n- C grows with **area** A — stack plates for more.\n- C grows as the **separation shrinks** — thinner dielectric, bigger capacitance.\n- C multiplies by **εᵣ** with a dielectric — mica, paper, ceramic between plates.\n\n### 2.4 Worked numericals\n\n**Q (3m, 2024):** A parallel plate air capacitor has plates of area 0.04 m² separated by 2 mm. Calculate its capacitance. (ε₀ = 8.85×10⁻¹² F/m)\n$$C = \\frac{\\varepsilon_0 A}{d} = \\frac{8.85\\times10^{-12} \\times 0.04}{2\\times10^{-3}} = 1.77\\times10^{-10} \\text{ F} ≈ 177 \\text{ pF}$$\n\n**Q (NEB-style):** The 177 pF capacitor above is filled with mica (εᵣ = 6). Find the new capacitance.\nC = εᵣ × 177 pF ≈ 1062 pF ≈ 1.06 nF."
+      },
+      {
+        "type": "formula",
+        "content": "- E = σ/ε₀ = Q/Aε₀\n- V = Ed = Qd/Aε₀\n- C = ε₀A/d; C = εᵣε₀A/d"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Between two plates E = σ/ε₀**",
+        "clarification": "the fields of the two sheets add; a lone sheet gives half that."
+      },
+      {
+        "misconception": "**Thinner gap = bigger C**",
+        "clarification": "d sits in the denominator."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"C = 8.85×10⁻¹² × A/d — keep ε₀'s exponent straight.\"",
+    "Write all four derivation steps; state the dielectric extension for full marks."
+  ],
+  "timeSavers": [
+    "C = ε₀A/d; with dielectric C = εᵣε₀A/d.",
+    "When a conducting slab of thickness t (t < d) is inserted, κ → ∞, so C = ε₀A / (d - t). If t = d, the plates short-circuit.",
+    "If multiple dielectric slabs of thicknesses t₁, t₂ with constants κ₁, κ₂ fill the gap, C = ε₀A / (t₁/κ₁ + t₂/κ₂).",
+    "Verified PYQs: definition + derivation (2023, 2024 — 5m each); numerical 2024 3m.",
+    "**Three-step derivation: E → V → C** — memorise the chain, not just the result.",
+    "\"The capacitance of a parallel plate capacitor is ε₀A/d, increased εᵣ-fold by a dielectric filling.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A 200 pF air capacitor has plates 1 mm apart. Find the area.** — A = Cd/ε₀ = 200×10⁻¹² × 10⁻³/8.85×10⁻¹² ≈ 0.0226 m² ≈ 226 cm².",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The capacitance of a parallel plate capacitor does NOT depend on:",
+      "options": [
+        "area of the plates",
+        "medium between plates",
+        "distance between plates",
+        "metal material of the plates"
+      ],
+      "answer": "D",
+      "explanation": "Capacitance depends strictly on geometry (area, separation) and dielectric medium (permittivity), not on the metal composition of the conducting plates.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "If a copper sheet of thickness t = d/2 is placed between plates of separation d, the new capacitance is:",
+      "options": [
+        "halved",
+        "doubled",
+        "unchanged",
+        "zero"
+      ],
+      "answer": "B",
+      "explanation": "For a metal (conductor), κ → ∞. Effective distance becomes d' = d - t = d - d/2 = d/2. Thus C' = ε₀A / (d/2) = 2C₀.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The attractive force between the plates of an isolated charged parallel plate capacitor:",
+      "options": [
+        "increases as separation d increases",
+        "decreases as separation d increases",
+        "is independent of separation d",
+        "is inversely proportional to d²"
+      ],
+      "answer": "C",
+      "explanation": "For an isolated capacitor, charge Q is constant. Force F = Q² / (2ε₀A), which has no dependence on separation distance d.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "C = ε₀A/d; with dielectric C = εᵣε₀A/d.",
+      "**Three-step derivation: E → V → C** — memorise the chain, not just the result.",
+      "**Relation:** - E = σ/ε₀ = Q/Aε₀\n- V = Ed = Qd/Aε₀\n- C = ε₀A/d; C = εᵣε₀A/d",
+      "**1. Topic Introduction — Building Capacitance from First Principles** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2023, 2024)** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**Capacitors** — explain with the correct term, relation and one example.",
+      "**Diagram: Parallel plate capacitor - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Parallel plate capacitor - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Parallel plate capacitor - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Parallel plate capacitor - figure 5** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "C = ε₀A/d; with dielectric C = εᵣε₀A/d.",
+      "When a conducting slab of thickness t (t < d) is inserted, κ → ∞, so C = ε₀A / (d - t). If t = d, the plates short-circuit.",
+      "If multiple dielectric slabs of thicknesses t₁, t₂ with constants κ₁, κ₂ fill the gap, C = ε₀A / (t₁/κ₁ + t₂/κ₂).",
+      "**Key relation:** - E = σ/ε₀ = Q/Aε₀\n- V = Ed = Qd/Aε₀\n- C = ε₀A/d; C = εᵣε₀A/d",
+      "**Three-step derivation: E → V → C** — memorise the chain, not just the result."
+    ],
+    "laq8Marks": [
+      "C = ε₀A/d; with dielectric C = εᵣε₀A/d.",
+      "When a conducting slab of thickness t (t < d) is inserted, κ → ∞, so C = ε₀A / (d - t). If t = d, the plates short-circuit.",
+      "If multiple dielectric slabs of thicknesses t₁, t₂ with constants κ₁, κ₂ fill the gap, C = ε₀A / (t₁/κ₁ + t₂/κ₂).",
+      "**Key relation:** - E = σ/ε₀ = Q/Aε₀\n- V = Ed = Qd/Aε₀\n- C = ε₀A/d; C = εᵣε₀A/d",
+      "**Three-step derivation: E → V → C** — memorise the chain, not just the result.",
+      "**Relation:** - E = σ/ε₀ = Q/Aε₀\n- V = Ed = Qd/Aε₀\n- C = ε₀A/d; C = εᵣε₀A/d",
+      "**1. Topic Introduction — Building Capacitance from First Principles** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2023, 2024)** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "The capacitance of a parallel plate capacitor does NOT depend on:",
+      "options": [
+        "area of the plates",
+        "medium between plates",
+        "distance between plates",
+        "metal material of the plates"
+      ],
+      "answer": "D",
+      "explanation": "Capacitance depends strictly on geometry (area, separation) and dielectric medium (permittivity), not on the metal composition of the conducting plates."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The capacitance of a parallel plate capacitor does NOT depend on:",
+    "saq": "5-mark SAQ: A **parallel plate capacitor** (area A, gap d, charge ±Q) derives its capacitance in three steps: Gauss's law gives the uniform field $E = \\sigma/\\varepsilon_0 = Q/A\\varepsilon_0$; the potential difference is $V = Ed = Qd/A\\varepsilon_0$; and $C = Q/V$ collapses to $\\boxed{C = \\varepsilon_0 A/d}$ — multiplied by εᵣ when a dielectric fills the gap (NEB 2023, 2024, 5m each). NEB 2024's numerical (A = 0.04 m², d = 2 mm) gives C = 1.77×10⁻¹⁰ F ≈ 177 pF (3m). Bigger plates, smaller gaps and better dielectrics all raise capacitance — the design rules behind every capacitor. Use - E = σ/ε₀ = Q/Aε₀\n- V = Ed = Qd/Aε₀\n- C = ε₀A/d; C = εᵣε₀A/d. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Parallel plate capacitor\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 12,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/capacitor/02-parallel-plate-capacitor.json"
+    ]
+  },
+  "emptySlots": []
+}

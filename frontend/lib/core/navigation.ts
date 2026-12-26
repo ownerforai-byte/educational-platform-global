@@ -228,6 +228,7 @@ const curriculumItems: NavItem[] = [
   { href: "/class-9-notes",   label: "Class 9 Hub",     icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
   { href: "/class-10-notes",  label: "Class 10 Hub",    icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
   { href: "/class-11-notes",  label: "Class 11 Hub",    icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
+  { href: "/topics/class-11", label: "Class 11 Topics", icon: ListTree,    minLevel: "plus" },
   { href: "/class-12-notes",  label: "Class 12 Hub",    icon: BookOpen,    minLevel: "plus", hideFromSidebar: true },
   { href: "/subjects",        label: "Subjects",        icon: Layers,      minLevel: "plus", hideFromSidebar: true },
   { href: "/pyqs",            label: "Past Year Questions", icon: History,  minLevel: "plus", hideFromSidebar: true },

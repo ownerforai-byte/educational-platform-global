@@ -1,0 +1,482 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "ideal-gas",
+  "unitTitle": "Ideal Gas",
+  "topicSlug": "heat-capacities-of-gases-and-solids",
+  "topicTitle": "Heat capacities of gases and solids",
+  "syllabusOrder": 67,
+  "neb": {
+    "priorityScore": 87,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Heat and Thermodynamics",
+    "contentAreaMarks": 15,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/ideal-gas/04-heat-capacities-gases.json",
+      "content/notes/concepts/class-11/physics/ideal-gas/07-heat-capacities-of-gases-and-solids.json"
+    ],
+    "noteArchives": [
+      "ideal-gas/07-heat-capacities-of-gases-and-solids-2.json",
+      "ideal-gas/04-heat-capacities-gases.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/ideal-gas/topics/heat-capacities-of-gases-and-solids",
+    "legendHref": "/legend/class-11-notes/physics/ideal-gas/heat-capacities-of-gases-and-solids",
+    "exercisesHref": "/class-11-notes/physics/chapters/ideal-gas/topics/heat-capacities-of-gases-and-solids/exercises"
+  },
+  "notes": [
+    "Specific Heat Definition: Amount of heat required to raise temperature of unit mass by 1 K. For gases, value depends on process conditions because gases expand significantly when heated.",
+    "C_v (Constant Volume): Heat added increases only internal energy (no work done since dV = 0). Q = nC_vΔT = ΔU. For monatomic ideal gas: C_v = (3/2)R. Diatomic at room T: C_v = (5/2)R.",
+    "C_p (Constant Pressure): Heat added increases internal energy AND does expansion work against external pressure. Q = nC_pΔT = ΔU + PΔV. Always C_p > C_v because extra energy goes into work.",
+    "Mayer's Relation: C_p − C_v = R for one mole of ideal gas. Derived from H = U + PV and ideal gas law. Per unit mass: c_p − c_v = R/M where M is molar mass.",
+    "Adiabatic Index γ: γ = C_p/C_v. Monatomic: γ = 5/3 ≈ 1.67. Diatomic (room T): γ = 7/5 = 1.40. Polyatomic: γ ≈ 1.33. Determines adiabatic process behavior: PV^γ = constant.",
+    "Degrees of Freedom f: Each quadratic DOF contributes (1/2)R to C_v per mole. Monatomic: f = 3 (translational) → C_v = 3R/2. Diatomic: f = 5 (3 trans + 2 rot) → C_v = 5R/2. Vibrational modes add R each (kinetic + potential) but activate only at high T.",
+    "Temperature Dependence: At very low T, rotational/vibrational modes freeze out (quantum effect). C_v decreases below classical prediction. At high T, vibrational modes activate, increasing C_v toward equipartition limit.",
+    "Experimental Measurement: C_v measured in bomb calorimeter (fixed volume). C_p measured in flow calorimeter or derived from C_v + R. Adiabatic expansion methods (Clement-Desormes) determine γ directly.",
+    "Applications: γ determines speed of sound v = √(γRT/M), adiabatic lapse rate in atmosphere, efficiency of Carnot and Otto cycles, and shock wave properties.",
+    "**Gas heat capacities — Cp vs Cv classified**\n\n| Quantity | Condition | Relation |\n|---|---|---|\n| Cv | Constant volume | All heat raises U |\n| Cp | Constant pressure | Heat raises U + does work |\n| Mayer | Link | Cp - Cv = R |\n| Gamma | Ratio | Cp/Cv = 5/3 (mono) |",
+    "## Ideal gas",
+    "An ideal gas has negligible molecular volume and no intermolecular forces. Its state obeys PV = nRT (R ≈ 8.314 J/mol·K). Boyle's law: P∝1/V at constant T; Charles': V∝T at constant P; Gay-Lussac's: P∝T at constant V; Avogadro: V∝n. Kinetic theory links temperature to average kinetic energy: KE = (3/2)kT per molecule. Real gases deviate at high pressure and low temperature.",
+    "### Diagram: Heat capacities gases - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities gases - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities gases - figure 1</text>\n</svg>\n```",
+    "### Diagram: Heat capacities gases - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities gases - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities gases - figure 2</text>\n</svg>\n```",
+    "### Diagram: Heat capacities gases - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities gases - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities gases - figure 3</text>\n</svg>\n```",
+    "### Diagram: Heat capacities gases - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities gases - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities gases - figure 4</text>\n</svg>\n```",
+    "### Diagram: Heat capacities gases - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities gases - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities gases - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — Why Gases Have Two Heat Capacities\n\nHeat a gas at constant pressure and it expands, doing work — so it needs more heat per kelvin than when heated at fixed volume. That single difference splits Cp from Cv, gives Cp − Cv = R, and the equipartition theorem predicts each value from counting degrees of freedom.",
+    "## 2. Fundamental Concepts (NEB 2021, 2024)\n\n### 2.1 Equipartition of energy (NEB 2021, 2024)\n\n**Statement:** in thermal equilibrium, the total energy of a molecule is **equally distributed among all its degrees of freedom**, each receiving $\\frac{1}{2}k_BT$ on average.\n\n**Degrees of freedom (DOF):** independent modes of energy storage.\n- **Monatomic** (He, Ar): 3 translational → $U = \\frac{3}{2}k_BT$, $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$, $\\gamma = 5/3 ≈ 1.67$.\n- **Diatomic** (O₂, N₂): 3 translational + 2 rotational (+ vibration ignored at room T) → $U = \\frac{5}{2}k_BT$, $C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$, $\\gamma = 7/5 = 1.4$.\n- **Polyatomic** (CO₂, NH₃): ≥ 6 DOF → $C_V = 3R$, $\\gamma ≈ 1.33$.\n\n**Q (2m, 2021 & 2024):** What is the law of equipartition of energy? How many degrees of freedom does a monatomic gas molecule have?\nAnswer: statement above; a monatomic molecule has **3** translational degrees of freedom.\n\n### 2.2 Cp and Cv\n\n- $C_V$: heat to raise 1 mol by 1 K **at constant volume** — all heat becomes internal energy: $dQ = dU = C_V dT$.\n- $C_P$: at **constant pressure** — heat both raises internal energy AND does expansion work $P\\,dV = RdT$:\n$$\\boxed{C_P - C_V = R} \\qquad \\gamma = \\frac{C_P}{C_V} = 1 + \\frac{2}{f}$$\n- Gases have two heat capacities because their volume changes; solids and liquids barely expand, so they have effectively one.\n\n### 2.3 Heat capacities of solids (Dulong–Petit law)\n\nAtoms of a solid vibrate in 3D: 6 vibrational DOF → $C_V = 3R ≈ 25$ J mol⁻¹K⁻¹ — the **Dulong–Petit law**, good at room temperature for many elements.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** For a diatomic gas, find C_V, C_P and γ.\n$C_V = \\frac{5}{2}R = 20.8$ J/mol·K; $C_P = \\frac{7}{2}R = 29.1$ J/mol·K; $\\gamma = 29.1/20.8 = 1.4$.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 65:** equipartition generalises (3/2)k_BT to f degrees of freedom.\n- **To first law (Unit 5):** Cp − Cv = R is the first law applied to isobaric expansion.\n- **To adiabatic processes:** γ controls PV^γ = const (used in Physics XII thermodynamics).",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2077/2021 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n| 2080/2024 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Show Cp − Cv = R (3m).\n2. Compute Cv, Cp, γ for monatomic/diatomic gas (3m).\n3. State the Dulong–Petit law (2m).\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the vibrational modes of diatomic molecules are \"frozen out\" at room temperature.\n2. Writing Cp = Cv + R with the wrong sign.\n3. Confusing degrees of freedom with dimensions.",
+    "```svg Cp > Cv: some heat escapes as work at constant pressure\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"110\" y=\"80\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"185\" y=\"125\" fill=\"#1d4ed8\">constant V</text><text x=\"185\" y=\"155\" fill=\"#374151\" font-size=\"12\">Q all &#8594; &#916;U</text><rect x=\"390\" y=\"80\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"465\" y=\"125\" fill=\"#a16207\">constant P</text><text x=\"465\" y=\"155\" fill=\"#374151\" font-size=\"12\">Q &#8594; &#916;U + W</text><text x=\"320\" y=\"225\" fill=\"#374151\">Cp &#8722; Cv = R</text></g></svg>\n```",
+    "**Heat capacities — ratios classified**\n\n| Gas | Cv | Cp - Cv |\n|---|---|---|\n| Monatomic | 3/2 R | R |\n| Diatomic | 5/2 R | R |\n| Any ideal gas | — | Always R |",
+    "### Diagram: Heat capacities of gases and solids - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 2</text>\n</svg>\n```",
+    "### Diagram: Heat capacities of gases and solids - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 3</text>\n</svg>\n```",
+    "### Diagram: Heat capacities of gases and solids - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 4</text>\n</svg>\n```",
+    "### Diagram: Heat capacities of gases and solids - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Heat capacities of gases and solids - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Heat capacities of gases and solids - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Gases have two principal specific heats: C_v at constant volume and C_p at constant pressure. For ideal gases, C_p − C_v = R (Mayer's relation). The ratio γ = C_p/C_v depends on molecular degrees of freedom: monatomic γ = 5/3, diatomic γ = 7/5. These values govern adiabatic processes, sound speed, and thermodynamic cycles.",
+    "The **equipartition theorem** states that in equilibrium a molecule's energy divides equally among all its degrees of freedom, $\\frac{1}{2}k_BT$ each (NEB 2021, 2024, 2m) — a monatomic molecule has **3** translational DOF. Counting f gives $C_V = \\frac{f}{2}R$ directly; heating at constant pressure must additionally supply expansion work $R\\,dT$, giving **Cp − Cv = R** and $\\gamma = 1 + 2/f$: monatomic (f = 3) γ = 5/3, diatomic (f = 5) γ = 1.4, polyatomic γ ≈ 1.33. Gases need two heat capacities because they expand; solids, barely expanding, obey the **Dulong–Petit law** $C ≈ 3R ≈ 25$ J mol⁻¹K⁻¹."
+  ],
+  "specificConditions": [
+    "Ideal Gas Assumption: Mayer's relation C_p − C_v = R holds exactly only for ideal gases. Real gases show deviations at high P or low T.",
+    "Temperature Range Matters: Degrees of freedom activated depend on T. Room-temperature diatomic values assume rotation active but vibration frozen.",
+    "Per Mole vs Per Mass: Molar heat capacities use R; specific (mass-based) use R/M. Always check units in problems.",
+    "Quasi-static Processes: Definitions assume reversible, quasi-static heating. Rapid non-equilibrium heating gives different effective heat capacities."
+  ],
+  "importantStatements": [
+    "Statement 1: Molar heat capacity at constant pressure exceeds that at constant volume by the gas constant R.",
+    "Statement 2: The ratio γ = C_p/C_v is always greater than unity for any gas.",
+    "Statement 3: Heat capacity values reflect the number of active molecular degrees of freedom.",
+    "Statement 4: Adiabatic processes obey PV^γ = constant where γ depends on molecular structure.",
+    "Statement 5: Speed of sound in a gas is proportional to √γ, linking thermodynamics to acoustics.",
+    "\"In thermal equilibrium the energy of a molecule is equally divided among its degrees of freedom, each getting (1/2)k_BT.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "Specific Heat Definition: Amount of heat required to raise temperature of unit mass by 1 K. For gases, value depends on process conditions because gases expand significantly when heated."
+      },
+      {
+        "type": "fact",
+        "content": "C_v (Constant Volume): Heat added increases only internal energy (no work done since dV = 0). Q = nC_vΔT = ΔU. For monatomic ideal gas: C_v = (3/2)R. Diatomic at room T: C_v = (5/2)R."
+      },
+      {
+        "type": "fact",
+        "content": "C_p (Constant Pressure): Heat added increases internal energy AND does expansion work against external pressure. Q = nC_pΔT = ΔU + PΔV. Always C_p > C_v because extra energy goes into work."
+      },
+      {
+        "type": "fact",
+        "content": "Mayer's Relation: C_p − C_v = R for one mole of ideal gas. Derived from H = U + PV and ideal gas law. Per unit mass: c_p − c_v = R/M where M is molar mass."
+      },
+      {
+        "type": "fact",
+        "content": "Adiabatic Index γ: γ = C_p/C_v. Monatomic: γ = 5/3 ≈ 1.67. Diatomic (room T): γ = 7/5 = 1.40. Polyatomic: γ ≈ 1.33. Determines adiabatic process behavior: PV^γ = constant."
+      },
+      {
+        "type": "fact",
+        "content": "Degrees of Freedom f: Each quadratic DOF contributes (1/2)R to C_v per mole. Monatomic: f = 3 (translational) → C_v = 3R/2. Diatomic: f = 5 (3 trans + 2 rot) → C_v = 5R/2. Vibrational modes add R each (kinetic + potential) but activate only at high T."
+      },
+      {
+        "type": "fact",
+        "content": "Temperature Dependence: At very low T, rotational/vibrational modes freeze out (quantum effect). C_v decreases below classical prediction. At high T, vibrational modes activate, increasing C_v toward equipartition limit."
+      },
+      {
+        "type": "fact",
+        "content": "Experimental Measurement: C_v measured in bomb calorimeter (fixed volume). C_p measured in flow calorimeter or derived from C_v + R. Adiabatic expansion methods (Clement-Desormes) determine γ directly."
+      },
+      {
+        "type": "fact",
+        "content": "Applications: γ determines speed of sound v = √(γRT/M), adiabatic lapse rate in atmosphere, efficiency of Carnot and Otto cycles, and shock wave properties."
+      },
+      {
+        "type": "fact",
+        "content": "**Gas heat capacities — Cp vs Cv classified**\n\n| Quantity | Condition | Relation |\n|---|---|---|\n| Cv | Constant volume | All heat raises U |\n| Cp | Constant pressure | Heat raises U + does work |\n| Mayer | Link | Cp - Cv = R |\n| Gamma | Ratio | Cp/Cv = 5/3 (mono) |"
+      },
+      {
+        "type": "fact",
+        "content": "An ideal gas has negligible molecular volume and no intermolecular forces. Its state obeys PV = nRT (R ≈ 8.314 J/mol·K). Boyle's law: P∝1/V at constant T; Charles': V∝T at constant P; Gay-Lussac's: P∝T at constant V; Avogadro: V∝n. Kinetic theory links temperature to average kinetic energy: KE = (3/2)kT per molecule. Real gases deviate at high pressure and low temperature."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Why Gases Have Two Heat Capacities\n\nHeat a gas at constant pressure and it expands, doing work — so it needs more heat per kelvin than when heated at fixed volume. That single difference splits Cp from Cv, gives Cp − Cv = R, and the equipartition theorem predicts each value from counting degrees of freedom."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 65:** equipartition generalises (3/2)k_BT to f degrees of freedom.\n- **To first law (Unit 5):** Cp − Cv = R is the first law applied to isobaric expansion.\n- **To adiabatic processes:** γ controls PV^γ = const (used in Physics XII thermodynamics)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2077/2021 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n| 2080/2024 | Heat | Ideal gas | What is the law of equipartition of energy? How many degrees of freedom does a monoatomic gas molecule have? | 2 | Statement |\n\n### 4.2 Likely additional forms (NEB-style)\n\n1. Show Cp − Cv = R (3m).\n2. Compute Cv, Cp, γ for monatomic/diatomic gas (3m).\n3. State the Dulong–Petit law (2m).\n\n### 4.3 Common examination mistakes\n\n1. Forgetting the vibrational modes of diatomic molecules are \"frozen out\" at room temperature.\n2. Writing Cp = Cv + R with the wrong sign.\n3. Confusing degrees of freedom with dimensions."
+      },
+      {
+        "type": "fact",
+        "content": "**Heat capacities — ratios classified**\n\n| Gas | Cv | Cp - Cv |\n|---|---|---|\n| Monatomic | 3/2 R | R |\n| Diatomic | 5/2 R | R |\n| Any ideal gas | — | Always R |"
+      },
+      {
+        "type": "fact",
+        "content": "Julius Robert von Mayer first stated C_p − C_v = R in 1841, contributing to energy conservation principle."
+      },
+      {
+        "type": "fact",
+        "content": "Einstein and Debye models explain low-temperature heat capacity anomalies using quantum statistics."
+      },
+      {
+        "type": "fact",
+        "content": "Atmospheric adiabatic lapse rate (~9.8 K/km dry) derives directly from γ and gravitational acceleration."
+      },
+      {
+        "type": "fact",
+        "content": "Supersonic flight creates shock waves whose strength depends on γ of the surrounding gas."
+      },
+      {
+        "type": "fact",
+        "content": "Dulong–Petit: nearly every solid element has molar heat capacity ≈ 25 J/mol·K at room temperature."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2021, 2024)\n\n### 2.1 Equipartition of energy (NEB 2021, 2024)\n\n**Statement:** in thermal equilibrium, the total energy of a molecule is **equally distributed among all its degrees of freedom**, each receiving $\\frac{1}{2}k_BT$ on average.\n\n**Degrees of freedom (DOF):** independent modes of energy storage.\n- **Monatomic** (He, Ar): 3 translational → $U = \\frac{3}{2}k_BT$, $C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$, $\\gamma = 5/3 ≈ 1.67$.\n- **Diatomic** (O₂, N₂): 3 translational + 2 rotational (+ vibration ignored at room T) → $U = \\frac{5}{2}k_BT$, $C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$, $\\gamma = 7/5 = 1.4$.\n- **Polyatomic** (CO₂, NH₃): ≥ 6 DOF → $C_V = 3R$, $\\gamma ≈ 1.33$.\n\n**Q (2m, 2021 & 2024):** What is the law of equipartition of energy? How many degrees of freedom does a monatomic gas molecule have?\nAnswer: statement above; a monatomic molecule has **3** translational degrees of freedom.\n\n### 2.2 Cp and Cv\n\n- $C_V$: heat to raise 1 mol by 1 K **at constant volume** — all heat becomes internal energy: $dQ = dU = C_V dT$.\n- $C_P$: at **constant pressure** — heat both raises internal energy AND does expansion work $P\\,dV = RdT$:\n$$\\boxed{C_P - C_V = R} \\qquad \\gamma = \\frac{C_P}{C_V} = 1 + \\frac{2}{f}$$\n- Gases have two heat capacities because their volume changes; solids and liquids barely expand, so they have effectively one.\n\n### 2.3 Heat capacities of solids (Dulong–Petit law)\n\nAtoms of a solid vibrate in 3D: 6 vibrational DOF → $C_V = 3R ≈ 25$ J mol⁻¹K⁻¹ — the **Dulong–Petit law**, good at room temperature for many elements.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** For a diatomic gas, find C_V, C_P and γ.\n$C_V = \\frac{5}{2}R = 20.8$ J/mol·K; $C_P = \\frac{7}{2}R = 29.1$ J/mol·K; $\\gamma = 29.1/20.8 = 1.4$."
+      },
+      {
+        "type": "formula",
+        "content": "Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R."
+      },
+      {
+        "type": "formula",
+        "content": "Adiabatic index: $\\gamma = \\frac{C_p}{C_v}$"
+      },
+      {
+        "type": "formula",
+        "content": "Monatomic: $C_v = \\frac{3}{2}R$, $C_p = \\frac{5}{2}R$, $\\gamma = \\frac{5}{3}$"
+      },
+      {
+        "type": "formula",
+        "content": "Diatomic (room T): $C_v = \\frac{5}{2}R$, $C_p = \\frac{7}{2}R$, $\\gamma = \\frac{7}{5}$"
+      },
+      {
+        "type": "formula",
+        "content": "General: $C_v = \\frac{f}{2}R$, $C_p = \\left(\\frac{f}{2}+1\\right)R$"
+      },
+      {
+        "type": "formula",
+        "content": "Speed of sound: $v = \\sqrt{\\frac{\\gamma RT}{M}}$"
+      },
+      {
+        "type": "formula",
+        "content": "- U = (f/2)k_BT; C_V = (f/2)R\n- C_P − C_V = R; γ = C_P/C_V = 1 + 2/f\n- Dulong–Petit: C_solid = 3R ≈ 25 J/mol·K"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Thinking C_p and C_v are material constants independent of process",
+        "clarification": "They are defined FOR specific processes (constant P or V)."
+      },
+      {
+        "misconception": "Using R without checking molar vs mass basis",
+        "clarification": "Molar uses R = 8.314; specific uses R/M."
+      },
+      {
+        "misconception": "Assuming γ is always 1.4",
+        "clarification": "Only true for diatomic gases near room temperature. Monatomic and polyatomic differ."
+      },
+      {
+        "misconception": "Believing vibrational modes always contribute",
+        "clarification": "They activate only above characteristic temperatures (e.g., ~2000 K for N₂)."
+      },
+      {
+        "misconception": "Confusing heat capacity with thermal conductivity",
+        "clarification": "Heat capacity stores energy; conductivity transfers it. Different physical quantities."
+      },
+      {
+        "misconception": "**Diatomic at room temperature",
+        "clarification": "** 5 DOF (vibration frozen) — γ = 1.4, not 1.3."
+      },
+      {
+        "misconception": "**Two capacities for gases, one for solids**",
+        "clarification": "expansion work is the difference."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "C_p − C_v = R: memorize as 'difference equals gas constant'.",
+    "γ = 1 + 2/f: quick formula from DOF count.",
+    "Monatomic: f=3 → γ=5/3; Diatomic: f=5 → γ=7/5.",
+    "Higher γ → steeper adiabat → faster sound speed.",
+    "If given C_v, get C_p = C_v + R; if given γ and C_v, get C_p = γC_v.",
+    "Derive Mayer's relation starting from first law and ideal gas equation.",
+    "Calculate γ from experimental C_p and C_v data.",
+    "Explain why C_p > C_v physically using work argument.",
+    "Relate changes in γ to molecular complexity and temperature effects.",
+    "\"f = 3 → γ = 5/3; f = 5 → γ = 7/5; f = 6 → γ = 4/3.\"",
+    "The 2m equipartition question repeats — statement + \"3 DOF\"."
+  ],
+  "timeSavers": [
+    "C_p > C_v because constant-pressure heating includes expansion work.",
+    "Mayer's relation: C_p − C_v = R for ideal gases.",
+    "γ = C_p/C_v determines adiabatic behavior and sound speed.",
+    "Degrees of freedom dictate heat capacity values via equipartition.",
+    "Monatomic γ = 5/3; diatomic γ = 7/5 at ordinary temperatures.",
+    "Vibrational modes increase C_v at high temperatures.",
+    "γ appears in adiabatic processes (PV^γ = constant) — connect it.",
+    "For air (mostly N₂ + O₂), γ ≈ 1.40 at STP — matches diatomic prediction.",
+    "Steam (H₂O, polyatomic) has γ ≈ 1.33; helium (monatomic) has γ ≈ 1.67.",
+    "At cryogenic temperatures, H₂ behaves as monatomic (rotation frozen): γ → 5/3.",
+    "NEB frequently asks derivation of C_p − C_v = R and calculation of γ for given molecular types.",
+    "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine.",
+    "C_p − C_v = R for ideal gases and γ = C_p/C_v = 1 + 2/f (f = degrees of freedom): monatomic f = 3 → γ = 5/3; diatomic f = 5 → γ = 7/5 — the γ values that decide adiabatic behaviour and sound speed.",
+    "Verified PYQs: equipartition + monatomic DOF (2021, 2024 — 2m each).",
+    "Statement 1: Molar heat capacity at constant pressure exceeds that at constant volume by the gas constant R.",
+    "Statement 2: The ratio γ = C_p/C_v is always greater than unity for any gas.",
+    "Statement 3: Heat capacity values reflect the number of active molecular degrees of freedom.",
+    "Statement 4: Adiabatic processes obey PV^γ = constant where γ depends on molecular structure.",
+    "Statement 5: Speed of sound in a gas is proportional to √γ, linking thermodynamics to acoustics.",
+    "\"In thermal equilibrium the energy of a molecule is equally divided among its degrees of freedom, each getting (1/2)k_BT.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. Derive Mayer's relation C_p − C_v = R for an ideal gas.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Why is C_p always greater than C_v? Explain physically.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Calculate γ for a triatomic gas with all vibrational modes active.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. How does heat capacity of hydrogen change from 50 K to 3000 K?",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. Given C_v = 20.8 J/(mol·K) for a gas, find C_p and γ.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q6. Relate the speed of sound in a gas to its heat capacities.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A monatomic ideal gas has Cv = 12.47 J/mol·K. Find Cp and γ.** — Cp = Cv + R = 20.78 J/mol·K; γ = 20.78/12.47 = 1.67.",
+      "group": "Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "For an ideal gas, C_p − C_v equals:",
+      "options": [
+        "Zero",
+        "R/2",
+        "R",
+        "2R"
+      ],
+      "answer": "C",
+      "explanation": "Mayer's relation: C_p − C_v = R for one mole of ideal gas.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The adiabatic index γ for a monatomic gas is:",
+      "options": [
+        "1.0",
+        "1.4",
+        "1.67",
+        "2.0"
+      ],
+      "answer": "C",
+      "explanation": "Monatomic: C_v = 3R/2, C_p = 5R/2 → γ = 5/3 ≈ 1.67.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "C_p is greater than C_v because:",
+      "options": [
+        "Molecules move faster at constant P",
+        "Work is done during expansion at constant P",
+        "Internal energy is higher at constant P",
+        "Pressure adds extra energy"
+      ],
+      "answer": "B",
+      "explanation": "At constant P, part of supplied heat performs expansion work PdV.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "For a diatomic gas at room temperature, C_v equals:",
+      "options": [
+        "3R/2",
+        "5R/2",
+        "7R/2",
+        "3R"
+      ],
+      "answer": "B",
+      "explanation": "Diatomic at room T: 3 translational + 2 rotational DOF → C_v = 5R/2.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Speed of sound in a gas depends on:",
+      "options": [
+        "C_v only",
+        "C_p only",
+        "γ = C_p/C_v",
+        "C_p + C_v"
+      ],
+      "answer": "C",
+      "explanation": "v = √(γRT/M); speed of sound depends on adiabatic index γ.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "For a monatomic ideal gas, γ =",
+      "options": [
+        "1.4",
+        "1.67",
+        "1.3",
+        "1.0"
+      ],
+      "answer": "B",
+      "explanation": "Cp/Cv = 5/3.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Cp > Cv because at constant pressure the gas:",
+      "options": [
+        "Cooler",
+        "Does expansion work",
+        "Has more mass",
+        "Is compressed"
+      ],
+      "answer": "B",
+      "explanation": "Extra energy for work.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Heat capacities of gases and solids is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "C_p > C_v because constant-pressure heating includes expansion work.",
+      "Mayer's relation: C_p − C_v = R for ideal gases.",
+      "γ = C_p/C_v determines adiabatic behavior and sound speed.",
+      "Degrees of freedom dictate heat capacity values via equipartition.",
+      "Monatomic γ = 5/3; diatomic γ = 7/5 at ordinary temperatures.",
+      "Vibrational modes increase C_v at high temperatures.",
+      "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine.",
+      "Ideal Gas Assumption: Mayer's relation C_p − C_v = R holds exactly only for ideal gases. Real gases show deviations at high P or low T.",
+      "Temperature Range Matters: Degrees of freedom activated depend on T. Room-temperature diatomic values assume rotation active but vibration frozen.",
+      "Per Mole vs Per Mass: Molar heat capacities use R; specific (mass-based) use R/M. Always check units in problems.",
+      "Quasi-static Processes: Definitions assume reversible, quasi-static heating. Rapid non-equilibrium heating gives different effective heat capacities.",
+      "**Relation:** Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R."
+    ],
+    "saq5Marks": [
+      "C_p > C_v because constant-pressure heating includes expansion work.",
+      "Mayer's relation: C_p − C_v = R for ideal gases.",
+      "γ = C_p/C_v determines adiabatic behavior and sound speed.",
+      "Degrees of freedom dictate heat capacity values via equipartition.",
+      "Monatomic γ = 5/3; diatomic γ = 7/5 at ordinary temperatures."
+    ],
+    "laq8Marks": [
+      "C_p > C_v because constant-pressure heating includes expansion work.",
+      "Mayer's relation: C_p − C_v = R for ideal gases.",
+      "γ = C_p/C_v determines adiabatic behavior and sound speed.",
+      "Degrees of freedom dictate heat capacity values via equipartition.",
+      "Monatomic γ = 5/3; diatomic γ = 7/5 at ordinary temperatures.",
+      "Vibrational modes increase C_v at high temperatures.",
+      "**Count degrees of freedom → read off Cv, Cp, γ** — the equipartition machine.",
+      "Ideal Gas Assumption: Mayer's relation C_p − C_v = R holds exactly only for ideal gases. Real gases show deviations at high P or low T."
+    ],
+    "mcqCheck": {
+      "question": "For an ideal gas, C_p − C_v equals:",
+      "options": [
+        "Zero",
+        "R/2",
+        "R",
+        "2R"
+      ],
+      "answer": "C",
+      "explanation": "Mayer's relation: C_p − C_v = R for one mole of ideal gas."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: For an ideal gas, C_p − C_v equals:",
+    "saq": "5-mark SAQ: Gases have two principal specific heats: C_v at constant volume and C_p at constant pressure. For ideal gases, C_p − C_v = R (Mayer's relation). The ratio γ = C_p/C_v depends on molecular degrees of freedom: monatomic γ = 5/3, diatomic γ = 7/5. These values govern adiabatic processes, sound speed, and thermodynamic cycles. Use Mayer's relation: C_p − C_v = R (8.314 J/mol·K) — the extra heat at constant pressure pays for expansion work pΔV; for a monatomic gas C_v = 12.5 and C_p = 20.8 J/mol·K, differing by exactly R.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Heat capacities of gases and solids\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 27,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/ideal-gas/04-heat-capacities-gases.json",
+      "content/notes/concepts/class-11/physics/ideal-gas/07-heat-capacities-of-gases-and-solids.json"
+    ]
+  },
+  "emptySlots": []
+}

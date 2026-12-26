@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "kinematics",
+  "unitTitle": "Kinematics",
+  "topicSlug": "relative-velocity",
+  "topicTitle": "Relative velocity",
+  "syllabusOrder": 7,
+  "neb": {
+    "priorityScore": 67,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Mechanics",
+    "contentAreaMarks": 26,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/kinematics/02-relative-velocity.json"
+    ],
+    "noteArchives": [
+      "kinematics/02-relative-velocity.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/kinematics/topics/relative-velocity",
+    "legendHref": "/legend/class-11-notes/physics/kinematics/relative-velocity",
+    "exercisesHref": "/class-11-notes/physics/chapters/kinematics/topics/relative-velocity/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Motion Depends on Who Is Watching\n\nA passenger walking forward at 1 m/s in a train moving at 20 m/s moves at 21 m/s relative to the ground but 1 m/s relative to the train. Velocity has meaning only **relative to a frame** — this topic defines relative velocity and works the standard cases: same direction, opposite direction, perpendicular crossing (rain-umbrella, boat-river).",
+    "## 2. Fundamental Concepts (NEB 2017)\n\n**Relative velocity:** the velocity of body A as observed from body B:\n$$\\vec v_{AB} = \\vec v_A - \\vec v_B$$\n(velocity of A minus velocity of B, vector subtraction).\n\n| Case | Relative velocity |\n|---|---|\n| Same direction | $v_{AB} = v_A - v_B$ (difference of magnitudes) |\n| Opposite directions | $v_{AB} = v_A + v_B$ (sum of magnitudes) |\n| At angle θ | magnitude $\\sqrt{v_A^2 + v_B^2 - 2v_Av_B\\cos\\theta}$ (vector subtraction) |\n\n**Worked numerical (NEB 2017, 2m):** Two cars move in the same direction at 20 m/s and 25 m/s. Find their relative velocity.\n$v_{rel} = 25 - 20 = $ **5 m/s** (the faster car pulls ahead at 5 m/s; from the slower car, the faster one approaches at 5 m/s).\n\n### 2.1 Classic applications\n\n- **Overtaking:** time to catch = initial separation / relative speed.\n- **Rain and umbrella:** rain falling vertically at $v_r$; person walking at $v_p$ sees rain at $\\vec v_{rain,person} = \\vec v_r - \\vec v_p$ — slanting backward at angle $\\tan\\theta = v_p/v_r$ from vertical; tilt the umbrella forward by θ.\n- **Boat–river:** to cross straight across, the boat must aim upstream at angle θ with $\\sin\\theta = v_{river}/v_{boat}$; crossing time = width/$v_{boat}\\cos\\theta$... (for straight crossing, effective upstream drift cancelled); if aimed straight across, drift = $v_{river} \\times$ crossing time.\n- **Head-on collision closing speed:** sum of speeds.",
+    "## 3. Worked Numericals\n\n**Q1:** A boat crosses a 200 m river, current 3 m/s, boat speed 4 m/s in still water, aimed straight across. Find crossing time and drift.\n*Crossing time:* t = width/$v_{boat}$ = 200/4 = 50 s.\n*Drift:* = $v_{river} \\times t$ = 3 × 50 = 150 m downstream.\n*Resultant velocity:* $\\sqrt{4^2 + 3^2} = 5$ m/s at $\\tan^{-1}(3/4) = 36.9°$ from straight-across.\n\n**Q2:** Rain falls vertically at 8 m/s; a cyclist moves at 6 m/s. At what angle should the umbrella be held?\n$\\tan\\theta = v_p/v_r = 6/8 = 0.75 → \\theta = 36.9°$ from vertical, **tilted forward**.",
+    "## 4. Conceptual Relationships\n\n- **To Topic 6:** relative velocity is velocity defined against a moving frame — same derivative idea, different reference.\n- **To Vectors:** relative velocity is vector subtraction — the magnitude formula mirrors the cosine rule.\n- **To Dynamics:** all of Newton's laws hold in inertial frames; relative velocity tells you when your frame differs from another's.\n- **To real life:** overtaking safety, aircraft headwinds/tailwinds, and river ferries are relative-velocity problems.",
+    "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2073/2017 | Kinematics | Relative velocity | Define relative velocity. Two cars move in the same direction with velocities 20 m s⁻¹ and 25 m s⁻¹. Find their relative velocity. | 2 | Definition + numerical |\n\n### 5.2 Model answer\n\n**Q (2m, 2017):** **Relative velocity** of A with respect to B is the velocity of A as seen from B — the vector difference $\\vec v_{AB} = \\vec v_A - \\vec v_B$. For the two cars moving in the same direction: $v_{rel} = 25 - 20 = 5$ m/s — the faster car moves at 5 m/s relative to the slower one.\n\n### 5.3 Common examination mistakes\n\n1. Subtracting in the wrong order — $\\vec v_{AB} = \\vec v_A - \\vec v_B$, not the reverse.\n2. Adding speeds for same-direction motion (they subtract) or subtracting for opposite motion (they add).\n3. Ignoring direction in angled relative-velocity problems — use vector subtraction, not magnitude arithmetic.\n4. In boat–river problems, forgetting that aiming straight across always causes downstream drift.\n5. Giving the rain-umbrella angle without saying which way to tilt the umbrella.",
+    "```svg Relative velocity — subtract the frames\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><path d=\"M100 170 L 300 170\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"200\" y=\"195\" fill=\"#1d4ed8\">v&#8321; (car A)</text><path d=\"M100 170 L 220 90\" stroke=\"#166534\" stroke-width=\"2.5\"/><text x=\"150\" y=\"80\" fill=\"#166534\">v&#8322; (car B)</text><path d=\"M220 90 L 300 170\" stroke=\"#991b1b\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"330\" y=\"120\" fill=\"#991b1b\">v&#8321; &#8722; v&#8322;</text><text x=\"320\" y=\"225\" fill=\"#6b7280\" font-size=\"12\">velocity of A seen from B closes tip to tail</text></g></svg>\n```",
+    "## Motion",
+    "Kinematics describes motion without its causes. Distance is path length, displacement is straight-line change of position. Average speed = distance/time, average velocity = displacement/time, acceleration = change of velocity/time. For uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as (and s = (u+v)t/2). Graphs: the slope of an x-t graph is velocity, of a v-t graph is acceleration, and the area under v-t is displacement. A body falling freely under gravity and a projectile (constant horizontal velocity, accelerated vertical motion) both follow these equations.",
+    "## Diagrams",
+    "### Diagram: Projectile motion (Wikimedia Commons)\n\n![Projectile motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Projectile_motion.svg)",
+    "### Diagram: Relative velocity - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Relative velocity - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Relative velocity - figure 3</text>\n</svg>\n```",
+    "### Diagram: Relative velocity - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Relative velocity - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Relative velocity - figure 4</text>\n</svg>\n```",
+    "### Diagram: Relative velocity - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Relative velocity - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Relative velocity - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Velocity is frame-dependent: the relative velocity of A with respect to B is the vector difference $\\vec v_{AB} = \\vec v_A - \\vec v_B$. Same-direction motion subtracts speeds (20 and 25 m/s give 5 m/s — NEB 2017); opposite-direction motion adds them; angled motion needs the cosine rule. Classic applications follow: the rain-umbrella problem tilts the umbrella forward by $\\tan\\theta = v_p/v_r$; the boat-river problem shows that aiming straight across always drifts downstream by $v_{river} \\times$ crossing time, while cancelling the drift requires aiming upstream. Every stated velocity is an answer to \"relative to what?\" — the ground frame is only a convention."
+  ],
+  "specificConditions": [
+    "**Vector Subtraction Rule:** $\\vec{v}_{B/A} = \\vec{v}_B - \\vec{v}_A$ is the velocity of B as measured in A's rest frame. The order matters: $\\vec{v}_{A/B} = -\\vec{v}_{B/A}$. This is a vector equation — subtract components, not speeds.",
+    "**Galilean Relativity Limit:** Velocity addition $\\vec{v} = \\vec{v}' + \\vec{u}$ (where $\\vec{u}$ is frame velocity) is valid only for speeds $\\ll c$. At relativistic speeds, Einstein's velocity addition $v = (v' + u)/(1 + v'u/c^2)$ must be used. For everyday kinematics, Galilean addition is exact.",
+    "**Apparent vs Real Motion:** In the rain/river problems, the actual velocity of the rain/boat is unchanged; only the *observed* (relative) velocity changes when the observer moves. The rain still falls vertically; the umbrella is tilted to match the apparent velocity."
+  ],
+  "importantStatements": [
+    "\"There is no absolute rest — only frames.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Motion Depends on Who Is Watching\n\nA passenger walking forward at 1 m/s in a train moving at 20 m/s moves at 21 m/s relative to the ground but 1 m/s relative to the train. Velocity has meaning only **relative to a frame** — this topic defines relative velocity and works the standard cases: same direction, opposite direction, perpendicular crossing (rain-umbrella, boat-river)."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Conceptual Relationships\n\n- **To Topic 6:** relative velocity is velocity defined against a moving frame — same derivative idea, different reference.\n- **To Vectors:** relative velocity is vector subtraction — the magnitude formula mirrors the cosine rule.\n- **To Dynamics:** all of Newton's laws hold in inertial frames; relative velocity tells you when your frame differs from another's.\n- **To real life:** overtaking safety, aircraft headwinds/tailwinds, and river ferries are relative-velocity problems."
+      },
+      {
+        "type": "fact",
+        "content": "Kinematics describes motion without its causes. Distance is path length, displacement is straight-line change of position. Average speed = distance/time, average velocity = displacement/time, acceleration = change of velocity/time. For uniform acceleration: v = u + at, s = ut + ½at², v² = u² + 2as (and s = (u+v)t/2). Graphs: the slope of an x-t graph is velocity, of a v-t graph is acceleration, and the area under v-t is displacement. A body falling freely under gravity and a projectile (constant horizontal velocity, accelerated vertical motion) both follow these equations."
+      },
+      {
+        "type": "fact",
+        "content": "### Diagram: Projectile motion (Wikimedia Commons)\n\n![Projectile motion (Wikimedia Commons)](https://commons.wikimedia.org/wiki/Special:FilePath/Projectile_motion.svg)"
+      },
+      {
+        "type": "fact",
+        "content": "Aeroplane timetables account for jet streams — the same aircraft flies Kathmandu–Doha faster westward-to-eastward because the wind is a relative-velocity term."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts (NEB 2017)\n\n**Relative velocity:** the velocity of body A as observed from body B:\n$$\\vec v_{AB} = \\vec v_A - \\vec v_B$$\n(velocity of A minus velocity of B, vector subtraction).\n\n| Case | Relative velocity |\n|---|---|\n| Same direction | $v_{AB} = v_A - v_B$ (difference of magnitudes) |\n| Opposite directions | $v_{AB} = v_A + v_B$ (sum of magnitudes) |\n| At angle θ | magnitude $\\sqrt{v_A^2 + v_B^2 - 2v_Av_B\\cos\\theta}$ (vector subtraction) |\n\n**Worked numerical (NEB 2017, 2m):** Two cars move in the same direction at 20 m/s and 25 m/s. Find their relative velocity.\n$v_{rel} = 25 - 20 = $ **5 m/s** (the faster car pulls ahead at 5 m/s; from the slower car, the faster one approaches at 5 m/s).\n\n### 2.1 Classic applications\n\n- **Overtaking:** time to catch = initial separation / relative speed.\n- **Rain and umbrella:** rain falling vertically at $v_r$; person walking at $v_p$ sees rain at $\\vec v_{rain,person} = \\vec v_r - \\vec v_p$ — slanting backward at angle $\\tan\\theta = v_p/v_r$ from vertical; tilt the umbrella forward by θ.\n- **Boat–river:** to cross straight across, the boat must aim upstream at angle θ with $\\sin\\theta = v_{river}/v_{boat}$; crossing time = width/$v_{boat}\\cos\\theta$... (for straight crossing, effective upstream drift cancelled); if aimed straight across, drift = $v_{river} \\times$ crossing time.\n- **Head-on collision closing speed:** sum of speeds."
+      },
+      {
+        "type": "formula",
+        "content": "## 3. Worked Numericals\n\n**Q1:** A boat crosses a 200 m river, current 3 m/s, boat speed 4 m/s in still water, aimed straight across. Find crossing time and drift.\n*Crossing time:* t = width/$v_{boat}$ = 200/4 = 50 s.\n*Drift:* = $v_{river} \\times t$ = 3 × 50 = 150 m downstream.\n*Resultant velocity:* $\\sqrt{4^2 + 3^2} = 5$ m/s at $\\tan^{-1}(3/4) = 36.9°$ from straight-across.\n\n**Q2:** Rain falls vertically at 8 m/s; a cyclist moves at 6 m/s. At what angle should the umbrella be held?\n$\\tan\\theta = v_p/v_r = 6/8 = 0.75 → \\theta = 36.9°$ from vertical, **tilted forward**."
+      },
+      {
+        "type": "formula",
+        "content": "## 5. Exam Orientation and Previous Year Questions (NEB)\n\n### 5.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2073/2017 | Kinematics | Relative velocity | Define relative velocity. Two cars move in the same direction with velocities 20 m s⁻¹ and 25 m s⁻¹. Find their relative velocity. | 2 | Definition + numerical |\n\n### 5.2 Model answer\n\n**Q (2m, 2017):** **Relative velocity** of A with respect to B is the velocity of A as seen from B — the vector difference $\\vec v_{AB} = \\vec v_A - \\vec v_B$. For the two cars moving in the same direction: $v_{rel} = 25 - 20 = 5$ m/s — the faster car moves at 5 m/s relative to the slower one.\n\n### 5.3 Common examination mistakes\n\n1. Subtracting in the wrong order — $\\vec v_{AB} = \\vec v_A - \\vec v_B$, not the reverse.\n2. Adding speeds for same-direction motion (they subtract) or subtracting for opposite motion (they add).\n3. Ignoring direction in angled relative-velocity problems — use vector subtraction, not magnitude arithmetic.\n4. In boat–river problems, forgetting that aiming straight across always causes downstream drift.\n5. Giving the rain-umbrella angle without saying which way to tilt the umbrella."
+      },
+      {
+        "type": "formula",
+        "content": "- v_AB = v_A − v_B\n- Same direction: v_rel = |v_A − v_B|; opposite: v_rel = v_A + v_B\n- Rain-umbrella: tan θ = v_p/v_r"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**v_AB vs v_BA",
+        "clarification": "** v_AB = v_A − v_B (A seen from B); v_BA is its negative — same magnitude, opposite direction."
+      },
+      {
+        "misconception": "**Relative speed in same vs opposite direction",
+        "clarification": "** same direction subtracts; opposite directions add."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Same direction minus, opposite plus, angled — cosine rule.\"",
+    "Most-tested: the definition + same-direction numerical (2017). Boat-river and rain-umbrella are the classic extension problems."
+  ],
+  "timeSavers": [
+    "v_AB = v_A − v_B (vector subtraction).",
+    "Same direction: difference of speeds; opposite: sum; angle θ: √(v_A² + v_B² − 2v_Av_B cos θ).",
+    "Rain-umbrella: tan θ = v_person/v_rain, tilt forward. Boat-river: aim straight → drift = v_river × t.",
+    "Draw the velocity triangle for river problems — trigonometry follows from it.",
+    "Verified PYQ: define relative velocity + two-car numerical (2017, 2m).",
+    "**All velocity is relative:** stating a velocity without naming the frame is incomplete — the ground frame is just a convention.",
+    "\"There is no absolute rest — only frames.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A river 200 m wide flows at 3 m/s; a boat aimed straight across moves at 4 m/s. Find crossing time and downstream drift.** — t = 200/4 = 50 s; drift = 3 × 50 = 150 m; resultant speed 5 m/s at 36.9° from straight-across.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "The relative velocity of A with respect to B is:",
+      "options": [
+        "v_A + v_B",
+        "v_A − v_B",
+        "v_B − v_A",
+        "v_A·v_B"
+      ],
+      "answer": "B",
+      "explanation": "v_AB = v_A − v_B — vector subtraction.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two cars at 20 m/s and 25 m/s in the same direction have relative velocity:",
+      "options": [
+        "45 m/s",
+        "5 m/s",
+        "22.5 m/s",
+        "100 m/s"
+      ],
+      "answer": "B",
+      "explanation": "Same direction: 25 − 20 = 5 m/s (NEB 2017).",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Two trains approach each other head-on at 15 m/s and 20 m/s. Closing speed is:",
+      "options": [
+        "5 m/s",
+        "17.5 m/s",
+        "35 m/s",
+        "300 m/s"
+      ],
+      "answer": "C",
+      "explanation": "Opposite directions add: 15 + 20 = 35 m/s.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Rain falls vertically; a person walks forward. To the person, rain appears:",
+      "options": [
+        "Vertical",
+        "Slanted backward",
+        "Slanted forward",
+        "Horizontal always"
+      ],
+      "answer": "B",
+      "explanation": "v_rain,person = v_r − v_p points backward — tilt the umbrella forward.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A boat aimed straight across a river will:",
+      "options": [
+        "Cross straight",
+        "Drift downstream",
+        "Drift upstream",
+        "Sink"
+      ],
+      "answer": "B",
+      "explanation": "The current adds a downstream component — drift = v_river × crossing time.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "To cross a river straight across, the boat must aim:",
+      "options": [
+        "Straight across",
+        "Upstream at an angle",
+        "Downstream",
+        "Anywhere"
+      ],
+      "answer": "B",
+      "explanation": "Aim upstream so the upstream component cancels the current.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The magnitude of v_AB for velocities at angle θ is:",
+      "options": [
+        "v_A + v_B",
+        "√(v_A² + v_B² − 2v_Av_B cos θ)",
+        "√(v_A² + v_B² + 2v_Av_B cos θ)",
+        "v_A − v_B always"
+      ],
+      "answer": "B",
+      "explanation": "Vector subtraction uses the cosine rule with a minus sign.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Overtaking time equals:",
+      "options": [
+        "Separation × relative speed",
+        "Separation / relative speed",
+        "Separation × sum of speeds",
+        "Independent of separation"
+      ],
+      "answer": "B",
+      "explanation": "Time = gap divided by the closing (relative) speed.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "v_AB = v_A − v_B (vector subtraction).",
+      "Same direction: difference of speeds; opposite: sum; angle θ: √(v_A² + v_B² − 2v_Av_B cos θ).",
+      "Rain-umbrella: tan θ = v_person/v_rain, tilt forward. Boat-river: aim straight → drift = v_river × t.",
+      "**All velocity is relative:** stating a velocity without naming the frame is incomplete — the ground frame is just a convention.",
+      "**Vector Subtraction Rule:** $\\vec{v}_{B/A} = \\vec{v}_B - \\vec{v}_A$ is the velocity of B as measured in A's rest frame. The order matters: $\\vec{v}_{A/B} = -\\vec{v}_{B/A}$. This is a vector equation — subtract components, not speeds.",
+      "**Galilean Relativity Limit:** Velocity addition $\\vec{v} = \\vec{v}' + \\vec{u}$ (where $\\vec{u}$ is frame velocity) is valid only for speeds $\\ll c$. At relativistic speeds, Einstein's velocity addition $v = (v' + u)/(1 + v'u/c^2)$ must be used. For everyday kinematics, Galilean addition is exact.",
+      "**Apparent vs Real Motion:** In the rain/river problems, the actual velocity of the rain/boat is unchanged; only the *observed* (relative) velocity changes when the observer moves. The rain still falls vertically; the umbrella is tilted to match the apparent velocity.",
+      "**Relation:** - v_AB = v_A − v_B\n- Same direction: v_rel = |v_A − v_B|; opposite: v_rel = v_A + v_B\n- Rain-umbrella: tan θ = v_p/v_r",
+      "**1. Topic Introduction — Motion Depends on Who Is Watching** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts (NEB 2017)** — explain with the correct term, relation and one example.",
+      "**3. Worked Numericals** — explain with the correct term, relation and one example.",
+      "**4. Conceptual Relationships** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "v_AB = v_A − v_B (vector subtraction).",
+      "Same direction: difference of speeds; opposite: sum; angle θ: √(v_A² + v_B² − 2v_Av_B cos θ).",
+      "Rain-umbrella: tan θ = v_person/v_rain, tilt forward. Boat-river: aim straight → drift = v_river × t.",
+      "Draw the velocity triangle for river problems — trigonometry follows from it.",
+      "**Key relation:** - v_AB = v_A − v_B\n- Same direction: v_rel = |v_A − v_B|; opposite: v_rel = v_A + v_B\n- Rain-umbrella: tan θ = v_p/v_r"
+    ],
+    "laq8Marks": [
+      "v_AB = v_A − v_B (vector subtraction).",
+      "Same direction: difference of speeds; opposite: sum; angle θ: √(v_A² + v_B² − 2v_Av_B cos θ).",
+      "Rain-umbrella: tan θ = v_person/v_rain, tilt forward. Boat-river: aim straight → drift = v_river × t.",
+      "Draw the velocity triangle for river problems — trigonometry follows from it.",
+      "**Key relation:** - v_AB = v_A − v_B\n- Same direction: v_rel = |v_A − v_B|; opposite: v_rel = v_A + v_B\n- Rain-umbrella: tan θ = v_p/v_r",
+      "**All velocity is relative:** stating a velocity without naming the frame is incomplete — the ground frame is just a convention.",
+      "**Vector Subtraction Rule:** $\\vec{v}_{B/A} = \\vec{v}_B - \\vec{v}_A$ is the velocity of B as measured in A's rest frame. The order matters: $\\vec{v}_{A/B} = -\\vec{v}_{B/A}$. This is a vector equation — subtract components, not speeds.",
+      "**Galilean Relativity Limit:** Velocity addition $\\vec{v} = \\vec{v}' + \\vec{u}$ (where $\\vec{u}$ is frame velocity) is valid only for speeds $\\ll c$. At relativistic speeds, Einstein's velocity addition $v = (v' + u)/(1 + v'u/c^2)$ must be used. For everyday kinematics, Galilean addition is exact."
+    ],
+    "mcqCheck": {
+      "question": "The relative velocity of A with respect to B is:",
+      "options": [
+        "v_A + v_B",
+        "v_A − v_B",
+        "v_B − v_A",
+        "v_A·v_B"
+      ],
+      "answer": "B",
+      "explanation": "v_AB = v_A − v_B — vector subtraction."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: The relative velocity of A with respect to B is:",
+    "saq": "5-mark SAQ: Velocity is frame-dependent: the relative velocity of A with respect to B is the vector difference $\\vec v_{AB} = \\vec v_A - \\vec v_B$. Same-direction motion subtracts speeds (20 and 25 m/s give 5 m/s — NEB 2017); opposite-direction motion adds them; angled motion needs the cosine rule. Classic applications follow: the rain-umbrella problem tilts the umbrella forward by $\\tan\\theta = v_p/v_r$; the boat-river problem shows that aiming straight across always drifts downstream by $v_{river} \\times$ crossing time, while cancelling the drift requires aiming upstream. Every stated velocity is an answer to \"relative to what?\" — the ground frame is only a convention. Use - v_AB = v_A − v_B\n- Same direction: v_rel = |v_A − v_B|; opposite: v_rel = v_A + v_B\n- Rain-umbrella: tan θ = v_p/v_r. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Relative velocity\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 13,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/kinematics/02-relative-velocity.json"
+    ]
+  },
+  "emptySlots": []
+}

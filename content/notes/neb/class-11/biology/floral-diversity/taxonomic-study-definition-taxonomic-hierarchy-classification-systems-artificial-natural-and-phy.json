@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "floral-diversity",
+  "unitTitle": "Floral Diversity",
+  "topicSlug": "taxonomic-study-definition-taxonomic-hierarchy-classification-systems-artificial-natural-and-phy",
+  "topicTitle": "Taxonomic study: Definition, taxonomic hierarchy, classification systems (artificial, natural and phylogenetic) of angiosperms",
+  "syllabusOrder": 16,
+  "neb": {
+    "priorityScore": 75,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 30,
+    "estimatedUnitMarks": 18,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Botany (Section I)",
+    "contentAreaMarks": 37,
+    "relevance": 100,
+    "pyqEvidenceScore": 0,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/floral-diversity/12-taxonomic-study-definition-taxonomic-hierarchy-classification-systems-artificial-natural-and-phy.json"
+    ],
+    "noteArchives": [
+      "floral-diversity/12-taxonomic-study-definition-taxonomic-hierarchy-classification-systems-artificial-natural-and-phy.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/floral-diversity/topics/taxonomic-study-definition-taxonomic-hierarchy-classification-systems-artificial-natural-and-phy",
+    "legendHref": "/legend/class-11-notes/biology/floral-diversity/taxonomic-study-definition-taxonomic-hierarchy-classification-systems-artificial-natural-and-phy",
+    "exercisesHref": "/class-11-notes/biology/chapters/floral-diversity/topics/taxonomic-study-definition-taxonomic-hierarchy-classification-systems-artificial-natural-and-phy/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — The Science of Naming and Classifying Flowering Plants\n\nTopic 5 gave the general principles of classification; this topic applies them to **angiosperms**: the taxonomic hierarchy in action, the three historical classification systems (artificial, natural, phylogenetic), and the tools taxonomists use — herbarium, botanical garden, keys, floras and monographs.",
+    "## 2. Taxonomic Hierarchy in Angiosperms\n\n### 2.1 The ranks with a worked example (mango)\n\n| Rank | Mango | Mustard |\n|---|---|---|\n| Kingdom | Plantae | Plantae |\n| Division | Angiospermae (Magnoliophyta) | Angiospermae |\n| Class | **Dicotyledonae** | Dicotyledonae |\n| Order | Sapindales | Brassicales |\n| Family | **Anacardiaceae** | **Brassicaceae** |\n| Genus | *Mangifera* | *Brassica* |\n| Species | *indica* | *campestris* |\n\n**Obligate categories:** every organism must have kingdom → species; **intermediate categories** (subdivision, suborder, tribe, subspecies) refine where needed.\n\n### 2.2 Taxonomic aids — the tools of the trade\n\n| Aid | What it is | Use |\n|---|---|---|\n| **Herbarium** | Dried, pressed, labelled plant specimens mounted on sheets, stored systematically | Permanent reference record; labels carry place, date, collector |\n| **Botanical garden** | Living collection of labelled plants | Study, identification, conservation ex-situ (e.g. National Botanical Garden, Godawari) |\n| **Museum** | Preserved plant specimens | Education and reference |\n| **Key** | Paired contrasting statements (couplets) leading stepwise to identification | Identification tool — dichotomous keys |\n| **Flora** | Systematic account of plants of a region with keys | Regional identification (e.g. \"Flora of Nepal\") |\n| **Monograph** | Complete account of one taxon (family/genus) | Specialist reference |\n| **Manual/catalogue** | Compiled species lists | Quick reference |\n\n**The key's logic:** each couplet offers two alternatives; choose the one matching your specimen; proceed to the next couplet until the name is reached. Artificial but fast — works without knowing relationships.",
+    "```svg Taxonomic hierarchy — the narrowing ladder\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Hierarchy: each rank narrows the group</text><rect x=\"70\" y=\"55\" width=\"500\" height=\"34\" rx=\"6\" fill=\"#e7e5e4\" stroke=\"#57534e\" stroke-width=\"2\"/><text x=\"320\" y=\"77\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#292524\">Kingdom — Plantae (all plants)</text><rect x=\"110\" y=\"95\" width=\"420\" height=\"34\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"320\" y=\"117\" text-anchor=\"middle\" fill=\"#1e3a8a\">Division — Angiospermae</text><rect x=\"150\" y=\"135\" width=\"340\" height=\"34\" rx=\"6\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"320\" y=\"157\" text-anchor=\"middle\" fill=\"#1e3a8a\">Class — Dicotyledonae</text><rect x=\"190\" y=\"175\" width=\"260\" height=\"34\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"320\" y=\"197\" text-anchor=\"middle\" fill=\"#14532d\">Order — Rosales</text><rect x=\"230\" y=\"215\" width=\"180\" height=\"34\" rx=\"6\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"320\" y=\"237\" text-anchor=\"middle\" fill=\"#14532d\">Family — Rosaceae</text><rect x=\"255\" y=\"255\" width=\"130\" height=\"34\" rx=\"6\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"2\"/><text x=\"320\" y=\"277\" text-anchor=\"middle\" fill=\"#854d0e\">Genus — Rosa</text><rect x=\"275\" y=\"295\" width=\"90\" height=\"34\" rx=\"6\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2.5\"/><text x=\"320\" y=\"317\" text-anchor=\"middle\" font-weight=\"bold\" fill=\"#854d0e\">Species</text><text x=\"320\" y=\"352\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Species is the basic unit: members can interbreed and produce fertile offspring.</text></svg>\n```",
+    "## 3. The Three Classification Systems of Angiosperms\n\n### 3.1 Artificial classification\n\n| Aspect | Detail |\n|---|---|\n| Basis | One or few **superficial, arbitrary characters** — habit, leaf form, or (Linnaeus) number of stamens |\n| Example | **Linnaeus's sexual system** (1735) — 24 classes by stamen number/arrangement |\n| Merits | Fast, easy, practical for identification |\n| Demerits | Groups unrelated plants (a cactus and a pea could share stamen counts); ignores evolution and overall affinity |\n\n### 3.2 Natural classification\n\n| Aspect | Detail |\n|---|---|\n| Basis | **Overall resemblance — all important characters**: morphology, anatomy, embryology, chemistry |\n| Examples | **Bentham and Hooker's system (1862–83)** — still used in South Asian herbaria and textbooks; de Candolle's earlier natural system |\n| Merits | Groups reflect real affinity; practical keys; stable families (Bentham & Hooker's family circumscriptions persist) |\n| Demerits | Pre-evolutionary — no phylogeny; some placements wrong by modern evidence |\n\n### 3.3 Phylogenetic classification\n\n| Aspect | Detail |\n|---|---|\n| Basis | **Evolutionary relationships and descent** — fossils, anatomy, and today DNA sequences |\n| Examples | Engler and Prantl (1887–1915, first phylogenetic direction); Hutchinson; modern APG (Angiosperm Phylogeny Group) systems based on molecular data |\n| Merits | Reflects true evolutionary history; predicts characters; the modern standard |\n| Demerits | Changes as data grow (unstable names); complex; requires molecular data |\n\n### 3.4 Master comparison\n\n| Basis | Artificial | Natural | Phylogenetic |\n|---|---|---|---|\n| Characters used | Few, arbitrary | Many, all-round | Evolutionary/molecular |\n| Reflects evolution | No | Partially (unintentionally) | Explicitly |\n| Stability | Stable but wrong groupings | Stable | Improves with data (names change) |\n| Best use | Quick identification | Herbarium practice, teaching | Modern taxonomy |\n| Example | Linnaeus's sexual system | Bentham & Hooker | APG systems |",
+    "**Deep dive — why phylogenetic classification won.** Artificial systems (e.g. Linnaeus's sexual system) grouped plants by one or few characters — easy to use, but put unrelated plants together and split relatives apart. Natural systems (Bentham and Hooker) weighed overall similarity — better, but still arbitrary in character choice. Phylogenetic systems (Engler and Prantl onward, now APG) group by evolutionary descent, using fossils, anatomy, chemistry and now DNA sequences. The hierarchy of ranks stays the same; what changed is the evidence used to decide the grouping.",
+    "## 4. Conceptual Relationships\n\n- **Topic 5 → here:** the general hierarchy becomes angiosperm-specific ranks and real names.\n- **Here → Topic 17:** family recognition (Brassicaceae etc.) is applied natural classification.\n- **Here → evolution:** phylogenetic systems are evolution written into botany; molecular clocks revise them.\n- **Here → conservation:** botanical gardens are ex-situ conservation (Topic 28/54).",
+    "## 5. Exam Orientation\n\n### 5.1 Previous year questions\n\nNo taxonomic-study question exists in the authored bank (binomial nomenclature was asked in 2021 — Topic 5). Questions below are **NEB-style practice**, clearly labelled.\n\n### 5.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — What is a taxonomic key? How does it work?**\nAnswer: A key is an identification device made of paired, contrasting statements (**couplets**). The user selects the statement matching the specimen at each step and proceeds to the next couplet, finally reaching the species name. Keys are artificial but fast — they work without prior knowledge of relationships. Good keys use stable, easily observable characters.\n\n**Q2 (3m) — Distinguish artificial, natural and phylogenetic classification with one example of each.**\nAnswer: **Artificial** — few arbitrary characters, ignores affinity (Linnaeus's stamen-number system); **natural** — overall resemblance using all important characters (Bentham and Hooker, 1862–83); **phylogenetic** — evolutionary descent, today molecular (APG systems). Natural and phylogenetic group related plants; artificial may not.\n\n**Q3 (2m) — What is a herbarium? State two uses.**\nAnswer: A herbarium is a collection of dried, pressed, mounted and labelled plant specimens arranged systematically. Uses: permanent reference for identification and research; source of data for floras, monographs and conservation assessments.\n\n**Q4 (2m) — Give the complete classification of mango.**\nAnswer: Kingdom Plantae → Division Angiospermae → Class Dicotyledonae → Order Sapindales → Family Anacardiaceae → Genus *Mangifera* → Species *indica*.\n\n### 5.3 Common examination mistakes\n\n1. Calling Bentham & Hooker's system phylogenetic — it is **natural** (pre-evolutionary).\n2. Writing keys as descriptions — keys are **paired contrasting couplets**.\n3. Confusing flora (regional account) with monograph (single taxon account).\n4. Giving the mango's family as Fabaceae — it is **Anacardiaceae**.",
+    "## Taxonomic study",
+    "Herbarium specimens, keys and standard references let botanists identify plants. A taxonomic hierarchy moves from broad (kingdom) to narrow (species), and each level narrows shared traits. Typical NEB families (Brassicaceae, Fabaceae, Solanaceae, Poaceae, Asteraceae) are recognised by floral formulae such as K2+2 C4 A2+4 G(2)."
+  ],
+  "summary": [
+    "Taxonomic study applies the hierarchy to angiosperms — Kingdom to Species, as in mango (Plantae → Angiospermae → Dicotyledonae → Sapindales → Anacardiaceae → Mangifera indica) — and equips taxonomists with herbaria, botanical gardens, dichotomous keys, floras and monographs. Three classification systems mark three eras: artificial (Linnaeus's stamen-based classes — fast but misleading), natural (Bentham & Hooker — overall affinity, still used in herbaria) and phylogenetic (Engler & Prantl to today's molecular APG systems — evolution made explicit). Identification is a tool; classification is a hypothesis of relationship — and the systems keep improving as data do."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"An artificial key identifies; a natural system explains.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Science of Naming and Classifying Flowering Plants\n\nTopic 5 gave the general principles of classification; this topic applies them to **angiosperms**: the taxonomic hierarchy in action, the three historical classification systems (artificial, natural, phylogenetic), and the tools taxonomists use — herbarium, botanical garden, keys, floras and monographs."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Taxonomic Hierarchy in Angiosperms\n\n### 2.1 The ranks with a worked example (mango)\n\n| Rank | Mango | Mustard |\n|---|---|---|\n| Kingdom | Plantae | Plantae |\n| Division | Angiospermae (Magnoliophyta) | Angiospermae |\n| Class | **Dicotyledonae** | Dicotyledonae |\n| Order | Sapindales | Brassicales |\n| Family | **Anacardiaceae** | **Brassicaceae** |\n| Genus | *Mangifera* | *Brassica* |\n| Species | *indica* | *campestris* |\n\n**Obligate categories:** every organism must have kingdom → species; **intermediate categories** (subdivision, suborder, tribe, subspecies) refine where needed.\n\n### 2.2 Taxonomic aids — the tools of the trade\n\n| Aid | What it is | Use |\n|---|---|---|\n| **Herbarium** | Dried, pressed, labelled plant specimens mounted on sheets, stored systematically | Permanent reference record; labels carry place, date, collector |\n| **Botanical garden** | Living collection of labelled plants | Study, identification, conservation ex-situ (e.g. National Botanical Garden, Godawari) |\n| **Museum** | Preserved plant specimens | Education and reference |\n| **Key** | Paired contrasting statements (couplets) leading stepwise to identification | Identification tool — dichotomous keys |\n| **Flora** | Systematic account of plants of a region with keys | Regional identification (e.g. \"Flora of Nepal\") |\n| **Monograph** | Complete account of one taxon (family/genus) | Specialist reference |\n| **Manual/catalogue** | Compiled species lists | Quick reference |\n\n**The key's logic:** each couplet offers two alternatives; choose the one matching your specimen; proceed to the next couplet until the name is reached. Artificial but fast — works without knowing relationships."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. The Three Classification Systems of Angiosperms\n\n### 3.1 Artificial classification\n\n| Aspect | Detail |\n|---|---|\n| Basis | One or few **superficial, arbitrary characters** — habit, leaf form, or (Linnaeus) number of stamens |\n| Example | **Linnaeus's sexual system** (1735) — 24 classes by stamen number/arrangement |\n| Merits | Fast, easy, practical for identification |\n| Demerits | Groups unrelated plants (a cactus and a pea could share stamen counts); ignores evolution and overall affinity |\n\n### 3.2 Natural classification\n\n| Aspect | Detail |\n|---|---|\n| Basis | **Overall resemblance — all important characters**: morphology, anatomy, embryology, chemistry |\n| Examples | **Bentham and Hooker's system (1862–83)** — still used in South Asian herbaria and textbooks; de Candolle's earlier natural system |\n| Merits | Groups reflect real affinity; practical keys; stable families (Bentham & Hooker's family circumscriptions persist) |\n| Demerits | Pre-evolutionary — no phylogeny; some placements wrong by modern evidence |\n\n### 3.3 Phylogenetic classification\n\n| Aspect | Detail |\n|---|---|\n| Basis | **Evolutionary relationships and descent** — fossils, anatomy, and today DNA sequences |\n| Examples | Engler and Prantl (1887–1915, first phylogenetic direction); Hutchinson; modern APG (Angiosperm Phylogeny Group) systems based on molecular data |\n| Merits | Reflects true evolutionary history; predicts characters; the modern standard |\n| Demerits | Changes as data grow (unstable names); complex; requires molecular data |\n\n### 3.4 Master comparison\n\n| Basis | Artificial | Natural | Phylogenetic |\n|---|---|---|---|\n| Characters used | Few, arbitrary | Many, all-round | Evolutionary/molecular |\n| Reflects evolution | No | Partially (unintentionally) | Explicitly |\n| Stability | Stable but wrong groupings | Stable | Improves with data (names change) |\n| Best use | Quick identification | Herbarium practice, teaching | Modern taxonomy |\n| Example | Linnaeus's sexual system | Bentham & Hooker | APG systems |"
+      },
+      {
+        "type": "fact",
+        "content": "**Deep dive — why phylogenetic classification won.** Artificial systems (e.g. Linnaeus's sexual system) grouped plants by one or few characters — easy to use, but put unrelated plants together and split relatives apart. Natural systems (Bentham and Hooker) weighed overall similarity — better, but still arbitrary in character choice. Phylogenetic systems (Engler and Prantl onward, now APG) group by evolutionary descent, using fossils, anatomy, chemistry and now DNA sequences. The hierarchy of ranks stays the same; what changed is the evidence used to decide the grouping."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Conceptual Relationships\n\n- **Topic 5 → here:** the general hierarchy becomes angiosperm-specific ranks and real names.\n- **Here → Topic 17:** family recognition (Brassicaceae etc.) is applied natural classification.\n- **Here → evolution:** phylogenetic systems are evolution written into botany; molecular clocks revise them.\n- **Here → conservation:** botanical gardens are ex-situ conservation (Topic 28/54)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Exam Orientation\n\n### 5.1 Previous year questions\n\nNo taxonomic-study question exists in the authored bank (binomial nomenclature was asked in 2021 — Topic 5). Questions below are **NEB-style practice**, clearly labelled.\n\n### 5.2 NEB-style practice questions with model answers\n\n**Q1 (3m) — What is a taxonomic key? How does it work?**\nAnswer: A key is an identification device made of paired, contrasting statements (**couplets**). The user selects the statement matching the specimen at each step and proceeds to the next couplet, finally reaching the species name. Keys are artificial but fast — they work without prior knowledge of relationships. Good keys use stable, easily observable characters.\n\n**Q2 (3m) — Distinguish artificial, natural and phylogenetic classification with one example of each.**\nAnswer: **Artificial** — few arbitrary characters, ignores affinity (Linnaeus's stamen-number system); **natural** — overall resemblance using all important characters (Bentham and Hooker, 1862–83); **phylogenetic** — evolutionary descent, today molecular (APG systems). Natural and phylogenetic group related plants; artificial may not.\n\n**Q3 (2m) — What is a herbarium? State two uses.**\nAnswer: A herbarium is a collection of dried, pressed, mounted and labelled plant specimens arranged systematically. Uses: permanent reference for identification and research; source of data for floras, monographs and conservation assessments.\n\n**Q4 (2m) — Give the complete classification of mango.**\nAnswer: Kingdom Plantae → Division Angiospermae → Class Dicotyledonae → Order Sapindales → Family Anacardiaceae → Genus *Mangifera* → Species *indica*.\n\n### 5.3 Common examination mistakes\n\n1. Calling Bentham & Hooker's system phylogenetic — it is **natural** (pre-evolutionary).\n2. Writing keys as descriptions — keys are **paired contrasting couplets**.\n3. Confusing flora (regional account) with monograph (single taxon account).\n4. Giving the mango's family as Fabaceae — it is **Anacardiaceae**."
+      },
+      {
+        "type": "fact",
+        "content": "Herbarium specimens, keys and standard references let botanists identify plants. A taxonomic hierarchy moves from broad (kingdom) to narrow (species), and each level narrows shared traits. Typical NEB families (Brassicaceae, Fabaceae, Solanaceae, Poaceae, Asteraceae) are recognised by floral formulae such as K2+2 C4 A2+4 G(2)."
+      },
+      {
+        "type": "fact",
+        "content": "\"Flora of Nepal\" is the national flora project cataloguing Nepal's ~7,000 flowering plants."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Linnaeus's sexual system was artificial: a few floral characters carried the whole classification. Bentham and Hooker built a natural system from many characters at once. A phylogenetic system tries to follow ancestry."
+      },
+      {
+        "type": "formula",
+        "content": "A taxonomic key works by paired contrasts. A herbarium sheet, a botanical garden and a flora manual are the aids that let someone else check the identification. The species remains the basic unit."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Flora vs monograph",
+        "clarification": "** flora covers all plants of a region; a monograph covers all species of one taxon worldwide."
+      },
+      {
+        "misconception": "**Natural vs phylogenetic",
+        "clarification": "** natural groups by overall similarity (may or may not match evolution); phylogenetic groups strictly by descent."
+      },
+      {
+        "misconception": "**Herbarium sheet label",
+        "clarification": "** must carry scientific name, family, place and date of collection, collector — a specimen without data is scientifically worthless."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"A-N-P: Arbitrary, Natural, Phylogenetic\" — in order of increasing information used.",
+    "Most-tested: three systems comparison, key definition, herbarium, mango classification."
+  ],
+  "timeSavers": [
+    "Hierarchy: Kingdom → Division → Class → Order → Family → Genus → Species; mango = Anacardiaceae, Sapindales, Dicotyledonae.",
+    "Taxonomic aids: herbarium, botanical garden, museum, key, flora, monograph, manual.",
+    "Key = paired contrasting couplets leading stepwise to identification.",
+    "Systems: artificial (Linnaeus — few arbitrary characters), natural (Bentham & Hooker 1862–83 — overall affinity), phylogenetic (Engler & Prantl; modern APG — molecular evolution).",
+    "Match the organism to the character.",
+    "A product does not move an organism into another kingdom.",
+    "Know one named example per system — Linnaeus, Bentham & Hooker, APG — questions expect names with dates.",
+    "**Classification systems track biology's tools:** morphology alone → all-round characters → DNA; each new data type rewrote the tree.",
+    "\"An artificial key identifies; a natural system explains.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Short answer (2m):** What are couplets?\n\n**Answer.** The **paired, mutually contrasting statements** that make up each step of a **dichotomous key**: at every step two opposite alternatives are offered (e.g. \"leaves parallel-veined…\" vs \"leaves reticulate-veined…\"); choosing the statement that fits leads either to the next couplet or to the final identification. Good couplets use one clear, positive character pair.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Bentham and Hooker's classification is:",
+      "options": [
+        "Artificial",
+        "Natural",
+        "Phylogenetic",
+        "Molecular"
+      ],
+      "answer": "B",
+      "explanation": "It used overall morphological affinity (1862–83), before evolution-based systems; still used in herbaria.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Linnaeus classified plants mainly on:",
+      "options": [
+        "Number of stamens",
+        "DNA sequences",
+        "Leaf venation",
+        "Habitat"
+      ],
+      "answer": "A",
+      "explanation": "His sexual system grouped plants by stamen number and arrangement — artificial but fast.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A dichotomous key consists of:",
+      "options": [
+        "Pictures of plants",
+        "Paired contrasting couplets",
+        "Species lists",
+        "Chemical tests"
+      ],
+      "answer": "B",
+      "explanation": "Each step offers two contrasting statements; the user follows the matching one to the name.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A monograph deals with:",
+      "options": [
+        "All plants of a region",
+        "One taxon (family/genus) in detail",
+        "Only medicinal plants",
+        "Only fossils"
+      ],
+      "answer": "B",
+      "explanation": "A monograph is a complete account of a single taxon; a flora covers a region's plants.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The mango belongs to the family:",
+      "options": [
+        "Fabaceae",
+        "Anacardiaceae",
+        "Solanaceae",
+        "Brassicaceae"
+      ],
+      "answer": "B",
+      "explanation": "Mangifera indica — Anacardiaceae (cashew family), order Sapindales.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which system is explicitly based on evolution?",
+      "options": [
+        "Artificial",
+        "Natural",
+        "Phylogenetic",
+        "Sexual system"
+      ],
+      "answer": "C",
+      "explanation": "Phylogenetic systems (Engler & Prantl to APG) classify by evolutionary descent and molecular data.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Hierarchy: Kingdom → Division → Class → Order → Family → Genus → Species; mango = Anacardiaceae, Sapindales, Dicotyledonae.",
+      "Taxonomic aids: herbarium, botanical garden, museum, key, flora, monograph, manual.",
+      "Key = paired contrasting couplets leading stepwise to identification.",
+      "Systems: artificial (Linnaeus — few arbitrary characters), natural (Bentham & Hooker 1862–83 — overall affinity), phylogenetic (Engler & Prantl; modern APG — molecular evolution).",
+      "**Classification systems track biology's tools:** morphology alone → all-round characters → DNA; each new data type rewrote the tree.",
+      "**Relation:** Linnaeus's sexual system was artificial: a few floral characters carried the whole classification. Bentham and Hooker built a natural system from many characters at once. A phylogenetic system tries to follow ancestry.",
+      "**Relation:** A taxonomic key works by paired contrasts. A herbarium sheet, a botanical garden and a flora manual are the aids that let someone else check the identification. The species remains the basic unit.",
+      "**1. Topic Introduction — The Science of Naming and Classifying Flowering Plants** — explain with the correct term, relation and one example.",
+      "**2. Taxonomic Hierarchy in Angiosperms** — explain with the correct term, relation and one example.",
+      "**3. The Three Classification Systems of Angiosperms** — explain with the correct term, relation and one example.",
+      "**4. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**5. Exam Orientation** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Hierarchy: Kingdom → Division → Class → Order → Family → Genus → Species; mango = Anacardiaceae, Sapindales, Dicotyledonae.",
+      "Taxonomic aids: herbarium, botanical garden, museum, key, flora, monograph, manual.",
+      "Key = paired contrasting couplets leading stepwise to identification.",
+      "Systems: artificial (Linnaeus — few arbitrary characters), natural (Bentham & Hooker 1862–83 — overall affinity), phylogenetic (Engler & Prantl; modern APG — molecular evolution).",
+      "Match the organism to the character."
+    ],
+    "laq8Marks": [
+      "Hierarchy: Kingdom → Division → Class → Order → Family → Genus → Species; mango = Anacardiaceae, Sapindales, Dicotyledonae.",
+      "Taxonomic aids: herbarium, botanical garden, museum, key, flora, monograph, manual.",
+      "Key = paired contrasting couplets leading stepwise to identification.",
+      "Systems: artificial (Linnaeus — few arbitrary characters), natural (Bentham & Hooker 1862–83 — overall affinity), phylogenetic (Engler & Prantl; modern APG — molecular evolution).",
+      "Match the organism to the character.",
+      "**Classification systems track biology's tools:** morphology alone → all-round characters → DNA; each new data type rewrote the tree.",
+      "**Relation:** Linnaeus's sexual system was artificial: a few floral characters carried the whole classification. Bentham and Hooker built a natural system from many characters at once. A phylogenetic system tries to follow ancestry.",
+      "**Relation:** A taxonomic key works by paired contrasts. A herbarium sheet, a botanical garden and a flora manual are the aids that let someone else check the identification. The species remains the basic unit."
+    ],
+    "mcqCheck": {
+      "question": "Bentham and Hooker's classification is:",
+      "options": [
+        "Artificial",
+        "Natural",
+        "Phylogenetic",
+        "Molecular"
+      ],
+      "answer": "B",
+      "explanation": "It used overall morphological affinity (1862–83), before evolution-based systems; still used in herbaria."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Bentham and Hooker's classification is:",
+    "saq": "5-mark SAQ: Taxonomic study applies the hierarchy to angiosperms — Kingdom to Species, as in mango (Plantae → Angiospermae → Dicotyledonae → Sapindales → Anacardiaceae → Mangifera indica) — and equips taxonomists with herbaria, botanical gardens, dichotomous keys, floras and monographs. Three classification systems mark three eras: artificial (Linnaeus's stamen-based classes — fast but misleading), natural (Bentham & Hooker — overall affinity, still used in herbaria) and phylogenetic (Engler & Prantl to today's molecular APG systems — evolution made explicit). Identification is a tool; classification is a hypothesis of relationship — and the systems keep improving as data do. Use Linnaeus's sexual system was artificial: a few floral characters carried the whole classification. Bentham and Hooker built a natural system from many characters at once. A phylogenetic system tries to follow ancestry.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Taxonomic study: Definition, taxonomic hierarchy, classification systems (artificial, natural and phylogenetic) of angiosperms\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 9,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/floral-diversity/12-taxonomic-study-definition-taxonomic-hierarchy-classification-systems-artificial-natural-and-phy.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "biology",
+  "unitId": "introductory-microbiology",
+  "unitTitle": "Introductory Microbiology",
+  "topicSlug": "monera-general-introduction-structure-of-bacterial-cell-mode-of-nutrition-bacterial-growth-cyano",
+  "topicTitle": "Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)",
+  "syllabusOrder": 18,
+  "neb": {
+    "priorityScore": 56,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Botany (Section I)",
+    "contentAreaMarks": 37,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (Botany 5 + Zoology 6) · Group B 8×5 SAQ · Group C 3×8 LAQ",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "Section I Botany ≈37 marks, Section II Zoology ≈38 marks; no unit can be nil; 1 mark per expected element"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/biology/introductory-microbiology/01-monera-general-introduction-structure-of-bacterial-cell-mode-of-nutrition-bacterial-growth-cyano.json"
+    ],
+    "noteArchives": [
+      "introductory-microbiology/01-monera-general-introduction-structure-of-bacterial-cell-mode-of-nutrition-bacterial-growth-cyano.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/biology/chapters/introductory-microbiology/topics/monera-general-introduction-structure-of-bacterial-cell-mode-of-nutrition-bacterial-growth-cyano",
+    "legendHref": "/legend/class-11-notes/biology/introductory-microbiology/monera-general-introduction-structure-of-bacterial-cell-mode-of-nutrition-bacterial-growth-cyano",
+    "exercisesHref": "/class-11-notes/biology/chapters/introductory-microbiology/topics/monera-general-introduction-structure-of-bacterial-cell-mode-of-nutrition-bacterial-growth-cyano/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Life at Its Simplest and Most Successful\n\nMonera is the kingdom of **prokaryotes** — organisms whose genetic material is not enclosed in a nucleus. Bacteria are the most successful life forms on Earth: they existed 3.5 billion years ago, live from deep-sea vents to your intestine, and run the planet's nutrient cycles. The syllabus covers bacterial structure, nutrition, growth, and the cyanobacteria.",
+    "## 2. General Characteristics of Monera and Bacteria\n\n| Feature | Detail |\n|---|---|\n| Cell type | **Prokaryotic** — no nuclear envelope, no membrane-bound organelles (no mitochondria, ER, Golgi) |\n| Size | 0.5–5 µm; smallest living cells |\n| Genetic material | Single circular **nucleoid DNA** (no histones) + small **plasmids** (extra genes, e.g. resistance) |\n| Ribosomes | **70S** (eukaryotes have 80S) — the target of many antibiotics |\n| Cell wall | **Peptidoglycan** (murein) — unique to bacteria; lysozyme and penicillin attack it |\n| Nutrition | Autotrophic (photo-/chemo-) or heterotrophic (saprophytic, parasitic, symbiotic) |\n| Reproduction | Asexual binary fission (~20 min); no true sexual reproduction, but genetic recombination occurs |\n| Flagella | Simple rotary flagellum (no 9+2 microtubule arrangement) |\n| Habitat | Ubiquitous — soil, water, air, hot springs, ice, bodies of plants and animals |\n\n### 2.1 Structure of the bacterial cell (parts in order)\n\n1. **Capsule/slime layer** (some): polysaccharide coat — protection against phagocytosis and drying (virulence factor).\n2. **Cell wall:** rigid peptidoglycan; **Gram-positive** = thick peptidoglycan, stains violet, teichoic acids; **Gram-negative** = thin peptidoglycan + outer lipopolysaccharide (LPS) membrane, stains pink, more drug-resistant.\n3. **Plasma membrane:** selectively permeable; carries respiratory enzymes (no mitochondria — **mesosomes** are infoldings associated with respiration and cell division).\n4. **Cytoplasm:** no organelles; contains **70S ribosomes**, storage granules (volutin, glycogen), and the nucleoid.\n5. **Nucleoid:** circular DNA, not enclosed.\n6. **Plasmids:** small accessory circular DNAs — carry antibiotic resistance, fertility (F) factors.\n7. **Flagella:** rotary hooks for motility; **pili/fimbriae:** protein hairs for attachment and conjugation (sex pilus).\n8. **Endospore (some, e.g. *Bacillus*, *Clostridium*):** highly resistant resting spore surviving boiling and decades of dormancy.\n\n### 2.2 Shapes and arrangements\n\n| Shape | Name | Arrangement examples |\n|---|---|---|\n| Sphere | Coccus | Diplococcus (pairs), Streptococcus (chains), Staphylococcus (clusters), Sarcina (packets) |\n| Rod | Bacillus | Single or chained (*E. coli*, *Lactobacillus*) |\n| Spiral | Spirillum / Spirochete | *Spirillum*, *Treponema* |\n| Comma | Vibrio | *Vibrio cholerae* |",
+    "```svg Bacterial cell — structure and shapes\n<svg viewBox=\"0 0 640 380\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#ffffff\"/><text x=\"320\" y=\"28\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#14161a\">Bacterial cell + the three shapes</text><rect x=\"90\" y=\"80\" width=\"260\" height=\"120\" rx=\"60\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-width=\"3\"/><circle cx=\"220\" cy=\"140\" r=\"20\" fill=\"#a8a29e\" stroke=\"#44403c\" stroke-width=\"2\"/><text x=\"220\" y=\"145\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1c1917\">nucleoid</text><circle cx=\"150\" cy=\"175\" r=\"5\" fill=\"#7e22ce\"/><circle cx=\"175\" cy=\"182\" r=\"5\" fill=\"#7e22ce\"/><circle cx=\"280\" cy=\"178\" r=\"5\" fill=\"#7e22ce\"/><text x=\"220\" y=\"225\" text-anchor=\"middle\" font-size=\"12\" fill=\"#14532d\">capsule, wall (peptidoglycan), membrane, 70S ribosomes</text><circle cx=\"440\" cy=\"110\" r=\"26\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"440\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">coccus</text><rect x=\"510\" y=\"90\" width=\"80\" height=\"34\" rx=\"17\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><text x=\"550\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">bacillus</text><path d=\"M 420 220 q 30 -25 60 0 q 30 25 60 0\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"6\"/><text x=\"490\" y=\"270\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">spirillum</text><text x=\"320\" y=\"320\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">Reproduction: binary fission every ~20 minutes under ideal conditions —</text><text x=\"320\" y=\"342\" text-anchor=\"middle\" font-size=\"13\" fill=\"#4b5563\">one cell could become 2 million in 7 hours (then nutrients run out).</text></svg>\n```",
+    "## 3. Mode of Nutrition in Bacteria\n\n### 3.1 Autotrophic\n\n| Type | Energy source | Example | Note |\n|---|---|---|---|\n| **Photoautotrophic** | Light | Cyanobacteria (*Nostoc*, *Anabaena*) — oxygenic; purple/green bacteria — anoxygenic | Chlorophyll/ bacteriochlorophyll |\n| **Chemoautotrophic** | Oxidation of inorganic chemicals | *Nitrosomonas* (NH₃→NO₂⁻), *Nitrobacter* (NO₂⁻→NO₃⁻), *Thiobacillus* (sulfur), *Ferrobacillus* (iron) | Run the nitrogen and sulfur cycles |\n\n### 3.2 Heterotrophic\n\n| Type | Mode | Example |\n|---|---|---|\n| **Saprophytic** | Decompose dead organic matter (extracellular digestion) | *Bacillus subtilis*, decay bacteria |\n| **Parasitic** | Live in/on a host causing disease | *Mycobacterium tuberculosis*, *Vibrio cholerae*, *Salmonella typhi* |\n| **Symbiotic/mutualistic** | Mutual benefit | *Rhizobium* in legume nodules; *E. coli* in human gut (vitamin K, B12); cellulose-digesting bacteria in ruminants |",
+    "## 4. Bacterial Growth\n\n**Binary fission:** the chromosome replicates, the cell elongates, a septum divides it — two identical daughter cells in **20–30 minutes** under ideal conditions.\n\n**Growth curve (batch culture, four phases):**\n\n| Phase | Event | Note |\n|---|---|---|\n| **Lag** | Adaptation; enzyme and RNA synthesis; no division | Cells prepare |\n| **Log (exponential)** | Maximum, constant doubling rate | Most sensitive to antibiotics; industrial harvest stage |\n| **Stationary** | Nutrients deplete, wastes accumulate; deaths balance divisions | Secondary metabolites (antibiotics) produced |\n| **Decline (death)** | Deaths exceed divisions | Population crashes |\n\nFactors affecting growth: temperature (psychrophiles, mesophiles ~37 °C, thermophiles), pH, oxygen (aerobes, anaerobes, facultative), moisture, nutrients.",
+    "**Bacterial growth curve and nutrition — the two tables in one**\n\n| Aspect | Detail | Exam note |\n|---|---|---|\n| Lag phase | Cells adjust, make enzymes, no division yet | Preparation, not multiplication |\n| Log (exponential) phase | Doubling every ~20 min; most sensitive to antibiotics | Maximum growth rate |\n| Stationary phase | Nutrients fall, waste rises; deaths = births | Carrying capacity reached |\n| Decline (death) phase | Deaths exceed divisions | Population crashes |\n| Autotrophic nutrition | Photo- (cyanobacteria) or chemo-autotrophic (nitrifying bacteria) | Chemosynthesis is unique to bacteria |\n| Heterotrophic nutrition | Saprophytic, parasitic, symbiotic | Most bacteria are saprophytes — nature&#8217;s recyclers |",
+    "## 5. Cyanobacteria (Blue-Green Algae)\n\n| Feature | Detail |\n|---|---|\n| Nature | Gram-negative photosynthetic prokaryotes with **chlorophyll a** and **phycocyanin** (blue) + phycoerythrin |\n| Habitat | Fresh water, moist soil, hot springs; blooms on eutrophic water |\n| Structure | Unicellular, colonial (mucilaginous colonies) or filamentous (**trichomes** with **heterocysts**) |\n| **Heterocyst** | Thick-walled specialised cell — the site of **nitrogen fixation** (nitrogenase is oxygen-sensitive; heterocyst lacks oxygenic photosystem II) |\n| Examples | *Nostoc*, *Anabaena* (symbiont in *Azolla* and *Cycas* roots), *Oscillatoria*, *Spirulina* (single-cell protein) |\n| Importance | Nitrogen fixation in rice paddies; primary producers; *Spirulina* health food; some blooms toxic |\n\n**Nitrogen fixation (NEB 2024):** *Anabaena*/*Nostoc* fix atmospheric N₂ → NH₃ using the enzyme **nitrogenase** inside heterocysts; *Anabaena azollae* lives in the water fern *Azolla* and fertilises rice paddies naturally — a living biofertiliser.",
+    "## 6. Economic Importance of Bacteria (beneficial vs harmful — NEB 2023 & 2024)\n\n| Beneficial | Harmful |\n|---|---|\n| **Dairy:** curd/yoghurt (*Lactobacillus*), cheese | **Diseases:** cholera (*Vibrio*), typhoid (*Salmonella*), TB (*Mycobacterium*), tetanus (*Clostridium*) |\n| **Industrial:** vinegar (acetic acid bacteria), lactic acid, antibiotics (*Streptomyces* — streptomycin) | Food spoilage (putrefaction) |\n| **Agriculture:** *Rhizobium* N-fixation, composting, biofertilisers (*Azotobacter*) | Plant diseases: citrus canker, crown gall, blight of rice |\n| **Sewage treatment:** aerobic/anaerobic decomposition, biogas (methanogens) | Tooth decay (*Streptococcus mutans*) |\n| **Gut flora:** *E. coli* synthesises vitamin K and B12 | |\n| **Genetic engineering:** plasmid vectors, *E. coli* insulin/hormone production | |",
+    "## 7. Conceptual Relationships\n\n- **Topic 1 → here:** prokaryotic cell structure is the contrast case for the eukaryotic organelle list.\n- **Here → Topic 19 (virus):** bacteria are cellular; viruses are not — the acellular boundary.\n- **Here → ecology (Unit 4):** bacteria and cyanobacteria run the carbon, nitrogen and sulfur cycles; chemosynthesis feeds deep-sea vents.\n- **Here → biotechnology (Topic 20):** plasmids, restriction enzymes and *E. coli* are the toolkit of genetic engineering.",
+    "## 8. Exam Orientation and Previous Year Questions (NEB)\n\n### 8.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Introductory Microbiology | Bacteria | Characteristic features of bacteria + one beneficial and one harmful example. | 3 | Short answer |\n| 2080/2024 | Introductory Microbiology | Bacteria | Characteristic features of bacteria + one beneficial and one harmful example. | 3 | Short answer (repeated) |\n| 2080/2024 | Introductory Microbiology | Bacteria | What is Gram staining? Distinguish Gram-positive and Gram-negative bacteria. | 3 | Short answer |\n| 2080/2024 | Introductory Microbiology | Bacteria | What are cyanobacteria? Explain their role in nitrogen fixation with an example. | 3 | Short answer |\n| 2080/2024 | Introductory Microbiology | Microbes | Write any four economic importances of microbes. | 2 | Short answer |\n\n### 8.2 Model answers\n\n**Q1 (3m) — Characteristic features of bacteria + one beneficial and one harmful example.**\nAnswer: Bacteria are **unicellular prokaryotes**: (1) no nuclear membrane — naked circular DNA (nucleoid) plus plasmids; (2) cell wall of **peptidoglycan**; (3) **70S ribosomes**, no membrane-bound organelles; (4) nutrition autotrophic or heterotrophic; (5) reproduce by **binary fission** (~20 min). **Beneficial:** *Lactobacillus* converts milk to curd (or *Rhizobium* fixes nitrogen in legumes). **Harmful:** *Vibrio cholerae* causes cholera (or *Mycobacterium tuberculosis* — TB).\n\n**Q2 (3m) — Gram staining; Gram-positive vs Gram-negative.**\nAnswer: **Gram staining** is a differential staining technique (crystal violet → iodine → alcohol decolourisation → safranin) that divides bacteria by wall structure. **Gram-positive:** thick peptidoglycan retains the crystal-violet–iodine complex, stays **violet**; teichoic acids present; sensitive to penicillin (e.g. *Bacillus*, *Staphylococcus*). **Gram-negative:** thin peptidoglycan plus an outer LPS membrane loses the dye on decolourisation and takes **safranin pink**; more resistant to antibiotics (e.g. *E. coli*, *Salmonella*).\n\n**Q3 (3m) — Cyanobacteria and nitrogen fixation.**\nAnswer: Cyanobacteria are oxygenic photosynthetic prokaryotes with chlorophyll a and phycocyanin (\"blue-green algae\"), occurring as unicells, colonies or filaments with **heterocysts**. They fix atmospheric nitrogen with **nitrogenase** inside the thick-walled, low-oxygen heterocysts, converting N₂ → NH₃ usable by plants. **Example:** *Anabaena azollae* lives symbiotically in the water fern *Azolla* and enriches rice paddies with nitrogen (also *Nostoc* in soil crusts).\n\n**Q4 (2m) — Four economic importances of microbes.**\nAnswer: (1) Dairy — *Lactobacillus* in curd and cheese; (2) Medicine — antibiotics from *Streptomyces*; (3) Agriculture — *Rhizobium* nitrogen fixation and composting; (4) Environment — sewage treatment and biogas production (methanogens).\n\n### 8.3 Common examination mistakes\n\n1. Calling bacteria eukaryotes or giving them mitochondria — prokaryotes have **no membrane-bound organelles**.\n2. Reversing Gram colours — Gram-positive = **violet**, Gram-negative = **pink**.\n3. Saying heterocysts photosynthesise — they **fix nitrogen** (they lack the oxygen-evolving photosystem).\n4. Writing binary fission as \"sexual reproduction\" — it is asexual; recombination (conjugation) is separate.\n5. Giving vague \"useful/harmful\" answers without **named examples** — examples carry the marks.",
+    "## Bacteria (Monera)",
+    "Bacteria are prokaryotes - no nucleus, circular DNA in a nucleoid, 70S ribosomes, and often a peptidoglycan cell wall. Shapes are coccus (round), bacillus (rod), spirillum (spiral) and vibrio (comma). Some have flagella for movement and pili for attachment. Nutrition can be autotrophic or heterotrophic; reproduction is mainly binary fission. Many are beneficial (nitrogen fixation, curd, antibiotics), while some cause disease (cholera, tuberculosis)."
+  ],
+  "summary": [
+    "Monera holds the prokaryotes: bacteria are unicellular cells of 0.5–5 µm with a peptidoglycan wall, 70S ribosomes, a naked circular nucleoid plus plasmids, and no membrane-bound organelles; they take coccus, bacillus, spirillum and vibrio shapes, divide by binary fission in about twenty minutes, and grow through lag, log, stationary and decline phases. They feed as photoautotrophs (cyanobacteria), chemoautotrophs (Nitrosomonas), saprophytes, parasites or symbionts (Rhizobium, E. coli). Cyanobacteria add chlorophyll a, phycocyanin and heterocysts — nitrogenase chambers that fix N2 for rice paddies via Anabaena in Azolla. Economically bacteria give curd, antibiotics, compost, sewage treatment and insulin, but also cholera, typhoid, TB and food spoilage — the twin faces of the most successful cells on Earth."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"In the twentieth minute, one bacterium becomes two — and the exponential world begins.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Life at Its Simplest and Most Successful\n\nMonera is the kingdom of **prokaryotes** — organisms whose genetic material is not enclosed in a nucleus. Bacteria are the most successful life forms on Earth: they existed 3.5 billion years ago, live from deep-sea vents to your intestine, and run the planet's nutrient cycles. The syllabus covers bacterial structure, nutrition, growth, and the cyanobacteria."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. General Characteristics of Monera and Bacteria\n\n| Feature | Detail |\n|---|---|\n| Cell type | **Prokaryotic** — no nuclear envelope, no membrane-bound organelles (no mitochondria, ER, Golgi) |\n| Size | 0.5–5 µm; smallest living cells |\n| Genetic material | Single circular **nucleoid DNA** (no histones) + small **plasmids** (extra genes, e.g. resistance) |\n| Ribosomes | **70S** (eukaryotes have 80S) — the target of many antibiotics |\n| Cell wall | **Peptidoglycan** (murein) — unique to bacteria; lysozyme and penicillin attack it |\n| Nutrition | Autotrophic (photo-/chemo-) or heterotrophic (saprophytic, parasitic, symbiotic) |\n| Reproduction | Asexual binary fission (~20 min); no true sexual reproduction, but genetic recombination occurs |\n| Flagella | Simple rotary flagellum (no 9+2 microtubule arrangement) |\n| Habitat | Ubiquitous — soil, water, air, hot springs, ice, bodies of plants and animals |\n\n### 2.1 Structure of the bacterial cell (parts in order)\n\n1. **Capsule/slime layer** (some): polysaccharide coat — protection against phagocytosis and drying (virulence factor).\n2. **Cell wall:** rigid peptidoglycan; **Gram-positive** = thick peptidoglycan, stains violet, teichoic acids; **Gram-negative** = thin peptidoglycan + outer lipopolysaccharide (LPS) membrane, stains pink, more drug-resistant.\n3. **Plasma membrane:** selectively permeable; carries respiratory enzymes (no mitochondria — **mesosomes** are infoldings associated with respiration and cell division).\n4. **Cytoplasm:** no organelles; contains **70S ribosomes**, storage granules (volutin, glycogen), and the nucleoid.\n5. **Nucleoid:** circular DNA, not enclosed.\n6. **Plasmids:** small accessory circular DNAs — carry antibiotic resistance, fertility (F) factors.\n7. **Flagella:** rotary hooks for motility; **pili/fimbriae:** protein hairs for attachment and conjugation (sex pilus).\n8. **Endospore (some, e.g. *Bacillus*, *Clostridium*):** highly resistant resting spore surviving boiling and decades of dormancy.\n\n### 2.2 Shapes and arrangements\n\n| Shape | Name | Arrangement examples |\n|---|---|---|\n| Sphere | Coccus | Diplococcus (pairs), Streptococcus (chains), Staphylococcus (clusters), Sarcina (packets) |\n| Rod | Bacillus | Single or chained (*E. coli*, *Lactobacillus*) |\n| Spiral | Spirillum / Spirochete | *Spirillum*, *Treponema* |\n| Comma | Vibrio | *Vibrio cholerae* |"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Mode of Nutrition in Bacteria\n\n### 3.1 Autotrophic\n\n| Type | Energy source | Example | Note |\n|---|---|---|---|\n| **Photoautotrophic** | Light | Cyanobacteria (*Nostoc*, *Anabaena*) — oxygenic; purple/green bacteria — anoxygenic | Chlorophyll/ bacteriochlorophyll |\n| **Chemoautotrophic** | Oxidation of inorganic chemicals | *Nitrosomonas* (NH₃→NO₂⁻), *Nitrobacter* (NO₂⁻→NO₃⁻), *Thiobacillus* (sulfur), *Ferrobacillus* (iron) | Run the nitrogen and sulfur cycles |\n\n### 3.2 Heterotrophic\n\n| Type | Mode | Example |\n|---|---|---|\n| **Saprophytic** | Decompose dead organic matter (extracellular digestion) | *Bacillus subtilis*, decay bacteria |\n| **Parasitic** | Live in/on a host causing disease | *Mycobacterium tuberculosis*, *Vibrio cholerae*, *Salmonella typhi* |\n| **Symbiotic/mutualistic** | Mutual benefit | *Rhizobium* in legume nodules; *E. coli* in human gut (vitamin K, B12); cellulose-digesting bacteria in ruminants |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Bacterial Growth\n\n**Binary fission:** the chromosome replicates, the cell elongates, a septum divides it — two identical daughter cells in **20–30 minutes** under ideal conditions.\n\n**Growth curve (batch culture, four phases):**\n\n| Phase | Event | Note |\n|---|---|---|\n| **Lag** | Adaptation; enzyme and RNA synthesis; no division | Cells prepare |\n| **Log (exponential)** | Maximum, constant doubling rate | Most sensitive to antibiotics; industrial harvest stage |\n| **Stationary** | Nutrients deplete, wastes accumulate; deaths balance divisions | Secondary metabolites (antibiotics) produced |\n| **Decline (death)** | Deaths exceed divisions | Population crashes |\n\nFactors affecting growth: temperature (psychrophiles, mesophiles ~37 °C, thermophiles), pH, oxygen (aerobes, anaerobes, facultative), moisture, nutrients."
+      },
+      {
+        "type": "fact",
+        "content": "**Bacterial growth curve and nutrition — the two tables in one**\n\n| Aspect | Detail | Exam note |\n|---|---|---|\n| Lag phase | Cells adjust, make enzymes, no division yet | Preparation, not multiplication |\n| Log (exponential) phase | Doubling every ~20 min; most sensitive to antibiotics | Maximum growth rate |\n| Stationary phase | Nutrients fall, waste rises; deaths = births | Carrying capacity reached |\n| Decline (death) phase | Deaths exceed divisions | Population crashes |\n| Autotrophic nutrition | Photo- (cyanobacteria) or chemo-autotrophic (nitrifying bacteria) | Chemosynthesis is unique to bacteria |\n| Heterotrophic nutrition | Saprophytic, parasitic, symbiotic | Most bacteria are saprophytes — nature&#8217;s recyclers |"
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Cyanobacteria (Blue-Green Algae)\n\n| Feature | Detail |\n|---|---|\n| Nature | Gram-negative photosynthetic prokaryotes with **chlorophyll a** and **phycocyanin** (blue) + phycoerythrin |\n| Habitat | Fresh water, moist soil, hot springs; blooms on eutrophic water |\n| Structure | Unicellular, colonial (mucilaginous colonies) or filamentous (**trichomes** with **heterocysts**) |\n| **Heterocyst** | Thick-walled specialised cell — the site of **nitrogen fixation** (nitrogenase is oxygen-sensitive; heterocyst lacks oxygenic photosystem II) |\n| Examples | *Nostoc*, *Anabaena* (symbiont in *Azolla* and *Cycas* roots), *Oscillatoria*, *Spirulina* (single-cell protein) |\n| Importance | Nitrogen fixation in rice paddies; primary producers; *Spirulina* health food; some blooms toxic |\n\n**Nitrogen fixation (NEB 2024):** *Anabaena*/*Nostoc* fix atmospheric N₂ → NH₃ using the enzyme **nitrogenase** inside heterocysts; *Anabaena azollae* lives in the water fern *Azolla* and fertilises rice paddies naturally — a living biofertiliser."
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Economic Importance of Bacteria (beneficial vs harmful — NEB 2023 & 2024)\n\n| Beneficial | Harmful |\n|---|---|\n| **Dairy:** curd/yoghurt (*Lactobacillus*), cheese | **Diseases:** cholera (*Vibrio*), typhoid (*Salmonella*), TB (*Mycobacterium*), tetanus (*Clostridium*) |\n| **Industrial:** vinegar (acetic acid bacteria), lactic acid, antibiotics (*Streptomyces* — streptomycin) | Food spoilage (putrefaction) |\n| **Agriculture:** *Rhizobium* N-fixation, composting, biofertilisers (*Azotobacter*) | Plant diseases: citrus canker, crown gall, blight of rice |\n| **Sewage treatment:** aerobic/anaerobic decomposition, biogas (methanogens) | Tooth decay (*Streptococcus mutans*) |\n| **Gut flora:** *E. coli* synthesises vitamin K and B12 | |\n| **Genetic engineering:** plasmid vectors, *E. coli* insulin/hormone production | |"
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Conceptual Relationships\n\n- **Topic 1 → here:** prokaryotic cell structure is the contrast case for the eukaryotic organelle list.\n- **Here → Topic 19 (virus):** bacteria are cellular; viruses are not — the acellular boundary.\n- **Here → ecology (Unit 4):** bacteria and cyanobacteria run the carbon, nitrogen and sulfur cycles; chemosynthesis feeds deep-sea vents.\n- **Here → biotechnology (Topic 20):** plasmids, restriction enzymes and *E. coli* are the toolkit of genetic engineering."
+      },
+      {
+        "type": "fact",
+        "content": "## 8. Exam Orientation and Previous Year Questions (NEB)\n\n### 8.1 Verified PYQs from the solved-paper bank\n\n| Year | Unit | Topic | Question | Marks | Type |\n|---|---|---|---|---|---|\n| 2079/2023 | Introductory Microbiology | Bacteria | Characteristic features of bacteria + one beneficial and one harmful example. | 3 | Short answer |\n| 2080/2024 | Introductory Microbiology | Bacteria | Characteristic features of bacteria + one beneficial and one harmful example. | 3 | Short answer (repeated) |\n| 2080/2024 | Introductory Microbiology | Bacteria | What is Gram staining? Distinguish Gram-positive and Gram-negative bacteria. | 3 | Short answer |\n| 2080/2024 | Introductory Microbiology | Bacteria | What are cyanobacteria? Explain their role in nitrogen fixation with an example. | 3 | Short answer |\n| 2080/2024 | Introductory Microbiology | Microbes | Write any four economic importances of microbes. | 2 | Short answer |\n\n### 8.2 Model answers\n\n**Q1 (3m) — Characteristic features of bacteria + one beneficial and one harmful example.**\nAnswer: Bacteria are **unicellular prokaryotes**: (1) no nuclear membrane — naked circular DNA (nucleoid) plus plasmids; (2) cell wall of **peptidoglycan**; (3) **70S ribosomes**, no membrane-bound organelles; (4) nutrition autotrophic or heterotrophic; (5) reproduce by **binary fission** (~20 min). **Beneficial:** *Lactobacillus* converts milk to curd (or *Rhizobium* fixes nitrogen in legumes). **Harmful:** *Vibrio cholerae* causes cholera (or *Mycobacterium tuberculosis* — TB).\n\n**Q2 (3m) — Gram staining; Gram-positive vs Gram-negative.**\nAnswer: **Gram staining** is a differential staining technique (crystal violet → iodine → alcohol decolourisation → safranin) that divides bacteria by wall structure. **Gram-positive:** thick peptidoglycan retains the crystal-violet–iodine complex, stays **violet**; teichoic acids present; sensitive to penicillin (e.g. *Bacillus*, *Staphylococcus*). **Gram-negative:** thin peptidoglycan plus an outer LPS membrane loses the dye on decolourisation and takes **safranin pink**; more resistant to antibiotics (e.g. *E. coli*, *Salmonella*).\n\n**Q3 (3m) — Cyanobacteria and nitrogen fixation.**\nAnswer: Cyanobacteria are oxygenic photosynthetic prokaryotes with chlorophyll a and phycocyanin (\"blue-green algae\"), occurring as unicells, colonies or filaments with **heterocysts**. They fix atmospheric nitrogen with **nitrogenase** inside the thick-walled, low-oxygen heterocysts, converting N₂ → NH₃ usable by plants. **Example:** *Anabaena azollae* lives symbiotically in the water fern *Azolla* and enriches rice paddies with nitrogen (also *Nostoc* in soil crusts).\n\n**Q4 (2m) — Four economic importances of microbes.**\nAnswer: (1) Dairy — *Lactobacillus* in curd and cheese; (2) Medicine — antibiotics from *Streptomyces*; (3) Agriculture — *Rhizobium* nitrogen fixation and composting; (4) Environment — sewage treatment and biogas production (methanogens).\n\n### 8.3 Common examination mistakes\n\n1. Calling bacteria eukaryotes or giving them mitochondria — prokaryotes have **no membrane-bound organelles**.\n2. Reversing Gram colours — Gram-positive = **violet**, Gram-negative = **pink**.\n3. Saying heterocysts photosynthesise — they **fix nitrogen** (they lack the oxygen-evolving photosystem).\n4. Writing binary fission as \"sexual reproduction\" — it is asexual; recombination (conjugation) is separate.\n5. Giving vague \"useful/harmful\" answers without **named examples** — examples carry the marks."
+      },
+      {
+        "type": "fact",
+        "content": "Bacteria are prokaryotes - no nucleus, circular DNA in a nucleoid, 70S ribosomes, and often a peptidoglycan cell wall. Shapes are coccus (round), bacillus (rod), spirillum (spiral) and vibrio (comma). Some have flagella for movement and pili for attachment. Nutrition can be autotrophic or heterotrophic; reproduction is mainly binary fission. Many are beneficial (nitrogen fixation, curd, antibiotics), while some cause disease (cholera, tuberculosis)."
+      },
+      {
+        "type": "fact",
+        "content": "Bacteria were the only life forms for roughly the first 2 billion years of Earth's history."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "Shapes: coccus, bacillus, spirillum, vibrio."
+      },
+      {
+        "type": "formula",
+        "content": "Growth: lag, log, stationary, death."
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Nucleoid vs nucleus",
+        "clarification": "** the nucleoid is an unenclosed DNA region; a nucleus has a double membrane — bacteria have the former only."
+      },
+      {
+        "misconception": "**Heterocyst vs vegetative cell",
+        "clarification": "** heterocyst = thick-walled nitrogen-fixing cell without oxygenic photosynthesis; vegetative cells photosynthesise."
+      },
+      {
+        "misconception": "**Pili vs flagella",
+        "clarification": "** pili are attachment/conjugation hairs; flagella are rotary motility organelles."
+      },
+      {
+        "misconception": "**Mesosome vs mitochondrion",
+        "clarification": "** mesosome = plasma-membrane infolding in bacteria; mitochondrion = eukaryotic organelle absent in prokaryotes."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "\"Gram+ = violet = thick wall; Gram− = pink = LPS shield.\"",
+    "Most-tested: characteristics + examples (2023, 2024), Gram staining (2024), cyanobacteria/N-fixation (2024), microbial economics (2024).",
+    "Diagram-worthy: labelled bacterial cell (capsule → wall → membrane → nucleoid → plasmid → flagellum), four-phase growth curve, Nostoc filament with heterocyst."
+  ],
+  "timeSavers": [
+    "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+    "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS.",
+    "Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli).",
+    "Growth curve: lag → log → stationary → decline.",
+    "Cyanobacteria: chlorophyll a + phycocyanin, heterocysts fix N2 with nitrogenase (Anabaena in Azolla for rice).",
+    "Mycoplasma has no wall. It is the exception, not the diagram.",
+    "Do not draw mitochondria inside a bacterium.",
+    "The bacteria characteristics question repeated in 2023 and 2024 — always attach named beneficial and harmful examples.",
+    "**Prokaryote = pre-nucleus:** all defining Monera features (size, ribosomes, wall, replication speed) follow from lacking a nuclear envelope and organelles.",
+    "\"In the twentieth minute, one bacterium becomes two — and the exponential world begins.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Q.** What are plasmids?\n\n**Answer.** Small, **circular, self-replicating accessory DNA molecules** in bacteria, separate from the nucleoid chromosome. They carry non-essential but useful genes — antibiotic resistance, fertility factors, toxin genes — and copy independently, which is exactly why engineered plasmids serve as the **vectors of genetic engineering**.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Q.** What is an endospore?\n\n**Answer.** A highly resistant, **dehydrated resting structure** formed inside certain bacteria (*Bacillus*, *Clostridium*). It survives boiling, drying, disinfectants and even years of waiting, and **germinates** back into a vegetative cell when conditions improve — the reason autoclaving, not mere boiling, sterilises instruments.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Bacterial ribosomes are",
+      "options": [
+        "80S",
+        "70S",
+        "Absent",
+        "Inside a nucleus"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A heterocyst is used for",
+      "options": [
+        "Photosynthesis only",
+        "Nitrogen fixation",
+        "Budding",
+        "Forming a seed"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The log phase of a culture is",
+      "options": [
+        "No division",
+        "Exponential fission",
+        "Only death",
+        "Spore release"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Cyanobacteria are placed in Monera because they",
+      "options": [
+        "Have flowers",
+        "Lack a true nucleus",
+        "Have chloroplasts",
+        "Eat insects"
+      ],
+      "answer": "B",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+      "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS.",
+      "Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli).",
+      "Growth curve: lag → log → stationary → decline.",
+      "Cyanobacteria: chlorophyll a + phycocyanin, heterocysts fix N2 with nitrogenase (Anabaena in Azolla for rice).",
+      "**Prokaryote = pre-nucleus:** all defining Monera features (size, ribosomes, wall, replication speed) follow from lacking a nuclear envelope and organelles.",
+      "**Relation:** Shapes: coccus, bacillus, spirillum, vibrio.",
+      "**Relation:** Growth: lag, log, stationary, death.",
+      "**1. Topic Introduction — Life at Its Simplest and Most Successful** — explain with the correct term, relation and one example.",
+      "**2. General Characteristics of Monera and Bacteria** — explain with the correct term, relation and one example.",
+      "**3. Mode of Nutrition in Bacteria** — explain with the correct term, relation and one example.",
+      "**4. Bacterial Growth** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+      "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS.",
+      "Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli).",
+      "Growth curve: lag → log → stationary → decline.",
+      "Cyanobacteria: chlorophyll a + phycocyanin, heterocysts fix N2 with nitrogenase (Anabaena in Azolla for rice)."
+    ],
+    "laq8Marks": [
+      "Monera: prokaryotes — no nuclear envelope, 70S ribosomes, peptidoglycan wall, circular DNA + plasmids, binary fission in 20–30 min.",
+      "Shapes: coccus (diplo/strepto/staphylo), bacillus, spirillum, vibrio. Gram-positive violet/thick peptidoglycan; Gram-negative pink/thin + LPS.",
+      "Nutrition: photoautotrophic (cyanobacteria), chemoautotrophic (Nitrosomonas, Nitrobacter), saprophytic, parasitic, symbiotic (Rhizobium, E. coli).",
+      "Growth curve: lag → log → stationary → decline.",
+      "Cyanobacteria: chlorophyll a + phycocyanin, heterocysts fix N2 with nitrogenase (Anabaena in Azolla for rice).",
+      "**Prokaryote = pre-nucleus:** all defining Monera features (size, ribosomes, wall, replication speed) follow from lacking a nuclear envelope and organelles.",
+      "**Relation:** Shapes: coccus, bacillus, spirillum, vibrio.",
+      "**Relation:** Growth: lag, log, stationary, death."
+    ],
+    "mcqCheck": {
+      "question": "Bacterial ribosomes are",
+      "options": [
+        "80S",
+        "70S",
+        "Absent",
+        "Inside a nucleus"
+      ],
+      "answer": "B"
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Bacterial ribosomes are",
+    "saq": "5-mark SAQ: Monera holds the prokaryotes: bacteria are unicellular cells of 0.5–5 µm with a peptidoglycan wall, 70S ribosomes, a naked circular nucleoid plus plasmids, and no membrane-bound organelles; they take coccus, bacillus, spirillum and vibrio shapes, divide by binary fission in about twenty minutes, and grow through lag, log, stationary and decline phases. They feed as photoautotrophs (cyanobacteria), chemoautotrophs (Nitrosomonas), saprophytes, parasites or symbionts (Rhizobium, E. coli). Cyanobacteria add chlorophyll a, phycocyanin and heterocysts — nitrogenase chambers that fix N2 for rice paddies via Anabaena in Azolla. Economically bacteria give curd, antibiotics, compost, sewage treatment and insulin, but also cholera, typhoid, TB and food spoilage — the twin faces of the most successful cells on Earth. Use Shapes: coccus, bacillus, spirillum, vibrio.. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Monera: General introduction, structure of bacterial cell, mode of nutrition, bacterial growth; cyanobacteria (blue green algae)\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 12,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/biology/introductory-microbiology/01-monera-general-introduction-structure-of-bacterial-cell-mode-of-nutrition-bacterial-growth-cyano.json"
+    ]
+  },
+  "emptySlots": []
+}

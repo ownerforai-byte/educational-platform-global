@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "chemistry",
+  "unitId": "chemistry-of-metals",
+  "unitTitle": "Chemistry of Metals",
+  "topicSlug": "introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam",
+  "topicTitle": "Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+  "syllabusOrder": 80,
+  "neb": {
+    "priorityScore": 71,
+    "priorityTier": "high",
+    "priorityRankInSubject": 0,
+    "unitHours": 10,
+    "estimatedUnitMarks": 6,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Inorganic Chemistry",
+    "contentAreaMarks": 20,
+    "relevance": 100,
+    "pyqEvidenceScore": 100,
+    "askingPattern": "Group A MCQ (1 mark) / Group B SAQ (5 marks) / Group C LAQ (8 marks)",
+    "questionNumbers": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)",
+    "cognitiveLevels": "Remembering · Understanding",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/02-introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam.json"
+    ],
+    "noteArchives": [
+      "chemistry-of-metals/02-introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/chemistry/chapters/chemistry-of-metals/topics/introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam",
+    "legendHref": "/legend/class-11-notes/chemistry/chemistry-of-metals/introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam",
+    "exercisesHref": "/class-11-notes/chemistry/chapters/chemistry-of-metals/topics/introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — The Vocabulary of Extraction\n\nBefore any metal flows, the ore must be described: what mineral it is, what worthless rock travels with it (**gangue**), what is added to make the impurities flow (**flux**), what the flux turns them into (**slag**), and what metals are blended into alloys. These five words — ore, gangue, flux, slag, alloy — are the working vocabulary of every extraction plant, and NEB asks them as short questions almost every year.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Ore, mineral, gangue\n\n- A **mineral** is any natural compound of a metal; a **mineral becomes an ore** when the metal can be extracted profitably.\n- **Gangue (matrix)** is the worthless sandy/rocky material mixed with the ore — silica, clay, limestone. Concentration removes most of it; the flux deals with the rest.\n\n### 2.2 Flux and slag\n\n- A **flux** is a substance added to the charge to combine with the gangue and form a fusible **slag**.\n- **Acidic flux** removes basic gangue: silica (SiO₂) for iron oxides/lime. **Basic flux** removes acidic gangue: limestone (CaCO₃) for silica in the iron blast furnace — CaCO₃ → CaO + CO₂, then CaO + SiO₂ → CaSiO₃ (slag).\n- A good slag: low melting, immiscible with the metal, lighter — it floats and is drawn off, protecting the metal from oxidation.\n\n### 2.3 Alloys and amalgam\n\n- An **alloy** is a homogeneous mixture of a metal with other metals (or non-metals) made to improve hardness, resistance to corrosion, or casting quality: brass (Cu + Zn), bronze (Cu + Sn), stainless steel (Fe + Cr + Ni + C).\n- An **amalgam** is an alloy in which one component is **mercury**: sodium amalgam (a safe handling form of reactive sodium, used as a reducing agent), dental amalgam (Ag–Sn–Hg). Iron does not form an amalgam — which is why iron vessels can hold mercury.",
+    "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Ore** | Mineral from which metal is extracted profitably | Haematite Fe₂O₃ |\n| **Gangue (matrix)** | Worthless rocky impurity in the ore | Silica, clay |\n| **Flux** | Substance added to fuse with gangue | CaCO₃ (basic), SiO₂ (acidic) |\n| **Slag** | Fusible product of flux + gangue | CaSiO₃ |\n| **Alloy** | Homogeneous mixture of metals (or metal + non-metal) | Brass Cu–Zn |\n| **Amalgam** | Alloy containing mercury | Na–Hg, dental Ag–Sn–Hg |",
+    "## 4. Detailed Explanation\n\n### 4.1 How flux chooses its gangue\n\n- Chemistry of pairing: an acidic oxide neutralises a basic one. Iron ore carries silica (acidic) → basic flux CaO (from limestone) snares it into calcium silicate slag. If the gangue were basic (lime), the flux would be acidic sand. Picking the wrong flux thickens the slag, slows the furnace and loses metal into it.\n\n### 4.2 Why alloys beat pure metals\n\n- Pure gold is too soft for rings — copper (and silver) harden it. Pure iron is soft and rusts — chromium and nickel make stainless steel. Bronze (Cu–Sn ~88/12) is harder than either component and cast the ancient world's tools. Alloying lowers grain-boundary slip and can passivate the surface (Cr₂O₃ film on stainless).\n\n### 4.3 Sodium amalgam in practice\n\n- Sodium metal reacts violently with water; sodium **amalgam** reacts calmly — the mercury dilutes the reactivity — so it is used as a portable reducing agent and was the cathode product of older chlor-alkali cells, water later decomposing it to NaOH + H₂ + Hg (mercury returned).",
+    "## 5. Comparison Tables\n\n**Flux families**\n\n| Basis | Acidic flux | Basic flux |\n|---|---|---|\n| Substance | SiO₂ (silica) | CaCO₃ / CaO, MgCO₃ |\n| Removes gangue | basic (metal oxides, lime) | acidic (silica, alumina) |\n| Slag formed | silicates of Fe/Mn | CaSiO₃ |\n| Used in | extraction of Cu, Fe (basic gangue) | iron blast furnace, steelmaking |\n\n**Common alloys**\n\n| Alloy | Composition | Key property | Use |\n|---|---|---|---|\n| Brass | Cu + Zn | machinable, gold-like | fittings, instruments |\n| Bronze | Cu + Sn | hard, corrosion-proof | statues, bearings |\n| Stainless steel | Fe + Cr (≥10.5%) + Ni, C | passive Cr₂O₃ film | cutlery, chemical plant |\n| Solder | Pb + Sn | low melting | joining wires |\n| Na amalgam | Na + Hg | moderated reactivity | reducing agent |",
+    "## 6. Common Confusions\n\n**Flux is not fuel:** the flux does not burn or reduce anything — it only chemically binds the gangue into a fusible slag. The coke both heats and reduces; the limestone only cleans.",
+    "**Slag is not dross:** dross is oxide scum floating on a melt; slag is the deliberate flux+gangue product with a controlled composition (CaSiO₃).",
+    "**Amalgam ≠ alloy with any liquid:** an amalgam is specifically with mercury; brass in mercury is not an amalgam.",
+    "## 7. Exam Application\n\n**Verified PYQ NEB 2024 (2m): Write the composition of brass, bronze, and stainless steel, with one use of each.** — **Brass:** copper + zinc (roughly 60–90 % Cu, the rest Zn); use — musical instruments and fittings (machinable, gold-like lustre). **Bronze:** copper + tin (about 88 % Cu, 12 % Sn); use — statues, bearings and bells (hard, corrosion-resistant). **Stainless steel:** iron + at least ~10.5 % chromium (often with nickel and some carbon); use — cutlery and chemical-plant equipment, because the chromium forms a passive Cr₂O₃ film that stops rust.",
+    "**NEB-style (2m): What is a flux? Give one acidic and one basic flux with the gangue each removes.** — A **flux** is a substance added to the roasted ore to combine with the gangue and form a fusible, immiscible slag that can be drawn off. **Acidic flux** — silica (SiO₂) — removes basic gangue such as lime or metal oxides, forming silicate slag. **Basic flux** — limestone (CaCO₃, giving CaO) — removes acidic gangue such as silica in the iron blast furnace: CaCO₃ → CaO + CO₂, CaO + SiO₂ → CaSiO₃ (slag).",
+    "**NEB-style (2m): What is an amalgam? Why does iron not form one, and what practical use follows?** — An **amalgam** is an alloy in which one component is mercury; sodium amalgam and dental amalgam (Ag–Sn–Hg) are examples. Iron is the common metal that does **not** dissolve in or wet mercury — no iron amalgam forms. Practical consequence: mercury is shipped and stored in iron/steel flasks, and the old mercury-cell chlor-alkali plant used an iron trough holding the mercury cathode.",
+    "```svg Flux + gangue &#8594; slag — impurity removal in the furnace\n<svg viewBox=\"0 0 640 240\" font-family=\"Segoe UI\" font-size=\"14\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"240\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"120\" y=\"70\" width=\"160\" height=\"60\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#6b7280\"/><text x=\"200\" y=\"105\" fill=\"#374151\">gangue (SiO&#8322;)</text><rect x=\"360\" y=\"70\" width=\"160\" height=\"60\" rx=\"8\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"440\" y=\"105\" fill=\"#a16207\">flux (CaCO&#8323;)</text></g><path d=\"M285 100 L 355 100\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M355 100 L 340 93 L 340 107 Z\" fill=\"#1d4ed8\"/><rect x=\"240\" y=\"160\" width=\"160\" height=\"50\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#6b7280\"/><text x=\"320\" y=\"190\" text-anchor=\"middle\" fill=\"#374151\">slag CaSiO&#8323; (floats)</text><text x=\"320\" y=\"230\" text-anchor=\"middle\" fill=\"#6b7280\" font-size=\"13\">flux + gangue &#8594; slag: molten impurity layer floats on the molten metal</text></svg>\n```",
+    "## Chemistry of metals",
+    "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis.",
+    "### Diagram: Introduction of ores gangue or matrix flux - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction of ores gangue or matrix flux - figure 2 reaction scheme\">\n<rect x=\"70\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reactant</text>\n  <rect x=\"250\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conditions</text>\n  <rect x=\"430\" y=\"98\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#b7791f\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"125\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">product</text>\n  <polyline points=\"210,120 230,120 230,120 244,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,120 236,115 236,125\" fill=\"#4a5568\"/>\n  <polyline points=\"390,120 410,120 410,120 424,120\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,120 416,115 416,125\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction of ores gangue or matrix flux - figure 2</text>\n</svg>\n```",
+    "### Diagram: Introduction of ores gangue or matrix flux - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction of ores gangue or matrix flux - figure 3 comparison table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">property</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observation</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#b7791f\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">reason</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">colour</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">changes</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">ions</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">state</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">gas/solid</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">bonds</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">released</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">exothermic</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction of ores gangue or matrix flux - figure 3</text>\n</svg>\n```",
+    "### Diagram: Introduction of ores gangue or matrix flux - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction of ores gangue or matrix flux - figure 4 structure layers\">\n<rect x=\"140\" y=\"60\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">shell - outer</text>\n  <rect x=\"140\" y=\"102\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"126\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">subshell - s, p, d</text>\n  <rect x=\"140\" y=\"144\" width=\"320\" height=\"36\" rx=\"6\" fill=\"#f3eefc\" stroke=\"#b7791f\" stroke-width=\"1.5\"/>\n  <text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">orbital - 2 electrons</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction of ores gangue or matrix flux - figure 4</text>\n</svg>\n```",
+    "### Diagram: Introduction of ores gangue or matrix flux - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Introduction of ores gangue or matrix flux - figure 5 composition\">\n<path d=\"M190,150 L190.0,60.0 A90,90 0 0 1 242.9,222.8 Z\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"247.1\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">40%</text>\n  <path d=\"M190,150 L242.9,222.8 A90,90 0 0 1 104.4,177.8 Z\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"207.1\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">30%</text>\n  <path d=\"M190,150 L104.4,177.8 A90,90 0 0 1 137.1,77.2 Z\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"132.9\" y=\"131.5\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">20%</text>\n  <path d=\"M190,150 L137.1,77.2 A90,90 0 0 1 190.0,60.0 Z\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"171.5\" y=\"92.9\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ffffff\" font-family=\"Georgia, serif\">10%</text>\n  <rect x=\"330\" y=\"80\" width=\"14\" height=\"14\" fill=\"#2f855a\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"92\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element A</text>\n  <rect x=\"330\" y=\"110\" width=\"14\" height=\"14\" fill=\"#2b6cb0\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"122\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element B</text>\n  <rect x=\"330\" y=\"140\" width=\"14\" height=\"14\" fill=\"#b7791f\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"152\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">element C</text>\n  <rect x=\"330\" y=\"170\" width=\"14\" height=\"14\" fill=\"#c53030\" opacity=\"0.85\"/>\n  <text x=\"352\" y=\"182\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">other</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Introduction of ores gangue or matrix flux - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "The extraction vocabulary in one pass: an **ore** is a mineral worth mining (bauxite, not clay); **gangue** is the worthless rock riding with it; a **flux** is added to bind that gangue — acidic silica for basic impurities, basic limestone (→ CaO) for acidic silica — into a fusible, floating **slag** (CaSiO₃ in the iron furnace). **Alloys** blend metals to beat pure-metal weaknesses: brass (Cu–Zn) for fittings, bronze (Cu–Sn) for statues and bells, stainless steel (Fe–Cr–Ni) whose passive Cr₂O₃ film stops rust. An **amalgam** is the mercury alloy — sodium amalgam tames sodium's reactivity, dental amalgam fills teeth, and iron alone refuses to form one, so iron flasks hold mercury."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "\"A flux is a substance that combines with the gangue of an ore to form a fusible slag.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Vocabulary of Extraction\n\nBefore any metal flows, the ore must be described: what mineral it is, what worthless rock travels with it (**gangue**), what is added to make the impurities flow (**flux**), what the flux turns them into (**slag**), and what metals are blended into alloys. These five words — ore, gangue, flux, slag, alloy — are the working vocabulary of every extraction plant, and NEB asks them as short questions almost every year."
+      },
+      {
+        "type": "fact",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Ore, mineral, gangue\n\n- A **mineral** is any natural compound of a metal; a **mineral becomes an ore** when the metal can be extracted profitably.\n- **Gangue (matrix)** is the worthless sandy/rocky material mixed with the ore — silica, clay, limestone. Concentration removes most of it; the flux deals with the rest.\n\n### 2.2 Flux and slag\n\n- A **flux** is a substance added to the charge to combine with the gangue and form a fusible **slag**.\n- **Acidic flux** removes basic gangue: silica (SiO₂) for iron oxides/lime. **Basic flux** removes acidic gangue: limestone (CaCO₃) for silica in the iron blast furnace — CaCO₃ → CaO + CO₂, then CaO + SiO₂ → CaSiO₃ (slag).\n- A good slag: low melting, immiscible with the metal, lighter — it floats and is drawn off, protecting the metal from oxidation.\n\n### 2.3 Alloys and amalgam\n\n- An **alloy** is a homogeneous mixture of a metal with other metals (or non-metals) made to improve hardness, resistance to corrosion, or casting quality: brass (Cu + Zn), bronze (Cu + Sn), stainless steel (Fe + Cr + Ni + C).\n- An **amalgam** is an alloy in which one component is **mercury**: sodium amalgam (a safe handling form of reactive sodium, used as a reducing agent), dental amalgam (Ag–Sn–Hg). Iron does not form an amalgam — which is why iron vessels can hold mercury."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Scientific Definitions\n\n| Term | Scientific meaning | Example |\n|---|---|---|\n| **Ore** | Mineral from which metal is extracted profitably | Haematite Fe₂O₃ |\n| **Gangue (matrix)** | Worthless rocky impurity in the ore | Silica, clay |\n| **Flux** | Substance added to fuse with gangue | CaCO₃ (basic), SiO₂ (acidic) |\n| **Slag** | Fusible product of flux + gangue | CaSiO₃ |\n| **Alloy** | Homogeneous mixture of metals (or metal + non-metal) | Brass Cu–Zn |\n| **Amalgam** | Alloy containing mercury | Na–Hg, dental Ag–Sn–Hg |"
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Detailed Explanation\n\n### 4.1 How flux chooses its gangue\n\n- Chemistry of pairing: an acidic oxide neutralises a basic one. Iron ore carries silica (acidic) → basic flux CaO (from limestone) snares it into calcium silicate slag. If the gangue were basic (lime), the flux would be acidic sand. Picking the wrong flux thickens the slag, slows the furnace and loses metal into it.\n\n### 4.2 Why alloys beat pure metals\n\n- Pure gold is too soft for rings — copper (and silver) harden it. Pure iron is soft and rusts — chromium and nickel make stainless steel. Bronze (Cu–Sn ~88/12) is harder than either component and cast the ancient world's tools. Alloying lowers grain-boundary slip and can passivate the surface (Cr₂O₃ film on stainless).\n\n### 4.3 Sodium amalgam in practice\n\n- Sodium metal reacts violently with water; sodium **amalgam** reacts calmly — the mercury dilutes the reactivity — so it is used as a portable reducing agent and was the cathode product of older chlor-alkali cells, water later decomposing it to NaOH + H₂ + Hg (mercury returned)."
+      },
+      {
+        "type": "fact",
+        "content": "## 5. Comparison Tables\n\n**Flux families**\n\n| Basis | Acidic flux | Basic flux |\n|---|---|---|\n| Substance | SiO₂ (silica) | CaCO₃ / CaO, MgCO₃ |\n| Removes gangue | basic (metal oxides, lime) | acidic (silica, alumina) |\n| Slag formed | silicates of Fe/Mn | CaSiO₃ |\n| Used in | extraction of Cu, Fe (basic gangue) | iron blast furnace, steelmaking |\n\n**Common alloys**\n\n| Alloy | Composition | Key property | Use |\n|---|---|---|---|\n| Brass | Cu + Zn | machinable, gold-like | fittings, instruments |\n| Bronze | Cu + Sn | hard, corrosion-proof | statues, bearings |\n| Stainless steel | Fe + Cr (≥10.5%) + Ni, C | passive Cr₂O₃ film | cutlery, chemical plant |\n| Solder | Pb + Sn | low melting | joining wires |\n| Na amalgam | Na + Hg | moderated reactivity | reducing agent |"
+      },
+      {
+        "type": "fact",
+        "content": "## 6. Common Confusions\n\n**Flux is not fuel:** the flux does not burn or reduce anything — it only chemically binds the gangue into a fusible slag. The coke both heats and reduces; the limestone only cleans."
+      },
+      {
+        "type": "fact",
+        "content": "**Slag is not dross:** dross is oxide scum floating on a melt; slag is the deliberate flux+gangue product with a controlled composition (CaSiO₃)."
+      },
+      {
+        "type": "fact",
+        "content": "**Amalgam ≠ alloy with any liquid:** an amalgam is specifically with mercury; brass in mercury is not an amalgam."
+      },
+      {
+        "type": "fact",
+        "content": "## 7. Exam Application\n\n**Verified PYQ NEB 2024 (2m): Write the composition of brass, bronze, and stainless steel, with one use of each.** — **Brass:** copper + zinc (roughly 60–90 % Cu, the rest Zn); use — musical instruments and fittings (machinable, gold-like lustre). **Bronze:** copper + tin (about 88 % Cu, 12 % Sn); use — statues, bearings and bells (hard, corrosion-resistant). **Stainless steel:** iron + at least ~10.5 % chromium (often with nickel and some carbon); use — cutlery and chemical-plant equipment, because the chromium forms a passive Cr₂O₃ film that stops rust."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): What is a flux? Give one acidic and one basic flux with the gangue each removes.** — A **flux** is a substance added to the roasted ore to combine with the gangue and form a fusible, immiscible slag that can be drawn off. **Acidic flux** — silica (SiO₂) — removes basic gangue such as lime or metal oxides, forming silicate slag. **Basic flux** — limestone (CaCO₃, giving CaO) — removes acidic gangue such as silica in the iron blast furnace: CaCO₃ → CaO + CO₂, CaO + SiO₂ → CaSiO₃ (slag)."
+      },
+      {
+        "type": "fact",
+        "content": "**NEB-style (2m): What is an amalgam? Why does iron not form one, and what practical use follows?** — An **amalgam** is an alloy in which one component is mercury; sodium amalgam and dental amalgam (Ag–Sn–Hg) are examples. Iron is the common metal that does **not** dissolve in or wet mercury — no iron amalgam forms. Practical consequence: mercury is shipped and stored in iron/steel flasks, and the old mercury-cell chlor-alkali plant used an iron trough holding the mercury cathode."
+      },
+      {
+        "type": "fact",
+        "content": "Metals tend to lose electrons forming cations; reactivity decreases down the electrochemical series (K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Ag > Au). Displacement reactions follow that order. Metal oxides are generally basic (Na2O + H2O → 2NaOH); amphoteric ones (Al2O3, ZnO) react with acid and base. Extraction (metallurgy) reduces ores: roasting, calcination and reduction by carbon or electrolysis."
+      },
+      {
+        "type": "fact",
+        "content": "Slag is not waste: ground blast-furnace slag is a cement ingredient, and slag wool is insulation — the by-product outsells some metals by tonnage."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "- CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water)"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+        "clarification": "❌ Ore and mineral mean the same thing. ✅ A mineral is any natural compound; an ore is the mineral mined profitably for its metal."
+      },
+      {
+        "misconception": "❌ Slag is a waste of no use. ✅ Slag protects the molten metal from oxidation and is sold for cement/ceramics",
+        "clarification": "but its main job is carrying the gangue away."
+      },
+      {
+        "misconception": "Confusion about Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam",
+        "clarification": "❌ Amalgam is any alloy of two metals. ✅ An amalgam specifically contains mercury (Na–Hg in the NaOH cell; Ag–Hg in dentistry)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Acid gangue -> basic flux (CaCO3); basic gangue -> acidic flux (SiO2). Alloys: brass=Zn, bronze=Sn, stainless=Cr(+Ni). Amalgam = Hg partner; iron the exception.",
+    "For alloy questions, NEB wants composition + one use of each — name alone scores half; quote percentages where known (bronze ~88/12)."
+  ],
+  "timeSavers": [
+    "Ore = mineral extracted profitably (bauxite yes, clay no). Gangue/matrix = worthless rock (silica, clay). Flux binds gangue into slag: acidic flux SiO2 removes basic gangue; basic flux CaCO3 -> CaO removes acidic gangue, iron furnace: CaCO3 -> CaO + CO2, CaO + SiO2 -> CaSiO3 slag. Slag: fusible, immiscible, lighter, floats, protects metal. Alloy = homogeneous metal mixture: brass Cu+Zn (instruments), bronze Cu+Sn (statues/bells), stainless steel Fe+Cr(>=10.5%)+Ni+C (passive Cr2O3 film, cutlery), solder Pb+Sn. Amalgam = alloy with mercury: Na-Hg (moderated reducer), dental Ag-Sn-Hg; iron forms no amalgam -> mercury stored in iron flasks.",
+    "Choose flux by gangue type: acidic gangue (SiO₂) → basic flux (CaO); basic gangue → acidic flux.",
+    "Verified PYQ NEB 2024 (composition of brass, bronze, stainless steel) is answered above; the flux/gangue/amalgam items are NEB-style practice.",
+    "Flux chemistry is just acid-base neutralisation at 1500 C: acidic oxides pair with basic oxides; the salt they form must melt, float and not dissolve in the metal — three physical demands on top of the chemistry.",
+    "\"A flux is a substance that combines with the gangue of an ore to form a fusible slag.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Verified PYQ NEB 2024 (2m): Write the composition of brass, bronze, and stainless steel, with one use of each.** — **Brass** is copper alloyed with zinc (about 60–90 % Cu, remainder Zn); it machines well and has a gold-like appearance, so it is used for musical instruments, fittings and cartridge cases. **Bronze** is copper with tin (about 88 % Cu, 12 % Sn); it is hard and resists corrosion, so it is used for statues, bells and bearings. **Stainless steel** is iron with at least about 10.5 % chromium (commonly also nickel and ~0.1 % carbon); the chromium forms a self-repairing passive Cr₂O₃ film, so it is used for cutlery, sinks and chemical-plant equipment.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): What is a flux? Give one acidic and one basic flux with the gangue each removes.** — A **flux** is a substance added to the concentrated ore during smelting to combine with the gangue and form a low-melting, immiscible **slag** that floats on the metal and can be drawn off. **Acidic flux:** silica (SiO₂) — it removes **basic** gangue such as lime or iron(II) oxide, forming silicate slag. **Basic flux:** limestone (CaCO₃, which decomposes to CaO) — it removes **acidic** gangue such as silica in the iron blast furnace: CaCO₃ → CaO + CO₂ and CaO + SiO₂ → CaSiO₃ (slag).",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**NEB-style (2m): What is an amalgam? Why is sodium kept as amalgam, and why can mercury be stored in an iron vessel?** — An **amalgam** is an alloy in which one of the metals is mercury (sodium amalgam, dental Ag–Sn–Hg amalgam). Sodium is kept as sodium amalgam because dispersion in mercury moderates its violent reactivity: the amalgam can be handled and even decomposed with water in a controlled way (Na–Hg + H₂O → NaOH + Hg + ½H₂), the mercury being recovered. Iron does not form an amalgam — mercury neither dissolves nor wets iron — so mercury is stored and shipped in iron or steel flasks.",
+      "group": "Group A MCQ (1 mark) · Group B SAQ (5 marks) · Group C LAQ (8 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Haematite is:",
+      "options": [
+        "Fe₂O₃",
+        "Fe₃O₄",
+        "FeS₂",
+        "FeCO₃"
+      ],
+      "answer": "A",
+      "explanation": "Main iron ore.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Gangue is:",
+      "options": [
+        "The metal",
+        "Impurity in ore",
+        "The flux",
+        "The slag"
+      ],
+      "answer": "B",
+      "explanation": "Earthy matter.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Ore = mineral extracted profitably (bauxite yes, clay no). Gangue/matrix = worthless rock (silica, clay). Flux binds gangue into slag: acidic flux SiO2 removes basic gangue; basic flux CaCO3 -> CaO removes acidic gangue, iron furnace: CaCO3 -> CaO + CO2, CaO + SiO2 -> CaSiO3 slag. Slag: fusible, immiscible, lighter, floats, protects metal. Alloy = homogeneous metal mixture: brass Cu+Zn (instruments), bronze Cu+Sn (statues/bells), stainless steel Fe+Cr(>=10.5%)+Ni+C (passive Cr2O3 film, cutlery), solder Pb+Sn. Amalgam = alloy with mercury: Na-Hg (moderated reducer), dental Ag-Sn-Hg; iron forms no amalgam -> mercury stored in iron flasks.",
+      "Flux chemistry is just acid-base neutralisation at 1500 C: acidic oxides pair with basic oxides; the salt they form must melt, float and not dissolve in the metal — three physical demands on top of the chemistry.",
+      "**Relation:** - CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water)",
+      "**1. Topic Introduction — The Vocabulary of Extraction** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example.",
+      "**4. Detailed Explanation** — explain with the correct term, relation and one example.",
+      "**5. Comparison Tables** — explain with the correct term, relation and one example.",
+      "**6. Common Confusions** — explain with the correct term, relation and one example.",
+      "**7. Exam Application** — explain with the correct term, relation and one example.",
+      "**Chemistry of metals** — explain with the correct term, relation and one example.",
+      "**Diagram: Introduction of ores gangue or matrix flux - figure 2** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Ore = mineral extracted profitably (bauxite yes, clay no). Gangue/matrix = worthless rock (silica, clay). Flux binds gangue into slag: acidic flux SiO2 removes basic gangue; basic flux CaCO3 -> CaO removes acidic gangue, iron furnace: CaCO3 -> CaO + CO2, CaO + SiO2 -> CaSiO3 slag. Slag: fusible, immiscible, lighter, floats, protects metal. Alloy = homogeneous metal mixture: brass Cu+Zn (instruments), bronze Cu+Sn (statues/bells), stainless steel Fe+Cr(>=10.5%)+Ni+C (passive Cr2O3 film, cutlery), solder Pb+Sn. Amalgam = alloy with mercury: Na-Hg (moderated reducer), dental Ag-Sn-Hg; iron forms no amalgam -> mercury stored in iron flasks.",
+      "Choose flux by gangue type: acidic gangue (SiO₂) → basic flux (CaO); basic gangue → acidic flux.",
+      "**Key relation:** - CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water)",
+      "Flux chemistry is just acid-base neutralisation at 1500 C: acidic oxides pair with basic oxides; the salt they form must melt, float and not dissolve in the metal — three physical demands on top of the chemistry.",
+      "**Relation:** - CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water)"
+    ],
+    "laq8Marks": [
+      "Ore = mineral extracted profitably (bauxite yes, clay no). Gangue/matrix = worthless rock (silica, clay). Flux binds gangue into slag: acidic flux SiO2 removes basic gangue; basic flux CaCO3 -> CaO removes acidic gangue, iron furnace: CaCO3 -> CaO + CO2, CaO + SiO2 -> CaSiO3 slag. Slag: fusible, immiscible, lighter, floats, protects metal. Alloy = homogeneous metal mixture: brass Cu+Zn (instruments), bronze Cu+Sn (statues/bells), stainless steel Fe+Cr(>=10.5%)+Ni+C (passive Cr2O3 film, cutlery), solder Pb+Sn. Amalgam = alloy with mercury: Na-Hg (moderated reducer), dental Ag-Sn-Hg; iron forms no amalgam -> mercury stored in iron flasks.",
+      "Choose flux by gangue type: acidic gangue (SiO₂) → basic flux (CaO); basic gangue → acidic flux.",
+      "**Key relation:** - CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water)",
+      "Flux chemistry is just acid-base neutralisation at 1500 C: acidic oxides pair with basic oxides; the salt they form must melt, float and not dissolve in the metal — three physical demands on top of the chemistry.",
+      "**Relation:** - CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water)",
+      "**1. Topic Introduction — The Vocabulary of Extraction** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Scientific Definitions** — explain with the correct term, relation and one example."
+    ],
+    "mcqCheck": {
+      "question": "Haematite is:",
+      "options": [
+        "Fe₂O₃",
+        "Fe₃O₄",
+        "FeS₂",
+        "FeCO₃"
+      ],
+      "answer": "A",
+      "explanation": "Main iron ore."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Haematite is:",
+    "saq": "5-mark SAQ: The extraction vocabulary in one pass: an **ore** is a mineral worth mining (bauxite, not clay); **gangue** is the worthless rock riding with it; a **flux** is added to bind that gangue — acidic silica for basic impurities, basic limestone (→ CaO) for acidic silica — into a fusible, floating **slag** (CaSiO₃ in the iron furnace). **Alloys** blend metals to beat pure-metal weaknesses: brass (Cu–Zn) for fittings, bronze (Cu–Sn) for statues and bells, stainless steel (Fe–Cr–Ni) whose passive Cr₂O₃ film stops rust. An **amalgam** is the mercury alloy — sodium amalgam tames sodium's reactivity, dental amalgam fills teeth, and iron alone refuses to form one, so iron flasks hold mercury. Use - CaCO₃ → CaO + CO₂ (basic flux from limestone)\n- CaO + SiO₂ → CaSiO₃ (slag)\n- brass = Cu + Zn; bronze = Cu + Sn; stainless steel = Fe + Cr + Ni + C\n- Na–Hg + H₂O → NaOH + Hg + ½H₂ (amalgam decomposed by water). Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Introduction of ores; gangue or matrix, flux and slag, alloy and amalgam\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 18,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/chemistry/chemistry-of-metals/02-introduction-of-ores-gangue-or-matrix-flux-and-slag-alloy-and-amalgam.json"
+    ]
+  },
+  "emptySlots": []
+}

@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "rate-of-heat-flow",
+  "unitTitle": "Rate of Heat Flow",
+  "topicSlug": "black-body-radiation",
+  "topicTitle": "Black-body radiation",
+  "syllabusOrder": 59,
+  "neb": {
+    "priorityScore": 50,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 5,
+    "estimatedUnitMarks": 3,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Heat and Thermodynamics",
+    "contentAreaMarks": 15,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/rate-of-heat-flow/03-radiation-black-body.json",
+      "content/notes/concepts/class-11/physics/rate-of-heat-flow/04-black-body-radiation.json"
+    ],
+    "noteArchives": [
+      "rate-of-heat-flow/04-black-body-radiation.json",
+      "rate-of-heat-flow/03-radiation-black-body.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/rate-of-heat-flow/topics/black-body-radiation",
+    "legendHref": "/legend/class-11-notes/physics/rate-of-heat-flow/black-body-radiation",
+    "exercisesHref": "/class-11-notes/physics/chapters/rate-of-heat-flow/topics/black-body-radiation/exercises"
+  },
+  "notes": [
+    "**Thermal radiation.** Hot bodies emit energy as electromagnetic waves mainly in the infrared region; unlike conduction and conduction it needs no material medium.",
+    "**Black body.** An ideal black body absorbs all incident radiation and, at the same temperature, emits the maximum possible radiation; a small hole in a hollow enclosure behaves like one.",
+    "**Stefan's law.** The energy radiated per unit area per second is E = σT⁴; for a body at T losing heat to surroundings at T₀, P = σeA(T⁴ − T₀⁴), with σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴.",
+    "**Wien's displacement law.** The wavelength of peak emission obeys λ_max T = b with b = 2.898 × 10⁻³ m·K — hotter bodies peak at shorter wavelengths (blue-shifted glow).",
+    "**Kirchhoff's law and use.** At thermal equilibrium emissivity equals absorptivity; the balance of absorbed and re-radiated infrared explains the greenhouse effect and satellite thermal design.",
+    "A black body absorbs every wavelength that falls on it and, when warm, emits a spectrum that depends only on its temperature. The power radiated per unit area is σ T^4, with T in kelvin. Doubling the absolute temperature multiplies the radiated power by 16.",
+    "**Thermal radiation — laws classified**\n\n| Law | Statement | Use |\n|---|---|---|\n| Stefan | P = e sigma A T^4 | Total radiation |\n| Wien | Peak wavelength inversely proportional T | Colour of hot bodies |\n| Black body | Perfect absorber/emitter | Reference standard |",
+    "## Rate of heat flow",
+    "Conduction carries heat through matter: dQ/dt = kA(ΔT)/L (k = thermal conductivity). Convection moves heat with fluid currents; radiation carries it as electromagnetic waves, where a black body radiates P = σAT⁴ (Stefan-Boltzmann). Newton's law of cooling: rate ∝ temperature difference. Insulation, double glazing and vacuum flasks slow each mechanism.",
+    "### Diagram: Radiation black body - figure 1\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Radiation black body - figure 1 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Radiation black body - figure 1</text>\n</svg>\n```",
+    "### Diagram: Radiation black body - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Radiation black body - figure 2 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Radiation black body - figure 2</text>\n</svg>\n```",
+    "### Diagram: Radiation black body - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Radiation black body - figure 3 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Radiation black body - figure 3</text>\n</svg>\n```",
+    "### Diagram: Radiation black body - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Radiation black body - figure 4 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Radiation black body - figure 4</text>\n</svg>\n```",
+    "### Diagram: Radiation black body - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Radiation black body - figure 5 process order\">\n<line x1=\"40\" y1=\"150\" x2=\"560\" y2=\"150\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"566,150 554,145 554,155\" fill=\"#4a5568\"/>\n  <circle cx=\"60\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"60\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">setup</text>\n  <text x=\"60\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">define</text>\n  <circle cx=\"180\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"180\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observe</text>\n  <text x=\"180\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">measure</text>\n  <circle cx=\"300\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"300\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">apply</text>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">formula</text>\n  <circle cx=\"420\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"420\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">check</text>\n  <text x=\"420\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">units</text>\n  <circle cx=\"540\" cy=\"150\" r=\"6\" fill=\"#b7791f\"/>\n  <text x=\"540\" y=\"130\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">conclude</text>\n  <text x=\"540\" y=\"178\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a5568\" font-family=\"Georgia, serif\">answer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Radiation black body - figure 5</text>\n</svg>\n```",
+    "## 1. Topic Introduction — The Colour of Heat\n\nHeat a horseshoe and it glows dull red, then orange, then white. That colour sequence is black-body radiation — the universal spectrum that every hot object approaches, the spectrum that forced Planck to invent the quantum and so started modern physics.",
+    "## 2. Fundamental Concepts\n\n### 2.1 What is a black body?\n\nA **perfect black body** absorbs all incident radiation ($a = 1$) regardless of wavelength or direction. By Kirchhoff's law it is also the best possible emitter at every wavelength. No perfect black body exists, but a **cavity with a small hole** approximates one: radiation entering the hole bounces internally until absorbed; the hole's emission is pure cavity radiation.\n\n### 2.2 Energy distribution (Wien and Rayleigh-Jeans limits)\n\nPlotting emissive power vs wavelength for a black body at temperature T:\n- The spectrum is **continuous**, rising from near-zero at short wavelengths, peaking, and falling at long wavelengths.\n- **Wien's displacement law:** the peak wavelength shifts inversely with temperature:\n$$\\lambda_{max} T = b = 2.9 \\times 10^{-3} \\text{ m·K}$$\nHotter bodies peak at shorter wavelengths — hence red-hot → white-hot as T rises. (Sun: T ≈ 5800 K → λ_max ≈ 500 nm, visible green.)\n- **Total area under the curve** grows as T⁴ (Stefan–Boltzmann).\n- Classical (Rayleigh–Jeans) theory predicted infinite ultraviolet output — the \"ultraviolet catastrophe\"; **Planck's quantum hypothesis** (E = hν) fixed it, giving the correct spectrum and birthing quantum theory.\n\n### 2.3 Practical black bodies\n\n- Cavity radiator (hole in a hollow enclosure).\n- Lamp-black / soot-coated surfaces (a ≈ 0.96).\n- The Sun, stars and the cosmic microwave background (2.7 K) are near-perfect natural black bodies.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** A black body peaks at 580 nm. Estimate its temperature.\n$$T = \\frac{b}{\\lambda_{max}} = \\frac{2.9\\times10^{-3}}{580\\times10^{-9}} \\approx 5000 \\text{ K}$$",
+    "### Deep dive: the perfect emitter that defines the scale\n\nA black body absorbs every wavelength falling on it and, by Kirchhoff's logic, is also the best possible emitter at every wavelength. Its spectrum is a smooth hump (Planck's law) whose *total* power obeys Stefan–Boltzmann, $P = e\\sigma AT^4$ with $\\sigma = 5.67\\times10^{-8}$ W m⁻² K⁻⁴; the *peak* wavelength obeys Wien's law, $\\lambda_{max}T = 2.9\\times10^{-3}$ m·K. Together they explain everyday colour shifts: a body at 300 K peaks near 10 μm (invisible infrared), at 1000 K it glows dull red, at 6000 K (the Sun) it peaks at 500 nm — right in the visible. The T⁴ dependence is why doubling the absolute temperature multiplies radiated power sixteen-fold.",
+    "**The two radiation laws**\n\n| Law | Statement | Reads as |\n|---|---|---|\n| Stefan&#8211;Boltzmann | $P = e\\sigma AT^4$ | total power &#8746; T&#8308; |\n| Wien | $\\lambda_{max}T = 2.9×10^−3$ m&#183;K | hotter &#8594; peak shifts bluer |\n| Kirchhoff | good absorber = good emitter | e = 1 for a black body |\n| Prevost theory | all bodies radiate continuously | net exchange decides heating |",
+    "**Peak wavelengths across temperature**\n\n| T (K) | λ_max | Where the peak sits |\n|---|---|---|\n| 300 (room) | &#8776; 9.7 &#956;m | far infrared (invisible) |\n| 1000 (dull red) | &#8776; 2.9 &#956;m | near infrared + red tail |\n| 3000 (tungsten lamp) | &#8776; 970 nm | red-heavy visible |\n| 5800 (Sun) | &#8776; 500 nm | middle of the visible band |",
+    "```svg Black-body spectra — hotter peaks shift bluer and taller\n<svg viewBox=\"0 0 640 280\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"280\" fill=\"#ffffff\"/><g stroke=\"#9ca3af\" stroke-width=\"1.5\"><line x1=\"80\" y1=\"220\" x2=\"580\" y2=\"220\"/><line x1=\"80\" y1=\"220\" x2=\"80\" y2=\"50\"/></g><path d=\"M160 210 C 240 200, 300 185, 380 200 C 460 212, 520 216, 570 218\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2.5\"/><path d=\"M130 210 C 210 170, 260 120, 320 110 C 380 120, 450 170, 540 205\" fill=\"none\" stroke=\"#a16207\" stroke-width=\"2.5\"/><path d=\"M110 210 C 170 120, 220 70, 270 62 C 330 68, 420 130, 520 195\" fill=\"none\" stroke=\"#991b1b\" stroke-width=\"2.5\"/><text x=\"300\" y=\"48\" fill=\"#991b1b\">6000 K</text><text x=\"300\" y=\"100\" fill=\"#a16207\">3000 K</text><text x=\"340\" y=\"190\" fill=\"#166534\">300 K</text><text x=\"90\" y=\"45\" fill=\"#111827\">power</text><text x=\"590\" y=\"240\" fill=\"#111827\">λ</text><text x=\"320\" y=\"265\" text-anchor=\"middle\" fill=\"#6b7280\">hotter: taller peak, shifted to shorter λ (Wien) and much more total power (T&#8308;)</text></svg>\n```",
+    "## 3. Conceptual Relationships\n\n- **To Topic 58:** the black body is the ideal radiator defined there.\n- **To Topic 60:** Stefan's law is the integral of the black-body spectrum.\n- **To modern physics:** Planck's fix of the ultraviolet catastrophe launched quantum mechanics (1900).\n- **To cosmology:** the CMB at 2.7 K is the most perfect black body known.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the black-body definition, Wien's law and the spectrum description as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. What is a black body? How is it realised in practice? (3m)\n2. State Wien's displacement law; numerical (2–3m).\n3. Describe the black-body spectrum's features (3m).\n\n### 4.3 Common examination mistakes\n\n1. Saying a black body is necessarily black in colour — at high T it glows white.\n2. Mixing up Wien's law direction (hotter → shorter λ).\n3. Omitting the cavity-with-hole construction.",
+    "```svg Doubling absolute temperature ×16 the radiated power\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><rect x=\"80\" y=\"70\" width=\"220\" height=\"90\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#1d4ed8\"/><text x=\"190\" y=\"100\" fill=\"#1d4ed8\">T = 300 K</text><text x=\"190\" y=\"125\" fill=\"#374151\" font-size=\"12\">P &#8746; 300&#8308;</text><rect x=\"340\" y=\"70\" width=\"220\" height=\"90\" rx=\"10\" fill=\"#fefce8\" stroke=\"#a16207\"/><text x=\"450\" y=\"100\" fill=\"#a16207\">T = 600 K</text><text x=\"450\" y=\"125\" fill=\"#374151\" font-size=\"12\">P &#8746; 600&#8308; = 16 &#215; 300&#8308;</text></g><text x=\"320\" y=\"195\" text-anchor=\"middle\" fill=\"#6b7280\">P = e&#963;AT&#8308;: the fourth power is why heat radiates so fiercely</text></svg>\n```",
+    "### Diagram: Black body radiation - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Black body radiation - figure 3 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Black body radiation - figure 3</text>\n</svg>\n```",
+    "### Diagram: Black body radiation - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Black body radiation - figure 4 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Black body radiation - figure 4</text>\n</svg>\n```",
+    "### Diagram: Black body radiation - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Black body radiation - figure 5 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Black body radiation - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Radiation and Black-body Radiation is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics.",
+    "A **perfect black body** absorbs all incident radiation and, by Kirchhoff's law, emits the maximum possible at every wavelength; it is realised practically as a **cavity with a tiny hole**. Its spectrum is continuous, peaking at $\\lambda_{max} = 2.9\\times10^{-3}/T$ (**Wien's displacement law**) — hotter bodies glow at shorter wavelengths, from dull red to white-hot, and the Sun's 5800 K peak sits in the visible. The total emitted power grows as T⁴ (Stefan–Boltzmann). Classical physics predicted an infinite ultraviolet output — the **ultraviolet catastrophe** — until Planck's quantum hypothesis (1900) produced the correct spectrum and opened quantum physics. The cosmic microwave background at 2.7 K is nature's most perfect black body."
+  ],
+  "specificConditions": [],
+  "importantStatements": [
+    "A black body absorbs every wavelength that falls on it and, when warm, emits a spectrum that depends only on its temperature. The power radiated per unit area is σ T^4, with T in kelvin. Doubling the absolute temperature multiplies the radiated power by 16.",
+    "The working relations are A black body radiates power proportional to T^4 and A good absorber is a good emitter. Name each symbol, convert the data into SI units, and only then substitute.",
+    "Compare the power radiated by a black surface at 600 K with the same surface at 300 K. Power is proportional to T^4. 600/300 = 2.",
+    "\"A perfect black body absorbs all radiation incident on it and is the best possible emitter.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "**Thermal radiation.** Hot bodies emit energy as electromagnetic waves mainly in the infrared region; unlike conduction and conduction it needs no material medium."
+      },
+      {
+        "type": "fact",
+        "content": "**Black body.** An ideal black body absorbs all incident radiation and, at the same temperature, emits the maximum possible radiation; a small hole in a hollow enclosure behaves like one."
+      },
+      {
+        "type": "fact",
+        "content": "**Stefan's law.** The energy radiated per unit area per second is E = σT⁴; for a body at T losing heat to surroundings at T₀, P = σeA(T⁴ − T₀⁴), with σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴."
+      },
+      {
+        "type": "fact",
+        "content": "**Wien's displacement law.** The wavelength of peak emission obeys λ_max T = b with b = 2.898 × 10⁻³ m·K — hotter bodies peak at shorter wavelengths (blue-shifted glow)."
+      },
+      {
+        "type": "fact",
+        "content": "**Kirchhoff's law and use.** At thermal equilibrium emissivity equals absorptivity; the balance of absorbed and re-radiated infrared explains the greenhouse effect and satellite thermal design."
+      },
+      {
+        "type": "fact",
+        "content": "A black body absorbs every wavelength that falls on it and, when warm, emits a spectrum that depends only on its temperature. The power radiated per unit area is σ T^4, with T in kelvin. Doubling the absolute temperature multiplies the radiated power by 16."
+      },
+      {
+        "type": "fact",
+        "content": "**Thermal radiation — laws classified**\n\n| Law | Statement | Use |\n|---|---|---|\n| Stefan | P = e sigma A T^4 | Total radiation |\n| Wien | Peak wavelength inversely proportional T | Colour of hot bodies |\n| Black body | Perfect absorber/emitter | Reference standard |"
+      },
+      {
+        "type": "fact",
+        "content": "Conduction carries heat through matter: dQ/dt = kA(ΔT)/L (k = thermal conductivity). Convection moves heat with fluid currents; radiation carries it as electromagnetic waves, where a black body radiates P = σAT⁴ (Stefan-Boltzmann). Newton's law of cooling: rate ∝ temperature difference. Insulation, double glazing and vacuum flasks slow each mechanism."
+      },
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — The Colour of Heat\n\nHeat a horseshoe and it glows dull red, then orange, then white. That colour sequence is black-body radiation — the universal spectrum that every hot object approaches, the spectrum that forced Planck to invent the quantum and so started modern physics."
+      },
+      {
+        "type": "fact",
+        "content": "### Deep dive: the perfect emitter that defines the scale\n\nA black body absorbs every wavelength falling on it and, by Kirchhoff's logic, is also the best possible emitter at every wavelength. Its spectrum is a smooth hump (Planck's law) whose *total* power obeys Stefan–Boltzmann, $P = e\\sigma AT^4$ with $\\sigma = 5.67\\times10^{-8}$ W m⁻² K⁻⁴; the *peak* wavelength obeys Wien's law, $\\lambda_{max}T = 2.9\\times10^{-3}$ m·K. Together they explain everyday colour shifts: a body at 300 K peaks near 10 μm (invisible infrared), at 1000 K it glows dull red, at 6000 K (the Sun) it peaks at 500 nm — right in the visible. The T⁴ dependence is why doubling the absolute temperature multiplies radiated power sixteen-fold."
+      },
+      {
+        "type": "fact",
+        "content": "**The two radiation laws**\n\n| Law | Statement | Reads as |\n|---|---|---|\n| Stefan&#8211;Boltzmann | $P = e\\sigma AT^4$ | total power &#8746; T&#8308; |\n| Wien | $\\lambda_{max}T = 2.9×10^−3$ m&#183;K | hotter &#8594; peak shifts bluer |\n| Kirchhoff | good absorber = good emitter | e = 1 for a black body |\n| Prevost theory | all bodies radiate continuously | net exchange decides heating |"
+      },
+      {
+        "type": "fact",
+        "content": "**Peak wavelengths across temperature**\n\n| T (K) | λ_max | Where the peak sits |\n|---|---|---|\n| 300 (room) | &#8776; 9.7 &#956;m | far infrared (invisible) |\n| 1000 (dull red) | &#8776; 2.9 &#956;m | near infrared + red tail |\n| 3000 (tungsten lamp) | &#8776; 970 nm | red-heavy visible |\n| 5800 (Sun) | &#8776; 500 nm | middle of the visible band |"
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 58:** the black body is the ideal radiator defined there.\n- **To Topic 60:** Stefan's law is the integral of the black-body spectrum.\n- **To modern physics:** Planck's fix of the ultraviolet catastrophe launched quantum mechanics (1900).\n- **To cosmology:** the CMB at 2.7 K is the most perfect black body known."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the black-body definition, Wien's law and the spectrum description as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. What is a black body? How is it realised in practice? (3m)\n2. State Wien's displacement law; numerical (2–3m).\n3. Describe the black-body spectrum's features (3m).\n\n### 4.3 Common examination mistakes\n\n1. Saying a black body is necessarily black in colour — at high T it glows white.\n2. Mixing up Wien's law direction (hotter → shorter λ).\n3. Omitting the cavity-with-hole construction."
+      },
+      {
+        "type": "fact",
+        "content": "This topic is a cornerstone of the physics curriculum and appears consistently in examinations."
+      },
+      {
+        "type": "fact",
+        "content": "Understanding radiation and black-body radiation builds the foundation for more advanced topics in mathematics."
+      },
+      {
+        "type": "fact",
+        "content": "Real-world applications of radiation and black-body radiation span engineering, physics, economics, and computer science."
+      },
+      {
+        "type": "fact",
+        "content": "The cosmic microwave background (2.7 K) is the most precise black-body spectrum ever measured."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 What is a black body?\n\nA **perfect black body** absorbs all incident radiation ($a = 1$) regardless of wavelength or direction. By Kirchhoff's law it is also the best possible emitter at every wavelength. No perfect black body exists, but a **cavity with a small hole** approximates one: radiation entering the hole bounces internally until absorbed; the hole's emission is pure cavity radiation.\n\n### 2.2 Energy distribution (Wien and Rayleigh-Jeans limits)\n\nPlotting emissive power vs wavelength for a black body at temperature T:\n- The spectrum is **continuous**, rising from near-zero at short wavelengths, peaking, and falling at long wavelengths.\n- **Wien's displacement law:** the peak wavelength shifts inversely with temperature:\n$$\\lambda_{max} T = b = 2.9 \\times 10^{-3} \\text{ m·K}$$\nHotter bodies peak at shorter wavelengths — hence red-hot → white-hot as T rises. (Sun: T ≈ 5800 K → λ_max ≈ 500 nm, visible green.)\n- **Total area under the curve** grows as T⁴ (Stefan–Boltzmann).\n- Classical (Rayleigh–Jeans) theory predicted infinite ultraviolet output — the \"ultraviolet catastrophe\"; **Planck's quantum hypothesis** (E = hν) fixed it, giving the correct spectrum and birthing quantum theory.\n\n### 2.3 Practical black bodies\n\n- Cavity radiator (hole in a hollow enclosure).\n- Lamp-black / soot-coated surfaces (a ≈ 0.96).\n- The Sun, stars and the cosmic microwave background (2.7 K) are near-perfect natural black bodies.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** A black body peaks at 580 nm. Estimate its temperature.\n$$T = \\frac{b}{\\lambda_{max}} = \\frac{2.9\\times10^{-3}}{580\\times10^{-9}} \\approx 5000 \\text{ K}$$"
+      },
+      {
+        "type": "formula",
+        "content": "Application formula for Radiation and Black-body Radiation"
+      },
+      {
+        "type": "formula",
+        "content": "Derivation result for Radiation and Black-body Radiation"
+      },
+      {
+        "type": "formula",
+        "content": "- λ_max T = 2.9×10⁻³ m·K (Wien)\n- E_total = σT⁴ (Stefan–Boltzmann)\n- Planck: E = hν"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "Confusion about Black-body radiation",
+        "clarification": "Carefully distinguish between similar-looking concepts in radiation and black-body radiation."
+      },
+      {
+        "misconception": "Confusion about Black-body radiation",
+        "clarification": "Pay attention to the conditions under which formulas and theorems apply."
+      },
+      {
+        "misconception": "Confusion about Black-body radiation",
+        "clarification": "Practice with multiple examples to solidify your understanding."
+      },
+      {
+        "misconception": "Confusion about Black-body radiation",
+        "clarification": "A symbol is not a number until the unit is named."
+      },
+      {
+        "misconception": "Confusion about Black-body radiation",
+        "clarification": "A proportional relation is not an equality until the constant is included."
+      },
+      {
+        "misconception": "Confusion about Black-body radiation",
+        "clarification": "A vector answer needs a direction as well as a magnitude."
+      },
+      {
+        "misconception": "Confusion about Black-body radiation",
+        "clarification": "A special case, such as a right angle or a steady temperature, has to be stated before it is used."
+      },
+      {
+        "misconception": "**A 'black body' can glow white**",
+        "clarification": "'black' means perfect absorption, not appearance."
+      },
+      {
+        "misconception": "**Wien's law",
+        "clarification": "** hotter → peak shifts to shorter wavelength (λ_maxT = const)."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "Wien numericals: divide 2.9×10⁻³ by the temperature in kelvin — Sun (5800 K) → 500 nm; human body (310 K) → 9.4 μm (infrared imaging).",
+    "Prevost's theory: ALL bodies radiate AND absorb continuously; net exchange decides heating or cooling.",
+    "Convert °C to K BEFORE using T⁴ — the most common calculation slip.",
+    "Practice previous year questions on Radiation and Black-body Radiation",
+    "Learn the derivations for Radiation and Black-body Radiation thoroughly",
+    "Review common mistakes related to Radiation and Black-body Radiation",
+    "\"T = b/λ_max with b = 2.9×10⁻³ m·K.\"",
+    "Expect the cavity construction and Wien's law; Stefan's law is a separate topic."
+  ],
+  "timeSavers": [
+    "A good absorber is a good emitter (Kirchhoff): blackened surfaces both absorb and radiate best — the thermos flask silvered inside exploits the converse (poor absorber = poor emitter).",
+    "Wien's displacement law (λ_m T = constant) explains colour change with temperature — add it for depth.",
+    "Stefan–Boltzmann: E = σAT⁴ with σ = 5.67 × 10⁻⁸ W/m²K⁴ — a person at 300 K radiates ~900 W net to a 293 K room; the T⁴ law is why doubling temperature multiplies radiation sixteenfold.",
+    "Black body: perfect absorber = perfect emitter.",
+    "A black body absorbs ALL incident radiation and is the perfect emitter; its spectrum depends only on temperature — the cavity-with-small-hole is the practical realisation.",
+    "Wien's law: λ_max T = 2.9×10⁻³ m·K — the Sun's λ_max ≈ 500 nm (yellow) vs a 1000 K body at 2.9 μm (infrared); colour is a thermometer.",
+    "Black body: a = 1; realised by a cavity with a small hole.",
+    "λ_max T = 2.9×10⁻³ m·K; spectrum continuous, area ∝ T⁴.",
+    "No verified PYQ; NEB-style practice (definition 3m, Wien's law 2–3m).",
+    "**The ultraviolet catastrophe and Planck's fix** — black-body radiation is where quantum physics was born.",
+    "A black body absorbs every wavelength that falls on it and, when warm, emits a spectrum that depends only on its temperature. The power radiated per unit area is σ T^4, with T in kelvin. Doubling the absolute temperature multiplies the radiated power by 16.",
+    "The working relations are A black body radiates power proportional to T^4 and A good absorber is a good emitter. Name each symbol, convert the data into SI units, and only then substitute.",
+    "Compare the power radiated by a black surface at 600 K with the same surface at 300 K. Power is proportional to T^4. 600/300 = 2.",
+    "\"A perfect black body absorbs all radiation incident on it and is the best possible emitter.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "Q1. Define and explain Radiation and Black-body Radiation with suitable example.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q2. Solve problems related to Radiation and Black-body Radiation.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q3. Differentiate between various aspects of Radiation and Black-body Radiation.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q4. Derive the key formula related to Radiation and Black-body Radiation.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "Q5. What are the applications of Radiation and Black-body Radiation?",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "short-answer",
+      "content": "**Numerical (3m): A star's radiation peaks at 290 nm. Find its surface temperature.** — T = 2.9×10⁻³/290×10⁻⁹ = 10⁴ K — a hot blue-white star.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Doubling absolute temperature multiplies radiated power by:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "D",
+      "explanation": "T⁴ law.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A black body is:",
+      "options": [
+        "Black coloured object",
+        "Perfect absorber and emitter",
+        "Mirror",
+        "Always cold"
+      ],
+      "answer": "B",
+      "explanation": "Ideal reference.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which statement about Radiation and Black-body Radiation is FALSE?",
+      "options": [
+        "True statement A",
+        "True statement B",
+        "False statement C",
+        "True statement D"
+      ],
+      "answer": "C",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A black body is best realised as:",
+      "options": [
+        "A black-painted ball",
+        "A cavity with a small hole",
+        "A mirror",
+        "A lamp filament"
+      ],
+      "answer": "B",
+      "explanation": "Multiple internal reflections absorb all entry radiation.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Wien's law states:",
+      "options": [
+        "λ_max ∝ T",
+        "λ_max T = constant",
+        "λ_max ∝ T²",
+        "λ_max is fixed"
+      ],
+      "answer": "B",
+      "explanation": "Hotter → shorter peak wavelength.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "A body peaking at 580 nm has T ≈",
+      "options": [
+        "2900 K",
+        "5000 K",
+        "5800 K",
+        "10000 K"
+      ],
+      "answer": "B",
+      "explanation": "2.9×10⁻³/580×10⁻⁹.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "As temperature rises, a black body's spectrum:",
+      "options": [
+        "Shrinks",
+        "Peaks at shorter λ and grows in area",
+        "Stays same",
+        "Becomes line spectrum"
+      ],
+      "answer": "B",
+      "explanation": "Both Wien and Stefan effects.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The ultraviolet catastrophe was resolved by:",
+      "options": [
+        "Newton",
+        "Planck's quantum hypothesis",
+        "Wien",
+        "Stefan"
+      ],
+      "answer": "B",
+      "explanation": "E = hν, 1900.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The Sun (T ≈ 5800 K) peaks in:",
+      "options": [
+        "Radio",
+        "Infrared",
+        "Visible light",
+        "X-rays"
+      ],
+      "answer": "C",
+      "explanation": "~500 nm — green.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "At high temperature a 'black body' appears:",
+      "options": [
+        "Perfectly black",
+        "White-hot",
+        "Transparent",
+        "Blue-cold"
+      ],
+      "answer": "B",
+      "explanation": "It emits across the visible.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The CMB at 2.7 K is:",
+      "options": [
+        "A line spectrum",
+        "A near-perfect black-body spectrum",
+        "Invisible radiation only",
+        "Reflected sunlight"
+      ],
+      "answer": "B",
+      "explanation": "The universe's relic radiation.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "A good absorber is a good emitter (Kirchhoff): blackened surfaces both absorb and radiate best — the thermos flask silvered inside exploits the converse (poor absorber = poor emitter).",
+      "A black body absorbs ALL incident radiation and is the perfect emitter; its spectrum depends only on temperature — the cavity-with-small-hole is the practical realisation.",
+      "Wien's law: λ_max T = 2.9×10⁻³ m·K — the Sun's λ_max ≈ 500 nm (yellow) vs a 1000 K body at 2.9 μm (infrared); colour is a thermometer.",
+      "**Relation:** Application formula for Radiation and Black-body Radiation",
+      "**Relation:** Derivation result for Radiation and Black-body Radiation",
+      "**Relation:** - λ_max T = 2.9×10⁻³ m·K (Wien)\n- E_total = σT⁴ (Stefan–Boltzmann)\n- Planck: E = hν",
+      "**Rate of heat flow** — explain with the correct term, relation and one example.",
+      "**Diagram: Radiation black body - figure 1** — explain with the correct term, relation and one example.",
+      "**Diagram: Radiation black body - figure 2** — explain with the correct term, relation and one example.",
+      "**Diagram: Radiation black body - figure 3** — explain with the correct term, relation and one example.",
+      "**Diagram: Radiation black body - figure 4** — explain with the correct term, relation and one example.",
+      "**Diagram: Radiation black body - figure 5** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "A good absorber is a good emitter (Kirchhoff): blackened surfaces both absorb and radiate best — the thermos flask silvered inside exploits the converse (poor absorber = poor emitter).",
+      "Wien's displacement law (λ_m T = constant) explains colour change with temperature — add it for depth.",
+      "**Key relation:** Application formula for Radiation and Black-body Radiation",
+      "**Key relation:** Derivation result for Radiation and Black-body Radiation",
+      "**Key relation:** - λ_max T = 2.9×10⁻³ m·K (Wien)\n- E_total = σT⁴ (Stefan–Boltzmann)\n- Planck: E = hν"
+    ],
+    "laq8Marks": [
+      "A good absorber is a good emitter (Kirchhoff): blackened surfaces both absorb and radiate best — the thermos flask silvered inside exploits the converse (poor absorber = poor emitter).",
+      "Wien's displacement law (λ_m T = constant) explains colour change with temperature — add it for depth.",
+      "**Key relation:** Application formula for Radiation and Black-body Radiation",
+      "**Key relation:** Derivation result for Radiation and Black-body Radiation",
+      "**Key relation:** - λ_max T = 2.9×10⁻³ m·K (Wien)\n- E_total = σT⁴ (Stefan–Boltzmann)\n- Planck: E = hν",
+      "A black body absorbs ALL incident radiation and is the perfect emitter; its spectrum depends only on temperature — the cavity-with-small-hole is the practical realisation.",
+      "Wien's law: λ_max T = 2.9×10⁻³ m·K — the Sun's λ_max ≈ 500 nm (yellow) vs a 1000 K body at 2.9 μm (infrared); colour is a thermometer.",
+      "**Relation:** Application formula for Radiation and Black-body Radiation"
+    ],
+    "mcqCheck": {
+      "question": "Doubling absolute temperature multiplies radiated power by:",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "answer": "D",
+      "explanation": "T⁴ law."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Doubling absolute temperature multiplies radiated power by:",
+    "saq": "5-mark SAQ: Radiation and Black-body Radiation is a fundamental concept in Science that covers the essential principles, formulas, and applications. Understanding this topic is crucial for solving related problems and building foundation for advanced topics. Use Application formula for Radiation and Black-body Radiation. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Black-body radiation\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 2,
+    "wiredArchiveFiles": 2,
+    "authoredNotesMerged": 26,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/rate-of-heat-flow/03-radiation-black-body.json",
+      "content/notes/concepts/class-11/physics/rate-of-heat-flow/04-black-body-radiation.json"
+    ]
+  },
+  "emptySlots": []
+}

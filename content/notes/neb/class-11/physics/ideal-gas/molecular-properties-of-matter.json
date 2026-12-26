@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 2,
+  "format": "neb-class-11-topic-v2",
+  "classSlug": "class-11-notes",
+  "subject": "physics",
+  "unitId": "ideal-gas",
+  "unitTitle": "Ideal Gas",
+  "topicSlug": "molecular-properties-of-matter",
+  "topicTitle": "Molecular properties of matter",
+  "syllabusOrder": 62,
+  "neb": {
+    "priorityScore": 69,
+    "priorityTier": "medium",
+    "priorityRankInSubject": 0,
+    "unitHours": 8,
+    "estimatedUnitMarks": 5,
+    "verifiedOfficialGridMarks": false,
+    "contentArea": "Heat and Thermodynamics",
+    "contentAreaMarks": 15,
+    "relevance": 100,
+    "pyqEvidenceScore": 28,
+    "askingPattern": "Group B SAQ (5 marks)",
+    "questionNumbers": "Group B SAQ (5 marks)",
+    "cognitiveLevels": "Understanding · Applying",
+    "paperPattern": "Group A 11×1 MCQ (11) · Group B 8×5 SAQ (40) · Group C 3×8 LAQ (24)",
+    "cognitiveDistribution": "15% Remembering · 25% Understanding · 30% Applying · 30% Higher Ability",
+    "markingRemarks": "1 mark per expected element; 2 OR in SAQ, 1 OR in LAQ; 2.4 min/mark; pass 27/75 theory + 10/25 internal"
+  },
+  "wiredSources": {
+    "conceptFiles": [
+      "content/notes/concepts/class-11/physics/ideal-gas/02-molecular-properties-of-matter.json"
+    ],
+    "noteArchives": [
+      "ideal-gas/02-molecular-properties-of-matter.json"
+    ],
+    "canonicalTopicHref": "/class-11-notes/physics/chapters/ideal-gas/topics/molecular-properties-of-matter",
+    "legendHref": "/legend/class-11-notes/physics/ideal-gas/molecular-properties-of-matter",
+    "exercisesHref": "/class-11-notes/physics/chapters/ideal-gas/topics/molecular-properties-of-matter/exercises"
+  },
+  "notes": [
+    "## 1. Topic Introduction — Matter Made of Molecules\n\nEverything around you is a swarm of molecules: in solids they vibrate in place, in liquids they slide past each other, in gases they fly freely. Molecular properties — size, number, spacing, intermolecular forces — explain the three states of matter from one picture.",
+    "## 2. Fundamental Concepts\n\n### 2.1 Molecular picture of matter\n\n- Matter consists of a very large number of molecules ($N_A = 6.022 \\times 10^{23}$ per mole) separated by spaces.\n- Molecules attract each other with forces that vary strongly with separation: negligible far apart, strong at close range (attractive, then strongly repulsive below ~10⁻¹⁰ m).\n- Molecules are in ceaseless random motion; the motion's character defines the state.\n\n### 2.2 The three states compared\n\n| Property | Solid | Liquid | Gas |\n|---|---|---|---|\n| Molecular spacing | Tightest (~10⁻¹⁰ m) | Intermediate | ~10× larger |\n| Motion | Vibration about fixed positions | Vibration + translation (sliding) | Rapid random translation |\n| Forces | Strong (lattice) | Moderate | Negligible |\n| Shape/Volume | Fixed/fixed | Fixed volume, takes container shape | Fills any container |\n| Compressibility | Negligible | Very small | Large |\n\n### 2.3 Molecular size and number (orders of magnitude)\n\n- A water molecule: ~3×10⁻¹⁰ m across; one drop of water holds ~10²¹ molecules.\n- Avogadro's number $N_A = 6.022\\times10^{23}$ /mol links microscopic and macroscopic: $n = N/N_A$.\n- Mean free path of air molecules at STP: ~10⁻⁷ m — a molecule travels ~100 molecular diameters between collisions.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** How many molecules are in 2 g of hydrogen (H₂, M = 2 g/mol)?\n$n = 1$ mol → $N = nN_A = 6.022 \\times 10^{23}$ molecules.\n\n**Q (NEB-style):** Estimate the number of molecules in 1 cm³ of an ideal gas at STP (Loschmidt number).\n$n = \\frac{PV}{RT} = \\frac{1.013\\times10^5 \\times 10^{-6}}{8.31 \\times 273} = 4.47\\times10^{-8}$ mol → $N = 2.7 \\times 10^{19}$ molecules/cm³.",
+    "## 3. Conceptual Relationships\n\n- **To Topic 63:** the kinetic model quantifies the molecular motion into pressure and temperature.\n- **To Elasticity (Unit 8):** interatomic forces' linear region is Hooke's law.\n- **To latent heat (Unit 11):** phase changes are changes in intermolecular potential energy.",
+    "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the molecular description, state comparisons and molecule-count numericals as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Describe the molecular model of solids, liquids and gases (3m).\n2. Compute the number of molecules in a given mass (2m).\n3. Role of intermolecular forces in the three states (2m).\n\n### 4.3 Common examination mistakes\n\n1. Forgetting to halve the molar mass for diatomic molecules (H₂, O₂).\n2. Confusing Avogadro's number (per mole) with the number of molecules in a sample.\n3. Claiming gas molecules exert large forces on each other — they are negligible except in collisions.",
+    "```svg Solid, liquid, gas — molecular arrangement\n<svg viewBox=\"0 0 640 220\" font-family=\"Segoe UI\" font-size=\"13\"><rect x=\"0\" y=\"0\" width=\"640\" height=\"220\" fill=\"#ffffff\"/><g text-anchor=\"middle\"><g fill=\"#1d4ed8\"><circle cx=\"110\" cy=\"80\" r=\"7\"/><circle cx=\"140\" cy=\"80\" r=\"7\"/><circle cx=\"170\" cy=\"80\" r=\"7\"/><circle cx=\"110\" cy=\"110\" r=\"7\"/><circle cx=\"140\" cy=\"110\" r=\"7\"/><circle cx=\"170\" cy=\"110\" r=\"7\"/><circle cx=\"110\" cy=\"140\" r=\"7\"/><circle cx=\"140\" cy=\"140\" r=\"7\"/><circle cx=\"170\" cy=\"140\" r=\"7\"/></g><text x=\"140\" y=\"180\" fill=\"#1d4ed8\">solid: fixed lattice</text><g fill=\"#a16207\"><circle cx=\"310\" cy=\"85\" r=\"7\"/><circle cx=\"350\" cy=\"105\" r=\"7\"/><circle cx=\"320\" cy=\"125\" r=\"7\"/><circle cx=\"365\" cy=\"85\" r=\"7\"/><circle cx=\"335\" cy=\"70\" r=\"7\"/></g><text x=\"340\" y=\"180\" fill=\"#a16207\">liquid: close, mobile</text><g fill=\"#991b1b\"><circle cx=\"510\" cy=\"75\" r=\"7\"/><circle cx=\"570\" cy=\"95\" r=\"7\"/><circle cx=\"530\" cy=\"125\" r=\"7\"/><circle cx=\"585\" cy=\"140\" r=\"7\"/><circle cx=\"500\" cy=\"150\" r=\"7\"/></g><text x=\"545\" y=\"180\" fill=\"#991b1b\">gas: far, fast</text></g></svg>\n```",
+    "## Ideal gas",
+    "An ideal gas has negligible molecular volume and no intermolecular forces. Its state obeys PV = nRT (R ≈ 8.314 J/mol·K). Boyle's law: P∝1/V at constant T; Charles': V∝T at constant P; Gay-Lussac's: P∝T at constant V; Avogadro: V∝n. Kinetic theory links temperature to average kinetic energy: KE = (3/2)kT per molecule. Real gases deviate at high pressure and low temperature.",
+    "### Diagram: Molecular properties of matter - figure 2\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Molecular properties of matter - figure 2 axes sketch\">\n\n  <line x1=\"60\" y1=\"250\" x2=\"540\" y2=\"250\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <line x1=\"60\" y1=\"250\" x2=\"60\" y2=\"40\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"275\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1a202c\" font-family=\"Georgia, serif\">independent quantity</text>\n  <text x=\"22\" y=\"150\" font-size=\"13\" fill=\"#1a202c\" transform=\"rotate(-90 22 150)\" font-family=\"Georgia, serif\">dependent quantity</text>\n  <polyline points=\"80,220 180,190 280,120 380,90 460,60\" fill=\"none\" stroke=\"#2b6cb0\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"70\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">typical relation</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Molecular properties of matter - figure 2</text>\n</svg>\n```",
+    "### Diagram: Molecular properties of matter - figure 3\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Molecular properties of matter - figure 3 cause and effect\">\n<rect x=\"70\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">given</text>\n  <rect x=\"250\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"320\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">law</text>\n  <rect x=\"430\" y=\"58\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"500\" y=\"85\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">equation</text>\n  <rect x=\"70\" y=\"168\" width=\"140\" height=\"44\" rx=\"8\" fill=\"#eef7f0\" stroke=\"#2f855a\" stroke-width=\"2\"/>\n  <text x=\"140\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">result</text>\n  <polyline points=\"210,80 230,80 230,80 244,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"244,80 236,75 236,85\" fill=\"#4a5568\"/>\n  <polyline points=\"390,80 410,80 410,80 424,80\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"424,80 416,75 416,85\" fill=\"#4a5568\"/>\n  <polyline points=\"570,80 320,80 320,190 64,190\" fill=\"none\" stroke=\"#4a5568\" stroke-width=\"2\"/>\n  <polygon points=\"64,190 56,185 56,195\" fill=\"#4a5568\"/>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Molecular properties of matter - figure 3</text>\n</svg>\n```",
+    "### Diagram: Molecular properties of matter - figure 4\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Molecular properties of matter - figure 4 summary table\">\n<rect x=\"60\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">quantity</text>\n  <rect x=\"220\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">symbol</text>\n  <rect x=\"380\" y=\"60\" width=\"160\" height=\"34\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#1a202c\" font-family=\"Georgia, serif\">SI unit</text>\n  <rect x=\"60\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">force</text>\n  <rect x=\"220\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">F</text>\n  <rect x=\"380\" y=\"94\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"114\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">newton</text>\n  <rect x=\"60\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">energy</text>\n  <rect x=\"220\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">E</text>\n  <rect x=\"380\" y=\"126\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"146\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">joule</text>\n  <rect x=\"60\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"140\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">power</text>\n  <rect x=\"220\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"300\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">P</text>\n  <rect x=\"380\" y=\"158\" width=\"160\" height=\"32\" fill=\"#ffffff\" stroke=\"#cbd5e0\" stroke-width=\"1\"/>\n  <text x=\"460\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1a202c\" font-family=\"Georgia, serif\">watt</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Molecular properties of matter - figure 4</text>\n</svg>\n```",
+    "### Diagram: Molecular properties of matter - figure 5\n\n```svg\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 600 310\" role=\"img\" aria-label=\"Molecular properties of matter - figure 5 labelled sketch\">\n<ellipse cx=\"300\" cy=\"150\" rx=\"55\" ry=\"55\" fill=\"#e8f0fb\" stroke=\"#2b6cb0\" stroke-width=\"2\"/>\n  <text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">system</text>\n  <line x1=\"300.0\" y1=\"95.0\" x2=\"300.0\" y2=\"20.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"95.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">direction</text>\n  <line x1=\"355.0\" y1=\"150.0\" x2=\"430.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"355.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"430.0\" y=\"154.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">magnitude</text>\n  <line x1=\"300.0\" y1=\"205.0\" x2=\"300.0\" y2=\"280.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"300.0\" cy=\"205.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"300.0\" y=\"284.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">surface</text>\n  <line x1=\"245.0\" y1=\"150.0\" x2=\"170.0\" y2=\"150.0\" stroke=\"#718096\" stroke-width=\"1.5\"/>\n  <circle cx=\"245.0\" cy=\"150.0\" r=\"3\" fill=\"#4a5568\"/>\n  <text x=\"170.0\" y=\"154.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#1a202c\" font-family=\"Georgia, serif\">observer</text>\n  <text x=\"300\" y=\"296\" text-anchor=\"middle\" font-size=\"12\" fill=\"#4a5568\" font-family=\"Georgia, serif\">Molecular properties of matter - figure 5</text>\n</svg>\n```"
+  ],
+  "summary": [
+    "Matter is a swarm of molecules: ~10²³ of them per mole ($N_A = 6.022\\times10^{23}$), each ~10⁻¹⁰ m across, attracting strongly at close range and repelling fiercely below that. The **state of matter** is set by spacing and force balance: solids vibrate about fixed lattice sites (fixed shape), liquids slide past neighbours (fixed volume, fluid shape), gases fly nearly freely through ~10× wider spaces (compressible, container-filling). A drop of water holds ~10²¹ molecules; a cubic centimetre of air at STP holds 2.7×10¹⁹. The kinetic theory of the next topics turns this picture into pressure and temperature."
+  ],
+  "specificConditions": [
+    "**State-Dependent Molecular Spacing:** In gases, intermolecular spacing $\\gg$ molecular diameter ($\\sim 10\\times$); in liquids, spacing $\\approx$ molecular diameter; in solids, molecules are locked in a lattice. This spacing determines the dominant energy (KE in gases, PE in solids) and compressibility.",
+    "**Intermolecular vs Intramolecular Forces:** Intermolecular forces (van der Waals, H-bonding, dipole-dipole) are weak ($\\sim 1-100$ kJ/mol) and govern phase changes. Intramolecular (chemical) bonds are strong ($\\sim 100-1000$ kJ/mol) and govern molecular structure. Phase transitions break intermolecular bonds, not intramolecular ones.",
+    "**Mean Free Path $\\lambda \\propto 1/(n\\sigma)$:** The average distance between collisions $\\lambda = 1/(\\sqrt{2}n\\sigma)$ decreases with number density $n$ and collision cross-section $\\sigma$. At STP for air, $\\lambda \\approx 68$ nm; at low pressure (vacuum), $\\lambda$ can reach kilometers, enabling ballistic transport."
+  ],
+  "importantStatements": [
+    "\"Matter is composed of a large number of molecules separated by spaces and held by intermolecular forces.\""
+  ],
+  "legend": {
+    "keyFacts": [
+      {
+        "type": "fact",
+        "content": "## 1. Topic Introduction — Matter Made of Molecules\n\nEverything around you is a swarm of molecules: in solids they vibrate in place, in liquids they slide past each other, in gases they fly freely. Molecular properties — size, number, spacing, intermolecular forces — explain the three states of matter from one picture."
+      },
+      {
+        "type": "fact",
+        "content": "## 3. Conceptual Relationships\n\n- **To Topic 63:** the kinetic model quantifies the molecular motion into pressure and temperature.\n- **To Elasticity (Unit 8):** interatomic forces' linear region is Hooke's law.\n- **To latent heat (Unit 11):** phase changes are changes in intermolecular potential energy."
+      },
+      {
+        "type": "fact",
+        "content": "## 4. Exam Orientation and Previous Year Questions (NEB)\n\n### 4.1 Verified PYQs from the solved-paper bank\n\nNo verified PYQ for this exact topic in the bank. Practise the molecular description, state comparisons and molecule-count numericals as **NEB-style practice**.\n\n### 4.2 Likely question forms\n\n1. Describe the molecular model of solids, liquids and gases (3m).\n2. Compute the number of molecules in a given mass (2m).\n3. Role of intermolecular forces in the three states (2m).\n\n### 4.3 Common examination mistakes\n\n1. Forgetting to halve the molar mass for diatomic molecules (H₂, O₂).\n2. Confusing Avogadro's number (per mole) with the number of molecules in a sample.\n3. Claiming gas molecules exert large forces on each other — they are negligible except in collisions."
+      },
+      {
+        "type": "fact",
+        "content": "An ideal gas has negligible molecular volume and no intermolecular forces. Its state obeys PV = nRT (R ≈ 8.314 J/mol·K). Boyle's law: P∝1/V at constant T; Charles': V∝T at constant P; Gay-Lussac's: P∝T at constant V; Avogadro: V∝n. Kinetic theory links temperature to average kinetic energy: KE = (3/2)kT per molecule. Real gases deviate at high pressure and low temperature."
+      },
+      {
+        "type": "fact",
+        "content": "Air molecules at STP travel a mean free path of ~68 nm between collisions — colliding ~10⁹ times per second."
+      }
+    ],
+    "formulas": [
+      {
+        "type": "formula",
+        "content": "## 2. Fundamental Concepts\n\n### 2.1 Molecular picture of matter\n\n- Matter consists of a very large number of molecules ($N_A = 6.022 \\times 10^{23}$ per mole) separated by spaces.\n- Molecules attract each other with forces that vary strongly with separation: negligible far apart, strong at close range (attractive, then strongly repulsive below ~10⁻¹⁰ m).\n- Molecules are in ceaseless random motion; the motion's character defines the state.\n\n### 2.2 The three states compared\n\n| Property | Solid | Liquid | Gas |\n|---|---|---|---|\n| Molecular spacing | Tightest (~10⁻¹⁰ m) | Intermediate | ~10× larger |\n| Motion | Vibration about fixed positions | Vibration + translation (sliding) | Rapid random translation |\n| Forces | Strong (lattice) | Moderate | Negligible |\n| Shape/Volume | Fixed/fixed | Fixed volume, takes container shape | Fills any container |\n| Compressibility | Negligible | Very small | Large |\n\n### 2.3 Molecular size and number (orders of magnitude)\n\n- A water molecule: ~3×10⁻¹⁰ m across; one drop of water holds ~10²¹ molecules.\n- Avogadro's number $N_A = 6.022\\times10^{23}$ /mol links microscopic and macroscopic: $n = N/N_A$.\n- Mean free path of air molecules at STP: ~10⁻⁷ m — a molecule travels ~100 molecular diameters between collisions.\n\n### 2.4 Worked numerical\n\n**Q (NEB-style):** How many molecules are in 2 g of hydrogen (H₂, M = 2 g/mol)?\n$n = 1$ mol → $N = nN_A = 6.022 \\times 10^{23}$ molecules.\n\n**Q (NEB-style):** Estimate the number of molecules in 1 cm³ of an ideal gas at STP (Loschmidt number).\n$n = \\frac{PV}{RT} = \\frac{1.013\\times10^5 \\times 10^{-6}}{8.31 \\times 273} = 4.47\\times10^{-8}$ mol → $N = 2.7 \\times 10^{19}$ molecules/cm³."
+      },
+      {
+        "type": "formula",
+        "content": "- n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP"
+      }
+    ],
+    "definitions": [],
+    "confusions": [
+      {
+        "misconception": "**Moles vs molecules",
+        "clarification": "** divide mass by molar mass to get moles; multiply by N_A to get molecules."
+      },
+      {
+        "misconception": "**Diatomic masses",
+        "clarification": "** H₂ is 2 g/mol, O₂ is 32 g/mol — count both atoms."
+      }
+    ]
+  },
+  "examShortcuts": [
+    "N = (mass/M) × N_A: 4 g of helium (M = 4) is 1 mol = 6.022 × 10²³ atoms — molecule counting for gas-law problems runs through the mole, and the molar mass is the bridge.",
+    "The state-comparison table is the likely 3m answer format."
+  ],
+  "timeSavers": [
+    "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+    "Solids vibrate; liquids slide; gases fly freely.",
+    "rms speed of hydrogen vs oxygen at the same T differs by √16 = 4 — vivid comparison.",
+    "No verified PYQ; NEB-style practice (model 3m, molecule count 2m).",
+    "**One picture, three states:** spacing and force strength explain every macroscopic difference.",
+    "\"Matter is composed of a large number of molecules separated by spaces and held by intermolecular forces.\""
+  ],
+  "pyqPractice": [
+    {
+      "type": "short-answer",
+      "content": "**Numerical (2m): Find the number of molecules in 4 g of oxygen (O₂, M = 32 g/mol).** — n = 4/32 = 0.125 mol → N = 0.125 × 6.022×10²³ = 7.5×10²² molecules.",
+      "group": "Group B SAQ (5 marks)"
+    },
+    {
+      "type": "mcq",
+      "question": "Avogadro's number is:",
+      "options": [
+        "6.022×10²³ /mol",
+        "1.38×10⁻²³ J/K",
+        "8.31 J/mol·K",
+        "3×10⁸ m/s"
+      ],
+      "answer": "A",
+      "explanation": "Molecules per mole.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Gas molecules are separated by roughly how many molecular diameters?",
+      "options": [
+        "~1",
+        "~10",
+        "~1000",
+        "Zero"
+      ],
+      "answer": "B",
+      "explanation": "~10× spacing — hence compressibility.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "In solids, molecules mainly:",
+      "options": [
+        "Fly freely",
+        "Vibrate about fixed positions",
+        "Slide randomly",
+        "Disappear"
+      ],
+      "answer": "B",
+      "explanation": "Lattice vibration.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Intermolecular forces in an ideal gas are:",
+      "options": [
+        "Strong",
+        "Negligible except during collisions",
+        "Repulsive always",
+        "Zero at collisions"
+      ],
+      "answer": "B",
+      "explanation": "Idealisation of the kinetic model.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Molecules in 2 g of H₂ (M = 2 g/mol):",
+      "options": [
+        "3.01×10²³",
+        "6.022×10²³",
+        "1.2×10²⁴",
+        "6.022×10²¹"
+      ],
+      "answer": "B",
+      "explanation": "1 mol × N_A.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "The number of molecules per cm³ of gas at STP is about:",
+      "options": [
+        "2.7×10¹⁹",
+        "6.022×10²³",
+        "10⁶",
+        "10³⁰"
+      ],
+      "answer": "A",
+      "explanation": "Loschmidt number.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Which state is highly compressible?",
+      "options": [
+        "Solid",
+        "Liquid",
+        "Gas",
+        "Plasma only"
+      ],
+      "answer": "C",
+      "explanation": "Large empty spaces.",
+      "group": "Group A MCQ"
+    },
+    {
+      "type": "mcq",
+      "question": "Molecular size is of the order of:",
+      "options": [
+        "10⁻⁶ m",
+        "10⁻¹⁰ m",
+        "10⁻³ m",
+        "10⁻¹⁵ m"
+      ],
+      "answer": "B",
+      "explanation": "Ångström scale.",
+      "group": "Group A MCQ"
+    }
+  ],
+  "nebAnswerBlueprint": {
+    "oneMarkPoints": [
+      "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+      "Solids vibrate; liquids slide; gases fly freely.",
+      "**One picture, three states:** spacing and force strength explain every macroscopic difference.",
+      "**State-Dependent Molecular Spacing:** In gases, intermolecular spacing $\\gg$ molecular diameter ($\\sim 10\\times$); in liquids, spacing $\\approx$ molecular diameter; in solids, molecules are locked in a lattice. This spacing determines the dominant energy (KE in gases, PE in solids) and compressibility.",
+      "**Intermolecular vs Intramolecular Forces:** Intermolecular forces (van der Waals, H-bonding, dipole-dipole) are weak ($\\sim 1-100$ kJ/mol) and govern phase changes. Intramolecular (chemical) bonds are strong ($\\sim 100-1000$ kJ/mol) and govern molecular structure. Phase transitions break intermolecular bonds, not intramolecular ones.",
+      "**Mean Free Path $\\lambda \\propto 1/(n\\sigma)$:** The average distance between collisions $\\lambda = 1/(\\sqrt{2}n\\sigma)$ decreases with number density $n$ and collision cross-section $\\sigma$. At STP for air, $\\lambda \\approx 68$ nm; at low pressure (vacuum), $\\lambda$ can reach kilometers, enabling ballistic transport.",
+      "**Relation:** - n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP",
+      "**1. Topic Introduction — Matter Made of Molecules** — explain with the correct term, relation and one example.",
+      "**2. Fundamental Concepts** — explain with the correct term, relation and one example.",
+      "**3. Conceptual Relationships** — explain with the correct term, relation and one example.",
+      "**4. Exam Orientation and Previous Year Questions (NEB)** — explain with the correct term, relation and one example.",
+      "**Ideal gas** — explain with the correct term, relation and one example."
+    ],
+    "saq5Marks": [
+      "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+      "Solids vibrate; liquids slide; gases fly freely.",
+      "rms speed of hydrogen vs oxygen at the same T differs by √16 = 4 — vivid comparison.",
+      "**Key relation:** - n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP",
+      "**One picture, three states:** spacing and force strength explain every macroscopic difference."
+    ],
+    "laq8Marks": [
+      "Matter = many molecules + spacing + intermolecular forces + ceaseless motion.",
+      "Solids vibrate; liquids slide; gases fly freely.",
+      "rms speed of hydrogen vs oxygen at the same T differs by √16 = 4 — vivid comparison.",
+      "**Key relation:** - n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP",
+      "**One picture, three states:** spacing and force strength explain every macroscopic difference.",
+      "**State-Dependent Molecular Spacing:** In gases, intermolecular spacing $\\gg$ molecular diameter ($\\sim 10\\times$); in liquids, spacing $\\approx$ molecular diameter; in solids, molecules are locked in a lattice. This spacing determines the dominant energy (KE in gases, PE in solids) and compressibility.",
+      "**Intermolecular vs Intramolecular Forces:** Intermolecular forces (van der Waals, H-bonding, dipole-dipole) are weak ($\\sim 1-100$ kJ/mol) and govern phase changes. Intramolecular (chemical) bonds are strong ($\\sim 100-1000$ kJ/mol) and govern molecular structure. Phase transitions break intermolecular bonds, not intramolecular ones.",
+      "**Mean Free Path $\\lambda \\propto 1/(n\\sigma)$:** The average distance between collisions $\\lambda = 1/(\\sqrt{2}n\\sigma)$ decreases with number density $n$ and collision cross-section $\\sigma$. At STP for air, $\\lambda \\approx 68$ nm; at low pressure (vacuum), $\\lambda$ can reach kilometers, enabling ballistic transport."
+    ],
+    "mcqCheck": {
+      "question": "Avogadro's number is:",
+      "options": [
+        "6.022×10²³ /mol",
+        "1.38×10⁻²³ J/K",
+        "8.31 J/mol·K",
+        "3×10⁸ m/s"
+      ],
+      "answer": "A",
+      "explanation": "Molecules per mole."
+    },
+    "timeBudget": "MCQ ~1 min · 5-mark SAQ ~12 min · 8-mark LAQ ~19 min (2.4 min/mark; reserve 15 min to check)",
+    "markingRule": "1 mark per expected correct element; structured sub-parts carry their own marks"
+  },
+  "nebStudyPrompt": {
+    "mcq": "1-mark MCQ: Avogadro's number is:",
+    "saq": "5-mark SAQ: Matter is a swarm of molecules: ~10²³ of them per mole ($N_A = 6.022\\times10^{23}$), each ~10⁻¹⁰ m across, attracting strongly at close range and repelling fiercely below that. The **state of matter** is set by spacing and force balance: solids vibrate about fixed lattice sites (fixed shape), liquids slide past neighbours (fixed volume, fluid shape), gases fly nearly freely through ~10× wider spaces (compressible, container-filling). A drop of water holds ~10²¹ molecules; a cubic centimetre of air at STP holds 2.7×10¹⁹. The kinetic theory of the next topics turns this picture into pressure and temperature. Use - n = m/M; N = nN_A\n- N_A = 6.022×10²³ /mol\n- Loschmidt number ≈ 2.7×10¹⁹ /cm³ at STP. Write five distinct 1-mark elements.",
+    "laq": "8-mark LAQ: develop \"Molecular properties of matter\" step-by-step (definition → relation/derivation → worked application → diagram/conditions), one mark per expected element."
+  },
+  "improvements": {
+    "wiredConceptFilesMerged": 1,
+    "wiredArchiveFiles": 1,
+    "authoredNotesMerged": 11,
+    "filledSlots": [
+      "noteArchive",
+      "conceptsNotes",
+      "keyFacts",
+      "examShortcuts",
+      "timeSavers",
+      "pyqSolutions"
+    ],
+    "replaces": [
+      "content/notes/concepts/class-11/physics/ideal-gas/02-molecular-properties-of-matter.json"
+    ]
+  },
+  "emptySlots": []
+}
