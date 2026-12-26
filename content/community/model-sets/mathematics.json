@@ -258,5 +258,51 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T08:38:51Z"
+  },
+  {
+    "question": "Solve the differential equation dy/dx + y cot x = 2 cos x, given that y = 0 when x = π/2. Also find the particular solution.",
+    "answer": "Step 1: Compare with dy/dx + P(x)y = Q(x).\nHere P(x) = cot x and Q(x) = 2 cos x.\n\nStep 2: Find the integrating factor (IF).\nIF = e^{∫P dx} = e^{∫cot x dx} = e^{log(sin x)} = sin x.\n\nStep 3: Multiply the equation by IF.\nsin x (dy/dx) + sin x cot x · y = 2 sin x cos x\nsin x (dy/dx) + cos x · y = 2 sin x cos x\nd/dx (y sin x) = 2 sin x cos x\n\nStep 4: Integrate both sides.\ny sin x = ∫2 sin x cos x dx\ny sin x = ∫ sin 2x dx\ny sin x = -(cos 2x)/2 + C\n\nStep 5: Use y = 0 when x = π/2.\n0 · sin(π/2) = -(cos π)/2 + C\n0 = -(-1)/2 + C\n0 = 1/2 + C\nC = -1/2\n\nStep 6: Put C = -1/2.\ny sin x = -(cos 2x)/2 - 1/2\ny sin x = -(cos 2x + 1)/2\ny sin x = -(2 cos²x)/2\ny sin x = -cos²x\ny = -cos²x / sin x\n\nFinal answer:\ny = -cos²x / sin x, or y = -cot x cos x.",
+    "explanation": "First, the equation is a linear differential equation of the form dy/dx + P(x)y = Q(x), with P(x) = cot x and Q(x) = 2 cos x. Second, the integrating factor is e^{∫cot x dx} = e^{log(sin x)} = sin x, so multiplying by sin x turns the left side into d/dx(y sin x). Third, integrating 2 sin x cos x gives -(cos 2x)/2 + C, and applying y = 0 at x = π/2 gives C = -1/2. Substituting C and simplifying with cos 2x + 1 = 2 cos²x gives y = -cos²x/sin x, which is the required particular solution.",
+    "extraSolution": "Alternative check: Differentiate y = -cos²x/sin x. Write y = -(cos x)(cos x/sin x) = -cos x cot x. Then dy/dx = sin x cot x + cos x csc²x = cos x + cos x/sin²x. Also y cot x = -cos²x/sin²x. So dy/dx + y cot x = cos x + cos x/sin²x - cos²x/sin²x = cos x + cos x(1 - cos x)/sin²x. Using 1 - cos x =? This does not simplify cleanly; instead check directly: d/dx(y sin x) = d/dx(-cos²x) = 2 cos x sin x = sin 2x, which matches the integrated equation. At x = π/2, y = -cos²(π/2)/sin(π/2) = 0, so the condition is satisfied.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T09:12:35Z"
+  },
+  {
+    "question": "An open-topped rectangular box with a square base is to be made so that it holds 32,000 cm³ of water. Find the dimensions of the box for which the surface area (material used) is minimum. Also find the minimum surface area. [6 marks]",
+    "answer": "Step 1: Let the side of the square base be x cm and the height be y cm.\n\nStep 2: Volume of the box: x²y = 32000, so y = 32000/x².\n\nStep 3: Surface area (open top = base + 4 sides):\nS = x² + 4xy = x² + 4x(32000/x²) = x² + 128000/x\n\nStep 4: Differentiate and set equal to zero:\ndS/dx = 2x − 128000/x² = 0\n2x³ = 128000, so x³ = 64000, giving x = 40\nThen y = 32000/(40)² = 32000/1600 = 20\n\nStep 5: Second derivative test:\nd²S/dx² = 2 + 256000/x³\nAt x = 40: d²S/dx² = 2 + 256000/64000 = 2 + 4 = 6 > 0\nSo S is minimum at x = 40.\n\nStep 6: Minimum surface area:\nS = (40)² + 128000/40 = 1600 + 3200 = 4800 cm²\n\nFinal answer: The box should have a square base of 40 cm × 40 cm and height 20 cm, and the minimum surface area is 4800 cm².",
+    "explanation": "First, the volume condition x²y = 32000 is used to write y in terms of x, so the surface area depends on one variable only. Second, because the top is open, the surface area is the base (x²) plus the four sides (4xy); substituting y gives S = x² + 128000/x. Third, differentiating S and putting dS/dx = 0 gives the critical point x³ = 64000, so x = 40, and then y = 20. Fourth, the second derivative 2 + 256000/x³ is positive (equal to 6) at x = 40, which confirms the surface area is a minimum, not a maximum. Fifth, putting x = 40 back into S gives the minimum surface area 4800 cm². Hence the dimensions 40 cm × 40 cm × 20 cm use the least material for the given volume.",
+    "extraSolution": "Extra check (closed box case): If the same box were closed at the top, the surface area would be S = 2x² + 4xy = 2x² + 128000/x. Then dS/dx = 4x − 128000/x² = 0 gives x³ = 32000, so x ≈ 31.7 cm, and y = 32000/x² ≈ 31.7 cm, i.e. x = y. So a closed box of fixed volume needs least material when it is a cube — a nice result to compare with the open-top case.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:14:40Z"
+  },
+  {
+    "question": "Find the equation of the tangent and the normal to the curve y = x^3 - 6x^2 + 9x - 2 at the point where x = 1. (5 marks)",
+    "answer": "Step 1: Differentiate y with respect to x → dy/dx = 3x^2 - 12x + 9.\nStep 2: Evaluate the derivative at x = 1 → dy/dx = 3(1)^2 - 12(1) + 9 = 0. So the tangent slope m = 0.\nStep 3: Find the y‑coordinate at x = 1 → y = 1^3 - 6·1^2 + 9·1 - 2 = 2.\nStep 4: Write the tangent using point‑slope form: y - 2 = 0·(x - 1) → y = 2.\nStep 5: The normal is perpendicular to the tangent. Since the tangent slope is 0, the normal is a vertical line, whose equation is x = 1.\nResult: Tangent → y = 2; Normal → x = 1.",
+    "explanation": "First, we differentiate the curve to get the slope of the tangent at any x. Then we substitute x = 1 to obtain the slope at the required point, which is 0. Next we compute the y‑value at that x to have the point (1,2). Using the point‑slope formula with slope 0 gives the tangent line y = 2. Because a slope of 0 means a horizontal tangent, the normal must be vertical, so its equation is x = 1. All steps follow directly from differential calculus and the point‑slope form, making the answer correct.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:17:01Z"
+  },
+  {
+    "question": "Find the vector equation of the plane passing through the points A(1, 2, 3), B(2, -1, 4) and C(0, 1, 2). Also find the angle between this plane and the plane x + y + z = 5.",
+    "answer": "Step 1: Find two vectors lying in the plane.\nAB = (2 - 1, -1 - 2, 4 - 3) = (1, -3, 1)\nAC = (0 - 1, 1 - 2, 2 - 3) = (-1, -1, -1)\n\nStep 2: Find the normal vector n = AB × AC.\nn = | i   j   k |\n    | 1  -3   1 |\n    |-1  -1  -1 |\n= i[(-3)(-1) - (1)(-1)] - j[(1)(-1) - (1)(-1)] + k[(1)(-1) - (-3)(-1)]\n= i(3 + 1) - j(-1 + 1) + k(-1 - 3)\n= 4i + 0j - 4k = (4, 0, -4)\nTaking n = (1, 0, -1) (dividing by 4).\n\nStep 3: Vector equation of the plane:\n(r - a) · n = 0, with a = (1, 2, 3).\n(r - (i + 2j + 3k)) · (i - k) = 0\nr · (i - k) = (i + 2j + 3k) · (i - k) = 1 - 3 = -2\nSo r · (i - k) = -2, i.e. x - z = -2 or x - z + 2 = 0.\n\nStep 4: Angle between the plane x - z + 2 = 0 and x + y + z = 5.\nNormals: n₁ = (1, 0, -1), n₂ = (1, 1, 1).\n|n₁| = √(1 + 0 + 1) = √2\n|n₂| = √(1 + 1 + 1) = √3\nn₁ · n₂ = 1 + 0 - 1 = 0\ncos θ = |n₁ · n₂| / (|n₁||n₂|) = 0 / (√2·√3) = 0\nθ = 90° = π/2 radians.\n\nFinal answer: The plane is r · (i - k) = -2 (or x - z + 2 = 0), and the angle between the two planes is 90° (π/2).",
+    "explanation": "Why this is right, step by step:\nFirst, two vectors AB and AC lie in the required plane, so their cross product gives a normal vector to the plane.\nSecond, the vector equation of a plane is (r - a) · n = 0, where a is a point on the plane and n is the normal; this gives x - z + 2 = 0.\nThird, the angle between two planes equals the angle between their normal vectors, found using cos θ = |n₁ · n₂| / (|n₁||n₂|).\nHere n₁ · n₂ = 0, so cos θ = 0 and θ = 90°, meaning the planes are perpendicular.",
+    "kind": "neb",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T09:20:15Z"
   }
 ]

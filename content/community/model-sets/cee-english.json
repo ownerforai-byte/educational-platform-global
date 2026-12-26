@@ -350,5 +350,61 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T08:45:40Z"
+  },
+  {
+    "question": "Which of the following sentences uses 'less' correctly?\\nA) There are less students in the class than last year.\\nB) There are fewer students in the class than last year.\\nC) There is less water in the bottle than before.\\nD) There are less information available now.",
+    "answer": "C) There is less water in the bottle than before.",
+    "explanation": "First, we look at each sentence to see if the noun is countable or uncountable. Second, we check which sentence uses 'less' with an uncountable noun and has the correct verb form. Third, only option C uses 'less' with 'water' (an uncountable noun) and has the correct 'is' verb.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:22:22Z"
+  },
+  {
+    "question": "Which of the following sentences uses the third conditional correctly? A) If she had studied, she would have passed the exam. B) If she studied, she would pass the exam. C) If she studies, she would pass the exam. D) If she will study, she would pass the exam.",
+    "answer": "A) If she had studied, she would have passed the exam.",
+    "explanation": "First, the third conditional talks about a past situation that did not happen and its imagined past result. Second, the if-part must use the past perfect form: she had studied. Third, the main part must use would have plus past participle: she would have passed. So A is correct.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T09:23:41Z"
+  },
+  {
+    "question": "Which of the following sentences uses 'neither ... nor' correctly?\nA) Neither the teacher nor the students were in the meeting.\nB) Neither the teacher nor the students was in the meeting.\nC) Neither the teacher nor the students is in the meeting.\nD) Neither the teacher nor the students be in the meeting.",
+    "answer": "A) Neither the teacher nor the students were in the meeting.",
+    "explanation": "First, identify the subjects linked by 'neither ... nor'; the verb must agree with the subject closest to it. In this case, 'students' is the nearest subject and is plural, so a plural verb is required. Second, examine each option: A uses 'were' which is plural and matches 'students', so it is correct. B uses 'was' (singular) which does not match, C uses 'is' (singular) which does not match, and D uses 'be' which is not the proper verb form here. Third, only option A satisfies the agreement rule, making it the correct answer.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:25:42Z"
+  },
+  {
+    "question": "Which of the following sentences shows correct subject–verb agreement?\nA) Each of the students have submitted their assignments.\nB) The number of participants were higher this year.\nC) The list of names were placed on the notice board.\nD) One of my friends is going to Australia next month.",
+    "answer": "D) One of my friends is going to Australia next month.",
+    "explanation": "First, find the real subject in each sentence. In option D, the real subject is 'One' (singular), so the singular verb 'is' is correct. Second, option A is wrong because 'Each' is always singular, so it should be 'has submitted'. Third, option B is wrong because 'The number of...' is a singular subject, so it should be 'was higher'. Fourth, option C is wrong because the subject is 'The list' (singular), not 'names', so it should be 'was placed'.",
+    "extraSolution": "Quick subject–verb agreement rules to remember:\n1. Each, every, everyone, somebody, nobody take a singular verb.\n2. The number of... = singular (was); A number of... = plural (were).\n3. With either...or / neither...nor, the verb agrees with the subject closer to it.\n4. One of the + plural noun = singular verb (One of the boys is...).\n5. Collective nouns like team, committee usually take a singular verb when the group acts as one unit.\n6. Amounts of money or time as one unit take a singular verb (Five hundred rupees is enough).",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:28:35Z"
+  },
+  {
+    "question": "Which of the following sentences uses 'either...or' correctly?",
+    "answer": "B) Either you come or he comes tomorrow.",
+    "explanation": "First, the phrase 'either...or' needs the two parts to have parallel verb forms. Second, option A mixes present simple with future, so it is not parallel. Third, option B uses present simple verbs ('come' and 'comes') in both parts, making the structure parallel and correct.",
+    "kind": "cee",
+    "subject": "english",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:29:50Z"
   }
 ]

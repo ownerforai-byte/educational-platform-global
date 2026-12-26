@@ -267,5 +267,51 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T08:38:28Z"
+  },
+  {
+    "question": "21. (a) What is a buffer solution? Give one example. [1]\n(b) A buffer solution is prepared by mixing 0.10 M acetic acid (CH₃COOH) and 0.15 M sodium acetate (CH₃COONa). Calculate the pH of this buffer solution. (Kₐ of CH₃COOH = 1.8 × 10⁻⁵) [4]",
+    "answer": "(a) A buffer solution is a solution that resists any change in its pH when a small amount of acid or base is added to it.\nExample: A mixture of acetic acid and sodium acetate (CH₃COOH + CH₃COONa).\n\n(b) The solution contains a weak acid (CH₃COOH) and its salt with a strong base (CH₃COONa), so it is an acidic buffer. Its pH is found using the Henderson–Hasselbalch equation:\n\npH = pKₐ + log([salt]/[acid])\n\nStep 1: Find pKₐ.\npKₐ = −log Kₐ = −log(1.8 × 10⁻⁵)\npKₐ = 5 − log 1.8 = 5 − 0.26 = 4.74\n\nStep 2: Find the concentration ratio.\n[salt]/[acid] = 0.15 / 0.10 = 1.5\n\nStep 3: Substitute into the equation.\npH = 4.74 + log(1.5)\npH = 4.74 + 0.18\npH = 4.92\n\n∴ The pH of the buffer solution is 4.92 (about 4.9).",
+    "explanation": "First, a mixture of a weak acid and its salt with a strong base (here CH₃COOH and CH₃COONa) forms an acidic buffer, so the Henderson–Hasselbalch equation, pH = pKₐ + log([salt]/[acid]), is the correct formula to use.\nSecond, pKₐ is just the negative logarithm of Kₐ: −log(1.8 × 10⁻⁵) = 4.74, since log 1.8 ≈ 0.26.\nThird, the ratio of the molar concentrations is 0.15/0.10 = 1.5, and log 1.5 = 0.18, so pH = 4.74 + 0.18 = 4.92. This value is below 7, which is correct because the solution is acidic, and it lies near pKₐ as expected for a buffer where salt and acid amounts are close.",
+    "extraSolution": "Extra (Pro & Owner tier): Buffer action check — suppose 0.010 mol of HCl is added to 1.0 L of this buffer. What is the new pH?\n\nStep 1: The added H⁺ reacts with the acetate ion:\nCH₃COO⁻ + H⁺ → CH₃COOH\n\nStep 2: New amounts in 1.0 L:\nCH₃COO⁻ = 0.15 − 0.010 = 0.14 mol\nCH₃COOH = 0.10 + 0.010 = 0.11 mol\n\nStep 3: Apply the Henderson–Hasselbalch equation again:\npH = 4.74 + log(0.14/0.11)\npH = 4.74 + log(1.27)\npH = 4.74 + 0.10\npH = 4.85\n\nThe pH falls only from 4.92 to 4.85 (a change of just 0.07). This small change shows the buffer action: adding 0.010 mol HCl to 1.0 L of pure water would have made the pH about 2, but the buffer keeps the pH nearly the same.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:12:08Z"
+  },
+  {
+    "question": "The standard Gibbs free energy change (ΔG°) for the reaction A(g) + B(g) ⇌ C(g) at 298 K is -12.0 kJ mol⁻¹. Calculate the equilibrium constant Kp for this reaction at 298 K. (Use R = 8.314 J mol⁻¹ K⁻¹).",
+    "answer": "Step 1: Convert ΔG° to joules: -12.0 kJ mol⁻¹ = -12.0 × 10³ J mol⁻¹.\nStep 2: Use the relation ΔG° = -RT ln Kp → ln Kp = -ΔG°/(RT).\nStep 3: Substitute values: ln Kp = -(-12.0×10³) / (8.314 × 298) = 12.0×10³ / 2477.6 ≈ 4.84.\nStep 4: Exponentiate to find Kp: Kp = e^{4.84} ≈ 1.3 × 10².\nResult: Kp ≈ 1.3×10² (dimensionless).",
+    "explanation": "First, convert the energy to joules so the units match R. Then apply the thermodynamic equation linking ΔG° and Kp, solving for ln Kp. Next, calculate the numerical value of ln Kp, and finally exponentiate to obtain Kp. The steps give a clear, correct answer with units.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:14:14Z"
+  },
+  {
+    "question": "Explain the Diels–Alder reaction. (i) Draw the mechanism of the reaction between cyclopentadiene and ethylene. (ii) Explain why the Diels–Alder reaction is stereospecific. (iii) Provide a balanced chemical equation for the reaction and calculate the number of moles of product formed when 200 g of cyclopentadiene reacts completely with excess ethylene.",
+    "answer": "1. The reaction between cyclopentadiene (C5H6) and ethylene (C2H4) gives cyclohexene (C7H8). 2. Balanced equation: \nC5H6 + C2H4 → C7H8\n3. Moles of cyclopentadiene in 200 g = 200 g ÷ 78.12 g mol⁻¹ = 2.56 mol (rounded to 2.56). 4. Because the reaction is 1:1, moles of cyclohexene formed = 2.56 mol.",
+    "explanation": "Step 1: The diene (cyclopentadiene) has two double bonds that donate electrons. The dienophile (ethylene) has a double bond that accepts electrons. In the transition state the two double bonds form a new six‑membered ring. Step 2: The reaction is concerted, meaning bonds form and break in a single step; the geometry of the starting materials is retained in the product. Therefore the product keeps the same relative orientation of the substituents on the new ring – this is stereospecificity. Step 3: The balanced equation is written by counting atoms on both sides. Step 4: To find moles of product, divide the mass of cyclopentadiene by its molar mass; since 1 mol of reactant gives 1 mol of product, the moles are the same.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "openai/gpt-oss-20b",
+    "createdAt": "2026-12-26T09:16:43Z"
+  },
+  {
+    "question": "5. (a) Write the IUPAC name of the coordination compound [Cr(NH₃)₄Cl₂]Cl. [1] (b) Write the formula of potassium hexacyanoferrate(II). [1] (c) Using valence bond theory, predict the hybridization, geometry and magnetic nature (paramagnetic or diamagnetic) of the complex ion [Ni(CN)₄]²⁻. [3]",
+    "answer": "(a) Tetraamminedichloridochromium(III) chloride [1]\nWorking: The complex ion is [Cr(NH₃)₄Cl₂]⁺ and the counter ion is Cl⁻. Ligands are named first in alphabetical order: ammine (NH₃) before chlorido (Cl⁻), so we get tetraammine-dichlorido. Oxidation state of Cr: x + 0 + 2(−1) = +1, so x = +3, written as chromium(III). The outside Cl⁻ ends the name as chloride.\nName: tetraamminedichloridochromium(III) chloride.\n\n(b) K₄[Fe(CN)₆] [1]\nWorking: Ferrate(II) means Fe is in the +2 state. Six CN⁻ ligands give the ion charge +2 − 6 = −4, so four K⁺ ions are needed to balance it.\nFormula: K₄[Fe(CN)₆].\n\n(c) [Ni(CN)₄]²⁻ is dsp² hybridized, square planar and diamagnetic. [3]\nStep 1: Oxidation state of Ni: x + 4(−1) = −2, so x = +2. Ni (Z = 28) is [Ar] 3d⁸ 4s², so Ni²⁺ is [Ar] 3d⁸ with two unpaired electrons.\nStep 2: CN⁻ is a strong field ligand, so it forces the two unpaired 3d electrons to pair up. After pairing, four 3d orbitals are filled and one 3d orbital is empty.\nStep 3: The empty 3d orbital, the 4s orbital and two 4p orbitals mix to give four dsp² hybrid orbitals, which accept electron pairs from four CN⁻ ligands.\nStep 4: dsp² hybridization gives square planar geometry. Since all electrons are paired, the complex is diamagnetic.",
+    "explanation": "First, the oxidation state of the metal is found by balancing ligand charges against the overall ion charge; this gives the Roman numeral in the name, and ligands must be listed alphabetically before the metal name, with the counter ion last. Second, for the formula, the charges must add up to zero: Fe in the +2 state with six CN⁻ ligands gives [Fe(CN)₆]⁴⁻, which needs exactly four K⁺ ions. Third, in [Ni(CN)₄]²⁻ the key point is that CN⁻ is a strong field ligand, so it pairs the two unpaired electrons of Ni²⁺ (3d⁸) and creates one empty 3d orbital. Fourth, that empty 3d orbital combined with 4s and two 4p orbitals gives dsp² hybridization, which always gives a square planar shape. Fifth, because every electron in the complex is now paired, it is diamagnetic — this is the direct result of the strong field ligand.",
+    "extraSolution": "Extra comparison: Contrast with [NiCl₄]²⁻. Cl⁻ is a weak field ligand, so it cannot pair the two unpaired 3d electrons of Ni²⁺. The complex then uses one 4s and three 4p orbitals (sp³ hybridization), giving a tetrahedral shape with two unpaired electrons, so it is paramagnetic. So changing only the ligand changes everything: CN⁻ (strong field) gives [Ni(CN)₄]²⁻ — square planar, dsp², diamagnetic; Cl⁻ (weak field) gives [NiCl₄]²⁻ — tetrahedral, sp³, paramagnetic. NEB often asks this comparison, so learn both cases together.",
+    "kind": "neb",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:19:55Z"
   }
 ]

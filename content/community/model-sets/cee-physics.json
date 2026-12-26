@@ -332,5 +332,62 @@
     "provider": "sybil",
     "model": "zai-org/GLM-5.3-Flash",
     "createdAt": "2026-12-26T08:44:19Z"
+  },
+  {
+    "question": "A wire of length 1.0 m and cross-sectional area 1.0 × 10^-2 m^2 is stretched by a force of 10 N. Its length increases by 1.0 × 10^-3 m. What is Young's modulus of the wire?\nA) 1.0 × 10^5 N/m^2\nB) 1.0 × 10^6 N/m^2\nC) 1.0 × 10^7 N/m^2\nD) 1.0 × 10^8 N/m^2",
+    "answer": "B) 1.0 × 10^6 N/m^2",
+    "explanation": "First, find the strain: strain = change in length / original length = 1.0 × 10^-3 / 1.0 = 1.0 × 10^-3. Second, find the stress: stress = force / area = 10 / (1.0 × 10^-2) = 1.0 × 10^3 N/m^2. Third, Young's modulus = stress / strain = (1.0 × 10^3) / (1.0 × 10^-3) = 1.0 × 10^6 N/m^2. So the correct option is B.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T09:21:33Z"
+  },
+  {
+    "question": "In a series RC circuit, a capacitor of 2 μF is connected with a resistor of 20 kΩ. The time constant τ is: A) 40 μs B) 4 ms C) 40 ms D) 400 ms",
+    "answer": "C) 40 ms",
+    "explanation": "Step 1: The time constant τ for an RC circuit is given by τ = R × C. Step 2: Convert the values to standard units: C = 2 μF = 2 × 10⁻⁶ F, R = 20 kΩ = 20 × 10³ Ω. Step 3: Multiply: τ = (20 × 10³) × (2 × 10⁻⁶) = 40 × 10⁻³ s = 40 ms, which matches option C.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:22:50Z"
+  },
+  {
+    "question": "A particle performs simple harmonic motion with an amplitude of 5 cm. At what displacement from the mean position is its kinetic energy equal to its potential energy? (Take √2 ≈ 1.414) A) 2.5 cm B) 3.5 cm C) 4.0 cm D) 5.0 cm",
+    "answer": "B) 3.5 cm",
+    "explanation": "First, write the two energies in SHM: KE = ½k(A² − x²) and PE = ½kx², where A is the amplitude and x is the displacement from the mean position. Second, set KE = PE: ½k(A² − x²) = ½kx². Cancelling ½k on both sides gives A² − x² = x², so 2x² = A², which means x = A/√2. Third, put A = 5 cm: x = 5/1.414 ≈ 3.54 cm ≈ 3.5 cm. Hence option B is correct. Note that at the amplitude (5 cm) the KE is zero, which rules out option D.",
+    "extraSolution": "Extra check: the total energy of the oscillator is E = ½kA². At x = A/√2, KE = PE = E/2, so exactly half the total energy is kinetic and half is potential. Using the same method, if KE were twice PE, then A² − x² = 2x² gives x = A/√3 ≈ 2.9 cm. This pattern (x = A/√n) helps in quick CEE estimates.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:24:19Z"
+  },
+  {
+    "question": "If the speed of a particle of mass m is doubled, its kinetic energy K = ½ mv² becomes: A) 2K B) 4K C) 8K D) 16K",
+    "answer": "B) 4K",
+    "explanation": "First, write the kinetic energy formula K = ½ mv². Second, replace the original speed v with the new speed 2v, giving K' = ½ m (2v)². Third, simplify (2v)² = 4v², so K' = ½ m 4v² = 4 (½ mv²) = 4K, which matches option B.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:27:09Z"
+  },
+  {
+    "question": "The escape velocity from the surface of the Earth is about 11.2 km/s. A planet has the same mean density as the Earth, but its radius is twice the radius of the Earth. The escape velocity from the surface of this planet is:\nA) 5.6 km/s\nB) 11.2 km/s\nC) 22.4 km/s\nD) 44.8 km/s",
+    "answer": "C) 22.4 km/s",
+    "explanation": "First, write the escape velocity formula: v = √(2GM/R). Second, the mass of the planet depends on its density: M = (4/3)πR³ρ. Putting this into the formula gives v = R√((8/3)πGρ), so for the same density, escape velocity is directly proportional to the radius. Third, the radius is doubled, so the escape velocity is also doubled: v = 2 × 11.2 = 22.4 km/s. Hence option C is correct.",
+    "extraSolution": "Extra check: With the same density, the planet's mass is 8 times the Earth's mass (M ∝ R³) and its radius is 2 times larger. So surface gravity g' = GM/R² becomes 2 times the Earth's value. Escape velocity can also be written as v = √(2gR), so v' = √(2 × 2g × 2R) = 2√(2gR) = 2 × 11.2 = 22.4 km/s. This confirms option C. Note that option B is a common trap: equal density does not mean equal escape velocity, because the bigger planet has much more mass.",
+    "kind": "cee",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:28:57Z"
   }
 ]
