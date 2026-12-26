@@ -322,5 +322,117 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T08:40:21Z"
+  },
+  {
+    "question": "A tuning fork of frequency 512 Hz is held above a vertical resonance tube filled with water. As the water level is slowly lowered, a loud sound is heard first when the air column is 16.0 cm long, and again when the air column is 50.0 cm long.\n(a) Why does the air column give a loud sound at these particular lengths? [1]\n(b) Calculate the speed of sound in the air inside the tube. [2]\n(c) Calculate the end correction of the tube. [2]",
+    "answer": "(a) The air column resonates: its natural frequency of vibration matches the fork's frequency (512 Hz), so a standing wave builds up and the sound becomes loud.\n\n(b) The two lengths are successive resonances, so they differ by half a wavelength:\nl₂ − l₁ = λ/2\nλ = 2(0.500 − 0.160) = 2 × 0.340 = 0.680 m\nv = fλ = 512 × 0.680 = 348.16 m/s ≈ 348 m/s\n\n(c) End correction e:\ne = (l₂ − 3l₁)/2 = (0.500 − 3 × 0.160)/2 = (0.500 − 0.480)/2 = 0.010 m = 1.0 cm\n\nCheck: l₁ + e = 0.160 + 0.010 = 0.170 m = λ/4 ✓ and l₂ + e = 0.510 m = 3λ/4 ✓\n\nSpeed of sound ≈ 348 m/s; end correction = 1.0 cm.",
+    "explanation": "First, at resonance the air column vibrates at the same frequency as the tuning fork, so energy is transferred efficiently and the sound is loud. The water surface is a node and the open end is close to an antinode.\nSecond, the first resonance happens when l₁ + e = λ/4 and the second when l₂ + e = 3λ/4. Subtracting gives l₂ − l₁ = λ/2, so λ = 2(0.500 − 0.160) = 0.680 m.\nThird, using v = fλ: v = 512 × 0.680 = 348 m/s. The end correction appears because the antinode lies slightly above the open end of the tube: e = λ/4 − l₁ = 0.170 − 0.160 = 0.010 m = 1.0 cm.",
+    "extraSolution": "(d) Extra: At what air column length will the third resonance occur? [1]\nStep 1: The third resonance satisfies l₃ + e = 5λ/4.\nStep 2: l₃ = 5 × 0.170 − 0.010 = 0.850 − 0.010 = 0.840 m = 84.0 cm.\n\nExtra check on temperature: the speed of sound in air depends on temperature, v = v₀√(T/273) with v₀ = 331 m/s at 0 °C.\nStep 1: T = 273 × (v/v₀)² = 273 × (348/331)².\nStep 2: T ≈ 273 × 1.105 ≈ 302 K ≈ 29 °C.\nThis is a normal room temperature, so the measured speed of 348 m/s is sensible.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:11:47Z"
+  },
+  {
+    "question": "A point charge of 4 µC is placed at the origin. (a) Calculate the electric field intensity at a point 0.30 m away from the charge. (b) Determine the magnitude and direction of the force on a 2 µC test charge placed at that point.",
+    "answer": "Step 1: Write the formula for the electric field of a point charge: E = k Q / r² where k = 9×10⁹ N·m²/C², Q is the charge and r is the distance.\nStep 2: Insert the values: Q = 4 µC = 4×10⁻⁶ C, r = 0.30 m, so r² = 0.09 m².\n   k Q = 9×10⁹ × 4×10⁻⁶ = 36×10³ = 3.6×10⁴ N·m²/C.\n   E = 3.6×10⁴ / 0.09 = 4.0×10⁵ N/C.\nStep 3: State the direction – the field points radially outward because the charge is positive.\nStep 4: Calculate the force on the test charge using F = q E, with q = 2 µC = 2×10⁻⁶ C.\n   F = 2×10⁻⁶ × 4.0×10⁵ = 0.8 N.\nStep 5: The force direction is the same as the field, i.e., radially outward.\nFinal result: Electric field = 4.0×10⁵ N/C (radially outward); Force on 2 µC charge = 0.8 N (radially outward).",
+    "explanation": "First, we recalled the standard expression for the electric field created by a point charge and identified the given values. Second, we substituted the charge and distance into the formula, performed the multiplication for kQ and the division by r² to obtain the field magnitude. Third, we noted the direction of the field for a positive charge. Fourth, we used the relation F = qE to find the force on the test charge, inserting its charge and the calculated field. Finally, we reported both magnitude and direction for the field and the force, ensuring units were included.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:14:01Z"
+  },
+  {
+    "question": "A body of mass 2.0 kg is attached to a spring of spring constant 200 N/m and performs simple harmonic motion on a frictionless horizontal surface with amplitude 0.10 m. (a) Find its angular frequency and time period. (b) Write the equation of motion if it starts from the mean position. (c) Calculate its maximum speed and maximum acceleration. (d) Find the total energy of the motion. [4]",
+    "answer": "Given: m = 2.0 kg, k = 200 N/m, A = 0.10 m.\n\n(a) Angular frequency: ω = √(k/m) = √(200/2.0) = √100 = 10 rad/s.\nTime period: T = 2π/ω = 2π/10 = 0.628 s.\n\n(b) Starting from the mean position, x = A sin ωt, so x = 0.10 sin(10t) m (with x in metres and t in seconds).\n\n(c) Maximum speed: v_max = Aω = 0.10 × 10 = 1.0 m/s.\nMaximum acceleration: a_max = Aω² = 0.10 × 100 = 10 m/s².\n\n(d) Total energy: E = ½kA² = ½ × 200 × (0.10)² = ½ × 200 × 0.01 = 1.0 J.\n\nAnswers: ω = 10 rad/s, T = 0.628 s, x = 0.10 sin(10t) m, v_max = 1.0 m/s, a_max = 10 m/s², E = 1.0 J.",
+    "explanation": "First, identify the given values: mass m = 2.0 kg, spring constant k = 200 N/m and amplitude A = 0.10 m. Second, for simple harmonic motion of a mass–spring system, the angular frequency is ω = √(k/m), which gives 10 rad/s, and the time period is T = 2π/ω = 0.628 s. Third, since the body starts from the mean position (x = 0 at t = 0), the displacement equation is x = A sin ωt = 0.10 sin(10t) m. Fourth, the maximum speed is Aω = 1.0 m/s and the maximum acceleration is Aω² = 10 m/s². Finally, the total energy of SHM is constant and equals ½kA² = 1.0 J, which is shared between kinetic and potential energy during the motion.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T09:16:18Z"
+  },
+  {
+    "question": "A wire has an original length of 1.0 m and a cross-sectional area of 2.0 x 10^-6 m^2. (a) A load of 40 kg produces an extension of 0.50 mm. Find Young's modulus of the wire. (b) If the same wire is loaded so that the extension becomes 1.0 mm, what is the new load? (g = 10 m/s^2) (c) State one condition for a wire to be elastic.",
+    "answer": "Step 1: Force due to load: F = m g = 40 x 10 = 400 N. Step 2: Stress = F/A = 400 / (2.0 x 10^-6) = 2.0 x 10^8 Pa. Strain = extension / original length = 0.50 x 10^-3 / 1.0 = 5.0 x 10^-4. Step 3: Young's modulus Y = stress / strain = (2.0 x 10^8) / (5.0 x 10^-4) = 4.0 x 10^11 Pa. (a) Final answer: Y = 4.0 x 10^11 Pa. (b) New extension = 1.0 x 10^-3 m. New strain = 1.0 x 10^-3 / 1.0 = 1.0 x 10^-3. Since Y is constant, new stress = Y x new strain = (4.0 x 10^11) x (1.0 x 10^-3) = 4.0 x 10^8 Pa. New force = stress x area = (4.0 x 10^8) x (2.0 x 10^-6) = 800 N. New load = force / g = 800 / 10 = 80 kg. (b) Final answer: new load = 80 kg (800 N). (c) One condition: the load must remain within the elastic limit so that Hooke's law is obeyed.",
+    "explanation": "First, find the force from the load using F = m g. Second, find stress and strain from the given force, area, and extension. Third, use Y = stress / strain to get Young's modulus, and for part b use the change in strain to find the new force. The condition for elasticity is that the wire does not pass its elastic limit.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T09:19:05Z"
+  },
+  {
+    "question": "A parallel‑plate capacitor has plates of area 0.05 m² separated by 2 mm. The space between the plates is filled with air (ε₀ = 8.85×10⁻¹² F/m). (i) Calculate the capacitance C of the capacitor. (ii) If a potential difference of 150 V is applied across the plates, calculate the charge Q stored on the plates.",
+    "answer": "Step 1: Convert the separation distance d to metres. d = 2 mm = 2×10⁻³ m.\nStep 2: Use the capacitance formula for a parallel‑plate capacitor: C = ε₀ A / d.\nStep 3: Substitute the given values: C = (8.85×10⁻¹² F/m × 0.05 m²) / (2×10⁻³ m).\nStep 4: Multiply the numerator: 8.85×10⁻¹² × 0.05 = 4.425×10⁻¹³ F·m.\nStep 5: Divide by the distance: 4.425×10⁻¹³ / 2×10⁻³ = 2.2125×10⁻¹⁰ F.\nStep 6: Write the result with proper units: C = 2.21×10⁻¹⁰ F, which is 221 pF.\nStep 7: For the charge, use Q = C V.\nStep 8: Insert C = 2.2125×10⁻¹⁰ F and V = 150 V.\nStep 9: Calculate Q = 2.2125×10⁻¹⁰ × 150 = 3.31875×10⁻⁸ C.\nStep 10: Express the charge as 3.32×10⁻⁸ C (≈33.2 nC).",
+    "explanation": "First, the distance is changed from millimetres to metres so the units match the formula. Then the capacitance equation C = ε₀A/d is applied with the given area and permittivity. The numerator is multiplied, then divided by the distance to obtain C in farads. Finally, the charge is found using Q = CV, inserting the calculated capacitance and the applied voltage, which gives the charge in coulombs.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:21:24Z"
+  },
+  {
+    "question": "A solid cylinder of mass 5.0 kg and radius 0.20 m rolls without slipping down an inclined plane of height 3.0 m, starting from rest. (a) Find its speed when it reaches the bottom. (b) Find the fraction of its total kinetic energy that is rotational at the bottom. (c) If the plane is 6.0 m long, find the acceleration of the cylinder along the plane. (Take g = 10 m/s².)",
+    "answer": "For a solid cylinder, moment of inertia I = (1/2)Mr².\n\n(a) By conservation of energy,\nMgh = (1/2)Mv² + (1/2)Iω²\nFor rolling without slipping, ω = v/r, so\n(1/2)Iω² = (1/2)(1/2 Mr²)(v²/r²) = (1/4)Mv²\nTotal KE = (1/2)Mv² + (1/4)Mv² = (3/4)Mv²\nSo Mgh = (3/4)Mv²\nv² = (4/3)gh = (4/3)(10)(3.0) = 40\nv = √40 = 6.32 m/s (approx).\n\n(b) Rotational KE = (1/4)Mv², total KE = (3/4)Mv²\nFraction = (1/4)/(3/4) = 1/3 = 0.333 (i.e., 33.3%).\n\n(c) Using v² = 2as with a as acceleration along the plane,\na = v²/(2s) = 40/(2 × 6.0) = 40/12 = 3.33 m/s².\n\nAnswers: (a) 6.32 m/s (b) 1/3 or 33.3% (c) 3.33 m/s².",
+    "explanation": "First, use energy conservation: the potential energy Mgh lost becomes the total kinetic energy at the bottom. Second, for rolling without slipping v = ωr, and the moment of inertia of a solid cylinder is (1/2)Mr², so the rotational part is one-fourth Mv² and the total KE is (3/4)Mv². This gives v² = (4/3)gh. Third, the rotational fraction is (1/4)/(3/4) = 1/3, and the acceleration follows from v² = 2as with s = 6.0 m, giving 3.33 m/s².",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T10:55:52Z"
+  },
+  {
+    "question": "A projectile is fired with an initial speed of 20 m/s at an angle of 30° above the horizontal. (a) Find the maximum height attained. (b) Find the horizontal range. (c) Find the total time of flight. (Take g = 9.8 m/s².)",
+    "answer": "Maximum height = 5.10 m; Horizontal range = 35.35 m; Total time of flight = 2.04 s",
+    "explanation": "Step 1: Resolve the initial velocity into horizontal (ux = 20 cos30° ≈ 17.32 m/s) and vertical (uy = 20 sin30° = 10 m/s) components. Step 2: Use the formula for maximum height H = uy²/(2g). Substituting uy = 10 m/s and g = 9.8 m/s² gives H ≈ 100/(19.6) = 5.10 m. Step 3: Time to reach the highest point is t_up = uy/g = 10/9.8 ≈ 1.02 s. The total time of flight is twice this, t_total ≈ 2.04 s. Step 4: Horizontal range R = ux × t_total = 17.32 m/s × 2.04 s ≈ 35.35 m.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T10:58:56Z"
+  },
+  {
+    "question": "A satellite of mass 500 kg is orbiting the Earth in a circular orbit at a height of 600 km above the Earth's surface. Given: mass of the Earth M = 6.0 × 10^24 kg, radius of the Earth R = 6400 km, and gravitational constant G = 6.67 × 10^-11 N m² kg⁻². Calculate: (a) the orbital speed of the satellite, (b) the time period of the satellite, and (c) the total energy of the satellite in the orbit.",
+    "answer": "(a) Orbital speed\nRadius of orbit, r = R + h = 6400 km + 600 km = 7000 km = 7.0 × 10^6 m\nv = √(GM/r)\nv = √[(6.67 × 10^-11 × 6.0 × 10^24) / (7.0 × 10^6)]\nv = √(4.002 × 10^14 / 7.0 × 10^6)\nv = √(5.717 × 10^7) = 7.56 × 10^3 m/s\nSo orbital speed = 7.56 × 10^3 m/s (about 7.56 km/s).\n\n(b) Time period\nT = 2πr / v\nT = (2 × 3.14 × 7.0 × 10^6) / (7.56 × 10^3)\nT = 4.396 × 10^7 / 7.56 × 10^3 = 5.81 × 10^3 s\nSo time period = 5.81 × 10^3 s (about 96.9 minutes).\n\n(c) Total energy\nE = -GMm / (2r)\nE = -(6.67 × 10^-11 × 6.0 × 10^24 × 500) / (2 × 7.0 × 10^6)\nE = -(2.001 × 10^17) / (1.4 × 10^7)\nE = -1.43 × 10^10 J\nSo total energy = -1.43 × 10^10 J.",
+    "explanation": "Step 1: First find the orbital radius. The satellite is 600 km above the surface, so r = R + h = 6400 + 600 = 7000 km = 7.0 × 10^6 m.\n\nStep 2: For a circular orbit, gravitational force supplies the centripetal force: GMm/r² = mv²/r. This gives v = √(GM/r). Putting the values gives v = 7.56 × 10^3 m/s.\n\nStep 3: The time period is the distance of one orbit divided by the speed: T = 2πr/v. This gives T = 5.81 × 10^3 s.\n\nStep 4: The total energy of a satellite in orbit is the sum of kinetic and potential energy, E = ½mv² - GMm/r = -GMm/(2r). Substituting the values gives E = -1.43 × 10^10 J. The negative sign shows that the satellite is bound to the Earth.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T11:01:08Z"
+  },
+  {
+    "question": "One mole of an ideal gas kept at a constant temperature of 300 K expands isothermally and reversibly from an initial volume of 2.0 L to a final volume of 6.0 L. Calculate: (a) the work done by the gas, (b) the heat absorbed by the gas, and (c) the change in internal energy of the gas. (R = 8.314 J mol⁻¹ K⁻¹)",
+    "answer": "Given: n = 1 mol, T = 300 K, V₁ = 2.0 L, V₂ = 6.0 L, R = 8.314 J mol⁻¹ K⁻¹.\n\n(a) Work done in a reversible isothermal expansion:\nW = nRT ln(V₂/V₁)\nW = 1 × 8.314 × 300 × ln(6.0/2.0)\nW = 2494.2 × ln 3\nW = 2494.2 × 1.0986\nW ≈ 2740 J ≈ 2.74 × 10³ J ≈ 2.74 kJ\n\n(b) The process is isothermal, so ΔT = 0 and ΔU = nCᵥΔT = 0.\nFrom the first law of thermodynamics: Q = ΔU + W = 0 + 2740\nQ ≈ 2740 J ≈ 2.74 kJ\n\n(c) Change in internal energy:\nΔU = nCᵥΔT = 0\n\nFinal answers:\n(a) W ≈ 2.74 × 10³ J = 2.74 kJ\n(b) Q ≈ 2.74 × 10³ J = 2.74 kJ\n(c) ΔU = 0 J",
+    "explanation": "First, an isothermal process means the temperature stays constant at 300 K, so ΔT = 0. For an ideal gas, internal energy depends only on temperature, so ΔU = nCᵥΔT = 0. Second, for a reversible isothermal expansion of an ideal gas, the work done is W = nRT ln(V₂/V₁). Putting in the values: 1 × 8.314 × 300 × ln 3 = 2494.2 × 1.0986 ≈ 2740 J. Third, apply the first law of thermodynamics, Q = ΔU + W. Since ΔU = 0, the heat absorbed by the gas equals the work done: Q ≈ 2740 J. This shows that in an isothermal expansion all the heat taken in is changed into work by the gas.",
+    "extraSolution": "Extra part: If the same gas expanded irreversibly against a constant external pressure equal to its final pressure, then:\nP₂ = nRT/V₂ = (1 × 8.314 × 300)/(6.0 × 10⁻³ m³) ≈ 4.16 × 10⁵ Pa\nW = P₂(V₂ − V₁) = 4.16 × 10⁵ × (6.0 − 2.0) × 10⁻³ ≈ 1663 J ≈ 1.66 kJ\nSince the process is still isothermal, ΔU = 0, so Q = W ≈ 1.66 kJ.\nNote: the irreversible expansion gives less work (1.66 kJ) than the reversible expansion (2.74 kJ) for the same volume change, because the pressure pushing the piston is smaller during the irreversible process.",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:03:15Z"
+  },
+  {
+    "question": "A uniform rectangular plate of mass 4.0 kg, length 0.6 m and width 0.4 m is rotating about an axis through its centre and perpendicular to its plane. Calculate its moment of inertia.",
+    "answer": "I = (1/12) M (L^2 + W^2) = (1/12) × 4.0 kg × (0.6^2 + 0.4^2) = (1/12) × 4.0 × (0.36 + 0.16) = (1/12) × 4.0 × 0.52 = (1/12) × 2.08 = 0.1733 kg·m² ≈ 0.17 kg·m²",
+    "explanation": "Step 1: The moment of inertia of a thin rectangular plate about an axis through its centre and perpendicular to its plane is I = (1/12) M (L^2 + W^2). Step 2: Substitute the given values M = 4.0 kg, L = 0.6 m, W = 0.4 m. Step 3: Compute L^2 = 0.36 m^2 and W^2 = 0.16 m^2, then add them to get 0.52 m^2. Step 4: Multiply M by the sum: 4.0 × 0.52 = 2.08 kg·m^2. Step 5: Divide by 12: 2.08 / 12 = 0.1733 kg·m^2. The final result is 0.17 kg·m² (rounded to two significant figures).",
+    "kind": "neb",
+    "subject": "physics",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:05:17Z"
   }
 ]

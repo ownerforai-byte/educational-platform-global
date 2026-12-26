@@ -403,21 +403,18 @@
     }
   },
   "notes": [
-    "Animal behavior is the sum of coordinated actions and responses shown by an animal to internal and external stimuli. Ethology is the branch of biology that studies it, and the classic founders are Konrad Lorenz, Niko Tinbergen and Karl von Frisch. Behavior is adaptive: it helps an animal find food, escape predators, select a mate, defend territory and rear young, so it is directly linked to survival and reproductive fitness.",
-    "Tinbergen proposed four complementary questions for any behavior: causation (what stimulus and physiological mechanism trigger it), development or ontogeny (how the behavior arises during the animal's life), function (what survival value it has) and evolution or phylogeny (its history in related species). Innate behaviors are genetically programmed, stereotyped, performed correctly the first time and largely independent of experience; learned behaviors are modified by experience and show flexibility.",
-    "A reflex action is an automatic, involuntary and rapid response to a stimulus, mediated by a reflex arc: receptor → sensory (afferent) neuron → CNS (spinal cord or brain) → motor (efferent) neuron → effector (muscle or gland). Reflexes are protective and do not require conscious processing. A fixed action pattern (FAP) is a longer, innate, stereotyped sequence triggered by a sign stimulus or releaser and usually carried to completion once started, e.g., the three-spined stickleback attacking a red-bellied intruder model, or a greylag goose retrieving an egg.",
-    "Orientation behaviors place an animal correctly in space. Taxes are directional movements toward (positive) or away from (negative) a stimulus: phototaxis (light), chemotaxis (chemicals), thigmotaxis (touch), geotaxis (gravity), thermotaxis (temperature) and rheotaxis (water current). Kinesis is a non-directional change in the rate of activity or the amount of random turning in response to a stimulus; orthokinesis changes speed and klinokinesis changes turning frequency, as seen in woodlice avoiding dry air by increased speed and turning.",
-    "Migration is a regular, seasonal, long-distance two-way movement of a population, e.g., the Arctic tern, the Siberian crane and monarch butterflies; it is oriented by the sun, stars, landmarks and the Earth's magnetic field. Navigation is the ability to set and maintain a course toward a goal, while homing is the return to a home site, as in pigeons. Communication is the transmission of information between individuals through visual, acoustic, chemical (pheromones), tactile or electrical signals; it underlies courtship, alarm calling, territorial defense and social cohesion.",
-    "Social behavior includes group living, dominance hierarchies (peck order), territoriality, cooperation and altruism. Altruism is behavior that lowers the actor's own fitness but raises that of another; kin selection explains it because helpers increase the transmission of shared genes (Hamilton's rule: altruism spreads when rB > C). Eusociality, found in honeybees, termites and naked mole-rats, shows reproductive division of labor, overlapping generations and cooperative care of young.",
-    "Learning is a durable change in behavior resulting from experience. Habituation is the decline in response to a repeated, harmless stimulus; imprinting is a rapid, phase-sensitive learning that forms a lasting attachment (Lorenz's goslings following him); classical conditioning pairs a neutral conditioned stimulus with an unconditioned stimulus (Pavlov's dogs); operant conditioning strengthens behavior through reward or punishment (Skinner's box); insight learning is the sudden solution of a problem without trial and error (Köhler's chimpanzees).",
-    "Biological rhythms are cyclical behaviors driven by internal clocks. Circadian rhythms have about a 24-hour period and are entrained by light (e.g., sleep–wake cycles, migration restlessness); circannual rhythms follow the year (breeding, hibernation, migration). The biological clock is the endogenous timing mechanism that persists even under constant conditions. Hormones and the nervous system integrate behavior: for example, testosterone drives courtship and aggression, and prolactin controls parental care and crop-milk secretion in pigeons.",
-    "Animal behavior matters ecologically and practically: it regulates population interactions such as predation, competition and parasitism, shapes food chains and pollination, and guides conservation (protecting migratory corridors, breeding programs) and pest management (pheromone traps, behavioral control). Studying behavior also helps in animal welfare and in understanding human behavior."
+    "Animal behavior refers to the sum of coordinated actions and responses displayed by an organism in reaction to internal physiological states and external environmental cues, encompassing both innate and learned responses.",
+    "Ethology, the scientific study of behavior, was founded by Konrad Lorenz, Niko Tinbergen, and Karl von Frisch, whose observations of instinctive patterns laid the groundwork for modern behavioral biology.",
+    "Behaviors are adaptive because they increase an animal’s survival probability and reproductive fitness by facilitating resource acquisition, predator avoidance, mate selection, territorial defense, and offspring rearing.",
+    "Tinbergen’s four complementary questions—causation (how the behavior occurs), development (when it develops), function (why it exists), and evolution (how it arose)—provide a framework for analyzing any behavior.",
+    "Proximate explanations describe immediate triggers and mechanisms, while ultimate explanations address the adaptive significance and evolutionary pressures shaping the behavior.",
+    "Behavioral plasticity allows organisms to modify their actions in response to changing conditions, ranging from simple learned adjustments to complex cultural transmission in social species.",
+    "Optimal foraging theory models foraging decisions as a trade‑off between energy intake and cost, often expressed as maximizing net energy gain per unit time."
   ],
   "confusion": [
-    "Confusing taxis with kinesis: taxis is a directed movement along the stimulus axis, while kinesis is a non-directional change in speed or turning rate. Fix: ask whether the animal's body axis is oriented toward or away from the stimulus.",
-    "Treating reflexes as learned behavior: reflexes are innate, involuntary and mediated by a fixed neural pathway, whereas learned behaviors require experience. Fix: check whether the response occurs correctly on first exposure.",
-    "Thinking imprinting is reversible or can occur at any age: imprinting happens only during a sensitive (critical) period and is essentially permanent. Fix: link it to the sensitive period concept.",
-    "Mixing up classical and operant conditioning: classical conditioning pairs two stimuli (stimulus–stimulus), while operant conditioning pairs a behavior with its consequence (reward or punishment). Fix: remember Pavlov = stimulus association, Skinner = consequence of action."
+    "Mistake: Treating all behaviors as either innate or learned; fix: recognize that most behaviors arise from a combination of genetic predisposition and environmental influence.",
+    "Mistake: Confusing proximate with ultimate explanations; fix: remember proximate addresses 'how' (mechanism), ultimate addresses 'why' (function/evolution).",
+    "Mistake: Ignoring costs in fitness calculations; fix: always subtract energetic or time costs from benefits when evaluating adaptive value."
   ],
   "practice": [
     "Explain a reflex action with a reflex arc diagram.",
@@ -433,10 +430,9 @@
     "Migration is one of the most spectacular animal behaviours; some birds fly >10,000 km per year."
   ],
   "examples": [
-    "Example 1 – Taxis vs kinesis: A moth flying directly toward a light source shows positive phototaxis (directional). A woodlouse in dry air increases its speed and random turning (klinokinesis) until it reaches a moist, dark place; the movement is non-directional but the outcome is adaptive.",
-    "Example 2 – Fixed action pattern: A male three-spined stickleback attacks any red-bellied model presented outside its nest. The red belly is the sign stimulus (releaser) and the attack sequence is the FAP, completed even if the model is removed.",
-    "Example 3 – Classical conditioning: Pavlov rang a bell (conditioned stimulus) before giving food (unconditioned stimulus). After repeated pairing, the dog salivated to the bell alone, showing that a learned association had formed.",
-    "Example 4 – Kin selection: A worker honeybee that stings an intruder dies, losing all direct reproduction, but its action saves the colony containing many relatives. If relatedness to the saved brood is high, $rB > C$ holds and the altruistic trait is favored by natural selection."
+    "Example 1: A honeybee worker collects nectar (energy gain 10 kJ) while expending 4 kJ to fly, resulting in a net energy gain of 6 kJ and a positive contribution to colony fitness.",
+    "Example 2: A ground squirrel adjusts its foraging time from dawn to dusk after detecting increased predator activity, reducing predation risk by 30 % while maintaining comparable energy intake.",
+    "Example 3: A male peacock displays its tail feathers (cost 8 kJ) to attract a mate; the resulting increase in mating success yields an estimated fitness benefit of 12 kJ, giving a net fitness gain of 4 kJ."
   ],
   "practiceQuestions": [
     "Explain a reflex action with a reflex arc diagram.",
@@ -446,18 +442,16 @@
     "Describe fish and bird migration with Nepali examples."
   ],
   "formulas": [
-    "$rB > C$ (Hamilton's rule: altruism is favored when the relatedness $r$ times the benefit $B$ to the recipient exceeds the cost $C$ to the altruist)",
-    "$\\text{Reflex arc}: \\text{Receptor} \\rightarrow \\text{Sensory neuron} \\rightarrow \\text{CNS} \\rightarrow \\text{Motor neuron} \\rightarrow \\text{Effector}$",
-    "$\\text{Period of circadian rhythm} \\approx 24\\ \\text{hours}$ (entrained by light–dark cycles)",
-    "$\\text{Fitness} = \\text{survival} \\times \\text{reproductive success}$"
+    "$F = B - C$ where $F$ is net fitness, $B$ is reproductive benefit, and $C$ is cost.",
+    "$E_{\\text{intake}} = \\sum_{i=1}^{n} \\text{Energy}_{i}$ representing total energy acquired from foraging.",
+    "$R = \\frac{\\text{Number of offspring reaching maturity}}{\\text{Total number of offspring born}}$ as a measure of reproductive success."
   ],
   "keyPoints": [
-    "Animal behavior is the adaptive response of animals to internal and external stimuli, studied under ethology.",
-    "Tinbergen's four questions: causation, development, function and evolution.",
-    "Innate behaviors (reflex, instinct, fixed action pattern) are genetically fixed; learned behaviors (habituation, imprinting, conditioning, insight) are experience-dependent.",
-    "Taxis is directional movement toward or away from a stimulus; kinesis is a non-directional change in activity rate.",
-    "Migration, navigation and homing use sun, stars, landmarks and magnetic cues.",
-    "Social behaviors include dominance, territoriality, communication, altruism and eusociality; Hamilton's rule explains kin selection."
+    "Behavior is an adaptive trait that enhances survival and reproductive success.",
+    "Ethology investigates behavior through the four Tinbergen questions: causation, development, function, evolution.",
+    "Proximate causes explain immediate mechanisms; ultimate causes explain evolutionary significance.",
+    "Innate behaviors are genetically fixed, whereas learned behaviors acquire through experience.",
+    "Social behaviors such as cooperation, altruism, and competition are central to animal ecology and fitness."
   ],
   "summary": "Animal behaviour includes reflex actions (automatic, spinal-level responses via a reflex arc), taxes (directional movements: photo-, chemo-, thigmo-, geotaxis), and kinesis (non-directional movement). Social animals form dominance hierarchies (leadership). Fish and birds migrate seasonally to feeding or breeding grounds — a behavioural adaptation. Nepali examples include mackerel migration in Terai rivers and Himalayan bird migration to the Terai. NEB focuses on reflex action, taxes, dominance, and migration.",
   "specialNotes": [
@@ -487,67 +481,22 @@
     "Fish migrate upstream (salmon) or to Terai (mackerel); Birds migrate Himalaya → Terai."
   ],
   "examNotes": [
-    "Define taxis and kinesis with one example each; boards frequently ask for the difference in tabular form.",
-    "Remember the reflex arc pathway in the correct order: receptor → sensory neuron → CNS → motor neuron → effector.",
-    "Learn Tinbergen's four questions and be ready to name the scientist associated with imprinting (Lorenz), conditioning (Pavlov, Skinner) and insight learning (Köhler).",
-    "For migration questions, mention cues (sun, stars, landmarks, magnetic field) and give at least one named example such as the Arctic tern or Siberian crane.",
-    "Explain altruism using Hamilton's rule $rB > C$ and kin selection; a diagram of a honeybee colony or dominance hierarchy earns extra marks."
+    "When answering questions on proximate vs ultimate causes, explicitly state the immediate trigger and the evolutionary significance.",
+    "Use Tinbergen’s four questions as a checklist to structure your explanation of any described behavior.",
+    "Link adaptive behaviors to specific fitness components (survival, mating, offspring) to justify their relevance.",
+    "In calculations of energy balance or fitness, show each step (e.g., compute net gain before concluding)."
   ],
   "mcs": [
     {
-      "question": "Which of the following is a directional response to a stimulus?",
+      "question": "Which of the following best describes a proximate cause of a behavior?",
       "options": [
-        "Klinokinesis",
-        "Positive phototaxis",
-        "Habituation",
-        "Imprinting"
+        "The evolutionary advantage that the behavior provides to the species.",
+        "The immediate environmental stimulus that triggers the behavior.",
+        "The genetic basis that determines the behavior's development.",
+        "The long‑term fitness consequence of the behavior."
       ],
       "answer": "B",
-      "explanation": "Phototaxis is movement toward (positive) or away from (negative) light, so it is directional; kinesis is non-directional, while habituation and imprinting are forms of learning."
-    },
-    {
-      "question": "The correct sequence of a reflex arc is:",
-      "options": [
-        "Receptor → motor neuron → CNS → sensory neuron → effector",
-        "Receptor → sensory neuron → CNS → motor neuron → effector",
-        "Effector → sensory neuron → CNS → motor neuron → receptor",
-        "Receptor → CNS → sensory neuron → motor neuron → effector"
-      ],
-      "answer": "B",
-      "explanation": "A stimulus is detected by the receptor, carried by the sensory (afferent) neuron to the CNS, processed, and the impulse travels via the motor (efferent) neuron to the effector."
-    },
-    {
-      "question": "Imprinting is best described as:",
-      "options": [
-        "A non-directional change in activity rate",
-        "A rapid, phase-sensitive learning occurring during a critical period",
-        "An automatic involuntary response mediated by the spinal cord",
-        "A seasonal long-distance movement of a population"
-      ],
-      "answer": "B",
-      "explanation": "Imprinting is learning that occurs only during a sensitive or critical period early in life and produces a lasting attachment, as shown by Lorenz's goslings."
-    },
-    {
-      "question": "Hamilton's rule $rB > C$ explains:",
-      "options": [
-        "Migration orientation by magnetic fields",
-        "Kin selection and the evolution of altruism",
-        "Habituation to repeated stimuli",
-        "Circadian rhythm entrainment"
-      ],
-      "answer": "B",
-      "explanation": "Altruism spreads when the relatedness $r$ multiplied by the benefit $B$ to the recipient exceeds the cost $C$ borne by the altruist, which is the basis of kin selection."
-    },
-    {
-      "question": "A woodlouse placed in dry air increases its speed and rate of random turning until it finds moisture. This behavior is:",
-      "options": [
-        "Positive chemotaxis",
-        "Kinesis",
-        "Fixed action pattern",
-        "Insight learning"
-      ],
-      "answer": "B",
-      "explanation": "Kinesis is a non-directional change in the rate of activity or turning in response to a stimulus; the animal does not orient directly toward the stimulus."
+      "explanation": "Proximate cause refers to the immediate trigger or mechanism, whereas ultimate cause refers to evolutionary significance."
     }
   ],
   "importantConcepts": [

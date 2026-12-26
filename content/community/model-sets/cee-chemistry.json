@@ -332,5 +332,117 @@
     "provider": "sybil",
     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
     "createdAt": "2026-12-26T08:44:20Z"
+  },
+  {
+    "question": "Which of the following salts dissolved in water gives a basic solution? A) NH4Cl B) NaCN C) NaCl D) KCl",
+    "answer": "B) NaCN",
+    "explanation": "First, look at what happens when each salt dissolves. NH4Cl gives NH4+ ions; NH4+ can react with water to give H+ ions, so it gives an acidic solution. NaCl and KCl give ions that do not react with water, so they give a neutral solution. Second, NaCN gives Na+ and CN- ions. CN- can react with water to give HCN and OH- ions. Third, because OH- ions are produced, the NaCN solution is basic. Therefore the correct choice is B) NaCN.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "RecursiveSI/flint-v1.1",
+    "createdAt": "2026-12-26T09:21:39Z"
+  },
+  {
+    "question": "Which of the following compounds contains a coordinate covalent bond? A) NaCl B) NH3·BF3 C) H2O D) CO2",
+    "answer": "B) NH3·BF3",
+    "explanation": "Step 1: A coordinate covalent bond is formed when one atom donates both electrons to another atom. Step 2: Look at each option. Step 3: NaCl is an ionic compound, H2O and CO2 have regular covalent bonds, while NH3·BF3 has a bond where nitrogen gives its lone pair to boron, creating a coordinate covalent bond.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:23:13Z"
+  },
+  {
+    "question": "The half-life of a first-order reaction is 10 minutes. How long will it take for the concentration of the reactant to fall to one-fourth (1/4) of its initial value? A) 5 minutes B) 10 minutes C) 20 minutes D) 40 minutes",
+    "answer": "C) 20 minutes",
+    "explanation": "Step 1: In a first-order reaction, the half-life is constant and does not depend on the starting concentration. Here, every 10 minutes the concentration becomes half. Step 2: After the first 10 minutes, the concentration falls from 1 to 1/2. After the next 10 minutes, it falls again by half, from 1/2 to 1/4. Step 3: So reaching 1/4 takes two half-lives: 2 × 10 = 20 minutes. Therefore, the correct answer is C) 20 minutes.",
+    "extraSolution": "Check by formula: k = 0.693 / t½ = 0.693 / 10 = 0.0693 min⁻¹. For first order, t = (2.303 / k) × log(a / (a − x)). When concentration is 1/4, a / (a − x) = 4. So t = (2.303 / 0.0693) × log 4 = 33.23 × 0.6021 ≈ 20 minutes. This confirms the answer.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:24:31Z"
+  },
+  {
+    "question": "What is the pH of a 0.1 M solution of a weak acid with Ka = 1.0 × 10⁻⁵?",
+    "answer": "B) 3.0",
+    "explanation": "First, write the equilibrium expression Ka = [H+][A-]/[HA] and assume [H+] ≈ [A-] and [HA] ≈ initial concentration C. Second, solve for [H+] using [H+] = √(Ka × C) = √(1.0×10⁻⁵ × 0.1) = √(1.0×10⁻⁶) = 1.0×10⁻³ M. Third, calculate pH = –log[H+] = –log(1.0×10⁻³) = 3, which matches option B.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:27:34Z"
+  },
+  {
+    "question": "The standard electrode potential (E°) of the cell Zn|Zn²⁺(1 M)||Cu²⁺(1 M)|Cu is 1.10 V. What is the standard free energy change (ΔG°) for the cell reaction? (F = 96500 C mol⁻¹)",
+    "answer": "D) −212.3 kJ mol⁻¹",
+    "explanation": "Step 1: Write the cell reaction. Zn + Cu²⁺ → Zn²⁺ + Cu. Here 2 electrons are transferred, so n = 2.\nStep 2: Use the relation ΔG° = −nFE°. Substitute n = 2, F = 96500 C mol⁻¹, E° = 1.10 V.\nStep 3: ΔG° = −2 × 96500 × 1.10 = −212300 J mol⁻¹ = −212.3 kJ mol⁻¹. The negative sign shows the reaction is spontaneous.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T09:28:58Z"
+  },
+  {
+    "question": "The density (ρ) of a crystalline solid with a unit cell edge length 'a' pm, containing 'Z' atoms per unit cell and molar mass 'M' g/mol, is given by which expression?",
+    "answer": "A) ρ = (Z × M) / (N_A × a^3)",
+    "explanation": "First, the mass of one unit cell is the mass of Z atoms, which is Z × M divided by Avogadro's number N_A. Second, the volume of the cubic unit cell is a raised to the third power (a^3). Third, density equals mass divided by volume, giving ρ = (Z × M) / (N_A × a^3).",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:06:04Z"
+  },
+  {
+    "question": "Which of the following molecules has a trigonal planar molecular geometry?",
+    "answer": "A) trigonal planar",
+    "explanation": "First, identify the central atom which is boron in BF3. Then count the number of bonding pairs around it; there are three B–F bonds and no lone pairs. According to VSEPR theory, three bonding pairs with no lone pairs give a trigonal planar shape. Second, compare this shape with the given options; only option A describes trigonal planar. Third, the other options describe shapes that correspond to different numbers of electron groups, so they are incorrect.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:07:07Z"
+  },
+  {
+    "question": "0.1 mole of glucose (a non-volatile, non-electrolyte solute) is dissolved in 500 g of water. If the molal boiling point elevation constant (Kb) of water is 0.52 K kg mol⁻¹, what is the elevation in boiling point of the solution? A) 0.052 K B) 0.104 K C) 0.52 K D) 1.04 K",
+    "answer": "B) 0.104 K",
+    "explanation": "Step 1: Convert the mass of water to kg: 500 g = 0.5 kg. Step 2: Find the molality: molality = moles of solute ÷ mass of solvent in kg = 0.1 ÷ 0.5 = 0.2 mol kg⁻¹. Step 3: Apply the boiling point elevation formula: ΔTb = Kb × m = 0.52 × 0.2 = 0.104 K. Since glucose is a non-electrolyte, it does not break into ions, so no correction factor is needed. Hence the correct option is B.",
+    "extraSolution": "Extra note: If the same solute were NaCl instead of glucose, the van't Hoff factor i would be 2, and the elevation would be ΔTb = i × Kb × m = 2 × 0.52 × 0.2 = 0.208 K. This is why electrolytes raise the boiling point more than non-electrolytes at the same molality.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:08:16Z"
+  },
+  {
+    "question": "Which of the following statements about the solubility product (Ksp) of a sparingly soluble salt is correct?\nA) Ksp increases with temperature for all salts.\nB) Ksp is the equilibrium constant for the dissolution of a solid into its ions.\nC) Ksp is independent of the concentrations of the ions at equilibrium.\nD) Ksp can be directly calculated from the molar solubility of the salt.",
+    "answer": "B) Ksp is the equilibrium constant for the dissolution of a solid into its ions.",
+    "explanation": "First, Ksp is defined as the equilibrium constant for the dissolution reaction of a solid into its constituent ions. Second, this constant reflects the ion concentrations at saturation and therefore depends on those concentrations. Third, the other options are incorrect: A is not true for every salt, C is false because Ksp is directly related to ion concentrations, and D is inaccurate since Ksp must be derived from equilibrium concentrations, not just molar solubility.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:09:10Z"
+  },
+  {
+    "question": "The rate constant of a first-order reaction is 0.0693 min⁻¹. What percentage of the reactant remains unreacted after 10 minutes?",
+    "answer": "B. 50%",
+    "explanation": "Step 1: For a first-order reaction, the fraction remaining is given by N/N₀ = e^(-kt). Step 2: Here k = 0.0693 min⁻¹ and t = 10 min, so kt = 0.0693 × 10 = 0.693. Step 3: Note that 0.693 = ln 2, so e^(-0.693) = 1/2 = 0.5. Step 4: Therefore 50% of the reactant remains unreacted, which is option B.",
+    "kind": "cee",
+    "subject": "chemistry",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T11:10:07Z"
   }
 ]

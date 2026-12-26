@@ -332,5 +332,116 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T08:45:11Z"
+  },
+  {
+    "question": "If the vectors $\\vec{a} = 2\\hat{i} + 3\\hat{j} - \\hat{k}$ and $\\vec{b} = \\hat{i} - 2\\hat{j} + \\lambda\\hat{k}$ are perpendicular to each other, then the value of $\\lambda$ is:\nA) 4\nB) -4\nC) 2\nD) -2",
+    "answer": "B) -4",
+    "explanation": "Step 1: Two vectors are perpendicular when their dot product is zero, so $\\vec{a}\\cdot\\vec{b} = 0$.\nStep 2: Compute the dot product: $(2)(1) + (3)(-2) + (-1)(\\lambda) = 2 - 6 - \\lambda = -4 - \\lambda$.\nStep 3: Set it equal to zero: $-4 - \\lambda = 0$, so $\\lambda = -4$.\nCheck: $2(1) + 3(-2) + (-1)(-4) = 2 - 6 + 4 = 0$. Correct.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T09:22:01Z"
+  },
+  {
+    "question": "If z = (1 + i)/(1 - i), then z^4 is equal to: A) 1 B) -1 C) i D) -i",
+    "answer": "A) 1",
+    "explanation": "First, simplify z: z = (1 + i)/(1 - i) = ((1 + i)(1 + i))/((1 - i)(1 + i)) = (2i)/2 = i. Second, z^4 = i^4. Third, i^2 = -1, so i^4 = (i^2)^2 = (-1)^2 = 1. Hence the correct option is A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T09:23:31Z"
+  },
+  {
+    "question": "If f(x) = 3x^2 - 4x + 5, then f'(x) equals",
+    "answer": "A) 6x - 4",
+    "explanation": "First, differentiate each term of f(x). Step 1: derivative of 3x^2 is 6x. Step 2: derivative of -4x is -4. Step 3: derivative of constant 5 is 0. Combine to get f'(x)=6x-4, which matches option A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:24:57Z"
+  },
+  {
+    "question": "Find the coefficient of $x^5$ in the expansion of $(1 - 2x)^8$.",
+    "answer": "A) -1792",
+    "explanation": "Step 1: Recall the general term formula in a binomial expansion $(a + b)^n$, which is $T_{r+1} = \binom{n}{r} a^{n-r} b^r$.\nStep 2: Identify the values from the given expression $(1 - 2x)^8$. Here, $a = 1$, $b = -2x$, and $n = 8$.\nStep 3: Write the general term: $T_{r+1} = \binom{8}{r} (1)^{8-r} (-2x)^r = \binom{8}{r} (-2)^r x^r$.\nStep 4: To find the coefficient of $x^5$, we set the power of $x$ equal to 5, which means $r = 5$.\nStep 5: Substitute $r = 5$ into the term formula: $T_6 = \binom{8}{5} (-2)^5 x^5$.\nStep 6: Calculate the binomial coefficient: $\binom{8}{5} = \frac{8 \times 7 \times 6 \times 5 \times 4}{5 \times 4 \times 3 \times 2 \times 1} = 56$.\nStep 7: Calculate the power part: $(-2)^5 = -32$.\nStep 8: Multiply the coefficients to get the final result: $56 \times (-32) = -1792$.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T09:28:22Z"
+  },
+  {
+    "question": "If the arithmetic mean of two numbers is 15 and their harmonic mean is 12, then the product of the two numbers is A) 180 B) 144 C) 160 D) 192",
+    "answer": "A) 180",
+    "explanation": "Step 1: Let the numbers be p and q. From the arithmetic mean, (p+q)/2 = 15 so p+q = 30. Step 2: From the harmonic mean, 2pq/(p+q) = 12, substitute p+q = 30 to get 2pq/30 = 12, thus pq = 180. Step 3: The product of the numbers is 180, which corresponds to option A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:29:28Z"
+  },
+  {
+    "question": "The equation of the circle with center (2, -3) and radius 5 is: A) x^2 + y^2 - 4x + 6y - 12 = 0 B) x^2 + y^2 - 4x + 6y + 12 = 0 C) x^2 + y^2 + 4x - 6y - 12 = 0 D) x^2 + y^2 - 4x - 6y - 12 = 0",
+    "answer": "A) x^2 + y^2 - 4x + 6y - 12 = 0",
+    "explanation": "Step 1: The standard form of a circle is (x - h)^2 + (y - k)^2 = r^2, where (h, k) is the center and r is the radius. Here (h, k) = (2, -3) and r = 5. Step 2: Substitute these values: (x - 2)^2 + (y + 3)^2 = 25. Step 3: Expand: x^2 - 4x + 4 + y^2 + 6y + 9 = 25. Step 4: Simplify: x^2 + y^2 - 4x + 6y + 13 - 25 = 0, so x^2 + y^2 - 4x + 6y - 12 = 0. This matches option A.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T11:06:19Z"
+  },
+  {
+    "question": "The sum of the first 20 terms of an arithmetic progression with first term 3 and common difference 2 is:\nA) 420\nB) 440\nC) 460\nD) 480",
+    "answer": "B) 440",
+    "explanation": "Step 1: Use the sum formula S_n = n/2 [2a + (n - 1)d].\nStep 2: Here n = 20, a = 3, and d = 2, so S_20 = 20/2 [2(3) + (20 - 1)(2)].\nStep 3: S_20 = 10 [6 + 38] = 10 × 44 = 440.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T11:07:21Z"
+  },
+  {
+    "question": "If A = [[2, 1], [3, 4]], then A^2 - 6A is equal to: A) 0 B) -5I C) 5I D) I",
+    "answer": "B) -5I",
+    "explanation": "First, calculate A^2 by multiplying A with itself. A^2 = [[2,1],[3,4]] * [[2,1],[3,4]] = [[7,6],[18,19]]. Second, calculate 6A by multiplying each element of A by 6. 6A = [[12,6],[18,24]]. Third, subtract 6A from A^2 element by element. The result is [[7-12, 6-6], [18-18, 19-24]] = [[-5,0],[0,-5]], which matches -5I.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T11:08:28Z"
+  },
+  {
+    "question": "If sin θ = 4/5 and cos θ is negative, then tan θ equals: A) -4/3 B) 4/3 C) -3/4 D) 3/4",
+    "answer": "A) -4/3",
+    "explanation": "Step 1: Use the Pythagorean identity sin²θ + cos²θ = 1. Step 2: Substitute the given value sin θ = 4/5 into the identity: (4/5)² + cos²θ = 1. Step 3: Calculate (4/5)² = 16/25. Then, 16/25 + cos²θ = 1. Subtract 16/25 from 1 (which is 25/25) to get cos²θ = 9/25. Step 4: Take the square root of both sides: cos θ = ±3/5. The problem states that cos θ is negative, so cos θ = -3/5. Step 5: Calculate tan θ using the ratio tan θ = sin θ / cos θ. This gives tan θ = (4/5) / (-3/5) = 4/5 * -5/3 = -4/3.",
+    "extraSolution": "Another way to see this is to consider a right-angled triangle with hypotenuse 5 and opposite side 4. The adjacent side is 3. Since the angle is in the quadrant where cosine is negative (and tangent is also negative), the adjacent side points in the negative direction, making the ratio -3/5. The tangent is opposite/adjacent = 4/(-3) = -4/3.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-11",
+    "provider": "zai",
+    "model": "glm-4.7-flash",
+    "createdAt": "2026-12-26T11:09:37Z"
+  },
+  {
+    "question": "For the function y = ln(x^2 + 1), the value of dy/dx at x = 1 is:",
+    "answer": "C) 1",
+    "explanation": "First, differentiate y with respect to x using the chain rule: dy/dx = (1/(x^2 + 1)) * 2x = 2x/(x^2 + 1). Second, substitute x = 1 into the derivative: 2(1)/(1^2 + 1) = 2/2 = 1. Third, the result is 1, which matches option C.",
+    "kind": "cee",
+    "subject": "mathematics",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:10:24Z"
   }
 ]

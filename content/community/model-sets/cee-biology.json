@@ -332,5 +332,117 @@
     "provider": "nvidia",
     "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
     "createdAt": "2026-12-26T08:44:35Z"
+  },
+  {
+    "question": "During vigorous exercise, muscle cells break down glucose to pyruvate, and when oxygen is short the pyruvate is changed to lactic acid. In which part of the muscle cell does glycolysis, the pathway that forms pyruvate from glucose, take place?\nA) Mitochondrial matrix\nB) Cytoplasm\nC) Inner mitochondrial membrane\nD) Ribosome",
+    "answer": "B) Cytoplasm",
+    "explanation": "First, glycolysis is the pathway in which one glucose molecule (6-carbon) is split into two molecules of pyruvate (3-carbon). Second, all the enzymes needed for glycolysis, such as hexokinase and pyruvate kinase, are dissolved in the cytosol of the cell, so the whole pathway runs there. Third, only after glycolysis is complete does pyruvate move into the mitochondrion for the link reaction and Krebs cycle; the inner mitochondrial membrane is the site of the electron transport chain, not glycolysis, and ribosomes make proteins. So the correct site of glycolysis is the cytoplasm.",
+    "extraSolution": "Extra: Net ATP gain from glycolysis of one glucose = 2 ATP. Step 1: The preparatory (investment) phase uses 2 ATP to phosphorylate glucose. Step 2: The pay-off phase produces 4 ATP and 2 NADH. Step 3: Net gain = 4 − 2 = 2 ATP per glucose, formed in the cytoplasm before pyruvate enters the mitochondrion. Under low oxygen, this pyruvate is reduced to lactic acid, which is why muscles feel fatigued during intense exercise.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T09:22:00Z"
+  },
+  {
+    "question": "In E. coli, which of the following best describes the function of the lac operon? A) It encodes enzymes for lactose metabolism and is turned on when lactose is present and glucose is low. B) It is responsible for making ribosomal RNA. C) It controls the formation of the cell wall. D) It regulates genes for photosynthesis.",
+    "answer": "A. It encodes enzymes for lactose metabolism and is turned on when lactose is present and glucose is low.",
+    "explanation": "first, the lac operon contains genes that code for enzymes that break down lactose; second, it is turned on when lactose is present and glucose is low; third, this matches option A, while the other choices describe functions unrelated to the lac operon.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:23:28Z"
+  },
+  {
+    "question": "Which tissue transports sugars from source (leaf) to sink (root) in plants? A Xylem B Phloem C Epidermis D Collenchyma",
+    "answer": "B Phloem",
+    "explanation": "First, the leaf is the source where sugars are produced. Second, the root is the sink where sugars are needed. Third, the tissue that moves sugars from source to sink is phloem.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:24:43Z"
+  },
+  {
+    "question": "In a population at Hardy–Weinberg equilibrium, the frequency of a recessive allele is 0.2. What percentage of the population is expected to be heterozygous? A) 4% B) 16% C) 32% D) 64%",
+    "answer": "C) 32%",
+    "explanation": "First, for a gene with two alleles, p + q = 1. Here q = 0.2, so p = 0.8. Second, the frequency of heterozygous individuals is 2pq. Third, 2 × 0.8 × 0.2 = 0.32, which is 32%.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T09:27:38Z"
+  },
+  {
+    "question": "Which organelle is primarily responsible for the synthesis of proteins in a eukaryotic cell?",
+    "answer": "B) Ribosome",
+    "explanation": "Step 1: The question asks which organelle makes proteins. Step 2: Ribosomes are the structures where translation of mRNA into protein chains occurs. Step 3: Mitochondria produce energy, Golgi modifies proteins, lysosomes digest waste, so only ribosome fits the role.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T09:29:08Z"
+  },
+  {
+    "question": "A plant cell has a diploid number of 2n = 12. During anaphase II of meiosis, how many chromosomes will be present at each pole of the dividing cell?\nA) 3\nB) 6\nC) 12\nD) 24",
+    "answer": "B) 6",
+    "explanation": "First, the diploid (2n) number of this plant cell is 12, meaning it has 12 chromosomes in its normal body state. Second, meiosis I is the reduction division: it halves the chromosome number, so after meiosis I each new cell contains the haploid number, n = 6, with each chromosome still made of two sister chromatids. Third, in anaphase II of meiosis II, the sister chromatids of each chromosome separate and move to opposite poles. Separating chromatids does not change the chromosome count at the poles, so each pole receives 6 chromosomes. Therefore, option B is correct.",
+    "extraSolution": "Extra note: Be careful to compare anaphase I and anaphase II. In anaphase I, whole chromosomes (each still with two sister chromatids) move to the poles, so the number is halved there. In anaphase II, only chromatids separate, so the number of chromosomes at each pole stays the same as the haploid number. A quick check: if 2n is even, n = 2n/2 gives the per-pole count in anaphase II.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "zai-org/GLM-5.3-Flash",
+    "createdAt": "2026-12-26T11:06:17Z"
+  },
+  {
+    "question": "During DNA replication, which enzyme adds new nucleotides to the growing DNA strand?",
+    "answer": "B) DNA polymerase",
+    "explanation": "First, DNA replication needs an enzyme that catalyzes the addition of nucleotides to the new strand. Second, DNA polymerase is the enzyme that performs this function. Third, other listed enzymes have different roles: helicase unwinds the DNA, ligase joins fragments, and RNA polymerase makes RNA, so they are not responsible for adding nucleotides. Fourth, therefore the correct choice is B.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "nvidia",
+    "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "createdAt": "2026-12-26T11:07:16Z"
+  },
+  {
+    "question": "Which of the following statements correctly describes the role of the enzyme RuBisCO in the Calvin cycle? A) It fixes CO₂ to ribulose-1,5-bisphosphate, forming two molecules of 3-phosphoglycerate B) It fixes CO₂ to phosphoenolpyruvate, forming oxaloacetate C) It converts 3-phosphoglycerate into glyceraldehyde-3-phosphate using ATP and NADPH D) It regenerates ribulose-1,5-bisphosphate from glyceraldehyde-3-phosphate",
+    "answer": "A) It fixes CO₂ to ribulose-1,5-bisphosphate, forming two molecules of 3-phosphoglycerate",
+    "explanation": "First, RuBisCO is the enzyme of the carboxylation step of the Calvin cycle. Second, it joins CO₂ with the 5-carbon acceptor ribulose-1,5-bisphosphate (RuBP), and the unstable 6-carbon product splits into two molecules of the 3-carbon compound 3-phosphoglycerate. Third, the other options describe different steps: PEP carboxylase forms oxaloacetate in C4 plants, reduction of 3-phosphoglycerate uses ATP and NADPH, and regeneration of RuBP is a separate step of the cycle.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "createdAt": "2026-12-26T11:08:17Z"
+  },
+  {
+    "question": "Which part of the nephron is mainly responsible for the reabsorption of glucose and amino acids from the filtrate?\nA. Bowman's capsule\nB. Proximal convoluted tubule\nC. Descending limb of the loop of Henle\nD. Distal convoluted tubule",
+    "answer": "B. Proximal convoluted tubule",
+    "explanation": "First, blood is filtered in the glomerulus and the filtrate (which still contains glucose and amino acids) is collected in Bowman's capsule. Second, this filtrate enters the proximal convoluted tubule, whose cells have many microvilli and mitochondria; here almost all the glucose and amino acids are taken back into the blood by active transport. Third, the loop of Henle mainly reabsorbs water and salts, and the distal convoluted tubule does only fine adjustment under hormone control, so glucose is not normally left to be reabsorbed there. This is why glucose should not appear in normal urine.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-12",
+    "provider": "subq",
+    "model": "subq-savant-1.4",
+    "createdAt": "2026-12-26T11:09:14Z"
+  },
+  {
+    "question": "Which plant hormone is primarily responsible for breaking seed dormancy and promoting stem elongation?\nA) Abscisic acid\nB) Cytokinin\nC) Gibberellin\nD) Ethylene",
+    "answer": "C) Gibberellin",
+    "explanation": "First, recall the primary role of each hormone in the options. Abscisic acid inhibits growth and maintains seed dormancy. Cytokinin mainly promotes cell division and delays aging. Ethylene is responsible for fruit ripening and leaf fall. Second, understand that gibberellins are produced in young leaves and seeds, and they stimulate the production of digestive enzymes that mobilize stored food during germination while also triggering stem elongation. Third, match the described functions to the correct hormone, confirming that gibberellin is the only option that fits both seed germination and stem elongation.",
+    "kind": "cee",
+    "subject": "biology",
+    "classLevel": "class-11",
+    "provider": "sybil",
+    "model": "Qwen/Qwen3.6-35B-A3B-FP8",
+    "createdAt": "2026-12-26T11:10:14Z"
   }
 ]
