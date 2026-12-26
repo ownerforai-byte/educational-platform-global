@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.data.local.BookmarkStore
+import com.ravikisan.platform.compose.ui.components.ads.CeeSetAdGate
 import com.ravikisan.platform.compose.ui.components.agent.PageAgentContextBus
 import com.ravikisan.platform.compose.ui.components.common.RnListCardSkeleton
 import com.ravikisan.platform.compose.ui.components.quiz.QuizBottomNavBar
@@ -84,8 +85,15 @@ fun PracticeQuizScreen(
     }
     var reviewMode by remember { mutableStateOf(false) }
     var bookmarkedIndices by remember { mutableStateOf<Set<Int>>(emptySet()) }
+    val adSession = remember(setId) { CeeSetAdGate.CeeSetAdSession() }
 
     LaunchedEffect(setId) { viewModel.load() }
+
+    LaunchedEffect(setId, questions.isNotEmpty(), loading) {
+        if (!loading && questions.isNotEmpty()) {
+            adSession.onOpen(context) {}
+        }
+    }
 
     LaunchedEffect(paused, finished, loading, questions.size) {
         while (!paused && !finished && !loading && questions.isNotEmpty()) {
@@ -187,7 +195,11 @@ fun PracticeQuizScreen(
                     total = questions.size,
                     statuses = statuses,
                     bookmarkedIndices = bookmarkedIndices,
-                    onSelectQuestion = { viewModel.jumpTo(it) },
+                    onSelectQuestion = { targetIdx ->
+                        adSession.onQuestionReached(context, targetIdx + 1, questions.size) {
+                            viewModel.jumpTo(targetIdx)
+                        }
+                    },
                 )
 
                 Box(modifier = Modifier.weight(1f)) {
@@ -280,9 +292,17 @@ fun PracticeQuizScreen(
                         when {
                             finished -> onExit()
                             !checked -> viewModel.check()
+                            isLast -> {
+                                adSession.onComplete(context) {
+                                    reviewMode = false
+                                    viewModel.next()
+                                }
+                            }
                             else -> {
-                                reviewMode = false
-                                viewModel.next()
+                                adSession.onQuestionReached(context, index + 2, questions.size) {
+                                    reviewMode = false
+                                    viewModel.next()
+                                }
                             }
                         }
                     },
@@ -310,12 +330,14 @@ fun PracticeQuizScreen(
                     summary = summary,
                     onFixMistakes = if (summary.wrong > 0) {
                         {
+                            adSession.reset()
                             reviewMode = false
                             viewModel.startMistakeDrill()
                         }
                     } else null,
                     onReviewAnswers = { reviewMode = true },
                     onNewQuiz = {
+                        adSession.reset()
                         reviewMode = false
                         viewModel.retry()
                     },

@@ -221,7 +221,7 @@ fun CommunityScreen(
                         LiveModelSetsSection(
                             kind = "cee",
                             title = "Live CEE Model Sets",
-                            limit = 40,
+                            limit = 100,
                         )
                         if (ceeSets.isNotEmpty()) {
                             CeeSetsSection(sets = ceeSets, onOpen = onOpenCeeSet)
@@ -952,7 +952,13 @@ private fun ResourcesTab(
     onOpenPlans: () -> Unit,
     onSignIn: () -> Unit,
 ) {
-    val unlocked = access.rank >= StudyAccessLevel.PLUS.rank
+    val context = LocalContext.current
+    var adUnlocked by remember { mutableStateOf(isPublicResourcesAdUnlocked(context)) }
+    val publicQaItems = remember(context) { loadPublicQaDoc(context) }
+    LaunchedEffect(Unit) {
+        com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
+    }
+    val unlocked = access.rank >= StudyAccessLevel.PLUS.rank || adUnlocked
     if (!unlocked) {
         Column(
             Modifier.fillMaxSize().padding(20.dp),
@@ -964,30 +970,48 @@ private fun ResourcesTab(
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Column(
-                    Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                Box(
+                    Modifier.fillMaxWidth().padding(20.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Box(
-                        Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
-                        contentAlignment = Alignment.Center,
+                    Button(
+                        onClick = {
+                            val rewardEarned = java.util.concurrent.atomic.AtomicBoolean(false)
+                            com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.showRewardedOrInterstitial(
+                                context = context,
+                                onRewarded = { _, _ ->
+                                    rewardEarned.set(true)
+                                    markPublicResourcesAdUnlocked(context)
+                                    adUnlocked = true
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        "Unlocked for 24 hours — enjoy!",
+                                        android.widget.Toast.LENGTH_SHORT,
+                                    ).show()
+                                },
+                                onUnavailable = {
+                                    com.ravikisan.platform.compose.ui.components.ads.RewardedAdManager.preloadAll(context)
+                                    android.widget.Toast.makeText(
+                                        context,
+                                        "Ad is still loading — please tap again in a few seconds.",
+                                        android.widget.Toast.LENGTH_SHORT,
+                                    ).show()
+                                },
+                                onDismissed = {
+                                    if (!rewardEarned.get()) {
+                                        android.widget.Toast.makeText(
+                                            context,
+                                            "Watch the full ad to unlock resources.",
+                                            android.widget.Toast.LENGTH_SHORT,
+                                        ).show()
+                                    }
+                                },
+                            )
+                        },
+                        shape = RoundedCornerShape(10.dp),
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Icon(Icons.Filled.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    }
-                    Text("Academic Resources", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                    Text(
-                        "Resources are available on Plus, Pro & Owner plans — including the Resource Vault, Physics XI & Math XI workbooks, formula sheets, PYQs, derivations, and PDFs.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (access == StudyAccessLevel.GUEST) {
-                            Button(onClick = onSignIn, shape = RoundedCornerShape(10.dp)) { Text("Sign in") }
-                        }
-                        OutlinedButton(onClick = onOpenPlans, shape = RoundedCornerShape(10.dp)) { Text("View plans") }
+                        Text("Watch ads to unlock")
                     }
                 }
             }
@@ -1067,70 +1091,86 @@ private fun ResourcesTab(
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
-                    "Unlocked on your ${access.label} plan.",
+                    if (access.rank >= StudyAccessLevel.PLUS.rank)
+                        "Unlocked on your ${access.label} plan."
+                    else
+                        "Unlocked via ad — valid for $PUBLIC_RESOURCES_AD_UNLOCK_HOURS hours.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-        items(entries, key = { it.title }) { item ->
-            Surface(
-                shape = RoundedCornerShape(14.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
-                modifier = Modifier.fillMaxWidth().clickable(onClick = item.onClick),
-            ) {
-                Row(
-                    Modifier.padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+        item(key = "public-qa-library") {
+            PublicAdQaSection(publicQaItems)
+        }
+        if (access.rank >= StudyAccessLevel.PLUS.rank) {
+            item(key = "premium-hub-label") {
+                Text(
+                    "Premium Resource Hub",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(top = 6.dp),
+                )
+            }
+            items(entries, key = { it.title }) { item ->
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)),
+                    modifier = Modifier.fillMaxWidth().clickable(onClick = item.onClick),
                 ) {
-                    Box(
-                        Modifier
-                            .size(40.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(item.accent.copy(alpha = 0.14f)),
-                        contentAlignment = Alignment.Center,
+                    Row(
+                        Modifier.padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Icon(item.icon, contentDescription = null, tint = item.accent, modifier = Modifier.size(20.dp))
-                    }
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        Box(
+                            Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(item.accent.copy(alpha = 0.14f)),
+                            contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                item.title,
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Surface(
-                                shape = RoundedCornerShape(999.dp),
-                                color = item.accent.copy(alpha = 0.12f),
+                            Icon(item.icon, contentDescription = null, tint = item.accent, modifier = Modifier.size(20.dp))
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
                             ) {
                                 Text(
-                                    item.badge,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = item.accent,
-                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                                    item.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
                                 )
+                                Surface(
+                                    shape = RoundedCornerShape(999.dp),
+                                    color = item.accent.copy(alpha = 0.12f),
+                                ) {
+                                    Text(
+                                        item.badge,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = item.accent,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                                    )
+                                }
                             }
+                            Text(
+                                item.subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
-                        Text(
-                            item.subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+                        Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
                 }
             }
         }

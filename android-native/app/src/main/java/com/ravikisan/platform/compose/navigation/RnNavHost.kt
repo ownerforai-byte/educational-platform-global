@@ -1798,6 +1798,7 @@ fun RnNavHost() {
             }
             composable(Routes.AI_TUTOR) { memberOnly { VeerChatScreen(onNavigate = navigateAiOrPath) } }
             composable(Routes.COMMUNITY) {
+                val communityContext = LocalContext.current
                 CommunityScreen(
                     access = shellState.access,
                     onOpenPath = openPath,
@@ -1805,14 +1806,18 @@ fun RnNavHost() {
                     onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
                     onOpenCeeSet = { set ->
                         // Practice slug → native quiz runner (questions + explanations);
-                        // web path → in-app Study View.
+                        // web path → in-app Study View. Trigger the CEE opening ad once.
                         val slug = set.practiceSlug?.trim().orEmpty()
                         val webPath = set.webPath?.trim().orEmpty()
-                        when {
-                            slug.isNotEmpty() -> navController.navigateSafely(Routes.quiz(slug))
-                            webPath.isNotEmpty() -> navController.navigateSafely(
-                                Routes.webPage(webPath, set.title),
-                            )
+                        if (slug.isNotEmpty() || webPath.isNotEmpty()) {
+                            com.ravikisan.platform.compose.ui.components.ads.CeeSetAdGate.showOpeningAdOnce(communityContext) {
+                                when {
+                                    slug.isNotEmpty() -> navController.navigateSafely(Routes.quiz(slug))
+                                    webPath.isNotEmpty() -> navController.navigateSafely(
+                                        Routes.webPage(webPath, set.title),
+                                    )
+                                }
+                            }
                         }
                     },
                     onOpenResources = {

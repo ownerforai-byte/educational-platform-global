@@ -16,6 +16,7 @@ import com.ravikisan.platform.compose.BuildConfig
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Thread-safe, lifecycle-safe AdMob Rewarded + Rewarded Interstitial manager.
@@ -214,5 +215,101 @@ object TieredAdGate {
             onUnavailable = { proceedOnce() },
             onDismissed = { proceedOnce() },
         )
+    }
+}
+
+/**
+ * Deterministic ad scheduler for CEE model sets and exam courses:
+ * - Once on opening the set (with a short cooldown to prevent double-firing across chained screens)
+ * - During the set course on 1-based questions: 11, 21, 31, 41, 51, 61, 71, 81, 91, and 99
+ * - Once at the end (Finish / Complete / Submit)
+ *
+ * Always invokes `onProceed` exactly once (even offline or when ads fail to load).
+ */
+object CeeSetAdGate {
+    val MILESTONE_QUESTIONS: Set<Int> = setOf(11, 21, 31, 41, 51, 61, 71, 81, 91, 99)
+    val PRELOAD_BEFORE_QUESTIONS: Set<Int> = setOf(9, 19, 29, 39, 49, 59, 69, 79, 89, 97)
+    private const val OPENING_COOLDOWN_MS = 3_000L
+    private val lastAdShownAtMs = AtomicLong(0L)
+
+    fun shouldTriggerMilestone(oneBasedQuestion: Int): Boolean =
+        oneBasedQuestion in MILESTONE_QUESTIONS
+
+    fun showAdNow(context: Context, onProceed: () -> Unit) {
+        val proceeded = AtomicBoolean(false)
+        val proceedOnce = {
+            if (proceeded.compareAndSet(false, true)) {
+                lastAdShownAtMs.set(System.currentTimeMillis())
+                onProceed()
+            }
+        }
+        RewardedAdManager.showRewardedOrInterstitial(
+            context = context,
+            onRewarded = { _, _ -> proceedOnce() },
+            onUnavailable = { proceedOnce() },
+            onDismissed = { proceedOnce() },
+        )
+    }
+
+    fun showOpeningAdOnce(context: Context, onProceed: () -> Unit) {
+        val now = System.currentTimeMillis()
+        if (now - lastAdShownAtMs.get() < OPENING_COOLDOWN_MS) {
+            RewardedAdManager.preloadAll(context)
+            onProceed()
+            return
+        }
+        showAdNow(context, onProceed)
+    }
+
+    class CeeSetAdSession {
+        private val shownMilestones = mutableSetOf<Int>()
+        private var openShown = false
+        private var finishShown = false
+
+        fun onOpen(context: Context, onProceed: () -> Unit) {
+            if (!openShown) {
+                openShown = true
+                showOpeningAdOnce(context, onProceed)
+            } else {
+                onProceed()
+            }
+        }
+
+        fun onQuestionReached(
+            context: Context,
+            oneBasedQuestion: Int,
+            totalQuestions: Int,
+            onProceed: () -> Unit,
+        ) {
+            if (
+                oneBasedQuestion in PRELOAD_BEFORE_QUESTIONS ||
+                (totalQuestions > 1 && oneBasedQuestion == totalQuestions - 1)
+            ) {
+                RewardedAdManager.preloadAll(context)
+            }
+            if (shouldTriggerMilestone(oneBasedQuestion) && shownMilestones.add(oneBasedQuestion)) {
+                showAdNow(context, onProceed)
+            } else {
+                onProceed()
+            }
+        }
+
+        fun onComplete(context: Context, onProceed: () -> Unit) {
+            if (!finishShown) {
+                finishShown = true
+                showAdNow(context, onProceed)
+            } else {
+                onProceed()
+            }
+        }
+
+        fun consumeMilestoneForTest(oneBasedQuestion: Int): Boolean =
+            shouldTriggerMilestone(oneBasedQuestion) && shownMilestones.add(oneBasedQuestion)
+
+        fun reset() {
+            shownMilestones.clear()
+            openShown = false
+            finishShown = false
+        }
     }
 }

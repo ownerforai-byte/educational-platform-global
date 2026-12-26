@@ -42,6 +42,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ravikisan.platform.compose.core.logic.OMR_LETTERS
+import com.ravikisan.platform.compose.ui.components.ads.CeeSetAdGate
 import com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel
 import com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard
 import com.ravikisan.platform.compose.ui.screens.mynotes.hasLevel
@@ -75,6 +76,7 @@ fun MockExamScreen(
     }
 
     val appContext = androidx.compose.ui.platform.LocalContext.current
+    val adSession = remember(state.subjectKey) { CeeSetAdGate.CeeSetAdSession() }
     LaunchedEffect(Unit) {
         viewModel.attachContext(appContext)
         viewModel.init()
@@ -120,7 +122,10 @@ fun MockExamScreen(
                     modifier = Modifier.weight(1f),
                 )
                 Button(
-                    onClick = { viewModel.start() },
+                    onClick = {
+                        adSession.reset()
+                        adSession.onOpen(appContext) { viewModel.start() }
+                    },
                     enabled = !state.loading && !state.empty && state.canStart &&
                         !state.bankGate && state.bankError == null,
                 ) {
@@ -268,7 +273,11 @@ fun MockExamScreen(
                         why = item.why,
                         chosen = state.answers[item.id],
                         submitted = state.submitted,
-                        onChoose = { index -> viewModel.choose(item.id, index) },
+                        onChoose = { index ->
+                            adSession.onQuestionReached(appContext, number, paper.objective.size) {
+                                viewModel.choose(item.id, index)
+                            }
+                        },
                     )
                 }
             }
@@ -307,7 +316,11 @@ fun MockExamScreen(
 
             if (!state.submitted) {
                 item {
-                    Button(onClick = viewModel::submit) { Text("Submit paper") }
+                    Button(
+                        onClick = {
+                            adSession.onComplete(appContext) { viewModel.submit() }
+                        },
+                    ) { Text("Submit paper") }
                 }
             }
         }
