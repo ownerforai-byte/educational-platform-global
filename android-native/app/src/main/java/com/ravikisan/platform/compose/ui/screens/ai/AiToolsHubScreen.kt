@@ -414,10 +414,7 @@ fun AiToolsHubScreen(
             Card(
                 onClick = {
                     when {
-                        available -> com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
-                            context = context,
-                            access = level,
-                        ) { onNavigate(route) }
+                        available -> onNavigate(route)
                         state.user == null -> onNavigate(Routes.AUTH_LOGIN)
                         else -> onNavigate(Routes.PLANS)
                     }

@@ -222,6 +222,7 @@ fun AiHistoryScreen(
     viewModel: AiHistoryViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     var pendingDeleteSession by remember { mutableStateOf<String?>(null) }
     var confirmClearAll by remember { mutableStateOf(false) }
 
@@ -300,12 +301,23 @@ fun AiHistoryScreen(
             singleLine = true,
         )
         Button(
-            onClick = { viewModel.ask() },
+            onClick = {
+                com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                    context = context,
+                ) { viewModel.ask() }
+            },
             enabled = !state.asking && state.question.trim().length >= 2,
         ) { Text(if (state.asking) "Searching…" else "Search history") }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             HISTORY_EXAMPLES.take(2).forEach { example ->
-                OutlinedButton(onClick = { viewModel.ask(example) }, enabled = !state.asking) {
+                OutlinedButton(
+                    onClick = {
+                        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                            context = context,
+                        ) { viewModel.ask(example) }
+                    },
+                    enabled = !state.asking,
+                ) {
                     Text(example, style = MaterialTheme.typography.labelSmall)
                 }
             }

@@ -95,6 +95,7 @@ fun AiVocabularyBuilderScreen(
     viewModel: AiVocabularyBuilderViewModel = hiltViewModel(),
 ) {
     val clipboard = LocalClipboardManager.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     var content by rememberSaveable { mutableStateOf("") }
     var includeNepali by rememberSaveable { mutableStateOf(true) }
@@ -441,19 +442,23 @@ fun AiVocabularyBuilderScreen(
                 onClick = {
                     val clean = content.trim()
                     if (clean.isEmpty() || loading) return@Button
-                    loading = true
-                    errorMsg = null
-                    scope.launch {
-                        viewModel.buildVocabulary(clean, level, includeNepali).fold(
-                            onSuccess = {
-                                resultText = it
-                                loading = false
-                            },
-                            onFailure = {
-                                errorMsg = it.message ?: "Failed to build vocabulary."
-                                loading = false
-                            },
-                        )
+                    com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                        context = context,
+                    ) {
+                        loading = true
+                        errorMsg = null
+                        scope.launch {
+                            viewModel.buildVocabulary(clean, level, includeNepali).fold(
+                                onSuccess = {
+                                    resultText = it
+                                    loading = false
+                                },
+                                onFailure = {
+                                    errorMsg = it.message ?: "Failed to build vocabulary."
+                                    loading = false
+                                },
+                            )
+                        }
                     }
                 },
                 enabled = !loading && content.isNotBlank(),

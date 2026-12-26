@@ -1035,6 +1035,20 @@ fun RnNavHost() {
             )
         }
     }
+    val memberOnly: @Composable (content: @Composable () -> Unit) -> Unit = { content ->
+        if (shellState.access.rank >= StudyAccessLevel.MEMBER.rank) {
+            content()
+        } else {
+            com.ravikisan.platform.compose.ui.screens.mynotes.SectionLockedCard(
+                title = "AI Tools",
+                description = "Sign in to use Verner AI tools.",
+                onGoHome = { goTopLevel(Routes.HOME) },
+                current = com.ravikisan.platform.compose.ui.screens.mynotes.studyToAccessLevel(shellState.access),
+                required = com.ravikisan.platform.compose.ui.screens.mynotes.AccessLevel.MEMBER,
+                onSignIn = { navController.navigateSafely(Routes.AUTH_LOGIN) },
+            )
+        }
+    }
 
     // The website's section ladder (frontend/lib/core/navigation.ts
     // minLevel per href), enforced on the native destination so the app
@@ -1781,7 +1795,7 @@ fun RnNavHost() {
                     onExit = { navController.popBackSafely() },
                 )
             }
-            composable(Routes.AI_TUTOR) { plusOnly { VeerChatScreen(onNavigate = navigateAiOrPath) } }
+            composable(Routes.AI_TUTOR) { memberOnly { VeerChatScreen(onNavigate = navigateAiOrPath) } }
             composable(Routes.COMMUNITY) {
                 CommunityScreen(
                     access = shellState.access,
@@ -2763,51 +2777,47 @@ fun RnNavHost() {
                 )
             }
 
-            // ── Wave 3 Cluster D: AI surfaces (12) ─────────────────────────
-            // Owner directive: every AI tool is Plus/Pro/Owner only in the app
-            // too. Each destination is wrapped in plusOnly {...} so a Member or
-            // guest sees the locked card instead of the tool (same gate as the
-            // web's navigation.ts minLevel: "plus" rows).
+            // ── Wave 3 Cluster D: AI surfaces (Member+ with per-send ad gate) ─
             composable(
                 route = Routes.CHAT_NEPALI,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/nepali" }),
-            ) { plusOnly { ChatNepaliScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { ChatNepaliScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.CHAT_GRAMMAR,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/chat/grammar" }),
-            ) { plusOnly { ChatGrammarScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { ChatGrammarScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_TOOLS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai" }),
-            ) { plusOnly { AiToolsHubScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiToolsHubScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_MATH,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/math" }),
-            ) { plusOnly { AiMathScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiMathScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_DEEP_DIVE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/deep-dive" }),
-            ) { plusOnly { AiDeepDiveScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiDeepDiveScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_MINDMAP_GENERATOR,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/mindmap-generator" }),
-            ) { plusOnly { AiMindmapGeneratorScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiMindmapGeneratorScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_PARAPHRASER,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/paraphraser" }),
-            ) { plusOnly { AiTextParaphraserScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiTextParaphraserScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_WRITING_COACH,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/writing-coach" }),
-            ) { plusOnly { AiWritingCoachScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiWritingCoachScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_VOCABULARY_BUILDER,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/vocabulary-builder" }),
-            ) { plusOnly { AiVocabularyBuilderScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiVocabularyBuilderScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_LANGUAGE_TRANSLATION,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/language-translation" }),
-            ) { plusOnly { AiLanguageTranslationScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiLanguageTranslationScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_QUESTION_ASSISTANT,
                 arguments = listOf(
@@ -2816,7 +2826,7 @@ fun RnNavHost() {
                 ),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/question-assistant" }),
             ) { entry ->
-                plusOnly {
+                memberOnly {
                     AiQuestionAssistantScreen(
                         initialSubject = entry.arguments?.getString("subject") ?: "General",
                         initialQuestion = entry.arguments?.getString("question") ?: "",
@@ -2827,40 +2837,40 @@ fun RnNavHost() {
             composable(
                 route = Routes.AI_PRACTICAL_ASSISTANT,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/practical-assistant" }),
-            ) { plusOnly { AiPracticalAssistantScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiPracticalAssistantScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_DIAGRAMS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/diagrams" }),
-            ) { plusOnly { AiDiagramsScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiDiagramsScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_TUTOR_CONSOLE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/tutor" }),
-            ) { plusOnly { AiTutorConsoleScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiTutorConsoleScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_SEARCH,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/search" }),
-            ) { plusOnly { AiSearchRedirectScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiSearchRedirectScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_WORKSPACE,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/workspace" }),
-            ) { plusOnly { AiWorkspaceScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiWorkspaceScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_SUBJECTS,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects" }),
-            ) { plusOnly { AiSubjectsScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiSubjectsScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_SUBJECT_CLASSROOM,
                 arguments = listOf(navArgument("subject") { type = NavType.StringType }),
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/subjects/{subject}" }),
-            ) { plusOnly { AiSubjectClassroomScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiSubjectClassroomScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_HISTORY,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai/history" }),
-            ) { plusOnly { AiHistoryScreen(onNavigate = navigateAiOrPath) } }
+            ) { memberOnly { AiHistoryScreen(onNavigate = navigateAiOrPath) } }
             composable(
                 route = Routes.AI_QUIZ,
                 deepLinks = listOf(navDeepLink { uriPattern = "${DeepLinks.WEB_ROOT}/ai-quiz" }),
-            ) { plusOnly { AiQuizScreen(onNavigate = navigateAiOrPath, onBack = navigateBack) } }
+            ) { memberOnly { AiQuizScreen(onNavigate = navigateAiOrPath, onBack = navigateBack) } }
 
             // ── Wave 3 Cluster E: account and exam aggregation (10) ────────
             composable(

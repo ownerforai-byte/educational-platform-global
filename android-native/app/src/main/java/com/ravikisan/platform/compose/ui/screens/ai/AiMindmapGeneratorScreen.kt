@@ -83,6 +83,7 @@ fun AiMindmapGeneratorScreen(
     viewModel: AiMindmapGeneratorViewModel = hiltViewModel(),
 ) {
     val clipboard = LocalClipboardManager.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     var topic by rememberSaveable { mutableStateOf("") }
     var subject by rememberSaveable { mutableStateOf("physics") }
@@ -337,19 +338,23 @@ fun AiMindmapGeneratorScreen(
                 onClick = {
                     val clean = topic.trim()
                     if (clean.isEmpty() || loading) return@Button
-                    loading = true
-                    errorMsg = null
-                    scope.launch {
-                        viewModel.generate(clean, subject, classLevel).fold(
-                            onSuccess = {
-                                resultText = it
-                                loading = false
-                            },
-                            onFailure = {
-                                errorMsg = it.message ?: "Failed to generate mind map."
-                                loading = false
-                            },
-                        )
+                    com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                        context = context,
+                    ) {
+                        loading = true
+                        errorMsg = null
+                        scope.launch {
+                            viewModel.generate(clean, subject, classLevel).fold(
+                                onSuccess = {
+                                    resultText = it
+                                    loading = false
+                                },
+                                onFailure = {
+                                    errorMsg = it.message ?: "Failed to generate mind map."
+                                    loading = false
+                                },
+                            )
+                        }
                     }
                 },
                 enabled = !loading && topic.isNotBlank(),

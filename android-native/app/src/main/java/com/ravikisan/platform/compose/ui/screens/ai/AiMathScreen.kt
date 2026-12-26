@@ -249,6 +249,7 @@ fun AiMathScreen(
     viewModel: AiMathViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val clipboard = LocalClipboardManager.current
     androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
 
@@ -355,7 +356,11 @@ fun AiMathScreen(
                 OutlinedButton(onClick = viewModel::clear) { Text("Clear") }
             }
             Button(
-                onClick = viewModel::solve,
+                onClick = {
+                    com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                        context = context,
+                    ) { viewModel.solve() }
+                },
                 enabled = !state.loading && (state.problem.isNotBlank() || state.attachments.isNotEmpty()),
             ) {
                 Text(if (state.loading) "Solving step by step…" else "Solve Step-by-Step")

@@ -423,16 +423,34 @@ fun AiTutorConsoleScreen(
                     title = "Verner tutor",
                     meta = "AI Tutor",
                     onRegenerate = if (!isStreaming && isLatestAssistant) {
-                        { messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) } }
+                        {
+                            messages.lastOrNull { it.role == ChatRole.USER }?.let {
+                                com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                    context = context,
+                                ) { viewModel.send(it.text) }
+                            }
+                        }
                     } else null,
                     onDeeper = if (!isStreaming && isLatestAssistant) {
-                        { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                        {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                        }
                     } else null,
                     onShorter = if (!isStreaming && isLatestAssistant) {
-                        { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                        {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                        }
                     } else null,
                     onSummarize = if (!isStreaming && isLatestAssistant) {
-                        { viewModel.send(VeerChatViewModel.SUMMARIZE_INSTRUCTION) }
+                        {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.send(VeerChatViewModel.SUMMARIZE_INSTRUCTION) }
+                        }
                     } else null,
                     onQuizMe = if (!isStreaming && isLatestAssistant) {
                         {
@@ -459,7 +477,13 @@ fun AiTutorConsoleScreen(
                     )
                 }
                 items(state.recentPrompts) { prompt ->
-                    TextButton(onClick = { viewModel.send(prompt) }) { Text(prompt) }
+                    TextButton(
+                        onClick = {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.send(prompt) }
+                        },
+                    ) { Text(prompt) }
                 }
             }
         }
@@ -468,8 +492,11 @@ fun AiTutorConsoleScreen(
             value = input,
             onValueChange = { input = it },
             onSend = {
-                viewModel.send(input)
+                val prompt = input
                 input = ""
+                com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                    context = context,
+                ) { viewModel.send(prompt) }
             },
             onStop = viewModel::stopStreaming,
             isStreaming = isStreaming,

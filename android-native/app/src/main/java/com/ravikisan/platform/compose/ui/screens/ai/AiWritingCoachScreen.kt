@@ -828,30 +828,34 @@ fun AiWritingCoachScreen(
                 onClick = {
                     val clean = writing.trim()
                     if ((clean.isEmpty() && attachments.isEmpty()) || loading) return@Button
-                    loading = true
-                    errorMsg = null
-                    scope.launch {
-                        viewModel.analyze(clean, taskType, attachments).fold(
-                            onSuccess = { reply ->
-                                feedback = reply
-                                loading = false
-                                val entry = WritingHistoryEntry(
-                                    id = "wc-${System.currentTimeMillis()}",
-                                    taskType = taskType,
-                                    excerpt = clean.ifBlank { "Scanned notebook (${attachments.size} photo)" }.take(140),
-                                    feedback = reply,
-                                    wordCount = wordCount,
-                                    timestamp = System.currentTimeMillis(),
-                                )
-                                val updated = listOf(entry) + history
-                                history = updated
-                                saveWritingHistory(context, updated)
-                            },
-                            onFailure = { err ->
-                                errorMsg = err.message ?: "Failed to analyze writing."
-                                loading = false
-                            },
-                        )
+                    com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                        context = context,
+                    ) {
+                        loading = true
+                        errorMsg = null
+                        scope.launch {
+                            viewModel.analyze(clean, taskType, attachments).fold(
+                                onSuccess = { reply ->
+                                    feedback = reply
+                                    loading = false
+                                    val entry = WritingHistoryEntry(
+                                        id = "wc-${System.currentTimeMillis()}",
+                                        taskType = taskType,
+                                        excerpt = clean.ifBlank { "Scanned notebook (${attachments.size} photo)" }.take(140),
+                                        feedback = reply,
+                                        wordCount = wordCount,
+                                        timestamp = System.currentTimeMillis(),
+                                    )
+                                    val updated = listOf(entry) + history
+                                    history = updated
+                                    saveWritingHistory(context, updated)
+                                },
+                                onFailure = { err ->
+                                    errorMsg = err.message ?: "Failed to analyze writing."
+                                    loading = false
+                                },
+                            )
+                        }
                     }
                 },
                 enabled = !loading && (writing.isNotBlank() || attachments.isNotEmpty()),

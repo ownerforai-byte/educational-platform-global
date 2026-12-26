@@ -374,7 +374,13 @@ fun AiSubjectClassroomScreen(
         ) {
             if (messages.isEmpty()) {
                 items(classroom.starters) { starter ->
-                    TextButton(onClick = { viewModel.send(starter.text) }) {
+                    TextButton(
+                        onClick = {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.send(starter.text) }
+                        },
+                    ) {
                         Text("${starter.label}: ${starter.text}")
                     }
                 }
@@ -385,13 +391,27 @@ fun AiSubjectClassroomScreen(
                     message = message,
                     title = classroom.title,
                     onRegenerate = if (isLatestAssistant) {
-                        { messages.lastOrNull { it.role == ChatRole.USER }?.let { viewModel.send(it.text) } }
+                        {
+                            messages.lastOrNull { it.role == ChatRole.USER }?.let {
+                                com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                    context = context,
+                                ) { viewModel.send(it.text) }
+                            }
+                        }
                     } else null,
                     onDeeper = if (isLatestAssistant) {
-                        { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                        {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.send(GO_DEEPER_INSTRUCTION) }
+                        }
                     } else null,
                     onShorter = if (isLatestAssistant) {
-                        { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                        {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.send(KEEP_IT_SHORT_INSTRUCTION) }
+                        }
                     } else null,
                     onQuizMe = if (isLatestAssistant) {
                         {
@@ -411,8 +431,11 @@ fun AiSubjectClassroomScreen(
             value = input,
             onValueChange = { input = it },
             onSend = {
-                viewModel.send(input)
+                val prompt = input
                 input = ""
+                com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                    context = context,
+                ) { viewModel.send(prompt) }
             },
             onStop = viewModel::stopStreaming,
             isStreaming = isStreaming,

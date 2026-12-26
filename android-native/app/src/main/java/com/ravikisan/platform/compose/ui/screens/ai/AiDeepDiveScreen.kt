@@ -361,6 +361,7 @@ fun AiDeepDiveScreen(
     viewModel: AiDeepDiveViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     androidx.compose.runtime.LaunchedEffect(Unit) { viewModel.refresh() }
     val clipboard = LocalClipboardManager.current
     var chaptersOpen by rememberSaveable { mutableStateOf(false) }
@@ -665,7 +666,11 @@ fun AiDeepDiveScreen(
             state.error?.let { AiErrorState(message = it) }
 
             Button(
-                onClick = viewModel::deepDive,
+                onClick = {
+                    com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                        context = context,
+                    ) { viewModel.deepDive() }
+                },
                 enabled = !state.loading && state.topic.isNotBlank(),
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(

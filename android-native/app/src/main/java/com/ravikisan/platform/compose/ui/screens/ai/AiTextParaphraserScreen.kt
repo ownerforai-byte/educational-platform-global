@@ -332,6 +332,9 @@ fun AiTextParaphraserScreen(
     ) {
         val clean = sourceText.trim()
         if (clean.isEmpty() || loading) return
+        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+            context = context,
+        ) {
         loading = true
         errorMsg = null
         scope.launch {
@@ -369,6 +372,7 @@ fun AiTextParaphraserScreen(
                     loading = false
                 },
             )
+        }
         }
     }
 

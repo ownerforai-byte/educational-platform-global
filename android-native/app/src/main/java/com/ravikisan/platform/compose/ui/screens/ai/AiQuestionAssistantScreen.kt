@@ -207,23 +207,27 @@ fun AiQuestionAssistantScreen(
     fun sendQuestion(rawQuestion: String) {
         val q = rawQuestion.trim()
         if (q.isEmpty() || sending) return
-        inputText = ""
-        attachedLabel = null
-        val prevAnswer = messages.lastOrNull { !it.isUser }?.text
-        messages.add(QaMessage(isUser = true, text = q))
-        sending = true
-        scope.launch {
-            val res = viewModel.ask(q, subject, difficulty, prevAnswer)
-            sending = false
-            res.onSuccess { ans ->
-                messages.add(QaMessage(isUser = false, text = ans))
-            }.onFailure { err ->
-                messages.add(
-                    QaMessage(
-                        isUser = false,
-                        text = err.message ?: "Unable to get an answer right now. Please try again.",
-                    ),
-                )
+        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+            context = context,
+        ) {
+            inputText = ""
+            attachedLabel = null
+            val prevAnswer = messages.lastOrNull { !it.isUser }?.text
+            messages.add(QaMessage(isUser = true, text = q))
+            sending = true
+            scope.launch {
+                val res = viewModel.ask(q, subject, difficulty, prevAnswer)
+                sending = false
+                res.onSuccess { ans ->
+                    messages.add(QaMessage(isUser = false, text = ans))
+                }.onFailure { err ->
+                    messages.add(
+                        QaMessage(
+                            isUser = false,
+                            text = err.message ?: "Unable to get an answer right now. Please try again.",
+                        ),
+                    )
+                }
             }
         }
     }

@@ -162,10 +162,9 @@ object RewardedAdManager {
 
 /**
  * Tiered AI-action ad gate:
- * - Member (and Guest): 1 ad on every new action (cadence = 1)
- * - Plus: fewer ads than Member (1 ad every 3rd new action)
- * - Pro: fewer ads than Plus (1 ad every 6th new action)
- * - Owner: no ads (cadence = 0)
+ * - Member (and Guest): 1 ad on every send/action (cadence = 1)
+ * - Plus: 1 ad every 3 sends/actions (cadence = 3)
+ * - Pro & Owner: 1 ad every 6 sends/actions (cadence = 6)
  *
  * Uses an [AtomicBoolean] guard so `onProceed` runs exactly once even if both
  * reward and dismiss callbacks fire, and never soft-locks when offline.
@@ -182,8 +181,7 @@ object TieredAdGate {
     }
 
     fun cadenceFor(access: AccessLevel): Int = when (access) {
-        AccessLevel.OWNER -> 0
-        AccessLevel.PRO -> 6
+        AccessLevel.OWNER, AccessLevel.PRO -> 6
         AccessLevel.PLUS -> 3
         AccessLevel.MEMBER, AccessLevel.GUEST -> 1
     }
@@ -194,12 +192,12 @@ object TieredAdGate {
         onProceed: () -> Unit,
     ) {
         val cadence = cadenceFor(access)
-        if (cadence == 0) {
+        if (cadence <= 0) {
             onProceed()
             return
         }
         val step = actionCount.incrementAndGet()
-        if ((step - 1) % cadence != 0) {
+        if (step % cadence != 0) {
             RewardedAdManager.preloadAll(context)
             onProceed()
             return

@@ -245,25 +245,29 @@ fun AiLanguageTranslationScreen(
     fun runTranslate(isRegenerate: Boolean) {
         val trimmed = inputText.trim()
         if (trimmed.isEmpty() || loading) return
-        loading = true
-        errorMsg = null
-        val variant = if (isRegenerate) results.size else 0
-        scope.launch {
-            val res = viewModel.translate(trimmed, fromLang, toLang, variant)
-            loading = false
-            res.onSuccess { (translated, pron) ->
-                val localeTag = TARGET_LANGUAGES.firstOrNull { it.name == toLang }?.localeTag ?: "en"
-                results.add(
-                    TranslationResult(
-                        translatedText = translated,
-                        pronunciation = pron,
-                        targetLanguage = toLang,
-                        targetLocaleTag = localeTag,
-                    ),
-                )
-                currentIndex = results.lastIndex
-            }.onFailure { err ->
-                errorMsg = err.message ?: "Translation failed. Please try again."
+        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+            context = context,
+        ) {
+            loading = true
+            errorMsg = null
+            val variant = if (isRegenerate) results.size else 0
+            scope.launch {
+                val res = viewModel.translate(trimmed, fromLang, toLang, variant)
+                loading = false
+                res.onSuccess { (translated, pron) ->
+                    val localeTag = TARGET_LANGUAGES.firstOrNull { it.name == toLang }?.localeTag ?: "en"
+                    results.add(
+                        TranslationResult(
+                            translatedText = translated,
+                            pronunciation = pron,
+                            targetLanguage = toLang,
+                            targetLocaleTag = localeTag,
+                        ),
+                    )
+                    currentIndex = results.lastIndex
+                }.onFailure { err ->
+                    errorMsg = err.message ?: "Translation failed. Please try again."
+                }
             }
         }
     }

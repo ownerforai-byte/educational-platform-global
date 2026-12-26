@@ -174,6 +174,7 @@ fun AiDiagramsScreen(
     val spark by viewModel.spark.collectAsState()
     val attachments by viewModel.attachments.collectAsState()
     val listState = rememberLazyListState()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val clipboard = LocalClipboardManager.current
 
     val attachSources = rememberChatAttachments(
@@ -250,7 +251,11 @@ fun AiDiagramsScreen(
                     Button(onClick = viewModel::stopStreaming) { Text("Stop") }
                 } else {
                     Button(
-                        onClick = viewModel::draw,
+                        onClick = {
+                            com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+                                context = context,
+                            ) { viewModel.draw() }
+                        },
                         enabled = topic.isNotBlank() || attachments.isNotEmpty(),
                     ) { Text("Draw diagram") }
                 }

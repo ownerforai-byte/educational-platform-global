@@ -171,6 +171,9 @@ fun AiPracticalAssistantScreen(
     fun submit(textOverride: String? = null) {
         val q = (textOverride ?: input).trim()
         if (q.isEmpty() || sending) return
+        com.ravikisan.platform.compose.ui.components.ads.TieredAdGate.runWithAdGate(
+            context = context,
+        ) {
         if (textOverride == null) input = ""
         val prevAnswer = messages.lastOrNull { !it.isUser }?.text
         messages.add(PracticalChatMsg(isUser = true, text = q, grade = selectedGrade, subject = selectedSubject))
@@ -203,6 +206,7 @@ fun AiPracticalAssistantScreen(
                     ),
                 )
             }
+        }
         }
     }
 
